@@ -1,45 +1,45 @@
 [
  {
-  "id": "1640260148",
-  "commence_time": "2026-11-28T14:30:00Z",
-  "home_team": "SC Paderborn",
-  "away_team": "FC Schalke 04",
+  "id": "1640951533",
+  "commence_time": "2026-12-06T14:30:00Z",
+  "home_team": "FC Schalke 04",
+  "away_team": "Borussia Dortmund",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
-       {
-        "name": "SC Paderborn",
-        "price": 1.971,
-        "point": 0.0
-       },
        {
         "name": "FC Schalke 04",
-        "price": 1.952,
-        "point": -0.0
+        "price": 1.917,
+        "point": 0.75
+       },
+       {
+        "name": "Borussia Dortmund",
+        "price": 1.935,
+        "point": -0.75
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.84,
-        "point": 2.75
+        "price": 1.99,
+        "point": 3.0
        },
        {
         "name": "Under",
-        "price": 2.08,
-        "point": 2.75
+        "price": 1.847,
+        "point": 3.0
        }
       ]
      }
@@ -48,46 +48,46 @@
   ]
  },
  {
-  "id": "1640973264",
-  "commence_time": "2026-12-05T14:30:00Z",
-  "home_team": "Union Berlin",
-  "away_team": "Hamburger SV",
+  "id": "1640262047",
+  "commence_time": "2026-11-29T14:30:00Z",
+  "home_team": "SC Freiburg",
+  "away_team": "RB Leipzig",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
-        "name": "Union Berlin",
-        "price": 1.893,
+        "name": "SC Freiburg",
+        "price": 2.06,
         "point": 0.0
        },
        {
-        "name": "Hamburger SV",
-        "price": 1.962,
+        "name": "RB Leipzig",
+        "price": 1.855,
         "point": -0.0
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.877,
-        "point": 2.75
+        "price": 2.01,
+        "point": 3.25
        },
        {
         "name": "Under",
-        "price": 1.962,
-        "point": 2.75
+        "price": 1.877,
+        "point": 3.25
        }
       ]
      }
@@ -96,46 +96,190 @@
   ]
  },
  {
-  "id": "1640258945",
-  "commence_time": "2026-11-28T14:30:00Z",
-  "home_team": "FSV Mainz 05",
-  "away_team": "Union Berlin",
+  "id": "1640941333",
+  "commence_time": "2026-12-05T14:30:00Z",
+  "home_team": "SC Freiburg",
+  "away_team": "TSG Hoffenheim",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
-        "name": "FSV Mainz 05",
-        "price": 2.03,
-        "point": -1.25
+        "name": "SC Freiburg",
+        "price": 2.11,
+        "point": -0.5
        },
        {
-        "name": "Union Berlin",
-        "price": 1.893,
-        "point": 1.25
+        "name": "TSG Hoffenheim",
+        "price": 1.769,
+        "point": 0.5
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.826,
-        "point": 3.0
+        "price": 2.06,
+        "point": 3.25
        },
        {
         "name": "Under",
-        "price": 2.1,
-        "point": 3.0
+        "price": 1.794,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640973263",
+  "commence_time": "2026-12-05T14:30:00Z",
+  "home_team": "Augsburg",
+  "away_team": "1. FC Köln",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-28T16:30:50Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Augsburg",
+        "price": 1.87,
+        "point": -0.25
+       },
+       {
+        "name": "1. FC Köln",
+        "price": 1.98,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.909,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.926,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640941332",
+  "commence_time": "2026-12-04T19:30:00Z",
+  "home_team": "Bayern Munich",
+  "away_team": "SC Paderborn",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-28T16:30:50Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Bayern Munich",
+        "price": 2.11,
+        "point": -2.5
+       },
+       {
+        "name": "SC Paderborn",
+        "price": 1.758,
+        "point": 2.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.08,
+        "point": 4.0
+       },
+       {
+        "name": "Under",
+        "price": 1.769,
+        "point": 4.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640941335",
+  "commence_time": "2026-12-06T16:30:00Z",
+  "home_team": "Elversberg",
+  "away_team": "VfB Stuttgart",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-28T16:30:50Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Elversberg",
+        "price": 2.03,
+        "point": 0.5
+       },
+       {
+        "name": "VfB Stuttgart",
+        "price": 1.833,
+        "point": -0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.901,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 1.935,
+        "point": 3.5
        }
       ]
      }
@@ -153,11 +297,11 @@
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Bayer Leverkusen",
@@ -173,7 +317,7 @@
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
@@ -192,142 +336,46 @@
   ]
  },
  {
-  "id": "1640260143",
-  "commence_time": "2026-11-28T14:30:00Z",
-  "home_team": "1. FC Köln",
-  "away_team": "Elversberg",
+  "id": "1640260144",
+  "commence_time": "2026-11-28T17:30:00Z",
+  "home_team": "VfB Stuttgart",
+  "away_team": "Eintracht Frankfurt",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
-        "name": "1. FC Köln",
-        "price": 2.06,
-        "point": -0.5
-       },
-       {
-        "name": "Elversberg",
-        "price": 1.87,
-        "point": 0.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
+        "name": "VfB Stuttgart",
         "price": 2.05,
-        "point": 3.0
+        "point": -0.75
        },
        {
-        "name": "Under",
-        "price": 1.87,
-        "point": 3.0
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640941332",
-  "commence_time": "2026-12-04T19:30:00Z",
-  "home_team": "Bayern Munich",
-  "away_team": "SC Paderborn",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Bayern Munich",
-        "price": 2.01,
-        "point": -3.0
-       },
-       {
-        "name": "SC Paderborn",
-        "price": 1.82,
-        "point": 3.0
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.893,
-        "point": 4.25
-       },
-       {
-        "name": "Under",
-        "price": 1.909,
-        "point": 4.25
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640262047",
-  "commence_time": "2026-11-29T14:30:00Z",
-  "home_team": "SC Freiburg",
-  "away_team": "RB Leipzig",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "SC Freiburg",
-        "price": 2.14,
-        "point": 0.0
-       },
-       {
-        "name": "RB Leipzig",
-        "price": 1.794,
-        "point": -0.0
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.02,
-        "point": 3.25
-       },
-       {
-        "name": "Under",
+        "name": "Eintracht Frankfurt",
         "price": 1.877,
-        "point": 3.25
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.943,
+        "point": 3.75
+       },
+       {
+        "name": "Under",
+        "price": 1.962,
+        "point": 3.75
        }
       ]
      }
@@ -345,372 +393,36 @@
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Eintracht Frankfurt",
-        "price": 2.11,
+        "price": 2.12,
         "point": -0.5
        },
        {
         "name": "Werder Bremen",
-        "price": 1.769,
+        "price": 1.763,
         "point": 0.5
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.833,
-        "point": 3.25
-       },
-       {
-        "name": "Under",
-        "price": 2.01,
-        "point": 3.25
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640258944",
-  "commence_time": "2026-11-29T16:30:00Z",
-  "home_team": "TSG Hoffenheim",
-  "away_team": "Augsburg",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "TSG Hoffenheim",
-        "price": 1.885,
-        "point": -0.75
-       },
-       {
-        "name": "Augsburg",
-        "price": 2.02,
-        "point": 0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.04,
-        "point": 3.75
-       },
-       {
-        "name": "Under",
-        "price": 1.862,
-        "point": 3.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640260145",
-  "commence_time": "2026-11-29T18:30:00Z",
-  "home_team": "Borussia Dortmund",
-  "away_team": "Bayer Leverkusen",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Borussia Dortmund",
-        "price": 1.935,
-        "point": -0.25
-       },
-       {
-        "name": "Bayer Leverkusen",
-        "price": 1.971,
-        "point": 0.25
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.98,
-        "point": 3.25
-       },
-       {
-        "name": "Under",
-        "price": 1.909,
-        "point": 3.25
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640951533",
-  "commence_time": "2026-12-06T14:30:00Z",
-  "home_team": "FC Schalke 04",
-  "away_team": "Borussia Dortmund",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "FC Schalke 04",
-        "price": 1.901,
-        "point": 0.75
-       },
-       {
-        "name": "Borussia Dortmund",
-        "price": 1.952,
-        "point": -0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.0,
-        "point": 3.0
-       },
-       {
-        "name": "Under",
-        "price": 1.847,
-        "point": 3.0
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640941335",
-  "commence_time": "2026-12-06T16:30:00Z",
-  "home_team": "Elversberg",
-  "away_team": "VfB Stuttgart",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Elversberg",
-        "price": 2.03,
-        "point": 0.5
-       },
-       {
-        "name": "VfB Stuttgart",
-        "price": 1.833,
-        "point": -0.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.901,
-        "point": 3.5
-       },
-       {
-        "name": "Under",
-        "price": 1.935,
-        "point": 3.5
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640262046",
-  "commence_time": "2026-11-28T14:30:00Z",
-  "home_team": "Hamburger SV",
-  "away_team": "Bayern Munich",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Hamburger SV",
-        "price": 1.99,
-        "point": 1.5
-       },
-       {
-        "name": "Bayern Munich",
-        "price": 1.935,
-        "point": -1.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.03,
-        "point": 3.5
-       },
-       {
-        "name": "Under",
         "price": 1.877,
-        "point": 3.5
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640260144",
-  "commence_time": "2026-11-28T17:30:00Z",
-  "home_team": "VfB Stuttgart",
-  "away_team": "Eintracht Frankfurt",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "VfB Stuttgart",
-        "price": 2.04,
-        "point": -0.75
-       },
-       {
-        "name": "Eintracht Frankfurt",
-        "price": 1.885,
-        "point": 0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.926,
-        "point": 3.75
-       },
-       {
-        "name": "Under",
-        "price": 1.98,
-        "point": 3.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640973263",
-  "commence_time": "2026-12-05T14:30:00Z",
-  "home_team": "Augsburg",
-  "away_team": "1. FC Köln",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Augsburg",
-        "price": 1.87,
-        "point": -0.25
-       },
-       {
-        "name": "1. FC Köln",
-        "price": 1.98,
-        "point": 0.25
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.909,
         "point": 3.25
        },
        {
         "name": "Under",
-        "price": 1.926,
+        "price": 1.962,
         "point": 3.25
        }
       ]
@@ -729,11 +441,11 @@
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "RB Leipzig",
@@ -749,7 +461,7 @@
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
@@ -768,46 +480,142 @@
   ]
  },
  {
-  "id": "1640941333",
-  "commence_time": "2026-12-05T14:30:00Z",
-  "home_team": "SC Freiburg",
-  "away_team": "TSG Hoffenheim",
+  "id": "1640260145",
+  "commence_time": "2026-11-29T18:30:00Z",
+  "home_team": "Borussia Dortmund",
+  "away_team": "Bayer Leverkusen",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-28T10:47:59Z",
+    "last_update": "2026-11-28T16:30:50Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
-        "name": "SC Freiburg",
-        "price": 2.11,
-        "point": -0.5
+        "name": "Borussia Dortmund",
+        "price": 1.917,
+        "point": -0.25
        },
        {
-        "name": "TSG Hoffenheim",
-        "price": 1.769,
-        "point": 0.5
+        "name": "Bayer Leverkusen",
+        "price": 1.99,
+        "point": 0.25
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-28T10:47:59Z",
+      "last_update": "2026-11-28T16:30:50Z",
       "outcomes": [
        {
         "name": "Over",
-        "price": 2.06,
+        "price": 1.98,
         "point": 3.25
        },
        {
         "name": "Under",
-        "price": 1.794,
+        "price": 1.909,
         "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640258944",
+  "commence_time": "2026-11-29T16:30:00Z",
+  "home_team": "TSG Hoffenheim",
+  "away_team": "Augsburg",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-28T16:30:50Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "TSG Hoffenheim",
+        "price": 1.901,
+        "point": -0.75
+       },
+       {
+        "name": "Augsburg",
+        "price": 2.01,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.04,
+        "point": 3.75
+       },
+       {
+        "name": "Under",
+        "price": 1.855,
+        "point": 3.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640973264",
+  "commence_time": "2026-12-05T14:30:00Z",
+  "home_team": "Union Berlin",
+  "away_team": "Hamburger SV",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-28T16:30:50Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Union Berlin",
+        "price": 1.893,
+        "point": 0.0
+       },
+       {
+        "name": "Hamburger SV",
+        "price": 1.962,
+        "point": -0.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-28T16:30:50Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.877,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.962,
+        "point": 2.75
        }
       ]
      }
