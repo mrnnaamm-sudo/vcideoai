@@ -32,6 +32,7 @@ Ra: `results/engine_<dd-mm>.json`, `results/sheet_engine_<dd-mm>.json`, `results
 2. Đọc ngược `AW150:AW399` → `python3 khuon/doc_sheet.py aw <vào> <aw.json>` → `A1_META=results/a1_meta.json python3 -B rules/audit.py results/sheet_engine_<dd-mm>.json <aw.json>`.
 3. **Chỉ báo kèo khi ĐẠT 0 lỗi**: TOP 1–2 mỗi khung giờ, Ưu tiên mỗi trận, kèo KHÔNG VÀO; nói rõ kèo nào đang chờ giá.
 4. Chốt 1 tiếng trước mỗi khung giờ (mục 6, 27f): lấy đội hình chính thức (FotMob tự cập nhật) + giá mới → chạy lại Bước 2–3 cho khung đó (`--tran`). Không chỉnh tier tay.
+   **Lệnh gộp (tiết kiệm token):** `A1_META=results/a1_meta.json python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran PL:<đội>,LL:<đội> --so-do <so_do.json> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` → lấy giá, chạy bộ máy, gộp dòng, ra `results/chot_<dd-mm>_<hhmm>.json` (chỉ ô thay đổi) → ghi sheet → đọc AW tab đó → audit + kiem_lech_tt → commit.
 
 ## Bước 4 – Sau trận: kết quả + RR
 ```
