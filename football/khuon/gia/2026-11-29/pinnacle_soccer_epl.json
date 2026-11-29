@@ -1,5 +1,101 @@
 [
  {
+  "id": "1640912243",
+  "commence_time": "2026-12-01T20:00:00Z",
+  "home_team": "Coventry City",
+  "away_team": "Ipswich Town",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Coventry City",
+        "price": 1.98,
+        "point": -0.25
+       },
+       {
+        "name": "Ipswich Town",
+        "price": 1.877,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.877,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.962,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640919578",
+  "commence_time": "2026-12-02T19:30:00Z",
+  "home_team": "Liverpool",
+  "away_team": "Sunderland",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Liverpool",
+        "price": 1.84,
+        "point": -1.25
+       },
+       {
+        "name": "Sunderland",
+        "price": 2.02,
+        "point": 1.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.893,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.943,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "1640919575",
   "commence_time": "2026-12-02T20:15:00Z",
   "home_team": "Brentford",
@@ -9,11 +105,11 @@
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
+    "last_update": "2026-11-29T15:30:52Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
+      "last_update": "2026-11-29T15:30:52Z",
       "outcomes": [
        {
         "name": "Brentford",
@@ -29,7 +125,7 @@
      },
      {
       "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
+      "last_update": "2026-11-29T15:30:52Z",
       "outcomes": [
        {
         "name": "Over",
@@ -40,6 +136,390 @@
         "name": "Under",
         "price": 1.806,
         "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640919577",
+  "commence_time": "2026-12-03T20:00:00Z",
+  "home_team": "Tottenham Hotspur",
+  "away_team": "Fulham",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Tottenham Hotspur",
+        "price": 2.11,
+        "point": -0.75
+       },
+       {
+        "name": "Fulham",
+        "price": 1.769,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.0,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.84,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640919576",
+  "commence_time": "2026-12-02T20:15:00Z",
+  "home_team": "Bournemouth",
+  "away_team": "Brighton and Hove Albion",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Bournemouth",
+        "price": 2.05,
+        "point": -0.25
+       },
+       {
+        "name": "Brighton and Hove Albion",
+        "price": 1.82,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.885,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.952,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640911844",
+  "commence_time": "2026-12-02T19:30:00Z",
+  "home_team": "Hull City",
+  "away_team": "Nottingham Forest",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Hull City",
+        "price": 1.971,
+        "point": 0.5
+       },
+       {
+        "name": "Nottingham Forest",
+        "price": 1.877,
+        "point": -0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.935,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.901,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640213880",
+  "commence_time": "2026-11-29T16:30:00Z",
+  "home_team": "Arsenal",
+  "away_team": "Manchester City",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Arsenal",
+        "price": 2.13,
+        "point": -0.5
+       },
+       {
+        "name": "Manchester City",
+        "price": 1.82,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.826,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.1,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640919579",
+  "commence_time": "2026-12-02T19:30:00Z",
+  "home_team": "Manchester City",
+  "away_team": "Leeds United",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Manchester City",
+        "price": 1.833,
+        "point": -0.75
+       },
+       {
+        "name": "Leeds United",
+        "price": 2.03,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.98,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.855,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640919574",
+  "commence_time": "2026-12-02T19:30:00Z",
+  "home_team": "Chelsea",
+  "away_team": "Crystal Palace",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Chelsea",
+        "price": 1.82,
+        "point": -0.75
+       },
+       {
+        "name": "Crystal Palace",
+        "price": 2.04,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.07,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.781,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640912244",
+  "commence_time": "2026-12-02T20:15:00Z",
+  "home_team": "Aston Villa",
+  "away_team": "Everton",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Aston Villa",
+        "price": 1.971,
+        "point": -0.5
+       },
+       {
+        "name": "Everton",
+        "price": 1.885,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.917,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.917,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640911855",
+  "commence_time": "2026-12-02T20:15:00Z",
+  "home_team": "Newcastle United",
+  "away_team": "Manchester United",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T15:30:52Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Newcastle United",
+        "price": 2.05,
+        "point": -0.25
+       },
+       {
+        "name": "Manchester United",
+        "price": 1.82,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T15:30:52Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.952,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.877,
+        "point": 3.25
        }
       ]
      }
@@ -93,7 +573,8 @@
      }
     ]
    }
-  ]
+  ],
+  "giu_gia_truoc": true
  },
  {
   "id": "1640213879",
@@ -141,343 +622,8 @@
      }
     ]
    }
-  ]
- },
- {
-  "id": "1640911855",
-  "commence_time": "2026-12-02T20:15:00Z",
-  "home_team": "Newcastle United",
-  "away_team": "Manchester United",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Newcastle United",
-        "price": 2.05,
-        "point": -0.25
-       },
-       {
-        "name": "Manchester United",
-        "price": 1.82,
-        "point": 0.25
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.952,
-        "point": 3.25
-       },
-       {
-        "name": "Under",
-        "price": 1.877,
-        "point": 3.25
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640919577",
-  "commence_time": "2026-12-03T20:00:00Z",
-  "home_team": "Tottenham Hotspur",
-  "away_team": "Fulham",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Tottenham Hotspur",
-        "price": 2.11,
-        "point": -0.75
-       },
-       {
-        "name": "Fulham",
-        "price": 1.769,
-        "point": 0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.0,
-        "point": 2.75
-       },
-       {
-        "name": "Under",
-        "price": 1.84,
-        "point": 2.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640911844",
-  "commence_time": "2026-12-02T19:30:00Z",
-  "home_team": "Hull City",
-  "away_team": "Nottingham Forest",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Hull City",
-        "price": 1.971,
-        "point": 0.5
-       },
-       {
-        "name": "Nottingham Forest",
-        "price": 1.877,
-        "point": -0.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.935,
-        "point": 2.5
-       },
-       {
-        "name": "Under",
-        "price": 1.901,
-        "point": 2.5
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640912243",
-  "commence_time": "2026-12-01T20:00:00Z",
-  "home_team": "Coventry City",
-  "away_team": "Ipswich Town",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Coventry City",
-        "price": 1.98,
-        "point": -0.25
-       },
-       {
-        "name": "Ipswich Town",
-        "price": 1.877,
-        "point": 0.25
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.877,
-        "point": 2.75
-       },
-       {
-        "name": "Under",
-        "price": 1.962,
-        "point": 2.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640919578",
-  "commence_time": "2026-12-02T19:30:00Z",
-  "home_team": "Liverpool",
-  "away_team": "Sunderland",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Liverpool",
-        "price": 1.82,
-        "point": -1.25
-       },
-       {
-        "name": "Sunderland",
-        "price": 2.04,
-        "point": 1.25
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.885,
-        "point": 3.0
-       },
-       {
-        "name": "Under",
-        "price": 1.952,
-        "point": 3.0
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640919574",
-  "commence_time": "2026-12-02T19:30:00Z",
-  "home_team": "Chelsea",
-  "away_team": "Crystal Palace",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Chelsea",
-        "price": 1.82,
-        "point": -0.75
-       },
-       {
-        "name": "Crystal Palace",
-        "price": 2.04,
-        "point": 0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.07,
-        "point": 3.25
-       },
-       {
-        "name": "Under",
-        "price": 1.781,
-        "point": 3.25
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640919579",
-  "commence_time": "2026-12-02T19:30:00Z",
-  "home_team": "Manchester City",
-  "away_team": "Leeds United",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Manchester City",
-        "price": 1.833,
-        "point": -0.75
-       },
-       {
-        "name": "Leeds United",
-        "price": 2.03,
-        "point": 0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.98,
-        "point": 3.0
-       },
-       {
-        "name": "Under",
-        "price": 1.855,
-        "point": 3.0
-       }
-      ]
-     }
-    ]
-   }
-  ]
+  ],
+  "giu_gia_truoc": true
  },
  {
   "id": "1640213881",
@@ -525,151 +671,8 @@
      }
     ]
    }
-  ]
- },
- {
-  "id": "1640912244",
-  "commence_time": "2026-12-02T20:15:00Z",
-  "home_team": "Aston Villa",
-  "away_team": "Everton",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Aston Villa",
-        "price": 1.971,
-        "point": -0.5
-       },
-       {
-        "name": "Everton",
-        "price": 1.885,
-        "point": 0.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.917,
-        "point": 2.75
-       },
-       {
-        "name": "Under",
-        "price": 1.917,
-        "point": 2.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640213880",
-  "commence_time": "2026-11-29T16:30:00Z",
-  "home_team": "Arsenal",
-  "away_team": "Manchester City",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Arsenal",
-        "price": 2.02,
-        "point": -0.5
-       },
-       {
-        "name": "Manchester City",
-        "price": 1.909,
-        "point": 0.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.901,
-        "point": 2.75
-       },
-       {
-        "name": "Under",
-        "price": 2.01,
-        "point": 2.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640919576",
-  "commence_time": "2026-12-02T20:15:00Z",
-  "home_team": "Bournemouth",
-  "away_team": "Brighton and Hove Albion",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T13:06:22Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Bournemouth",
-        "price": 1.82,
-        "point": 0.0
-       },
-       {
-        "name": "Brighton and Hove Albion",
-        "price": 2.04,
-        "point": -0.0
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T13:06:22Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.885,
-        "point": 2.75
-       },
-       {
-        "name": "Under",
-        "price": 1.952,
-        "point": 2.75
-       }
-      ]
-     }
-    ]
-   }
-  ]
+  ],
+  "giu_gia_truoc": true
  },
  {
   "id": "1640217309",
@@ -717,7 +720,8 @@
      }
     ]
    }
-  ]
+  ],
+  "giu_gia_truoc": true
  },
  {
   "id": "1640217306",
