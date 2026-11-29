@@ -1,92 +1,44 @@
 [
  {
-  "id": "1640935589",
-  "commence_time": "2026-11-29T06:00:00Z",
-  "home_team": "Kawasaki Frontale",
-  "away_team": "Gamba Osaka",
+  "id": "1641300495",
+  "commence_time": "2026-12-05T06:00:00Z",
+  "home_team": "V-Varen Nagasaki",
+  "away_team": "Shimizu S-Pulse",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-29T05:06:40Z",
+    "last_update": "2026-11-29T06:06:15Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-29T05:06:40Z",
+      "last_update": "2026-11-29T06:06:15Z",
       "outcomes": [
        {
-        "name": "Kawasaki Frontale",
-        "price": 2.05,
-        "point": -0.5
+        "name": "V-Varen Nagasaki",
+        "price": 1.775,
+        "point": 0.0
        },
        {
-        "name": "Gamba Osaka",
-        "price": 1.862,
-        "point": 0.5
+        "name": "Shimizu S-Pulse",
+        "price": 2.06,
+        "point": -0.0
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-29T05:06:40Z",
+      "last_update": "2026-11-29T06:06:15Z",
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.99,
-        "point": 3.0
-       },
-       {
-        "name": "Under",
-        "price": 1.901,
-        "point": 3.0
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "1640940937",
-  "commence_time": "2026-11-29T07:00:00Z",
-  "home_team": "FC Machida Zelvia",
-  "away_team": "Tokyo Verdy",
-  "nguon": "pinnacle.com (guest arcadia)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "title": "Pinnacle",
-    "last_update": "2026-11-29T05:06:40Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "last_update": "2026-11-29T05:06:40Z",
-      "outcomes": [
-       {
-        "name": "FC Machida Zelvia",
-        "price": 1.87,
-        "point": -0.75
-       },
-       {
-        "name": "Tokyo Verdy",
-        "price": 2.04,
-        "point": 0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "last_update": "2026-11-29T05:06:40Z",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 2.08,
+        "price": 1.787,
         "point": 2.25
        },
        {
         "name": "Under",
-        "price": 1.82,
+        "price": 2.03,
         "point": 2.25
        }
       ]
@@ -105,11 +57,11 @@
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-29T05:06:40Z",
+    "last_update": "2026-11-29T06:06:15Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-29T05:06:40Z",
+      "last_update": "2026-11-29T06:06:15Z",
       "outcomes": [
        {
         "name": "JEF United Chiba",
@@ -125,7 +77,7 @@
      },
      {
       "key": "totals",
-      "last_update": "2026-11-29T05:06:40Z",
+      "last_update": "2026-11-29T06:06:15Z",
       "outcomes": [
        {
         "name": "Over",
@@ -144,45 +96,141 @@
   ]
  },
  {
-  "id": "1640938471",
-  "commence_time": "2026-11-29T06:00:00Z",
-  "home_team": "Nagoya Grampus",
-  "away_team": "Avispa Fukuoka",
+  "id": "1641290997",
+  "commence_time": "2026-12-05T06:00:00Z",
+  "home_team": "Cerezo Osaka",
+  "away_team": "Mito HollyHock",
   "nguon": "pinnacle.com (guest arcadia)",
   "bookmakers": [
    {
     "key": "pinnacle",
     "title": "Pinnacle",
-    "last_update": "2026-11-29T05:06:40Z",
+    "last_update": "2026-11-29T06:06:15Z",
     "markets": [
      {
       "key": "spreads",
-      "last_update": "2026-11-29T05:06:40Z",
+      "last_update": "2026-11-29T06:06:15Z",
       "outcomes": [
        {
-        "name": "Nagoya Grampus",
-        "price": 1.943,
+        "name": "Cerezo Osaka",
+        "price": 1.82,
         "point": -0.5
        },
        {
-        "name": "Avispa Fukuoka",
-        "price": 1.962,
+        "name": "Mito HollyHock",
+        "price": 2.01,
         "point": 0.5
        }
       ]
      },
      {
       "key": "totals",
-      "last_update": "2026-11-29T05:06:40Z",
+      "last_update": "2026-11-29T06:06:15Z",
       "outcomes": [
        {
         "name": "Over",
         "price": 1.917,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.885,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1641388137",
+  "commence_time": "2026-12-06T05:00:00Z",
+  "home_team": "Sanfrecce Hiroshima",
+  "away_team": "Vissel Kobe",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T06:06:15Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T06:06:15Z",
+      "outcomes": [
+       {
+        "name": "Sanfrecce Hiroshima",
+        "price": 1.971,
+        "point": -0.75
+       },
+       {
+        "name": "Vissel Kobe",
+        "price": 1.847,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T06:06:15Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.8,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.01,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1640940937",
+  "commence_time": "2026-11-29T07:00:00Z",
+  "home_team": "FC Machida Zelvia",
+  "away_team": "Tokyo Verdy",
+  "nguon": "pinnacle.com (guest arcadia)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2026-11-29T06:06:15Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "last_update": "2026-11-29T06:06:15Z",
+      "outcomes": [
+       {
+        "name": "FC Machida Zelvia",
+        "price": 1.893,
+        "point": -0.75
+       },
+       {
+        "name": "Tokyo Verdy",
+        "price": 2.01,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2026-11-29T06:06:15Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.06,
         "point": 2.25
        },
        {
         "name": "Under",
-        "price": 1.971,
+        "price": 1.84,
         "point": 2.25
        }
       ]
