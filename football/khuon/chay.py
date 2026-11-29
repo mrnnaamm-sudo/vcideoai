@@ -140,3 +140,11 @@ for w in WARN: print('⚠',w)
 for b in BETS:
     if b['t'] in('A','B') or b.get('top') or b.get('pri'):
         print(b['tab'],b['row'],b['time'],b['lab'][:40],b['mk'],b['s']['odds'],b['t'],b.get('pri') or '',b.get('top') or '')
+# BẮT BUỘC (người dùng 29/11): khối phong độ 10 trận + trọng tài cho MỌI tab của ngày – tự sinh, không để trống
+if not a.tran:
+    import subprocess
+    for _ma in a.giai.split(','):
+        _out=f'results/phong_do_{_ma}_{DK}.json'
+        r=subprocess.run([sys.executable,'-B','khuon/phong_do.py',_ma,NGAY,_out],capture_output=True,text=True)
+        print(f'[phong độ] {_ma}: '+(r.stdout.strip().splitlines() or ['?'])[-1] if r.returncode==0 else f'⚠ DỪNG – phong độ {_ma} lỗi: {r.stderr[-300:]}')
+    print('➜ CHƯA XONG: ghi khối phong độ (BP2300+) + trọng tài (BP2520+) mỗi tab rồi chạy  python3 -B khuon/kiem_du.py --ngay',NGAY,'--giai',a.giai)

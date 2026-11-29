@@ -50,7 +50,7 @@ def ban_ghi(mid,tid,tour_name):
 def mau10(tid,kick):
     """Mục 1: 10 trận gần nhất trước giờ đá, chỉ VĐQG + C1/EL (+ACL). Mục 2: trận thiếu số liệu góc/thẻ không tính vào 10, lùi thêm."""
     fx=FM.doi(tid)['fixtures']['allFixtures']['fixtures']
-    fin=[f for f in fx if f['status'].get('finished') and not f['status'].get('cancelled') and f['status']['utcTime']<kick and ten_mau(f['tournament'])]
+    fin=[f for f in fx if f['status'].get('finished') and not f['status'].get('cancelled') and f['status']['utcTime'][:19]<kick[:19] and ten_mau(f['tournament'])]
     fin.sort(key=lambda f:f['status']['utcTime'],reverse=True)
     R=[]; files=[]
     for f in fin:
@@ -63,7 +63,7 @@ def mau10(tid,kick):
 def lich(fx,kick,team_name,elo_of):
     """Mục 23 (y hệt bộ chạy 28/11): mệt / nguy cơ xoay tua (trận kế tiếp ≤ 4 ngày là C1/EL/ACL, gặp đội Elo ≥ 1800 hoặc derby)."""
     fx=[x for x in fx if ten_mau(x['tournament'])]
-    prev=[x for x in fx if x['status'].get('finished') and x['status']['utcTime']<kick]
+    prev=[x for x in fx if x['status'].get('finished') and x['status']['utcTime'][:19]<kick[:19]]
     nxt=[x for x in fx if x['status']['utcTime']>kick and not x['status'].get('cancelled')]
     p=prev[-1] if prev else None; n=nxt[0] if nxt else None
     k=dt.datetime.fromisoformat(kick.replace('Z','+00:00')); f=lambda x:dt.datetime.fromisoformat(x['status']['utcTime'].replace('Z','+00:00'))

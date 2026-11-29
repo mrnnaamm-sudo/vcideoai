@@ -1,5 +1,6 @@
 """KHỐI PHONG ĐỘ 10 TRẬN (cột BP:CS của tab, công thức L5 lọc theo $B$1) – cùng định dạng j1/form.py.
-python3 -B khuon/phong_do.py <mã giải> <YYYY-MM-DD> <tệp ra>
+python3 -B khuon/phong_do.py <mã giải> <YYYY-MM-DD> <tệp ra> [<dòng bắt đầu>]
+Có <dòng bắt đầu> (dòng trống đầu tiên sau khối đã có ở cột BP) → thêm results/ke_hoach_phong_do_<mã>_<dd-mm>.json (vùng BP:CO cần ghi).
 Mỗi đội: 10 dòng trận mẫu (mục 1–2, như bộ máy dùng) + 1 dòng 'TB 10 trận'."""
 import json,sys,os,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,7 +15,7 @@ def ht_of(c,home):
         gl=[e for e in ev if e.get('type')=='Goal' and ((e.get('time') or 0)<=45 or str(e.get('timeStr','')).startswith('45+'))]
         hh=sum(1 for e in gl if e.get('isHome')); aa=len(gl)-hh; return (hh,aa) if home else (aa,hh)
     except Exception: return None
-def main(ma,ngay,out):
+def main(ma,ngay,out,dong=None):
     d0=dt.date.fromisoformat(ngay); SER=(d0-dt.date(1899,12,30)).days
     F=[]
     for m in nap.nap_ngay(ma,ngay):
@@ -39,4 +40,15 @@ def main(ma,ngay,out):
             gf=sum(q['gf'] for q in R)/len(R); ga=sum(q['ga'] for q in R)/len(R)
             F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',f"{gf:.1f}–{ga:.1f}".replace('.',','),*[avg(k) for k in range(9,21)],'','','','','FotMob']]
     json.dump(F,open(out,'w'),ensure_ascii=False); print(len(F),'dòng →',out)
+    TT=[]
+    for m in nap.nap_ngay(ma,ngay):
+        r=m['ref'] or {}; nm=r.get('name') or ''
+        TT.append([SER,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố','FotMob 12 tháng' if nm else 'FotMob chưa có',r.get('rm') or '',n(round(r['ryc'],2)) if r.get('ryc') else '',n(round(r['ravg'],2)) if r.get('ravg') else '','','',
+                   ('CAO' if r.get('ryc') and r.get('ravg') and r['ryc']>=r['ravg']*1.1 else 'THẤP' if r.get('ryc') and r.get('ravg') and r['ryc']<=r['ravg']*0.9 else 'TRUNG BÌNH') if r.get('ryc') else 'CHƯA CÓ',
+                   'Theo mục 5 (trọng tài) trong bộ máy' if r.get('ryc') else 'Chưa xét phần trọng tài của mục 5 → kèo thẻ tối đa C cho tới khi có trọng tài.'])
+    json.dump(TT,open(out.replace('.json','_trong_tai.json'),'w'),ensure_ascii=False)
+    if dong:
+        from khuon.giai import GIAI
+        tab=GIAI[ma]['tab']; d=int(dong); kh=f"results/ke_hoach_phong_do_{ma}_{d0.strftime('%d-%m')}.json"
+        json.dump([dict(range=f"'{tab}'!BP{d}:CO{d+len(F)-1}",values=F)],open(kh,'w'),ensure_ascii=False); print('kế hoạch ghi',f"'{tab}'!BP{d}:CO{d+len(F)-1}",'→',kh)
 if __name__=='__main__': main(*sys.argv[1:])
