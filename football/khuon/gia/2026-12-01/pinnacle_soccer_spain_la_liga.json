@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1640270750",
+    "commence_time": "2026-11-30T20:00:00Z",
+    "home_team": "Espanyol",
+    "away_team": "Getafe",
+    "nguon": "pinnacle.com",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2026-11-30T16:16:00Z",
+        "markets": [
+          {
+            "key": "spreads",
+            "last_update": "2026-11-30T16:16:00Z",
+            "outcomes": [
+              {
+                "name": "Espanyol",
+                "point": -0.25,
+                "price": 1.794
+              },
+              {
+                "name": "Getafe",
+                "point": 0.25,
+                "price": 2.17
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-30T16:16:00Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 2.1
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 1.826
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
