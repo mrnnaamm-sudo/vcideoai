@@ -11,7 +11,7 @@ Codex đọc ghi chú A1 + siêu dữ liệu `quy_chuan_a1` của 6 tab giải (
 
 ## 2. Chốt trước trận (20 phút trước giờ đá – người dùng 01/12; không hẹn trước 1 tiếng) – mọi trận của khung
 - Chưa có results/engine_<dd-mm>.json (chưa phân tích ban đầu) → không làm gì, báo 1 dòng.
-- Codex: `A1_META=<a1_meta> python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran <MÃ:đội,...> --so-do <so_do> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` (giá mới Pinnacle + nguồn dự phòng; ghi nguồn + thời điểm). Kiểm đội hình: BK có 'đội hình CHÍNH THỨC'? Chưa có (hiếm, vì đã sát giờ) → ghi trạng thái "chờ đội hình chính thức" trong báo cáo, giữ kết quả với đội hình dự kiến.
+- Codex: `A1_META=<a1_meta> python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran <MÃ:đội,...> --so-do <so_do> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` (giá mới Pinnacle + nguồn dự phòng; ghi nguồn + thời điểm). Kiểm đội hình như bình thường (người dùng 01/12): có đội hình CHÍNH THỨC (BK ghi "đội hình CHÍNH THỨC") → so với đội hình mô phỏng/dự kiến đã dùng ở lần phân tích trước (cầu thủ vào/ra, số trùng /11, chỉ số tấn công/phòng ngự so mẫu, cờ mục 27) và nêu rõ thay đổi trong báo cáo; chưa có (hiếm vì đã sát giờ) → ghi "chờ đội hình chính thức", giữ kết quả với đội hình dự kiến.
 - Codex đọc các vùng hiện có trên Sheet, so với results/chot_*.json, bỏ ô trùng (null) → kế hoạch ghi cuối. Claude ghi đúng các vùng đó.
 - Codex đọc ngược AW150:AW249 các tab liên quan → `khuon/doc_sheet.py aw` → `rules/audit.py` (0 lỗi) + `rules/kiem_lech_tt.py` (ĐÚNG). Claude commit/push engine_/sheet_engine_/khuon/gia, xóa chot_*.json.
 - Báo: kèo B/A, TOP từng khung, Ưu tiên, thay đổi so với lần trước, trận chờ đội hình.
