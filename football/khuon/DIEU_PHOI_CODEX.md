@@ -9,9 +9,9 @@ Claude = điều phối (chuyển dữ liệu, GHI Google Sheets các vùng Code
 ## 1. Kiểm A1 = bộ máy (đầu mọi lượt)
 Codex đọc ghi chú A1 + siêu dữ liệu `quy_chuan_a1` của 6 tab giải (Champions League, Europa League, Ngoại hạng Anh, La Liga, Bundesliga, J1 League) – nếu connector không đọc được ghi chú thì Claude đọc (get_spreadsheet, kết quả lớn tự lưu tệp) và đưa tệp tạm ngoài repo. Codex so toàn văn từng byte với football/rules/quy_chuan.md + `cd football && python3 -B rules/a1_sync.py <a1_meta>` + `python3 -B rules/kiem_thu.py`. Lệch/thiếu → DỪNG, báo tab/mục/tệp.
 
-## 2. Chốt trước trận (60 phút trước khung giờ) – mọi trận của khung
+## 2. Chốt trước trận (20 phút trước giờ đá – người dùng 01/12; không hẹn trước 1 tiếng) – mọi trận của khung
 - Chưa có results/engine_<dd-mm>.json (chưa phân tích ban đầu) → không làm gì, báo 1 dòng.
-- Codex: `A1_META=<a1_meta> python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran <MÃ:đội,...> --so-do <so_do> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` (giá mới Pinnacle + nguồn dự phòng; ghi nguồn + thời điểm). Kiểm đội hình: BK có 'đội hình CHÍNH THỨC'? Chưa → ghi trạng thái 'chờ đội hình chính thức' trong báo cáo và Claude đặt 1 lần kiểm lại (send_later) ~20 phút trước giờ đá chỉ cho các trận đó.
+- Codex: `A1_META=<a1_meta> python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran <MÃ:đội,...> --so-do <so_do> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` (giá mới Pinnacle + nguồn dự phòng; ghi nguồn + thời điểm). Kiểm đội hình: BK có 'đội hình CHÍNH THỨC'? Chưa có (hiếm, vì đã sát giờ) → ghi trạng thái "chờ đội hình chính thức" trong báo cáo, giữ kết quả với đội hình dự kiến.
 - Codex đọc các vùng hiện có trên Sheet, so với results/chot_*.json, bỏ ô trùng (null) → kế hoạch ghi cuối. Claude ghi đúng các vùng đó.
 - Codex đọc ngược AW150:AW249 các tab liên quan → `khuon/doc_sheet.py aw` → `rules/audit.py` (0 lỗi) + `rules/kiem_lech_tt.py` (ĐÚNG). Claude commit/push engine_/sheet_engine_/khuon/gia, xóa chot_*.json.
 - Báo: kèo B/A, TOP từng khung, Ưu tiên, thay đổi so với lần trước, trận chờ đội hình.
