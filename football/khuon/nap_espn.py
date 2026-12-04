@@ -9,14 +9,17 @@ from functools import lru_cache
 from pathlib import Path
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon import espn as E
+from khuon import fotmob as FM
 from khuon.giai import GIAI
-from khuon.nap import vn,norm,is_derby,xgsum,elo_club
+from khuon.nap import vn,norm,is_derby,xgsum,elo_club,doi_dau as doi_dau_fotmob
 NGUON='ESPN'
 MAU={'jpn.1':'J1 League','eng.1':'English Premier League','esp.1':'Spanish LALIGA','ger.1':'German Bundesliga','ita.1':'Italian Serie A','fra.1':'French Ligue 1',
      'uefa.champions':'UEFA Champions League','uefa.europa':'UEFA Europa League','afc.champions':'ACL','afc.cup':'ACL','afc.championstwo':'ACL'}
 CUP=('UEFA Champions League','UEFA Europa League','ACL')
 CUP_SLUGS={slug for slug,nm in MAU.items() if nm in CUP}
 NGUON_H1='góc H1: FotMob (Sheet phong độ 28–29/11)'
+NGUON_H1_WEB='góc H1: FotMob (trang trận)'
+NGUON_FT_WEB='góc FT: FotMob (trang trận)'
 
 def khoa_h1(doi,ngay,doi_thu):
     ngay=dt.datetime.strptime(ngay,'%d/%m/%Y').date()
@@ -24,14 +27,14 @@ def khoa_h1(doi,ngay,doi_thu):
 
 @lru_cache(maxsize=1)
 def doc_goc_h1_bo_sung():
-    """[Nhà, ngày, khách, tổng góc H1, góc FT nhà, góc FT khách] theo tên ESPN."""
+    """[Nhà, ngày, khách, góc H1, góc FT nhà, góc FT khách, mã trang FotMob (nếu đã kiểm trực tiếp)]."""
     p=Path(__file__).with_name('gia')/'goc_h1_bo_sung.json'
     out={}
     if p.exists():
-        for nha,ngay,khach,h1,cf,ca in json.loads(p.read_text(encoding='utf-8')):
+        for nha,ngay,khach,h1,cf,ca,*trang in json.loads(p.read_text(encoding='utf-8')):
             for a,b,goc in ((nha,khach,(cf,ca)),(khach,nha,(ca,cf))):
                 k=khoa_h1(a,ngay,b)
-                v=(h1,*goc)
+                v=(h1,*goc,*trang)
                 if k in out and out[k]!=v:
                     raise ValueError(f'Góc H1 bổ sung mâu thuẫn: {a}, {ngay}, {b}')
                 out[k]=v
@@ -42,11 +45,18 @@ def ghep_goc_h1(doi,R,H1,bo_sung):
     mau={q['mid']:q for q in H1}
     da_ghep=False
     for q in R:
+        v=bo_sung.get(khoa_h1(doi,q['date'],q['opp']))
+        if v and len(v)==4:
+            h1,cf,ca,_=v
+            if 0<=h1<=cf+ca:
+                if (cf,ca)!=(q['cf'],q['ca']):
+                    q.update(cf=cf,ca=ca,cor=cf+ca,nguon_ft=NGUON_FT_WEB)
+                q.update(h1=h1,nguon_h1=NGUON_H1_WEB)
+                da_ghep=True
         if q['h1'] is not None:
             mau[q['mid']]=q
             continue
-        v=bo_sung.get(khoa_h1(doi,q['date'],q['opp']))
-        if v is None:
+        if v is None or len(v)!=3:
             continue
         h1,cf,ca=v
         if (cf,ca,cf+ca)!=(q['cf'],q['ca'],q['cor']) or not 0<=h1<=cf+ca:
@@ -169,6 +179,27 @@ def doi_dau(th,ta,kick):
         if None not in t['vang']: q['cards']=int(t['vang'][0]+t['vang'][1]+2*((t['do'][0] or 0)+(t['do'][1] or 0)))
     return out
 
+def doi_dau_j1(hn,an,kick):
+    """Mục 31 trên trang trận FotMob khi đường API chính trả lỗi."""
+    def ten(nm):
+        nm=norm(nm).replace('.', '').removesuffix(' fc')
+        nm={'tokyo verdy 1969':'tokyo verdy', 'jef united ichihara-chiba':'jef united chiba'}.get(nm,nm)
+        return ''.join(c for c in nm if c.isalnum())
+    try:
+        fixtures=FM.trang_cong_khai('/leagues/223/matches/j-league')['fixtures']['allMatches']
+        matches=[m for m in fixtures if m['status']['utcTime'][:10]==kick[:10]
+                 and (ten(m['home']['name']),ten(m['away']['name']))==(ten(hn),ten(an))]
+        if len(matches)!=1:
+            return None
+        m=matches[0]
+        d=FM.tran_cong_khai(m['id'],False)
+        if (d.get('content') or {}).get('h2h') is not None:
+            th,ta=m['home']['id'],m['away']['id']
+            return doi_dau_fotmob(d,kick,th,ta,tai_tran=FM.tran_cong_khai),th,ta
+    except (RuntimeError,KeyError):
+        pass
+    return None
+
 def nap_ngay(ma,ngay,chi_tran=None):
     """ngay: 'YYYY-MM-DD' theo GIỜ VIỆT NAM (quét 2 ngày scoreboard ESPN quanh ngày đó)."""
     cf=GIAI[ma]; slug=E.SLUG[ma]; d0=dt.date.fromisoformat(ngay); M={}
@@ -188,10 +219,14 @@ def nap_ngay(ma,ngay,chi_tran=None):
             A1=ghep_goc_h1(an,A,A1,bo_sung)
         if cf['elo']=='bxh': eh=elo_bxh(slug,th); ea=elo_bxh(slug,ta)
         else: raise SystemExit('DỪNG – nạp ESPN hiện chỉ hỗ trợ giải Elo theo BXH (J1); giải ClubElo cần khớp tên ClubElo')
+        h2h_web=doi_dau_j1(hn,an,kick) if ma=='J1' else None
+        h2h,h2h_th,h2h_ta=h2h_web if h2h_web is not None else (doi_dau(th,ta,kick),th,ta)
         out.append(dict(giai=ma,mid=str(e['id']),kick=kick,gio=vn(kick).strftime('%H:%M'),ngay=vn(kick).strftime('%d/%m/%Y'),nguon=NGUON,
             hn=hn,an=an,th=th,ta=ta,lab=f"{hn} (Nhà) – {an} (Khách)",H=H,A=A,mau_h1=(H1,A1),elo=(eh,ea),xg=(xgsum(H),xgsum(A)),
             ref=None,lineup=(None,None),lineup_raw=(None,None),cs=dict(fl=[],txt='Lối đá (mục 28): thiếu số liệu – nguồn ESPN không có hồ sơ lối đá',m={}),
-            sched=(lich(th,kick,hn,slug,cf['elo']),lich(ta,kick,an,slug,cf['elo'])),derby=is_derby(hn,an),h2h=doi_dau(th,ta,kick)))
+            sched=(lich(th,kick,hn,slug,cf['elo']),lich(ta,kick,an,slug,cf['elo'])),derby=is_derby(hn,an),
+            h2h=h2h,h2h_th=h2h_th,h2h_ta=h2h_ta,
+            h2h_nguon='FotMob (đối đầu H2H, trang trận)' if h2h_web is not None else 'ESPN (đối đầu H2H, ngoại lệ mục 31a)'))
     return out
 if __name__=='__main__':
     for r in nap_ngay(sys.argv[1],sys.argv[2],sys.argv[3] if len(sys.argv)>3 else None):

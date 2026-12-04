@@ -102,7 +102,7 @@ def loi_da(files_h,files_a,th,ta,hn,an):
     if not RH or not RA: return dict(fl=[],txt='Lối đá: thiếu số liệu',m={})
     PH,PA=profile_venue(RH,True),profile_venue(RA,False); m=matchup(PH,PA); F=flags(PH,PA,m,hn,an)
     return dict(fl=F,txt=summary(hn,an,PH,PA,m),m=m)
-def doi_dau(md,kick,th,ta,chi_tiet=True):
+def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None):
     """Mục 31: lịch sử đối đầu từ phần H2H trang trận FotMob (content.h2h.matches). chi_tiet=True: mở trang từng trận (bộ nhớ đệm) để lấy H1, góc, thẻ;
     không mở được → chỉ có tỷ số FT (góc/thẻ ghi 'chưa có số liệu từng trận')."""
     from rules import h2h as H2H
@@ -122,7 +122,7 @@ def doi_dau(md,kick,th,ta,chi_tiet=True):
         for q in ds:
             if not q['fid'] or q.get('cu'): continue
             try:
-                d=FM.tran(q['fid'],True); c=d['content']; S=stats_of(c); S1=stats_of(c,'FirstHalf'); n=lambda v:int(_num(v) or 0)
+                d=(tai_tran or FM.tran)(q['fid'],True); c=d['content']; S=stats_of(c); S1=stats_of(c,'FirstHalf'); n=lambda v:int(_num(v) or 0)
                 ev=c['matchFacts']['events']['events']; h1=[0,0]
                 for e in ev:
                     if e.get('type')=='Goal' and (e.get('time') or 99)<=45: h1[0 if e.get('isHome') else 1]+=1
@@ -130,7 +130,8 @@ def doi_dau(md,kick,th,ta,chi_tiet=True):
                 if cor: q['cor']=(n(cor[0]),n(cor[1]))
                 if c1: q['cor_h1']=n(c1[0])+n(c1[1])
                 if yc: q['cards']=n(yc[0])+n(yc[1])+2*(n(rc[0])+n(rc[1]))
-            except RuntimeError: raise
+            except RuntimeError:
+                if tai_tran is None: raise
             except (KeyError,ValueError,TypeError): pass
     return ds
 def xgsum(R):

@@ -1,5 +1,7 @@
 """Tải FotMob có bộ nhớ đệm (football/data/fm). Trận đã kết thúc giữ cố định; trận sắp đá và trang đội/giải tải lại khi quá hạn."""
-import json,os,time,subprocess
+import json,os,re,time,subprocess
+from functools import lru_cache
+from urllib.request import urlopen
 D=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data','fm'); os.makedirs(D,exist_ok=True)
 def _get(url,path,max_age):
     if os.path.exists(path) and (max_age is None or time.time()-os.path.getmtime(path)<max_age):
@@ -21,3 +23,24 @@ def tran(mid,da_xong=True,max_age=1800):
         os.remove(p); d=_get(u,p,0)
     return d
 def duong_dan_tran(mid): return f'{D}/m_{mid}.json'
+
+@lru_cache(maxsize=128)
+def trang_cong_khai(path):
+    """Dữ liệu nhúng trong trang công khai, dùng khi API không truy cập được."""
+    try:
+        with urlopen('https://www.fotmob.com'+path,timeout=12) as page:
+            html=page.read().decode()
+        data=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
+        if data:
+            return json.loads(data[1])['props']['pageProps']
+    except (OSError,ValueError,KeyError) as ex:
+        raise RuntimeError(f'FotMob trang công khai lỗi {path}: {ex}') from ex
+    raise RuntimeError(f'FotMob trang công khai thiếu dữ liệu {path}')
+
+def tran_cong_khai(mid,da_xong=True):
+    d=trang_cong_khai(f'/match/{mid}')
+    if str((d.get('general') or {}).get('matchId'))!=str(mid):
+        raise RuntimeError(f'FotMob trang công khai trả sai trận {mid}')
+    if da_xong and not (d.get('header') or {}).get('status',{}).get('finished'):
+        raise RuntimeError(f'FotMob trang công khai chưa có kết quả trận {mid}')
+    return d
