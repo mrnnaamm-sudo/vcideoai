@@ -6,18 +6,23 @@ Không có: tên trọng tài (ESPN không trả) → ghi 'Chưa công bố' the
 Ngày của scoreboard theo giờ Mỹ (ET): trận 00:45 giờ VN ngày D nằm ở dates=D−1.
 CLI: python3 -B khuon/espn.py <PL|LL|BL|J1|CL|EL> <YYYYMMDD>   → in thống kê mọi trận ngày đó."""
 import json,os,re,subprocess,sys,time
-D=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data','espn'); os.makedirs(D,exist_ok=True)
+from tempfile import NamedTemporaryFile
+D=os.environ.get('KHUON_ESPN_CACHE') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data','espn'); os.makedirs(D,exist_ok=True)
 SLUG={'PL':'eng.1','LL':'esp.1','BL':'ger.1','J1':'jpn.1','CL':'uefa.champions','EL':'uefa.europa'}
 B='https://site.api.espn.com/apis/site/v2/sports/soccer'
 def _get(url,path,max_age):
     if os.path.exists(path) and (max_age is None or time.time()-os.path.getmtime(path)<max_age):
         try: return json.load(open(path))
         except Exception: pass
-    for i in range(3):
-        r=subprocess.run(['curl','-s','-m','40',url,'-o',path+'.tmp','-w','%{http_code}'],capture_output=True,text=True)
+    with NamedTemporaryFile(dir=D) as tmp:
+        r=subprocess.run(['curl','-sS','-m','15',url,'-o',tmp.name,'-w','%{http_code}'],
+                         capture_output=True,text=True)
         if r.stdout.strip()=='200':
-            os.replace(path+'.tmp',path); return json.load(open(path))
-        time.sleep(2*(i+1))
+            data=json.load(tmp)
+            with NamedTemporaryFile(dir=D,mode='w',delete=False) as cache:
+                json.dump(data,cache)
+            os.replace(cache.name,path)
+            return data
     raise RuntimeError(f'ESPN lỗi {url} (mã {r.stdout})')
 def lich_ngay(giai,ymd,max_age=1800):
     s=SLUG.get(giai,giai); return _get(f'{B}/{s}/scoreboard?dates={ymd}',f'{D}/sb_{s}_{ymd}.json',max_age).get('events',[])
@@ -48,7 +53,7 @@ def thong_ke(d):
     nha=next(c for c in cs if c.get('homeAway')=='home'); khach=next(c for c in cs if c.get('homeAway')=='away')
     def ls(c,i):
         l=c.get('linescores') or []; return int(l[i]['displayValue']) if len(l)>i else None
-    st={t['team']['displayName']:{x['name']:x['displayValue'] for x in t.get('statistics',[])} for t in d['boxscore'].get('teams',[])}
+    st={t['team']['displayName']:{x['name']:x['displayValue'] for x in t.get('statistics',[])} for t in (d.get('boxscore') or {}).get('teams',[])}
     def so(ten,k):
         v=st.get(ten,{}).get(k); return float(v) if v not in (None,'') else None
     tn,tk=nha['team']['displayName'],khach['team']['displayName']

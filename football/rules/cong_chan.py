@@ -237,6 +237,9 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
         sim, cells = _mo_phong(before,plan,ngay,payload)
         errors.extend(audit._kiem(payload,sim['keo'],ngay=ngay))
         if ngay>=dt.date(2026,12,4):
+            if ket_qua is None and ke_hoach_o(plan):
+                errors.extend(f"{b['tab']} dòng {b['row']}: mục 0(l) thiếu hồ sơ chuỗi nguồn"
+                              for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
             errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))
         if ket_qua is not None:

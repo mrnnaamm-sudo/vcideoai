@@ -1,0 +1,978 @@
+{
+  "kiem_luc_utc": "2026-12-04T07:58:18+00:00",
+  "http": "0 là chưa nhận HTTP của máy chủ đích; proxy_http là mã CONNECT.",
+  "allowed_domains_can_mo": [
+    "api.clubelo.com",
+    "api.the-odds-api.com",
+    "dailyil.com",
+    "en.as.com",
+    "fbref.com",
+    "footballpro24.com",
+    "footystats.org",
+    "jefunited.co.jp",
+    "jleaguescout.soraretactics.com",
+    "pitchlabstats.com",
+    "predictstats.com",
+    "refstats.football",
+    "samsports.io",
+    "understat.com",
+    "worldreferee.com",
+    "www.antlers.co.jp",
+    "www.bbc.com",
+    "www.brightonandhovealbion.com",
+    "www.bundesliga.com",
+    "www.flashscore.com",
+    "www.footballchannel.jp",
+    "www.jleague.co",
+    "www.jleague.jp",
+    "www.kicker.de",
+    "www.laliga.com",
+    "www.marca.com",
+    "www.nikkansports.com",
+    "www.physioroom.com",
+    "www.pinnacle.com",
+    "www.premierleague.com",
+    "www.skysports.com",
+    "www.soccerstats.com",
+    "www.soccerway.com",
+    "www.sofascore.com",
+    "www.sponichi.co.jp",
+    "www.sportsmole.co.uk",
+    "www.transfermarkt.com",
+    "www.uefa.com",
+    "www.world-soccer-portal.com"
+  ],
+  "nguon": [
+    {
+      "ten": "FotMob API",
+      "url": "https://www.fotmob.com/api/data/matchDetails?matchId=5803687",
+      "http": 401,
+      "proxy_http": 200,
+      "doi_chieu": "Endpoint trả lỗi, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.fotmob.com",
+      "khop": false
+    },
+    {
+      "ten": "FotMob PL",
+      "url": "https://www.fotmob.com/match/5795554",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-12-06T16:30:00.000Z trùng hai đội, sân và giờ UTC; snapshot trước trận.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch",
+        "định danh",
+        "H2H theo summary"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:35+00:00"
+    },
+    {
+      "ten": "FotMob J1",
+      "url": "https://www.fotmob.com/match/5803687",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "JEF United Chiba – Kashima Antlers, 2026-12-05T04:00:00.000Z; trùng lịch FM và Arcadia J1 matchup 1641284251. ESPN ngày 05/12 ET thiếu trận này; chỉ có XI trận trước.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "định danh",
+        "lịch",
+        "trạng thái XI"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:35+00:00"
+    },
+    {
+      "ten": "FotMob BXH J1",
+      "url": "https://www.fotmob.com/leagues/223/overview/j-league",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "FC Tokyo hạng 1, 38 điểm/17 trận ở cả hai nguồn.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "BXH"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:35+00:00"
+    },
+    {
+      "ten": "ESPN PL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-12-06T16:30:00.000Z trùng hai đội, sân và giờ UTC; snapshot trước trận.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch",
+        "định danh",
+        "H2H theo summary"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:45:35+00:00"
+    },
+    {
+      "ten": "ESPN J1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/scoreboard?dates=20261205",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tokyo Verdy – Kyoto Sanga FC, 2026-12-05T05:00:00.000Z trùng hai đội, sân và giờ UTC; snapshot trước trận.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch",
+        "định danh",
+        "H2H theo summary"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:45:35+00:00"
+    },
+    {
+      "ten": "Transfermarkt",
+      "url": "https://www.transfermarkt.com/premier-league/sperrenausfaelle/wettbewerb/GB1",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.transfermarkt.com",
+      "khop": false
+    },
+    {
+      "ten": "Worldfootball",
+      "url": "https://www.worldfootball.net/schedule/eng-premier-league-2026-2027-spieltag/15/",
+      "http": 403,
+      "proxy_http": 200,
+      "doi_chieu": "Endpoint trả lỗi, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.worldfootball.net",
+      "khop": false
+    },
+    {
+      "ten": "Flashscore",
+      "url": "https://www.flashscore.com/football/japan/j1-league/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.flashscore.com",
+      "khop": false
+    },
+    {
+      "ten": "Soccerway",
+      "url": "https://www.soccerway.com/japan/j1-league/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.soccerway.com",
+      "khop": false
+    },
+    {
+      "ten": "Sofascore",
+      "url": "https://www.sofascore.com/tournament/football/japan/j1-league/196",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.sofascore.com",
+      "khop": false
+    },
+    {
+      "ten": "FBref",
+      "url": "https://fbref.com/en/comps/9/schedule/Premier-League-Scores-and-Fixtures",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "fbref.com",
+      "khop": false
+    },
+    {
+      "ten": "Understat",
+      "url": "https://understat.com/league/EPL/2026",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "understat.com",
+      "khop": false
+    },
+    {
+      "ten": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-202627-premier-league-season",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.premierleague.com",
+      "khop": false
+    },
+    {
+      "ten": "LaLiga",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.laliga.com",
+      "khop": false
+    },
+    {
+      "ten": "Bundesliga",
+      "url": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.bundesliga.com",
+      "khop": false
+    },
+    {
+      "ten": "UEFA CL",
+      "url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.uefa.com",
+      "khop": false
+    },
+    {
+      "ten": "UEFA EL",
+      "url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.uefa.com",
+      "khop": false
+    },
+    {
+      "ten": "J.League JP",
+      "url": "https://www.jleague.jp/en/news/article/35525/?navicode=j1",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.jleague.jp",
+      "khop": false
+    },
+    {
+      "ten": "J.League kỷ luật",
+      "url": "https://www.jleague.jp/en/news/article/35529/?navicode=j1",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.jleague.jp",
+      "khop": false
+    },
+    {
+      "ten": "J.League CO",
+      "url": "https://www.jleague.co/fixtures/j1/20261205/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.jleague.co",
+      "khop": false
+    },
+    {
+      "ten": "CLB JEF",
+      "url": "https://jefunited.co.jp/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "jefunited.co.jp",
+      "khop": false
+    },
+    {
+      "ten": "CLB Kashima",
+      "url": "https://www.antlers.co.jp/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.antlers.co.jp",
+      "khop": false
+    },
+    {
+      "ten": "CLB Brighton",
+      "url": "https://www.brightonandhovealbion.com/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.brightonandhovealbion.com",
+      "khop": false
+    },
+    {
+      "ten": "BBC Sport",
+      "url": "https://www.bbc.com/sport/football/premier-league/scores-fixtures/2026-12",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.bbc.com",
+      "khop": false
+    },
+    {
+      "ten": "Sky Sports",
+      "url": "https://www.skysports.com/premier-league-fixtures",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.skysports.com",
+      "khop": false
+    },
+    {
+      "ten": "AS",
+      "url": "https://en.as.com/soccer/standings/laliga/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "en.as.com",
+      "khop": false
+    },
+    {
+      "ten": "Marca",
+      "url": "https://www.marca.com/futbol/primera-division/calendario.html",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.marca.com",
+      "khop": false
+    },
+    {
+      "ten": "Kicker",
+      "url": "https://www.kicker.de/bundesliga/spieltag",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.kicker.de",
+      "khop": false
+    },
+    {
+      "ten": "Nikkan",
+      "url": "https://www.nikkansports.com/soccer/jleague/j1/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.nikkansports.com",
+      "khop": false
+    },
+    {
+      "ten": "Sponichi",
+      "url": "https://www.sponichi.co.jp/soccer/jleague/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.sponichi.co.jp",
+      "khop": false
+    },
+    {
+      "ten": "Football Channel",
+      "url": "https://www.footballchannel.jp/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.footballchannel.jp",
+      "khop": false
+    },
+    {
+      "ten": "Physioroom",
+      "url": "https://www.physioroom.com/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.physioroom.com",
+      "khop": false
+    },
+    {
+      "ten": "WorldReferee",
+      "url": "https://worldreferee.com/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "worldreferee.com",
+      "khop": false
+    },
+    {
+      "ten": "ClubElo",
+      "url": "http://api.clubelo.com/2026-12-04",
+      "http": 0,
+      "proxy_http": 0,
+      "doi_chieu": "Không kết nối được, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "api.clubelo.com",
+      "khop": false
+    },
+    {
+      "ten": "ClubElo web",
+      "url": "https://clubelo.com/ENG",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham của trận Tottenham – Arsenal khớp tên đội. Web bảng và hồ sơ ClubElo 03/12 cùng khoảng 1823 Elo. ESPN/FotMob dùng để so định danh, không có chỉ số ClubElo riêng.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "Elo"
+      ],
+      "ten_mien": "clubelo.com",
+      "kiem_luc_utc": "2026-12-04T07:45:36+00:00"
+    },
+    {
+      "ten": "FotMob CL",
+      "url": "https://www.fotmob.com/leagues/42/overview/champions-league",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Villarreal – Sabah FK, 2026-12-08T17:45:00Z; hai đội và UTC khớp ESPN ID 401915372.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:35+00:00"
+    },
+    {
+      "ten": "FotMob EL",
+      "url": "https://www.fotmob.com/leagues/73/overview/europa-league",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "AZ Alkmaar – Sturm Graz, 2026-12-10T17:45:00Z; hai đội và UTC khớp ESPN ID 401915494.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:36+00:00"
+    },
+    {
+      "ten": "FotMob LL",
+      "url": "https://www.fotmob.com/leagues/87/overview/laliga",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Deportivo Alavés – Espanyol, 2026-12-04T20:00:00.000Z; hai đội và UTC khớp ESPN ID 401882786.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:36+00:00"
+    },
+    {
+      "ten": "FotMob BL",
+      "url": "https://www.fotmob.com/leagues/54/overview/bundesliga",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Bayer Leverkusen – Borussia Mönchengladbach, 2026-12-05T14:30:00Z; hai đội và UTC khớp ESPN ID 401884716.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:45:36+00:00"
+    },
+    {
+      "ten": "Pinnacle Arcadia",
+      "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1980/matchups",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-12-06T16:30:00.000Z; cặp đội/giờ khớp FM, matchup 1641364775; có mốc chấp và tài/xỉu với hai giá.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "giá Pinnacle"
+      ],
+      "ten_mien": "guest.api.arcadia.pinnacle.com",
+      "kiem_luc_utc": "2026-12-04T07:45:36+00:00"
+    },
+    {
+      "ten": "Pinnacle Arcadia markets",
+      "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1980/markets/straight",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-12-06T16:30:00.000Z; cặp đội/giờ khớp FM, matchup 1641364775; có mốc chấp và tài/xỉu với hai giá.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "giá Pinnacle"
+      ],
+      "ten_mien": "guest.api.arcadia.pinnacle.com",
+      "kiem_luc_utc": "2026-12-04T07:45:36+00:00"
+    },
+    {
+      "ten": "footballpro24",
+      "url": "https://footballpro24.com/injuries",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "footballpro24.com",
+      "khop": false
+    },
+    {
+      "ten": "samsports",
+      "url": "https://samsports.io/football/injuries",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "samsports.io",
+      "khop": false
+    },
+    {
+      "ten": "Sports Mole",
+      "url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-brighton-prediction-team-news-lineups_610406.html",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.sportsmole.co.uk",
+      "khop": false
+    },
+    {
+      "ten": "SoccerStats",
+      "url": "https://www.soccerstats.com/latest.asp?league=england",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.soccerstats.com",
+      "khop": false
+    },
+    {
+      "ten": "FootyStats",
+      "url": "https://footystats.org/england/premier-league/xg",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "footystats.org",
+      "khop": false
+    },
+    {
+      "ten": "PredictStats",
+      "url": "https://predictstats.com/en/referees",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "predictstats.com",
+      "khop": false
+    },
+    {
+      "ten": "PitchLabStats",
+      "url": "https://pitchlabstats.com/referees",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "pitchlabstats.com",
+      "khop": false
+    },
+    {
+      "ten": "RefStats",
+      "url": "https://refstats.football/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "refstats.football",
+      "khop": false
+    },
+    {
+      "ten": "Daily IL",
+      "url": "https://dailyil.com/en/league/j1/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "dailyil.com",
+      "khop": false
+    },
+    {
+      "ten": "World Soccer Portal",
+      "url": "https://www.world-soccer-portal.com/soccer_japan/22711",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.world-soccer-portal.com",
+      "khop": false
+    },
+    {
+      "ten": "J.League Scout",
+      "url": "https://jleaguescout.soraretactics.com/football/injuries",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "jleaguescout.soraretactics.com",
+      "khop": false
+    },
+    {
+      "ten": "FotMob J1 đối chiếu",
+      "url": "https://www.fotmob.com/match/5803693",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tokyo Verdy – Kyoto Sanga FC, 2026-12-05T05:00:00.000Z trùng hai đội, sân và giờ UTC; snapshot trước trận.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch",
+        "định danh",
+        "H2H theo summary"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:46:15+00:00"
+    },
+    {
+      "ten": "ESPN Summary PL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879209",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-12-06T16:30:00.000Z trùng hai đội, sân và giờ UTC; snapshot trước trận.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch",
+        "định danh",
+        "H2H theo summary"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "ESPN Summary J1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/summary?event=401877513",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tokyo Verdy – Kyoto Sanga FC, 2026-12-05T05:00:00.000Z trùng hai đội, sân và giờ UTC; snapshot trước trận.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch",
+        "định danh",
+        "H2H theo summary"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "ESPN mẫu thử",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/scoreboard?dates=20260517",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "JEF United Chiba – Kashima Antlers, 2026-05-17T05:00:00.000Z; FT [0, 2], góc FT [9.0, 0.0], vàng [1.0, 0.0], đỏ [1.0, 0.0] khớp; XI 11/11 hai đội ở ESPN; góc H1 ESPN trống, FM có 5",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "FT",
+        "góc FT",
+        "thẻ",
+        "XI"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "FotMob mẫu thử",
+      "url": "https://www.fotmob.com/match/5130309",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "JEF United Chiba – Kashima Antlers, 2026-05-17T05:00:00.000Z; FT [0, 2], góc FT [9.0, 0.0], vàng [1.0, 0.0], đỏ [1.0, 0.0] khớp; XI 11/11 hai đội ở ESPN; góc H1 ESPN trống, FM có 5",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "FT",
+        "góc FT",
+        "thẻ",
+        "XI"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:46:15+00:00"
+    },
+    {
+      "ten": "ClubElo team",
+      "url": "https://clubelo.com/Tottenham",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham của trận Tottenham – Arsenal khớp tên đội. Web bảng và hồ sơ ClubElo 03/12 cùng khoảng 1823 Elo. ESPN/FotMob dùng để so định danh, không có chỉ số ClubElo riêng.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "Elo"
+      ],
+      "ten_mien": "clubelo.com",
+      "kiem_luc_utc": "2026-12-04T07:46:15+00:00"
+    },
+    {
+      "ten": "ClubElo API https",
+      "url": "https://api.clubelo.com/2026-12-04",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "api.clubelo.com",
+      "khop": false
+    },
+    {
+      "ten": "FotMob PL bảng",
+      "url": "https://www.fotmob.com/leagues/47/overview/premier-league",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Arsenal hạng 1, 30 điểm/13 trận ở cả hai nguồn.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "BXH"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "Arcadia J1",
+      "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/2157/matchups",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tokyo Verdy – Kyoto Sanga FC, 2026-12-05T05:00:00.000Z; cặp đội/giờ khớp FM, matchup 1641284262; có mốc chấp và tài/xỉu với hai giá.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "giá Pinnacle"
+      ],
+      "ten_mien": "guest.api.arcadia.pinnacle.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "Arcadia J1 markets",
+      "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/2157/markets/straight",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tokyo Verdy – Kyoto Sanga FC, 2026-12-05T05:00:00.000Z; cặp đội/giờ khớp FM, matchup 1641284262; có mốc chấp và tài/xỉu với hai giá.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "giá Pinnacle"
+      ],
+      "ten_mien": "guest.api.arcadia.pinnacle.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "ESPN BXH J1",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/jpn.1/standings",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "FC Tokyo hạng 1, 38 điểm/17 trận ở cả hai nguồn.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "BXH"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "ESPN BXH PL",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Arsenal hạng 1, 30 điểm/13 trận ở cả hai nguồn.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "BXH"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:46:14+00:00"
+    },
+    {
+      "ten": "ESPN FT mùa J1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/summary?event=401859441",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "JEF United Chiba – Kashima Antlers, 2026-05-17T05:00:00.000Z; FT [0, 2], góc FT [9.0, 0.0], vàng [1.0, 0.0], đỏ [1.0, 0.0] khớp; XI 11/11 hai đội ở ESPN; góc H1 ESPN trống, FM có 5",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "FT",
+        "góc FT",
+        "thẻ",
+        "XI"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN PL có tường thuật",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=740865",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-02-22T16:30:00.000Z; FT [1, 4], góc FT [2.0, 5.0], vàng [2.0, 1.0], đỏ [0.0, 0.0] khớp; XI 11/11 hai đội ở ESPN; góc H1 ESPN 5 và khớp FM",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "FT",
+        "góc FT",
+        "thẻ",
+        "XI",
+        "góc H1"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN lịch Tottenham",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/367/schedule",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Tottenham Hotspur – Fulham, 2026-12-03T20:00Z; cùng hai đội/UTC đã dùng trong lịch FotMob.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch đội",
+        "phong độ"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN lịch Tokyo Verdy",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3393/schedule",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Machida Zelvia – Tokyo Verdy 1969, 2026-11-29T07:00Z; cùng hai đội/UTC đã dùng trong lịch FotMob.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch đội",
+        "phong độ"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN CL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261208",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Villarreal – Sabah FK, 2026-12-08T17:45:00Z; hai đội và UTC khớp ESPN ID 401915372.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN EL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates=20261210",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "AZ Alkmaar – Sturm Graz, 2026-12-10T17:45:00Z; hai đội và UTC khớp ESPN ID 401915494.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN LL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261204",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Deportivo Alavés – Espanyol, 2026-12-04T20:00:00.000Z; hai đội và UTC khớp ESPN ID 401882786.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "ESPN BL",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261205",
+      "http": 200,
+      "proxy_http": 200,
+      "doi_chieu": "Bayer Leverkusen – Borussia Mönchengladbach, 2026-12-05T14:30:00Z; hai đội và UTC khớp ESPN ID 401884716.",
+      "them_chuoi": true,
+      "khop": true,
+      "truong": [
+        "lịch"
+      ],
+      "ten_mien": "site.api.espn.com",
+      "kiem_luc_utc": "2026-12-04T07:55:44+00:00"
+    },
+    {
+      "ten": "Transfermarkt trọng tài",
+      "url": "https://www.transfermarkt.com/premier-league/schiedsrichter/wettbewerb/GB1",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.transfermarkt.com",
+      "khop": false
+    },
+    {
+      "ten": "www.pinnacle.com",
+      "url": "https://www.pinnacle.com/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "www.pinnacle.com",
+      "khop": false
+    },
+    {
+      "ten": "Odds API public",
+      "url": "https://api.the-odds-api.com/v4/sports/",
+      "http": 0,
+      "proxy_http": 403,
+      "doi_chieu": "Proxy từ chối CONNECT, không có dữ liệu trận để phân tích.",
+      "them_chuoi": false,
+      "ten_mien": "api.the-odds-api.com",
+      "khop": false
+    },
+    {
+      "ten": "FotMob PL lịch sử",
+      "url": "https://www.fotmob.com/match/4813643",
+      "http": 200,
+      "proxy_http": 200,
+      "khop": true,
+      "doi_chieu": "Tottenham Hotspur – Arsenal, 2026-02-22T16:30:00.000Z; FT [1, 4], góc FT [2.0, 5.0], vàng [2.0, 1.0], đỏ [0.0, 0.0] khớp; XI 11/11 hai đội ở ESPN; góc H1 ESPN 5 và khớp FM",
+      "them_chuoi": true,
+      "truong": [
+        "FT",
+        "góc FT",
+        "thẻ",
+        "XI",
+        "góc H1"
+      ],
+      "ten_mien": "www.fotmob.com",
+      "kiem_luc_utc": "2026-12-04T07:56:39+00:00"
+    }
+  ]
+}

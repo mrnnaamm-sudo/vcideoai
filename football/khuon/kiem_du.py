@@ -47,7 +47,7 @@ def kiem(payload, sim, giai, *, engine=None):
             if b is None:
                 continue
             prefix = f'{ma} {d["lab"]}'
-            if any(b.get(k)!=d.get(k) for k in ('mid','mk','lab','t','steps','pri','top','fotmob','identity','kiem')):
+            if any(b.get(k)!=d.get(k) for k in ('mid','mk','lab','t','steps','pri','top','fotmob','identity','kiem','nguon_muc')):
                 errors.append(f'{prefix} AW{r}:AY{r}: mục 0/17 hồ sơ engine lệch sheet_engine')
             label=' • Đã kiểm quy chuẩn: '
             seen=(d['asy'][6] or '').partition(label)[2].split(' • [',1)[0].removesuffix('.')
@@ -55,11 +55,16 @@ def kiem(payload, sim, giai, *, engine=None):
                 errors.append(f'{prefix} AY{r}: mục 0(j) trạng thái kiểm lệch bước có dữ liệu')
             current=match_details.get(b['mid'],{})
             status=b.get('kiem') or {}
+            sourced=b.get('nguon_muc') or {}
+            if (sourced.get('xi',{}).get('trang_thai')=='Đủ nguồn' and
+                    (len(b.get('xi_chinh_thuc') or ())!=2 or
+                     not all(len(set(x))==11 for x in b['xi_chinh_thuc']))):
+                errors.append(f'{prefix} dòng {r}: mục 27 dấu vết chính thức thiếu 11 cầu thủ mỗi đội')
             if current.get('luc_luong') is not None and status.get('7')=='✓' and not (
                     len(current['luc_luong'])==2 and all(x.get('du') for x in current['luc_luong'])):
                 errors.append(f'{prefix} dòng {r}: mục 7 có ✓ khi chưa đối chiếu đủ lực lượng')
             if current.get('lich') is not None and status.get('23')=='✓' and not (
-                    len(current['lich'])==2 and all(s.get('rank') and s.get('goal_confirmed')
+                    len(current['lich'])==2 and all(s.get('rank') and (s.get('goal_confirmed') or s.get('goal_basis')=='BXH')
                     and s.get('goal_source') and s.get('rest') is not None and s.get('next') for s in current['lich'])):
                 errors.append(f'{prefix} dòng {r}: mục 23 có ✓ khi thiếu lịch, BXH hoặc mục tiêu có nguồn')
             if 'h2h_moc' in b and b.get('identity') and status.get('31')=='✓':
@@ -106,6 +111,12 @@ def kiem_ket_qua(cells, rows, rr):
         tab = GIAI[o['tab']]['tab']
         az_col, ba_col = (GIAI[o['tab']]['cot'][key] for key in ('thuc_te','ket_qua'))
         az,ba = cells[tab].get(f'{az_col}{r}'),cells[tab].get(f'{ba_col}{r}')
+        if data:=o.get('nguon_cham'):
+            from khuon import nguon as NG
+            errors.extend(f"{tab} dòng {r}: {e}" for e in NG.validate(o['mk'],'cham',data))
+            why=NG.reason(o['mk'],'cham',data)
+            if why and (o['rr'] is not None or o['t']!='C' or o.get('pri') or o.get('top') or why not in (az or '')):
+                errors.append(f'{tab} dòng {r}: mục 0(l) kết quả thiếu nguồn phải chờ, bỏ RR và Ưu tiên/TOP')
         expected = '' if o['res']=='Không có giá' else o['res']
         if not az or az!=o['az'] or ba!=expected:
             errors.append(f'{tab} {o["lab"]} {az_col}{r}:{ba_col}{r}: mục 13 thiếu thực tế, kết quả hoặc lý do chờ')

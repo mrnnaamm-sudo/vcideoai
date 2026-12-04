@@ -298,7 +298,7 @@ def ghi_kiem_du_lieu(b,kq):
         steps.append(('23','xem lịch và cờ ở AV dòng chấp bàn',None))
     sched=b.get('sched') or ()
     status['23']='✓' if len(sched)==2 and all(x and x.get('rest') is not None and x.get('next')
-            and x.get('rank') and x.get('goal') and x.get('goal_confirmed',True) for x in sched) else 'thiếu dữ liệu'
+            and x.get('rank') and x.get('goal') and (x.get('goal_confirmed',True) or x.get('goal_basis')=='BXH') for x in sched) else 'thiếu dữ liệu'
     if status['23']!='✓':
         steps[:]=[(m,'thiếu dữ liệu – '+k,d) if m=='23' else (m,k,d) for m,k,d in steps]
     if '27' not in got:
@@ -362,14 +362,17 @@ def _order(c):
 
 def rank(matches,slot_of):
     """Mục 9: tối đa 2 Ưu tiên/trận, 2 TOP/khung, thẻ tính riêng."""
+    from khuon.nguon import apply
+
     slots={}
     for mid,rows in matches.items():
         for b in rows:
             for key in ('pri','top','dp'):
                 b.pop(key,None)
+            apply(b)
             b['rank_reason']=kiem_uu_tien(b)
         eligible=[b for b in rows if b['mk']!='card' and b['t'] in ('A','B')
-                  and not b.get('abn') and not b['rank_reason']]
+                  and b['s']['odds'] and not b.get('abn') and not b['rank_reason']]
         _order(eligible)
         for i,b in enumerate(eligible):
             if i>=2:

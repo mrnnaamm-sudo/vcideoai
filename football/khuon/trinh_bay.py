@@ -77,7 +77,7 @@ def truoc_tran(b):
         goal=S.get('goal') or 'thiếu dữ liệu – chưa có mục tiêu được xác nhận'
         if S.get('goal_source'):
             goal+=f" (nguồn {S['goal_source']})"
-        if S.get('goal') and not S.get('goal_confirmed',True):
+        if S.get('goal') and not (S.get('goal_confirmed',True) or S.get('goal_basis')=='BXH'):
             goal+='; thiếu dữ liệu – '+S['goal_reason']
         c='hết động lực đã xác nhận' if nm in het else 'chưa có căn cứ gắn cờ hết động lực'
         lich.append(f"{nm}: {nghi}, kế tiếp {nxt}, BXH {bxh}, mục tiêu {goal}, (a) {a}, (b) {b_}, (c) {c}")
@@ -119,10 +119,12 @@ def bk_text(b,raw):
             rel=x['rel'] if v is None else (v if ch else (x['rel']+v)/2)
             label='YẾU HƠN mẫu' if rel<=0.90 else 'MẠNH HƠN mẫu' if rel>=1.10 else 'tương đương mẫu'
             return f"{lg(round(rel,2))} ({label})"
-        mode='đội hình CHÍNH THỨC' if ch else ('giả định + FotMob dự kiến' if r.get('agree') is not None else 'đội hình giả định')
-        xi=r.get('fm_names') if ch else r['mine']
+        mode='đội hình CHÍNH THỨC' if ch else ('giả định + XI dự kiến đã đối chiếu' if r.get('agree') is not None else 'đội hình giả định')
+        xi=(r.get('xi_nguon_names') or r['fm_names']) if ch else r['mine']
         out.append(f"{nm}: {mode} – {', '.join(xi or r['mine'])} • tấn công {idx('att')} • phòng ngự {idx('def')} • tổng {idx('all')}"
                    +(f" • trùng {r['agree']}/11" if r.get('agree') is not None and not ch else ''))
+        if r.get('xi_source'):
+            out[-1]+=' • nguồn XI: '+r['xi_source']
         if ch:
             out[-1]+=' • '+doi_chieu_xi(r)
         if r.get('unconfirmed'):
@@ -185,5 +187,5 @@ def payload(MATCH,ser,src_txt):
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],
                 asy=[c if s['odds'] else '',s['odds'] or '',vn_num(au_of(b)),vn_num(av_of(b)),t,nguon,vn_num(ay)],odl=odl,bl=vn_num(bl),
                 bk=vn_num(b.get('bk')) if b['mk']=='hc' else None,lab=b['lab'],ser=ser,
-                pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'),identity=b.get('identity'),kiem=b.get('kiem'))
+                pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'),identity=b.get('identity'),kiem=b.get('kiem'),nguon_muc=b.get('nguon_muc'))
     return PAY

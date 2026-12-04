@@ -2,6 +2,7 @@
 import re
 from collections import Counter
 from urllib.parse import urlsplit
+from khuon import nguon as NG
 from khuon.giai import COT, GIAI, NHAN_TRONG_TAI
 
 _H2H = re.compile(r'Mục 31: H2H (?:[\d,]+/\d+ \(\d+%\) • cùng sân (?:[\d,]+/\d+ \(\d+%\)|–)|'
@@ -17,6 +18,14 @@ def _fotmob(trace, ax):
     parsed=urlsplit(url)
     if not all(trace.get(k) for k in ('api','checked_utc')) or not url or url not in ax:
         return False
+    if trace.get('source')=='ESPN':
+        from khuon.fotmob import match_id
+        public=urlsplit(trace.get('public_url') or '')
+        return (parsed.scheme=='https' and parsed.hostname=='site.api.espn.com'
+                and parsed.path.endswith('/summary') and 'event=' in parsed.query
+                and public.scheme=='https' and public.hostname=='www.fotmob.com'
+                and match_id(public.geturl()) and len(trace.get('identity') or ())==3
+                and public.geturl() in ax and trace['api']=='lỗi FotMob API và trang công khai')
     if parsed.scheme!='https' or parsed.hostname not in ('www.fotmob.com','fotmob.com'):
         return False
     if str(trace['api'])=='200':
@@ -37,6 +46,7 @@ def loi_keo(rows,*,tab='J1'):
         if (not d['asy'][1]) and (d['asy'][0] or d['t']!='C' or any(d.get('odl',[])[4:])):
             err.append(f'{r}: C06.2 chờ giá nhưng còn mốc, cửa hoặc giá trên Sheet')
         av,ay=d['asy'][3] or '',d['asy'][6] or ''
+        err.extend(f'{r}: {e}' for e in NG.loi_keo(d,ay))
         h=[_H2H.search(t) for t in (av,ay)]
         if not all(h) or h[0][0]!=h[1][0]:
             err.append(f'{d.get("lab",d["mid"])} AV{r}/AY{r}: mục 31 thiếu nội dung hoặc AV/AY lệch')
@@ -199,8 +209,8 @@ def loi_phong_do(rows,form):
                 comps.add(r[5].split(' • ',1)[0])
                 if not mau_hop_le(r[5].split(' • ',1)[0]) or not all(r[i] for i in (2,3,4,5,6,8)):
                     err('C01.1/C03.1 thiếu cột nền hoặc sai giải mẫu')
-                if 'FotMob' not in source:
-                    err('C02.2 thiếu nguồn FotMob của trận mẫu')
+                if 'FotMob' not in source and 'site.api.espn.com/' not in source:
+                    err('C02.2 thiếu nguồn đã kiểm của trận mẫu')
                 for col,term in ((7,'bàn H1'),(9,'góc H1'),(11,'góc FT'),(14,'vàng'),(17,'đỏ'),
                                  (20,'cầm bóng'),(21,'sút'),(22,'sút trúng'),(23,'lỗi'),(24,'cứu thua')):
                     if r[col] in ('',None) and f'{term} thiếu – ' not in source:

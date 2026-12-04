@@ -438,6 +438,7 @@ CASES += [
 def _fixture_cong():
     from datetime import date,timedelta
     from khuon.giai import GIAI
+    from khuon import nguon as NG
 
     ngay=date(2026,12,4)
     ser=(ngay-date(1899,12,30)).days
@@ -459,6 +460,8 @@ def _fixture_cong():
         conclusion='Mục 25: Elo 1540–1490 • Mục 31: H2H 4/5 (80%) • cùng sân 3/3 (100%) (theo mốc tham chiếu)'
         if mk=='h1':
             conclusion+=' • chờ số liệu góc H1'
+        d['nguon_muc']={k:NG.report(NG.chain(k,mk)) for k in NG.REQUIRED[mk]['phan_tich']}
+        conclusion+=' • '+NG.reason(mk,'phan_tich',d['nguon_muc'])
         d['asy'][6]=conclusion+chk(d['steps'])
         d.update(mid='J1-fixture',mk=mk,lab=match,ser=ser,odl=[ser,'12:00',f'12:00 • {match}',mk]+['']*5)
         d['bl']='thiếu dữ liệu – FotMob chưa có thống kê lối đá' if mk in ('h1','cor','chc') else ''
@@ -628,16 +631,18 @@ def _ca13_luc_luong():
     from khuon.nap import luc_luong
     lineup={'lineupType':'lastStarting11','homeTeam':{'id':17,'unavailable':[
         {'name':'João Silva','unavailability':{'type':'injury'}},
-        {'name':'Omar','unavailability':{'type':'suspension'}}],
+        {'name':'Omar','unavailability':{'type':'suspension','expectedReturn':'09/12'}}],
         'starters':[{'name':str(i)} for i in range(11)]}}
     extra={'players':[dict(name='Joao Silva',status='in',reason='injury',source='CLB'),
                       dict(name='Kai',status='out',reason='injury',source='CLB'),
                       dict(name='Ben',status='in',reason='injury',source='CLB')]}
     evidence=luc_luong(dict(content=dict(lineup=lineup)),17,extra)
-    return (not evidence['du'] and not evidence['xi'] and 'XI trận trước' in evidence['txt']
+    return (evidence['du_luc_luong'] and not evidence['du'] and not evidence['xi'] and 'XI trận trước' in evidence['txt']
             and [r['name'] for r in evidence['players']['unknown']]==['João Silva']
             and sorted(r['name'] for r in evidence['players']['out'])==['Kai','Omar']
             and [r['name'] for r in evidence['players']['in']]==['Ben']
+            and 'Omar (09/12)' in evidence['txt']
+            and next(r for r in evidence['players']['out'] if r['name']=='Omar')['evidence'][0]['expected_return']=='09/12'
             and len(evidence['players']['unknown'][0]['evidence'])==2)
 
 
@@ -783,6 +788,126 @@ CASES += [
     ('9','13.11 – Trạng thái dữ liệu và nhãn Ưu tiên thẻ trên ô',_ca13_trang_thai),
     ('6','13.12 – Hai đội + giờ UTC, loại cache sai ID trận theo cặp đội',_ca13_dinh_danh),
     ('0','13.13 – CLI thiếu đầu vào báo tên tệp và lưu biên bản',_ca13_bien_ban),
+]
+
+
+def _ca14_fallback():
+    from khuon import nguon as NG
+    def fail():
+        raise OSError('HTTP 403')
+    value,trace=NG.resolve('corners',{NG.FM:fail,NG.ESPN:lambda:(4,5)})
+    return (value==(4,5) and trace['nguon']==NG.ESPN
+            and trace['da_thu']==[NG.FM,NG.ESPN] and bool(trace['kiem_luc_utc']))
+
+
+def _ca14_gate():
+    from khuon import nguon as NG
+    from rules.engine import rank
+    from rules.noi_dung import loi_keo
+
+    data={k:NG.report(NG.chain(k,'hc')[:1], source=NG.chain(k,'hc')[0])
+          for k in NG.REQUIRED['hc']['phan_tich']}
+    _,data['h2h']=NG.resolve('h2h',{})
+    b=dict(mk='hc',t='A',s={'odds':2.0},nguon_muc=data,notes=[],steps=[])
+    rank({'match':[b]},{'match':'12:00'})
+    shown=' '.join(b['notes'])
+    corrupt=_readback()
+    corrupt.update(mk='hc',t='B',nguon_muc=data,pri=1)
+    return (b['t']=='C' and not b.get('pri') and not b.get('top')
+            and 'Thiếu nguồn (đã thử: FotMob trang công khai, ESPN)' in shown
+            and not NG.loi_keo(b,shown)
+            and any('thiếu nguồn bắt buộc' in e for e in loi_keo({200:corrupt})))
+
+
+def _ca14_bxh():
+    from khuon.nap import dong_luc
+    table=[dict(id=1,pts=33,played=17),dict(id=2,pts=22,played=17),dict(id=3,pts=20,played=17)]
+    data={'leagueId':223,'legend':[{'tKey':'relegation','indices':[2]}],
+          'table':{'all':table}}
+    league={'table':[{'data':data}],'fixtures':{'allMatches':[
+        {'home':{'id':2},'away':{'id':3}} for _ in range(38)]}}
+    context=dong_luc(league,2,{},suy_bxh=True)
+    return (context['goal_basis']=='BXH' and context['goal_source'] and not context['goal_confirmed']
+            and all(t in context['goal'] for t in ('trụ hạng','kém đầu bảng 11','còn 21 trận')))
+
+
+def _ca14_xi():
+    from khuon import nguon as NG
+    from khuon.nap_espn import xi
+    data={k:NG.report(NG.chain(k,'hc')[:1],source=NG.chain(k,'hc')[0])
+          for k in NG.REQUIRED['hc']['phan_tich']}
+    _,data['xi']=NG.resolve('xi',{},pending=True)
+    roster=lambda name,n:{'team':{'displayName':name},'roster':[
+                 {'starter':True,'athlete':{'displayName':f'{name} {i}'}} for i in range(n)]}
+    b=dict(mk='hc',t='B',nguon_muc=data)
+    return (not NG.loi_keo(b,'') and any('XI chính thức' in e for e in NG.loi_keo(dict(b,chot=True),''))
+            and xi({'rosters':[roster('A',10),roster('B',11)]},'A','B') is None
+            and all(len(t)==11 for t in xi({'rosters':[roster('A',11),roster('B',11)]},'A','B')))
+
+
+def _ca14_cham():
+    from khuon import nguon as NG
+    from khuon.ket_qua import ket_qua_keo
+    o=ket_qua_keo(dict(mk='h1',t='A',pri=1,top='TOP',odds=2,chot=True),
+                  {'nguon_cham':{'score_h1':NG.report(NG.chain('score_h1'))}})
+    return (o['t']=='C' and o['pri'] is None and o['top'] is None and o['rr'] is None
+            and 'Thiếu nguồn (đã thử:' in o['az'])
+
+
+CASES += [
+    ('0','14.1 – Nguồn chính lỗi, dùng nguồn kế với đầy đủ dấu vết',_ca14_fallback),
+    ('9','14.2 – Hết chuỗi, tier C, bỏ Ưu tiên/TOP và cổng bắt lỗi',_ca14_gate),
+    ('23','14.3 – Mục tiêu suy từ BXH, số điểm và số trận còn lại',_ca14_bxh),
+    ('27','14.4 – XI chưa công bố hợp lệ khi phân tích, chốt bắt buộc hai đội',_ca14_xi),
+    ('13','14.5 – Thiếu chỉ tiêu sau trận, giữ chờ và không tính RR',_ca14_cham),
+]
+
+
+def _luc_luong_fotmob(home,kind='predicted'):
+    from khuon.nap import luc_luong
+
+    lineup=dict(lineupType=kind,homeTeam=home,awayTeam=dict(id=18,unavailable=[]))
+    return luc_luong(dict(content=dict(lineup=lineup)),17)
+
+
+def _ca15_danh_sach_vang():
+    starters=[dict(name=f'Cầu thủ {i}') for i in range(11)]
+    injury=dict(name='Kai',unavailability=dict(type='injury'))
+    for unavailable in ([injury],[]):
+        result=_luc_luong_fotmob(dict(id=17,starters=starters,unavailable=unavailable))
+        if not (result['du_luc_luong'] and result['du'] and result['xi']['kind']=='predicted'
+                and len(result['xi']['players'])==11
+                and 'treo giò: FotMob không ghi nhận trường hợp' in result['txt']):
+            return False
+        if unavailable:
+            if 'chấn thương: Kai' not in result['txt']:
+                return False
+        elif result['txt'].count('FotMob không ghi nhận trường hợp')!=3:
+            return False
+    return True
+
+
+def _ca15_nghi_ngo():
+    player=dict(name='Omar',unavailability=dict(type='injury',expectedReturn='Doubtful'))
+    result=_luc_luong_fotmob(dict(id=17,unavailable=[player]))
+    return (result['du_luc_luong'] and 'chưa xác nhận: Omar' in result['txt']
+            and [p['name'] for p in result['players']['unknown']]==['Omar'])
+
+
+def _ca15_khong_phu():
+    from khuon import nguon as NG
+
+    result=_luc_luong_fotmob(dict(id=17,starters=[dict(name=str(i)) for i in range(11)],
+                                  subs=[],lastMatch=dict(id=123)),kind='lastStarting11')
+    _,trace=NG.resolve('squad',{NG.FM:lambda:result if result['du_luc_luong'] else None})
+    return (trace['trang_thai']==NG.MISSING and trace['da_thu']==[NG.FM,NG.SNAP]
+            and not result['xi'] and 'XI trận trước' in result['txt'])
+
+
+CASES += [
+    ('7','15.1 – Danh sách vắng FotMob đủ kể cả nhóm trống và danh sách rỗng',_ca15_danh_sach_vang),
+    ('7','15.2 – Cầu thủ nghi ngờ vẫn ghi chưa xác nhận trong danh sách đủ',_ca15_nghi_ngo),
+    ('7','15.3 – Thiếu khóa unavailable thì thử nguồn kế, XI trận trước không dùng',_ca15_khong_phu),
 ]
 
 

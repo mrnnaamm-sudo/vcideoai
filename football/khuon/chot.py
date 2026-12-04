@@ -54,8 +54,9 @@ def main():
                 shutil.copy(o,o.replace('.json','_truoc.json'))
             r=subprocess.run([sys.executable,'khuon/pinnacle_web.py',ma,o,o.replace('.json','_truoc.json')],capture_output=True,text=True)
             if r.returncode:
-                raise SystemExit(f'DỪNG – chưa lấy được giá chốt {ma}: {r.stderr}')
-            print('[giá]',ma,(r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
+                print(f'[giá] {ma}: lấy giá mới lỗi, chay sẽ thử chuỗi giá • {r.stderr.strip()}',file=sys.stderr)
+            else:
+                print('[giá]',ma,(r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
     NEW={}
     env=dict(os.environ,KHUON_GIA_NGUON=a.nguon)
     with TemporaryDirectory(prefix='chot-') as scratch:

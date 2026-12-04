@@ -75,8 +75,13 @@ def check(meta_file=None,notes_file=None):
     if err: raise Lech('DỪNG PHÂN TÍCH – A1 VÀ BỘ MÁY LỆCH NHAU (mục 0):\n - '+'\n - '.join(err))
     return v
 if __name__=='__main__':
-    if sys.argv[1:2]==['--ke-hoach']:   # xuất kế hoạch ghi A1 + siêu dữ liệu cho 6 tab (requests là mảng JSON)
-        json.dump(ke_hoach_ghi(),open(sys.argv[2],'w'),ensure_ascii=False,indent=1); print('Đã xuất',sys.argv[2]); sys.exit()
+    if sys.argv[1:2]==['--ke-hoach']:
+        # Kiểm mã từng mục và ca kiểm trước khi tạo kế hoạch chuyển bản A1.
+        check()
+        with open(sys.argv[2],'w',encoding='utf-8') as f:
+            json.dump(ke_hoach_ghi(),f,ensure_ascii=False,indent=1)
+        print('Đã xuất',sys.argv[2])
+        sys.exit()
     if sys.argv[1:2]==['--ma-muc']: print('MUC_HASH=',json.dumps(muc_hash(),ensure_ascii=False)); sys.exit()
     meta,notes=(sys.argv[1:3]+[None,None])[:2]
     print('ĐỒNG BỘ – mã phiên bản',require(meta or os.environ.get('A1_META'),notes or os.environ.get('A1_NOTES')))

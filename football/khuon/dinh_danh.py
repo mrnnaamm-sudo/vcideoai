@@ -7,6 +7,8 @@ ALIASES = {
     'brighton hove albion':'brighton', 'brighton and hove albion':'brighton',
     'nottingham forest':'nottingham forest', 'nottm forest':'nottingham forest',
     'man city':'manchester city', 'man utd':'manchester united', 'man united':'manchester united',
+    'jef united ichihara chiba':'jef united chiba', 'jef united':'jef united chiba',
+    'tokyo verdy 1969':'tokyo verdy', 'kyoto sanga fc':'kyoto sanga', 'kyoto sanga':'kyoto sanga',
     'newcastle':'newcastle united', 'tottenham hotspur':'tottenham', 'spurs':'tottenham',
 }
 MARKETS = {
