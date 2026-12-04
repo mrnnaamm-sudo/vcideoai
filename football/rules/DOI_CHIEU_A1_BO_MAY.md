@@ -1,16 +1,16 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 04/12/2026 10:12 (giờ VN) • Mã phiên bản quy chuẩn: **d132bd796fbb** • Bộ máy ghim: **d132bd796fbb**
-**KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
+Lập lúc 04/12/2026 10:16 (giờ VN) • Mã phiên bản quy chuẩn: **d132bd796fbb** • Bộ máy ghim: **d132bd796fbb**
+**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | — | LỆCH | chưa đọc |
-| Ngoại hạng Anh | — | LỆCH | chưa đọc |
-| La Liga | — | LỆCH | chưa đọc |
-| Bundesliga | — | LỆCH | chưa đọc |
-| Europa League | — | LỆCH | chưa đọc |
-| J1 League | — | LỆCH | chưa đọc |
+| Champions League | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
 ## 2. Ca kiểm ý nghĩa: 111/111 ĐẠT
 
