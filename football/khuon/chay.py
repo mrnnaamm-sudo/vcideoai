@@ -12,7 +12,8 @@ from rules import a1_sync
 QC=a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))      # mục 0(i): A1 lệch bộ máy → DỪNG
 from model import evaluate,chc_eval
 from gen3 import best
-from rules.engine import grade,rank
+from rules.engine import grade,rank,pts5
+from rules import h2h as H2H
 from rules import registry as REG
 from khuon.giai import GIAI
 from khuon.nap import nap_ngay,toks
@@ -101,6 +102,10 @@ for ma in a.giai.split(','):
         if 'chc' not in rmap: rmap['chc']=cap_dong(ma,r['lab'],1,VUNG_CHC)[0]
         tcm=TC.get(mid,{}) or TC.get(r['lab'],{})
         bk=bk_text(dict(hn=hn,an=an),r['lineup_raw'])
+        # mục 31: đối đầu – chỉ ghi chú (cờ CẦU/XEN KẼ theo mốc Tài/Xỉu bàn hiện tại; ĐÁ TỆ KHI GẶP theo điểm 5 trận mẫu)
+        p5=(pts5(r['H']) if len(r['H'])>=5 else None,pts5(r['A']) if len(r['A'])>=5 else None)
+        hh=H2H.tom_tat(r['h2h'],r['th'],r['ta'],hn,an,p5,od['tot'][0])
+        h2h=dict(ds=r['h2h'],th=r['th'],co=hh['co'],txt=hh['txt'])
         for mk in tt:
             if mk not in ev: continue
             x=ev[mk]; s=best(x)
@@ -108,12 +113,12 @@ for ma in a.giai.split(','):
                 price_src=(('Pinnacle '+NGAY) if mk in('hc','tot') else 'người dùng') if s['odds'] else None,
                 move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') else None,elo=(eh,ea),sched=r['sched'],lineup=r['lineup'],
                 card=dict(ref=ref,kv_card=kv.get('card'),elo=(eh,ea),big=(eh>=1800 and ea>=1800),pl=(ma=='PL')),
-                time=r['gio'],lab=r['lab'],hn=hn,an=an,od=od,bk=bk,tinh_chat=dict(tcm,derby=tcm.get('derby') or r['derby'])))
+                time=r['gio'],lab=r['lab'],hn=hn,an=an,od=od,bk=bk,h2h=h2h,tinh_chat=dict(tcm,derby=tcm.get('derby') or r['derby'])))
 for b in BETS:
     if not REG.official(b['mk']): b.update(t='—',steps=[('0(h)','chờ tích hợp',None)],notes=[]); MATCH[b['mid']].append(b); continue
     b.update(grade(b)); MATCH[b['mid']].append(b)
 rank(MATCH,SLOT)
-SRC='FotMob 10 trận gần nhất (VĐQG + C1/EL/ACL) • '+os.environ.get('KHUON_GIA_NGUON','Pinnacle (Odds API)')+' cho chấp/tài xỉu bàn • giá góc/thẻ/chấp góc: người dùng • ClubElo / Elo ước tính từ BXH • FotMob (đội hình, lối đá, trọng tài)'
+SRC='FotMob 10 trận gần nhất (VĐQG + C1/EL/ACL) • '+os.environ.get('KHUON_GIA_NGUON','Pinnacle (Odds API)')+' cho chấp/tài xỉu bàn • giá góc/thẻ/chấp góc: người dùng • ClubElo / Elo ước tính từ BXH • FotMob (đội hình, lối đá, trọng tài, đối đầu H2H)'
 PAY=payload(MATCH,SER,SRC)
 out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b['lab'],side=b['s']['side'],line=b['x']['line'],odds=b['s']['odds'],
           ps=b['s']['ps'],psa=b['s']['psa'],pm=b['s']['pm'],pf=b['s']['pf'],ev=b['s']['ev'],evm=b['s']['evm'],t=b['t'],steps=b['steps'],notes=b['notes'],

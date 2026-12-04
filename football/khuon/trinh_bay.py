@@ -1,5 +1,5 @@
 """KHUÔN GHI SHEET CHUNG (mục 10, 17, 0c): cùng câu chữ cho mọi tab – AS:AY (kèo, odds, mẫu, căn cứ, tier, nguồn, kết luận + dòng 'Đã kiểm quy chuẩn'),
-BB:BJ (danh sách kèo), BL (lối đá/thẻ/chấp góc), BK (đội hình mục 27)."""
+BB:BJ (danh sách kèo), BL (lối đá/thẻ/chấp góc), BK (đội hình mục 27); AV có thêm % đối đầu mục 31 (dòng chấp bàn: danh sách H2H + cờ)."""
 import re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gen3 import line_text,f2,pc,sg,lg
@@ -48,6 +48,11 @@ def av_of(b):
         r=b['card']['ref']
         if r.get('ryc'): t+=f" Trọng tài {r['name']}: {lg(r['ryc'])} vàng/trận (TB giải {lg(r['ravg'])}, {r['rm']} trận)."
         else: t+=f" Trọng tài {r.get('name') or 'chưa công bố'}: chưa có số liệu."
+    hh=b.get('h2h')   # mục 31 (chỉ ghi chú): % kèo hiện tại trên H2H; dòng đầu mỗi trận (chấp bàn) thêm danh sách + cờ
+    if hh is not None:
+        from rules import h2h as H2H
+        t+=' '+H2H.ghi_keo(b['mk'],b['x']['line'],b['s']['side'],hh['ds'],hh['th'])+'.'
+        if b['mk']=='hc': t+=' '+hh['txt']+'.'
     return t
 def bk_text(b,raw):
     """Mục 27(d): cột BK – đội hình giả định / chính thức."""

@@ -238,6 +238,14 @@ def grade(b):
         elif n['how']=='down' and t!='C': t=DOWN[t]; step(n['muc'],n['why'],t); notes.append(n['why'])
         else:
             notes.append(n['why']); step(n['muc'],'ghi chú (không nâng tier)')
+    # mục 31: lịch sử đối đầu – CHỈ GHI CHÚ (người dùng 04/12): không đổi tier, không đổi Ưu tiên/TOP
+    hh=b.get('h2h')
+    if hh is None: step('31','chưa có dữ liệu đối đầu – chỉ ghi chú')
+    else:
+        from rules import h2h as H2H
+        kq=H2H.ghi_keo(mk,x['line'],s['side'],hh['ds'],hh['th'])
+        step('31',kq.replace('Mục 31: ','')+' – chỉ ghi chú'+(' • cờ: '+'; '.join(hh['co']) if hh.get('co') else ''))
+        notes.append(kq+(' • cờ đối đầu: '+'; '.join(hh['co']) if hh.get('co') else '')+' (tiêu chí phụ, không đổi tier)')
     return dict(t=t,steps=steps,notes=notes)
 
 def rank(matches,slot_of):
