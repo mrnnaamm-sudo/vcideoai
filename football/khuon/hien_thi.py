@@ -243,10 +243,11 @@ def loi_dai(ma, plan_cells):
 
 def loi_hien_thi_that(ma, grid, so_keo, so_tran):
     """Kiểm giá trị ĐÃ TÍNH trên Sheet khi B1 = ngày (tools/kiem_hien_thi.py): khối nào có tiêu đề phải có nội dung.
-    grid: {ô: giá trị hiển thị} vùng A5:AN400 (CL: A5:AM400)."""
+    grid: {ô: giá trị hiển thị} vùng A5:AN3000 (CL: A5:AM3000)."""
     errs = []
+    het = max([coord(k)[1] for k in grid] + [400])   # khối phong độ/trọng tài có thể tràn quá dòng 400
     col_a = [str(grid.get(f'A{r}', '')) for r in range(5, 401)]
-    for r in range(5, 401):
+    for r in range(5, het + 1):
         for c in range(1, 41):
             v = str(grid.get(addr(c, r), ''))
             if v.startswith('#') and v.rstrip('!?').upper() in ('#REF', '#N/A', '#ERROR', '#VALUE', '#NAME', '#DIV/0', '#NUM'):
@@ -273,7 +274,7 @@ def loi_hien_thi_that(ma, grid, so_keo, so_tran):
             errs.append(f'C17.7 {ma} khối "{nhan}" trống {len(trong)}/{so_keo} dòng (từ {cot}{trong[0]})')
     # Khối phong độ bắt đầu ở L (CL: K) = 'Đội / trận sắp tới'; dòng TB nằm ở cột kế tiếp (M; CL: L).
     cot_pd, cot_tb = ('K', 'L') if ma == 'CL' else ('L', 'M')
-    col_pd = [str(grid.get(f'{cot_pd}{r}', '')) for r in range(5, 401)]
+    col_pd = [str(grid.get(f'{cot_pd}{r}', '')) for r in range(5, het + 1)]
     i_tt = next((i for i, v in enumerate(col_pd) if v.startswith('TRỌNG TÀI CÁC TRẬN')), None)
     if i_tt is None:
         errs.append(f'C4 {ma} thiếu khối TRỌNG TÀI CÁC TRẬN')
@@ -285,7 +286,7 @@ def loi_hien_thi_that(ma, grid, so_keo, so_tran):
             so_tt += 1
         if so_tt < so_tran:
             errs.append(f'C4 {ma} khối trọng tài chỉ có {so_tt}/{so_tran} trận')
-    so_doi = sum(1 for r in range(5, 401) if str(grid.get(f'{cot_tb}{r}', '')).startswith('TB '))
+    so_doi = sum(1 for r in range(5, het + 1) if str(grid.get(f'{cot_tb}{r}', '')).startswith('TB '))
     if so_doi < 2 * so_tran:
         errs.append(f'C3 {ma} khối phong độ chỉ có {so_doi}/{2 * so_tran} đội')
     return errs

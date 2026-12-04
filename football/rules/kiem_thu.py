@@ -1299,8 +1299,10 @@ def _ca_hien_thi_that():
     loi_ref=H.loi_hien_thi_that('LL',dict(g,M30='#REF!'),2,1)
     thieu_pd=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('M20','M21')},2,1)
     thieu_tt=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k!='L27'},2,1)
+    xa=H.loi_hien_thi_that('LL',dict({k:v for k,v in g.items() if k not in ('L25','L26','L27')},
+                                     L399='TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ',L400='Trận',L401='12:00 • A – B'),2,1)
     return (dung==[] and any('trống 2/2' in e for e in trong) and any('#REF!' in e for e in loi_ref)
-            and any('0/2 đội' in e for e in thieu_pd) and any('trọng tài chỉ có 0/1' in e for e in thieu_tt))
+            and any('0/2 đội' in e for e in thieu_pd) and any('trọng tài chỉ có 0/1' in e for e in thieu_tt) and xa==[])
 
 
 def _ca_thieu_ban_doc_khung():
