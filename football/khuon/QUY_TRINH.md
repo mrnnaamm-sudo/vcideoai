@@ -53,7 +53,7 @@ A1_META=results/a1_meta.json python3 -B khuon/ket_qua.py --ngay <YYYY-MM-DD> --d
 
 ## Bước 5 – Rút bài học (mục 0k)
 1. Xem `ung_vien_bai_hoc` trong `results/ket_qua_<dd-mm>.json` (nhóm |z| ≥ 1,5; kèo Ưu tiên/TOP thua).
-2. Có nguyên nhân rõ, có số liệu → **cập nhật ngay** theo mục 0(j): mục 14 `rules/quy_chuan.md` + bộ máy + ca kiểm `rules/kiem_thu.py` + `python3 rules/a1_sync.py --ma-muc` (ghim registry) + `python3 -B rules/quet_nguong.py` + ghi A1 lên 6 tab + siêu dữ liệu + đọc ngược toàn văn + `python3 -B rules/doi_chieu.py` + commit. Áp từ lần phân tích kế tiếp, không chấm lại kèo đã đá. Dao động ngẫu nhiên → chỉ ghi nhận.
+2. Có nguyên nhân rõ, có số liệu → Codex/02 chỉ soạn ĐỀ XUẤT (kèo, số R, bằng chứng, câu chữ đề nghị) vào tệp và gửi 01; **Claude 01 cập nhật ngay** (Nam 04/12: chỉ Claude sửa quy chuẩn = A1 = bộ máy) theo mục 0(j): mục 14 `rules/quy_chuan.md` + bộ máy + ca kiểm `rules/kiem_thu.py` + `python3 rules/a1_sync.py --ma-muc` (ghim registry) + `python3 -B rules/quet_nguong.py` + ghi A1 lên 6 tab + siêu dữ liệu + đọc ngược toàn văn + `python3 -B rules/doi_chieu.py` + commit. Áp từ lần phân tích kế tiếp, không chấm lại kèo đã đá. Dao động ngẫu nhiên → chỉ ghi nhận.
 3. **Cuối tuần** (Tổng kết RR tuần): gộp bài học đã cập nhật + RR tuần thành danh sách review **CHỜ NGƯỜI DÙNG DUYỆT**; chỉ sửa sau khi người dùng báo.
 
 ## Không được
