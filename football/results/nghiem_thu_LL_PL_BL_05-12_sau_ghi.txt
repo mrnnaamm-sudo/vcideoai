@@ -1,0 +1,72 @@
+NGHIỆM THU SAU GHI · LA LIGA, NGOẠI HẠNG ANH, BUNDESLIGA · 05/12/2026
+
+Kết luận ĐẠT 9/9 phần, 0 lệch nội dung trên bản đọc thật của Claude lúc khoảng 18:55 VN. Đối chiếu 9.298/9.298 ô kế hoạch, gồm 9.286 ô dữ liệu và 12 công thức. Có 6 khác biệt cách hiển thị số, liệt kê bên dưới.
+
+Nguồn đọc nằm tại /tmp/p05/nt/ gồm A1:DZ3400 của ba tab, công thức A1:BZ10, quy tắc B1 và ghi chú cùng metadata A1 của sáu tab. Hồ sơ đối chiếu lấy từ da_qua_cong/. B1 hiện giữ các ngày cũ. Toàn bộ kiểm tra chạy offline từ worktree claude/project-thread-mootbt tại c936c4e.
+
+KẾT QUẢ THEO BƯỚC
+
+ĐẠT – A1. Mã 01c6c59cb478 trên cả sáu tab khớp football/results/a1_meta.json. Toàn văn ghi chú A1 của từng tab khớp quy chuẩn hiện tại của bộ máy.
+ĐẠT – doc_sheet.py aw. Trích AW150:AW399 cả ba tab. 84/84 dòng ngày 05/12 khớp tier của sheet_engine.
+ĐẠT – audit.py báo 0 lỗi trên 84 kèo khi đọc đủ AS:AY, BB:BJ, BK:BL, phong độ, trọng tài và cấu hình hiển thị.
+ĐẠT – kiem_lech_tt.py báo 0 lỗi trên 28 kèo có giá hai cửa. Bốn kèo bị chặn theo mục 8, sáu kèo đạt A/B và một kèo nằm trong khoảng lệch 6–8 điểm. Phép tính dùng engine và đã soi giá, tier, Ưu tiên và TOP tương ứng trên Sheet.
+ĐẠT – kiem_du.py báo 0 lỗi. Tùy chọn --mo-phong của CLI nhận dữ liệu được trích từ các ô của bản đọc thật. Khối BP2800:CO3199 cung cấp dữ liệu phong độ và BP3200:BZ3400 cung cấp dữ liệu trọng tài.
+ĐẠT – cong_chan.py báo 0 lỗi trên 84 kèo. Truyền kế hoạch rỗng để cổng kiểm ngay dữ liệu đã ghi và giữ nguyên các ô quan sát được. Trường “o”: 0 trong biên bản kỹ thuật là số ô áp thêm khi chạy cổng. Số ô đã ghi được đối chiếu riêng với kế hoạch bàn giao.
+ĐẠT – kiem_thu.py đạt 185 ca, gồm ca offline đọc 500 địa chỉ có dấu và địa chỉ ở các tab khác. Ca kiểm xác nhận độ dài URL sau mã hóa, trả đủ ô, đọc ô trống và giữ cặp giá trị/công thức.
+ĐẠT – kế hoạch 05/12 chia thành 48 lô cho 9.298 địa chỉ, tương ứng 96 GET nếu đọc cả hai chế độ. URL dài nhất 7.796 ký tự. Phép đo chạy offline.
+ĐẠT – git diff --check.
+
+CHÍN PHẦN NGHIỆM THU
+
+1. ĐẠT – Trận. 14 trận, LL 3, PL 5, BL 6. AQ:AR và ngày ở BB khớp hồ sơ, 84 dòng, 6 thị trường/trận. Không phát hiện dòng 05/12 dư trong AQ150:AQ399.
+2. ĐẠT – Kèo. AS và danh sách BB:BJ có đúng cửa, giờ, thị trường và mốc. Mọi thị trường được kiểm theo từng dòng.
+3. ĐẠT – Giá. AT, BH, BJ khớp hồ sơ. Có 28 kèo giá hai cửa và 56 kèo chờ giá. Danh sách 56 kèo chờ giá khớp tier_uu_tien_top.md.
+4. ĐẠT – Nhận định và tier. AS:AY, BK:BL khớp sheet_engine. AW có 1 A, 5 B, 3 C+ và 75 C. Sáu kèo A/B khớp từng dòng với tier_uu_tien_top.md.
+5. ĐẠT – TOP khung giờ. Đọc nhãn trực tiếp từ AY và đối chiếu cả 7 khung trong tier_uu_tien_top.md. Khớp cả 5 vị trí TOP và các khung trống.
+6. ĐẠT – Ưu tiên. Đọc nhãn trực tiếp từ AY. Khớp cả 6 vị trí Ưu tiên và các trận không có Ưu tiên trong bảng 14 trận của tier_uu_tien_top.md.
+7. ĐẠT – Phong độ 10 trận. LL 66, PL 110, BL 132 dòng. Mỗi đội có 10 trận và một dòng tổng hợp. Dữ liệu các khối ngày 05/12 khớp hồ sơ đã duyệt khi so theo giá trị.
+8. ĐẠT – Trọng tài. LL 3, PL 5, BL 6 dòng. Chỉ số và tình trạng nguồn/lý do thiếu khớp hồ sơ đã duyệt.
+9. ĐẠT – Ô chọn B1. La Liga!B1, 'Ngoại hạng Anh'!B1 và Bundesliga!B1 đều có 05/12/2026 trong ONE_OF_LIST. Tất cả giữ strict=true, showCustomUi=true và nguyên thứ tự các ngày cũ. Ngày đang chọn lần lượt là 03/12/2026, 04/12/2026 và 29/11/2026, đúng bản sao trước khi ghi.
+
+HIỂN THỊ VÀ PHẠM VI XÁC MINH
+
+ĐẠT – 12/12 công thức A5, L5, I3, J2 khớp nguyên văn kế hoạch. Nhánh 05/12 ở A5 lọc từ dòng 150–399. L5 dùng hai vùng ngày 05/12 là BP2800:CO3199 và BP3200:BZ3400.
+ĐẠT – A5:H120, L5:Z400, I3 và J2 của ngày B1 đang chọn khớp bản đọc luồng 03 trên cả ba tab. Không thấy lỗi tràn/công thức trong các vùng đã đối chiếu.
+CHƯA XÁC MINH TRỰC TIẾP – Kết quả tràn do Sheets tính khi B1 chọn 05/12. Bản đọc thật ghi nhận các ngày đang chọn ở mục 9. Nghiệm thu ngày 05/12 dựa trên công thức đã lưu và dữ liệu nguồn thực tế.
+CHƯA XÁC MINH ĐỘC LẬP – 15 quy tắc định dạng có trong kế hoạch và được luồng 03 báo đã ghi. Bộ bản đọc thật có metadata A1 và validation của B1, thiếu trường conditionalFormats để đối chiếu đủ 15 quy tắc.
+
+LỆCH THEO Ô
+
+Không có lỗi nội dung.
+Sáu khác biệt cách biểu diễn số. Bản đọc thật khớp giá trị hiển thị của 03. Chế độ FORMULA của 03 trả số tương đương giá trị kế hoạch.
+
+Ô                            | Kỳ vọng dạng nhập | Thực tế hiển thị
+'Ngoại hạng Anh'!BF301        | 3,0               | 3
+'Ngoại hạng Anh'!BF306        | 3,0               | 3
+'Ngoại hạng Anh'!BF311        | 3,0               | 3
+'Ngoại hạng Anh'!BF320        | -1,0              | -1
+'La Liga'!BX3200              | 24,70             | 24,7
+'Ngoại hạng Anh'!BX3200       | 21,50             | 21,5
+
+LỆNH ĐÃ CHẠY TỪ /tmp/p05/repo
+
+export NT=/tmp/p05/nghiem_thu HS=/mnt/project-files/ll_pl_bl_05-12/da_qua_cong
+export A1_META=football/results/a1_meta.json A1_NOTES="$NT/a1_notes.json"
+PYTHONPATH=football python3 -B "$NT/kiem_ban_doc.py"
+python3 -B football/khuon/doc_sheet.py aw "$NT/valueRanges_that.json" "$NT/aw.json"
+python3 -B football/rules/audit.py "$HS/sheet_engine_05-12.json" "$NT/keo.json" --trong-tai "$NT/trong_tai.json" --phong-do "$NT/phong_do.json" --hien-thi "$NT/hien_thi.json"
+python3 -B football/rules/kiem_lech_tt.py "$HS/engine_05-12.json"
+python3 -B football/khuon/kiem_du.py --ngay 2026-12-05 --giai LL,PL,BL --thu-muc-ket-qua "$HS" --mo-phong "$NT/kiem_du_doc_lai.json"
+python3 -B football/rules/cong_chan.py --ngay 2026-12-05 --giai LL,PL,BL --engine "$HS/engine_05-12.json" --sheet-engine "$HS/sheet_engine_05-12.json" --doc-lai "$NT/valueRanges_that.json" --ke-hoach "$NT/khong_ghi_lai.json" --bien-ban "$NT/cong_chan_sau_ghi.json"
+python3 -B football/rules/kiem_thu.py
+PYTHONPATH=football python3 -B "$NT/kiem_aw_va_lo_doc.py"
+git diff --check
+
+doc_lai_that.json chứa đối tượng valueRanges. valueRanges_that.json chứa danh sách cùng nội dung theo giao diện CLI của repo. Các tệp này, log từng lệnh, cong_chan_sau_ghi.json và chi tiết đối chiếu theo ô nằm trong /tmp/p05/nghiem_thu/.
+
+LƯU HỒ SƠ
+
+Ba JSON bàn giao LL/PL/BL dùng hậu tố -ll-pl-bl trong football/results/. Tên ngày 05-12 không hậu tố đang chứa hồ sơ J1. Biên bản cổng trước ghi và biên bản nghiệm thu sau ghi được lưu riêng theo tên giải và ngày.
+Lượt nghiệm thu không ghi Sheet, không dùng khóa, không commit và không push.
+
+BỔ SUNG CỦA CLAUDE (02): đọc conditionalFormats trực tiếp từ Sheet sau ghi – 15/15 quy tắc định dạng của kế hoạch có trên Sheet (khớp điều kiện + vùng).

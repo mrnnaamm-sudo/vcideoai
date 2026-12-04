@@ -604,6 +604,39 @@ def _ca13_writer():
                 and 'trùng' in run(output,blockfile).stderr)
 
 
+def _ca13_doc_lai():
+    from urllib.parse import urlencode
+    from tools import ghi_sheet_sa as writer
+    from khuon.ke_hoach import dia_chi
+
+    ranges = [dia_chi("Ngoại hạng Anh", f'BZ{row}') for row in range(1, 501)]
+    ranges += [dia_chi("Đội 'A'", 'A1'), dia_chi('Bundesliga', 'B1')]
+    calls = []
+
+    def fake_goi(token, method, path, *, params):
+        url = writer.API + writer.SHEET_ID + path + '?' + urlencode(params, doseq=True)
+        part = params['ranges']
+        assert method == 'GET' and path == '/values:batchGet' and len(url) <= 7800
+        kind = params['valueRenderOption']
+        calls.append((kind, part))
+        values = [['1,25']] if kind == 'FORMATTED_VALUE' else [['=5/4']]
+        return {'valueRanges': [
+            {'range': cell, 'values': values} if cell == ranges[0]
+            else {'range': cell, 'values': [[]]} if cell == ranges[-1] else {'range': cell}
+            for cell in part
+        ]}
+
+    with patch.object(writer, 'goi', side_effect=fake_goi):
+        observed = writer.doc_lai('offline', iter(ranges))
+    formatted = [part for kind, part in calls if kind == 'FORMATTED_VALUE']
+    formulas = [part for kind, part in calls if kind == 'FORMULA']
+    return (len(formatted) > 1 and formatted == formulas
+            and [cell for part in formatted for cell in part] == ranges
+            and list(observed) == ranges
+            and observed[ranges[0]] == {'value': '1,25', 'formula': '=5/4'}
+            and all(observed[cell] == {'value': '', 'formula': ''} for cell in ranges[1:]))
+
+
 def _ca13_dong():
     from khuon.giai import GIAI
     from khuon.dinh_danh import dong_keo
@@ -836,6 +869,7 @@ def _ca13_bien_ban():
 CASES += [
     ('0','13.1 – A1 thiếu biến, thiếu tab chặn cổng và audit',_ca13_a1),
     ('0','13.2 – Cổng → trình ghi khô, giá trị khớp và từ chối trùng/rỗng/lạ',_ca13_writer),
+    ('0','Trình ghi đọc lại đủ ô trong các URL đã mã hóa dưới giới hạn',_ca13_doc_lai),
     ('17','13.3 – CL lệch cột, tìm chấp góc ngoài vùng, dùng khối BL mới nhất',_ca13_dong),
     ('7','13.4 – Hợp nhất từng cầu thủ, mâu thuẫn và XI trận trước',_ca13_luc_luong),
     ('23','13.5 – Mục tiêu có nguồn và trạng thái xác nhận riêng',_ca13_dong_luc),
