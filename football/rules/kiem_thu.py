@@ -1293,13 +1293,14 @@ def _ca_hien_thi_that():
        'A11':'Tier','A12':'Trận','A13':'k1','A14':'k2','A16':'★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2)',
        'A18':'2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN','A20':'KẾT QUẢ CÁC TRẬN • RR','A22':'BẢNG RR THEO NHÓM',
        'I12':H.NHAN_CAN_CU,'J12':H.NHAN_KET_LUAN,'I13':'cc1','I14':'cc2','J13':'kl1','J14':'kl2',
-       'L20':'A • A – B','M20':'TB 10 trận','L21':'B • A – B','M21':'TB 10 trận','L25':'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ'}
+       'L20':'A • A – B','M20':'TB 10 trận','L21':'B • A – B','M21':'TB 10 trận','L25':'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ','L26':'Trận','L27':'12:00 • A – B'}
     dung=H.loi_hien_thi_that('LL',g,2,1)
     trong=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('I13','I14')},2,1)
     loi_ref=H.loi_hien_thi_that('LL',dict(g,M30='#REF!'),2,1)
     thieu_pd=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('M20','M21')},2,1)
+    thieu_tt=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k!='L27'},2,1)
     return (dung==[] and any('trống 2/2' in e for e in trong) and any('#REF!' in e for e in loi_ref)
-            and any('0/2 đội' in e for e in thieu_pd))
+            and any('0/2 đội' in e for e in thieu_pd) and any('trọng tài chỉ có 0/1' in e for e in thieu_tt))
 
 
 def _ca_thieu_ban_doc_khung():

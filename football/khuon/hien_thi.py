@@ -274,8 +274,17 @@ def loi_hien_thi_that(ma, grid, so_keo, so_tran):
     # Khối phong độ bắt đầu ở L (CL: K) = 'Đội / trận sắp tới'; dòng TB nằm ở cột kế tiếp (M; CL: L).
     cot_pd, cot_tb = ('K', 'L') if ma == 'CL' else ('L', 'M')
     col_pd = [str(grid.get(f'{cot_pd}{r}', '')) for r in range(5, 401)]
-    if not any(v.startswith('TRỌNG TÀI CÁC TRẬN') for v in col_pd):
+    i_tt = next((i for i, v in enumerate(col_pd) if v.startswith('TRỌNG TÀI CÁC TRẬN')), None)
+    if i_tt is None:
         errs.append(f'C4 {ma} thiếu khối TRỌNG TÀI CÁC TRẬN')
+    else:   # A1 mục 4: mỗi trận một dòng trọng tài (tên hoặc 'Chưa công bố' + lý do), ngay dưới dòng tiêu đề cột
+        so_tt = 0
+        for v in col_pd[i_tt + 2:]:
+            if not v.strip():
+                break
+            so_tt += 1
+        if so_tt < so_tran:
+            errs.append(f'C4 {ma} khối trọng tài chỉ có {so_tt}/{so_tran} trận')
     so_doi = sum(1 for r in range(5, 401) if str(grid.get(f'{cot_tb}{r}', '')).startswith('TB '))
     if so_doi < 2 * so_tran:
         errs.append(f'C3 {ma} khối phong độ chỉ có {so_doi}/{2 * so_tran} đội')
