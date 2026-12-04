@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1640693356",
+    "commence_time": "2026-12-02T18:00:00Z",
+    "home_team": "Real Sociedad",
+    "away_team": "Real Madrid",
+    "nguon": "pinnacle.com (guest arcadia)",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2026-12-01T06:58:41Z",
+        "markets": [
+          {
+            "key": "spreads",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Real Sociedad",
+                "price": 1.962,
+                "point": 1.25
+              },
+              {
+                "name": "Real Madrid",
+                "price": 1.943,
+                "point": -1.25
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": 2.02,
+                "point": 3.75
+              },
+              {
+                "name": "Under",
+                "price": 1.87,
+                "point": 3.75
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1640691704",
+    "commence_time": "2026-12-02T20:30:00Z",
+    "home_team": "Barcelona",
+    "away_team": "Atletico Madrid",
+    "nguon": "pinnacle.com (guest arcadia)",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2026-12-01T06:58:41Z",
+        "markets": [
+          {
+            "key": "spreads",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Barcelona",
+                "price": 2.03,
+                "point": -1.5
+              },
+              {
+                "name": "Atletico Madrid",
+                "price": 1.877,
+                "point": 1.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": 1.935,
+                "point": 3.75
+              },
+              {
+                "name": "Under",
+                "price": 1.952,
+                "point": 3.75
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

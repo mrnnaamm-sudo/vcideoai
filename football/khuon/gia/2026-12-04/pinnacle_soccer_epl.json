@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1640919577",
+    "commence_time": "2026-12-03T20:00:00Z",
+    "home_team": "Tottenham Hotspur",
+    "away_team": "Fulham",
+    "nguon": "pinnacle.com (guest arcadia)",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2026-12-01T06:58:41Z",
+        "markets": [
+          {
+            "key": "spreads",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Tottenham Hotspur",
+                "price": 1.962,
+                "point": -0.75
+              },
+              {
+                "name": "Fulham",
+                "price": 1.943,
+                "point": 0.75
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": 2.01,
+                "point": 2.75
+              },
+              {
+                "name": "Under",
+                "price": 1.885,
+                "point": 2.75
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1640912243",
+    "commence_time": "2026-12-01T20:00:00Z",
+    "home_team": "Coventry City",
+    "away_team": "Ipswich Town",
+    "nguon": "pinnacle.com (guest arcadia)",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2026-12-01T06:58:41Z",
+        "markets": [
+          {
+            "key": "spreads",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Coventry City",
+                "price": 2.12,
+                "point": -0.25
+              },
+              {
+                "name": "Ipswich Town",
+                "price": 1.813,
+                "point": 0.25
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-01T06:58:41Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": 1.901,
+                "point": 2.75
+              },
+              {
+                "name": "Under",
+                "price": 1.99,
+                "point": 2.75
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
