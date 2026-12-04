@@ -728,6 +728,65 @@ def _ca13_hien_thi():
     return not loi_hien_thi(sim['hien_thi']['J1'],partial=True)
 
 
+def _ca_hien_thi_theo_giai():
+    from datetime import date
+    from khuon.giai import GIAI
+    from khuon.ke_hoach import (
+        _doi_so, addr, b1_validation_request, dia_chi, hien_thi_format_requests, hien_thi_labels,
+    )
+    from rules.cong_chan import _mo_phong
+
+    day = date(2026,12,5)
+    old_dates = [{'userEnteredValue':d} for d in ('28/11/2026','29/11/2026')]
+    old_rule = dict(strict=True, showCustomUi=True, condition=dict(type='ONE_OF_LIST',values=old_dates))
+    for ma,cf in GIAI.items():
+        tab, cot, slots = cf['tab'], cf['cot'], cf['hien_thi']
+        a5 = ('=IF($B$1=46360;LET(ngay;$B$1;VSTACK(HSTACK("DANH SÁCH KÈO");'
+              'HSTACK("NHẬN ĐỊNH & TIER");HSTACK("TOP 1");HSTACK("2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN");'
+              'HSTACK("Trận");FILTER(A150:A249;A150:A249=ngay);HSTACK("KẾT QUẢ CÁC TRẬN");'
+              'MAKEARRAY(1;8;LAMBDA(r;c;""));HSTACK("Nhóm (1R/kèo)");'
+              f'${cot["ngay"]}$150:${cot["ngay"]}$249;'
+              f'ff("Tier C (trừ thẻ)";(${cot["tier"]}$150:${cot["tier"]}$249="C")*NOT(REGEXMATCH(keo;"(?i)thẻ")))));'
+              '"Cũ")')
+        l5 = ('=HSTACK("TRỌNG TÀI CÁC TRẬN";HSTACK("Trận";"Trọng tài";"Nguồn mẫu";'
+              'MAKEARRAY(1;22;LAMBDA(r;c;""))))')
+        source = {addr(c,4):'Tiêu đề' for c in range(12,37)}
+        source.update({'A5':a5,'L5':l5,'A2':'Mẫu cũ','A3':'Tier cũ',
+                       slots['nguon']:'FotMob 401 • 20 phút',
+                       slots['chot']:'=IF($B$1=46360;"Chốt cũ";"Lịch sử")',
+                       slots['ten_mau']:'Tiêu đề cũ'})
+        options = dict(ngay=day,vung_phong_do=(2800,3199),vung_trong_tai=(3200,3400))
+        labels = hien_thi_labels(ma,source,**options)
+        for cell,formula in labels.items():
+            condition, _, history = _doi_so(formula[1:],'IF')
+            expected = source[cell][1:] if source[cell].startswith('=') else '"'+source[cell]+'"'
+            if not condition.endswith('=46361') or history!=expected:
+                return False
+        if labels!=hien_thi_labels(ma,dict(source,**labels),**options):
+            return False
+        if not all(rule['addConditionalFormatRule']['rule']['ranges'][0]['sheetId']==cf['sheet']
+                   for rule in hien_thi_format_requests(ma)):
+            return False
+        _, form, _ = _doi_so(labels['L5'][1:],'IF')
+        first = cot['khoi']
+        if not all(f'${first}${start}:${first}${end}=46361' in form
+                   for start,end in (options['vung_phong_do'],options['vung_trong_tai'])):
+            return False
+        before = [dict(range=dia_chi(tab,c),values=[['cũ']],formulas={c:source[c]})
+                  for c in labels]
+        before.append(dict(range=dia_chi(tab,'B1'),values=[['29/11/2026']],dataValidation=old_rule))
+        plan = [dict(cell=dia_chi(tab,c),value=v) for c,v in labels.items()]
+        request = b1_validation_request(ma,old_rule,day)
+        sim,_ = _mo_phong(before,[*plan,dict(requests=[request])],day,{ma:{}})
+        display = sim['hien_thi'][ma]
+        rule = display['B1']['dataValidation']
+        if (display['A5']!=labels['A5'] or display['B1']['value']!='29/11/2026'
+                or rule['condition']['values']!=[*old_dates,{'userEnteredValue':'05/12/2026'}]
+                or len(old_rule['condition']['values'])!=2 or not rule['strict']):
+            return False
+    return True
+
+
 def _ca13_trang_thai():
     from rules.noi_dung import loi_keo
     from khuon.trinh_bay import chk
@@ -785,6 +844,7 @@ CASES += [
     ('15','13.8 – Đếm mẫu FT/H1 và kiểm mốc/giá hồ sơ cũ',_ca13_muc15),
     ('22','13.9 – Cỡ mẫu xG thực, nhãn trọng tài và lý do từng trường',_ca13_xg_ref),
     ('17','13.10 – Kiểm L3 trên bản mô phỏng trước/sau áp kế hoạch',_ca13_hien_thi),
+    ('17','C17.7 – Công thức theo giải giữ ngày cũ, batchUpdate áp B1 đúng tab',_ca_hien_thi_theo_giai),
     ('9','13.11 – Trạng thái dữ liệu và nhãn Ưu tiên thẻ trên ô',_ca13_trang_thai),
     ('6','13.12 – Hai đội + giờ UTC, loại cache sai ID trận theo cặp đội',_ca13_dinh_danh),
     ('0','13.13 – CLI thiếu đầu vào báo tên tệp và lưu biên bản',_ca13_bien_ban),
