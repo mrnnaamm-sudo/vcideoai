@@ -8,7 +8,7 @@
   "ve_35": "Mốc trên vé \"04/12/2026 06:13 GMT+7\", trùng bản sửa Drive 1186 (06:13:52 VN); không có commit → phù hợp Codex phía ChatGPT (chưa xác minh).",
   "ket_qua_02_04_12": "Chưa xác định người ghi. PL 250–254, 295–299 có định dạng của khuon/ket_qua.py; PL 255–294, 210–219 và LL 190–199, 208–209 dùng định dạng khác (\"Đỏ 0–0\"). Repo không có ket_qua_02/03/04-12. Chấp góc 02–04/12 nằm ở PL 210–219 trên Sheet (engine ghi 350–359)."
  },
- "chua_xac_minh": "Tỉ số chưa đối chiếu FotMob (FotMob bị chặn từ container ngày 04/12). Dòng PL259 sau khi ghi lại theo repo (Xỉu 5,5 thẻ, chưa giá) vẫn giữ BA=\"Thắng\" của kèo cũ Tài 4,5 thẻ @2,03 – xem ghi chú luồng 02.",
+ "chua_xac_minh": "Tỉ số chưa đối chiếu FotMob (FotMob bị chặn từ container ngày 04/12). PL259 đã ghi lại theo repo (Xỉu 5,5 thẻ, chưa giá, tier C); BA259 đã xóa trống theo quyết định của Nam ngày 04/12 (kèo thiếu giá đã đá thì không chấm).",
  "ket_qua_29_11_chieu_toi": {
   "Ngoại hạng Anh": [
    {
@@ -1069,7 +1069,7 @@
     "gia": "",
     "tier": "C",
     "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
-    "ket_qua": "Thắng"
+    "ket_qua": ""
    },
    {
     "dong": 260,
