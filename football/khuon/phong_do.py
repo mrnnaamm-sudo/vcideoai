@@ -25,7 +25,7 @@ def main(ma,ngay,out,dong=None):
                 home=q['home']; i,j=(0,1) if home else (1,0)
                 if q.get('nguon')=='ESPN':        # số liệu từ khuon/espn.thong_ke
                     t=q['t']; P=lambda k:(t[k][i],t[k][j]) if t.get(k) else (None,None)
-                    c1t=q.get('h1'); cf=P('goc_ft'); y=P('vang'); rd=P('do'); sh=P('sut'); so=P('sut_trung'); fo=P('pham_loi'); sv=(None,None)
+                    c1t=q.get('h1'); cf=(q['cf'],q['ca']); y=P('vang'); rd=P('do'); sh=P('sut'); so=P('sut_trung'); fo=P('pham_loi'); sv=(None,None)
                     po=P('cam_bong')[0]; ht=q.get('ht')
                 else:
                     d=FM.tran(q['mid'],True); c=d['content']
@@ -38,7 +38,7 @@ def main(ma,ngay,out,dong=None):
                 ry=(rd[0] or 0,rd[1] or 0)
                 lg='ACL Elite' if q.get('acl') else q['lg'] if q['lg']!='J1' else 'J1 League'
                 if q.get('bu_so_lieu'): lg+=' • BÙ SỐ LIỆU'
-                nguon=' • '.join(filter(None,(q.get('nguon','FotMob'),q.get('nguon_h1'))))
+                nguon=' • '.join(filter(None,(q.get('nguon','FotMob'),q.get('nguon_ft'),q.get('nguon_h1'))))
                 rows.append([SER,lab,q['date'],q['opp'],'Nhà' if home else 'Khách',lg,
                   'Thắng' if q['gf']>q['ga'] else ('Hòa' if q['gf']==q['ga'] else 'Thua'),
                   f"{ht[0]}–{ht[1]}" if ht else '',f"{q['gf']}–{q['ga']}",n(c1t),n(cft-c1t if (cft is not None and c1t is not None) else None),n(cft),n(cf[0]),n(cf[1]),
@@ -51,9 +51,9 @@ def main(ma,ngay,out,dong=None):
             ga=sum(q['ga'] for q in R)/len(R) if R else None
             diem=f"{gf:.1f}–{ga:.1f}".replace('.',',') if R else ''
             nguon_tb=R[0].get('nguon','FotMob') if R else 'FotMob'
-            nguon_h1=next((q['nguon_h1'] for q in R if q.get('nguon_h1')),None)
+            nguon_goc=dict.fromkeys(q[k] for k in ('nguon_ft','nguon_h1') for q in R if q.get(k))
             F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',diem,*[avg(k) for k in range(9,21)],'','','','',
-                      ' • '.join(filter(None,(nguon_tb,nguon_h1)))]]
+                      ' • '.join((nguon_tb,*nguon_goc))]]
     json.dump(F,open(out,'w'),ensure_ascii=False); print(len(F),'dòng →',out)
     TT=[]
     for m in M:

@@ -36,7 +36,14 @@ def au_of(b):
     key={'tot':None,'cor':'cor','h1':'h1','card':'cards'}[mk]; L=x['line']
     def vals(R): return [(q['gf']+q['ga']) if mk=='tot' else q[key] for q in R if (mk=='tot' or q.get(key) is not None)]
     def d(nm,v): return f"{nm} TB {lg(round(sum(v)/len(v),1))}, Tài {sum(1 for z in v if z>L)}/{len(v)}" if v else f"{nm} không có số liệu"
-    return f"Mẫu 10 trận (mốc {lg(L)}): {d(h_,vals(H))}; {d(a_,vals(A))}."
+    moc='mốc' if b['s']['odds'] else 'mốc tham chiếu mô hình'
+    return f"Mẫu 10 trận ({moc} {lg(L)}): {d(h_,vals(H))}; {d(a_,vals(A))}."
+def h2h_of(b):
+    hh=b['h2h']
+    if not b['s']['odds']:
+        return 'Mục 31: chờ cửa/mốc thật để tính H2H'
+    from rules import h2h as H2H
+    return H2H.ghi_keo(b['mk'],b['x']['line'],b['s']['side'],hh['ds'],hh['th'])
 def av_of(b):
     s=b['s']; src='giá người dùng' if b['mk'] in('cor','h1','card','chc') else 'Pinnacle'
     t=f"Gộp {pc(s['ps'])} (mẫu) / mô hình {pc(s['pm'] if not s['odds'] else (s['evm']+1)/s['odds'])}"+(f" so với hòa vốn {pc(1/s['odds'])}; thị trường ({src}, bỏ biên) {pc(s['pf'])}" if s['odds'] and s['pf'] else '')+'.'
@@ -50,8 +57,7 @@ def av_of(b):
         else: t+=f" Trọng tài {r.get('name') or 'chưa công bố'}: chưa có số liệu."
     hh=b.get('h2h')   # mục 31 (chỉ ghi chú): % kèo hiện tại trên H2H; dòng đầu mỗi trận (chấp bàn) thêm danh sách + cờ
     if hh is not None:
-        from rules import h2h as H2H
-        t+=' '+H2H.ghi_keo(b['mk'],b['x']['line'],b['s']['side'],hh['ds'],hh['th'])+'.'
+        t+=' '+h2h_of(b)+'.'
         if b['mk']=='hc': t+=' '+hh['txt']+'.'
     return t
 def bk_text(b,raw):
@@ -71,6 +77,10 @@ def payload(MATCH,ser,src_txt):
         hasB=any(o['t'] in('A','B') and o['mk']!='card' and not o.get('abn') for o in bs); hasCp=any(o['t']=='C+' and o['mk']!='card' for o in bs)
         for b in bs:
             s=b['s']; c,base=base_of(b); t=b['t']; notes=list(b['notes']); pre=[]
+            if not s['odds']:
+                base='Tham chiếu mô hình • '+base.split(' • ',1)[1]
+                if any(m=='8' and 'B chờ giá' in k for m,k,_ in b['steps']):
+                    pre.append('đủ B chờ giá')
             if b.get('nodata') is not None: pre.append(notes.pop(0))
             if b.get('abn'): pre.append(next((n for n in notes if n.startswith('⚠')),'⚠ KÈO BẤT THƯỜNG')); notes=[n for n in notes if not n.startswith('⚠')]
             if b['mk']=='hc' and not hasB: pre.append('Trận không có tier B, chỉ có C+ ½R' if hasCp else 'KHÔNG VÀO (trận không có kèo tier B)')
@@ -87,21 +97,22 @@ def payload(MATCH,ser,src_txt):
             fh,fa=full_names(b['lab']); x=b['x']
             c1,c2=(fh,fa) if b['mk'] in('hc','chc') else ('Tài','Xỉu')
             o1,o2=x['sides'][0]['odds'],x['sides'][1]['odds']
-            odl=[ser,b['time'],f"{b['time']} • {b['lab']}",NM[b['mk']],lg(x['line']),c1,o1 or '',c2,o2 or '']
+            thi_truong=[lg(x['line']),c1,o1 or '',c2,o2 or ''] if o1 or o2 else ['']*5
+            odl=[ser,b['time'],f"{b['time']} • {b['lab']}",NM[b['mk']],*thi_truong]
             if b['mk'] in('cor','h1'):
                 v,why=verdict_flags('Tài' if s['side']==0 else 'Xỉu',b['flags'] or [])
                 tail=f" • Kèo đang chọn: {c}{(' @'+f2(s['odds'])) if s['odds'] else ''} (tier {t}) → lối đá {v.upper() if v=='phản bác' else v}"+(': điểm cộng (không nâng tier)' if v=='ủng hộ' else '')
                 m=b['cs'].get('m') or {}
-                bl=(b['cs']['txt'] if b['mk']=='cor' else (f"Góc H1 theo lối đá: {lg(round(m['h1'],1))} (FT {lg(round(m['tot'],1))})" if m.get('h1') is not None else 'Góc H1 theo lối đá: thiếu số liệu'))+tail
+                bl=(b['cs']['txt'] if b['mk']=='cor' else (f"Góc H1 theo lối đá: {lg(round(m['h1'],1))} (FT {lg(round(m['tot'],1))})" if m.get('h1') is not None else 'Góc H1 theo lối đá: thiếu số liệu'))+(tail if s['odds'] else '')
             elif b['mk']=='chc':
                 kq=next((k for mm,k,d in b['steps'] if mm=='30(c)'),'')
-                bl=f"Chấp góc (mục 30): kỳ vọng mô hình {lg(round(b['kv']['ch'],1))}–{lg(round(b['kv']['ca_'],1))} • kèo đang chọn {c} (tier {t}) → cờ lối đá: {kq}"
+                bl=f"Chấp góc (mục 30): kỳ vọng mô hình {lg(round(b['kv']['ch'],1))}–{lg(round(b['kv']['ca_'],1))}"+(f" • kèo đang chọn {c} (tier {t}) → cờ lối đá: {kq}" if s['odds'] else '')
             elif b['mk']=='card': bl='KÈO THẺ (mục 29, RR riêng): '+next((k for mm,k,d in b['steps'] if mm in('29','29(g)')),'')
             else: bl=''
             mau=sorted({q.get('lg') for q in b['H']+b['A'] if q.get('lg')})
-            nguon=' • '.join(filter(None,(src_txt,b.get('nguon_h1'))))
+            nguon=' • '.join(filter(None,(src_txt,b.get('h2h_nguon'),b.get('nguon_ft'),b.get('nguon_h1'))))
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],
-                asy=[c,s['odds'] if s['odds'] else '',vn_num(au_of(b)),vn_num(av_of(b)),t,nguon,vn_num(ay)],odl=odl,bl=vn_num(bl),
+                asy=[c if s['odds'] else '',s['odds'] or '',vn_num(au_of(b)),vn_num(av_of(b)),t,nguon,vn_num(ay)],odl=odl,bl=vn_num(bl),
                 bk=vn_num(b.get('bk')) if b['mk']=='hc' else None,lab=b['lab'],ser=ser,
                 pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,steps=b['steps'],abn=b.get('abn'))
     return PAY
