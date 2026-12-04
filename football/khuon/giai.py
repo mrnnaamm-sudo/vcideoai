@@ -18,7 +18,7 @@ GIAI={
            tt=('hc','tot','cor','h1','card','chc'),tra_ve=5),
 }
 # Vị trí các trường logic trong nguồn dữ liệu và công thức dùng chung.
-COT = dict(ngay='AQ', tran='AR', phan_tich='AS', gia='AT', mau_keo='AU', can_cu='AV', nguon='AX', tier='AW',
+COT = dict(ngay='AQ', tran='AR', gio='BC', phan_tich='AS', gia='AT', mau_keo='AU', can_cu='AV', nguon='AX', tier='AW',
            ket_luan='AY', thuc_te='AZ', ket_qua='BA', danh_sach='BB', thi_truong='BE',
            het_danh_sach='BJ', xi='BK', loi_da='BL', khoi='BP', nhom='BQ',
            het_trong_tai='BZ', het_phong_do='CO')
@@ -35,6 +35,16 @@ for ma, cf in GIAI.items():
     cf['hien_thi'] = dict(chon_ngay='B1', keo='A5', phong_do='L5', nguon='L3',
                          chot='I3' if ma!='CL' else 'L3', ten_mau='L1' if ma=='J1' else 'J2')
     cf['dong_phong_do'] = (2600,3099) if ma=='J1' else None
+    # Khung hiển thị chung (khuon/hien_thi.py, A1 mục 17/3/4): ngày ≥ mốc dùng một khung chuẩn đọc theo B1;
+    # phong độ và trọng tài chỉ ghi trong các dải cố định dưới đây (cổng chặn kiểm C3.2/C4.2; khoi_bo_sung chỉ cấp dòng trong dải).
+    cf['hien_thi_moc'], cf['vung_phong_do'], cf['vung_trong_tai'] = {
+        'PL':(46361,((2800,3199),(3500,4999)),((3200,3400),)),
+        'LL':(46361,((2800,3199),(3500,4999)),((3200,3400),)),
+        'BL':(46361,((2800,3199),(3500,4999)),((3200,3400),)),
+        'EL':(46354,((3700,4099),(4400,4999)),((4100,4300),)),
+        'CL':(46353,((3000,3399),(3700,4999)),((3400,3600),)),
+        # J1 giữ khung J1 riêng (ISNUMBER($B$1)); L5 đọc các dải dưới đây (mở rộng 04/12 vì dải cũ sắp đầy).
+        'J1':(None,((2300,2519),(2600,3099),(3400,4999)),((2520,2560),(3100,3300)))}[ma]
 
 # FotMob top flights. Các ID ngoài danh mục chỉ được lấy qua primaryLeague đã xác minh.
 VDQG = {

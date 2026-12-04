@@ -254,7 +254,7 @@ from urllib.error import HTTPError
 from khuon import fotmob as FM, nap
 from khuon.giai import ten_mau
 from khuon.chot import tran_cung_khung
-from khuon.ke_hoach import changes,simulate
+from khuon.ke_hoach import addr,changes,simulate
 from khuon.ket_qua import ket_qua_keo,grp,bang_rr,hieu_chuan
 from rules.noi_dung import loi_hien_thi
 from khuon.phong_do import dong_trong_tai,thanh_tich
@@ -435,6 +435,13 @@ CASES += [
 ]
 
 
+def _j1_l5_dai():
+    from khuon import hien_thi as H
+    from khuon.giai import GIAI
+    cf=GIAI['J1']
+    return [H._j1_loc(cf['cot'],cf[k],H.J1_HET) for k in ('vung_phong_do','vung_trong_tai')]
+
+
 def _fixture_cong():
     from datetime import date,timedelta
     from khuon.giai import GIAI
@@ -491,6 +498,16 @@ def _fixture_cong():
     for span,rows in (('BP2600:CO2621',form),('BP2530:BZ2530',[ref])):
         before.append(dict(range=f"'{tab}'!{span}",values=[]))
         plan.append(dict(range=f"'{tab}'!{span}",values=rows))
+    # Khung hiển thị J1 (tổng quát theo ISNUMBER($B$1)) – cổng C17.8 bắt buộc có bản đọc công thức hàng 1–5.
+    hang=[['']*12 for _ in range(5)]
+    hang[1][0]='Mẫu 10 trận gần nhất (VĐQG + cúp châu lục)'; hang[2][0]='Tier theo mục 8 • C+'
+    hang[0][11]='PHONG ĐỘ (VĐQG + cúp châu lục)'; hang[2][11]='FotMob nguồn chính, 401 • Chốt 20 phút trước giờ đá'
+    before.append(dict(range=f"'{tab}'!A1:L5",values=hang,
+                       formulas=dict({c:'=IF(ISNUMBER($B$1);"khung";"")' for c in ('I1','I2','J2','I4','J4','I5')},
+                                     I3='=IF(ISNUMBER($B$1);"Chốt giá và đội hình 20 phút trước giờ đá";"")',
+                                     A5='=IF(ISNUMBER($B$1);"DANH SÁCH KÈO|NHẬN ĐỊNH & TIER|TOP 1|ƯU TIÊN MỖI TRẬN|'
+                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|Tier C+|$AQ$150:$AQ$399";"")',
+                                     L5='=IF(ISNUMBER($B$1);"'+'|'.join(_j1_l5_dai())+'|TRỌNG TÀI CÁC TRẬN";"")')))
     return ngay,engine,{'J1':sheet},before,plan
 
 
@@ -655,9 +672,9 @@ def _ca13_dong():
     old=[46362,'FC Augsburg • '+label,'TB 0 trận']+['']*23
     new=[46362,'Augsburg • '+label,'TB 0 trận']+['']*23
     read=[dict(range=f"'Bundesliga'!BP{r}:CO{r}",values=[data])
-          for r,data in ((2101,old),(2410,new))]
-    plan=khoi_bo_sung(read,{'BL':[new]},{'BL':[]})
-    return [x['range'] for x in plan]==["'Bundesliga'!BP2410:CO2410"]
+          for r,data in ((2801,old),(2810,new),(2410,new))]
+    plan=khoi_bo_sung(read,{'BL':[new]},{'BL':[]})   # 2410 ngoài dải khung đọc → không dùng
+    return [x['range'] for x in plan]==["'Bundesliga'!BP2810:CO2810"]
 
 
 def _ca13_luc_luong():
@@ -1178,5 +1195,210 @@ def run():
         for b_ in bb:
             if b_ not in have: err.append(f"mục {m}: bước '{b_}' bộ máy chấm nhưng KHÔNG có ca kiểm ý nghĩa")
     return len(CASES),err
+
+# ---- A1 mục 17/3/4: khung hiển thị chung theo ngày (lỗi 04/12: khối trống vì danh sách ngày cứng) ----
+def _nguon_khung_cu():
+    """Công thức kiểu cũ trên Sheet: nhánh mẫu mới chỉ cho danh sách ngày cứng."""
+    ds='OR($B$1=46354;$B$1=46355;$B$1=46357;$B$1=46359)'
+    src={'A2':'=IF(OR($B$1=46354;$B$1=46355);"Giờ Việt Nam";"Đang xem")','A3':'=IF(OR($B$1=46354;$B$1=46355);"Tier";"B")',
+         'I1':'=IF(OR($B$1=46354;$B$1=46355);"CĂN CỨ & DỰ ĐOÁN";"ĐỐI CHIẾU ĐÚNG SÂN")',
+         'I2':'=IF(OR($B$1=46354;$B$1=46355);"THỐNG KÊ / PHONG ĐỘ";"NHÀ • VĐQG")',
+         'J2':'=IF(IF(ISNUMBER($B$1);$B$1;IFERROR(DATEVALUE($B$1);0))=46361;"NHẬN ĐỊNH";"KHÁCH • VĐQG")',
+         'I3':'=IF(IF(ISNUMBER($B$1);$B$1;IFERROR(DATEVALUE($B$1);0))=46361;"Chốt";"T–H–B")',
+         'I4':'=IF(OR($B$1=46354;$B$1=46355);"PHONG ĐỘ";"Phân tích sân nhà")',
+         'J4':'=IF(OR($B$1=46354;$B$1=46355);"KẾT LUẬN";"Phân tích sân khách")',
+         'A5':'=IF(IF(ISNUMBER($B$1);$B$1;IFERROR(DATEVALUE($B$1);0))=46361;LET(ngay;46361;VSTACK(1));"")',
+         'I5':f'=IF({ds};LET(ngay;$B$1;FILTER($AV$150:$AV$249;$AQ$150:$AQ$249=ngay));"CĂN CỨ CHỌN KÈO")',
+         'K5':f'=IF({ds};"";"x")','L5':f'=IF({ds};FILTER($BQ$2300:$CS$2519;$BP$2300:$BP$2519=$B$1);"")'}
+    for i in range(29):
+        src[addr(12+i,4)]=f'=IF(OR($B$1=46354;$B$1=46355);"h{i}";"o{i}")'
+    return src
+
+
+def _ca_khung_ngay_cung():
+    from khuon import hien_thi as H
+    src=_nguon_khung_cu()
+    loi=H.loi_khung('LL',src,[46361])
+    return any('I5' in e for e in loi) and any('I1' in e for e in loi) and any('L5' in e for e in loi)
+
+
+def _ca_khung_dung_lai():
+    from khuon import hien_thi as H
+    src=_nguon_khung_cu()
+    moi=H.ke_hoach_khung('LL',src,H.MAU_A5)
+    gop=dict(src,**moi)
+    ok=not H.loi_khung('LL',gop,[46361,46362,46400])            # mọi ngày ≥ mốc, kể cả ngày chưa có
+    ok&=H.ke_hoach_khung('LL',gop,H.MAU_A5)=={}                  # chạy lại không đổi
+    ok&=gop['I5'].endswith(src['I5'][1:]+')')                     # ngày cũ giữ nguyên công thức cũ
+    ok&='46361' not in H._doi_so(gop['A5'][1:],'IF')[1]          # khung chuẩn không gắn ngày
+    ok&='VSTACK($BP$2800:$BP$3199;$BP$3500:$BP$4999)=ngay' in gop['L5'] and '$BP$3200:$BP$3400=ngay' in gop['L5']
+    return ok
+
+
+def _ca_khung_cl():
+    from khuon import hien_thi as H
+    src={c:'=IF(OR($B$1=46351;$B$1=46352);"x";"y")' for c in ('A2','A3','I1','I4','J4','A5','I5','J5','J2','L3')}
+    moi=H.ke_hoach_khung('CL',src,H.MAU_A5)
+    gop=dict(src,**moi)
+    return (not H.loi_khung('CL',gop,[46365]) and '$AN$150:$AN$399' in gop['I5']
+            and '$AN$150:$AN$399=ngay' in H._doi_so(gop['A5'][1:],'IF')[1]
+            and '$AY$150:$AY$399=ngay' in H._doi_so(gop['A5'][1:],'IF')[1] and 'VSTACK($BM$3000:$BM$3399;$BM$3700:$BM$4999)=ngay' in gop['J5'])
+
+
+def _ca_dai_phong_do():
+    from khuon import hien_thi as H
+    return (H.loi_dai('PL',['BP2850','BQ3210','AQ200'])==[]
+            and any('BP2600' in e for e in H.loi_dai('PL',['BP2600'])))
+
+
+def _ca_j1_dai_mo_rong():
+    from khuon import hien_thi as H
+    from khuon.giai import GIAI
+    cot=GIAI['J1']['cot']
+    cu='=IF(ISNUMBER($B$1);'+';'.join(H._j1_loc(cot,d,H.J1_HET) for d in H.J1_DAI_CU)+';"")'
+    moi=H.ke_hoach_j1({'L5':cu})
+    khung={c:'=IF(ISNUMBER($B$1);"x";"")' for c in ('I1','I2','J2','I3','I4','J4','A5','I5')}
+    return (bool(moi) and H.ke_hoach_j1(moi)=={} and '$BP$3100:$BP$3300' in moi['L5'] and '$BQ$3400:$CS$4999' in moi['L5']
+            and any('L5 chưa đọc đủ dải' in e for e in H.loi_khung('J1',dict(khung,L5=cu),[46362]))
+            and not H.loi_khung('J1',dict(khung,**moi),[46362])
+            and H.loi_dai('J1',['BP3150','BP2700'])==[] and H.loi_dai('J1',['BP3350']))
+
+
+def _ca_format_khung():
+    from khuon import hien_thi as H
+    from khuon.giai import GIAI
+    q=lambda f,c0,c1:{'ranges':[{'sheetId':0,'startRowIndex':4,'endRowIndex':399,'startColumnIndex':c0,'endColumnIndex':c1}],
+                      'booleanRule':{'condition':{'type':'CUSTOM_FORMULA','values':[{'userEnteredValue':f}]},'format':{}}}
+    pl=[q('=$A5="Trận"',0,8),q('=$M5="TB 10 TRẬN"',11,40),q('=$H5="Ưu tiên 1"',7,8)]
+    sh=lambda ma,rules:{'properties':{'sheetId':GIAI[ma]['sheet']},'conditionalFormats':rules}
+    thieu=H.format_thieu('EL',[sh('PL',pl),sh('EL',[q('=$A5="Trận"',0,8)])])
+    moi=[x['addConditionalFormatRule']['rule'] for x in thieu]
+    return (len(thieu)==1 and moi[0]['ranges'][0]['sheetId']==GIAI['EL']['sheet']
+            and H.format_thieu('EL',[sh('PL',pl),sh('EL',[q('=$A5="Trận"',0,8)]+moi)])==[])
+
+
+def _ca_b1_theo_vung():
+    import datetime as _dt
+    from khuon import hien_thi as H
+    f={c:'=IF(OR($B$1=46351;$B$1=46352);"x";"y")' for c in ('A2','A3','I1','I4','J4','A5','I5','J5','J2','L3')}
+    dv={'condition':{'type':'ONE_OF_RANGE','values':[{'userEnteredValue':"='Champions League'!$BK$5:$BK$5000"}]},'strict':True}
+    cells,req=H.ke_hoach_tu_ban_doc([dict(range="'Champions League'!A1:AM5",values=[],formulas=f,dataValidation=dv)],
+                                    ['CL'],_dt.date(2026,12,9))
+    return bool(cells) and req==[]
+
+
+def _ca_hien_thi_that():
+    from khuon import hien_thi as H
+    g={'A5':'DANH SÁCH KÈO • GIỜ VIỆT NAM','A6':'Trận','A7':'k1','A8':'k2','A10':'NHẬN ĐỊNH & TIER',
+       'A11':'Tier','A12':'Trận','A13':'k1','A14':'k2','A16':'★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2)',
+       'A18':'2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN','A20':'KẾT QUẢ CÁC TRẬN • RR','A22':'BẢNG RR THEO NHÓM',
+       'I12':H.NHAN_CAN_CU,'J12':H.NHAN_KET_LUAN,'I13':'cc1','I14':'cc2','J13':'kl1','J14':'kl2',
+       'L20':'A • A – B','M20':'TB 10 trận','L21':'B • A – B','M21':'TB 10 trận','L25':'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ','L26':'Trận','L27':'12:00 • A – B'}
+    dung=H.loi_hien_thi_that('LL',g,2,1)
+    trong=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('I13','I14')},2,1)
+    loi_ref=H.loi_hien_thi_that('LL',dict(g,M30='#REF!'),2,1)
+    thieu_pd=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('M20','M21')},2,1)
+    thieu_tt=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k!='L27'},2,1)
+    xa=H.loi_hien_thi_that('LL',dict({k:v for k,v in g.items() if k not in ('L25','L26','L27')},
+                                     L399='TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ',L400='Trận',L401='12:00 • A – B'),2,1)
+    return (dung==[] and any('trống 2/2' in e for e in trong) and any('#REF!' in e for e in loi_ref)
+            and any('0/2 đội' in e for e in thieu_pd) and any('trọng tài chỉ có 0/1' in e for e in thieu_tt) and xa==[])
+
+
+def _ca_thieu_ban_doc_khung():
+    from datetime import date
+    from khuon import hien_thi as H
+    try:
+        H.ke_hoach_tu_ban_doc([dict(range="'La Liga'!AQ150:BL399",values=[])],['LL'],date(2026,12,6))
+    except ValueError as exc:
+        return 'thiếu công thức khung' in str(exc)
+    return False
+
+
+CASES += [
+    ('17','C17.8 – khung có danh sách ngày cứng (lỗi 04/12) bị cổng chặn ở I1/I5/L5',_ca_khung_ngay_cung),
+    ('17','C17.8 – bộ máy dựng khung chung: mọi ngày ≥ mốc, ngày cũ giữ nguyên, chạy lại không đổi',_ca_khung_dung_lai),
+    ('17','C17.8 – tab CL lệch 3 cột: khung chung dời đúng cột dữ liệu và dải phong độ',_ca_khung_cl),
+    ('17','C17.7 – giá trị thật trên Sheet: khối có tiêu đề mà trống / #REF! bị chặn',_ca_hien_thi_that),
+    ('17','C17.8 – thiếu bản đọc công thức khung thì không lập kế hoạch',_ca_thieu_ban_doc_khung),
+    ('3','C3.2/C4.2 – phong độ/trọng tài ngoài dải khung đọc bị chặn',_ca_dai_phong_do),
+]
+
+
+# ---- Đối chiếu A1 ↔ bộ máy 04/12: mục chưa có ca kiểm, sửa chỗ bộ máy làm khác A1 ----
+def _ca11_tai_dung():
+    import json as _j, tempfile
+    from khuon import fotmob as F
+    with tempfile.TemporaryDirectory() as tmp:
+        path=os.path.join(tmp,'n_1.json')
+        open(path,'w').write(_j.dumps({'_fotmob':{'source':'FotMob API'},'x':1}))
+        with patch.object(F,'_download',side_effect=AssertionError('không được tải lại')):
+            return F._get('/api/x','/x',path,3600,lambda d:'x' in d)['x']==1
+
+
+def _ca12_dem_the():
+    from khuon.nap import diem_the, the_su_kien
+    md=lambda *c:{'content':{'matchFacts':{'events':{'events':[{'type':'Card','card':x,'isHome':i%2==0}
+                                                                 for i,x in enumerate(c)]}}}}
+    ev=the_su_kien(md('Yellow','YellowRed','Red'))   # nhà: vàng + đỏ trực tiếp; khách: thẻ vàng thứ hai
+    return (diem_the(md('Yellow'))==1 and diem_the(md('Red'))==2 and diem_the(md('Yellow','Red'))==3
+            and diem_the(md('Yellow','YellowRed'))==2 and diem_the(md('Yellow','Yellow','Red'))==4
+            and diem_the({},(2,1),(0,1))==5 and diem_the(md('Lạ'),(1,0),(0,0))==1
+            and ev==((1,1),(1,0)) and sum(ev[0])+2*sum(ev[1])==diem_the(md('Yellow','YellowRed','Red')))
+
+
+def _ca19_mo_hinh():
+    from model import evaluate
+    rec=lambda home:dict(gf=1,ga=1,cf=5,ca=5,cor=10,h1=4,cards=4,home=home)
+    H=[rec(True) for _ in range(10)]; A=[rec(False) for _ in range(10)]
+    kv,_=evaluate(H,A,{},None,(1800,1580),(None,None),(None,None),1.0)
+    se=(1800-1580+65)/220
+    return abs(kv['sup']-0.25*se)<1e-9 and abs(kv['tot']-2)<1e-9 and abs(kv['cor']-10)<1e-9 and abs(kv['card']-4)<1e-9
+
+
+def _ca21_he_so_giai():
+    import re as _re
+    from model import COEF, lgf
+    from khuon.nap import he_so_giai
+    from rules.a1_sync import sections
+    a1={k.strip() for k in _re.findall(r'([A-Za-zÀ-ỹ ]+) \d+,\d', sections()['21'].split(':',2)[2].split('Hệ số điều chỉnh')[0])}
+    return (len(COEF)==len(a1)==25 and he_so_giai('Barcelona','Arsenal')==(87.9,108.2)
+            and he_so_giai('Barcelona','Real Madrid')==(None,None)
+            and lgf(108.2,15.8)==1.07 and lgf(15.8,108.2)==0.93 and abs(lgf(108.2,87.9)-(108.2/87.9)**0.08)<1e-12)
+
+
+def _ca25_elo_bxh():
+    from khuon.nap import elo_bxh
+    lg={'table':[{'data':{'table':{'all':[{'id':7,'scoresStr':'20-10','played':10}]}}}]}
+    return elo_bxh(lg,7)==(1500+110*1.0,'Elo ước tính (BXH)')
+
+
+def _ca_moi_muc_co_ca():
+    """A1 = bộ máy: mục nào của A1 cũng phải có phần bộ máy (registry) và ít nhất 1 ca kiểm ý nghĩa."""
+    from rules.a1_sync import sections
+    from rules import registry as R
+    co={m.split('(')[0] for m,_,_ in CASES}
+    for r in R.REG.values():
+        for b in ([r['buoc']] if isinstance(r.get('buoc'),str) else r.get('buoc') or []):
+            if any(m==b for m,_,_ in CASES):
+                co.add(str([k for k,v in R.REG.items() if v is r][0]))
+    thieu=[m for m in sections() if m!='đầu' and (m not in co or int(m) not in R.REG)]
+    if thieu:
+        raise AssertionError(f'Mục A1 chưa có bộ máy/ca kiểm: {thieu}')
+    return True
+
+
+CASES += [
+    ('11','Mục 11 – tệp FotMob còn hạn được dùng lại, không tra web lại',_ca11_tai_dung),
+    ('12','Mục 12 – đếm thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2 (theo sự kiện)',_ca12_dem_the),
+    ('19','Mục 19 – Poisson + 25% Elo (Δ+65)/220, góc FT chéo nhà/khách, thẻ TB × trọng tài × tính chất',_ca19_mo_hinh),
+    ('21','Mục 21 – bảng hệ số đúng 25 giải A1, chỉ khi khác giải, mũ 0,08, giới hạn 0,93–1,07',_ca21_he_so_giai),
+    ('25','Mục 25 – Elo ước tính = 1500 + 110 × hiệu số/trận khi không có ClubElo',_ca25_elo_bxh),
+    ('4','C3.2/C4.2 – J1 L5 đọc thêm dải mở rộng (chạy lại không đổi); ghi ngoài dải bị chặn',_ca_j1_dai_mo_rong),
+    ('17','C17.7 – định dạng khung mọi tab như tab chuẩn PL (cột A–K), bổ sung đúng quy tắc thiếu, chạy lại không đổi',_ca_format_khung),
+    ('17','C17.7 – B1 CL lấy danh sách ngày từ vùng (ONE_OF_RANGE) → không sửa quy tắc, vẫn dựng khung',_ca_b1_theo_vung),
+    ('0','A1 = bộ máy – mọi mục A1 có phần bộ máy và ca kiểm (thiếu → cổng chặn)',_ca_moi_muc_co_ca),
+]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

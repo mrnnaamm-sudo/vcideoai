@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from khuon import kiem_du
+from khuon import hien_thi as HT, kiem_du
 from khuon.giai import GIAI
 from khuon.dinh_danh import doi_key, nhan_tran, thi_truong
 from khuon.ke_hoach import (
@@ -166,6 +166,10 @@ def _mo_phong(before, plan, ngay, payload):
             display['ngay'] = [ngay.strftime('%d/%m/%Y')]
         if display:
             sim.setdefault('hien_thi',{})[ma] = display
+        khung = HT.cong_thuc_ban_doc(before, tab)
+        khung.update({c['cell']:c['value'] for c in updates[tab] if coord(c['cell'])[1]<=5})
+        sim.setdefault('khung',{})[ma] = khung
+        sim.setdefault('o_ghi',{})[ma] = [c['cell'] for c in updates[tab]]
     return sim, cells
 
 
@@ -219,9 +223,12 @@ def khoi_bo_sung(before, form, refs):
         tab, col = cf['tab'], cf['cot']
         first = col['khoi']
         C = cells[tab]
-        for end,rows in ((col['het_phong_do'],data),(col['het_trong_tai'],refs[ma])):
+        for end,rows,dai in ((col['het_phong_do'],data,cf.get('vung_phong_do')),
+                             (col['het_trong_tai'],refs[ma],cf.get('vung_trong_tai'))):
             width = coord(end+'1')[0]-coord(first+'1')[0]+1
             positions = _bp_rows(areas[tab],first,end)
+            if dai:   # A1 mục 3/4: chỉ cấp dòng trong dải khung hiển thị đọc (giai.py)
+                positions = [r for r in positions if r in HT.dong_dai(dai)]
             old_rows = [(r,_row(C,first,end,r)) for r in positions]
             old_groups = {_khoi_key(block[0][1]):[r for r,_ in block]
                           for block in _nhom_lien_tiep([(r,row) for r,row in old_rows if row[0] and row[1]])}
@@ -237,7 +244,8 @@ def khoi_bo_sung(before, form, refs):
                 starts = old[:1] if old else positions
                 start = next((r for r in starts if set(range(r,r+n)) <= allowed),None)
                 if start is None:
-                    raise ValueError(f'{tab} {group[0][1]} {first}:{end}: không có {n} dòng liền nhau trong bản đọc')
+                    raise ValueError(f'{tab} {group[0][1]} {first}:{end}: không có {n} dòng liền nhau trong bản đọc'
+                                     + (f' thuộc dải {dai} (đọc đủ dải, xem hien_thi.vung_doc)' if dai else ''))
                 new = set(range(start,start+n))
                 for r in sorted(set(old)-new):
                     plans.append(dict(range=dia_chi(tab,f'{first}{r}:{end}{r}'),values=[['']*width]))
@@ -263,6 +271,10 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
                               for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
             errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))
+            if ket_qua is None:   # A1 mục 17/3/4: khung hiển thị chung + dải phong độ/trọng tài (C17.8, C3.2, C4.2)
+                for ma in payload:
+                    errors.extend(HT.loi_khung(ma,sim['khung'][ma],[(ngay-dt.date(1899,12,30)).days]))
+                    errors.extend(HT.loi_dai(ma,sim['o_ghi'][ma]))
         if ket_qua is not None:
             errors.extend(kiem_du.kiem_ket_qua(cells,ket_qua,rr))
     except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
