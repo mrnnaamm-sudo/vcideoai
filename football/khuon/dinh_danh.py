@@ -10,7 +10,15 @@ ALIASES = {
     'jef united ichihara chiba':'jef united chiba', 'jef united':'jef united chiba',
     'tokyo verdy 1969':'tokyo verdy', 'kyoto sanga fc':'kyoto sanga', 'kyoto sanga':'kyoto sanga',
     'newcastle':'newcastle united', 'tottenham hotspur':'tottenham', 'spurs':'tottenham',
+    # Pinnacle (Arcadia) ↔ FotMob – rà 6 giải 04/12/2026 khi Odds API 401
+    'deportivo alaves':'alaves', 'deportivo la coruna':'deportivo a coruna', 'athletic bilbao':'athletic club',
+    'bayern munich':'bayern munchen', 'fc bayern munchen':'bayern munchen', '1 koln':'koln', 'vfb stuttgart':'stuttgart',
+    'lask linz':'lask', 'psv eindhoven':'psv', 'internazionale':'inter', 'inter milan':'inter', 'ac milan':'milan',
+    'union st gilloise':'union saint gilloise', 'royale union saint gilloise':'union saint gilloise',
+    'nk celje':'celje', 'olympiakos':'olympiacos', 'olympiacos piraeus':'olympiacos',
 }
+# Chữ không tách dấu bằng NFD (ø, ł, ß…) → chữ Latin cơ bản
+CHU_DAC_BIET = str.maketrans({'ø':'o','ł':'l','đ':'d','ð':'d','ß':'ss','æ':'ae','œ':'oe','ı':'i','þ':'th'})
 MARKETS = {
     'hc':('chấp bàn','chấp ft','chấp bàn ft'), 'tot':('tài/xỉu bàn','tài xỉu bàn','tài/xỉu ft','tài/xỉu bàn ft'),
     'cor':('góc ft','tài/xỉu góc ft','tài xỉu góc ft','tài/xỉu góc'),
@@ -21,7 +29,7 @@ MARKETS = {
 
 def doi_key(name):
     normalized = ''.join(c for c in unicodedata.normalize('NFD',str(name).casefold())
-                         if unicodedata.category(c)!='Mn')
+                         if unicodedata.category(c)!='Mn').translate(CHU_DAC_BIET)
     label = ' '.join(w for w in re.findall(r'[^\W_]+',normalized) if w not in ('fc','afc','cf','cfp'))
     return ALIASES.get(label,label)
 

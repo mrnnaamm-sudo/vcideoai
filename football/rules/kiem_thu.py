@@ -1400,5 +1400,32 @@ CASES += [
     ('0','A1 = bộ máy – mọi mục A1 có phần bộ máy và ca kiểm (thiếu → cổng chặn)',_ca_moi_muc_co_ca),
 ]
 
+def _ca06_ten_pinnacle():
+    from khuon.dinh_danh import doi_key
+    cap=[('Alaves','Deportivo Alavés'),('Deportivo La Coruna','Deportivo A Coruña'),('Athletic Bilbao','Athletic Club'),
+         ('Bayern Munich','Bayern München'),('FC Koln','1. FC Köln'),('Stuttgart','VfB Stuttgart'),('LASK Linz','LASK'),
+         ('PSV','PSV Eindhoven'),('Internazionale','Inter'),('Bodo Glimt','Bodø/Glimt'),('AC Milan','Milan'),
+         ('Union Saint-Gilloise','Union St.Gilloise'),('Celje','NK Celje'),('Olympiakos','Olympiacos'),
+         ('Jagiellonia Bialystok','Jagiellonia Białystok'),('Lillestrom','Lillestrøm'),
+         ('JEF United Ichihara-Chiba','JEF United Chiba'),('Brighton and Hove Albion','Brighton & Hove Albion')]
+    khac=[('Real Madrid','Atlético Madrid'),('Inter','Inter Miami'),('Milan','AC Monza'),('Bayern München','Borussia Dortmund')]
+    return all(doi_key(a)==doi_key(b) for a,b in cap) and all(doi_key(a)!=doi_key(b) for a,b in khac)
+
+
+def _ca06_mat_gia():
+    from rules.cong_chan import loi_mat_gia
+    tab="La Liga"
+    before=[dict(range=f"'{tab}'!AQ250:BJ250",values=[[46361,'Deportivo Alavés (Nhà) – Espanyol (Khách)','x',1.935]+['']*11
+                                                      +['-0,5','Deportivo Alavés',1.99,'Espanyol',1.935]])]
+    xoa=[dict(cell=f"'{tab}'!BH250",value=''),dict(cell=f"'{tab}'!AT250",value='')]
+    giu=[dict(cell=f"'{tab}'!BH250",value=2.01),dict(cell=f"'{tab}'!AS250",value='y')]
+    loi=loi_mat_gia(before,xoa)
+    return len(loi)==2 and all('C06.4' in e for e in loi) and not loi_mat_gia(before,giu)
+
+CASES+=[
+    ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
+    ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
+]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
