@@ -100,18 +100,50 @@ def luc_luong(nm, ll, raw):
     return f'{nm}: ' + ' • '.join(parts)
 
 
-def doi_chieu_xi(r):
-    """Mục 27(f) gọn: % khớp XI chính thức với đội hình mô phỏng + trụ cột lệch (thận trọng)."""
+# C32.2: cụm chữ dài trong AY được rút khi ô vượt giới hạn (giữ nguyên ý, không bỏ mục kiểm)
+_RUT_AY = ((' – chưa có giá đối chứng/cặp giá trước và sau', ''), (' (ngưỡng phản bác 0,95)', ''),
+           ('nguy cơ xoay tua, điểm cộng cho cửa đối thủ', 'nguy cơ xoay tua, cộng cửa đối thủ'),
+           ('Champions League', 'C1'), ('Europa League', 'EL'), ('đội hình giả định phản bác', 'đội hình phản bác'),
+           ('H2H không có trận đủ điều kiện trong 5 năm', 'H2H 5 năm không có trận đủ điều kiện'),
+           (' – lưu ý ', ' '), ('KHÔNG VÀO Ưu tiên/TOP (trận không có A/B)', 'KHÔNG VÀO (trận không có A/B)'))
+
+
+def rut_gon_ay(text, cap=None):
+    cap = cap or GIOI_HAN['AY']
+    for a, b in _RUT_AY:
+        if len(text) <= cap:
+            break
+        text = text.replace(a, b)
+    return text
+
+
+def ho(name):
+    """Tên gọn của cầu thủ (mục 32): họ/tên cuối, giữ tiền tố 'ter/van/de…'."""
+    w = str(name).split()
+    if len(w) >= 3 and w[-2].lower() in ('ter', 'van', 'de', 'da', 'di', 'von', 'der', 'den', 'la', 'le', 'dos', 'del'):
+        return ' '.join(w[-2:])
+    return w[-1] if w else str(name)
+
+
+def doi_chieu_xi(r, ngan=False):
+    """Mục 27(f) gọn: % khớp XI chính thức với đội hình mô phỏng + trụ cột lệch (thận trọng).
+    ngan=True (cột AY): chỉ % khớp + số trụ cột lệch; chi tiết vào/ra ghi ở BK bằng tên gọn."""
     off, mine = r.get('fm_names') or [], r.get('mine') or []
     same = len(set(off) & set(mine))
-    vao = [p for p in off if p not in mine]
-    ra = [p for p in mine if p not in off]
+    vao = [ho(p) for p in off if p not in mine]
+    ra = [ho(p) for p in mine if p not in off]
     lech = key_lech(r)
-    txt = f"XI chính thức khớp mô phỏng {same}/11 ({round(same*100/11)}%)"
+    txt = f"khớp mô phỏng {same}/11 ({round(same*100/11)}%)"
+    if ngan:
+        return txt + (f" • ⚠ lệch {len(lech)} trụ cột → thận trọng" if lech else '')
     if vao or ra:
         txt += f", vào {', '.join(vao) or '–'}, ra {', '.join(ra) or '–'}"
     if lech:
-        txt += ' • ⚠ lệch trụ cột: ' + ', '.join(lech) + ' → thận trọng (ngưỡng phản bác 0,95)'
+        nhom = {}
+        for x in lech:
+            kieu = 'dự bị' if x.endswith(' dự bị') else 'đá chính'
+            nhom.setdefault(kieu, []).append(ho(x[:-len(kieu) - 1]))
+        txt += ' • ⚠ lệch trụ cột: ' + '; '.join(', '.join(v) + ' ' + k for k, v in nhom.items()) + ' → thận trọng'
     return txt
 
 

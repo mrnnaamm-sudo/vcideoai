@@ -260,7 +260,7 @@ for ma in a.giai.split(','):
                 odds_sources=odds_trace,nguon_muc=provenance,xi_chinh_thuc=r['xi_chinh_thuc'],
                 samples=[r['H'],r['A']] if mk=='hc' else None,
                 n_ft=so_mau_15(ma,r['H'],r['A']),
-                xi=xi,xi_chi_tiet=official,lineup_review=' | '.join(f'{nm}: {doi_chieu_xi(q)}' for nm,q in zip((shown_h,shown_a),official) if q and q.get('fm_pred_type')=='standard' and q.get('agree') is not None),lineup_official=(bool(r['xi_chinh_thuc']),)*2))
+                xi=xi,xi_chi_tiet=official,lineup_review=' | '.join(f'{nm}: {doi_chieu_xi(q,ngan=True)}' for nm,q in zip((shown_h,shown_a),official) if q and q.get('fm_pred_type')=='standard' and q.get('agree') is not None),lineup_official=(bool(r['xi_chinh_thuc']),)*2))
 
 for b in BETS:
     if not REG.official(b['mk']): b.update(t='—',steps=[('0(h)','chờ tích hợp',None)],notes=[]); MATCH[b['mid']].append(b); continue
