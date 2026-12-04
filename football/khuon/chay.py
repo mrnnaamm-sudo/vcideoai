@@ -319,7 +319,12 @@ for ma,seg in KH:
     PLAN.append(dict(range=dia_chi(tab,f'{c["danh_sach"]}{r0}:{c["het_danh_sach"]}{r1}'),values=[P[r]['odl'] for r in seg]))
     PLAN.append(dict(range=dia_chi(tab,f'{c["xi"]}{r0}:{c["loi_da"]}{r1}'),values=[[P[r]['bk'] or '',P[r]['bl'] or ''] for r in seg]))
 form={}; refs={}
-records=[(OUT/f'engine_{DK}.json',out),(OUT/f'sheet_engine_{DK}.json',PAY)]
+# Hồ sơ ngày dùng chung cho mọi giải: giữ nguyên bản ghi của giải KHÔNG chạy lượt này (lịch chốt đọc một tệp/ngày).
+_giai=set(a.giai.split(','))
+_cu=lambda f,mac: cong_chan.doc(OUT/f) if (OUT/f).exists() else mac
+_eng=[o for o in _cu(f'engine_{DK}.json',[]) if o.get('tab') not in _giai]+out
+_pay=dict({k:v for k,v in _cu(f'sheet_engine_{DK}.json',{}).items() if k not in _giai},**PAY)
+records=[(OUT/f'engine_{DK}.json',_eng),(OUT/f'sheet_engine_{DK}.json',_pay)]
 for ma,M in MATCH_DATA.items():
     form[ma],refs[ma]=du_lieu(ma,NGAY,M)
     records.extend(((OUT/f'phong_do_{ma}_{DK}.json',form[ma]),
