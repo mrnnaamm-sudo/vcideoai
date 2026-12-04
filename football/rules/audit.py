@@ -10,6 +10,13 @@ from rules.noi_dung import loi_keo,loi_trong_tai,loi_phong_do,loi_hien_thi
 A1=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'quy_chuan.md')).read()
 mucA1={int(x) for x in re.findall(r'(?m)^(\d+)\. ',A1)}
 mucREG=set(registry.REG)
+def _so(v):
+    """So sánh ô theo giá trị: '0,0' = '0' = 0; '1,909' = 1.909 (Sheet tự đổi số khi ghi USER_ENTERED)."""
+    if isinstance(v,(list,tuple)): return [_so(x) for x in v]
+    if v is None: return ''
+    t=str(v).strip()
+    if re.fullmatch(r'[-+]?\d+(?:[.,]\d+)?',t): return round(float(t.replace(',','.')),6)
+    return t
 def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
     err=[f'A1 có mục {m} nhưng bộ máy không có' for m in sorted(mucA1-mucREG)]+[f'bộ máy có mục {m} nhưng A1 không có' for m in sorted(mucREG-mucA1)]
     for tab,rows in P.items():
@@ -24,7 +31,7 @@ def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
                     if key in ('bk','bl'):
                         want=want or ''
                         seen=seen or ''
-                    if seen!=want: err.append(f"{tab} {d['lab']} {dict(asy='AS:AY',odl='BB:BJ',bk='BK',bl='BL')[key]} dòng {r}: lệch bộ máy")
+                    if _so(seen)!=_so(want): err.append(f"{tab} {d['lab']} {dict(asy='AS:AY',odl='BB:BJ',bk='BK',bl='BL')[key]} dòng {r}: lệch bộ máy")
             if s!=t: err.append(f"{tab}{r}: sheet {s} ≠ bộ máy {t}")
             ay=d['asy'][6]
             # mục 1: mẫu chỉ gồm VĐQG + C1/EL (+ACL với giải châu Á)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Ghi kế hoạch {cell, value} lên Google Sheet bằng service account (cho luồng 03).
 
-Khóa: biến môi trường GOOGLE_SA_JSON = đường dẫn tệp JSON khóa service account
-HOẶC chính nội dung JSON. Không lưu khóa vào kho mã, không in khóa ra màn hình.
+Khóa: biến môi trường GOOGLE_SHEETS_SA_B64 (base64 của JSON khóa service account, cách chuẩn của dự án)
+hoặc GOOGLE_SA_JSON = đường dẫn tệp JSON khóa / chính nội dung JSON. Không lưu khóa vào kho mã, không in khóa ra màn hình.
 Service account phải được chia sẻ quyền Editor trên Sheet.
 
 Kế hoạch nhận được (một hoặc nhiều tệp):
@@ -18,7 +18,7 @@ Mặc định CHẠY THỬ (chỉ in tóm tắt). Thêm --thuc-hien để ghi th
 --doc-lai <tệp>: sau khi ghi, đọc lại đúng các ô đã ghi (giá trị hiển thị và công thức)
 và lưu JSON {cell: {"value": ..., "formula": ...}} để đối chiếu.
 Ví dụ:
-  GOOGLE_SA_JSON=~/sa.json python3 football/tools/ghi_sheet_sa.py \
+  python3 football/tools/ghi_sheet_sa.py   # GOOGLE_SHEETS_SA_B64 đã có trong môi trường \
      /mnt/project-files/j1_04-06-12/sua_gop/ke_hoach_ghi_gop_J1_04-06.json --thuc-hien \
      --doc-lai /tmp/doc_lai.json
 """
@@ -36,8 +36,11 @@ def _b64(b):
 
 def lay_token():
     raw = os.environ.get('GOOGLE_SA_JSON', '').strip()
+    b64 = os.environ.get('GOOGLE_SHEETS_SA_B64', '').strip()
+    if not raw and b64:   # khóa dạng base64 → giải mã trong bộ nhớ, không ghi ra đĩa
+        raw = base64.b64decode(b64).decode()
     if not raw:
-        sys.exit('Thiếu biến GOOGLE_SA_JSON (đường dẫn hoặc nội dung JSON khóa service account).')
+        sys.exit('Thiếu khóa: đặt GOOGLE_SHEETS_SA_B64 (base64 của JSON khóa) hoặc GOOGLE_SA_JSON (đường dẫn/nội dung JSON).')
     if not raw.startswith('{'):
         raw = open(os.path.expanduser(raw)).read()
     sa = json.loads(raw)
