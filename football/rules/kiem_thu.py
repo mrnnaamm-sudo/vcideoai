@@ -57,7 +57,7 @@ CASES=[
  ('29(g)','J1 bỏ kèo thẻ', lambda: T(card(league='J1'))=='C' and st(card(league='J1'),'29(g)')),
  ('28','Góc: cờ lối đá PHẢN BÁC cửa chọn → hạ 1 bậc (A → B)', lambda: T(bet('cor',line=10.5,side=1,flags=['DỒN ÉP TẠO GÓC → bất lợi Xỉu góc']))=='B'),
  ('28','Góc: cờ lối đá ỦNG HỘ → chỉ điểm cộng, không nâng', lambda: T(bet('cor',line=10.5,side=1,ev=0.06,evm=0.03,flags=['HAI ĐỘI ÍT TẠT → bất lợi Tài góc']))=='B'),
- ('30(c)','Chấp góc: cờ NHIỀU GÓC CHO / DỒN ÉP của đối thủ → hạ 1 bậc', lambda: T(bet('chc',line=-1.5,flags=['NHIỀU GÓC CHO Khach']))=='B'),
+ ('30(c)','Chấp góc: cờ NHIỀU GÓC CHO / DỒN ÉP của đối thủ → hạ 1 bậc', lambda: T(bet('chc',line=1.5,flags=['NHIỀU GÓC CHO Khach']))=='B'),
  ('14(8)','Đội được chọn ≤ 2 điểm và ≤ 2 bàn trong 5 trận, đối thủ ≥ 4 điểm → tối đa C+', lambda: T(bet(H=[_q(0,1,True)]*5+[_q(2,0,True)]*5,A=[_q(1,0,False)]*5+[_q(0,2,False)]*5))=='C+'),
  ('14(8b)','Xu hướng 5 trận gần nhất của chính kèo ≤ 40% → hạ 1 bậc (A → B)', lambda: T(bet('tot',line=2.5,H=[_q(1,0,True)]*5+[_q(3,1,True)]*5,A=[_q(0,1,False)]*5+[_q(2,2,False)]*5))=='B'),
  ('14(2)','Cửa dưới nhận chấp trước đội mạnh hơn ≥ 150 Elo → chỉ ghi lưu ý, KHÔNG hạ', lambda: (lambda g:g['t']=='A' and any('14(2)' in n for n in g['notes']))(G(bet(line=-1.5,side=1,elo=(1900,1650),H=[_q(0,0,True)]*10,A=[_q(0,0,False)]*10)))),
@@ -74,7 +74,7 @@ CASES=[
  ('9','Cùng tier, EV kém ≤ 2 điểm → kèo góc xếp TOP trên kèo bàn', lambda: (lambda a,c:(engine.rank({'m1':[a],'m2':[c]},{'m1':'20:00','m2':'20:00'}),c.get('top'))[1])(dict(bet(ev=0.10),t='B'),dict(bet('cor',line=9.5,ev=0.09),t='B'))=='★ TOP 1 khung 20:00'),
  ('9','Cửa có nguy cơ xoay tua không làm TOP', lambda: (lambda o:(engine.rank({'m':[o]},{'m':'20:00'}),o.get('top'))[1])(dict(bet(),t='A',noTOP=True)) is None),
  ('0(h)','Kèo mới hoàn toàn thiếu hàm xu hướng 5 trận → bộ máy dừng, không chấm', lambda: _raises(lambda: engine.grade(bet('x1',line=0.5)))),
- ('0(h)','Kèo mới hoàn toàn được chấm bằng phần chung (6, 8, 15, 16, 14(8b), 23, 27)', lambda: set(registry.COMMON)<= {m for m,_,_ in engine.grade(bet('x1',line=0.5,trend_fn=lambda q,h:1))['steps']}|{'23'}),
+ ('0(h)','Kèo mới hoàn toàn được chấm bằng phần chung (6, 8, 15, 16, 14(8b), 23, 27)', lambda: set(registry.COMMON)<= {m for m,_,_ in engine.grade(bet('x1',line=0.5,trend_fn=lambda q,h:1))['steps']}|{'23','9'}),
  ('1','Mẫu chỉ VĐQG + C1/EL (+ACL); không cúp quốc nội', lambda: 'Spanish Copa del Rey' not in registry.MAU_GIAI and 'UEFA Champions League' in registry.MAU_GIAI),
 ]
 
@@ -129,7 +129,7 @@ def _st24(tc): return str(st(card(tc=tc),'24'))
 def _p8b():   # chấp −1: 4 thắng, 1 hòa (hoàn), 5 thua → 4/9 = 44%
     H=[_q(3,0,True)]*2+[_q(1,0,True)]+[_q(0,1,True)]*2+[_q(2,0,True)]*5; A=[_q(0,3,False)]*2+[_q(1,0,False)]*3+[_q(0,2,False)]*5
     return bet(line=-1,H=H,A=A)
-def _142(eh): return G(bet(line=1.5,side=1,elo=(eh,1700),H=[_q(0,3,True)]*10,A=[_q(2,0,False)]*10))
+def _142(eh): return G(bet(line=-1.5,side=1,elo=(eh,1700),H=[_q(0,3,True)]*10,A=[_q(2,0,False)]*10))
 def _20d9(): A=[_q(3,0,True)]+[_q(3,0,False)]*4+[_q(1,1,False)]*5; return bet(line=1,side=1,elo=(1600,1700),H=[_q(0,3,True)]*10,A=A)
 def _20dn(ok,n): H=[_q(1,1,True)]*ok+[_q(0,3,True)]*(n-ok)+[_q(1,1,False)]*(10-n); return G(bet(line=1,H=H,A=[_q(0,2,False)]*10,odds=2.0,o2=1.85))
 def _far(kv,side=0): b=bet('tot',line=2.5,side=side,ps=0.6,odds=2.30,o2=1.62); b['kv']['tot']=kv; return b
@@ -148,8 +148,8 @@ CASES+=[
  ('5','Thẻ C+: odds 1,65 → C+; 1,64 → C', lambda: T(_cp(odds=1.65,o2=2.3,psa=0.65))=='C+' and T(_cp(odds=1.64,o2=2.3,psa=0.65))=='C'),
  ('24','Hệ số: derby ×1,15; trận quyết định ×1,10; phạm lỗi nhiều ×1,05; hết động lực ×0,92', lambda: '1.15' in _st24({'derby':True}) and '1.10' in _st24({'quyet_dinh':True}) and '1.05' in _st24({'nhieu_loi':True}) and '0.92' in _st24({'het_dong_luc':True})),
  ('14(8b)','Biên: 4/9 (44%, có 1 trận hoàn) → không hạ', lambda: T(_p8b())=='A'),
- ('14(2)','Biên: chênh đúng 150 Elo (tính +65 sân nhà) → ghi lưu ý; 149 → không', lambda: any('14(2)' in n for n in _142(1785)['notes']) and not any('14(2)' in n for n in _142(1784)['notes'])),
- ('14(2)','Biên: đội NHÀ nhận chấp trước khách mạnh hơn đúng 150 Elo → lưu ý; 149 → không', lambda: any('14(2)' in n for n in G(bet(line=1.5,elo=(1500,1715),H=[_q(2,0,True)]*10,A=[_q(0,2,False)]*10))['notes']) and not any('14(2)' in n for n in G(bet(line=1.5,elo=(1500,1714),H=[_q(2,0,True)]*10,A=[_q(0,2,False)]*10))['notes'])),
+ ('14(2)','Biên: chênh đúng 150 Elo gốc → ghi lưu ý; 149 → không', lambda: any('14(2)' in n for n in _142(1850)['notes']) and not any('14(2)' in n for n in _142(1849)['notes'])),
+ ('14(2)','Biên: đội NHÀ nhận chấp trước khách mạnh hơn đúng 150 Elo → lưu ý; 149 → không', lambda: any('14(2)' in n for n in G(bet(line=1.5,elo=(1500,1650),H=[_q(2,0,True)]*10,A=[_q(0,2,False)]*10))['notes']) and not any('14(2)' in n for n in G(bet(line=1.5,elo=(1500,1649),H=[_q(2,0,True)]*10,A=[_q(0,2,False)]*10))['notes'])),
  ('20(d)','Biên: khách chấp 1 thắng cách biệt 4/9 trận sân khách (44%) → hạ', lambda: T(_20d9())=='B'),
  ('20(d)','Nhà nhận chấp thua ≤ 1 bàn ở 70% trận sân nhà → điểm cộng; 6/9 (67%) → không', lambda: any('20(d)' in n for n in _20dn(7,10)['notes']) and not any('20(d)' in n for n in _20dn(6,9)['notes'])),
  ('8','Biên "B chờ giá": mẫu 65% + mô hình 58% → ghi đủ B chờ giá; 64,9% hoặc 57,9% → không', lambda: 'chờ giá' in str(st(bet(odds=None,ps=0.65,pm=0.58,ev=None,evm=None),'8')) and 'chờ giá' not in str(st(bet(odds=None,ps=0.649,pm=0.58,ev=None,evm=None),'8')) and 'chờ giá' not in str(st(bet(odds=None,ps=0.65,pm=0.579,ev=None,evm=None),'8'))),
@@ -221,10 +221,318 @@ CASES+=[
  ('31','Cờ ĐÁ TỆ KHI GẶP: Khach 10/15 điểm mà không thắng 4/4 lần gặp; 9/15 → không', lambda: any(f.startswith('ĐÁ TỆ KHI GẶP: Khach') for f in H2H.co(_ds(),'1','2','Nha','Khach',(None,10))) and not any('ĐÁ TỆ' in f for f in H2H.co(_ds(),'1','2','Nha','Khach',(None,9)))),
  ('31','Dưới 4 trận trong 5 năm → không gắn cờ; dưới 3 → H2H MỎNG', lambda: H2H.co(_ds()[:3],'1','2','Nha','Khach',(10,10),2.5)==[] and H2H.tom_tat(_ds()[:2],'1','2','Nha','Khach')['mong']),
  ('31','Trận hiệp phụ không tính %; trận luân lưu tính hòa', lambda: H2H.ty_le('hc',-0.5,0,[dict(_m('2026-01-01','1',2,1,kt='AET'),cu=False)],'1')==(None,None) and H2H.thb(_m('2026-01-01','1',2,1,kt='Pen'),'1')=='H'),
- ('31','Liệt kê từ trận mới nhất: dd/mm/yyyy • giải • sân • FT • T/H/B theo đội nhà hiện tại', lambda: (lambda t:'01/05/2026 • Premier League • sân Nha • Nha 2–1 Khach • Nha T | 01/12/2025 • Premier League • sân Khach • Khach 1–1 Nha • Nha H' in t and t.index('01/05/2026')<t.index('01/05/2024'))(H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt'])),
+ ('31','Tóm tắt một dòng, không chứa từng trận và thêm TB khi có', lambda: H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt'].startswith('H2H 5 năm: 5 trận • Nha 4T-1H-0B • TB 2,2 bàn') and '01/05/2026' not in H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt']),
+ ('31','Kèo góc chờ giá dùng cửa/mốc mô hình', lambda: 'theo mốc tham chiếu Xỉu 9,5' in H2H.ghi_buoc(dict(mk='cor',x=dict(line=9.5),s=dict(side=1,odds=None),h2h=_hh()))),
+ ('31','Kèo thẻ và dừng sớm vẫn ghi kết quả H2H', lambda: bool(st(card(h2h=_hh()),'31')) and bool(st(bet(H=[_q(0,0,cor=None)]*10,h2h=_hh()),'31'))),
+ ('31','Thị trường mới sử dụng số đo đã chuẩn hóa', lambda: 'H2H 1/1 (100%)' in H2H.ghi_keo('moi',2.5,0,[dict(_ds()[0],markets={'moi':3})],'1')),
  ('31','CHỈ GHI CHÚ: cờ đối đầu phản bác không hạ tier (A giữ A), ủng hộ không nâng (B giữ B); có bước 31 trong dòng kiểm', lambda: T(bet(side=1,line=-0.5,h2h=_hh()))==T(bet(side=1,line=-0.5)) and T(bet(h2h=_hh()))=='A' and T(bet(ev=0.06,evm=0.03,h2h=_hh()))=='B' and bool(st(bet(h2h=_hh()),'31'))),
- ('31','Không có dữ liệu đối đầu → vẫn ghi bước 31 (chưa có dữ liệu), tier không đổi', lambda: 'chưa có dữ liệu' in str(st(bet(),'31')) and T(bet())=='A'),
+ ('31','Không có dữ liệu đối đầu → vẫn ghi bước 31 (chưa có dữ liệu), tier không đổi', lambda: 'thiếu dữ liệu' in str(st(bet(),'31')) and T(bet())=='A'),
 ]
+
+from rules.noi_dung import loi_keo,loi_trong_tai
+from khuon.trinh_bay import chk
+
+def _readback():
+    h='Mục 31: H2H 4/5 (80%) • cùng sân 3/3 (100%)'
+    av='Mục 22: A thiếu dữ liệu – FotMob chưa có xG mẫu | B thiếu dữ liệu – FotMob chưa có xG mẫu. Elo 1540–1490.\n'+h+'\nH2H 5 năm: 5 trận • Nha 4T-1H-0B\nMục 7: A thiếu dữ liệu – nguồn chưa công bố | B thiếu dữ liệu – nguồn chưa công bố\nMục 23: A nghỉ 6 ngày, kế tiếp J1 sau 7 ngày, BXH #1, mục tiêu đang dẫn đầu, (a) không, (b) không, (c) không | B thiếu dữ liệu – nguồn chưa có lịch'
+    ay='Mục 25: Elo 1540–1490 • '+h+chk([('7','thiếu dữ liệu',None),('23','thiếu dữ liệu',None),('27','thiếu dữ liệu',None),('31','chỉ ghi chú',None)])
+    return dict(mk='hc',asy=['',1.9,'',av,'C','Pinnacle 2026-12-04T05:30:01Z • https://www.fotmob.com/match/5803685',ay],mid='PL5803685',t='C',steps=[('7','thiếu dữ liệu',None),('23','thiếu dữ liệu',None),('27','thiếu dữ liệu',None),('31','chỉ ghi chú',None),('9','ngoài tiêu chí xếp hạng',None)],fotmob={'source':'FotMob trang công khai','api':'401','url':'https://www.fotmob.com/match/5803685','checked_utc':'2026-12-04T05:44:21Z'},bk='A: chưa đủ dữ liệu – chưa có hồ sơ | B: chưa đủ dữ liệu – chưa có hồ sơ')
+
+CASES+=[
+ ('0','Các mục 7, 23, 27 có lý do thiếu dữ liệu và trạng thái đúng',lambda: not loi_keo({200:_readback()})),
+ ('7','Thiếu khối lực lượng bị báo lỗi',lambda: (lambda d: (d['asy'].__setitem__(3,d['asy'][3].replace('Mục 7:','')),any('mục 7' in e for e in loi_keo({200:d})))[1])(_readback())),
+ ('23','Thiếu khối lịch bị báo lỗi',lambda: (lambda d: (d['asy'].__setitem__(3,d['asy'][3].replace('Mục 23:','')),any('mục 23' in e for e in loi_keo({200:d})))[1])(_readback())),
+ ('27','BK mất lý do hoặc để trống bị báo lỗi',lambda: any('mục 27' in e for e in loi_keo({200:dict(_readback(),bk='chưa có')}))),
+ ('31','AV/AY sai khác bị báo lỗi',lambda: (lambda d:(d['asy'].__setitem__(6,d['asy'][6].replace('4/5 (80%)','2/5 (40%)')),any('AV/AY' in e for e in loi_keo({200:d})))[1])(_readback())),
+ ('4','Trọng tài chưa công bố chỉ đạt khi có lý do',lambda: bool(loi_trong_tai(['A – B'],[])) and not loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']])),
+]
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from urllib.error import HTTPError
+from khuon import fotmob as FM, nap
+from khuon.giai import ten_mau
+from khuon.chot import tran_cung_khung
+from khuon.ke_hoach import changes,simulate
+from khuon.ket_qua import ket_qua_keo,grp,bang_rr,hieu_chuan
+from rules.noi_dung import loi_hien_thi
+from khuon.phong_do import dong_trong_tai,thanh_tich
+from khuon.trinh_bay import moc_hien_thi,reason_c
+from model import evaluate
+
+
+def _fm_401():
+    attempted=[]
+    def request(path):
+        attempted.append(path)
+        if path.startswith('/api/'):
+            raise HTTPError(path,401,'Unauthorized',{},None)
+        mid=5803685 if path.endswith('5803685') else 12
+        return '<script id="__NEXT_DATA__">'+__import__('json').dumps({
+            'props':{'pageProps':{'general':{'matchId':mid},'content':{}}}})+'</script>'
+    with TemporaryDirectory() as directory, patch.object(FM,'D',directory), patch.object(FM,'_download',request):
+        current=FM.tran(5803685,False)
+        try:
+            FM.tran(5803686,False)
+        except RuntimeError:
+            rejected=True
+        else:
+            rejected=False
+        FM.tran(5803685,False)
+        return rejected and len(attempted)==4 and current['_fotmob']['api']=='401'
+
+
+def _source_keeps_fotmob():
+    fixture={'content':{},'header':{'status':{'numberOfHomeRedCards':0,'numberOfAwayRedCards':0}},
+             '_fotmob':{'source':'FotMob trang công khai'}}
+    with patch('khuon.nap.stats_of',side_effect=[{'corners':[2,5],'expected_goals':[0.4,1.3]},{}]), \
+            patch('khuon.nap_espn.goc_the',return_value=({'h1':4,'cf_ca':[11,11],'yellow_cards':[2,3]},'ESPN trận 3')) as espn:
+        values,source=nap.thong_ke_mau(fixture,'J1 League')
+    return ('cf_ca' not in espn.call_args.args[2] and values['cf_ca']==(2,5)
+            and values['h1']==4 and values['xg']==(.4,1.3) and values['red_cards']==(0,0)
+            and 'ESPN trận 3' in source['h1'] and 'FotMob' in source['cf_ca'])
+
+
+def _aet_90():
+    def g(minute,score): return {'type':'Goal','time':minute,'newScore':score}
+    events=[g(38,[1,0]),g(90,[1,1]),{'type':'Half','time':90},g(91,[2,1])]
+    p={'content':{'matchFacts':{'events':{'events':events}}}}
+    q=dict(_ds()[0],hg=2,ag=1,ket_thuc='AET',score90=nap.ty_so_ky(p,90))
+    return H2H.tinh_duoc(q) and H2H.thb(q,'1')=='H' and H2H.gia_tri('tot',q,'1')==2
+
+
+def _official_contra():
+    b=bet(lineup=({'att':(.88,False),'def':(1,False)},{'att':(1,False),'def':(1,False)}),
+          lineup_official=True)
+    b.update(engine.grade(b)); engine.rank({'x':[b]},{'x':'12:00'})
+    return b['t']=='B' and not b.get('pri') and not b.get('top')
+
+
+def _chot_phai_co_du_lieu():
+    b=bet(chot=True); b.update(engine.grade(b))
+    engine.rank({'x':[b]},{'x':'12:00'})
+    return b['t']=='A' and not b.get('pri') and 'mục 26(e)' in b['rank_reason']
+
+
+def _rr_ket_qua():
+    bet0=dict(mk='hc',line=-.75,side=0,odds=2,chot=True,ev=.05)
+    row=ket_qua_keo(bet0,{'ft':(1,0),'ht':None,'stats':{},'source':{}})
+    missing=ket_qua_keo(dict(bet0,mk='h1'),{'ft':(1,0),'ht':None,'stats':{},'source':{}})
+    return row['res']=='Thắng nửa' and grp([row,missing])['ky_vong']==.05 and missing['res']=='Chờ số liệu'
+
+
+def _xg_tier():
+    rows=[_q(2,0)]*6+[ _q(1,0)]*4
+    away=[_q(0,1,False)]*10
+    od={'hc':(-1,1.9,2)}
+    _,before=evaluate(rows,away,od)
+    _,after=evaluate(rows,away,od,xg=({'n':6,'xgf':1,'xga':1},{'n':6,'xgf':1,'xga':1}))
+    return before['hc']['sides'][0]['ev']>after['hc']['sides'][0]['ev']
+
+
+def _rota_case():
+    a=lambda day,comp,lid,finished: {'status':{'utcTime':f'2026-12-{day:02d}T09:00:00Z','finished':finished},
+                                          'tournament':{'name':comp,'leagueId':lid},'opponent':{'name':'B'}}
+    r=nap.lich([a(1,'AFC Champions League Two',9469,True),a(6,'Cup',9011,False),a(7,'J. League',223,False)],
+               '2026-12-04T09:00:00Z','A',lambda f:(1900,'Elo'))
+    return r['tired'] and r['rot'] and r['rest']==3 and '07/12' in r['next']
+
+
+def _false_check_style():
+    b=bet('cor',line=10.5,cs={'m':{}},flags=['bất lợi Tài'])
+    out=engine.grade(b)
+    return out['t']=='A' and '28 thiếu dữ liệu' in chk(out['steps']) and '28 ✓' not in chk(out['steps'])
+
+
+def _no_prior_ranking():
+    b=bet('hc',chot=True)
+    b.update(engine.grade(b))
+    engine.rank({'m':[b]},{'m':'12:00'})
+    return '9'==b['steps'][-1][0] and '26(e)' in b['steps'][-1][1]
+
+
+def _gamba_corr():
+    d=bet('hc',line=0.25,side=0)
+    u=bet('tot',side=1,line=2.75)
+    for b in (d,u): b.update(engine.grade(b))
+    engine.rank({'x':[d,u]},{'x':'12:00'})
+    return all(any('14(3)' in n for n in b['notes']) for b in (d,u))
+
+
+def _uy_tin_football_ref():
+    m={'ref':None,'gio':'16:30','lab':'Nha – Khach','nguon_tran':'FotMob trang công khai'}
+    row=dong_trong_tai(m,'J1',1)
+    return row[9]=='CHỜ CÔNG BỐ' and '29(g)' in row[10] and not loi_trong_tai([m['lab']],[row])
+
+
+CASES += [
+ ('2','C02.2/C11.1: API 401 dùng __NEXT_DATA__, từ chối ID khác, tái dùng cache',_fm_401),
+ ('2','C02.1–2: ESPN chỉ bù dữ liệu H1/thẻ thiếu, giữ góc FT và xG FotMob',_source_keeps_fotmob),
+ ('2','C02.1: Mẫu H1 bù độc lập, trận cúp chỉ bù ô thiếu',
+    lambda: nap.bo_mau([{'mid':1,'h1':2},{'mid':2,'h1':None}],[{'mid':3,'h1':3}],'h1')[-1]['mid']==3),
+ ('1','C01.1: ACL Two và Elite East là hai nhãn riêng',lambda:
+    ten_mau({'name':'AFC Champions League Two'})=='ACL Two' and ten_mau({'name':'AFC Champions League Elite East'})=='ACL Elite'),
+ ('3','C03.1/C20.1: TB ghi đúng số quan sát và T–H–B theo từng sân',
+    lambda: thanh_tich([_q(1,0),_q(2,2),_q(0,2)])=='3 trận, 1T-1H-1B, bàn ghi/lọt 3–4'),
+ ('4','C04.1/C04.2: Khối trọng tài J1 có nguồn/lý do và nhãn đúng',_uy_tin_football_ref),
+ ('7','C07.1: Án Yuta Arai đi vào lực lượng Tokyo Verdy đúng ngày',
+    lambda: 'Yuta Arai' in nap.luc_luong({},None,nap._extra(nap.nguon_bo_sung()['J1']['2026-12-05'],'Tokyo Verdy'))['txt']),
+ ('9','C00.2/C09.1: Lý do xếp hạng nằm sau mục 31, chốt thiếu kiểm tra kép ghi lý do',_no_prior_ranking),
+ ('9','C09.2: Một trận yêu cầu chốt kéo cả khung vào một lần xếp TOP',
+    lambda: tran_cung_khung([dict(tab='J1',mk='hc',time='12:00',lab=n+' (Nhà) – X (Khách)') for n in ('A','B')],[('J1','B')])=={'J1':{'A','B'}}),
+ ('10','C10.2: Mốc nguyên một số lẻ, ¼ giữ đúng hai, EV dương không ghi EV thấp sai',
+    lambda: moc_hien_thi(-1)=='-1,0' and moc_hien_thi(-.75)=='-0,75' and
+    'EV dưới' not in reason_c(dict(bet(ev=.063,psa=.51),steps=[]))),
+ ('13','C13.1/C26.1/C30.4: Kèo ¼ dùng đúng giá chốt, giữ EV và lý do chờ riêng',_rr_ket_qua),
+ ('14(2)','C14.2: Giá chờ và cửa không được chấp đều không gắn cảnh báo Elo',
+    lambda: not any('14(2)' in n for b in (bet(line=0,elo=(1900,1550),side=1),bet(line=-1,elo=(1900,1550),side=1,odds=None)) for n in G(b)['notes'])),
+ ('14(3)','C14.3: Hai ưu tiên cửa dưới nhận chấp và Xỉu phải ghi tương quan',_gamba_corr),
+ ('17','C17.6/C17.7: Bản thiếu nhãn và tiêu đề RR có lỗi xác định theo ô',
+    lambda: not changes({'AQ1':'1','AT1':1.9},{'AQ1':1,'AT1':1.9}) and simulate({'AT1':1.9},[{'cell':'AT1','value':''}])['AT1']==''),
+ ('22','C22.1: Kashiwa thiếu đường xG, mô hình nhận xG làm đổi EV khi giữ odds',_xg_tier),
+ ('23','C23.1: Tính đúng nghỉ và xoay tua từ lịch, bỏ cúp quốc nội',_rota_case),
+ ('26','C26.3: Ưu tiên lúc chốt thiếu xác minh đội hình hoặc giá bị chặn',_chot_phai_co_du_lieu),
+ ('27','C27.3: XI chính thức phản bác hạ đúng 1 bậc và bỏ Ưu tiên/TOP dù còn B',_official_contra),
+ ('28','C28.1/C28.2: Hồ sơ lối đá thiếu không được kết luận trung tính hay ✓',_false_check_style),
+ ('31','C31.1: Tỷ số hiệp phụ có dữ liệu 90 phút, tính đúng bàn bù giờ',_aet_90),
+ ('31','C31.1: Trận cùng ngày đã kết thúc trước giờ xét được giữ, tập rỗng ghi H2H MỎNG',
+    lambda: bool(H2H.loc([dict(_ds()[0],date='2026-12-04',kick='2026-12-04T00:00:00Z')],'2026-12-04T09:30:00Z')) and
+    'H2H MỎNG' in H2H.tom_tat([],'1','2','Nha','Khach')['txt']),
+ ('0','C00.2/C02.2: Truy nguồn FotMob thật trên AX, không chấp nhận chỉ điền nhãn',
+    lambda: any('đã thử FotMob' in e for e in loi_keo({200:dict(_readback(),fotmob={})}))),
+]
+
+
+def _a1_six_tabs():
+    from rules.a1_sync import ke_hoach_ghi,TABS,text,version
+    all_tabs=ke_hoach_ghi()
+    return ({entry['sheetId']:entry['tab'] for entry in all_tabs}==TABS
+            and all(e['cell']=='A1' and e['value']==text() and
+                    e['metadata']['quy_chuan_a1']==version() and len(e['requests'])==2 for e in all_tabs))
+
+
+def _rr_ready():
+    o={'mk':'hc','odds':2,'evm':0.1,'psa':0.6,'pf':0.5,'rr':1,'res':'Thắng','ev':0.05,'pe':0.525}
+    g=grp([o]); calibration=hieu_chuan([o])
+    tab=bang_rr('2026-12-04',{'Ưu tiên':g},calibration,['truy nguyên'])
+    return abs(g['chenh']-.95)<1e-10 and abs(calibration['thị trường']['brier']-.25)<1e-10 and tab[-1][-1]=='Chờ xác minh nguyên nhân'
+
+
+CASES += [
+ ('0','C00.1/C00.3: kế hoạch có đúng ghi chú và metadata A1 cho sáu tab',_a1_six_tabs),
+ ('6','C06.1/C17.6: thiếu T−20, thiếu tên khối RR hoặc sai thứ tự hiển thị bị báo lỗi',
+    lambda: any('L3' in e for e in loi_hien_thi({'L3':'cập nhật 1 giờ'})) and
+    any('A5' in e and 'BẢNG RR' in e for e in loi_hien_thi({'A5':'Nhóm (1R/kèo)'}))),
+ ('16','C16.2: chưa có đối chứng giá, đã kiểm khía cạnh số nhưng không hiện ✓',
+    lambda: '16 thiếu dữ liệu' in chk(st(bet(fotmob={'api':'401'}),'16'))),
+ ('18','C18.1/C18.2/C26.2: báo RR theo nhóm, Brier và trạng thái truy nguyên cho luồng ghi',_rr_ready),
+ ('26','C26.1: nhóm không có EV chốt ghi thiếu, không gộp lẫn mẫu số',
+    lambda: grp([{'rr':.5,'res':'Thắng nửa','pe':None,'ev':None}])['z'] is None),
+ ('27','C27.3: đối chiếu XI vào/ra so lượt trước, tính lại số trùng',
+    lambda: 'trùng 1/11, vào Á, ra C' in __import__('khuon.trinh_bay',fromlist=['doi_chieu_xi'])
+       .doi_chieu_xi({'mine':['A','C'],'fm_names':['A','Á'],'agree':0})),
+]
+
+
+def _fixture_cong():
+    from datetime import date,timedelta
+    from khuon.giai import GIAI
+
+    ngay=date(2026,12,4)
+    ser=(ngay-date(1899,12,30)).days
+    match='A (Nhà) – B (Khách)'
+    tab='J1 League'
+    sheet={}
+    engine=[]
+    plan=[]
+    before=[]
+    base=_readback()
+    for row,mk in enumerate(GIAI['J1']['tt'],200):
+        d=copy.deepcopy(base)
+        d['steps']=[('6','chưa có giá',None),('15','chỉ 7 trận đủ số liệu','C'),
+                    ('7','thiếu dữ liệu',None),('23','thiếu dữ liệu',None),
+                    ('27','thiếu dữ liệu',None),('31','chỉ ghi chú',None),
+                    ('9','ngoài tiêu chí xếp hạng',None)]
+        d['asy'][1]=''
+        d['asy'][3]=d['asy'][3].replace('cùng sân 3/3 (100%)','cùng sân 3/3 (100%) (theo mốc tham chiếu)')
+        conclusion='Mục 25: Elo 1540–1490 • Mục 31: H2H 4/5 (80%) • cùng sân 3/3 (100%) (theo mốc tham chiếu)'
+        if mk=='h1':
+            conclusion+=' • chờ số liệu góc H1'
+        d['asy'][6]=conclusion+chk(d['steps'])
+        d.update(mid='J1-fixture',mk=mk,lab=match,ser=ser,odl=[ser,'12:00',f'12:00 • {match}',mk]+['']*5)
+        d['bl']='thiếu dữ liệu – FotMob chưa có thống kê lối đá' if mk in ('h1','cor','chc') else ''
+        d['bk']=d['bk'] if mk=='hc' else ''
+        sheet[str(row)]=d
+        engine.append(dict(d,tab='J1',row=row,time='12:00',odds=None,line=None,n_h1=[7,7] if mk=='h1' else None))
+        for first,last,values in (('AQ','AY',[ser,match]+d['asy']),
+                                  ('BB','BJ',d['odl']),('BK','BL',[d['bk'],d['bl']])):
+            span=f"'{tab}'!{first}{row}:{last}{row}"
+            before.append(dict(range=span,values=[]))
+            plan.append(dict(range=span,values=[values]))
+    form=[]
+    for name in ('A','B'):
+        label=f'{name} • {match}'
+        for i in range(1,11):
+            stamp=(ngay-timedelta(days=i)).strftime('%d/%m/%Y')
+            comp='ACL Elite' if i==1 else 'J1 League'
+            src='FotMob • xG thiếu – chưa công bố • góc H1 thiếu – chưa công bố'
+            form.append([ser,label,stamp,f'Đội {i}','Nhà',comp,'Thắng','1–0','2–0',
+                         *([3,4,7] if i<=7 else ['','',7]),4,3,1,2,3,0,0,3,50,
+                         '8–6','5–4','4–3','3–2',src])
+        form.append([ser,label,'TB 10 trận','','','sân nhà: 10 trận','10T','1–0','2–0',3,4,7,4,3,1,2,
+                     3,0,0,3,50,'8–6','5–4','4–3','3–2',
+                     'FotMob • Góc H1 7/10; H2 7/10 • xG thiếu – FotMob không công bố (0/10 trận)'])
+    ref=[ser,f'12:00 • {match}','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ',
+         'thiếu dữ liệu – nguồn chưa công bố trọng tài']
+    for span,rows in (('BP2600:CO2621',form),('BP2530:BZ2530',[ref])):
+        before.append(dict(range=f"'{tab}'!{span}",values=[]))
+        plan.append(dict(range=f"'{tab}'!{span}",values=rows))
+    return ngay,engine,{'J1':sheet},before,plan
+
+
+def _ca_cong(kind):
+    from contextlib import redirect_stderr,redirect_stdout
+    from io import StringIO
+    from rules import cong_chan
+
+    ngay,engine,payload,before,plan=_fixture_cong()
+    d=payload['J1']['200']
+    ay=plan[0]['values'][0]
+    expected=None
+    if kind=='missing':
+        d['asy'][3]=ay[5]=d['asy'][3].split('\nMục 23:')[0]
+        expected='mục 23'
+    elif kind=='check':
+        d['steps'][2]=('7','đã ghi lực lượng',None)
+        d['asy'][6]=ay[8]=d['asy'][6].replace('7 thiếu dữ liệu','7 ✓')
+        expected='mục 7'
+    elif kind=='401':
+        trace=d['fotmob']
+        d['asy'][5]=ay[7]=d['asy'][5].replace(trace['url'],'https://www.fotmob.com/api/data/matchDetails?matchId=5803685')
+        trace.update(source='FotMob API',url=d['asy'][5].split(' • ')[-1])
+        expected='trang công khai'
+    stream=StringIO()
+    # A1 gọi chính bộ ca này. Chỉ ngắt lời gọi lồng của kiem_thu, giữ kiểm A1 và các bước khác.
+    with TemporaryDirectory() as tmp, redirect_stdout(stream), redirect_stderr(stream), \
+            patch('rules.kiem_thu.run',return_value=(0,[])), patch.dict(os.environ,{'A1_META':'','A1_NOTES':''}):
+        out=Path(tmp)/'ke_hoach_ghi_thu.json'
+        try:
+            cong_chan.xuat(out,ngay,engine,payload,before,plan,giai=['J1'])
+        except SystemExit as exc:
+            if expected and exc.code==1 and not out.exists() and expected in stream.getvalue():
+                return True
+            raise AssertionError(stream.getvalue()) from exc
+        return expected is None and out.exists() and cong_chan.doc(out)==plan
+
+
+CASES += [
+    ('0','Cổng thiếu mục bắt buộc phải chặn và không có kế hoạch',lambda: _ca_cong('missing')),
+    ('0','Cổng đủ dữ liệu và lý do thiếu hợp lệ thì xuất đúng kế hoạch',lambda: _ca_cong('pass')),
+    ('0','Cổng chặn dấu ✓ khi không có dữ liệu',lambda: _ca_cong('check')),
+    ('0','Cổng chặn FotMob API 401 khi chưa thử trang công khai',lambda: _ca_cong('401')),
+]
+
 
 def _raises(f):
     try: f(); return False
@@ -245,4 +553,4 @@ def run():
             if b_ not in have: err.append(f"mục {m}: bước '{b_}' bộ máy chấm nhưng KHÔNG có ca kiểm ý nghĩa")
     return len(CASES),err
 if __name__=='__main__':
-    n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]
+    n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

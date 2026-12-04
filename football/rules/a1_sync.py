@@ -17,6 +17,24 @@ def sections(t=None):
     for p in parts[1:]: out[p.split('.',1)[0]]=p
     return out
 def muc_hash(t=None): return {k:hashlib.sha256(v.encode()).hexdigest()[:12] for k,v in sections(t).items()}
+def ke_hoach_ghi():
+    """Các thay đổi A1 và metadata dùng trong cùng một spreadsheets.batchUpdate."""
+    note=text()
+    v=version(note)
+    updates=[]
+    for sid,tab in TABS.items():
+        target={'metadataKey':'quy_chuan_a1','metadataLocation':{'sheetId':sid},
+                'locationMatchingStrategy':'EXACT_LOCATION'}
+        requests=[
+            {'updateCells':{'start':{'sheetId':sid,'rowIndex':0,'columnIndex':0},
+                            'rows':[{'values':[{'note':note}]}],'fields':'note'}},
+            {'updateDeveloperMetadata':{'dataFilters':[{'developerMetadataLookup':target}],
+                                        'developerMetadata':{'metadataValue':v},'fields':'metadataValue'}},
+        ]
+        updates.append(dict(tab=tab,sheetId=sid,cell='A1',value=note,field='note',
+                            metadata={'quy_chuan_a1':v},requests=requests))
+    return updates
+
 class Lech(SystemExit): pass
 HUONG_DAN=("THIẾU MÃ A1 ĐỌC TỪ SHEET (mục 0i) – chưa được phân tích. Trước khi chạy: đọc siêu dữ liệu 'quy_chuan_a1' của 6 tab "
  "(get_spreadsheet fields sheets.properties.sheetId + sheets.developerMetadata), ghi {sheetId: mã} vào results/a1_meta.json rồi chạy với A1_META=results/a1_meta.json")

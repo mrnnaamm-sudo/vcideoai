@@ -1,75 +1,204 @@
-"""BƯỚC 4 – CHẤM KẾT QUẢ SAU TRẬN + RR + RÀ SOÁT MỤC 26 + ỨNG VIÊN BÀI HỌC (mục 0k(1)).
-  python3 -B khuon/ket_qua.py --ngay 2026-11-29 [--giai PL,LL]
-Đọc results/engine_<dd-mm>.json (do khuon/chay.py tạo), lấy kết quả FotMob, chấm từng kèo (mục 13, 17), tính RR theo nhóm (thẻ riêng – mục 29),
-z theo mục 26, và liệt kê ỨNG VIÊN BÀI HỌC (nhóm |z| ≥ 1,5; kèo Ưu tiên/TOP thua) để rút bài học theo mục 0k(1).
-Đầu ra: results/ket_qua_<dd-mm>.json và results/ke_hoach_ket_qua_<dd-mm>.json (cột AZ 'Thực tế', BA 'Kết quả')."""
-import json,os,sys,math,argparse,datetime as dt
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0,ROOT); sys.dont_write_bytecode=True
-from khuon import fotmob as FM
+"""Chấm kết quả bằng hồ sơ giá chốt, xuất kế hoạch AZ:BA và rà RR mục 26."""
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from khuon import fotmob as FM, nap
 from khuon.giai import GIAI
-from corner_style import stats_of,_num
-ap=argparse.ArgumentParser(); ap.add_argument('--ngay',required=True); ap.add_argument('--giai'); ap.add_argument('--ma-tep')
-a=ap.parse_args(); DK=a.ma_tep or dt.date.fromisoformat(a.ngay).strftime('%d-%m')
-E=json.load(open(f'results/engine_{DK}.json'))
-if a.giai: E=[b for b in E if b['tab'] in a.giai.split(',')]
-def so_lieu(fid):
-    d=FM.tran(fid,True); h=d['header']
-    if not h['status'].get('finished'): return None
-    c=d['content']; S=stats_of(c); S1=stats_of(c,'FirstHalf'); n=lambda v:int(_num(v) or 0)
-    ft=[t['score'] for t in h['teams']]
-    ev=c['matchFacts']['events']['events']
-    h1=[0,0]
-    for e in ev:
-        if e.get('type')=='Goal' and (e.get('time') or 99)<=45: h1[0 if e.get('isHome') else 1]+=1
-    cor=S.get('corners'); c1=S1.get('corners'); yc=S.get('yellow_cards') or [0,0]; rc=S.get('red_cards') or [0,0]
-    if cor is None: return dict(ft=ft,h1=h1,thieu=True)
-    return dict(ft=ft,h1=h1,cor=[n(cor[0]),n(cor[1])],cor_h1=(n(c1[0])+n(c1[1])) if c1 else None,yc=[n(yc[0]),n(yc[1])],rc=[n(rc[0]),n(rc[1])])
+from model import settle as asian_settle
+from rules import a1_sync, cong_chan
+
+RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
+
+
 def settle(v):
-    if v>0.25+1e-9: return 'Thắng'
-    if abs(v-0.25)<1e-9: return 'Thắng nửa'
-    if abs(v)<1e-9: return 'Hoàn'
-    if abs(v+0.25)<1e-9: return 'Thua nửa'
-    return 'Thua'
-RRv={'Thắng':lambda o:o-1,'Thắng nửa':lambda o:(o-1)/2,'Hoàn':lambda o:0,'Thua nửa':lambda o:-0.5,'Thua':lambda o:-1}
-SL={}; OUT=[]
-for b in E:
-    fid=b['mid'][len(b['tab']):]
-    if fid not in SL: SL[fid]=so_lieu(fid)
-    r=SL[fid]
-    if not r or r.get('thieu') or (b['mk']=='h1' and r.get('cor_h1') is None): OUT.append(dict(b,res='Chờ số liệu',rr=None,az='')); continue
-    gh,ga=r['ft']; ch,ca=r['cor']; cards=sum(r['yc'])+2*sum(r['rc']); L=b['line']; sd=b['side']
-    if b['mk'] in('hc','chc'):
-        m=(gh-ga) if b['mk']=='hc' else (ch-ca); v=(m+L) if sd==0 else (-m-L)
-    else:
-        k={'tot':gh+ga,'cor':ch+ca,'h1':r['cor_h1'],'card':cards}[b['mk']]; v=(k-L) if sd==0 else (L-k)
-    res=settle(v) if b['odds'] else 'Không có giá'
-    az=f"H1 {r['h1'][0]}–{r['h1'][1]} | FT {gh}–{ga} | Góc H1 {r['cor_h1']} | Góc FT {ch}–{ca} = {ch+ca} | Vàng {r['yc'][0]}–{r['yc'][1]} = {cards} thẻ (quy đổi {r['yc'][0]+2*r['rc'][0]}–{r['yc'][1]+2*r['rc'][1]}) | Đỏ {sum(r['rc'])}"
-    OUT.append(dict(b,res=res,rr=RRv[res](b['odds']) if b['odds'] else None,az=az,pe=((b['ev']+1)/b['odds']) if (b['odds'] and b['ev'] is not None) else None))
-def grp(L):
-    L=[o for o in L if o['rr'] is not None]
-    if not L: return None
-    rr=sum(o['rr'] for o in L); ev=sum(o['ev'] for o in L if o['ev'] is not None)
-    var=sum(o['pe']*(o['odds']-1)**2+(1-o['pe'])-o['ev']**2 for o in L if o.get('pe') is not None)
-    sd=math.sqrt(var) if var>0 else 0
-    return dict(n=len(L),thang=sum(o['res'].startswith('Thắng') for o in L),thua=sum(o['res'].startswith('Thua') for o in L),hoan=sum(o['res']=='Hoàn' for o in L),
-                rr=round(rr,2),roi=round(rr/len(L)*100,1),ky_vong=round(ev,2),sd=round(sd,2),z=round((rr-ev)/sd,2) if sd else 0)
-nc=[o for o in OUT if o['mk']!='card']
-G={'Toàn bộ (trừ thẻ)':grp(nc),'Ưu tiên':grp([o for o in nc if o.get('pri')]),'Không ưu tiên':grp([o for o in nc if not o.get('pri')]),'TOP':grp([o for o in nc if o.get('top')])}
-for t in('A','B','C+','C'): G['Tier '+t]=grp([o for o in nc if o['t']==t])
-for mk,nm in(('hc','Chấp bàn'),('tot','Tài/Xỉu bàn'),('cor','Góc FT'),('h1','Góc H1'),('chc','Chấp góc FT')): G[nm]=grp([o for o in nc if o['mk']==mk])
-G['Thẻ (RR riêng)']=grp([o for o in OUT if o['mk']=='card'])
-UV=[f"nhóm {k}: z {v['z']:+.2f} (RR {v['rr']:+.2f}, kỳ vọng {v['ky_vong']:+.2f}) → BẮT BUỘC tìm nguyên nhân (mục 26b)" for k,v in G.items() if v and abs(v['z'])>=1.5]
-UV+=[f"{o['tab']}{o['row']} {o['lab']} – {o['mk']} {o['res']} ({'TOP' if o.get('top') else 'Ưu tiên '+str(o['pri'])}, tier {o['t']}) → xem lại cờ đội hình/lối đá/giá đi ngược/diễn biến (mục 26e)"
-     for o in OUT if (o.get('pri') or o.get('top')) and o['res'].startswith('Thua')]
-json.dump(dict(ngay=a.ngay,keo=OUT,nhom=G,ung_vien_bai_hoc=UV),open(f'results/ket_qua_{DK}.json','w'),ensure_ascii=False,default=str)
-PLAN=[]
-for o in OUT:
-    if o['res']=='Chờ số liệu': continue
-    PLAN.append(dict(range=f"'{GIAI[o['tab']]['tab']}'!AZ{o['row']}:BA{o['row']}",values=[[o['az'],o['res'] if o['res']!='Không có giá' else '']]))
-json.dump(PLAN,open(f'results/ke_hoach_ket_qua_{DK}.json','w'),ensure_ascii=False)
-cho=sorted({o['lab'] for o in OUT if o['res']=='Chờ số liệu'})
-print(f"Đã chấm {len(OUT)-sum(o['res']=='Chờ số liệu' for o in OUT)}/{len(OUT)} kèo • kế hoạch ghi {len(PLAN)} ô → results/ke_hoach_ket_qua_{DK}.json")
-if cho: print('Chờ số liệu (đặt lịch kiểm lại):',cho)
-for k,v in G.items():
-    if v: print(f"{k:22s} {v['thang']}T-{v['thua']}B-{v['hoan']}H n={v['n']} RR {v['rr']:+.2f} ROI {v['roi']:+.1f}% | kỳ vọng {v['ky_vong']:+.2f} z {v['z']:+.2f}")
-print('ỨNG VIÊN BÀI HỌC:' if UV else 'Không có ứng viên bài học (dao động bình thường).'); [print(' -',u) for u in UV]
+    return RESULT[asian_settle(v)]
+
+
+def match_id(b,ngay):
+    trace=b.get('fotmob') or {}
+    if '/match/' in trace.get('url',''):
+        return trace['url'].rsplit('/',1)[-1]
+    names=[nap.toks(x) for x in b['lab'].replace(' (Nhà)','').replace(' (Khách)','').split(' – ')]
+    fixtures=FM.giai(GIAI[b['tab']]['fotmob'])['fixtures']['allMatches']
+    matches=[m for m in fixtures if nap.vn(m['status']['utcTime']).strftime('%Y-%m-%d %H:%M')==f"{ngay} {b['time']}"
+             and all(names[i]&nap.toks(m[s]['name']) for i,s in enumerate(('home','away')))]
+    if len(matches)!=1:
+        raise ValueError(f"không khớp đúng một ID FotMob cho {b['lab']}")
+    return matches[0]['id']
+
+
+def so_lieu(fid,ma):
+    d=FM.tran(fid,False)
+    st=d['header']['status']
+    if not st.get('finished'):
+        return None
+    ft=tuple(int(x) for x in st['scoreStr'].split(' - '))
+    g=GIAI[ma]['mau']
+    values,source=nap.thong_ke_mau(d,g)
+    return dict(ft=ft,ht=nap.ty_so_ky(d,45),stats=values,source=source)
+
+
+def so_do(mk,r,side):
+    h,a=r['ft']; stats=r['stats']; cor=stats.get('cf_ca')
+    if mk=='hc':
+        return h-a
+    if mk=='tot':
+        return h+a
+    if mk=='h1':
+        return stats.get('h1')
+    if mk=='chc':
+        return cor[0]-cor[1] if cor is not None else None
+    if mk=='cor':
+        return sum(cor) if cor is not None else None
+    if mk=='card':
+        y,red=stats.get('yellow_cards'),stats.get('red_cards')
+        return sum(y)+2*sum(red) if y is not None and red is not None else None
+    return None
+
+
+def ket_qua_keo(b,r):
+    """Một giá chốt; thiếu chỉ tiêu của chính kèo được ghi rõ ở BA."""
+    o=dict(b,b=b,res='Chờ số liệu',rr=None,az='',pe=None)
+    if not r:
+        o['az']='Chờ số liệu – nguồn chưa xác nhận kết quả'
+        return o
+    def pair(p):
+        return '–'.join(str(int(n)) for n in p) if p is not None else 'chờ số liệu'
+    s=r['stats']; cor=s.get('cf_ca')
+    cor_text=f'{pair(cor)} = {int(sum(cor))}' if cor is not None else 'chờ số liệu'
+    y,red=s.get('yellow_cards'),s.get('red_cards')
+    quy_doi=tuple(a+2*c for a,c in zip(y,red)) if y is not None and red is not None else None
+    o['az']=f"H1 {pair(r['ht'])} | FT {pair(r['ft'])} | Góc H1 {s['h1'] if s.get('h1') is not None else 'chờ số liệu'} | Góc FT {cor_text} | Vàng {pair(y)} | Đỏ {pair(red)} | Quy đổi {pair(quy_doi)}"
+    if not b.get('odds'):
+        o['res']='Không có giá'
+        return o
+    if not b.get('chot'):
+        o['res']='Chờ xác nhận giá chốt'
+        return o
+    v=so_do(b['mk'],r,b['side']); L=b.get('line')
+    if v is None or L is None:
+        o['az']+=' | Thiếu chỉ tiêu của kèo – '+'; '.join(r['source'].values())
+        return o
+    delta=v+L if b['mk'] in ('hc','chc') else v-L
+    res=settle(delta if b['side']==0 else -delta)
+    odds=b['odds']
+    o['res']=res
+    o['rr']={'Thắng':odds-1,'Thắng nửa':(odds-1)/2,'Hoàn':0,'Thua nửa':-0.5,'Thua':-1}[res]
+    o['pe']=(b['ev']+1)/odds if b.get('ev') is not None else None
+    return o
+
+
+def grp(rows):
+    rows=[o for o in rows if o['rr'] is not None]
+    if not rows:
+        return None
+    n=len(rows); rr=sum(o['rr'] for o in rows)
+    out=dict(n=n,rr=rr,roi=100*rr/n,
+             thang=sum(o['res'].startswith('Thắng') for o in rows),
+             thua=sum(o['res'].startswith('Thua') for o in rows),hoan=sum(o['res']=='Hoàn' for o in rows))
+    if any(o.get('pe') is None or o.get('ev') is None for o in rows):
+        return dict(out,ky_vong=None,chenh=None,sd=None,z=None,danh_gia='Thiếu EV hoặc p lúc chốt')
+    ev=sum(o['ev'] for o in rows)
+    variance=sum(o['pe']*(o['odds']-1)**2+(1-o['pe'])-o['ev']**2 for o in rows)
+    sd=math.sqrt(max(0,variance)); z=(rr-ev)/sd if sd else None
+    review=('Chưa xác định z (sd=0)' if z is None else 'Phải truy nguyên (|z| ≥ 1,5)' if abs(z)>=1.5 else 'Dao động bình thường')
+    return dict(out,ky_vong=ev,chenh=rr-ev,sd=sd,z=z,danh_gia=review)
+
+
+def nhom_rr(out):
+    nc=[o for o in out if o['mk']!='card']
+    groups={'Toàn bộ (trừ thẻ)':nc,'Ưu tiên':[o for o in nc if o.get('pri')],
+            'Không ưu tiên':[o for o in nc if not o.get('pri')],'TOP':[o for o in nc if o.get('top')]}
+    for t in ('A','B','C+','C'):
+        groups['Tier '+t]=[o for o in nc if o['t']==t]
+    for mk,nm in (('hc','Chấp bàn'),('tot','Tài/Xỉu bàn'),('cor','Góc FT'),('h1','Góc H1'),('chc','Chấp góc FT'),('card','Thẻ (RR riêng)')):
+        groups[nm]=[o for o in out if o['mk']==mk]
+    return {label:grp(rows) for label,rows in groups.items() if rows}
+
+
+def hieu_chuan(rows):
+    """Sai số Brier trên kèo có kết quả và giá chốt, bỏ hoàn."""
+    scale={'Thắng':1.,'Thắng nửa':0.75,'Thua nửa':0.25,'Thua':0.}
+    val={key:[] for key in ('mẫu co','mô hình','thị trường')}
+    for o in rows:
+        if o['mk']=='card' or o['rr'] is None or o['res'] not in scale:
+            continue
+        predicted=(o.get('psa'),(o['evm']+1)/o['odds'] if o.get('evm') is not None else None,o.get('pf'))
+        for key,p in zip(val,predicted):
+            if p is not None:
+                val[key].append((p-scale[o['res']])**2)
+    return {k:dict(n=len(v),brier=sum(v)/len(v)) for k,v in val.items() if v}
+
+
+def bang_rr(ngay,groups,calibration,issues):
+    table=[['RÀ SOÁT RR SAU TRẬN '+ngay,'','','','','','','',''],
+           ['Nhóm','Số kèo','RR thực tế','Kỳ vọng','Chênh lệch','Độ lệch chuẩn','z','Đánh giá','Xử lý']]
+    for label,g in groups.items():
+        if g:
+            table.append([label,*[g[k] if g[k] is not None else '' for k in ('n','rr','ky_vong','chenh','sd','z','danh_gia')],''])
+    for label,g in calibration.items():
+        table.append(['Brier '+label,g['n'],'','','','','',round(g['brier'],4),''])
+    for issue in issues:
+        table.append(['Rà soát','','','','','','',issue,'Chờ xác minh nguyên nhân'])
+    return table
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--ngay',required=True)
+    ap.add_argument('--giai')
+    ap.add_argument('--doc-lai',required=True)
+    ap.add_argument('--ma-tep')
+    ap.add_argument('--rr-row',type=int)
+    a=ap.parse_args()
+    a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
+    ngay=dt.date.fromisoformat(a.ngay)
+    d=a.ma_tep or ngay.strftime('%d-%m')
+    rows=json.loads(Path(f'results/engine_{d}.json').read_text())
+    payload=cong_chan.doc(f'results/sheet_engine_{d}.json')
+    before=cong_chan.doc(a.doc_lai)
+    leagues=a.giai.split(',') if a.giai else list(payload)
+    rows=[b for b in rows if b['tab'] in leagues]
+    cache={}; out=[]
+    for b in rows:
+        key=b['mid']
+        if key not in cache:
+            try:
+                cache[key]=so_lieu(match_id(b,a.ngay),b['tab'])
+            except (ValueError,RuntimeError,KeyError) as exc:
+                cache[key]=None
+                print(f"Thiếu kết quả {b['lab']}: {exc}",file=sys.stderr)
+        out.append(ket_qua_keo(b,cache[key]))
+    groups=nhom_rr(out)
+    issues=[f'{label}: {g["danh_gia"]}, z {g["z"]:+.2f}' for label,g in groups.items()
+            if g and g['z'] is not None and abs(g['z'])>=1.5]
+    advice=groups.get('Ưu tiên') or {}
+    overall=groups.get('Toàn bộ (trừ thẻ)') or {}
+    if advice and (advice['roi']<0 or overall and advice['roi']<overall['roi']):
+        issues.extend(f"{o['lab']} {o['mk']}: truy nguyên {o['res']} theo mục 26(e)" for o in out
+                      if o.get('pri') and o['res'].startswith('Thua'))
+    calibration=hieu_chuan(out)
+    out_rr=bang_rr(a.ngay,groups,calibration,issues)
+    plans=[dict(range=f"'{GIAI[o['tab']]['tab']}'!AZ{o['row']}:BA{o['row']}",
+                values=[[o['az'],o['res'] if o['res']!='Không có giá' else '']]) for o in out]
+    if a.rr_row is not None:
+        plans.append(dict(range=f"'Tổng kết RR tuần'!N{a.rr_row}:V{a.rr_row+len(out_rr)-1}",values=out_rr))
+    rr=(a.rr_row,out_rr) if a.rr_row is not None else None
+    path=f'results/ke_hoach_ghi_ket_qua_{d}.json'
+    report=dict(ngay=a.ngay,keo=out,nhom=groups,ung_vien_bai_hoc=issues,
+                hieu_chuan=calibration,rr_sheet=out_rr)
+    cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
+                   giai=leagues,ket_qua=out,rr=rr,ho_so=[(f'results/ket_qua_{d}.json',report)])
+    print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {len(plans)} vùng')
+    for note in issues:
+        print(note)
+
+
+if __name__=='__main__':
+    main()

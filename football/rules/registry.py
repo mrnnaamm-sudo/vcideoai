@@ -7,24 +7,24 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'card':('Thẻ FT','chinh_thuc'),'chc':('Chấp góc FT','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='d132bd796fbb'
+A1_VERSION='0409b8090958'
 # Mục 1: giải được lấy vào mẫu 10 trận (VĐQG + C1/EL; ACL với giải châu Á) – KHÔNG cúp quốc nội, giao hữu, Conference League
-MAU_GIAI=('English Premier League','Spanish LALIGA','German Bundesliga','Italian Serie A','French Ligue 1','UEFA Champions League','UEFA Europa League','J1 League','ACL')
+MAU_GIAI=('English Premier League','Spanish LALIGA','German Bundesliga','Italian Serie A','French Ligue 1','UEFA Champions League','UEFA Europa League','J1 League','ACL','ACL Elite','ACL Two')
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "f9643781fd8d", "0": "cf79332c9c48", "1": "041eb27e2e03", "2": "e27ad41f5a68", "3": "d2a2163b7d65", "4": "eb31f57853de", "5": "7e7d5bb8fbdd", "6": "d5a2ca6fa814", "7": "88a54636765c", "8": "9777014347f9", "9": "378f413cce2e", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "200d821f672a", "13": "07765d7683e0", "14": "d7455f6271d7", "15": "c95c08d3b43d", "16": "cf37705765d5", "17": "d5d60086fa69", "18": "da8ba0477da9", "19": "7e7d6be2a5b5", "20": "c7c4b84d609e", "21": "2c6531a1a9dc", "22": "81e2e0001bfd", "23": "200634f1b072", "24": "0a40c7974de7", "25": "06f00223529f", "26": "38c0101423d3", "27": "47065848ef8e", "28": "c4cbb5e5ae76", "29": "e799394475f8", "30": "99346d21d274", "31": "367580fa8e79"}
+MUC_HASH={"đầu": "f9643781fd8d", "0": "e7530e614b3b", "1": "041eb27e2e03", "2": "98bcd272318c", "3": "d2a2163b7d65", "4": "1abaeb49fecb", "5": "7e7d5bb8fbdd", "6": "d5a2ca6fa814", "7": "5c46b56559a3", "8": "9777014347f9", "9": "378f413cce2e", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "200d821f672a", "13": "07765d7683e0", "14": "da57bb39dc72", "15": "c95c08d3b43d", "16": "cf37705765d5", "17": "d5d60086fa69", "18": "da8ba0477da9", "19": "7e7d6be2a5b5", "20": "c7c4b84d609e", "21": "2c6531a1a9dc", "22": "81e2e0001bfd", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "38c0101423d3", "27": "9aa5c89cec46", "28": "c4cbb5e5ae76", "29": "e799394475f8", "30": "99346d21d274", "31": "15f34b14c17f"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={
- 0:dict(loai='quy_trinh',noi='rules/run_day.py → rules/audit.py (bắt buộc ĐẠT mới báo kèo)'),
+ 0:dict(loai='quy_trinh',noi='khuon/chay.py, rules/a1_sync.py, rules/audit.py, rules/noi_dung.py và khuon/kiem_du.py'),
  1:dict(loai='du_lieu',noi='run_day: mẫu 10 trận VĐQG + C1/EL (ACL với giải châu Á); audit kiểm đầu vào'),
  2:dict(loai='du_lieu',noi='run_day: bù số liệu từ trận C1/EL gần nhất'),
  3:dict(loai='trinh_bay',noi='khối phong độ BP2300+'),
- 4:dict(loai='trinh_bay',noi='khối trọng tài BP2520+'),
+ 4:dict(loai='trinh_bay',noi='khối trọng tài BP2520+ (phong_do.py / noi_dung.py)'),
  5:dict(loai='cham',buoc='5',thi_truong=('card',)),
  6:dict(loai='cham',buoc='6',thi_truong=ALL),
- 7:dict(loai='cham',buoc='27',thi_truong=RR),
+ 7:dict(loai='cham',buoc='7',thi_truong=ALL,noi='nap.luc_luong; AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo'),
  8:dict(loai='cham',buoc='8',thi_truong=RR),
- 9:dict(loai='xep',noi='engine.rank'),
+ 9:dict(loai='cham',buoc='9',thi_truong=ALL,noi='engine.rank sau H2H'),
  10:dict(loai='trinh_bay',noi='định dạng có điều kiện của tab'),
  11:dict(loai='du_lieu',noi='tái dùng tệp đã tải (g/, d28/fm, j1/fm)'),
  12:dict(loai='mo_hinh',noi='model / recs: thẻ = vàng + 2×đỏ'),
@@ -38,24 +38,25 @@ REG={
  20:dict(loai='cham',buoc='20(d)',thi_truong=('hc',),noi='(a)(b) trong model.vblend'),
  21:dict(loai='mo_hinh',noi='model.evaluate tham số coef (trận khác giải)'),
  22:dict(loai='mo_hinh',noi='model.evaluate tham số xg'),
- 23:dict(loai='cham',buoc='23',thi_truong=RR),
+ 23:dict(loai='cham',buoc='23',thi_truong=RR,noi='nap.lich; AV đủ nghỉ, trận kế, BXH và cờ (a)(b)(c)'),
  24:dict(loai='cham',buoc='24',thi_truong=('card',)),
  25:dict(loai='du_lieu',noi='ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29'),
  26:dict(loai='quy_trinh',noi='review/ sau mỗi lượt chấm'),
- 27:dict(loai='cham',buoc='27',thi_truong=RR),
+ 27:dict(loai='cham',buoc='7',thi_truong=ALL,noi='nap.luc_luong; AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo'),
  28:dict(loai='cham',buoc='28',thi_truong=('cor','h1')),
  29:dict(loai='cham',buoc='29',thi_truong=('card',)),
  30:dict(loai='cham',buoc='30(c)',thi_truong=('chc',)),
- 31:dict(loai='cham',buoc='31',thi_truong=ALL,noi='rules/h2h.py (nạp: khuon/nap.doi_dau; hiển thị AV/AY) – chỉ ghi chú, không đổi tier'),
+ 31:dict(loai='cham',buoc='31',thi_truong=ALL,noi='rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú'),
 }
 # Mục 0(h): PHẦN CHUNG mọi loại kèo (kể cả kèo mới) bắt buộc dùng: mẫu 10 trận (mục 1, khâu dữ liệu), giá (6), công thức tier (8),
 # đủ số liệu (15), bất thường (16), xu hướng 5 trận (14(8b)), lịch (23), đội hình (27), đối đầu (31, chỉ ghi chú) và xếp Ưu tiên/TOP (9).
-COMMON=('6','8','15','16','14(8b)','23','27','31')
+COMMON=('6','7','8','15','16','14(8b)','23','27','31','9')
 EXTRA={}   # kèo mới: {'mã': ('mục riêng', ...)} – mục riêng của loại kèo mới (nếu có)
 def need(mk):
     if mk not in ALL and mk!='card':                      # loại kèo mới: phần chung + mục riêng
         return list(dict.fromkeys(list(COMMON)+list(EXTRA.get(mk,()))))
-    return _need_old(mk)
+    out=_need_old(mk)
+    return [m for m in out if m!='9']+['9']
 def _need_old(mk):
     """Các bước kiểm bắt buộc phải xuất hiện cho thị trường mk (lấy thẳng từ bảng đối chiếu)."""
     out=[]

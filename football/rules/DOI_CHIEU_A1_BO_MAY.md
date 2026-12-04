@@ -1,55 +1,55 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 04/12/2026 10:16 (giờ VN) • Mã phiên bản quy chuẩn: **d132bd796fbb** • Bộ máy ghim: **d132bd796fbb**
-**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
+Lập lúc 04/12/2026 13:03 (giờ VN) • Mã phiên bản quy chuẩn: **0409b8090958** • Bộ máy ghim: **0409b8090958**
+**KẾT LUẬN: MÔ PHỎNG ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
-## 1. A1 trên từng tab
+## 1. A1 trên từng tab (mô phỏng sau kế hoạch ghi)
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | d132bd796fbb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | 0409b8090958 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 0409b8090958 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 0409b8090958 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 0409b8090958 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 0409b8090958 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 0409b8090958 | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
-## 2. Ca kiểm ý nghĩa: 111/111 ĐẠT
+## 2. Ca kiểm ý nghĩa: 148/148 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
 |---|---|---|---|---|---|---|
 | đầu | QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ tab NBA), MỌI GIẢI | f9643781fd8d | f9643781fd8d | ✔ | Phần mở đầu – phạm vi áp dụng (mọi tab bóng đá, trừ NBA, RR tuần, Kèo đã vào) | 0/0 |
-| 0 | A1 = BỘ MÁY (bắt buộc, từ 27/11 tối) | cf79332c9c48 | cf79332c9c48 | ✔ | Quy trình theo lịch • rules/run_day.py → rules/audit.py (bắt buộc ĐẠT mới báo kèo) | 2/2 |
-| 1 | Dữ liệu | 041eb27e2e03 | 041eb27e2e03 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: mẫu 10 trận VĐQG + C1/EL (ACL với giải châu Á); audit kiểm đầu vào | 1/1 |
-| 2 | Bù số liệu | e27ad41f5a68 | e27ad41f5a68 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: bù số liệu từ trận C1/EL gần nhất | 0/0 |
-| 3 | Bảng phong độ (cột L trở đi) | d2a2163b7d65 | d2a2163b7d65 | ✔ | Khuôn ghi sheet • khối phong độ BP2300+ | 0/0 |
-| 4 | Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ | eb31f57853de | eb31f57853de | ✔ | Khuôn ghi sheet • khối trọng tài BP2520+ | 0/0 |
+| 0 | A1 = BỘ MÁY (bắt buộc, từ 27/11 tối) | e7530e614b3b | e7530e614b3b | ✔ | Quy trình theo lịch • khuon/chay.py, rules/a1_sync.py, rules/audit.py, rules/noi_dung.py và khuon/kiem_du.py | 5/5 |
+| 1 | Dữ liệu | 041eb27e2e03 | 041eb27e2e03 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: mẫu 10 trận VĐQG + C1/EL (ACL với giải châu Á); audit kiểm đầu vào | 2/2 |
+| 2 | Bù số liệu | 98bcd272318c | 98bcd272318c | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: bù số liệu từ trận C1/EL gần nhất | 3/3 |
+| 3 | Bảng phong độ (cột L trở đi) | d2a2163b7d65 | d2a2163b7d65 | ✔ | Khuôn ghi sheet • khối phong độ BP2300+ | 1/1 |
+| 4 | Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ | 1abaeb49fecb | 1abaeb49fecb | ✔ | Khuôn ghi sheet • khối trọng tài BP2520+ (phong_do.py / noi_dung.py) | 2/2 |
 | 5 | Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24) (SIẾT sau RR kỳ 0 | 7e7d5bb8fbdd | 7e7d5bb8fbdd | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ | 11/11 |
-| 6 | Trước trận | d5a2ca6fa814 | d5a2ca6fa814 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 1/1 |
-| 7 | Tin lực lượng | 88a54636765c | 88a54636765c | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 5/5 |
+| 6 | Trước trận | d5a2ca6fa814 | d5a2ca6fa814 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 2/2 |
+| 7 | Tin lực lượng | 5c46b56559a3 | 5c46b56559a3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong; AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 3/3 |
 | 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | 9777014347f9 | 9777014347f9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 19/19 |
-| 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | 378f413cce2e | 378f413cce2e | ✔ | Xếp Ưu tiên/TOP (engine.rank) • engine.rank | 4/4 |
-| 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 0/0 |
+| 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | 378f413cce2e | 378f413cce2e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 6/6 |
+| 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 1/1 |
 | 11 | Tái sử dụng dữ liệu đã có trong file trước, chỉ tra web phần mới/thiếu. | 1ce05d97aac1 | 1ce05d97aac1 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • tái dùng tệp đã tải (g/, d28/fm, j1/fm) | 0/0 |
 | 12 | Cách đếm thẻ | 200d821f672a | 200d821f672a | ✔ | Mô hình xác suất (model.py) • model / recs: thẻ = vàng + 2×đỏ | 0/0 |
-| 13 | Sau trận | 07765d7683e0 | 07765d7683e0 | ✔ | Quy trình theo lịch • lịch chấm kết quả sau trận | 0/0 |
-| 14 | Bài học đã rút (C1 25–26/11) | d7455f6271d7 | d7455f6271d7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '14(8), 14(8b), 14(2), 14(1)' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 14/14 |
+| 13 | Sau trận | 07765d7683e0 | 07765d7683e0 | ✔ | Quy trình theo lịch • lịch chấm kết quả sau trận | 1/1 |
+| 14 | Bài học đã rút (C1 25–26/11) | da57bb39dc72 | da57bb39dc72 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '14(8), 14(8b), 14(2), 14(1)' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 15/15 |
 | 15 | TRẬN KHÔNG ĐỦ SỐ LIỆU | c95c08d3b43d | c95c08d3b43d | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '15' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 3/3 |
-| 16 | KIỂM TRA KÈO BẤT THƯỜNG (bắt buộc trước khi chấm tier) | cf37705765d5 | cf37705765d5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '16' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 16/16 |
-| 17 | BỐ CỤC BẮT BUỘC MỖI TAB (mọi giải, mọi ngày, giống hệt tab Champions League) | d5d60086fa69 | d5d60086fa69 | ✔ | Khuôn ghi sheet • khung A5 6 khối | 0/0 |
-| 18 | RR LÀ THƯỚC ĐO HIỆU QUẢ PHÂN TÍCH | da8ba0477da9 | da8ba0477da9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • C+ trong model.tier; tổng kết tuần theo lịch | 19/19 |
+| 16 | KIỂM TRA KÈO BẤT THƯỜNG (bắt buộc trước khi chấm tier) | cf37705765d5 | cf37705765d5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '16' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 17/17 |
+| 17 | BỐ CỤC BẮT BUỘC MỖI TAB (mọi giải, mọi ngày, giống hệt tab Champions League) | d5d60086fa69 | d5d60086fa69 | ✔ | Khuôn ghi sheet • khung A5 6 khối | 1/1 |
+| 18 | RR LÀ THƯỚC ĐO HIỆU QUẢ PHÂN TÍCH | da8ba0477da9 | da8ba0477da9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • C+ trong model.tier; tổng kết tuần theo lịch | 20/20 |
 | 19 | MÔ HÌNH XÁC SUẤT (mẫu tối đa 10 trận/đội) | 7e7d6be2a5b5 | 7e7d6be2a5b5 | ✔ | Mô hình xác suất (model.py) • model.evaluate, model.chc_eval | 0/0 |
 | 20 | SÂN NHÀ / SÂN KHÁCH (bắt buộc tách) | c7c4b84d609e | c7c4b84d609e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '20(d)' • áp cho: Chấp bàn • (a)(b) trong model.vblend | 4/4 |
 | 21 | HỆ SỐ GIẢI (thông số PHỤ, chỉ dùng khi hai đội khác giải – cúp châu Âu) | 2c6531a1a9dc | 2c6531a1a9dc | ✔ | Mô hình xác suất (model.py) • model.evaluate tham số coef (trận khác giải) | 0/0 |
-| 22 | xG (khi tra được) | 81e2e0001bfd | 81e2e0001bfd | ✔ | Mô hình xác suất (model.py) • model.evaluate tham số xg | 0/0 |
-| 23 | ĐỘNG LỰC & LỊCH THI ĐẤU (bắt buộc ghi) | 200634f1b072 | 200634f1b072 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '23' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 2/2 |
+| 22 | xG (khi tra được) | 81e2e0001bfd | 81e2e0001bfd | ✔ | Mô hình xác suất (model.py) • model.evaluate tham số xg | 1/1 |
+| 23 | ĐỘNG LỰC & LỊCH THI ĐẤU (ghi ở AV dòng chấp bàn của mọi trận, kể cả khi không gắn cờ) | d85f36f1aafc | d85f36f1aafc | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '23' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • nap.lich; AV đủ nghỉ, trận kế, BXH và cờ (a)(b)(c) | 4/4 |
 | 24 | TÍNH CHẤT TRẬN CHO KÈO THẺ (nhân vào kỳ vọng thẻ) | 0a40c7974de7 | 0a40c7974de7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '24' • áp cho: Thẻ | 4/4 |
 | 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 0/0 |
-| 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 38c0101423d3 | 38c0101423d3 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 0/0 |
-| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 47065848ef8e | 47065848ef8e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 4/4 |
-| 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | c4cbb5e5ae76 | c4cbb5e5ae76 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 2/2 |
+| 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 38c0101423d3 | 38c0101423d3 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 2/2 |
+| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 9aa5c89cec46 | 9aa5c89cec46 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong; AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 10/10 |
+| 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | c4cbb5e5ae76 | c4cbb5e5ae76 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | e799394475f8 | e799394475f8 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 7/7 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | 99346d21d274 | 99346d21d274 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
-| 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ, mọi thị trường, áp dụng từ 04/ | 367580fa8e79 | 367580fa8e79 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py (nạp: khuon/nap.doi_dau; hiển thị AV/AY) – chỉ ghi chú, không đổi tier | 14/14 |
+| 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ, áp dụng cho MỌI kèo ở mọi tab, | 15f34b14c17f | 15f34b14c17f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 20/20 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -60,14 +60,17 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Bộ máy:** Phần mở đầu – phạm vi áp dụng (mọi tab bóng đá, trừ NBA, RR tuần, Kèo đã vào)
 
-### Mục 0 — ✔ khớp (mã cf79332c9c48)
+### Mục 0 — ✔ khớp (mã e7530e614b3b)
 **A1:**
 
-0. A1 = BỘ MÁY (bắt buộc, từ 27/11 tối): (a) Văn bản A1 này giống hệt tệp rules/quy_chuan.md trong kho mã; mọi kèo chỉ được chấm bằng bộ máy chung rules/engine.py (không giải nào cài quy tắc riêng, KHÔNG chỉnh tier bằng tay); bảng đối chiếu rules/registry.py ghi mỗi mục 0–31 được thực hiện ở đâu (bộ máy chấm, mô hình, nạp dữ liệu, xếp ưu tiên, trình bày hay lịch chạy). (b) Thứ tự chấm cố định: mục 6 (giá) → 15 (đủ số liệu) → 16 (bất thường) → 8 (tier; thẻ theo 5, 24, 29) → 28 (góc) → 30(c) (chấp góc) → 14(8) → 14(8b) → 14(2) → 20(d) → 27 (đội hình) → 14(1) (giá đi ngược) → 23 (lịch) → 31 (đối đầu, chỉ ghi chú) → 9 (Ưu tiên/TOP). (c) Mỗi kèo ghi cuối cột kết luận dòng 'Đã kiểm quy chuẩn: …' liệt kê từng mục đã kiểm và kết quả. (d) Sau khi ghi sheet: đọc ngược sheet và chạy rules/audit.py – chỉ báo kèo cho người dùng khi ĐẠT 0 lỗi (đủ mục bắt buộc cho từng thị trường theo bảng đối chiếu, tier trên sheet = bộ máy, Ưu tiên/TOP chỉ từ tier B trở lên, tối đa 2 Ưu tiên/trận, A1 ↔ bảng đối chiếu khớp). (e) PHẠM VI: mọi tab kèo bóng đá – Champions League, Ngoại hạng Anh, La Liga, Bundesliga, Europa League, J1 League và MỌI TAB GIẢI MỚI; KHÔNG áp cho tab 'Tổng kết RR tuần' và 'Kèo đã vào' – hai tab này chỉ GHI KẾT QUẢ, không được làm thay đổi A1 hay bộ máy (mục 0k). (f) MỌI THAY ĐỔI – rút bài học mới (ghi mục 14), cập nhật/bổ sung quy chuẩn phân tích, thêm tab kèo mới – đều phải sửa CÙNG LÚC và GIỐNG HỆT ở HAI PHÍA: (1) A1 của TẤT CẢ các tab kèo bóng đá (Champions League, Ngoại hạng Anh, La Liga, Bundesliga, Europa League, J1 League và mọi tab giải mới – cùng một văn bản, không tab nào khác tab nào); (2) BỘ MÁY, gồm văn bản gốc rules/quy_chuan.md (= A1), bộ chấm rules/engine.py + model.py, bảng đối chiếu rules/registry.py và ca kiểm ý nghĩa rules/kiem_thu.py. Bài học chỉ ghi chữ mà chưa vào bộ máy thì CHƯA có hiệu lực. Thiếu ở bất kỳ tab hay thành phần nào thì bước kiểm báo lỗi và không được báo kèo. (g) TAB KÈO MỚI: chỉ thêm phần nạp dữ liệu (nguồn mẫu 10 trận theo mục 1, khớp tên đội với giá Pinnacle, vị trí dòng); dùng nguyên bộ máy, khuôn ghi sheet và bước kiểm chung; A1 chép nguyên văn từ tab Champions League. (h) KÈO MỚI HOÀN TOÀN (loại kèo chưa có trong danh sách thị trường) – PHÂN TÍCH ĐÚNG BẰNG QUY CHUẨN CHUNG, KHÔNG ẢNH HƯỞNG KÈO ĐANG CÓ. MÃ THỊ TRƯỜNG: hc = Chấp bàn FT; tot = Tài/Xỉu bàn FT; cor = Góc FT; h1 = Góc H1; card = Thẻ FT; chc = Chấp góc FT. (1) PHẢI PHÂN TÍCH: loại kèo mới bắt buộc dùng PHẦN CHUNG của quy chuẩn như mọi kèo – mẫu 10 trận VĐQG + C1/EL/ACL (mục 1), tách sân (20), giá nhà cái thật (6), công thức xác suất ước tính/EV/tier A–B–C+–C (8, 18b), đủ số liệu (15), kèo bất thường (16), xu hướng 5 trận (14(8b)), lịch thi đấu (23), đội hình (27), Elo (25), xếp Ưu tiên/TOP (9) – cộng thêm mô hình xác suất riêng cho loại kèo đó (theo cách mục 19) và mục riêng nếu cần (ví dụ cờ lối đá mục 28 cho kèo góc). Kèo mới được chấm tier, được xét Ưu tiên/TOP và tính RR chung như kèo khác. (2) KHÔNG ẢNH HƯỞNG: thêm kèo mới KHÔNG được sửa bất kỳ ngưỡng, trọng số, thứ tự chấm hay danh sách mục bắt buộc nào của các thị trường đang có; danh sách mục bắt buộc của thị trường đang có được KHÓA (rules/khoa_thi_truong.json) – lệch là lỗi. Bước kiểm HỒI QUY: tier của mọi kèo cũ (giá không đổi) phải giữ nguyên như trước khi thêm kèo mới; Ưu tiên/TOP chỉ được thay đổi do kèo mới đủ điều kiện cạnh tranh theo mục 9. (3) CÁCH THÊM: làm cùng lúc cho TẤT CẢ các tab – A1 (thêm mã vào danh sách trên + cách người dùng ghi kèo, mô hình, mục riêng, vị trí ghi) + bộ máy (mô hình + đưa vào đường chấm chung) + bảng đối chiếu (phần chung + mục riêng) + khuôn sheet. Trạng thái 'CHỜ TÍCH HỢP' chỉ dùng tạm trong lúc đang dựng mô hình (chỉ lưu giá, chưa chấm, chưa báo, chưa tính RR); dựng xong phải chuyển ngay sang chính thức và chạy bước kiểm. (4) Bổ sung giá cho kèo còn thiếu của thị trường đã có KHÔNG phải thay đổi quy chuẩn: chỉ nhập giá rồi chạy lại bộ máy và bước kiểm. (i) A1 VÀ BỘ MÁY LUÔN GIỐNG HỆT – LỆCH LÀ DỪNG: bộ máy là đường phân tích DUY NHẤT cho mọi tab kèo bóng đá; bộ máy chỉ được thay đổi CÙNG LÚC và GIỐNG HỆT A1 (sửa đổi, bổ sung quy chuẩn, kèo mới hoàn toàn, bài học rút ra). Mỗi bản quy chuẩn có MÃ PHIÊN BẢN (12 ký tự đầu SHA-256 của văn bản A1 = rules/quy_chuan.md); bộ máy ghim mã này (registry.A1_VERSION) và mỗi tab kèo mang mã này trong siêu dữ liệu 'quy_chuan_a1' ghi cùng lúc với ô A1; ô A1 có cảnh báo khi sửa tay. TRƯỚC MỖI LẦN PHÂN TÍCH và trong bước kiểm, bộ chạy (rules/a1_sync.py) đối chiếu: mã của văn bản A1 = mã bộ máy = mã trên TẤT CẢ các tab; khi cần kiểm toàn văn thì so ghi chú A1 từng tab với quy_chuan.md từng ký tự. Lệch bất kỳ chỗ nào → NGỪNG PHÂN TÍCH NGAY, không chấm, không ghi sheet, không báo kèo, báo người dùng tab/nơi lệch; chỉ phân tích tiếp khi đã đồng bộ lại đủ A1 mọi tab + bộ máy. (j) SỬA ĐỔI – BỔ SUNG – BÀI HỌC PHẢI ĐỦ VÀ ĐÚNG Ý Ở CẢ A1 LẪN BỘ MÁY: (1) SỬA ĐỔI một quy chuẩn: nội dung mới phải giống nhau ở A1 và bộ máy – sửa ngưỡng, điều kiện, cách hạ tier, thị trường áp dụng trong A1 thì sửa đúng chỗ đó trong bộ máy, không bên nào còn giữ bản cũ. (2) BỔ SUNG quy chuẩn mới: thêm ĐẦY ĐỦ và ĐÚNG Ý ở cả hai – A1 ghi rõ điều kiện, tác động (hạ mấy bậc / tối đa tier nào / chỉ ghi chú, không nâng) và thị trường áp dụng; bộ máy cài đúng điều kiện và tác động đó, có bước kiểm hiện trong dòng 'Đã kiểm quy chuẩn'. (3) BÀI HỌC RÚT RA (mục 14) làm y như bổ sung quy chuẩn: chỉ có hiệu lực khi đã vào cả A1 lẫn bộ máy. (4) CÁCH KIỂM: mỗi mục 0–31 có MÃ MỤC riêng (12 ký tự đầu SHA-256 của chính văn bản mục đó) ghim trong bộ máy (registry.MUC_HASH) → sửa chữ mục nào trong A1 mà bộ máy chưa cập nhật mục đó (hoặc ngược lại) thì bộ chạy báo ĐÚNG MỤC bị lệch và DỪNG. Mỗi quy chuẩn do bộ máy chấm có CA KIỂM Ý NGHĨA (rules/kiem_thu.py): ví dụ dựng sẵn ghi rõ 'theo A1 thì kèo như thế này phải ra kết quả gì' – mọi ca phải ĐẠT trước mỗi lần phân tích; sửa đổi/bổ sung/bài học ở mục nào thì phải sửa/thêm ca kiểm của mục đó theo đúng ý mới; mục bộ máy chấm mà không có ca kiểm, hoặc có ca không đạt → DỪNG. (5) Sau mỗi lần sửa đổi/bổ sung/bài học: lập lại bảng đối chiếu A1 ↔ bộ máy (rules/DOI_CHIEU_A1_BO_MAY.md: từng mục A1, chỗ bộ máy thực hiện, ca kiểm ý nghĩa và kết quả, mã từng tab) và gửi người dùng xem. (k) BÀI HỌC SAU TRẬN CẬP NHẬT NGAY – RR TUẦN ÂM THÌ CHỜ DUYỆT (theo người dùng 28/11): mọi tab kèo bóng đá chỉ phân tích theo A1 + bộ máy; tab 'Tổng kết RR tuần' và 'Kèo đã vào' chỉ GHI KẾT QUẢ, bộ máy không đọc chúng để chấm kèo. (1) BÀI HỌC RÚT RA SAU MỖI TRẬN / MỖI LƯỢT CHẤM: BẮT BUỘC cập nhật LIÊN TỤC, NGAY, không cần chờ duyệt – để kinh nghiệm không bị mất và không lặp lại sai lầm. Chỉ rút bài học khi có nguyên nhân rõ, có số liệu (không lấy dao động ngẫu nhiên làm bài học); ghi vào mục 14 của A1 và cài vào bộ máy CÙNG LÚC theo mục 0(j) (điều kiện, tác động, thị trường, ca kiểm, mã mục, ghi A1 đủ các tab, đọc ngược kiểm toàn văn); áp từ lần phân tích kế tiếp, không chấm lại kèo đã chốt/đã đá; báo người dùng bài học mới kèm bảng đối chiếu. (2) RR TUẦN ÂM (tổng kết tuần mục 18: nhóm RR âm nhiều hoặc âm 2 tuần liên tiếp) = dấu hiệu quy chuẩn cho mọi tab đang có vấn đề → chỉ LẬP ĐỀ XUẤT 'CHỜ DUYỆT' ghi ở tab 'Tổng kết RR tuần' và báo người dùng; người dùng tự review và báo khi nào sửa; không tự sửa A1, bộ máy, ngưỡng hay trọng số vì RR tuần.
+0. A1 = BỘ MÁY (bắt buộc, từ 27/11 tối): (a) Văn bản A1 này giống hệt tệp rules/quy_chuan.md trong kho mã; mọi kèo chỉ được chấm bằng bộ máy chung rules/engine.py (không giải nào cài quy tắc riêng, KHÔNG chỉnh tier bằng tay); bảng đối chiếu rules/registry.py ghi mỗi mục 0–31 được thực hiện ở đâu (bộ máy chấm, mô hình, nạp dữ liệu, xếp ưu tiên, trình bày hay lịch chạy). (b) Thứ tự chấm cố định: mục 6 (giá) → 15 (đủ số liệu) → 16 (bất thường) → 8 (tier; thẻ theo 5, 24, 29) → 28 (góc) → 30(c) (chấp góc) → 14(8) → 14(8b) → 14(2) → 20(d) → 27 (đội hình) → 14(1) (giá đi ngược) → 23 (lịch) → 31 (đối đầu, chỉ ghi chú) → 9 (Ưu tiên/TOP). (c) Mỗi kèo ghi cuối cột kết luận dòng 'Đã kiểm quy chuẩn: …' liệt kê từng mục đã kiểm và kết quả, ghi 'thiếu dữ liệu' khi thiếu đầu vào thay cho dấu ✓. (d) Sau khi ghi sheet: đọc ngược sheet và chạy rules/audit.py – chỉ báo kèo cho người dùng khi ĐẠT 0 lỗi (đủ mục bắt buộc cho từng thị trường theo bảng đối chiếu, kiểm nội dung mục 4, 7, 23, 27 từng trận (hoặc ghi thiếu có lý do) và mục 31 trên AV/AY mọi kèo, tier trên sheet = bộ máy, Ưu tiên/TOP chỉ từ tier B trở lên, tối đa 2 Ưu tiên/trận, A1 ↔ bảng đối chiếu khớp). (e) PHẠM VI: mọi tab kèo bóng đá – Champions League, Ngoại hạng Anh, La Liga, Bundesliga, Europa League, J1 League và MỌI TAB GIẢI MỚI; KHÔNG áp cho tab 'Tổng kết RR tuần' và 'Kèo đã vào' – hai tab này chỉ GHI KẾT QUẢ, không được làm thay đổi A1 hay bộ máy (mục 0k). (f) MỌI THAY ĐỔI – rút bài học mới (ghi mục 14), cập nhật/bổ sung quy chuẩn phân tích, thêm tab kèo mới – đều phải sửa CÙNG LÚC và GIỐNG HỆT ở HAI PHÍA: (1) A1 của TẤT CẢ các tab kèo bóng đá (Champions League, Ngoại hạng Anh, La Liga, Bundesliga, Europa League, J1 League và mọi tab giải mới – cùng một văn bản, không tab nào khác tab nào); (2) BỘ MÁY, gồm văn bản gốc rules/quy_chuan.md (= A1), bộ chấm rules/engine.py + model.py, bảng đối chiếu rules/registry.py và ca kiểm ý nghĩa rules/kiem_thu.py. Bài học chỉ ghi chữ mà chưa vào bộ máy thì CHƯA có hiệu lực. Thiếu ở bất kỳ tab hay thành phần nào thì bước kiểm báo lỗi và không được báo kèo. (g) TAB KÈO MỚI: chỉ thêm phần nạp dữ liệu (nguồn mẫu 10 trận theo mục 1, khớp tên đội với giá Pinnacle, vị trí dòng); dùng nguyên bộ máy, khuôn ghi sheet và bước kiểm chung; A1 chép nguyên văn từ tab Champions League. (h) KÈO MỚI HOÀN TOÀN (loại kèo chưa có trong danh sách thị trường) – PHÂN TÍCH ĐÚNG BẰNG QUY CHUẨN CHUNG, KHÔNG ẢNH HƯỞNG KÈO ĐANG CÓ. MÃ THỊ TRƯỜNG: hc = Chấp bàn FT; tot = Tài/Xỉu bàn FT; cor = Góc FT; h1 = Góc H1; card = Thẻ FT; chc = Chấp góc FT. (1) PHẢI PHÂN TÍCH: loại kèo mới bắt buộc dùng PHẦN CHUNG của quy chuẩn như mọi kèo – mẫu 10 trận VĐQG + C1/EL/ACL (mục 1), tách sân (20), giá nhà cái thật (6), công thức xác suất ước tính/EV/tier A–B–C+–C (8, 18b), đủ số liệu (15), kèo bất thường (16), xu hướng 5 trận (14(8b)), lịch thi đấu (23), đội hình (27), Elo (25), xếp Ưu tiên/TOP (9) – cộng thêm mô hình xác suất riêng cho loại kèo đó (theo cách mục 19) và mục riêng nếu cần (ví dụ cờ lối đá mục 28 cho kèo góc). Kèo mới được chấm tier, được xét Ưu tiên/TOP và tính RR chung như kèo khác. (2) KHÔNG ẢNH HƯỞNG: thêm kèo mới KHÔNG được sửa bất kỳ ngưỡng, trọng số, thứ tự chấm hay danh sách mục bắt buộc nào của các thị trường đang có; danh sách mục bắt buộc của thị trường đang có được KHÓA (rules/khoa_thi_truong.json) – lệch là lỗi. Bước kiểm HỒI QUY: tier của mọi kèo cũ (giá không đổi) phải giữ nguyên như trước khi thêm kèo mới; Ưu tiên/TOP chỉ được thay đổi do kèo mới đủ điều kiện cạnh tranh theo mục 9. (3) CÁCH THÊM: làm cùng lúc cho TẤT CẢ các tab – A1 (thêm mã vào danh sách trên + cách người dùng ghi kèo, mô hình, mục riêng, vị trí ghi) + bộ máy (mô hình + đưa vào đường chấm chung) + bảng đối chiếu (phần chung + mục riêng) + khuôn sheet. Trạng thái 'CHỜ TÍCH HỢP' chỉ dùng tạm trong lúc đang dựng mô hình (chỉ lưu giá, chưa chấm, chưa báo, chưa tính RR); dựng xong phải chuyển ngay sang chính thức và chạy bước kiểm. (4) Bổ sung giá cho kèo còn thiếu của thị trường đã có KHÔNG phải thay đổi quy chuẩn: chỉ nhập giá rồi chạy lại bộ máy và bước kiểm. (i) A1 VÀ BỘ MÁY LUÔN GIỐNG HỆT – LỆCH LÀ DỪNG: bộ máy là đường phân tích DUY NHẤT cho mọi tab kèo bóng đá; bộ máy chỉ được thay đổi CÙNG LÚC và GIỐNG HỆT A1 (sửa đổi, bổ sung quy chuẩn, kèo mới hoàn toàn, bài học rút ra). Mỗi bản quy chuẩn có MÃ PHIÊN BẢN (12 ký tự đầu SHA-256 của văn bản A1 = rules/quy_chuan.md); bộ máy ghim mã này (registry.A1_VERSION) và mỗi tab kèo mang mã này trong siêu dữ liệu 'quy_chuan_a1' ghi cùng lúc với ô A1; ô A1 có cảnh báo khi sửa tay. TRƯỚC MỖI LẦN PHÂN TÍCH và trong bước kiểm, bộ chạy (rules/a1_sync.py) đối chiếu: mã của văn bản A1 = mã bộ máy = mã trên TẤT CẢ các tab; khi cần kiểm toàn văn thì so ghi chú A1 từng tab với quy_chuan.md từng ký tự. Lệch bất kỳ chỗ nào → NGỪNG PHÂN TÍCH NGAY, không chấm, không ghi sheet, không báo kèo, báo người dùng tab/nơi lệch; chỉ phân tích tiếp khi đã đồng bộ lại đủ A1 mọi tab + bộ máy. (j) SỬA ĐỔI – BỔ SUNG – BÀI HỌC PHẢI ĐỦ VÀ ĐÚNG Ý Ở CẢ A1 LẪN BỘ MÁY: (1) SỬA ĐỔI một quy chuẩn: nội dung mới phải giống nhau ở A1 và bộ máy – sửa ngưỡng, điều kiện, cách hạ tier, thị trường áp dụng trong A1 thì sửa đúng chỗ đó trong bộ máy, không bên nào còn giữ bản cũ. (2) BỔ SUNG quy chuẩn mới: thêm ĐẦY ĐỦ và ĐÚNG Ý ở cả hai – A1 ghi rõ điều kiện, tác động (hạ mấy bậc / tối đa tier nào / chỉ ghi chú, không nâng) và thị trường áp dụng; bộ máy cài đúng điều kiện và tác động đó, có bước kiểm hiện trong dòng 'Đã kiểm quy chuẩn'. (3) BÀI HỌC RÚT RA (mục 14) làm y như bổ sung quy chuẩn: chỉ có hiệu lực khi đã vào cả A1 lẫn bộ máy. (4) CÁCH KIỂM: mỗi mục 0–31 có MÃ MỤC riêng (12 ký tự đầu SHA-256 của chính văn bản mục đó) ghim trong bộ máy (registry.MUC_HASH) → sửa chữ mục nào trong A1 mà bộ máy chưa cập nhật mục đó (hoặc ngược lại) thì bộ chạy báo ĐÚNG MỤC bị lệch và DỪNG. Mỗi quy chuẩn do bộ máy chấm có CA KIỂM Ý NGHĨA (rules/kiem_thu.py): ví dụ dựng sẵn ghi rõ 'theo A1 thì kèo như thế này phải ra kết quả gì' – mọi ca phải ĐẠT trước mỗi lần phân tích; sửa đổi/bổ sung/bài học ở mục nào thì phải sửa/thêm ca kiểm của mục đó theo đúng ý mới; mục bộ máy chấm mà không có ca kiểm, hoặc có ca không đạt → DỪNG. (5) Sau mỗi lần sửa đổi/bổ sung/bài học: lập lại bảng đối chiếu A1 ↔ bộ máy (rules/DOI_CHIEU_A1_BO_MAY.md: từng mục A1, chỗ bộ máy thực hiện, ca kiểm ý nghĩa và kết quả, mã từng tab) và gửi người dùng xem. (k) BÀI HỌC SAU TRẬN CẬP NHẬT NGAY – RR TUẦN ÂM THÌ CHỜ DUYỆT (theo người dùng 28/11): mọi tab kèo bóng đá chỉ phân tích theo A1 + bộ máy; tab 'Tổng kết RR tuần' và 'Kèo đã vào' chỉ GHI KẾT QUẢ, bộ máy không đọc chúng để chấm kèo. (1) BÀI HỌC RÚT RA SAU MỖI TRẬN / MỖI LƯỢT CHẤM: BẮT BUỘC cập nhật LIÊN TỤC, NGAY, không cần chờ duyệt – để kinh nghiệm không bị mất và không lặp lại sai lầm. Chỉ rút bài học khi có nguyên nhân rõ, có số liệu (không lấy dao động ngẫu nhiên làm bài học); ghi vào mục 14 của A1 và cài vào bộ máy CÙNG LÚC theo mục 0(j) (điều kiện, tác động, thị trường, ca kiểm, mã mục, ghi A1 đủ các tab, đọc ngược kiểm toàn văn); áp từ lần phân tích kế tiếp, không chấm lại kèo đã chốt/đã đá; báo người dùng bài học mới kèm bảng đối chiếu. (2) RR TUẦN ÂM (tổng kết tuần mục 18: nhóm RR âm nhiều hoặc âm 2 tuần liên tiếp) = dấu hiệu quy chuẩn cho mọi tab đang có vấn đề → chỉ LẬP ĐỀ XUẤT 'CHỜ DUYỆT' ghi ở tab 'Tổng kết RR tuần' và báo người dùng; người dùng tự review và báo khi nào sửa; không tự sửa A1, bộ máy, ngưỡng hay trọng số vì RR tuần.
 
-**Bộ máy:** Quy trình theo lịch • rules/run_day.py → rules/audit.py (bắt buộc ĐẠT mới báo kèo)
+**Bộ máy:** Quy trình theo lịch • khuon/chay.py, rules/a1_sync.py, rules/audit.py, rules/noi_dung.py và khuon/kiem_du.py
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Các mục 7, 23, 27 có lý do thiếu dữ liệu và trạng thái đúng
+- ✔ ĐẠT — C00.2/C02.2: Truy nguồn FotMob thật trên AX, không chấp nhận chỉ điền nhãn
+- ✔ ĐẠT — C00.1/C00.3: kế hoạch có đúng ghi chú và metadata A1 cho sáu tab
 - ✔ ĐẠT — Kèo mới hoàn toàn thiếu hàm xu hướng 5 trận → bộ máy dừng, không chấm
 - ✔ ĐẠT — Kèo mới hoàn toàn được chấm bằng phần chung (6, 8, 15, 16, 14(8b), 23, 27)
 
@@ -80,13 +83,19 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mẫu chỉ VĐQG + C1/EL (+ACL); không cúp quốc nội
+- ✔ ĐẠT — C01.1: ACL Two và Elite East là hai nhãn riêng
 
-### Mục 2 — ✔ khớp (mã e27ad41f5a68)
+### Mục 2 — ✔ khớp (mã 98bcd272318c)
 **A1:**
 
-2. Bù số liệu: trận thiếu góc/góc H1/thẻ → lấy trận cúp châu Âu gần nhất của đội đó (lùi dần theo thời gian) cho đủ 10 trận có số liệu; ghi '• BÙ SỐ LIỆU' ở cột Giải. Lấy số liệu từ TẤT CẢ các nguồn, nguồn nào đủ số liệu thì dùng (ESPN, FotMob, SofaScore, The Odds API, football-data.org, DFB/RFEF/PGMOL, web); không để trống nếu còn nguồn. Không dùng số liệu giả (toàn 0).
+2. Bù số liệu: FotMob là nguồn chính. Thử API FotMob; khi trả 401 hoặc lỗi, đọc JSON nhúng trên trang công khai đúng ID giải/đội/trận. Chỉ bổ sung từng trường thiếu: ESPN cho góc/thẻ trận cũ, nguồn giải, Football LAB hoặc tin CLB cho lực lượng. Ghi rõ nguồn, thời điểm và lý do nếu còn thiếu. Nếu vẫn thiếu góc/góc H1/thẻ, lùi dần trong các trận cúp châu lục hợp lệ có số cho đủ 10; đánh dấu '• BÙ SỐ LIỆU' và liệt kê mẫu H1 riêng nếu khác mẫu FT. không để trống nếu còn nguồn. Không dùng số liệu giả (toàn 0).
 
 **Bộ máy:** Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: bù số liệu từ trận C1/EL gần nhất
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C02.2/C11.1: API 401 dùng __NEXT_DATA__, từ chối ID khác, tái dùng cache
+- ✔ ĐẠT — C02.1–2: ESPN chỉ bù dữ liệu H1/thẻ thiếu, giữ góc FT và xG FotMob
+- ✔ ĐẠT — C02.1: Mẫu H1 bù độc lập, trận cúp chỉ bù ô thiếu
 
 ### Mục 3 — ✔ khớp (mã d2a2163b7d65)
 **A1:**
@@ -95,12 +104,19 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Bộ máy:** Khuôn ghi sheet • khối phong độ BP2300+
 
-### Mục 4 — ✔ khớp (mã eb31f57853de)
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C03.1/C20.1: TB ghi đúng số quan sát và T–H–B theo từng sân
+
+### Mục 4 — ✔ khớp (mã 1abaeb49fecb)
 **A1:**
 
-4. Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ: tên, nguồn, số trận, vàng TB 12 tháng (FotMob) so với TB giải, đỏ, lỗi/trận, đánh giá (NHẸ TAY / TRUNG BÌNH / CHẶT TAY / MẪU MỎNG / CHỜ CÔNG BỐ) và ảnh hưởng tới kèo thẻ.
+4. Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ: tên, nguồn, số trận, vàng TB 12 tháng (FotMob) so với TB giải, đỏ, lỗi/trận, nếu chưa biết tên ghi 'Chưa công bố' kèm nguồn và lý do, đánh giá (NHẸ TAY / TRUNG BÌNH / CHẶT TAY / MẪU MỎNG / CHỜ CÔNG BỐ) và ảnh hưởng tới kèo thẻ.
 
-**Bộ máy:** Khuôn ghi sheet • khối trọng tài BP2520+
+**Bộ máy:** Khuôn ghi sheet • khối trọng tài BP2520+ (phong_do.py / noi_dung.py)
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Trọng tài chưa công bố chỉ đạt khi có lý do
+- ✔ ĐẠT — C04.1/C04.2: Khối trọng tài J1 có nguồn/lý do và nhãn đúng
 
 ### Mục 5 — ✔ khớp (mã 7e7d5bb8fbdd)
 **A1:**
@@ -131,20 +147,19 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Giá quy đổi từ 1X2 (không phải giá nhà cái) → coi như chờ giá, C
+- ✔ ĐẠT — C06.1/C17.6: thiếu T−20, thiếu tên khối RR hoặc sai thứ tự hiển thị bị báo lỗi
 
-### Mục 7 — ✔ khớp (mã 88a54636765c)
+### Mục 7 — ✔ khớp (mã 5c46b56559a3)
 **A1:**
 
-7. Tin lực lượng: chấn thương, treo giò, đội hình dự kiến. Nhiều nguồn; không bịa số.
+7. Tin lực lượng: chấn thương, treo giò, đội hình dự kiến. Ghi riêng hai đội ở AV dòng chấp bàn. Nếu API FotMob lỗi, đọc trang trận công khai để lấy tin lực lượng, đội hình, trọng tài và BXH; đối chiếu nguồn khác khi có. Khi thiếu, ghi rõ lý do; đội hình trận trước không phải đội hình dự kiến.
 
-**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong; AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Tin lực lượng phản bác (hạ) → hạ 1 bậc
-- ✔ ĐẠT — Đội hình giả định phản bác (tấn công đội mình theo ≤ 0,90) → hạ 1 bậc
-- ✔ ĐẠT — Đội hình ủng hộ → chỉ điểm cộng, KHÔNG nâng (B giữ B)
-- ✔ ĐẠT — Hai nguồn đội hình lệch (⚠) → chưa hạ
-- ✔ ĐẠT — Biên: chỉ số đội hình 0,90 → hạ; 0,91 → không
+- ✔ ĐẠT — Thiếu khối lực lượng bị báo lỗi
+- ✔ ĐẠT — C07.1: Án Yuta Arai đi vào lực lượng Tokyo Verdy đúng ngày
 
 ### Mục 8 — ✔ khớp (mã 9777014347f9)
 **A1:**
@@ -179,13 +194,15 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 9. Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ tier B trở lên; trận không có kèo B ghi 'KHÔNG VÀO'. Mỗi khung giờ '★ TOP 1 khung hh:mm' và '★ TOP 2 khung hh:mm' cũng chỉ từ tier B trở lên, xếp theo Tier (A trước) rồi EV% cao nhất; khi hai kèo cùng tier chênh EV ≤ 2 điểm thì ưu tiên kèo góc (góc FT, góc H1, chấp góc) (bài học RR kỳ 0); kèo ⚠ bất thường không được Ưu tiên; cửa đội có nguy cơ xoay tua (mục 23b) không được làm TOP; KÈO THẺ KHÔNG chiếm Ưu tiên 1/2/TOP (Ưu tiên thẻ 25–27/11: 1T–5B, −4,25R) – kèo thẻ có nhãn riêng 'Thẻ ưu tiên' theo mục 29; kèo GÓC H1 được ưu tiên khi chọn Ưu tiên/TOP nếu EV chênh ≤ 2 điểm (Ưu tiên góc H1 25–27/11: 6T–1B, +3,99R).
 
-**Bộ máy:** Xếp Ưu tiên/TOP (engine.rank) • engine.rank
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mỗi trận tối đa 2 Ưu tiên, chỉ tier A/B
 - ✔ ĐẠT — Cùng tier, EV kém ≤ 2 điểm → kèo góc xếp TOP trên kèo bàn
 - ✔ ĐẠT — Cửa có nguy cơ xoay tua không làm TOP
 - ✔ ĐẠT — Chọn Ưu tiên: kèo góc cùng tier, EV kém ≤ 2 điểm → xếp trên kèo bàn
+- ✔ ĐẠT — C00.2/C09.1: Lý do xếp hạng nằm sau mục 31, chốt thiếu kiểm tra kép ghi lý do
+- ✔ ĐẠT — C09.2: Một trận yêu cầu chốt kéo cả khung vào một lần xếp TOP
 
 ### Mục 10 — ✔ khớp (mã 67a5260315d9)
 **A1:**
@@ -193,6 +210,9 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 10. Trình bày thống nhất: Tier A nền xanh lá chữ trắng, B xanh dương chữ trắng, C nền xám chữ đen đậm (KHÔNG làm mờ chữ dòng tier C); Ưu tiên 1 vàng đậm, Ưu tiên 2 vàng nhạt; TOP 1 đỏ, TOP 2 cam; KHÔNG VÀO chữ đỏ; KHÔNG ĐỦ SỐ LIỆU và ⚠ KÈO BẤT THƯỜNG nền hồng chữ đỏ đậm; dòng TB xanh nhạt chữ đậm; KQ Thắng xanh/Thua đỏ/Hòa xám; trọng tài NHẸ TAY xanh, CHẶT TAY đỏ, TRUNG BÌNH vàng; BÙ SỐ LIỆU nghiêng xám; tiêu đề nền xanh đậm chữ trắng; mốc 1 số lẻ, odds 2 số lẻ. Câu chữ dạng 'Kèo @odds • mẫu x% / hòa vốn y% • kết luận'; không dán link.
 
 **Bộ máy:** Khuôn ghi sheet • định dạng có điều kiện của tab
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C10.2: Mốc nguyên một số lẻ, ¼ giữ đúng hai, EV dương không ghi EV thấp sai
 
 ### Mục 11 — ✔ khớp (mã 1ce05d97aac1)
 **A1:**
@@ -215,10 +235,13 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Bộ máy:** Quy trình theo lịch • lịch chấm kết quả sau trận
 
-### Mục 14 — ✔ khớp (mã d7455f6271d7)
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C13.1/C26.1/C30.4: Kèo ¼ dùng đúng giá chốt, giữ EV và lý do chờ riêng
+
+### Mục 14 — ✔ khớp (mã da57bb39dc72)
 **A1:**
 
-14. Bài học đã rút (C1 25–26/11): Tier C lỗ −7,67 RR → không vào Tier C; kèo thẻ thua nhiều → quy tắc mục 5; Tài góc/Tài bàn khi đội vắng mũi nhọn (Gala–Villa) → nay xử lý theo mục 27 (tối đa hạ 1 bậc, không hạ thẳng C); kèo chấp cho đội dưới cơ có trận thua ≤ −4 trong mẫu (PSV +2,5 thua 1–5) → ĐÃ BỎ hạ C từ 27/11, chỉ ghi lưu ý (xem (2)); Tài thẻ mốc thấp giá cao: Atlético–Viking Tài 3,5 thẻ @2,62 (từng chấm A, Ưu tiên 2) THUA – chỉ 3 thẻ; PSG–Roma Tài 3,5 thẻ @2,55 THUA – 2 thẻ → nhà cái đã định giá ít thẻ, mẫu đội không thắng được giá. RR kỳ 0 (25–26/11): Tier A +0,93R, Tier B +6,37R (giữ cách chọn B), Tier C −7,67R (áp mục 18b), thẻ −7,47R (siết mục 5), góc H1/góc FT ROI tốt nhất (13,6%/10,8%) → ưu tiên góc khi chọn TOP. KỲ 1 – EUROPA LEAGUE 27/11 (90 kèo): TOP 2T–2B −0,09R; 2 kèo ưu tiên 7T–11B −5,25R; Tier A 1T–1B −0,06R; Tier B 7T–10B −4,24R; Tier C 40T–28B–3H +6,71R; C+ ½R 4T–1H (+1,83R thực tế); toàn bộ +2,41R. Bài học: (1) KÈO BỊ THỊ TRƯỜNG ĐI NGƯỢC TRƯỚC GIỜ ĐÁ: Pinnacle dịch mốc chấp ngược cửa mình ≥ ¼ trái hoặc giá cửa mình tăng ≥ 5% kèm tin lực lượng (Sturm +1,5 khi Hoffenheim lên −1,75; Real Sociedad +0,5 khi Mateta trở lại) → cả 2 thua → từ nay hạ thẳng xuống C, bỏ khỏi Ưu tiên/TOP (không chỉ hạ 1 bậc). (2) Cửa dưới nhận chấp trước đội lớn hơn ≥ 150 Elo thua 2/3 (Sturm, Omonia; Jagiellonia thắng) trong khi 5 kèo cửa dưới bị hạ C theo bài học PSV (Hapoel, Levski, Lech, Celje, Lillestrøm) thắng cả 5 → ĐÃ BỎ hạ C theo bài học PSV từ 27/11 (bỏ lỡ +4,51R), chỉ ghi lưu ý trong kết luận. (3) Hai kèo ưu tiên cùng kịch bản trong 1 trận (cửa dưới nhận chấp + Xỉu bàn: Sturm/Omonia) thua cùng lúc −4R → ghi chú tương quan, ĐỀ XUẤT chờ người dùng duyệt. (4) Xỉu góc FT ưu tiên thua 3/4 (Celta, Dinamo, Sunderland – đội mạnh hơn dồn ép tạo góc) → theo dõi (mục 28 cờ DỒN ÉP TẠO GÓC). (5) Tier C dương kỳ này, âm kỳ 0 → dao động lớn, chưa đổi ngưỡng. (6) TÁCH KÈO THẺ (mục 29, tuần 23–29/11): bỏ thẻ ra thì RR chung +8,93R (ROI 6,2%), 2 kèo ưu tiên B+ +5,61R (ROI 14,0%) > tổng kèo; nhóm yếu nhất còn lại là CHẤP A/B 7T–8B–2H −1,46R → kèo chấp A/B bắt buộc qua kiểm tra đội hình (mục 27) và giá Pinnacle lúc chốt, tuần sau vẫn âm thì siết B chấp. (7) RÀ SOÁT SÂU 27/11 (trừ thẻ): ưu tiên đã chốt 7T–11B −5,25R vì chọn theo MẪU THÔ (mẫu dự báo 67%, thực tế 42%, thị trường 51% sát nhất); chấm lại bằng bản thử mục 8 thì ưu tiên 13T–8B–2H +3,69R, thêm quy tắc giá đi ngược thì +5,69R → giữ bản thử; 4 kèo Xỉu góc ưu tiên thua đều bị bản thử chấm C/C+ → kèo góc chỉ ưu tiên khi bản thử chấm B trở lên. (8) PHONG ĐỘ 5 TRẬN GẦN NHẤT (từ 27/11, người dùng chất vấn Shimizu +0,5 J1): mẫu 10 trận + tách sân có thể che mất sa sút ngắn hạn. Đội được chọn ở kèo chấp bàn/chấp góc (hoặc đội mình theo) có ≤ 2 điểm VÀ ghi ≤ 2 bàn trong 5 trận gần nhất, trong khi đối thủ ≥ 4 điểm → kèo theo đội đó tối đa C+ (½R), không Ưu tiên/TOP; ghi rõ số điểm/bàn 5 trận trong kết luận. (8b) XU HƯỚNG 5 TRẬN CỦA CHÍNH KÈO: với mọi kèo đạt B trở lên, tính tỷ lệ đạt của kèo đó trong 5 trận gần nhất của hai đội (gộp); ≤ 40% trong khi mẫu 10 trận nghiêng cửa mình → hạ 1 bậc (A → B, B → C+), ghi 'Mục 14(8b): 5 trận gần nhất x/y'. Rà soát 27/11 tối: MU–Brentford Xỉu 4,5 góc H1 (4/10) hạ A → B. (8c) Tin lực lượng/Agent Reach ỦNG HỘ kèo chỉ ghi điểm cộng, KHÔNG nâng tier (mục 27e) – đã sửa 2 kèo J1 bị nâng sai C → C+. Bài học mới sau mỗi trận/lượt chấm được thêm NGAY vào mục này và vào bộ máy, áp cho mọi tab từ lần phân tích kế tiếp (mục 0k(1)), làm theo mục 0(j).
+14. Bài học đã rút (C1 25–26/11): Tier C lỗ −7,67 RR → không vào Tier C; kèo thẻ thua nhiều → quy tắc mục 5; Tài góc/Tài bàn khi đội vắng mũi nhọn (Gala–Villa) → nay xử lý theo mục 27 (tối đa hạ 1 bậc, không hạ thẳng C); kèo chấp cho đội dưới cơ có trận thua ≤ −4 trong mẫu (PSV +2,5 thua 1–5) → ĐÃ BỎ hạ C từ 27/11, chỉ ghi lưu ý (xem (2)); Tài thẻ mốc thấp giá cao: Atlético–Viking Tài 3,5 thẻ @2,62 (từng chấm A, Ưu tiên 2) THUA – chỉ 3 thẻ; PSG–Roma Tài 3,5 thẻ @2,55 THUA – 2 thẻ → nhà cái đã định giá ít thẻ, mẫu đội không thắng được giá. RR kỳ 0 (25–26/11): Tier A +0,93R, Tier B +6,37R (giữ cách chọn B), Tier C −7,67R (áp mục 18b), thẻ −7,47R (siết mục 5), góc H1/góc FT ROI tốt nhất (13,6%/10,8%) → ưu tiên góc khi chọn TOP. KỲ 1 – EUROPA LEAGUE 27/11 (90 kèo): TOP 2T–2B −0,09R; 2 kèo ưu tiên 7T–11B −5,25R; Tier A 1T–1B −0,06R; Tier B 7T–10B −4,24R; Tier C 40T–28B–3H +6,71R; C+ ½R 4T–1H (+1,83R thực tế); toàn bộ +2,41R. Bài học: (1) KÈO BỊ THỊ TRƯỜNG ĐI NGƯỢC TRƯỚC GIỜ ĐÁ: Pinnacle dịch mốc chấp ngược cửa mình ≥ ¼ trái hoặc giá cửa mình tăng ≥ 5% kèm tin lực lượng (Sturm +1,5 khi Hoffenheim lên −1,75; Real Sociedad +0,5 khi Mateta trở lại) → cả 2 thua → từ nay hạ thẳng xuống C, bỏ khỏi Ưu tiên/TOP (không chỉ hạ 1 bậc). (2) Cửa dưới có giá thật, thực sự nhận chấp trước đội mạnh hơn ≥ 150 Elo gốc (chưa cộng sân nhà) thua 2/3 (Sturm, Omonia; Jagiellonia thắng) trong khi 5 kèo cửa dưới bị hạ C theo bài học PSV (Hapoel, Levski, Lech, Celje, Lillestrøm) thắng cả 5 → ĐÃ BỎ hạ C theo bài học PSV từ 27/11 (bỏ lỡ +4,51R), chỉ ghi lưu ý trong kết luận. (3) Hai kèo ưu tiên cùng kịch bản trong 1 trận (cửa dưới nhận chấp + Xỉu bàn: Sturm/Omonia) thua cùng lúc −4R → ghi chú tương quan, ĐỀ XUẤT chờ người dùng duyệt. (4) Xỉu góc FT ưu tiên thua 3/4 (Celta, Dinamo, Sunderland – đội mạnh hơn dồn ép tạo góc) → theo dõi (mục 28 cờ DỒN ÉP TẠO GÓC). (5) Tier C dương kỳ này, âm kỳ 0 → dao động lớn, chưa đổi ngưỡng. (6) TÁCH KÈO THẺ (mục 29, tuần 23–29/11): bỏ thẻ ra thì RR chung +8,93R (ROI 6,2%), 2 kèo ưu tiên B+ +5,61R (ROI 14,0%) > tổng kèo; nhóm yếu nhất còn lại là CHẤP A/B 7T–8B–2H −1,46R → kèo chấp A/B bắt buộc qua kiểm tra đội hình (mục 27) và giá Pinnacle lúc chốt, tuần sau vẫn âm thì siết B chấp. (7) RÀ SOÁT SÂU 27/11 (trừ thẻ): ưu tiên đã chốt 7T–11B −5,25R vì chọn theo MẪU THÔ (mẫu dự báo 67%, thực tế 42%, thị trường 51% sát nhất); chấm lại bằng bản thử mục 8 thì ưu tiên 13T–8B–2H +3,69R, thêm quy tắc giá đi ngược thì +5,69R → giữ bản thử; 4 kèo Xỉu góc ưu tiên thua đều bị bản thử chấm C/C+ → kèo góc chỉ ưu tiên khi bản thử chấm B trở lên. (8) PHONG ĐỘ 5 TRẬN GẦN NHẤT (từ 27/11, người dùng chất vấn Shimizu +0,5 J1): mẫu 10 trận + tách sân có thể che mất sa sút ngắn hạn. Đội được chọn ở kèo chấp bàn/chấp góc (hoặc đội mình theo) có ≤ 2 điểm VÀ ghi ≤ 2 bàn trong 5 trận gần nhất, trong khi đối thủ ≥ 4 điểm → kèo theo đội đó tối đa C+ (½R), không Ưu tiên/TOP; ghi rõ số điểm/bàn 5 trận trong kết luận. (8b) XU HƯỚNG 5 TRẬN CỦA CHÍNH KÈO: với mọi kèo đạt B trở lên, tính tỷ lệ đạt của kèo đó trong 5 trận gần nhất của hai đội (gộp); ≤ 40% trong khi mẫu 10 trận nghiêng cửa mình → hạ 1 bậc (A → B, B → C+), ghi 'Mục 14(8b): 5 trận gần nhất x/y'. Rà soát 27/11 tối: MU–Brentford Xỉu 4,5 góc H1 (4/10) hạ A → B. (8c) Tin lực lượng/Agent Reach ỦNG HỘ kèo chỉ ghi điểm cộng, KHÔNG nâng tier (mục 27e) – đã sửa 2 kèo J1 bị nâng sai C → C+. Bài học mới sau mỗi trận/lượt chấm được thêm NGAY vào mục này và vào bộ máy, áp cho mọi tab từ lần phân tích kế tiếp (mục 0k(1)), làm theo mục 0(j).
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '14(8), 14(8b), 14(2), 14(1)' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc
 
@@ -233,8 +256,9 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Biên: đạt 50% (5/10) → không hạ
 - ✔ ĐẠT — Biên: 4/9 (44%, có 1 trận hoàn) → không hạ
 - ✔ ĐẠT — Cửa dưới nhận chấp trước đội mạnh hơn ≥ 150 Elo → chỉ ghi lưu ý, KHÔNG hạ
-- ✔ ĐẠT — Biên: chênh đúng 150 Elo (tính +65 sân nhà) → ghi lưu ý; 149 → không
+- ✔ ĐẠT — Biên: chênh đúng 150 Elo gốc → ghi lưu ý; 149 → không
 - ✔ ĐẠT — Biên: đội NHÀ nhận chấp trước khách mạnh hơn đúng 150 Elo → lưu ý; 149 → không
+- ✔ ĐẠT — C14.2: Giá chờ và cửa không được chấp đều không gắn cảnh báo Elo
 - ✔ ĐẠT — Giá Pinnacle đi ngược cửa chọn trước giờ đá → hạ thẳng C
 - ✔ ĐẠT — Tin lực lượng ỦNG HỘ kèo chỉ ghi điểm cộng, KHÔNG nâng tier
 
@@ -274,6 +298,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — (a) cửa dưới @2,29 → không bất thường
 - ✔ ĐẠT — (e) Tài: kỳ vọng vượt mốc 1,5 mà giá @2,30 → bất thường; vượt 1,4 → không
 - ✔ ĐẠT — (e) Xỉu: kỳ vọng thấp hơn mốc 1,5 mà giá @2,30 → bất thường; 1,4 → không
+- ✔ ĐẠT — C16.2: chưa có đối chứng giá, đã kiểm khía cạnh số nhưng không hiện ✓
 
 ### Mục 17 — ✔ khớp (mã d5d60086fa69)
 **A1:**
@@ -281,6 +306,9 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 17. BỐ CỤC BẮT BUỘC MỖI TAB (mọi giải, mọi ngày, giống hệt tab Champions League): khung hiển thị A5 gồm đủ 6 khối theo thứ tự: (1) DANH SÁCH KÈO • GIỜ VIỆT NAM (6 thị trường/trận – J1 5, ô thiếu để trống); (2) NHẬN ĐỊNH & TIER (trận, cửa, odds, tier, nguồn, mẫu 10 trận, cột TOP khung giờ, cột Ưu tiên); (3) ★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2 của từng khung, kèm kết quả và thực tế); (4) 2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN (kèm kết quả, TOP, thực tế); (5) KẾT QUẢ CÁC TRẬN • RR: mỗi trận ghi tỷ số H1|FT, Ưu tiên 1 → KQ, Ưu tiên 2 → KQ, RR 2 kèo ưu tiên, góc FT, thẻ FT, TOP → KQ; trận không có kèo B ghi 'Không vào'; (6) BẢNG RR THEO NHÓM: ★ TOP khung giờ, 2 kèo ưu tiên/trận, Tier A, Tier B, Tier C, toàn bộ kèo có odds (tất cả TRỪ THẺ) và dòng 'KÈO THẺ • RR RIÊNG (mục 29)' – cột Thắng/Thua/Hoàn/Chờ số liệu/Đã chốt/Tổng RR/ROI. Quy ước RR: 1R/kèo; thắng = odds−1; thắng nửa = (odds−1)/2; hoàn = 0; thua nửa = −0,5; thua = −1; ROI = tổng RR / số kèo đã chốt. Sau trận ghi cột Thực tế (H1 x–y | FT x–y | Góc H1 n | Góc FT a–b = n | Vàng a–b = n thẻ | Đỏ…) và cột Kết quả (Thắng/Thua/Hoàn/Thắng nửa/Thua nửa/Chờ số liệu) để bảng RR tự tính. Tab mới hoặc ngày mới phải dựng đủ 6 khối này trước khi phân tích; thiếu khối nào là sai quy chuẩn.
 
 **Bộ máy:** Khuôn ghi sheet • khung A5 6 khối
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C17.6/C17.7: Bản thiếu nhãn và tiêu đề RR có lỗi xác định theo ô
 
 ### Mục 18 — ✔ khớp (mã da8ba0477da9)
 **A1:**
@@ -290,6 +318,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • C+ trong model.tier; tổng kết tuần theo lịch
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C18.1/C18.2/C26.2: báo RR theo nhóm, Brier và trạng thái truy nguyên cho luồng ghi
 - ✔ ĐẠT — Kèo chuẩn đủ điều kiện (EV ≥ 10%, EV mô hình ≥ 10%, lệch thị trường ≤ 12, mẫu nghiêng hơn thị trường) → A
 - ✔ ĐẠT — EV 6% (≥ 5%), mô hình > 0 → B
 - ✔ ĐẠT — Lệch thị trường > 8 điểm → tối đa C+ (rà soát 28/11)
@@ -344,16 +373,21 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Bộ máy:** Mô hình xác suất (model.py) • model.evaluate tham số xg
 
-### Mục 23 — ✔ khớp (mã 200634f1b072)
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C22.1: Kashiwa thiếu đường xG, mô hình nhận xG làm đổi EV khi giữ odds
+
+### Mục 23 — ✔ khớp (mã d85f36f1aafc)
 **A1:**
 
-23. ĐỘNG LỰC & LỊCH THI ĐẤU (bắt buộc ghi): số ngày nghỉ từ trận trước, trận kế tiếp (đối thủ, giải, cách mấy ngày), vị trí bảng xếp hạng/mục tiêu (đua vô địch, suất châu Âu, trụ hạng, đã chắc đi tiếp/bị loại). Lịch chỉ xét VĐQG + C1/EL (ACL với giải châu Á), bỏ cúp quốc nội. (a) Nghỉ < 3 ngày hoặc vừa đá C1/EL/ACL cách ≤ 4,5 ngày → đội đó mệt, ghi lưu ý; (b) trận kế tiếp cách ≤ 4 ngày lịch là C1/EL/ACL, hoặc gặp đội Elo ≥ 1800, hoặc derby (danh sách rules/derby.json) → NGUY CƠ XOAY TUA: không chọn cửa đội đó (chấp bàn/chấp góc) làm TOP, kèo theo cửa đối thủ được ghi điểm cộng; (c) đội hết động lực (đã chắc suất/đã bị loại/giữa bảng cuối mùa – ghi vào rules/tinh_chat_<ngày>.json) mà phải chấp từ 1 trái trở lên → không theo, tối đa C; (d) mục 23 chỉ hạ hoặc cộng điểm khi có thông tin rõ, không tự đoán đội hình.
+23. ĐỘNG LỰC & LỊCH THI ĐẤU (ghi ở AV dòng chấp bàn của mọi trận, kể cả khi không gắn cờ): số ngày nghỉ từ trận trước, trận kế tiếp (đối thủ, giải, cách mấy ngày), vị trí bảng xếp hạng/mục tiêu (đua vô địch, suất châu Âu, trụ hạng, đã chắc đi tiếp/bị loại). Lịch chỉ xét VĐQG + C1/EL (ACL với giải châu Á), bỏ cúp quốc nội. (a) Nghỉ < 3 ngày hoặc vừa đá C1/EL/ACL cách ≤ 4,5 ngày → đội đó mệt, ghi lưu ý; (b) trận kế tiếp cách ≤ 4 ngày lịch là C1/EL/ACL, hoặc gặp đội Elo ≥ 1800, hoặc derby (danh sách rules/derby.json) → NGUY CƠ XOAY TUA: không chọn cửa đội đó (chấp bàn/chấp góc) làm TOP, kèo theo cửa đối thủ được ghi điểm cộng; (c) đội hết động lực (đã chắc suất/đã bị loại/giữa bảng cuối mùa – ghi vào rules/tinh_chat_<ngày>.json) mà phải chấp từ 1 trái trở lên → không theo, tối đa C; (d) mục 23 chỉ hạ hoặc cộng điểm khi có thông tin rõ, không tự đoán đội hình.
 
-**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '23' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '23' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • nap.lich; AV đủ nghỉ, trận kế, BXH và cờ (a)(b)(c)
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Đội được chọn có nguy cơ xoay tua (trận C1/EL/ACL, Elo ≥ 1800 hoặc derby ≤ 4 ngày) → không làm TOP, tier giữ nguyên
 - ✔ ĐẠT — (c) Đội hết động lực mà phải chấp ≥ 1 → tối đa C
+- ✔ ĐẠT — Thiếu khối lịch bị báo lỗi
+- ✔ ĐẠT — C23.1: Tính đúng nghỉ và xoay tua từ lịch, bỏ cúp quốc nội
 
 ### Mục 24 — ✔ khớp (mã 0a40c7974de7)
 **A1:**
@@ -382,18 +416,28 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Bộ máy:** Quy trình theo lịch • review/ sau mỗi lượt chấm
 
-### Mục 27 — ✔ khớp (mã 47065848ef8e)
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C26.3: Ưu tiên lúc chốt thiếu xác minh đội hình hoặc giá bị chặn
+- ✔ ĐẠT — C26.1: nhóm không có EV chốt ghi thiếu, không gộp lẫn mẫu số
+
+### Mục 27 — ✔ khớp (mã 9aa5c89cec46)
 **A1:**
 
-27. ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước trận, dựng cho mỗi đội 1 đội hình 11 người mạnh nhất có thể ra sân, dựa trên 10 trận mẫu (mục 1): số phút, số trận đá chính, điểm FotMob, giá trị cầu thủ, các trận quan trọng (C1/EL, đại chiến) → chỉ số chất lượng từng cầu thủ; giữ sơ đồ quen thuộc (số hậu vệ/tiền vệ/tiền đạo hay dùng nhất). (b) Xác suất ra sân: vắng chắc chắn (chấn thương, treo giò được xác nhận) = 0; tin nghi ngờ/chưa xác thực xếp theo % độ tin tưởng (mặc định 50%); xoay tua do lịch dày (mục 23), trận ít quan trọng hoặc trước trận lớn → giảm 10–30% cho trụ cột. (c) Đối chiếu với đội hình dự kiến của FotMob (độ trùng x/11) và lấy trung bình hai nguồn. (d) Tính chỉ số TẤN CÔNG (tiền vệ + tiền đạo), PHÒNG NGỰ (thủ môn + hậu vệ) và TỔNG so với đội hình trung bình trong 10 trận mẫu: ≤ 0,90 = YẾU HƠN mẫu (mẫu đang đánh giá cao đội này), ≥ 1,10 = MẠNH HƠN mẫu. Ghi vào cột BK 'Đội hình giả định (mục 27)' và vào kết luận AY của kèo liên quan. (e) Ảnh hưởng tối đa ±1 bậc tier: đội hình phản bác kèo → hạ 1 bậc (A → B, B → C+, C+ → C). Bộ máy áp: chấp bàn – đội mình theo có tấn công hoặc phòng ngự ≤ 0,90; chấp góc – đội mình theo có tấn công ≤ 0,90; Tài bàn/góc/góc H1 – một trong hai đội tấn công ≤ 0,90; Xỉu bàn – một trong hai đội phòng ngự ≤ 0,90 (chỉ số = trung bình đội hình giả định và FotMob dự kiến); đội hình ủng hộ kèo → chỉ ghi 'điểm cộng', không nâng tier. Hai nguồn lệch nhau (trùng ≤ 6/11 hoặc chênh ngược chiều > 0,2) → chưa hạ, ghi ⚠ và chờ đội hình chính thức. (f) Khi có đội hình chính thức (thường công bố khoảng 1 giờ trước trận; đối chiếu lúc chốt, 20 phút trước giờ đá): so với đội hình giả định (ai vào/ra), tính lại chỉ số; nếu xác nhận yếu hơn mẫu ≥ 10% ở phần phản bác kèo → hạ 1 bậc, bỏ khỏi Ưu tiên/TOP; ghi kết quả đối chiếu vào AY. (g) Đây chỉ là 1 tiêu chí phụ bên cạnh mẫu, mô hình, thị trường; không tự tạo kèo và không dùng một mình để phán đoán. Sau mỗi tuần rà soát RR các kèo có/không có cờ đội hình để đánh giá tiêu chí.
+27. ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước trận, dựng cho mỗi đội 1 đội hình 11 người mạnh nhất có thể ra sân, dựa trên 10 trận mẫu (mục 1): số phút, số trận đá chính, điểm FotMob, giá trị cầu thủ, các trận quan trọng (C1/EL, đại chiến) → chỉ số chất lượng từng cầu thủ; giữ sơ đồ quen thuộc (số hậu vệ/tiền vệ/tiền đạo hay dùng nhất). (b) Xác suất ra sân: vắng chắc chắn (chấn thương, treo giò được xác nhận) = 0; tin nghi ngờ/chưa xác thực xếp theo % độ tin tưởng (mặc định 50%); xoay tua do lịch dày (mục 23), trận ít quan trọng hoặc trước trận lớn → giảm 10–30% cho trụ cột. (c) Đối chiếu với đội hình dự kiến của FotMob (độ trùng x/11) và lấy trung bình hai nguồn. (d) Tính chỉ số TẤN CÔNG (tiền vệ + tiền đạo), PHÒNG NGỰ (thủ môn + hậu vệ) và TỔNG so với đội hình trung bình trong 10 trận mẫu: ≤ 0,90 = YẾU HƠN mẫu (mẫu đang đánh giá cao đội này), ≥ 1,10 = MẠNH HƠN mẫu. Ghi vào cột BK 'Đội hình giả định (mục 27)' và vào kết luận AY của kèo liên quan. Nếu chưa đủ dữ liệu, ghi lý do ở BK và trạng thái 'thiếu dữ liệu' ở dòng kiểm. (e) Ảnh hưởng tối đa ±1 bậc tier: đội hình phản bác kèo → hạ 1 bậc (A → B, B → C+, C+ → C). Bộ máy áp: chấp bàn – đội mình theo có tấn công hoặc phòng ngự ≤ 0,90; chấp góc – đội mình theo có tấn công ≤ 0,90; Tài bàn/góc/góc H1 – một trong hai đội tấn công ≤ 0,90; Xỉu bàn – một trong hai đội phòng ngự ≤ 0,90 (chỉ số = trung bình đội hình giả định và FotMob dự kiến); đội hình ủng hộ kèo → chỉ ghi 'điểm cộng', không nâng tier. Hai nguồn lệch nhau (trùng ≤ 6/11 hoặc chênh ngược chiều > 0,2) → chưa hạ, ghi ⚠ và chờ đội hình chính thức. (f) Khi có đội hình chính thức (thường công bố khoảng 1 giờ trước trận; đối chiếu lúc chốt, 20 phút trước giờ đá): so với đội hình giả định (ai vào/ra), tính lại chỉ số; nếu xác nhận yếu hơn mẫu ≥ 10% ở phần phản bác kèo → hạ 1 bậc, bỏ khỏi Ưu tiên/TOP; ghi kết quả đối chiếu vào AY. (g) Đây chỉ là 1 tiêu chí phụ bên cạnh mẫu, mô hình, thị trường; không tự tạo kèo và không dùng một mình để phán đoán. Sau mỗi tuần rà soát RR các kèo có/không có cờ đội hình để đánh giá tiêu chí.
 
-**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong; AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Đội hình giả định phản bác (tấn công đội mình theo ≤ 0,90) → hạ 1 bậc
 - ✔ ĐẠT — Đội hình ủng hộ → chỉ điểm cộng, KHÔNG nâng (B giữ B)
 - ✔ ĐẠT — Hai nguồn đội hình lệch (⚠) → chưa hạ
 - ✔ ĐẠT — Biên: chỉ số đội hình 0,90 → hạ; 0,91 → không
+- ✔ ĐẠT — BK mất lý do hoặc để trống bị báo lỗi
+- ✔ ĐẠT — C27.3: XI chính thức phản bác hạ đúng 1 bậc và bỏ Ưu tiên/TOP dù còn B
+- ✔ ĐẠT — C27.3: đối chiếu XI vào/ra so lượt trước, tính lại số trùng
+- ✔ ĐẠT — Tin lực lượng phản bác (hạ) → hạ 1 bậc
+- ✔ ĐẠT — Thiếu khối lực lượng bị báo lỗi
+- ✔ ĐẠT — C07.1: Án Yuta Arai đi vào lực lượng Tokyo Verdy đúng ngày
 
 ### Mục 28 — ✔ khớp (mã c4cbb5e5ae76)
 **A1:**
@@ -405,6 +449,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Góc: cờ lối đá PHẢN BÁC cửa chọn → hạ 1 bậc (A → B)
 - ✔ ĐẠT — Góc: cờ lối đá ỦNG HỘ → chỉ điểm cộng, không nâng
+- ✔ ĐẠT — C28.1/C28.2: Hồ sơ lối đá thiếu không được kết luận trung tính hay ✓
 
 ### Mục 29 — ✔ khớp (mã e799394475f8)
 **A1:**
@@ -432,12 +477,12 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Chấp góc: cờ NHIỀU GÓC CHO / DỒN ÉP của đối thủ → hạ 1 bậc
 
-### Mục 31 — ✔ khớp (mã 367580fa8e79)
+### Mục 31 — ✔ khớp (mã 15f34b14c17f)
 **A1:**
 
-31. LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ, mọi thị trường, áp dụng từ 04/12 theo người dùng). (a) NGUỒN: phần H2H trên trang trận FotMob (bộ máy đã dùng nguồn này), lấy tối đa 10 trận gần nhất đã đá trước giờ đá ở mọi giải chính thức (bỏ giao hữu); trận cũ hơn 5 năm chỉ liệt kê để tham khảo, KHÔNG tính % và cờ; trận phân định bằng hiệp phụ không có tỷ số 90 phút nên không tính % và cờ (trận luân lưu tính là hòa). Dưới 3 trận trong 5 năm → ghi 'H2H MỎNG', không gắn cờ. (b) LIỆT KÊ từ trận MỚI NHẤT: dd/mm/yyyy • giải • sân • tỷ số FT (H1 nếu có) • T/H/B tính theo đội nhà của trận hiện tại; đầu khối ghi số trận trong 5 năm và tổng T-H-B của đội nhà hiện tại. (c) XÁC SUẤT KÈO HIỆN TẠI ÁP VÀO LỊCH SỬ: lấy đúng kèo đang xét (cùng cửa, cùng mốc), chấm trên từng trận đối đầu trong 5 năm như chấm kết quả mục 13 (thắng/thua nửa, hoàn tính như mục 8a) theo góc nhìn hai đội hiện tại (bất kể trận đó đá sân nào), ghi 'Mục 31: H2H x/n (p%) • cùng sân y/m (q%)' (cùng sân = các trận đội nhà hiện tại đá sân nhà). Chấp bàn và Tài/Xỉu bàn tính theo tỷ số FT; góc FT, góc H1, chấp góc và thẻ chỉ tính khi có số liệu từng trận (FotMob), thiếu thì ghi 'chưa có số liệu góc/thẻ từng trận'. (d) CỜ ĐỐI ĐẦU – chỉ khi có từ 4 trận trong 5 năm: KHẮC TINH = một đội không thắng từ 4 lần gặp liên tiếp gần nhất; DỚP SÂN NHÀ = đội khách không thắng từ 3 lần gần nhất đến sân đội nhà hiện tại; ĐÁ TỆ KHI GẶP = đội đạt từ 10/15 điểm trong 5 trận mẫu gần nhất nhưng không thắng từ 3 trong 4 lần gặp gần nhất; CẦU TÀI/XỈU = từ 80% số trận đối đầu, hoặc cả 3 lần gặp gần nhất ở sân đội nhà hiện tại, cùng nằm một phía của mốc Tài/Xỉu bàn hiện tại; XEN KẼ TÀI/XỈU = 4 lần gặp gần nhất lần lượt Tài – Xỉu xen nhau (ghi cửa theo cầu cho lần này). (e) TÁC ĐỘNG: CHỈ GHI CHÚ (người dùng chọn 04/12) – không nâng, không hạ tier, không đổi Ưu tiên/TOP, không tự tạo kèo; bộ máy ghi bước '31' trong dòng 'Đã kiểm quy chuẩn' của mọi kèo. (f) TRÌNH BÀY: cột AV dòng chấp bàn mỗi trận ghi khối (b) + cờ (d); cột AV của từng kèo ghi % mục (c); kết luận AY ghi % + cờ kèm '(tiêu chí phụ, không đổi tier)'. (g) Sau 2 tuần rà RR các kèo có cờ đối đầu ủng hộ/phản bác (như 27g) để người dùng quyết định có nâng thành tiêu chí ảnh hưởng tier hay không.
+31. LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ, áp dụng cho MỌI kèo ở mọi tab, gồm hc, tot, cor, h1, card, chc và kèo mới theo mục 0(h), từ 04/12 theo người dùng). (a) NGUỒN: phần H2H trên trang trận FotMob (bộ máy đã dùng nguồn này), lấy tối đa 10 trận gần nhất đã đá trước giờ đá ở mọi giải chính thức (bỏ giao hữu); trận cũ hơn 5 năm chỉ lưu để tham khảo, KHÔNG tính % và cờ; trận phân định bằng hiệp phụ dùng tỷ số sau 90 phút nếu có hoặc xác định từ sự kiện FotMob; thiếu tỷ số này thì loại khỏi % kèo bàn và cờ (trận luân lưu tính là hòa). Dưới 3 trận trong 5 năm → ghi 'H2H MỎNG', không gắn cờ. (b) TÓM TẮT MỘT DÒNG, ở AV dòng chấp bàn mỗi trận: 'H2H 5 năm: n trận • Đội nhà xT-yH-zB • TB a bàn • b góc • c thẻ • Cờ: …'; chỉ ghi trung bình góc/thẻ khi có số liệu, nêu số trận nếu chỉ có một phần. Dưới 3 trận ghi 'H2H MỎNG'. Chi tiết từng trận chỉ lưu ngoài Sheet. (c) XÁC SUẤT KÈO HIỆN TẠI ÁP VÀO LỊCH SỬ: lấy đúng kèo đang xét (cùng cửa, cùng mốc); kèo chờ giá dùng cửa/mốc tham chiếu mô hình và ghi rõ 'theo mốc tham chiếu'; có giá thật thì tính lại. Nếu mô hình thiếu đầu vào để xác định cửa/mốc hoặc thiếu số liệu thị trường mới từng trận, ghi rõ. Sau đó chấm trên từng trận đối đầu trong 5 năm như chấm kết quả mục 13 (thắng/thua nửa, hoàn tính như mục 8a) theo góc nhìn hai đội hiện tại (bất kể trận đó đá sân nào), ghi 'Mục 31: H2H x/n (p%) • cùng sân y/m (q%)' (cùng sân = các trận đội nhà hiện tại đá sân nhà). Chấp bàn và Tài/Xỉu bàn tính theo tỷ số FT; góc FT, góc H1, chấp góc và thẻ chỉ tính khi có số liệu từng trận (FotMob), thiếu thì ghi 'chưa có số liệu góc/thẻ từng trận'. (d) CỜ ĐỐI ĐẦU – chỉ khi có từ 4 trận trong 5 năm: KHẮC TINH = một đội không thắng từ 4 lần gặp liên tiếp gần nhất; DỚP SÂN NHÀ = đội khách không thắng từ 3 lần gần nhất đến sân đội nhà hiện tại; ĐÁ TỆ KHI GẶP = đội đạt từ 10/15 điểm trong 5 trận mẫu gần nhất nhưng không thắng từ 3 trong 4 lần gặp gần nhất; CẦU TÀI/XỈU = từ 80% số trận đối đầu, hoặc cả 3 lần gặp gần nhất ở sân đội nhà hiện tại, cùng nằm một phía của mốc Tài/Xỉu bàn hiện tại; XEN KẼ TÀI/XỈU = 4 lần gặp gần nhất lần lượt Tài – Xỉu xen nhau (ghi cửa theo cầu cho lần này). (e) TÁC ĐỘNG: CHỈ GHI CHÚ (người dùng chọn 04/12) – không nâng, không hạ tier, không đổi Ưu tiên/TOP, không tự tạo kèo; bộ máy ghi bước '31' trong dòng 'Đã kiểm quy chuẩn' của mọi kèo. (f) TRÌNH BÀY: mọi kèo ghi cùng chuỗi ngắn mục (c) ở AV và AY, thêm tên cờ nếu liên quan, gồm cả kèo chờ giá hoặc thiếu số liệu. Chỉ dòng chấp bàn có thêm dòng tóm tắt (b) ở AV. (g) Sau 2 tuần rà RR các kèo có cờ đối đầu ủng hộ/phản bác (như 27g) để người dùng quyết định có nâng thành tiêu chí ảnh hưởng tier hay không.
 
-**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py (nạp: khuon/nap.doi_dau; hiển thị AV/AY) – chỉ ghi chú, không đổi tier
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Lọc H2H: bỏ giao hữu, mới nhất trước, trận cũ hơn 5 năm chỉ tham khảo
@@ -451,6 +496,12 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Cờ ĐÁ TỆ KHI GẶP: Khach 10/15 điểm mà không thắng 4/4 lần gặp; 9/15 → không
 - ✔ ĐẠT — Dưới 4 trận trong 5 năm → không gắn cờ; dưới 3 → H2H MỎNG
 - ✔ ĐẠT — Trận hiệp phụ không tính %; trận luân lưu tính hòa
-- ✔ ĐẠT — Liệt kê từ trận mới nhất: dd/mm/yyyy • giải • sân • FT • T/H/B theo đội nhà hiện tại
+- ✔ ĐẠT — Tóm tắt một dòng, không chứa từng trận và thêm TB khi có
+- ✔ ĐẠT — Kèo góc chờ giá dùng cửa/mốc mô hình
+- ✔ ĐẠT — Kèo thẻ và dừng sớm vẫn ghi kết quả H2H
+- ✔ ĐẠT — Thị trường mới sử dụng số đo đã chuẩn hóa
 - ✔ ĐẠT — CHỈ GHI CHÚ: cờ đối đầu phản bác không hạ tier (A giữ A), ủng hộ không nâng (B giữ B); có bước 31 trong dòng kiểm
 - ✔ ĐẠT — Không có dữ liệu đối đầu → vẫn ghi bước 31 (chưa có dữ liệu), tier không đổi
+- ✔ ĐẠT — AV/AY sai khác bị báo lỗi
+- ✔ ĐẠT — C31.1: Tỷ số hiệp phụ có dữ liệu 90 phút, tính đúng bàn bù giờ
+- ✔ ĐẠT — C31.1: Trận cùng ngày đã kết thúc trước giờ xét được giữ, tập rỗng ghi H2H MỎNG

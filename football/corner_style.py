@@ -41,7 +41,7 @@ def match_row(path,tid):
     zz=(z.get('home' if home else 'away') or {}).get('total')
     if zz: r['wide']=(zz['left']+zz['right'])/100; r['center']=zz['center']/100
     sh=[s for s in (c.get('shotmap') or {}).get('shots',[]) if str(s.get('teamId'))==str(tid)]
-    r['head']=sum(1 for s in sh if s.get('shotType')=='Header')
+    r['head']=sum(1 for s in sh if s.get('shotType')=='Header') if (c.get('shotmap') or {}).get('shots') is not None else None
     r['fromcorner']=sum(1 for s in sh if s.get('situation')=='FromCorner')
     r['xg_corner']=sum(s.get('expectedGoals') or 0 for s in sh if s.get('situation')=='FromCorner')
     return r
@@ -116,7 +116,7 @@ def profile_venue(rows,home):
 def flags(PH,PA,m,hn,an):
     F=[]
     for nm,P,Q,ps in ((hn,PH,PA,m['poss_h']),(an,PA,PH,100-m['poss_h'])):
-        if ps>=57 and ((P['wide'] or 0)>=0.70 or (P['xf'] or 0)>=17) and (Q['tba'] or 0)>=27:
+        if ps>=57 and ((P['wide'] or 0)>=0.72 or (P['xf'] or 0)>=17) and (Q['tba'] or 0)>=27:
             F.append(f'{nm} dự kiến cầm bóng {ps:.0f}% + đá cánh/tạt, đối thủ để chạm vòng cấm {Q["tba"]:.0f}/trận → DỒN ÉP TẠO GÓC (bất lợi Xỉu góc, bài học EL 27/11)')
         side=m['eh'] if P is PH else m['ea']
         if (Q['xa'] or 0)>=21 and (P['xf'] or 0)>=17 and side>=5.8:
@@ -132,11 +132,14 @@ def flags(PH,PA,m,hn,an):
 
 def summary(hn,an,PH,PA,m):
     f=lambda v,d=1: '–' if v is None else (f'{v:.{d}f}').replace('.',',')
+    def pct(v): return f(v*100,0)+'%' if v is not None else 'thiếu'
     def one(nm,P):
-        return (f'{nm}: {style_label(P)} (cầm bóng {f(P["poss"],0)}%, cánh {f((P["wide"] or 0)*100,0)}%/trung lộ {f((P["center"] or 0)*100,0)}%, '
-                f'tạt {f(P["xf"])}/trận, chạm vòng cấm {f(P["tbf"],0)}, đánh đầu {f(P["head"])} cú, góc {f(P["cf"])}–{f(P["ca"])}, '
-                f'góc/tạt {f(P["c_per_cross"],2)})')
+        return (f'{nm}: {style_label(P)} (cầm bóng {f(P["poss"],0)}%, cánh {pct(P["wide"])}/trung lộ {pct(P["center"])}, '
+                f'tạt/cho tạt {f(P["xf"])}/{f(P["xa"])}, chạm vòng cấm {f(P["tbf"],0)}/{f(P["tba"],0)}, đánh đầu {f(P["head"])} cú, sút bị chặn {f(P["blf"])}, góc FT {f(P["cf"])}–{f(P["ca"])}, H1 {f(P["c1f"])}–{f(P["c1a"])}, '
+                f'góc/tạt {f(P["c_per_cross"],2)}/{f(P["ca_per_cross"],2)}, góc/chạm {f(P["c_per_box"],2)}/{f(P["ca_per_box"],2)}, cùng sân {P.get("n_same",0)}/{P["n"]} trận)')
     s=one(hn,PH)+' | '+one(an,PA)
+    if m is None:
+        return s+' | thiếu dữ liệu – không đủ hai phía để ước tính góc theo lối đá'
     s+=f' | Kỳ vọng góc theo lối đá: {f(m["eh"])} + {f(m["ea"])} = {f(m["tot"])} FT, {f(m["h1"])} H1; cầm bóng dự kiến {f(m["poss_h"],0)}–{f(100-m["poss_h"],0)}'
     F=flags(PH,PA,m,hn,an)
     if F: s+=' | Cờ: '+'; '.join(F)
