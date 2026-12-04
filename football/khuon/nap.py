@@ -22,6 +22,24 @@ def is_derby(a,b): return any((toks(a)&toks(x) and toks(b)&toks(y)) or (toks(a)&
 ALIAS=json.load(open(os.path.join(ROOT,'khuon','elo_alias.json'))) if os.path.exists(os.path.join(ROOT,'khuon','elo_alias.json')) else {}
 def _w(s): return [w for w in re.split(r'[^a-z0-9]+',norm(s)) if w]
 STOP={'fc','afc','cf','sc','ac','club','de','the','sv','vfl','vfb','tsg','fsv','1','04','05','1899','1846','1848','1910'}
+def _elo_key(name):
+    for k in (ALIAS.get(name),MAP.get(name),name):
+        if k and k in ELO_ALL: return k
+    nw=set(_w(name.replace('Manchester','Man')))-STOP
+    c=[k for k in ELO_ALL if (set(_w(k))-STOP) and (set(_w(k))-STOP)<=nw]
+    return c[0] if len(c)==1 else None
+def quoc_gia(name):
+    """Quốc gia giải của đội theo ClubElo (mục 21: chỉ dùng hệ số giải khi hai đội khác giải)."""
+    k=_elo_key(name)
+    return ELO_ALL[k][0] if k else None
+QG_COEF={'Czech Republic':'Czechia'}
+def he_so_giai(hn,an):
+    """Mục 21: (hệ số giải nhà, hệ số giải khách) theo bảng A1; cùng giải hoặc ngoài bảng → (None, None)."""
+    from model import COEF
+    qh,qa=quoc_gia(hn),quoc_gia(an)
+    if not qh or not qa or qh==qa: return (None,None)
+    ch,ca=COEF.get(QG_COEF.get(qh,qh)),COEF.get(QG_COEF.get(qa,qa))
+    return (ch,ca) if ch and ca else (None,None)
 def elo_club(name):
     """ClubElo đã lưu (elo/elo_all.json). Khớp: bảng alias → map cũ → trùng tên → mọi từ của tên ClubElo đều có trong tên FotMob (duy nhất).
     Không khớp chắc chắn → None (bộ chạy DỪNG và báo, không trộn thang Elo ước tính với ClubElo)."""
@@ -50,6 +68,18 @@ def _red(md,S):
     red=_pair(S.get('red_cards'))
     st=md['header']['status']
     return red or _pair([st.get('numberOfHomeRedCards'),st.get('numberOfAwayRedCards')])
+
+
+THE_DIEM={'yellow':1,'yellowred':1,'secondyellow':1,'red':2}
+def diem_the(md,yc=None,rc=None):
+    """Mục 12: vàng = 1; đỏ trực tiếp = 2; 1 vàng rồi đỏ trực tiếp = 3; 2 vàng → đỏ = 2.
+    Theo sự kiện thẻ FotMob (thẻ vàng thứ hai 'YellowRed' tính 1, không cộng thêm đỏ). Thiếu sự kiện hoặc gặp loại
+    thẻ lạ → dùng thống kê vàng + 2×đỏ (cách cũ, sai lệch chỉ khi có thẻ vàng thứ hai)."""
+    ev=((((md.get('content') or {}).get('matchFacts') or {}).get('events') or {}).get('events') or [])
+    cards=[str(e.get('card') or '').replace(' ','').lower() for e in ev if e.get('type')=='Card']
+    if cards and all(c in THE_DIEM for c in cards):
+        return sum(THE_DIEM[c] for c in cards)
+    return sum(yc)+2*sum(rc) if yc and rc else None
 
 
 def ty_so_ky(md,phut):
@@ -129,7 +159,7 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
         opp=g['awayTeam' if home else 'homeTeam']['name'],home=home,gf=score[i],ga=score[j],
         cf=cor[i] if cor else None,ca=cor[j] if cor else None,cor=sum(cor) if cor else None,
         h1=c1,yc=(yc[i],yc[j]) if yc else None,rc=(rc[i],rc[j]) if rc else None,
-        cards=sum(yc)+2*sum(rc) if yc and rc else None,
+        cards=diem_the(d,yc,rc) if yc and rc else None,
         xgf=xg[i] if xg else None,xga=xg[j] if xg else None,
         fouls=(_pair(stats_of(d['content']).get('fouls')) or (None,None))[i],
         nguon=d['_fotmob']['source'],nguon_ft=src['cf_ca'],nguon_h1=src['h1'],nguon_so_lieu=src)
@@ -524,11 +554,13 @@ def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None,giai=None):
                     p1,p2=_pair(S1.get(key)),_pair(S2.get(key))
                     return tuple(a+b for a,b in zip(p1,p2)) if p1 and p2 else None
                 cor,y,r=(pair90(k) for k in ('corners','yellow_cards','red_cards'))
+                the=sum(y)+2*sum(r) if y and r else None
             else:
                 S=stats_of(c)
                 cor,y,r=_pair(S.get('corners')),_pair(S.get('yellow_cards')),_red(d,S)
+                the=diem_the(d,y,r) if y and r else None
             c1=_pair(S1.get('corners'))
-            q.update(cor=cor,cor_h1=sum(c1) if c1 else None,cards=sum(y)+2*sum(r) if y and r else None)
+            q.update(cor=cor,cor_h1=sum(c1) if c1 else None,cards=the)
             q['thieu_thong_ke']={k:'FotMob chưa có số trong thời gian chính thức'
                                 for k in ('h1','cor','cor_h1','cards') if q[k] is None}
         except (RuntimeError,KeyError,ValueError,TypeError) as exc:
@@ -893,7 +925,7 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
             ref=dict(profile,source=f"{ref['source']} • {NG.PITCHLAB}: {profile['source']}"
                                     f" • mùa {profile['season']}, qua {profile['as_of']}")
         out.append(dict(giai=ma,mid=str(m['id']),kick=kick,gio=vn(kick).strftime('%H:%M'),ngay=vn(kick).strftime('%d/%m/%Y'),
-            hn=hn,an=an,th=th,ta=ta,lab=f"{hn} (Nhà) – {an} (Khách)",H=H,A=A,mau_h1=(HH,AH),elo=(eh,ea),xg=(xgsum(H),xgsum(A)),
+            hn=hn,an=an,th=th,ta=ta,lab=f"{hn} (Nhà) – {an} (Khách)",H=H,A=A,mau_h1=(HH,AH),elo=(eh,ea),coef=he_so_giai(hn,an),xg=(xgsum(H),xgsum(A)),
             ref=ref,lineup=(LH,LA),lineup_raw=(rh,ra),cs=loi_da(fh,fa,th,ta,hn,an,min_mau=8),
             sched=sched,luc_luong=ll,nguon_tran=source,fotmob=starts,h2h_nguon=f"H2H: {starts['source']}",
             derby=is_derby(hn,an),h2h=h2h,h2h_traces=h2h_traces,nguon_muc=fields,

@@ -18,6 +18,7 @@ from khuon import nguon as NG
 from khuon.nap import nap_ngay,mean_fouls
 from khuon.dinh_danh import cung_tran, doi_key, dong_keo, khoa_keo, utc
 from khuon.ke_hoach import dia_chi
+from khuon import hien_thi as HT
 from khuon.trinh_bay import payload,bk_text,chk,doi_chieu_xi
 from khuon.phong_do import du_lieu
 from pathlib import Path
@@ -194,7 +195,7 @@ for ma in a.giai.split(','):
             (avg:=mean_fouls(sample)) is not None and avg>=13 for sample in (r['H'],r['A']))
         no_motivation=bool(tcm.get('het_dong_luc') or tcm.get('het_dong_luc_doi'))
         char=(0.92 if abs(eh-ea)>=250 else 1.0)*(1.15 if derby else 1.0)*(1.10 if decisive else 1.0)*(1.05 if many_fouls else 1.0)*(0.92 if no_motivation else 1.0)
-        kv0,_=evaluate(r['H'],r['A'],{},ref,(eh,ea),(None,None),r['xg'],char)
+        kv0,_=evaluate(r['H'],r['A'],{},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
         if 'hc' not in od:          # Mốc tham chiếu nội bộ cho mẫu mục 8 khi chờ giá.
             d=kv0['lh']-kv0['la']; od['hc']=(-round(d*4)/4 if abs(d)>=0.125 else 0.0,None,None)
         if 'tot' not in od: od['tot']=(math.floor(kv0['tot'])+0.5,None,None)
@@ -202,11 +203,11 @@ for ma in a.giai.split(','):
             if k not in od: od[k]=(math.floor(kv0[k])+0.5,None,None)
         chc=od.pop('chc',None)
         if 'card' not in tt: od.pop('card',None)
-        kv,ev=evaluate(r['H'],r['A'],od,ref,(eh,ea),(None,None),r['xg'],char)
+        kv,ev=evaluate(r['H'],r['A'],od,ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
         if 'h1' in tt and min(n_h1)>=8:
-            kv_h1,_=evaluate(H1,A1,{},ref,(eh,ea),(None,None),r['xg'],char)
+            kv_h1,_=evaluate(H1,A1,{},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
             od['h1']=h1_od or (math.floor(kv_h1['h1'])+0.5,None,None)
-            _,ev_h1=evaluate(H1,A1,{'h1':od['h1']},ref,(eh,ea),(None,None),r['xg'],char)
+            _,ev_h1=evaluate(H1,A1,{'h1':od['h1']},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
             kv['h1']=kv_h1['h1']; ev.update(ev_h1)
         ev['chc']=chc_eval(r['H'],r['A'],*(chc if chc else (None,None,None)),kv)
         MATCH[mid]=[]; SLOT[mid]=f"{r['gio']}"
@@ -235,10 +236,10 @@ for ma in a.giai.split(','):
             h2h_moc=(x['line'],s['side'])
             if mk=='h1' and x['line'] is None and all(n_h1):
                 # Dữ liệu dưới 8 trận chỉ dùng tính H2H theo tham chiếu, vẫn chặn chấm giá.
-                kv_h1,_=evaluate(H1,A1,{},ref,(eh,ea),(None,None),r['xg'],char)
+                kv_h1,_=evaluate(H1,A1,{},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
                 ref_line=h1_od[0] if h1_od else math.floor(kv_h1['h1'])+0.5
                 ref_od=h1_od or (ref_line,None,None)
-                _,ref_eval=evaluate(H1,A1,{'h1':ref_od},ref,(eh,ea),(None,None),r['xg'],char)
+                _,ref_eval=evaluate(H1,A1,{'h1':ref_od},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
                 pick=best(ref_eval['h1'])
                 h2h_moc=(ref_line,pick['side'])
             BETS.append(dict(league=ma,tab=ma,row=rmap[mk],mid=mid,mk=mk,x=x,s=s,H=H,A=A,n_h1=n_h1 if mk=='h1' else None,
@@ -323,6 +324,10 @@ for ma,M in MATCH_DATA.items():
                     (OUT/f'phong_do_{ma}_{DK}_trong_tai.json',refs[ma])))
 try:
     PLAN.extend(cong_chan.khoi_bo_sung(BEFORE,form,refs))
+    # A1 mục 17: bộ máy tự dựng khung hiển thị chung cho ngày mới + thêm ngày vào ô chọn B1 (khuon/hien_thi.py)
+    _khung,_b1=HT.ke_hoach_tu_ban_doc(BEFORE,a.giai.split(','),D)
+    PLAN.extend(_khung)
+    if _b1: PLAN.append({'requests':_b1})
 except ValueError as exc:
     cong_chan.bao_loi([str(exc)],a.bien_ban)
 path=OUT/f'ke_hoach_ghi_{DK}.json'

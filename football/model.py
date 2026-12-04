@@ -69,8 +69,8 @@ def vblend(recs,key,home):
 # ---------- league coefficient (UEFA 5y, kassiesa 26/27) ----------
 COEF={'England':108.2,'Italy':92.6,'Spain':87.9,'Germany':85.4,'France':72.7,'Portugal':69.8,'Belgium':64.1,'Netherlands':56.4,
  'Turkey':53.9,'Greece':47.6,'Czechia':46.3,'Poland':45.7,'Norway':41.4,'Denmark':40.8,'Cyprus':35.4,'Switzerland':32.2,'Austria':29.7,
- 'Hungary':29.3,'Croatia':27.9,'Sweden':27.0,'Scotland':26.9,'Romania':26.1,'Ukraine':24.8,'Israel':24.1,'Slovenia':23.6,'Serbia':19.0,
- 'Bulgaria':22.1,'Armenia':15.8}
+ 'Hungary':29.3,'Croatia':27.9,'Sweden':27.0,'Scotland':26.9,'Israel':24.1,'Slovenia':23.6,
+ 'Bulgaria':22.1,'Armenia':15.8}   # đúng bảng A1 mục 21 (25 giải); giải ngoài bảng → không dùng hệ số
 def lgf(ch,ca):
     if not ch or not ca: return 1.0
     return max(0.93,min(1.07,(ch/ca)**0.08))
