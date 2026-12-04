@@ -2,6 +2,7 @@
 Claude = điều phối (chuyển dữ liệu, GHI Google Sheets các vùng Codex chỉ định, commit/push). Codex = worker (đọc Sheet bằng connector Google Drive/Sheets của nó, kiểm A1, chạy bộ máy, chấm kèo, tính RR, lập kế hoạch ghi, audit). Không sửa A1, mã, ngưỡng, trọng số khi người dùng chưa yêu cầu.
 
 ## 0. Chuẩn bị (mỗi lượt)
+- Phân vai Codex (người dùng 04/12): 01 – Đầu não giữ N8. Luồng 01 không chạy Codex được (môi trường không có mạng OpenAI) → khi cần Codex, 01 giao phần thực thi cho một luồng chạy trên 'Phan-tich-A1-Cloud', nhận kết quả, tự kiểm rồi báo về chat 01.
 - Môi trường cloud Project 'Phan-tich-A1-Cloud' (người dùng 04/12): mạng cho phép api.openai.com, auth.openai.com, chatgpt.com; setup script nên có `command -v codex >/dev/null || npm install -g @openai/codex` để tự cài khi máy dựng mới. Đăng nhập KHÔNG tự động được: máy dựng mới thì mất `~/.codex/auth.json` → chạy ngầm `codex login --device-auth`, gửi người dùng đường dẫn + mã (hết hạn ~15 phút), chờ xác nhận rồi kiểm `codex login status`.
 - `codex --version` – thiếu → `npm install --global @openai/codex`. `codex login status` – chưa đăng nhập → DỪNG, báo 1 dòng "Codex chưa đăng nhập" (người dùng phải xác nhận `codex login --device-auth`).
 - Gọi Codex: `cd /home/claude/vcideoai && codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true "<nhiệm vụ>" </dev/null` (LUÔN đóng stdin; đường dẫn repo của môi trường cloud Project – kiểm 04/12, khác máy thì dùng thư mục repo thực tế). Codex lỗi → báo ngắn bước bị kẹt + dòng lỗi.
@@ -11,6 +12,7 @@ Claude = điều phối (chuyển dữ liệu, GHI Google Sheets các vùng Code
 Codex đọc ghi chú A1 + siêu dữ liệu `quy_chuan_a1` của 6 tab giải (Champions League, Europa League, Ngoại hạng Anh, La Liga, Bundesliga, J1 League) – nếu connector không đọc được ghi chú thì Claude đọc (get_spreadsheet, kết quả lớn tự lưu tệp) và đưa tệp tạm ngoài repo. Codex so toàn văn từng byte với football/rules/quy_chuan.md + `cd football && python3 -B rules/a1_sync.py <a1_meta>` + `python3 -B rules/kiem_thu.py`. Lệch/thiếu → DỪNG, báo tab/mục/tệp.
 
 ## 2. Chốt trước trận (20 phút trước giờ đá – người dùng 01/12; không hẹn trước 1 tiếng) – mọi trận của khung
+- Lịch chốt (người dùng 04/12): chỉ cho trận người dùng ĐÃ GIAO phân tích và ĐÃ XÁC NHẬN giờ đá. Luồng 01 kiểm lịch hiện có, tạo lịch còn thiếu trên môi trường cloud 'Phan-tich-A1-Cloud', bắn đúng 20 phút trước giờ bóng lăn (giờ VN, CRON_TZ=Asia/Ho_Chi_Minh), báo kết quả về luồng 01. Chưa có trận cụ thể → chờ lệnh phân tích. Đến giờ chốt chỉ ghi Sheet trong phạm vi quyền còn hiệu lực.
 - Chưa có results/engine_<dd-mm>.json (chưa phân tích ban đầu) → không làm gì, báo 1 dòng.
 - Codex: `A1_META=<a1_meta> python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran <MÃ:đội,...> --so-do <so_do> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` (giá mới Pinnacle + nguồn dự phòng; ghi nguồn + thời điểm). Kiểm đội hình như bình thường (người dùng 01/12): có đội hình CHÍNH THỨC (BK ghi "đội hình CHÍNH THỨC") → so với đội hình mô phỏng/dự kiến đã dùng ở lần phân tích trước (cầu thủ vào/ra, số trùng /11, chỉ số tấn công/phòng ngự so mẫu, cờ mục 27) và nêu rõ thay đổi trong báo cáo; chưa có (hiếm vì đã sát giờ) → ghi "chờ đội hình chính thức", giữ kết quả với đội hình dự kiến.
 - Codex đọc các vùng hiện có trên Sheet, so với results/chot_*.json, bỏ ô trùng (null) → kế hoạch ghi cuối. Claude ghi đúng các vùng đó.
@@ -19,7 +21,7 @@ Codex đọc ghi chú A1 + siêu dữ liệu `quy_chuan_a1` của 6 tab giải (
 
 ## 3. Sau trận – chấm kết quả + RR (khi lịch chấm BẬT hoặc người dùng bảo)
 - Codex xác minh kết quả (FotMob; thiếu số liệu → 'Chờ số liệu'), `python3 -B khuon/ket_qua.py --ngay <YYYY-MM-DD> --giai <mã>`: chấm từng kèo (Thắng/Thắng nửa/Hòa(hoàn)/Thua nửa/Thua), RR ngày; lập kế hoạch ghi AZ/BA + bảng RR các tab giải. Vé thật tab 'Kèo đã vào': ghi J/K/L theo mẫu dòng 29; cash-out dùng số tiền thực nhận (cột I). Tách RR mô hình và tiền thực tế.
-- Claude ghi → Codex đọc ngược kiểm (giá trị đúng, không nhân đôi) + `kiem_du.py --sau-tran`. Rà bài học theo A1 (kèo cụ thể, số R, bằng chứng); đề xuất đổi quy chuẩn → trình người dùng, không tự sửa.
+- Claude ghi → Codex đọc ngược kiểm (giá trị đúng, không nhân đôi) + `kiem_du.py --sau-tran`. Rà bài học theo A1 (kèo cụ thể, số R, bằng chứng). Bài học có nguyên nhân rõ + số liệu → CẬP NHẬT NGAY theo A1 mục 0(k)(1) và QUY_TRINH Bước 5 (người dùng xác nhận 04/12): mục 14 + bộ máy + ca kiểm + ghi A1 6 tab + metadata + đọc ngược, báo người dùng kèm bảng đối chiếu. Đề xuất do RR TUẦN ÂM (mục 0(k)(2)) hoặc đổi ngưỡng/trọng số không xuất phát từ bài học trận cụ thể → chỉ trình, chờ duyệt.
 - KHÔNG cập nhật tab 'Tổng kết RR tuần' sau mỗi lượt chấm.
 
 ## 4. Tổng kết RR tuần (chỉ khi người dùng ra lệnh)
