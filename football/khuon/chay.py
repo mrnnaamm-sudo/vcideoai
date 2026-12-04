@@ -51,8 +51,8 @@ def user_odds(ma,hn,an):
         h,_,w=k.partition(' – ')
         if toks(h)&toks(hn) and toks(w)&toks(an): return v
     return {}
-# Vùng dòng (người dùng 04/12: nới tới 399). Kèo chính: 150–199 rồi 250–399; chấp góc: 200–249 rồi 250–399; J1 (chấp góc nằm trong kèo chính): 150–399.
-VUNG_CHINH=[(150,199),(250,399)]; VUNG_CHC=[(200,249),(250,399)]; VUNG_J1=[(150,399)]
+# Vùng dòng (người dùng 04/12: nới tới 399). Kèo chính: 150–199 rồi 250–399; chấp góc GIỮ 200–249 (A1 mục 30d); J1 (chấp góc là dòng thứ 5 mỗi trận): 150–399.
+VUNG_CHINH=[(150,199),(250,399)]; VUNG_CHC=[(200,249)]; VUNG_J1=[(150,399)]
 def cap_dong(ma,lab,n,vung):
     """Dòng ghi: dùng lại dòng đã có cùng ngày + cùng trận; nếu chưa có thì lấy dòng trống liền nhau trong vùng (danh sách vùng, xét lần lượt)."""
     rows=SO.get(ma,[])
