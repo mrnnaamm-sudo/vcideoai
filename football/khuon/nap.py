@@ -56,20 +56,22 @@ def mau10(tid,kick):
     for f in fin:
         if len(R)>=10: break
         try: r=ban_ghi(f['id'],tid,ten_mau(f['tournament']))
-        except Exception: continue
+        except RuntimeError: raise
+        except (KeyError,ValueError,TypeError): continue
         if r['cor'] is None and len(fin)>len(R)+1 and len([x for x in fin])>12: continue   # mục 2: bù bằng trận cũ hơn khi thiếu góc
         r['date']=vn(f['status']['utcTime']).strftime('%d/%m/%Y'); R.append(r); files.append(FM.duong_dan_tran(f['id']))
     return R,files,fx
 def lich(fx,kick,team_name,elo_of):
     """Mục 23 (y hệt bộ chạy 28/11): mệt / nguy cơ xoay tua (trận kế tiếp ≤ 4 ngày là C1/EL/ACL, gặp đội Elo ≥ 1800 hoặc derby)."""
-    fx=[x for x in fx if ten_mau(x['tournament'])]
+    fx=sorted((x for x in fx if ten_mau(x['tournament']) and not any(x['status'].get(k) for k in ('cancelled','postponed'))),
+              key=lambda x:x['status']['utcTime'])
     prev=[x for x in fx if x['status'].get('finished') and x['status']['utcTime'][:19]<kick[:19]]
-    nxt=[x for x in fx if x['status']['utcTime']>kick and not x['status'].get('cancelled')]
+    nxt=[x for x in fx if x['status']['utcTime']>kick]
     p=prev[-1] if prev else None; n=nxt[0] if nxt else None
     k=dt.datetime.fromisoformat(kick.replace('Z','+00:00')); f=lambda x:dt.datetime.fromisoformat(x['status']['utcTime'].replace('Z','+00:00'))
-    rest=(k-f(p)).total_seconds()/86400 if p else None; dn=(f(n).date()-k.date()).days if n else None
+    rest=(k-f(p)).total_seconds()/86400 if p else None; dn=(vn(n['status']['utcTime']).date()-vn(kick).date()).days if n else None
     cup=lambda x:ten_mau(x['tournament']) in CUP_CHAU_LUC
-    eo=(elo_of(n['opponent']['name']) or (0,))[0] if n else 0
+    eo=(elo_of(n) or (0,))[0] if n else 0
     rot=bool(n and dn<=4 and (cup(n) or eo>=1800 or is_derby(team_name,n['opponent']['name'])))
     return dict(rest=rest,prev=p and p['tournament']['name'],next=n and f"{n['tournament']['name']} gặp {n['opponent']['name']} sau {dn} ngày",
                 tired=bool(p and (rest<3 or (cup(p) and rest<=4.5))),rot=rot)
@@ -128,14 +130,24 @@ def doi_dau(md,kick,th,ta,chi_tiet=True):
                 if cor: q['cor']=(n(cor[0]),n(cor[1]))
                 if c1: q['cor_h1']=n(c1[0])+n(c1[1])
                 if yc: q['cards']=n(yc[0])+n(yc[1])+2*(n(rc[0])+n(rc[1]))
-            except Exception: pass
+            except RuntimeError: raise
+            except (KeyError,ValueError,TypeError): pass
     return ds
 def xgsum(R):
     v=[r for r in R if r.get('xgf') is not None]
     return dict(n=len(v),xgf=sum(r['xgf'] for r in v)/len(v),xga=sum(r['xga'] for r in v)/len(v)) if v else None
 def nap_ngay(ma,ngay,chi_tran=None):
     """ngay: 'YYYY-MM-DD' theo GIỜ VIỆT NAM. chi_tran: lọc theo tên đội (vd 'Arsenal')."""
-    cf=GIAI[ma]; lg=FM.giai(cf['fotmob'])
+    try:
+        return _nap_fotmob(ma,ngay,chi_tran)
+    except RuntimeError as ex:
+        print(f'⚠ FotMob lỗi ({str(ex)[:80]}) → chuyển nguồn ESPN (khuon/nap_espn.py)',file=sys.stderr)
+        from khuon import nap_espn
+        return nap_espn.nap_ngay(ma,ngay,chi_tran)
+
+def _nap_fotmob(ma,ngay,chi_tran):
+    cf=GIAI[ma]
+    lg=FM.giai(cf['fotmob'])
     M=[m for m in lg['fixtures']['allMatches'] if vn(m['status']['utcTime']).strftime('%Y-%m-%d')==ngay and not m['status'].get('cancelled')]
     if chi_tran: M=[m for m in M if any(norm(chi_tran) in norm(m[s]['name']) for s in('home','away'))]
     M.sort(key=lambda m:(m['status']['utcTime'],str(m['id'])))
@@ -149,7 +161,11 @@ def nap_ngay(ma,ngay,chi_tran=None):
             thieu=[n_ for n_,e_ in ((hn,eh),(an,ea)) if not e_]
             if thieu: raise SystemExit(f"DỪNG – chưa khớp Elo (mục 25) cho: {thieu}. Thêm vào khuon/elo_alias.json dạng {{\"Tên FotMob\": \"Tên ClubElo\"}} rồi chạy lại.")
         else: eh=elo_bxh(lg,th); ea=elo_bxh(lg,ta)
-        eof=lambda nm:elo_club(nm) if cf['elo']=='clubelo' else None
+        def eof(f):
+            opp=f['opponent']
+            if cf['elo']=='bxh' and f['tournament'].get('leagueId')==cf['fotmob']:
+                return elo_bxh(lg,opp.get('id'))
+            return elo_club(opp['name'])
         LH,rh=doi_hinh(fh,th,nxt); LA,ra=doi_hinh(fa,ta,nxt)
         out.append(dict(giai=ma,mid=str(m['id']),kick=kick,gio=vn(kick).strftime('%H:%M'),ngay=vn(kick).strftime('%d/%m/%Y'),
             hn=hn,an=an,th=th,ta=ta,lab=f"{hn} (Nhà) – {an} (Khách)",H=H,A=A,elo=(eh,ea),xg=(xgsum(H),xgsum(A)),

@@ -17,33 +17,48 @@ def ht_of(c,home):
     except Exception: return None
 def main(ma,ngay,out,dong=None):
     d0=dt.date.fromisoformat(ngay); SER=(d0-dt.date(1899,12,30)).days
-    F=[]
-    for m in nap.nap_ngay(ma,ngay):
+    F=[]; M=nap.nap_ngay(ma,ngay)
+    for m in M:
         for nm,R in ((m['hn'],m['H']),(m['an'],m['A'])):
             lab=f"{nm} • {m['hn']} (Nhà) – {m['an']} (Khách)"; rows=[]
             for q in R:
-                d=FM.tran(q['mid'],True); c=d['content']; home=q['home']; i,j=(0,1) if home else (1,0)
-                A=stats_of(c); H1=stats_of(c,'FirstHalf')
-                c1=pair(H1,'corners',i,j); cf=pair(A,'corners',i,j); y=pair(A,'yellow_cards',i,j); rd=pair(A,'red_cards',i,j)
-                sh=pair(A,'total_shots',i,j); so=pair(A,'ShotsOnTarget',i,j); fo=pair(A,'fouls',i,j); sv=pair(A,'keeper_saves',i,j)
-                po=pair(A,'BallPossesion',i,j)[0]; ht=ht_of(c,home)
-                c1t=(c1[0]+c1[1]) if c1[0] is not None else None; cft=(cf[0]+cf[1]) if cf[0] is not None else None
+                home=q['home']; i,j=(0,1) if home else (1,0)
+                if q.get('nguon')=='ESPN':        # số liệu từ khuon/espn.thong_ke
+                    t=q['t']; P=lambda k:(t[k][i],t[k][j]) if t.get(k) else (None,None)
+                    c1t=q.get('h1'); cf=P('goc_ft'); y=P('vang'); rd=P('do'); sh=P('sut'); so=P('sut_trung'); fo=P('pham_loi'); sv=(None,None)
+                    po=P('cam_bong')[0]; ht=q.get('ht')
+                else:
+                    d=FM.tran(q['mid'],True); c=d['content']
+                    A=stats_of(c); H1=stats_of(c,'FirstHalf')
+                    c1=pair(H1,'corners',i,j); cf=pair(A,'corners',i,j); y=pair(A,'yellow_cards',i,j); rd=pair(A,'red_cards',i,j)
+                    sh=pair(A,'total_shots',i,j); so=pair(A,'ShotsOnTarget',i,j); fo=pair(A,'fouls',i,j); sv=pair(A,'keeper_saves',i,j)
+                    po=pair(A,'BallPossesion',i,j)[0]; ht=ht_of(c,home)
+                    c1t=sum(c1) if None not in c1 else None
+                cft=sum(cf) if None not in cf else None
                 ry=(rd[0] or 0,rd[1] or 0)
-                rows.append([SER,lab,q['date'],q['opp'],'Nhà' if home else 'Khách','ACL Elite' if q.get('acl') else q['lg'] if q['lg']!='J1' else 'J1 League',
+                lg='ACL Elite' if q.get('acl') else q['lg'] if q['lg']!='J1' else 'J1 League'
+                if q.get('bu_so_lieu'): lg+=' • BÙ SỐ LIỆU'
+                nguon=' • '.join(filter(None,(q.get('nguon','FotMob'),q.get('nguon_h1'))))
+                rows.append([SER,lab,q['date'],q['opp'],'Nhà' if home else 'Khách',lg,
                   'Thắng' if q['gf']>q['ga'] else ('Hòa' if q['gf']==q['ga'] else 'Thua'),
                   f"{ht[0]}–{ht[1]}" if ht else '',f"{q['gf']}–{q['ga']}",n(c1t),n(cft-c1t if (cft is not None and c1t is not None) else None),n(cft),n(cf[0]),n(cf[1]),
                   n(y[0]),n(y[1]),n((y[0] or 0)+(y[1] or 0)) if y[0] is not None else '',n(ry[0]),n(ry[1]),n((y[0] or 0)+(y[1] or 0)+2*(ry[0]+ry[1])) if y[0] is not None else '',
                   n(po),f"{n(sh[0])}–{n(sh[1])}" if sh[0] is not None else '',f"{n(so[0])}–{n(so[1])}" if so[0] is not None else '',
-                  f"{n(fo[0])}–{n(fo[1])}" if fo[0] is not None else '',f"{n(sv[0])}–{n(sv[1])}" if sv[0] is not None else '','FotMob'])
+                  f"{n(fo[0])}–{n(fo[1])}" if fo[0] is not None else '',f"{n(sv[0])}–{n(sv[1])}" if sv[0] is not None else '',nguon])
             def avg(ix):
                 v=[float(str(x[ix]).replace(',','.')) for x in rows if x[ix]!='']; return (f"{sum(v)/len(v):.1f}".replace('.',',')) if v else ''
-            gf=sum(q['gf'] for q in R)/len(R); ga=sum(q['ga'] for q in R)/len(R)
-            F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',f"{gf:.1f}–{ga:.1f}".replace('.',','),*[avg(k) for k in range(9,21)],'','','','','FotMob']]
+            gf=sum(q['gf'] for q in R)/len(R) if R else None
+            ga=sum(q['ga'] for q in R)/len(R) if R else None
+            diem=f"{gf:.1f}–{ga:.1f}".replace('.',',') if R else ''
+            nguon_tb=R[0].get('nguon','FotMob') if R else 'FotMob'
+            nguon_h1=next((q['nguon_h1'] for q in R if q.get('nguon_h1')),None)
+            F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',diem,*[avg(k) for k in range(9,21)],'','','','',
+                      ' • '.join(filter(None,(nguon_tb,nguon_h1)))]]
     json.dump(F,open(out,'w'),ensure_ascii=False); print(len(F),'dòng →',out)
     TT=[]
-    for m in nap.nap_ngay(ma,ngay):
+    for m in M:
         r=m['ref'] or {}; nm=r.get('name') or ''
-        TT.append([SER,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố','FotMob 12 tháng' if nm else 'FotMob chưa có',r.get('rm') or '',n(round(r['ryc'],2)) if r.get('ryc') else '',n(round(r['ravg'],2)) if r.get('ravg') else '','','',
+        TT.append([SER,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố','FotMob 12 tháng' if nm else ('ESPN không có trọng tài' if m.get('nguon')=='ESPN' else 'FotMob chưa có'),r.get('rm') or '',n(round(r['ryc'],2)) if r.get('ryc') else '',n(round(r['ravg'],2)) if r.get('ravg') else '','','',
                    ('CAO' if r.get('ryc') and r.get('ravg') and r['ryc']>=r['ravg']*1.1 else 'THẤP' if r.get('ryc') and r.get('ravg') and r['ryc']<=r['ravg']*0.9 else 'TRUNG BÌNH') if r.get('ryc') else 'CHƯA CÓ',
                    'Theo mục 5 (trọng tài) trong bộ máy' if r.get('ryc') else 'Chưa xét phần trọng tài của mục 5 → kèo thẻ tối đa C cho tới khi có trọng tài.'])
     json.dump(TT,open(out.replace('.json','_trong_tai.json'),'w'),ensure_ascii=False)
