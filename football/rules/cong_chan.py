@@ -254,6 +254,28 @@ def khoi_bo_sung(before, form, refs):
     return plans
 
 
+def loi_mat_gia(before, plan):
+    """C06.4: ô giá/mốc/cửa đang có trên Sheet (dòng kèo 150–399) không được bị kế hoạch xóa trống
+    (vd. tên đội nguồn giá không khớp → bộ máy tưởng chờ giá)."""
+    cells,_ = ban_doc(before)
+    errors = []
+    for cf in GIAI.values():
+        col = cf['cot']
+        first = coord(col['danh_sach']+'1')[0]
+        watch = {coord(col['gia']+'1')[0]:'giá (cột phân tích)'}
+        watch.update({first+i:ten for i,ten in ((4,'mốc'),(5,'cửa 1'),(6,'giá 1'),(7,'cửa 2'),(8,'giá 2'))})
+        for change in _updates(plan).get(cf['tab'],()):
+            c,r = coord(change['cell'])
+            if c not in watch or not 150<=r<=399 or change['value'] not in ('',None):
+                continue
+            old = cells[cf['tab']].get(change['cell'])
+            if old not in ('',None):
+                tran = cells[cf['tab']].get(f"{col['tran']}{r}",'')
+                errors.append(f"{cf['tab']} {change['cell']} ({tran}): C06.4 kèo đang có {watch[c]} '{old}' "
+                              f"bị kế hoạch xóa trống – kiểm khớp tên đội nguồn giá (khuon/dinh_danh.py)")
+    return errors
+
+
 def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, meta=None, notes=None):
     """Kiểm chính kế hoạch sẽ ghi. A1 gọi toàn bộ ca kiem_thu."""
     errors = []
@@ -264,6 +286,7 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
     try:
         payload = {ma: {str(r): d for r,d in rows.items()} for ma,rows in payload.items()}
         sim, cells = _mo_phong(before,plan,ngay,payload)
+        errors.extend(loi_mat_gia(before,plan))
         errors.extend(audit._kiem(payload,sim['keo'],ngay=ngay))
         if ngay>=dt.date(2026,12,4):
             if ket_qua is None and ke_hoach_o(plan):

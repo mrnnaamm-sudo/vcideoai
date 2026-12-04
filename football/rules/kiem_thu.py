@@ -1299,8 +1299,10 @@ def _ca_hien_thi_that():
     loi_ref=H.loi_hien_thi_that('LL',dict(g,M30='#REF!'),2,1)
     thieu_pd=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('M20','M21')},2,1)
     thieu_tt=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k!='L27'},2,1)
+    xa=H.loi_hien_thi_that('LL',dict({k:v for k,v in g.items() if k not in ('L25','L26','L27')},
+                                     L399='TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ',L400='Trận',L401='12:00 • A – B'),2,1)
     return (dung==[] and any('trống 2/2' in e for e in trong) and any('#REF!' in e for e in loi_ref)
-            and any('0/2 đội' in e for e in thieu_pd) and any('trọng tài chỉ có 0/1' in e for e in thieu_tt))
+            and any('0/2 đội' in e for e in thieu_pd) and any('trọng tài chỉ có 0/1' in e for e in thieu_tt) and xa==[])
 
 
 def _ca_thieu_ban_doc_khung():
@@ -1396,6 +1398,33 @@ CASES += [
     ('17','C17.7 – định dạng khung mọi tab như tab chuẩn PL (cột A–K), bổ sung đúng quy tắc thiếu, chạy lại không đổi',_ca_format_khung),
     ('17','C17.7 – B1 CL lấy danh sách ngày từ vùng (ONE_OF_RANGE) → không sửa quy tắc, vẫn dựng khung',_ca_b1_theo_vung),
     ('0','A1 = bộ máy – mọi mục A1 có phần bộ máy và ca kiểm (thiếu → cổng chặn)',_ca_moi_muc_co_ca),
+]
+
+def _ca06_ten_pinnacle():
+    from khuon.dinh_danh import doi_key
+    cap=[('Alaves','Deportivo Alavés'),('Deportivo La Coruna','Deportivo A Coruña'),('Athletic Bilbao','Athletic Club'),
+         ('Bayern Munich','Bayern München'),('FC Koln','1. FC Köln'),('Stuttgart','VfB Stuttgart'),('LASK Linz','LASK'),
+         ('PSV','PSV Eindhoven'),('Internazionale','Inter'),('Bodo Glimt','Bodø/Glimt'),('AC Milan','Milan'),
+         ('Union Saint-Gilloise','Union St.Gilloise'),('Celje','NK Celje'),('Olympiakos','Olympiacos'),
+         ('Jagiellonia Bialystok','Jagiellonia Białystok'),('Lillestrom','Lillestrøm'),
+         ('JEF United Ichihara-Chiba','JEF United Chiba'),('Brighton and Hove Albion','Brighton & Hove Albion')]
+    khac=[('Real Madrid','Atlético Madrid'),('Inter','Inter Miami'),('Milan','AC Monza'),('Bayern München','Borussia Dortmund')]
+    return all(doi_key(a)==doi_key(b) for a,b in cap) and all(doi_key(a)!=doi_key(b) for a,b in khac)
+
+
+def _ca06_mat_gia():
+    from rules.cong_chan import loi_mat_gia
+    tab="La Liga"
+    before=[dict(range=f"'{tab}'!AQ250:BJ250",values=[[46361,'Deportivo Alavés (Nhà) – Espanyol (Khách)','x',1.935]+['']*11
+                                                      +['-0,5','Deportivo Alavés',1.99,'Espanyol',1.935]])]
+    xoa=[dict(cell=f"'{tab}'!BH250",value=''),dict(cell=f"'{tab}'!AT250",value='')]
+    giu=[dict(cell=f"'{tab}'!BH250",value=2.01),dict(cell=f"'{tab}'!AS250",value='y')]
+    loi=loi_mat_gia(before,xoa)
+    return len(loi)==2 and all('C06.4' in e for e in loi) and not loi_mat_gia(before,giu)
+
+CASES+=[
+    ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
+    ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
 ]
 
 if __name__=='__main__':

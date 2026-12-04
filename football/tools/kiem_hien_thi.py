@@ -59,7 +59,10 @@ def gia_lap(tok, ma, tam, sid, s0, s1):
     pd, tt = [], []
     for row in vr.get('values', []):
         if row and row[0] == s0:
-            (tt if re.match(r'^\d{1,2}:\d{2} • ', str(row[1] if len(row) > 1 else '')) else pd).append([s1] + row[1:])
+            nhan = str(row[1] if len(row) > 1 else '')
+            # dòng trọng tài: nhãn 'hh:mm • trận' (mẫu mới) hoặc chỉ 'Nhà – Khách' không có '•' (mẫu cũ CL)
+            la_tt = re.match(r'^\d{1,2}:\d{2} • ', nhan) or (' • ' not in nhan and ' – ' in nhan)
+            (tt if la_tt else pd).append([s1] + row[1:])
     for rows, dai in ((pd, cf['vung_phong_do'][0]), (tt, cf['vung_trong_tai'][0])):
         if rows:
             data.append({'range': f"'{tam}'!{col['khoi']}{dai[0]}", 'values': rows})
@@ -93,7 +96,7 @@ def kiem_tab(tok, ma, ngays, gia_lap_tu=None):
             G.goi(tok, 'POST', '/values:batchUpdate', {'valueInputOption': 'RAW',
                                                          'data': [{'range': f"'{tam}'!B1", 'values': [[s]]}]})
             time.sleep(2)
-            g = luoi(doc(tok, [f"'{tam}'!A5:AN400"])[0])
+            g = luoi(doc(tok, [f"'{tam}'!A5:AN3000"])[0])
             e = [f"{cf['tab']} {d:%d/%m/%Y}: {x}" for x in loi_hien_thi_that(ma, g, so_keo, so_tran)]
             loi += e
             bao.append(dict(tab=cf['tab'], ngay=d.strftime('%d/%m/%Y'), keo=so_keo, tran=so_tran, loi=e))
