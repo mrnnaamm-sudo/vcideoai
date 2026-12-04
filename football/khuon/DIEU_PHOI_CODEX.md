@@ -3,7 +3,7 @@ Claude = điều phối (chuyển dữ liệu, GHI Google Sheets các vùng Code
 
 ## 0. Chuẩn bị (mỗi lượt)
 - `codex --version` – thiếu → `npm install --global @openai/codex`. `codex login status` – chưa đăng nhập → DỪNG, báo 1 dòng "Codex chưa đăng nhập" (người dùng phải xác nhận `codex login --device-auth`).
-- Gọi Codex: `cd /home/user/vcideoai && codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true "<nhiệm vụ>" </dev/null` (LUÔN đóng stdin). Codex lỗi → báo ngắn bước bị kẹt + dòng lỗi.
+- Gọi Codex: `cd /home/claude/vcideoai && codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true "<nhiệm vụ>" </dev/null` (LUÔN đóng stdin; đường dẫn repo của môi trường cloud Project – kiểm 04/12, khác máy thì dùng thư mục repo thực tế). Codex lỗi → báo ngắn bước bị kẹt + dòng lỗi.
 - Năng lực đã kiểm (01/12): Codex ĐỌC được Sheet qua connector; GHI bị chặn ("MCP tool call requires approval, but approval policy is never") → Claude ghi. Lượt nào Codex ghi được thì để Codex làm xuyên suốt tới bước kiểm cuối.
 
 ## 1. Kiểm A1 = bộ máy (đầu mọi lượt)
@@ -13,7 +13,7 @@ Codex đọc ghi chú A1 + siêu dữ liệu `quy_chuan_a1` của 6 tab giải (
 - Chưa có results/engine_<dd-mm>.json (chưa phân tích ban đầu) → không làm gì, báo 1 dòng.
 - Codex: `A1_META=<a1_meta> python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran <MÃ:đội,...> --so-do <so_do> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` (giá mới Pinnacle + nguồn dự phòng; ghi nguồn + thời điểm). Kiểm đội hình như bình thường (người dùng 01/12): có đội hình CHÍNH THỨC (BK ghi "đội hình CHÍNH THỨC") → so với đội hình mô phỏng/dự kiến đã dùng ở lần phân tích trước (cầu thủ vào/ra, số trùng /11, chỉ số tấn công/phòng ngự so mẫu, cờ mục 27) và nêu rõ thay đổi trong báo cáo; chưa có (hiếm vì đã sát giờ) → ghi "chờ đội hình chính thức", giữ kết quả với đội hình dự kiến.
 - Codex đọc các vùng hiện có trên Sheet, so với results/chot_*.json, bỏ ô trùng (null) → kế hoạch ghi cuối. Claude ghi đúng các vùng đó.
-- Codex đọc ngược AW150:AW249 các tab liên quan → `khuon/doc_sheet.py aw` → `rules/audit.py` (0 lỗi) + `rules/kiem_lech_tt.py` (ĐÚNG). Claude commit/push engine_/sheet_engine_/khuon/gia, xóa chot_*.json.
+- Codex đọc ngược AW150:AW399 các tab liên quan → `khuon/doc_sheet.py aw` → `rules/audit.py` (0 lỗi) + `rules/kiem_lech_tt.py` (ĐÚNG). Claude commit/push engine_/sheet_engine_/khuon/gia, xóa chot_*.json.
 - Báo: kèo B/A, TOP từng khung, Ưu tiên, thay đổi so với lần trước, trận chờ đội hình.
 
 ## 3. Sau trận – chấm kết quả + RR (khi lịch chấm BẬT hoặc người dùng bảo)
