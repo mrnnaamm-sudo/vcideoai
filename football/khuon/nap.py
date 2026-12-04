@@ -1,4 +1,4 @@
-"""NẠP DỮ LIỆU CHUNG cho mọi giải, mọi ngày (mục 1, 2, 19–25, 27, 28): FotMob → hồ sơ trận theo khuôn bộ máy chấm.
+"""NẠP DỮ LIỆU CHUNG cho mọi giải, mọi ngày (mục 1, 2, 19–25, 27, 28, 31): FotMob → hồ sơ trận theo khuôn bộ máy chấm.
 nap_ngay(ma_giai, 'YYYY-MM-DD') → danh sách trận (giờ VN) với H, A (10 trận mẫu), Elo, xG, trọng tài, đội hình (mục 27), lối đá (mục 28), lịch (mục 23)."""
 import json,os,sys,datetime as dt,re,unicodedata
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -100,6 +100,36 @@ def loi_da(files_h,files_a,th,ta,hn,an):
     if not RH or not RA: return dict(fl=[],txt='Lối đá: thiếu số liệu',m={})
     PH,PA=profile_venue(RH,True),profile_venue(RA,False); m=matchup(PH,PA); F=flags(PH,PA,m,hn,an)
     return dict(fl=F,txt=summary(hn,an,PH,PA,m),m=m)
+def doi_dau(md,kick,th,ta,chi_tiet=True):
+    """Mục 31: lịch sử đối đầu từ phần H2H trang trận FotMob (content.h2h.matches). chi_tiet=True: mở trang từng trận (bộ nhớ đệm) để lấy H1, góc, thẻ;
+    không mở được → chỉ có tỷ số FT (góc/thẻ ghi 'chưa có số liệu từng trận')."""
+    from rules import h2h as H2H
+    ds=[]
+    for m in ((md.get('content') or {}).get('h2h') or {}).get('matches') or []:
+        st=m.get('status') or {}
+        if not st.get('finished') or st.get('cancelled') or not st.get('scoreStr'): continue
+        try: hg,ag=[int(z) for z in st['scoreStr'].split(' - ')]
+        except Exception: continue
+        sh=((st.get('reason') or {}).get('short') or 'FT').upper()
+        q=dict(date=st['utcTime'][:10],comp=(m.get('league') or {}).get('name'),home_id=str(m['home']['id']),away_id=str(m['away']['id']),
+               home=m['home']['name'],away=m['away']['name'],hg=hg,ag=ag,ket_thuc='Pen' if 'PEN' in sh else ('AET' if 'AET' in sh or 'ET' == sh else 'FT'),
+               fid=(m.get('matchUrl') or '').rpartition('#')[2])
+        ds.append(q)
+    ds=H2H.loc(ds,kick)
+    if chi_tiet:
+        for q in ds:
+            if not q['fid'] or q.get('cu'): continue
+            try:
+                d=FM.tran(q['fid'],True); c=d['content']; S=stats_of(c); S1=stats_of(c,'FirstHalf'); n=lambda v:int(_num(v) or 0)
+                ev=c['matchFacts']['events']['events']; h1=[0,0]
+                for e in ev:
+                    if e.get('type')=='Goal' and (e.get('time') or 99)<=45: h1[0 if e.get('isHome') else 1]+=1
+                q['h1']=tuple(h1); cor=S.get('corners'); c1=S1.get('corners'); yc=S.get('yellow_cards'); rc=S.get('red_cards') or [0,0]
+                if cor: q['cor']=(n(cor[0]),n(cor[1]))
+                if c1: q['cor_h1']=n(c1[0])+n(c1[1])
+                if yc: q['cards']=n(yc[0])+n(yc[1])+2*(n(rc[0])+n(rc[1]))
+            except Exception: pass
+    return ds
 def xgsum(R):
     v=[r for r in R if r.get('xgf') is not None]
     return dict(n=len(v),xgf=sum(r['xgf'] for r in v)/len(v),xga=sum(r['xga'] for r in v)/len(v)) if v else None
@@ -124,7 +154,7 @@ def nap_ngay(ma,ngay,chi_tran=None):
         out.append(dict(giai=ma,mid=str(m['id']),kick=kick,gio=vn(kick).strftime('%H:%M'),ngay=vn(kick).strftime('%d/%m/%Y'),
             hn=hn,an=an,th=th,ta=ta,lab=f"{hn} (Nhà) – {an} (Khách)",H=H,A=A,elo=(eh,ea),xg=(xgsum(H),xgsum(A)),
             ref=trong_tai(md),lineup=(LH,LA),lineup_raw=(rh,ra),cs=loi_da(fh,fa,th,ta,hn,an),
-            sched=(lich(fxh,kick,hn,eof),lich(fxa,kick,an,eof)),derby=is_derby(hn,an)))
+            sched=(lich(fxh,kick,hn,eof),lich(fxa,kick,an,eof)),derby=is_derby(hn,an),h2h=doi_dau(md,kick,th,ta)))
     return out
 if __name__=='__main__':
     ma,ngay=sys.argv[1],sys.argv[2]

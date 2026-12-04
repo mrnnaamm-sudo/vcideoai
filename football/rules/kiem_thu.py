@@ -198,6 +198,34 @@ CASES+=[
  ('9','Chọn Ưu tiên: kèo góc cùng tier, EV kém ≤ 2 điểm → xếp trên kèo bàn', _pri_goc),
 ]
 
+# ---- MỤC 31: ĐỐI ĐẦU (chỉ ghi chú) ----
+from rules import h2h as H2H
+def _m(d,hid,hg,ag,comp='Premier League',kt='FT',**k):
+    return dict(date=d,comp=comp,home_id=hid,away_id='2' if hid=='1' else '1',home='Nha' if hid=='1' else 'Khach',away='Khach' if hid=='1' else 'Nha',hg=hg,ag=ag,ket_thuc=kt,**k)
+# Nhà (id 1) không thua khách trong 5 lần gần nhất; ở sân Nhà khách thua cả 3; tổng bàn T-X-T-X ở 4 trận gần nhất (mốc 2,5)
+_DS=[_m('2026-05-01','1',2,1),_m('2025-12-01','2',1,1),_m('2025-05-01','1',3,0),_m('2024-12-01','2',0,1),_m('2024-05-01','1',2,0),
+     _m('2023-01-01','2',1,1,comp='Club Friendlies'),_m('2019-01-01','2',3,0)]
+_K='2026-12-04T19:00:00Z'
+def _ds(): return H2H.loc([dict(q) for q in _DS],_K)
+def _hh(**k):
+    ds=_ds(); t=H2H.tom_tat(ds,'1','2','Nha','Khach',(None,None),2.5); return dict(ds=ds,th='1',co=t['co'],txt=t['txt'])
+CASES+=[
+ ('31','Lọc H2H: bỏ giao hữu, mới nhất trước, trận cũ hơn 5 năm chỉ tham khảo', lambda: (lambda d:[q['date'] for q in d]==['2026-05-01','2025-12-01','2025-05-01','2024-12-01','2024-05-01','2019-01-01'] and d[-1]['cu'] and not d[0]['cu'])(_ds())),
+ ('31','% kèo hiện tại: Nhà −0,5 thắng 4/5 trận H2H 5 năm (80%), cùng sân 3/3 (100%)', lambda: H2H.ghi_keo('hc',-0.5,0,_ds(),'1')=='Mục 31: H2H 4/5 (80%) • cùng sân 3/3 (100%)'),
+ ('31','% tính thắng nửa như mục 8a: Nhà −0,75 → 2 thắng + 2 thắng nửa = 3/5 (60%)', lambda: H2H.ghi_keo('hc',-0.75,0,_ds(),'1').startswith('Mục 31: H2H 3/5 (60%)')),
+ ('31','Tài/Xỉu theo tỷ số FT: Tài 2,5 đạt 2/5 (40%)', lambda: H2H.ghi_keo('tot',2.5,0,_ds(),'1').startswith('Mục 31: H2H 2/5 (40%)')),
+ ('31','Góc/thẻ không có số liệu từng trận → ghi chưa có số liệu', lambda: 'chưa có số liệu góc/thẻ' in H2H.ghi_keo('cor',9.5,0,_ds(),'1')),
+ ('31','Cờ KHẮC TINH (Khach không thắng ≥ 4 lần liên tiếp) và DỚP SÂN NHÀ (≥ 3 lần) khi có ≥ 4 trận/5 năm', lambda: (lambda F:any(f.startswith('KHẮC TINH: Khach') for f in F) and any(f.startswith('DỚP SÂN NHÀ: Khach không thắng 3') for f in F))(H2H.co(_ds(),'1','2','Nha','Khach'))),
+ ('31','Cờ XEN KẼ TÀI/XỈU: 4 lần gặp gần nhất T-X-T-X → theo cầu lần này Xỉu', lambda: any('XEN KẼ' in f and 'lần này Xỉu' in f for f in H2H.co(_ds(),'1','2','Nha','Khach',line_tot=2.5))),
+ ('31','Cờ CẦU TÀI/XỈU: ≥ 80% trận cùng phía mốc; 3/5 (60%) → không cờ', lambda: any(f.startswith('CẦU XỈU') for f in H2H.co(_ds(),'1','2','Nha','Khach',line_tot=4.5)) and not any(f.startswith('CẦU') for f in H2H.co(_ds(),'1','2','Nha','Khach',line_tot=2.5))),
+ ('31','Cờ ĐÁ TỆ KHI GẶP: Khach 10/15 điểm mà không thắng 4/4 lần gặp; 9/15 → không', lambda: any(f.startswith('ĐÁ TỆ KHI GẶP: Khach') for f in H2H.co(_ds(),'1','2','Nha','Khach',(None,10))) and not any('ĐÁ TỆ' in f for f in H2H.co(_ds(),'1','2','Nha','Khach',(None,9)))),
+ ('31','Dưới 4 trận trong 5 năm → không gắn cờ; dưới 3 → H2H MỎNG', lambda: H2H.co(_ds()[:3],'1','2','Nha','Khach',(10,10),2.5)==[] and H2H.tom_tat(_ds()[:2],'1','2','Nha','Khach')['mong']),
+ ('31','Trận hiệp phụ không tính %; trận luân lưu tính hòa', lambda: H2H.ty_le('hc',-0.5,0,[dict(_m('2026-01-01','1',2,1,kt='AET'),cu=False)],'1')==(None,None) and H2H.thb(_m('2026-01-01','1',2,1,kt='Pen'),'1')=='H'),
+ ('31','Liệt kê từ trận mới nhất: dd/mm/yyyy • giải • sân • FT • T/H/B theo đội nhà hiện tại', lambda: (lambda t:'01/05/2026 • Premier League • sân Nha • Nha 2–1 Khach • Nha T | 01/12/2025 • Premier League • sân Khach • Khach 1–1 Nha • Nha H' in t and t.index('01/05/2026')<t.index('01/05/2024'))(H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt'])),
+ ('31','CHỈ GHI CHÚ: cờ đối đầu phản bác không hạ tier (A giữ A), ủng hộ không nâng (B giữ B); có bước 31 trong dòng kiểm', lambda: T(bet(side=1,line=-0.5,h2h=_hh()))==T(bet(side=1,line=-0.5)) and T(bet(h2h=_hh()))=='A' and T(bet(ev=0.06,evm=0.03,h2h=_hh()))=='B' and bool(st(bet(h2h=_hh()),'31'))),
+ ('31','Không có dữ liệu đối đầu → vẫn ghi bước 31 (chưa có dữ liệu), tier không đổi', lambda: 'chưa có dữ liệu' in str(st(bet(),'31')) and T(bet())=='A'),
+]
+
 def _raises(f):
     try: f(); return False
     except ValueError: return True

@@ -2,7 +2,7 @@
 - Mã phiên bản quy chuẩn = 12 ký tự đầu SHA-256 của rules/quy_chuan.md (văn bản A1).
 - Bộ máy ghim mã này ở registry.A1_VERSION: sửa A1 mà không sửa bộ máy (hoặc ngược lại) → lệch.
 - Mỗi tab kèo bóng đá mang mã phiên bản trong siêu dữ liệu 'quy_chuan_a1' (ghi cùng lúc với ô A1) → tab nào chưa cập nhật A1 → lệch.
-- Mã từng mục (mục 0j): mỗi mục 0–30 có mã riêng ghim ở registry.MUC_HASH → sửa chữ mục nào mà bộ máy chưa cập nhật mục đó → báo đúng mục.
+- Mã từng mục (mục 0j): mỗi mục 0–31 có mã riêng ghim ở registry.MUC_HASH → sửa chữ mục nào mà bộ máy chưa cập nhật mục đó → báo đúng mục.
 - Ca kiểm ý nghĩa (rules/kiem_thu.py) phải ĐẠT hết; mục bộ máy chấm mà không có ca kiểm → lệch.
 - Kiểm toàn văn: so ghi chú A1 đọc từ sheet với quy_chuan.md (từng ký tự).
 CLI: python3 rules/a1_sync.py [a1_meta.json] [a1_notes.json]   |   python3 rules/a1_sync.py --ma-muc  (in mã từng mục để ghim khi sửa CÙNG LÚC A1 + bộ máy)"""
