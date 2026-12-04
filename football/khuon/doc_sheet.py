@@ -6,13 +6,14 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from khuon.giai import GIAI
+from khuon.dinh_danh import HET_KEO
 from rules.cong_chan import ban_doc, doc_bat_buoc, ghi
 
 
 def so_do(ma,cells):
     col=GIAI[ma]['cot']
     rows=[]
-    for r in range(150,400):
+    for r in range(150,HET_KEO+1):
         day,match=(cells.get(f'{col[k]}{r}','') for k in ('ngay','tran'))
         if day or match:
             rows.append([r,day,match])
@@ -37,7 +38,7 @@ def main():
                 out[ma]=so_do(ma,tab)
             else:
                 col=cf['cot']['tier']
-                out[ma]={str(r):tab[f'{col}{r}'] for r in range(150,400) if f'{col}{r}' in tab}
+                out[ma]={str(r):tab[f'{col}{r}'] for r in range(150,HET_KEO+1) if f'{col}{r}' in tab}
     else:
         out={}
         for ma,vals in data.items():

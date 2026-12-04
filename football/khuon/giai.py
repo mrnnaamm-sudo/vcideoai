@@ -2,6 +2,7 @@
 Mỗi giải: id FotMob, tab sheet (sheetId), mã Odds API (giá Pinnacle chấp/tài xỉu), tên giải dùng cho mục 1 (registry.MAU_GIAI),
 Elo: 'clubelo' (bảng elo/elo_all.json) hoặc 'bxh' (1500 + 110 × hiệu số/trận, mục 25), thị trường (J1 bỏ thẻ – mục 29g)."""
 from khuon.ke_hoach import addr, coord
+from khuon.dinh_danh import HET_KEO
 
 GIAI={
  'PL':dict(ten='Ngoại hạng Anh',fotmob=47,sheet=200,tab='Ngoại hạng Anh',odds='soccer_epl',mau='English Premier League',elo='clubelo',
@@ -24,14 +25,15 @@ COT = dict(ngay='AQ', tran='AR', gio='BC', phan_tich='AS', gia='AT', mau_keo='AU
            het_trong_tai='BZ', het_phong_do='CO')
 CL_COT = {k:addr(coord(c+'1')[0]-3,1)[:-1] for k,c in COT.items()}
 CHOT_TEXT = 'Chốt giá và đội hình 20 phút trước giờ đá'
-NGUON_TEXT = ('FotMob nguồn chính, dùng trang công khai khi API trả 401/lỗi • '
-              'Tin lực lượng bổ sung có ghi nguồn • Odds bàn: Pinnacle • Chốt 20 phút trước giờ đá')
+NGUON_TEXT = ('Mẫu 10 trận VĐQG + cúp châu lục • Giá bàn lấy sát giờ, giá góc/thẻ người dùng gửi • '
+              'Chốt 20 phút trước giờ đá')   # mục 32: không ghi tên nguồn
 NHAN_TRONG_TAI=('CHỜ CÔNG BỐ','MẪU MỎNG','TRUNG BÌNH','CHẶT TAY','NHẸ TAY')
-TRONG_TAI_TEXT = ' • Trọng tài: FotMob 12 tháng + DFB/RFEF/PGMOL'
+TRONG_TAI_TEXT = ' • Trọng tài: mẫu 12 tháng'
 for ma, cf in GIAI.items():
     cf['cot'] = CL_COT if ma=='CL' else COT
-    cf['vung_chinh'] = ((150,399),) if ma=='J1' else ((150,199),(250,399))
-    cf['vung_chc'] = ((200,249),)
+    # Nới 04/12 (Nam): thêm 600–2199 cho kèo chính, 400–599 cho chấp góc – mọi tab (tab đầy dòng thì cổng chặn)
+    cf['vung_chinh'] = ((150,399),(600,HET_KEO)) if ma=='J1' else ((150,199),(250,399),(600,HET_KEO))
+    cf['vung_chc'] = ((200,249),(400,599))
     cf['hien_thi'] = dict(chon_ngay='B1', keo='A5', phong_do='L5', nguon='L3',
                          chot='I3' if ma!='CL' else 'L3', ten_mau='L1' if ma=='J1' else 'J2')
     cf['dong_phong_do'] = (2600,3099) if ma=='J1' else None
