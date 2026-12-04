@@ -133,7 +133,7 @@ def dong_trong_tai(m,ma,ser):
     else:
         missing.extend(k for k,v in [('số trận',rm or None),('vàng',yc),('TB giải',avg_league),
                                      ('đỏ',r.get('red')),('lỗi',r.get('fouls'))] if v is None)
-    why=('thiếu dữ liệu – FotMob chưa công bố: '+', '.join(missing)+' • ') if missing else ''
+    why=('thiếu dữ liệu – nguồn chưa công bố: '+', '.join(missing)+' • ') if missing else ''
     trace=(m.get('nguon_muc') or {}).get('ref')
     if trace and not nm:
         why+=' • '+NG.text(trace)+' • '

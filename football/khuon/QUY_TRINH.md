@@ -5,6 +5,8 @@ Một quy trình duy nhất, chạy đúng thứ tự, không sửa tay. **Quy t
 Yêu cầu dạng: *"phân tích kèo <giải> ngày <dd/mm>"* (có thể thêm *"trận <đội>"*) → làm 5 bước dưới đây.
 Mã giải: PL, LL, BL, J1, CL, EL (khai báo ở `khuon/giai.py`; giải mới chỉ thêm 1 dòng ở đây, mục 0g).
 
+Cài bộ đọc HTML cho nguồn dự phòng bằng `python3 -m pip install -r khuon/requirements.txt`.
+
 ## Bước 0 – Kiểm A1 = bộ máy (bắt buộc, mục 0i)
 1. Đọc siêu dữ liệu `quy_chuan_a1` 6 tab (get_spreadsheet, fields `sheets.properties.sheetId`, `sheets.developerMetadata`) → `results/a1_meta.json` dạng `{"100": "<mã>", ...}`.
 2. Mọi lệnh dưới đây chạy với `A1_META=results/a1_meta.json`. Lệch → bộ chạy tự DỪNG và báo; báo ngay người dùng, không phân tích.
