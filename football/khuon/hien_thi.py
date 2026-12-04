@@ -271,12 +271,13 @@ def loi_hien_thi_that(ma, grid, so_keo, so_tran):
         trong = [hang + i for i in range(1, so_keo + 1) if not str(grid.get(f'{cot}{hang + i}', '')).strip()]
         if trong:
             errs.append(f'C17.7 {ma} khối "{nhan}" trống {len(trong)}/{so_keo} dòng (từ {cot}{trong[0]})')
-    cot_pd = 'K' if ma == 'CL' else 'L'
+    # Khối phong độ bắt đầu ở L (CL: K) = 'Đội / trận sắp tới'; dòng TB nằm ở cột kế tiếp (M; CL: L).
+    cot_pd, cot_tb = ('K', 'L') if ma == 'CL' else ('L', 'M')
     col_pd = [str(grid.get(f'{cot_pd}{r}', '')) for r in range(5, 401)]
-    if 'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ' not in col_pd and ma != 'J1':
+    if not any(v.startswith('TRỌNG TÀI CÁC TRẬN') for v in col_pd):
         errs.append(f'C4 {ma} thiếu khối TRỌNG TÀI CÁC TRẬN')
-    so_doi = sum(1 for v in col_pd if v.startswith('TB '))
-    if ma != 'J1' and so_doi < 2 * so_tran:
+    so_doi = sum(1 for r in range(5, 401) if str(grid.get(f'{cot_tb}{r}', '')).startswith('TB '))
+    if so_doi < 2 * so_tran:
         errs.append(f'C3 {ma} khối phong độ chỉ có {so_doi}/{2 * so_tran} đội')
     return errs
 
@@ -329,6 +330,8 @@ def ke_hoach_tu_ban_doc(before, giai, ngay):
                      if _range(b)[0] == tab and b.get('dataValidation')), None)
         if rule is None:
             raise ValueError(f'C17.7 {tab}: bản đọc thiếu quy tắc ô chọn ngày B1 (dataValidation)')
+        if rule.get('condition', {}).get('type') == 'ONE_OF_RANGE':
+            continue   # CL: danh sách B1 tự lấy từ cột danh sách kèo (công thức trên Sheet) – không cần sửa quy tắc
         day = {'userEnteredValue': ngay.strftime('%d/%m/%Y')}
         if day not in rule.get('condition', {}).get('values', []) or not rule.get('strict'):
             requests.append(b1_validation_request(ma, rule, ngay))

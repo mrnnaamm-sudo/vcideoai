@@ -75,8 +75,13 @@ def kiem_tab(tok, ma, ngays):
 def ngay_b1(tok, cf):
     r = G.goi(tok, 'GET', '', params={'ranges': f"'{cf['tab']}'!B1", 'fields': 'sheets.data.rowData.values.dataValidation'})
     rule = r['sheets'][0]['data'][0]['rowData'][0]['values'][0].get('dataValidation') or {}
-    return [dt.datetime.strptime(v['userEnteredValue'], '%d/%m/%Y').date()
-            for v in rule.get('condition', {}).get('values', [])]
+    cond = rule.get('condition', {})
+    if cond.get('type') == 'ONE_OF_RANGE':   # CL: danh sách ngày là một vùng công thức trên Sheet
+        rng = cond['values'][0]['userEnteredValue'].lstrip('=')
+        vr = doc(tok, [rng], 'UNFORMATTED_VALUE')[0]
+        return [dt.date(1899, 12, 30) + dt.timedelta(days=int(row[0])) for row in vr.get('values', [])
+                if row and isinstance(row[0], (int, float))]
+    return [dt.datetime.strptime(v['userEnteredValue'], '%d/%m/%Y').date() for v in cond.get('values', [])]
 
 
 def main():

@@ -42,6 +42,8 @@ def main():
         cong_chan.bao_loi([str(exc)],a.bien_ban)
     before=cong_chan.doc_bat_buoc(a.doc_lai,a.bien_ban)
     TR=[x.split(':',1) for x in a.tran.split(',')]; F=['engine','sheet_engine','ke_hoach_ghi']
+    from tools.doc_ban_doc import bo_sung as _bo_sung_doc
+    before=_bo_sung_doc(before,sorted({m for m,_ in TR}))   # mục 17: thiếu khung/dải → đọc bổ sung chuẩn (chỉ GET)
     BK={f:cong_chan.doc_bat_buoc(f'results/{f}_{DK}.json',a.bien_ban) for f in F[:2]}
     try:
         grouped=tran_cung_khung(BK['engine'],TR)
@@ -60,12 +62,14 @@ def main():
     NEW={}
     env=dict(os.environ,KHUON_GIA_NGUON=a.nguon)
     with TemporaryDirectory(prefix='chot-') as scratch:
+        doc_lai=str(Path(scratch)/'doc_lai_chot.json')
+        cong_chan.ghi(doc_lai,before)
         for ma,teams in grouped.items():
             tag=f'{DK}-chot-{ma}'
             filters=[word for team in sorted(teams) for word in ('--tran',team)]
             cmd=[sys.executable,'-B','khuon/chay.py','--ngay',a.ngay,'--giai',ma,
                  '--so-do',a.so_do,'--ma-tep',tag,'--chot','--ban-truoc',f'results/engine_{DK}.json',
-                 '--doc-lai',a.doc_lai,'--thu-muc-ket-qua',scratch,
+                 '--doc-lai',doc_lai,'--thu-muc-ket-qua',scratch,
                  '--ho-so-chot',f'results/engine_{DK}.json',*filters]
             r=subprocess.run(cmd,capture_output=True,text=True,env=env)
             if r.returncode:

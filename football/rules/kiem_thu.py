@@ -1277,17 +1277,29 @@ def _ca_format_khung():
             and H.format_thieu('EL',[sh('PL',pl),sh('EL',[q('=$A5="Trận"',0,8)]+moi)])==[])
 
 
+def _ca_b1_theo_vung():
+    import datetime as _dt
+    from khuon import hien_thi as H
+    f={c:'=IF(OR($B$1=46351;$B$1=46352);"x";"y")' for c in ('A2','A3','I1','I4','J4','A5','I5','J5','J2','L3')}
+    dv={'condition':{'type':'ONE_OF_RANGE','values':[{'userEnteredValue':"='Champions League'!$BK$5:$BK$5000"}]},'strict':True}
+    cells,req=H.ke_hoach_tu_ban_doc([dict(range="'Champions League'!A1:AM5",values=[],formulas=f,dataValidation=dv)],
+                                    ['CL'],_dt.date(2026,12,9))
+    return bool(cells) and req==[]
+
+
 def _ca_hien_thi_that():
     from khuon import hien_thi as H
     g={'A5':'DANH SÁCH KÈO • GIỜ VIỆT NAM','A6':'Trận','A7':'k1','A8':'k2','A10':'NHẬN ĐỊNH & TIER',
        'A11':'Tier','A12':'Trận','A13':'k1','A14':'k2','A16':'★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2)',
        'A18':'2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN','A20':'KẾT QUẢ CÁC TRẬN • RR','A22':'BẢNG RR THEO NHÓM',
        'I12':H.NHAN_CAN_CU,'J12':H.NHAN_KET_LUAN,'I13':'cc1','I14':'cc2','J13':'kl1','J14':'kl2',
-       'L20':'TB 10 trận','L21':'TB 10 trận','L25':'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ'}
+       'L20':'A • A – B','M20':'TB 10 trận','L21':'B • A – B','M21':'TB 10 trận','L25':'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ'}
     dung=H.loi_hien_thi_that('LL',g,2,1)
     trong=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('I13','I14')},2,1)
     loi_ref=H.loi_hien_thi_that('LL',dict(g,M30='#REF!'),2,1)
-    return dung==[] and any('trống 2/2' in e for e in trong) and any('#REF!' in e for e in loi_ref)
+    thieu_pd=H.loi_hien_thi_that('LL',{k:v for k,v in g.items() if k not in ('M20','M21')},2,1)
+    return (dung==[] and any('trống 2/2' in e for e in trong) and any('#REF!' in e for e in loi_ref)
+            and any('0/2 đội' in e for e in thieu_pd))
 
 
 def _ca_thieu_ban_doc_khung():
@@ -1378,6 +1390,7 @@ CASES += [
     ('25','Mục 25 – Elo ước tính = 1500 + 110 × hiệu số/trận khi không có ClubElo',_ca25_elo_bxh),
     ('4','C3.2/C4.2 – J1 L5 đọc thêm dải mở rộng (chạy lại không đổi); ghi ngoài dải bị chặn',_ca_j1_dai_mo_rong),
     ('17','C17.7 – định dạng khung mọi tab như tab chuẩn PL (cột A–K), bổ sung đúng quy tắc thiếu, chạy lại không đổi',_ca_format_khung),
+    ('17','C17.7 – B1 CL lấy danh sách ngày từ vùng (ONE_OF_RANGE) → không sửa quy tắc, vẫn dựng khung',_ca_b1_theo_vung),
     ('0','A1 = bộ máy – mọi mục A1 có phần bộ máy và ca kiểm (thiếu → cổng chặn)',_ca_moi_muc_co_ca),
 ]
 

@@ -41,6 +41,8 @@ if D<dt.date(2026,12,4):
 UO=json.load(open(f'{GD}/nguoi_dung.json')) if os.path.exists(f'{GD}/nguoi_dung.json') else {}
 TC=json.load(open(f'rules/tinh_chat_{DK}.json')) if os.path.exists(f'rules/tinh_chat_{DK}.json') else {}
 BEFORE=cong_chan.doc_bat_buoc(a.doc_lai,a.bien_ban)
+from tools.doc_ban_doc import bo_sung as _bo_sung_doc
+BEFORE=_bo_sung_doc(BEFORE,a.giai.split(','))   # mục 17: thiếu khung/dải → đọc bổ sung chuẩn (chỉ GET)
 CELLS,_=cong_chan.ban_doc(BEFORE)
 SO=cong_chan.doc_bat_buoc(a.so_do,a.bien_ban) if a.so_do else {}
 BASE=cong_chan.doc_bat_buoc(a.ho_so_chot,a.bien_ban) if a.ho_so_chot else []
