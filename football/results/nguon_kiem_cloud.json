@@ -1,5 +1,5 @@
 {
-  "kiem_luc_utc": "2026-12-04T07:58:18+00:00",
+  "kiem_luc_utc": "2026-12-04T08:29:04+00:00",
   "http": "0 là chưa nhận HTTP của máy chủ đích; proxy_http là mã CONNECT.",
   "allowed_domains_can_mo": [
     "api.clubelo.com",
@@ -973,6 +973,768 @@
       ],
       "ten_mien": "www.fotmob.com",
       "kiem_luc_utc": "2026-12-04T07:56:39+00:00"
+    },
+    {
+      "luot": 16,
+      "ten": "Transfermarkt JAP1",
+      "ten_mien": "www.transfermarkt.com",
+      "url": "https://www.transfermarkt.com/j1-league/sperrenausfaelle/wettbewerb/JAP1",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC và J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC",
+      "doi_chieu": "Tìm thấy án thẻ đỏ Yuta Arai (Tokyo Verdy), ngày hết án 07/12. J.League ghi án vòng 18 ngày 05/12, ESPN khớp giờ và hai đội. BXH FC Tokyo 38 điểm/17 trận, Kyoto 22/16 và Verdy 15/17. Cột Risk of suspension là riêng, không đưa vào danh sách vắng. Trang JAP1 kiểm được án và nguy cơ, chưa xác nhận đủ danh sách chấn thương.",
+      "khop": true,
+      "them_chuoi": true,
+      "muc": [
+        "7"
+      ],
+      "moc_nguon": "HTTP Date 04/12 08:11:46 UTC; ngày hết án 07/12 và bản tin giải 03/12 10:00 UTC",
+      "ket_qua": "ĐẠT",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.transfermarkt.com/j1-league/sperrenausfaelle/wettbewerb/JAP1",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 130815,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "Transfermarkt ngoài JAP1",
+      "ten_mien": "www.transfermarkt.com",
+      "url": "https://www.transfermarkt.com/premier-league/sperrenausfaelle/wettbewerb/GB1",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC; LL 05/12 Rayo Vallecano–Levante, 15:15 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "GB1 và L1 đọc được bảng án/nguy cơ. Thiếu bằng chứng lực lượng cho đúng cặp đội. ES1 trả trang xác minh HTTP 405. Không áp phạm vi JAP1 cho các giải này.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.transfermarkt.com/premier-league/sperrenausfaelle/wettbewerb/GB1",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 113525,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.transfermarkt.com/laliga/sperrenausfaelle/wettbewerb/ES1",
+          "http": 405,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 2331,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.transfermarkt.com/la-liga/sperrenausfaelle/wettbewerb/ES1",
+          "http": 405,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 2331,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.transfermarkt.com/bundesliga/sperrenausfaelle/wettbewerb/L1",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 117293,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "FootballPro24",
+      "ten_mien": "footballpro24.com",
+      "url": "https://footballpro24.com/injuries/",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC",
+      "doi_chieu": "Có hai dòng Arsenal đúng tên Saka và Zubimendi, nhưng trạng thái vắng và mốc hồi phục 18/12, 11/12 chưa khớp FotMob (quay lại tập, nghi ngờ). Trang không nêu thời điểm cập nhật danh sách; URL lọc riêng PL trả 404.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://footballpro24.com/injuries/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 190426,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://footballpro24.com/injuries/premier-league/",
+          "http": 404,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 166195,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "SamSports",
+      "ten_mien": "samsports.io",
+      "url": "https://samsports.io/football/injuries",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "Khớp tên Tel, Odobert, Simons, Saka, Zubimendi và có Schallenberg/Wöber; hai cầu thủ Arsenal được ghi chấn thương với thời hạn tương đối trong khi FotMob ghi quay lại tập/nghi ngờ. Trang nói làm mới hằng ngày nhưng không nêu ngày cập nhật dữ liệu. Không thấy J1 trong phạm vi.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://samsports.io/football/injuries",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 234999,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "Sports Mole preview và BXH",
+      "ten_mien": "www.sportsmole.co.uk",
+      "url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-levante-prediction-team-news-lineups_610437.html",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "LL 05/12 Rayo Vallecano–Levante, 15:15 UTC; PL 06/12 Tottenham–Arsenal, 16:30 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "Rayo–Levante đúng lịch ESPN/FotMob; hai XI dự kiến đủ 11, khớp các tên Audero, Ratiu, Lejeune, Ciss, Pedrosa và Ryan, Pérez, Mandi với FotMob. Khớp cả treo giò Camello và nghi ngờ Nteka. ESPN và BXH nguồn đồng ý Rayo #14/15 điểm/13 trận, Levante #18/12 điểm/14 trận, Barcelona 42 điểm. Rayo hơn hạng 18 ba điểm, còn 25 trận; Levante còn 24 trận. Trang PL/BL khớp lịch nhưng mẫu Tottenham và Elversberg chưa có preview chứa hai XI tại lúc thử.",
+      "khop": true,
+      "them_chuoi": true,
+      "muc": [
+        "23",
+        "27 dự kiến"
+      ],
+      "moc_nguon": "Preview LL cập nhật 03/12 15:52:15 UTC; BXH Last-Modified 04/12 06:53:02 UTC",
+      "ket_qua": "ĐẠT",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-levante-prediction-team-news-lineups_610437.html",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 170189,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.sportsmole.co.uk/football/la-liga/table.html",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 100524,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.sportsmole.co.uk/football/la-liga/rayo-vallecano-vs-levante_game_264035.html",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 167781,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.sportsmole.co.uk/football/premier-league/spurs-vs-arsenal_game_264113.html",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 169041,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.sportsmole.co.uk/football/bundesliga/fixtures.html",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 194263,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.sportsmole.co.uk/football/bundesliga/elversberg-vs-stuttgart_game_264115.html",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 142067,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "J.League chính thức",
+      "ten_mien": "www.jleague.jp",
+      "url": "https://www.jleague.jp/en/j1/match/search-list/?enddate=2026-12-06&period=custom&startdate=2026-12-04",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC; J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC",
+      "doi_chieu": "Hai cặp và UTC trùng ESPN/FotMob. Bản án Yuta Arai trùng Transfermarkt và đúng trận vòng 18 ngày 05/12. XI chính thức FC Tokyo và Kawasaki khớp 11/11 mỗi đội với trang FotMob làm mới; xác nhận trọng tài Akihiko Ikeuchi ở trang lineup. Tokyo Verdy–Kyoto chưa công bố XI/trọng tài lúc probe.",
+      "khop": true,
+      "them_chuoi": true,
+      "muc": [
+        "4 phân công",
+        "7 án treo giò",
+        "27 chính thức"
+      ],
+      "moc_nguon": "Án công bố 03/12 10:00 UTC; XI/phân công quan sát 04/12 trước giờ đá",
+      "ket_qua": "ĐẠT",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.jleague.jp/en/j1/match/search-list/?enddate=2026-12-06&period=custom&startdate=2026-12-04",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1051900,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.jleague.jp/en/news/article/35529/?navicode=j1",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 700515,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.jleague.jp/en/match/j1/2026/120401/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1116624,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.jleague.jp/en/match/j1/2026/120401/lineup/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1102666,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.jleague.jp/en/match/j1/2026/120504/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1014208,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.jleague.jp/en/match/j1/2026/120504/lineup/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 707831,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "J.League cổng cũ",
+      "ten_mien": "www.jleague.co",
+      "url": "https://www.jleague.co/fixtures/j1/20261205/",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC; J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC",
+      "doi_chieu": "301 sang jleague.jp/en/j1/match/ rồi 200. Giờ và hai đội khớp. Dùng adapter miền jleague.jp đã kiểm.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.jleague.co/fixtures/j1/20261205/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 1,
+          "bytes": 1177512,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "PitchLabStats",
+      "ten_mien": "pitchlabstats.com",
+      "url": "https://pitchlabstats.com/referee/akihiko-ikeuchi",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC; đối chứng trận Mito–Nagasaki 29/11",
+      "doi_chieu": "Khớp tên Akihiko Ikeuchi với J.League. Mùa 2026/27, 13 trận, 3,85 vàng và 0,23 đỏ/trận; trung bình giải 2,8 vàng/trận. Trận mới nhất 29/11 Mito–Nagasaki: 1–0, 1 vàng, 0 đỏ, trùng FotMob 5803680. Dùng số liệu cùng mùa, ghi rõ khác phạm vi 12 tháng FotMob.",
+      "khop": true,
+      "them_chuoi": true,
+      "muc": [
+        "4 hồ sơ trọng tài"
+      ],
+      "moc_nguon": "Ngày trận mẫu gần nhất 29/11; trang ghi cập nhật 04/12",
+      "ket_qua": "ĐẠT",
+      "yeu_cau_http": [
+        {
+          "url": "https://pitchlabstats.com/referee/akihiko-ikeuchi",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 111771,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://pitchlabstats.com/referees",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1141940,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "Flashscore",
+      "ten_mien": "www.flashscore.com",
+      "url": "https://www.flashscore.com/match/football/kyoto-fZS33RAH/verdy-ppNYGTQb/h2h/overall/?mid=GhDgOzRE",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC; PL 06/12 Tottenham–Arsenal, 16:30 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "Đúng Verdy–Kyoto và Spurs–Arsenal cùng ngày; fixture Verdy–Kyoto có mã GhDgOzRE và UTC 05:00. Trang H2H 200 nhưng trình duyệt chỉ hiện khung Loading. Feed cùng miền trả 401, feed được trang dùng không qua CONNECT (403). Chưa kiểm đủ H2H theo sân, góc, thẻ hay XI.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.flashscore.com/match/football/kyoto-fZS33RAH/verdy-ppNYGTQb/h2h/overall/?mid=GhDgOzRE",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 705284,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.flashscore.com/match/football/arsenal-hA1Zm19f/tottenham-UDg08Ohm/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 709004,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.flashscore.com/football/germany/bundesliga/fixtures/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1188645,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.flashscore.com/x/feed/df_hh_1_GhDgOzRE",
+          "http": 401,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 323,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://global.flashscore.ninja/2020/x/feed/df_hh_1_GhDgOzRE",
+          "http": 0,
+          "proxy_http": 403,
+          "redirects": 0,
+          "bytes": 0,
+          "curl_exit": 56
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "Soccerway",
+      "ten_mien": "www.soccerway.com",
+      "url": "https://www.soccerway.com/match/kyoto-fZS33RAH/verdy-ppNYGTQb/h2h/overall/?mid=GhDgOzRE",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC; PL 06/12 Tottenham–Arsenal, 16:30 UTC; LL 05/12 Rayo Vallecano–Levante, 15:15 UTC",
+      "doi_chieu": "Browser hiện Verdy–Kyoto ngày 05/12 05:00 và nhận cặp Spurs–Arsenal ngày 06/12. Trang H2H 200 nhưng các feed H2H/trận của Livesport không qua CONNECT (403); đường dẫn feed cùng miền 401. Chưa xác nhận được mẫu H2H, góc, thẻ hay XI.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.soccerway.com/match/kyoto-fZS33RAH/verdy-ppNYGTQb/h2h/overall/?mid=GhDgOzRE",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 515757,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.soccerway.com/match/arsenal-hA1Zm19f/tottenham-UDg08Ohm/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 526175,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.soccerway.com/spain/laliga/fixtures/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1115724,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://www.soccerway.com/x/feed/df_hh_1_GhDgOzRE",
+          "http": 401,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 323,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://global.flashscore.ninja/2020/x/feed/df_hh_1_GhDgOzRE",
+          "http": 0,
+          "proxy_http": 403,
+          "redirects": 0,
+          "bytes": 0,
+          "curl_exit": 56
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "Pinnacle công khai / Arcadia guest",
+      "ten_mien": "www.pinnacle.com",
+      "url": "https://www.pinnacle.com/en/soccer/england-premier-league/matchups/",
+      "http": 200,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC; J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC; J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC; LL 05/12 Rayo Vallecano–Levante, 15:15 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "Browser Pinnacle PL đọc được Tottenham +0,5 giá 1,943 và Tài/Xỉu 2,5 giá 1,909/1,980, khớp Arcadia. Browser gọi chính hai endpoint Arcadia mà adapter hiện có đang đọc. Arcadia cũng có đủ spread/total và đúng nhà/khách/UTC cho cả hai trận J1, Rayo–Levante, Schalke–Dortmund và Elversberg–Stuttgart. FotMob/ESPN đối chiếu lịch; dùng Pinnacle để kiểm giá.",
+      "khop": true,
+      "them_chuoi": true,
+      "muc": [
+        "6"
+      ],
+      "moc_nguon": "Tải browser 04/12 08:19 UTC; Arcadia ảnh chụp trong lượt chạy khô; giờ cập nhật là giờ thu giá",
+      "ket_qua": "ĐẠT",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.pinnacle.com/en/soccer/england-premier-league/matchups/",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 6394,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1980/matchups",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1413443,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1980/markets/straight",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 802125,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/2157/matchups",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1141886,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/2157/markets/straight",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 486861,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/2196/matchups",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1386561,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/2196/markets/straight",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 752627,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1842/matchups",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 1261031,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1842/markets/straight",
+          "http": 200,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 716472,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "The Odds API v4 qua proxy",
+      "ten_mien": "api.the-odds-api.com",
+      "url": "https://api.the-odds-api.com/v4/sports/soccer_japan_j_league/odds/?regions=eu&markets=spreads,totals&bookmakers=pinnacle",
+      "http": 401,
+      "proxy_http": 200,
+      "tran_thu": "J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC; J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC; PL 06/12 Tottenham–Arsenal, 16:30 UTC; LL 05/12 Rayo Vallecano–Levante, 15:15 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "Bốn endpoint odds theo giải trả 401 MISSING_KEY. Yêu cầu chỉ có regions, markets và bookmakers, không gửi apiKey. Không lấy được dữ liệu để đối chiếu giá.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://api.the-odds-api.com/v4/sports/soccer_japan_j_league/odds/?regions=eu&markets=spreads,totals&bookmakers=pinnacle",
+          "http": 401,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 152,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://api.the-odds-api.com/v4/sports/soccer_epl/odds/?regions=eu&markets=spreads,totals&bookmakers=pinnacle",
+          "http": 401,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 152,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=spreads,totals&bookmakers=pinnacle",
+          "http": 401,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 152,
+          "curl_exit": 0
+        },
+        {
+          "url": "https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds/?regions=eu&markets=spreads,totals&bookmakers=pinnacle",
+          "http": 401,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 152,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "SoccerStats",
+      "ten_mien": "www.soccerstats.com",
+      "url": "https://www.soccerstats.com/latest.asp?league=england",
+      "http": 403,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC",
+      "doi_chieu": "403 ở trang PL; không đọc được thống kê cần đối chiếu.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.soccerstats.com/latest.asp?league=england",
+          "http": 403,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 5665,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "Sofascore",
+      "ten_mien": "www.sofascore.com",
+      "url": "https://www.sofascore.com/tournament/football/japan/j1-league/196",
+      "http": 403,
+      "proxy_http": 200,
+      "tran_thu": "J1 05/12 Tokyo Verdy–Kyoto Sanga, 05:00 UTC",
+      "doi_chieu": "403 ở J1; không đọc được XI, H2H hoặc chỉ số trận.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.sofascore.com/tournament/football/japan/j1-league/196",
+          "http": 403,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 48,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "FootyStats",
+      "ten_mien": "footystats.org",
+      "url": "https://footystats.org/england/premier-league/xg",
+      "http": 403,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC",
+      "doi_chieu": "403 ở trang xG PL; không có cặp xG cùng nguồn để đối chiếu.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://footystats.org/england/premier-league/xg",
+          "http": 403,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 5426,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "PredictStats",
+      "ten_mien": "predictstats.com",
+      "url": "https://predictstats.com/en/referees",
+      "http": 403,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "403 ở danh bạ trọng tài; không có hồ sơ để đối chiếu.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://predictstats.com/en/referees",
+          "http": 403,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 4552,
+          "curl_exit": 0
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "RefStats",
+      "ten_mien": "www.refstats.football",
+      "url": "https://www.refstats.football/",
+      "http": 0,
+      "proxy_http": 403,
+      "tran_thu": "J1 04/12 FC Tokyo–Kawasaki Frontale, 09:30 UTC; PL 06/12 Tottenham–Arsenal, 16:30 UTC",
+      "doi_chieu": "Không có HTTP từ đích; CONNECT qua proxy trả 403.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://www.refstats.football/",
+          "http": 0,
+          "proxy_http": 403,
+          "redirects": 0,
+          "bytes": 0,
+          "curl_exit": 56
+        }
+      ]
+    },
+    {
+      "luot": 16,
+      "ten": "ClubElo API",
+      "ten_mien": "api.clubelo.com",
+      "url": "https://api.clubelo.com/2026-12-04",
+      "http": 0,
+      "proxy_http": 200,
+      "tran_thu": "PL 06/12 Tottenham–Arsenal, 16:30 UTC; LL 05/12 Rayo Vallecano–Levante, 15:15 UTC; BL 06/12 Schalke–Dortmund, 14:30 UTC và Elversberg–Stuttgart, 16:30 UTC",
+      "doi_chieu": "HTTPS CONNECT 200 nhưng lỗi TLS trước khi nhận dữ liệu; HTTP lỗi kết nối/phân giải. Không xác minh được Elo ngày 04/12 qua API.",
+      "khop": false,
+      "them_chuoi": false,
+      "muc": [],
+      "moc_nguon": null,
+      "ket_qua": "KHÔNG",
+      "yeu_cau_http": [
+        {
+          "url": "https://api.clubelo.com/2026-12-04",
+          "http": 0,
+          "proxy_http": 200,
+          "redirects": 0,
+          "bytes": 0,
+          "curl_exit": 35
+        },
+        {
+          "url": "http://api.clubelo.com/2026-12-04",
+          "http": 0,
+          "proxy_http": 0,
+          "redirects": 0,
+          "bytes": 0,
+          "curl_exit": 6
+        }
+      ]
     }
-  ]
+  ],
+  "luot_16": {
+    "moc_kiem_utc": "2026-12-04T08:11:00Z/2026-12-04T08:27:00Z",
+    "xg": "FotMob cho cả hai đội. Không đánh dấu thêm nguồn xG.",
+    "do_chieu_espn": [
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/scoreboard?dates=20261204",
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/scoreboard?dates=20261205",
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206",
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261205",
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261206",
+      "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings"
+    ],
+    "do_chieu_fotmob": [
+      "https://www.fotmob.com/match/5803685",
+      "https://www.fotmob.com/match/5803693",
+      "https://www.fotmob.com/match/5795554",
+      "https://www.fotmob.com/match/5868158",
+      "https://www.fotmob.com/match/5881249"
+    ]
+  }
 }

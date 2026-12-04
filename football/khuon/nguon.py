@@ -9,6 +9,10 @@ ARC = 'Pinnacle Arcadia guest'
 SNAP = 'Bản tin đã đối chiếu'
 USER = 'Giá người dùng'
 PIN = 'Bản giá Pinnacle đã đối chiếu'
+JLEAGUE = 'J.League chính thức (J1)'
+TRANSFER = 'Transfermarkt (J1 JAP1)'
+SPORTSMOLE = 'Sports Mole'
+PITCHLAB = 'PitchLabStats'
 OK, MISSING, PENDING = 'Đủ nguồn', 'Thiếu nguồn', 'Chưa công bố'
 LABEL = {
     'form':'1–3 phong độ/kết quả', 'ref':'4 trọng tài', 'ref_cards':'4 hồ sơ thẻ trọng tài',
@@ -22,12 +26,16 @@ LABEL = {
 # Bản tin và giá người dùng là dữ liệu đầu vào có thời điểm. Các nguồn web ở đây
 # phải có đối chiếu trong results/nguon_kiem_cloud.json.
 SOURCES = {
-    'form':(FM, ESPN), 'ref':(FM,), 'ref_cards':(FM,),
-    'price':(PIN, ARC), 'squad':(FM, SNAP), 'corners':(FM, ESPN),
-    'corners_h1':(FM, ESPN), 'xg':(FM,), 'table':(FM, ESPN), 'rest':(FM, ESPN),
-    'pred':(FM, SNAP), 'xi':(FM, ESPN), 'cards':(FM, ESPN), 'h2h':(FM, ESPN),
+    'form':(FM, ESPN), 'ref':(FM, JLEAGUE), 'ref_cards':(FM, PITCHLAB),
+    'price':(PIN, ARC), 'squad':(FM, SNAP, JLEAGUE, TRANSFER), 'corners':(FM, ESPN),
+    'corners_h1':(FM, ESPN), 'xg':(FM,), 'table':(FM, ESPN, SPORTSMOLE), 'rest':(FM, ESPN),
+    'pred':(FM, SNAP, JLEAGUE, SPORTSMOLE), 'xi':(FM, ESPN, JLEAGUE), 'cards':(FM, ESPN), 'h2h':(FM, ESPN),
     'score':(FM, ESPN), 'score_corners':(FM, ESPN), 'score_h1':(FM, ESPN),
     'score_cards':(FM, ESPN),
+}
+SOURCE_LEAGUES = {
+    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL'},
+    PITCHLAB: {'J1'},
 }
 
 _COMMON = ('form','price','squad','table','rest','pred','h2h')
@@ -58,32 +66,36 @@ def truoc_gio(kick):
     return utc(kick)>datetime.now(timezone.utc)
 
 
-def chain(field,market=None):
+def chain(field,market=None,*,league=None):
     if field=='price' and market not in ('hc','tot'):
         return (USER,)
-    return SOURCES[field]
+    sources=SOURCES[field]
+    return tuple(name for name in sources if name not in SOURCE_LEAGUES or league in SOURCE_LEAGUES[name]) if league else sources
 
 
-def report(tried, *, source=None, pending=False):
-    return dict(trang_thai=OK if source else PENDING if pending else MISSING,
-                nguon=source, kiem_luc_utc=now(), da_thu=list(tried))
+def report(tried, *, source=None, pending=False, league=None):
+    trace=dict(trang_thai=OK if source else PENDING if pending else MISSING,
+               nguon=source, kiem_luc_utc=now(), da_thu=list(tried))
+    if league:
+        trace['giai']=league
+    return trace
 
 
-def resolve(field, readers, *, market=None, pending=False):
+def resolve(field, readers, *, market=None, pending=False, league=None):
     """Mỗi adapter trả dữ liệu đã kiểm hoặc None. Chỉ báo thiếu khi hết chuỗi."""
     tried=[]
-    for name in chain(field,market):
+    for name in chain(field,market,league=league):
         tried.append(name)
         reader=readers.get(name)
         if reader is None:
             continue
         try:
             value=reader()
-        except (OSError, RuntimeError, KeyError, ValueError, TypeError, IndexError, StopIteration):
+        except (OSError, RuntimeError, KeyError, ValueError, TypeError, IndexError, StopIteration, ImportError):
             continue
         if value is not None:
-            return value,report(tried,source=name)
-    return None,report(tried,pending=pending)
+            return value,report(tried,source=name,league=league)
+    return None,report(tried,pending=pending,league=league)
 
 
 def text(trace):
@@ -126,7 +138,7 @@ def validate(market, phase, data):
         return ['mục 0(l) thiếu hồ sơ chuỗi nguồn bắt buộc']
     errors=[]
     for field,v in data.items():
-        allowed=chain(field,market)
+        allowed=chain(field,market,league=v.get('giai'))
         tried=v.get('da_thu')
         state=v.get('trang_thai')
         selected=v.get('nguon')

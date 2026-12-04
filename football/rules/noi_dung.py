@@ -157,7 +157,8 @@ def loi_trong_tai(matches, refs):
         if len(r)<11 or not all(r[i] for i in (1,2,3,9,10)):
             continue
         label=r[1].split(' • ',1)[-1]
-        if 'FotMob' not in r[3] or r[9] not in NHAN_TRONG_TAI:
+        has_source=any(name in r[3] for name in ('FotMob', 'https://www.jleague.jp/'))
+        if not has_source or r[9] not in NHAN_TRONG_TAI:
             continue
         unknown=r[2].lower() in ('chưa công bố','chưa có','–')
         if (unknown and r[9]!='CHỜ CÔNG BỐ') or (

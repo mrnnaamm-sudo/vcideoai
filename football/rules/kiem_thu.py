@@ -900,7 +900,7 @@ def _ca15_khong_phu():
     result=_luc_luong_fotmob(dict(id=17,starters=[dict(name=str(i)) for i in range(11)],
                                   subs=[],lastMatch=dict(id=123)),kind='lastStarting11')
     _,trace=NG.resolve('squad',{NG.FM:lambda:result if result['du_luc_luong'] else None})
-    return (trace['trang_thai']==NG.MISSING and trace['da_thu']==[NG.FM,NG.SNAP]
+    return (trace['trang_thai']==NG.MISSING and trace['da_thu']==list(NG.chain('squad'))
             and not result['xi'] and 'XI trận trước' in result['txt'])
 
 
@@ -908,6 +908,161 @@ CASES += [
     ('7','15.1 – Danh sách vắng FotMob đủ kể cả nhóm trống và danh sách rỗng',_ca15_danh_sach_vang),
     ('7','15.2 – Cầu thủ nghi ngờ vẫn ghi chưa xác nhận trong danh sách đủ',_ca15_nghi_ngo),
     ('7','15.3 – Thiếu khóa unavailable thì thử nguồn kế, XI trận trước không dùng',_ca15_khong_phu),
+]
+
+
+def _mau_web(name):
+    from pathlib import Path
+    from bs4 import BeautifulSoup
+    return BeautifulSoup((Path(__file__).parent/'mau_nguon'/f'{name}.html').read_bytes(),'html.parser')
+
+
+def _ca16_an():
+    from khuon import nguon_web as W
+    from khuon.dinh_danh import utc
+    page=_mau_web('jleague_an')
+    clubs=('Tokyo Verdy','Kyoto Sanga FC')
+    now=utc('2026-12-04T08:11Z')
+    sides,stamp,covers=W.jleague_bans(page,clubs,'2026-12-05T05:00Z',now)
+    other,_,covers_other=W.jleague_bans(page,clubs,'2026-12-06T05:00Z',now)
+    return ([(x['name'],x['status']) for x in sides[0]]==[('Yuta Arai','out')] and sides[1]==[]
+            and covers and other==[[],[]] and not covers_other and utc(stamp)==utc('2026-12-03T10:00Z')
+            and W.jleague_bans(page,clubs,'2026-12-05T05:00Z',utc('2026-12-03T09:00Z')) is None)
+
+
+def _ca16_transfermarkt():
+    from khuon import nguon_web as W
+    from khuon.dinh_danh import utc
+    from khuon.nap import luc_luong
+    page=_mau_web('transfermarkt_j1')
+    teams=('Tokyo Verdy','Kyoto Sanga FC')
+    now=utc('2026-12-04T08:11Z')
+    kick='2026-12-05T05:00Z'
+    home,away=W.transfermarkt(page,teams,kick,now)
+    out=[x['name'] for x in home if x['status']=='out']
+    extras={'players':[dict(x,source=W.TRANSFER_J1) for x in home],'sources':[W.TRANSFER_J1]}
+    info=luc_luong({},1,extras)
+    return (out==['Yuta Arai'] and bool(away) and all(p['reason']=='risk' for p in away)
+            and 'nguy cơ treo giò vòng sau' in info['txt'] and not info['players']['unknown']
+            and not info['du_luc_luong'] and W.transfermarkt(page,teams,kick,utc('2026-12-06T05:00Z')) is None)
+
+
+def _ca16_xi():
+    from khuon import nguon_web as W
+    from khuon.nap import luc_luong
+    page=_mau_web('jleague_xi')
+    match=('FC Tokyo','Kawasaki Frontale','2026-12-04T09:30Z')
+    home,away=W.jleague_xi(page,*match)
+    result=luc_luong({},1,dict(official=dict(players=home,source=W.JL),injury=[home[0]],sources=[W.JL]))
+    wrong=W.jleague_xi(page,match[1],match[0],match[2])
+    page.select_one('.o-lineup-widget__content__players__home-player__details__name').decompose()
+    return (len(home)==len(away)==11 and home[0]=='Seung Gyu Kim' and away[0]=='SVEND BRODERSEN'
+            and result['xi']['players']==home and result['xi']['kind']=='standard'
+            and not result['players']['out'] and len(result['players']['in'])==11
+            and wrong is None and W.jleague_xi(page,*match) is None)
+
+
+def _ca16_ref():
+    from khuon import nguon_web as W
+    from khuon.phong_do import dong_trong_tai
+    from rules.noi_dung import loi_trong_tai
+    page=_mau_web('jleague_trong_tai')
+    match=('FC Tokyo','Kawasaki Frontale','2026-12-04T09:30Z')
+    ref=W.jleague_ref(page,*match)
+    ref['source']=W.JL+'/en/match/j1/2026/120401/lineup/'
+    label='FC Tokyo (Nhà) – Kawasaki Frontale (Khách)'
+    row=dong_trong_tai(dict(lab=label,gio='16:30',ref=ref),'J1',46360)
+    return (ref['name']=='IKEUCHI Akihiko' and not loi_trong_tai([label],[row])
+            and W.jleague_ref(page,*match[:2],'2026-12-04T10:30Z') is None)
+
+
+def _ca16_pitch():
+    from khuon import nguon_web as W
+    from khuon.dinh_danh import utc
+    page=_mau_web('pitchlab_ikeuchi')
+    kick='2026-12-04T09:30Z'
+    now=utc('2026-12-04T08:11Z')
+    ref=W.pitch_profile(page,'IKEUCHI Akihiko','J1 League',kick,now)
+    return (ref['rm']==13 and ref['ryc']==3.85 and ref['ravg']==2.8 and ref['season']=='2026/27'
+            and ref['as_of']=='2026-11-29'
+            and W.pitch_profile(page,'Someone Else','J1 League',kick,now) is None
+            and W.pitch_profile(page,'IKEUCHI Akihiko','J1 League','2026-11-28T09:30Z',now) is None)
+
+
+def _ca16_sports_mole():
+    from khuon import nguon_web as W
+    from khuon.dinh_danh import utc
+    page=_mau_web('sports_mole_xi')
+    home,away,kick='Rayo Vallecano','Levante','2026-12-05T15:15Z'
+    now=utc('2026-12-04T08:11Z')
+    result=W.sports_preview(page,home,away,kick,now)
+    result.update(url='https://www.sportsmole.co.uk/football/rayo-vallecano/preview/')
+    context=W.sports_table(_mau_web('sports_mole_bxh'),home,'La Liga',result,'https://www.sportsmole.co.uk/football/la-liga/table.html')
+    return (result['updated']=='2026-12-03T15:52:15+00:00' and [len(x) for x in result['xi']]==[11,11]
+            and result['xi'][0][0]=='Audero' and result['xi'][1][0]=='Ryan'
+            and W.sports_preview(page,home,away,'2026-12-06T15:15Z',now) is None
+            and context['rank']=='#14 (15 điểm)' and not context['goal_confirmed']
+            and 'hơn hạng 18 3 điểm, còn 25 trận' in context['goal'])
+
+
+def _ca16_thu_tu():
+    from khuon import nguon as ng
+    expect={
+        'squad':(ng.FM,ng.SNAP,ng.JLEAGUE,ng.TRANSFER),
+        'pred':(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE),
+        'xi':(ng.FM,ng.ESPN,ng.JLEAGUE), 'ref':(ng.FM,ng.JLEAGUE),
+        'ref_cards':(ng.FM,ng.PITCHLAB), 'table':(ng.FM,ng.ESPN,ng.SPORTSMOLE),
+        'xg':(ng.FM,), 'price':(ng.PIN,ng.ARC),
+    }
+    for field,chain in expect.items():
+        attempts=[]
+        def try_source(name):
+            attempts.append(name)
+            return name if name==chain[-1] else None
+        readers={name:lambda name=name:try_source(name) for name in chain}
+        source,trace=ng.resolve(field,readers,market='hc')
+        if ng.chain(field,'hc')!=chain or attempts!=list(chain) or source!=chain[-1] or trace['da_thu']!=attempts:
+            return False
+    return (ng.chain('price','cor')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
+            and ng.chain('pred',league='LL')==(ng.FM,ng.SNAP,ng.SPORTSMOLE)
+            and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB))
+
+
+def _ca16_pinnacle():
+    from contextlib import redirect_stdout
+    import io
+    import json
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    from khuon.pinnacle_web import B, lay_gia
+
+    sample=json.loads((Path(__file__).parent/'mau_nguon'/'pinnacle_arcadia.json').read_text(encoding='utf-8'))
+    def get(url):
+        if url.startswith(B+'/leagues/1980/'):
+            endpoint=url.removeprefix(B+'/leagues/1980/')
+            return 200,json.dumps(sample[endpoint]).encode()
+        return (401,None) if 'the-odds-api.com' in url else (200,None)
+    with TemporaryDirectory() as folder, patch('khuon.pinnacle_web.get',get), redirect_stdout(io.StringIO()):
+        path=Path(folder)/'pinnacle.json'
+        status=lay_gia('PL',path)
+        event,=json.loads(path.read_text(encoding='utf-8'))
+    spreads,totals=[market['outcomes'] for market in event['bookmakers'][0]['markets']]
+    return (status['Odds API']==401 and event['commence_time']=='2026-12-06T16:30:00Z'
+            and [(x['name'],x['point'],x['price']) for x in spreads]
+                ==[('Tottenham Hotspur',0.5,1.943),('Arsenal',-0.5,1.962)]
+            and [(x['name'],x['point'],x['price']) for x in totals]==[('Over',2.5,1.909),('Under',2.5,1.98)])
+
+
+CASES += [
+    ('7','16.1 – J.League: đúng giải, đội, ngày áp án và giờ công bố',_ca16_an),
+    ('7','16.2 – Transfermarkt JAP1: án hiện tại, nguy cơ vòng sau và độ phủ',_ca16_transfermarkt),
+    ('27','16.3 – J.League: 11 starter mỗi đội, đúng trận, bỏ XI thiếu người',_ca16_xi),
+    ('4','16.4 – J.League: trọng tài đúng trận và giờ đá',_ca16_ref),
+    ('4','16.5 – PitchLabStats: khớp trọng tài, mẫu thẻ cùng mùa trước trận',_ca16_pitch),
+    ('23','16.6 – Sports Mole: preview đúng trận, hai XI, khoảng cách BXH và số trận còn',_ca16_sports_mole),
+    ('0','16.7 – Chuỗi nguồn mới: ưu tiên, dấu vết và nhóm giá thị trường',_ca16_thu_tu),
+    ('6','16.8 – Pinnacle công khai: đúng trận và giá FT từ Arcadia khi Odds API 401',_ca16_pinnacle),
 ]
 
 

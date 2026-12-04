@@ -1,0 +1,59 @@
+{
+  "matchups": [
+    {
+      "id": 1641364775,
+      "type": "matchup",
+      "parentId": null,
+      "isLive": false,
+      "startTime": "2026-12-06T16:30:00Z",
+      "participants": [
+        {
+          "alignment": "home",
+          "name": "Tottenham Hotspur"
+        },
+        {
+          "alignment": "away",
+          "name": "Arsenal"
+        }
+      ]
+    }
+  ],
+  "markets/straight": [
+    {
+      "matchupId": 1641364775,
+      "period": 0,
+      "isAlternate": false,
+      "type": "spread",
+      "prices": [
+        {
+          "designation": "home",
+          "points": 0.5,
+          "price": -106
+        },
+        {
+          "designation": "away",
+          "points": -0.5,
+          "price": -104
+        }
+      ]
+    },
+    {
+      "matchupId": 1641364775,
+      "period": 0,
+      "isAlternate": false,
+      "type": "total",
+      "prices": [
+        {
+          "designation": "over",
+          "points": 2.5,
+          "price": -110
+        },
+        {
+          "designation": "under",
+          "points": 2.5,
+          "price": -102
+        }
+      ]
+    }
+  ]
+}
