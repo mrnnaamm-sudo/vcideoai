@@ -213,7 +213,7 @@ def _grade(b):
     # mục 27: đội hình giả định (tối đa ±1 bậc, ủng hộ không nâng)
     LH,LA=b.get('lineup') or (None,None)
     if (LH or LA) and mk!='card':
-        lo=lambda L,p:bool(L and L[p][0]<=0.90 and not L[p][1])
+        lo=lambda L,p:bool(L and L[p][0]<=(0.95 if L.get('than_trong') else 0.90) and not L[p][1])   # 27(f): lệch trụ cột → 0,95
         warn=[nm for L,nm in ((LH,b['hn']),(LA,b['an'])) if L and (L['att'][1] or L['def'][1])]
         con=[];sup=[]
         if mk in('hc','chc'):
@@ -240,6 +240,8 @@ def _grade(b):
                          if isinstance(official,(list,tuple)) else bool(official and con))
         if official_contra:
             b['no_pri']='đội hình chính thức phản bác (mục 27f)'
+        elif con and any(L and L.get('than_trong') for L in (LH,LA)):
+            b['no_pri']='XI chính thức lệch trụ cột và đội hình phản bác (mục 27f)'
         if con and t in('A','B','C+'):
             t=DOWN[t]; step('27','đội hình PHẢN BÁC: '+', '.join(con)+' (≤ 0,90)',t)
             notes.append('Mục 27: đội hình giả định phản bác ('+', '.join(con)+' ≤ 0,90 so với mẫu) → hạ 1 bậc')

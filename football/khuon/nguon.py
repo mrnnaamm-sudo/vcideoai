@@ -99,6 +99,11 @@ def resolve(field, readers, *, market=None, pending=False, league=None):
 
 
 def text(trace):
+    """Chữ ghi Sheet (mục 32): chỉ trạng thái; danh sách nguồn đã thử nằm trong hồ sơ nguon_muc."""
+    return trace['trang_thai']
+
+
+def text_day_du(trace):
     return f"{trace['trang_thai']} (đã thử: {', '.join(trace['da_thu'])})"
 
 

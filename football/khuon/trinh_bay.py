@@ -5,6 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gen3 import line_text,f2,pc,sg,lg
 from corner_style import verdict_flags
 from rules import h2h as H2H
+from khuon import gon as GON
 NM={'hc':'Chấp bàn FT','tot':'Tài/Xỉu bàn FT','cor':'Góc FT','h1':'Góc H1','card':'Thẻ FT (vàng + 2×đỏ)','chc':'Chấp góc FT'}
 def chk(steps,status=None):
     def result(m,k,d):
@@ -65,32 +66,31 @@ def truoc_tran(b):
     sched=b.get('sched') or (None,None)
     het=(b.get('tinh_chat') or {}).get('het_dong_luc_doi') or []
     luc_luong=[]; lich=[]
-    for nm,ll,S in zip((b['hn'],b['an']),teams,sched):
-        luc_luong.append(f"{nm}: "+(ll['txt'] if ll else 'thiếu dữ liệu – chưa nhận được tin từ nguồn'))
+    raws=b.get('xi_chi_tiet') or (None,None)
+    for nm,ll,S,raw in zip((b['hn'],b['an']),teams,sched,raws):
+        luc_luong.append(GON.luc_luong(nm,ll,raw))
         S=S or {}
         rest=S.get('rest')
-        nghi=f"nghỉ {rest:.1f} ngày sau {S['prev']}" if rest is not None else 'thiếu dữ liệu – chưa xác định trận trước'
+        nghi=f"nghỉ {lg(round(rest,1))} ngày" if rest is not None else 'thiếu dữ liệu – chưa xác định trận trước'
         nxt=S.get('next') or 'thiếu dữ liệu – nguồn chưa ghi trận kế tiếp đủ điều kiện'
         bxh=S.get('rank') or 'thiếu dữ liệu – nguồn chưa có BXH'
         a=('mệt' if S['tired'] else 'không cờ mệt') if rest is not None else 'chưa đánh giá mệt'
         b_=('nguy cơ xoay tua' if S['rot'] else 'không cờ xoay tua') if S.get('next') else 'chưa đánh giá xoay tua'
         goal=S.get('goal') or 'thiếu dữ liệu – chưa có mục tiêu được xác nhận'
-        if S.get('goal_source'):
-            goal+=f" (nguồn {S['goal_source']})"
         if S.get('goal') and not (S.get('goal_confirmed',True) or S.get('goal_basis')=='BXH'):
             goal+='; thiếu dữ liệu – '+S['goal_reason']
         c='hết động lực đã xác nhận' if nm in het else 'chưa có căn cứ gắn cờ hết động lực'
-        lich.append(f"{nm}: {nghi}, kế tiếp {nxt}, BXH {bxh}, mục tiêu {goal}, (a) {a}, (b) {b_}, (c) {c}")
+        lich.append(GON.lich(f"{nm}: {nghi}, kế tiếp {nxt}, BXH {bxh}, mục tiêu {goal}, (a) {a}, (b) {b_}, (c) {c}"))
     return 'Mục 7: '+' | '.join(luc_luong)+'\nMục 23: '+' | '.join(lich)
 def av_of(b):
-    s=b['s']; src='giá người dùng' if b['mk'] in('cor','h1','card','chc') else 'Pinnacle'
-    t=f"Gộp {pc(s['ps'])} (mẫu) / mô hình {pc(s['pm'] if not s['odds'] else (s['evm']+1)/s['odds'])}"+(f" so với hòa vốn {pc(1/s['odds'])}; thị trường ({src}, bỏ biên) {pc(s['pf'])}" if s['odds'] and s['pf'] else '')+'.'
+    s=b['s']
+    t=f"Gộp {pc(s['ps'])} (mẫu) / mô hình {pc(s['pm'] if not s['odds'] else (s['evm']+1)/s['odds'])}"+(f" so với hòa vốn {pc(1/s['odds'])}; thị trường (bỏ biên) {pc(s['pf'])}" if s['odds'] and s['pf'] else '')+'.'
     if b['mk'] in ('hc','tot') and b.get('xg'):
         parts=[]
         for name,xg in zip((b['hn'],b['an']),b['xg']):
             parts.append(f"{name} {xg['n']}/10, xG ghi/lọt {f2(xg['xgf'])}/{f2(xg['xga'])} – "+
                          ('trộn 50%' if xg['n']>=6 else 'dưới 6 trận, chưa trộn') if xg else
-                         f'{name} thiếu dữ liệu – FotMob chưa có xG mẫu')
+                         f'{name} thiếu dữ liệu – chưa có xG mẫu')
         t+=' Mục 22: '+' | '.join(parts)+'.'
     if b['mk']=='hc': t+=f" Elo {round(b['elo'][0])}–{round(b['elo'][1])} (mục 25, chênh {round(b['elo'][0]+65-b['elo'][1]):+d} tính sân nhà)."
     if b['mk']=='card' and b.get('card') and b['card'].get('ref'):
@@ -104,13 +104,12 @@ def av_of(b):
         t+='\n'+truoc_tran(b)
     return t
 def bk_text(b,raw):
-    """Mục 27(d): cột BK – đội hình giả định / chính thức."""
+    """Mục 27(d) + 32: cột BK gọn – sơ đồ, chỉ số, độ khớp XI; không liệt kê cả 11 người."""
     out=[]
     ll=b.get('luc_luong') or (None,None)
     for r,nm,personnel in zip(raw,(b['hn'],b['an']),ll):
         if not r:
             out.append(f"{nm}: chưa đủ dữ liệu – "+b.get('ly_do_doi_hinh','chưa có hồ sơ 10 trận mẫu hoặc tình trạng lực lượng'))
-            if personnel: out[-1]+=' • '+personnel['txt']
             continue
         ch=r.get('fm_pred_type')=='standard' and not r.get('unconfirmed')
         def idx(part):
@@ -119,25 +118,21 @@ def bk_text(b,raw):
             rel=x['rel'] if v is None else (v if ch else (x['rel']+v)/2)
             label='YẾU HƠN mẫu' if rel<=0.90 else 'MẠNH HƠN mẫu' if rel>=1.10 else 'tương đương mẫu'
             return f"{lg(round(rel,2))} ({label})"
-        mode='đội hình CHÍNH THỨC' if ch else ('giả định + XI dự kiến đã đối chiếu' if r.get('agree') is not None else 'đội hình giả định')
-        xi=(r.get('xi_nguon_names') or r['fm_names']) if ch else r['mine']
-        out.append(f"{nm}: {mode} – {', '.join(xi or r['mine'])} • tấn công {idx('att')} • phòng ngự {idx('def')} • tổng {idx('all')}"
-                   +(f" • trùng {r['agree']}/11" if r.get('agree') is not None and not ch else ''))
-        if r.get('xi_source'):
-            out[-1]+=' • nguồn XI: '+r['xi_source']
+        so_do=(personnel or {}).get('so_do') or '-'.join(str(r['shape'][g]) for g in ('DEF','MID','FWD'))
+        mode='XI chính thức' if ch else ('mô phỏng + XI dự kiến' if r.get('agree') is not None else 'mô phỏng')
+        out.append(f"{nm} {so_do} ({mode}): tấn công {idx('att')} • phòng ngự {idx('def')} • tổng {idx('all')}"
+                   +(f" • khớp XI dự kiến {r['agree']}/11" if r.get('agree') is not None and not ch else ''))
         if ch:
             out[-1]+=' • '+doi_chieu_xi(r)
+        else:
+            db=GON.du_bi(r,personnel)
+            if db: out[-1]+=' • trụ cột có thể dự bị: '+', '.join(db[:GON.TRU_COT_TOI_DA])
         if r.get('unconfirmed'):
-            reason='XI FotMob chính thức có cầu thủ ngoài mẫu' if r.get('official_unknown') else 'chưa có XI FotMob dự kiến/chính thức đủ để đối chiếu'
+            reason='XI chính thức có cầu thủ ngoài mẫu' if r.get('official_unknown') else 'chưa có XI dự kiến/chính thức đủ để đối chiếu'
             out[-1]+=f" • thiếu dữ liệu – {reason} (chỉ số sơ bộ)"
-        if personnel:
-            out[-1]+=' • '+personnel['txt'].split(' • đội hình',1)[0]
-    return 'ĐỘI HÌNH (mục 27, tiêu chí phụ) • '+' | '.join(out)
+    return 'ĐỘI HÌNH (mục 27) • '+' | '.join(out)
 def doi_chieu_xi(r):
-    vao=[p for p in r['fm_names'] if p not in r['mine']]
-    ra=[p for p in r['mine'] if p not in r['fm_names']]
-    same=len(set(r['fm_names'])&set(r['mine']))
-    return f"XI chính thức trùng {same}/11, vào {', '.join(vao) or '–'}, ra {', '.join(ra) or '–'}"
+    return GON.doi_chieu_xi(r)
 
 
 def payload(MATCH,ser,src_txt):
@@ -185,7 +180,7 @@ def payload(MATCH,ser,src_txt):
             mau=sorted({q.get('lg') for q in b['H']+b['A'] if q.get('lg')})
             nguon=' • '.join(filter(None,(src_txt,b.get('price_src'),b.get('nguon_tran'),b.get('h2h_nguon'),b.get('nguon_ft'),b.get('nguon_h1'))))
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],
-                asy=[c if s['odds'] else '',s['odds'] or '',vn_num(au_of(b)),vn_num(av_of(b)),t,nguon,vn_num(ay)],odl=odl,bl=vn_num(bl),
+                asy=[c if s['odds'] else '',s['odds'] or '',vn_num(au_of(b)),vn_num(av_of(b)),t,GON.ax(b),vn_num(ay)],odl=odl,bl=vn_num(bl),nguon_chi_tiet=nguon,
                 bk=vn_num(b.get('bk')) if b['mk']=='hc' else None,lab=b['lab'],ser=ser,
                 pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'),identity=b.get('identity'),kiem=b.get('kiem'),nguon_muc=b.get('nguon_muc'))
     return PAY

@@ -65,6 +65,7 @@ CASES=[
  ('27','Đội hình giả định phản bác (tấn công đội mình theo ≤ 0,90) → hạ 1 bậc', lambda: T(bet(lineup=({'att':(0.85,False),'def':(1.0,False)},{'att':(1.0,False),'def':(1.0,False)})))=='B'),
  ('27','Đội hình ủng hộ → chỉ điểm cộng, KHÔNG nâng (B giữ B)', lambda: T(bet(ev=0.06,evm=0.03,lineup=({'att':(1.0,False),'def':(1.0,False)},{'att':(0.8,False),'def':(0.8,False)})))=='B'),
  ('27','Hai nguồn đội hình lệch (⚠) → chưa hạ', lambda: T(bet(lineup=({'att':(0.85,True),'def':(1.0,False)},{'att':(1.0,False),'def':(1.0,False)})))=='A'),
+ ('27','27(f)+32: XI chính thức lệch trụ cột → thận trọng: 0,93 bị hạ (ngưỡng 0,95), không lệch thì 0,93 giữ', lambda: T(bet(lineup=({'att':(0.93,False),'def':(1.0,False),'than_trong':True},{'att':(1.0,False),'def':(1.0,False)})))=='B' and T(bet(lineup=({'att':(0.93,False),'def':(1.0,False)},{'att':(1.0,False),'def':(1.0,False)})))=='A'),
  ('14(8c)','Tin lực lượng ỦNG HỘ kèo chỉ ghi điểm cộng, KHÔNG nâng tier', lambda: T(bet(ev=0.06,evm=0.03,news=[dict(how='note',muc='7',why='tin ủng hộ')]))=='B'),
  ('7','Tin lực lượng phản bác (hạ) → hạ 1 bậc', lambda: T(bet(news=[dict(how='down',muc='7',why='vắng trụ cột')]))=='B'),
  ('14(1)','Giá Pinnacle đi ngược cửa chọn trước giờ đá → hạ thẳng C', lambda: T(bet(move=dict(back=True,txt='mốc dịch ngược ¼')))=='C'),
@@ -430,7 +431,7 @@ CASES += [
  ('26','C26.1: nhóm không có EV chốt ghi thiếu, không gộp lẫn mẫu số',
     lambda: grp([{'rr':.5,'res':'Thắng nửa','pe':None,'ev':None}])['z'] is None),
  ('27','C27.3: đối chiếu XI vào/ra so lượt trước, tính lại số trùng',
-    lambda: 'trùng 1/11, vào Á, ra C' in __import__('khuon.trinh_bay',fromlist=['doi_chieu_xi'])
+    lambda: 'khớp mô phỏng 1/11 (9%), vào Á, ra C' in __import__('khuon.trinh_bay',fromlist=['doi_chieu_xi'])
        .doi_chieu_xi({'mine':['A','C'],'fm_names':['A','Á'],'agree':0})),
 ]
 
@@ -925,7 +926,7 @@ def _ca14_gate():
     corrupt=_readback()
     corrupt.update(mk='hc',t='B',nguon_muc=data,pri=1)
     return (b['t']=='C' and not b.get('pri') and not b.get('top')
-            and 'Thiếu nguồn (đã thử: FotMob trang công khai, ESPN)' in shown
+            and 'H2H Thiếu nguồn' in shown and 'đã thử' not in shown
             and not NG.loi_keo(b,shown)
             and any('thiếu nguồn bắt buộc' in e for e in loi_keo({200:corrupt})))
 
@@ -962,7 +963,7 @@ def _ca14_cham():
     o=ket_qua_keo(dict(mk='h1',t='A',pri=1,top='TOP',odds=2,chot=True),
                   {'nguon_cham':{'score_h1':NG.report(NG.chain('score_h1'))}})
     return (o['t']=='C' and o['pri'] is None and o['top'] is None and o['rr'] is None
-            and 'Thiếu nguồn (đã thử:' in o['az'])
+            and 'Thiếu nguồn' in o['az'] and 'đã thử' not in o['az'])
 
 
 CASES += [
@@ -1422,7 +1423,28 @@ def _ca06_mat_gia():
     loi=loi_mat_gia(before,xoa)
     return len(loi)==2 and all('C06.4' in e for e in loi) and not loi_mat_gia(before,giu)
 
+
+def _ca32_tinh_gon():
+    from khuon import gon as G
+    from rules.noi_dung import GON_loi
+    raw=dict(best=['A','B','C'],key=['A','D'],fm_names=['A','X','C','E','F','G','H','I','J','K','L'],
+             mine=['A','B','C','E','F','G','H','I','J','K','L'],fm_pred_type='standard',shape={'DEF':4,'MID':3,'FWD':3})
+    ll=dict(players={'out':[dict(name='D',evidence=[dict(reason='injury')]),dict(name='Z',evidence=[dict(reason='injury')])],
+                     'unknown':[],'in':[]},xi=dict(kind='predicted',players=['A','C']),so_do='4-3-3',nhom_thieu=[])
+    t=G.luc_luong('Đội',ll,raw)
+    xi=G.doi_chieu_xi(raw)
+    sach=dict(mk='tot',asy=['','','Mẫu','Gộp 60%','B','Giá lúc 18:30 04/12','kết luận'],bk='',bl='',nguon_chi_tiet='Pinnacle 2026-12-04T11:30Z')
+    ban=dict(sach,asy=['','','Mẫu','x'*451,'B','FotMob: https://www.fotmob.com/match/1','kết luận'])
+    loi=GON_loi(ban)
+    return (t.startswith('Đội: chấn thương: D (+1 ít ra sân)') and 'đội hình dự kiến 4-3-3, trụ cột có thể dự bị: B' in t
+            and 'khớp mô phỏng 10/11 (91%)' in xi and '⚠ lệch trụ cột: B dự bị' in xi and G.key_lech(raw)==['B dự bị']
+            and not GON_loi(sach) and any('C32.1 AX' in e for e in loi) and any('C32.2 AV' in e for e in loi)
+            and G.ax(dict(mk='hc',s={'odds':1.9},price_src='Pinnacle 2026-12-04T11:30:32Z'))=='Giá lúc 18:30 04/12'
+            and G.ax(dict(mk='cor',s={'odds':1.9}))=='Giá người dùng gửi' and G.ax(dict(mk='cor',s={'odds':None}))=='Chờ giá'
+            and '(kém đầu 2đ' in G.lich('mục tiêu x (suy từ BXH: kém đầu bảng 2 điểm, còn 3 trận theo lịch mùa)'))
+
 CASES+=[
+    ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
 ]

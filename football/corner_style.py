@@ -135,8 +135,8 @@ def summary(hn,an,PH,PA,m):
     def pct(v): return f(v*100,0)+'%' if v is not None else 'thiếu'
     def one(nm,P):
         return (f'{nm}: {style_label(P)} (cầm bóng {f(P["poss"],0)}%, cánh {pct(P["wide"])}/trung lộ {pct(P["center"])}, '
-                f'tạt/cho tạt {f(P["xf"])}/{f(P["xa"])}, chạm vòng cấm {f(P["tbf"],0)}/{f(P["tba"],0)}, đánh đầu {f(P["head"])} cú, sút bị chặn {f(P["blf"])}, góc FT {f(P["cf"])}–{f(P["ca"])}, H1 {f(P["c1f"])}–{f(P["c1a"])}, '
-                f'góc/tạt {f(P["c_per_cross"],2)}/{f(P["ca_per_cross"],2)}, góc/chạm {f(P["c_per_box"],2)}/{f(P["ca_per_box"],2)}, cùng sân {P.get("n_same",0)}/{P["n"]} trận)')
+                f'tạt/cho tạt {f(P["xf"])}/{f(P["xa"])}, góc FT {f(P["cf"])}–{f(P["ca"])}, H1 {f(P["c1f"])}–{f(P["c1a"])}, '
+                f'cùng sân {P.get("n_same",0)}/{P["n"]} trận)')   # mục 32: chỉ số chính, bỏ chỉ số phụ
     s=one(hn,PH)+' | '+one(an,PA)
     if m is None:
         return s+' | thiếu dữ liệu – không đủ hai phía để ước tính góc theo lối đá'
