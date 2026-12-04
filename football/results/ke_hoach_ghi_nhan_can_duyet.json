@@ -1,0 +1,241 @@
+{
+  "tab": "J1 League",
+  "ghi_chu": "Cần Nam duyệt. Các giá trị bắt đầu bằng = là công thức. Hoàn tất qua luồng 03.",
+  "changes": [
+    {
+      "cell": "A2",
+      "value": "=IF(ISNUMBER($B$1);\"Giờ Việt Nam • Mẫu 10 trận gần nhất (VĐQG + cúp châu lục) • 5 thị trường/trận • Odds trống = chờ giá • Thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2\";\"Đang xem: \"&TEXT(IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1));\"dd/mm/yyyy\")&\" • Chọn ngày tại B1 để đổi kèo và phân tích • Giờ Việt Nam\")"
+    },
+    {
+      "cell": "A3",
+      "value": "=IF(ISNUMBER($B$1);\"Tier theo mục 8 • A/B: đủ điều kiện xét Ưu tiên/TOP • C+: mô phỏng ½R • C: không vào\";IF(IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1))=46348;\"NHẬN ĐỊNH & TIER: đánh giá trước → 2 kèo/trận bên dưới • n/N = tỷ lệ lịch sử • B: ưu tiên vừa; C: tham khảo.\";\"B: ưu tiên tương đối • C: tham khảo • Odds lưu đệm, cần kiểm tra lại. Không có xác suất thắng đã hiệu chuẩn.\"))"
+    },
+    {
+      "cell": "I3",
+      "value": "=IF(ISNUMBER($B$1);\"Chốt giá và đội hình 20 phút trước giờ đá\";IF(IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1))=46348;\"Nhận định và lựa chọn chỉ ghi một lần ở mục bên dưới.\";\"T–H–B = thắng–hòa–thua trận\"))"
+    },
+    {
+      "cell": "L1",
+      "value": "PHONG ĐỘ 10 TRẬN GẦN NHẤT (VĐQG + cúp châu lục) • TB VÀ THÀNH TÍCH ĐÚNG SÂN CUỐI MỖI ĐỘI"
+    },
+    {
+      "cell": "L3",
+      "value": "FotMob nguồn chính, dùng trang công khai khi API trả 401/lỗi • Tin lực lượng bổ sung có ghi nguồn • Odds bàn: Pinnacle • Chốt 20 phút trước giờ đá"
+    },
+    {
+      "cell": "A5",
+      "value": "=IF(ISNUMBER($B$1);LET(ngay;$B$1;VSTACK(HSTACK(\"DANH SÁCH KÈO • GIỜ VIỆT NAM\";\"\";\"\";\"\";\"\";\"\";\"\";\"\");HSTACK(\"Trận\";\"Thị trường\";\"Mốc\";\"Cửa 1\";\"Odds 1\";\"Cửa 2\";\"Odds 2\";\"Ghi chú\");FILTER(HSTACK($BD$150:$BD$399;$BE$150:$BE$399;IF($BF$150:$BF$399=\"\";\"\";$BF$150:$BF$399);$BG$150:$BG$399;IF($BH$150:$BH$399=\"\";\"\";$BH$150:$BH$399);$BI$150:$BI$399;IF($BJ$150:$BJ$399=\"\";\"\";$BJ$150:$BJ$399);IF($BB$150:$BB$399<>\"\";\"\";\"\"));$BB$150:$BB$399=ngay);MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"NHẬN ĐỊNH & TIER\";\"\";\"\";\"\";\"\";\"\";\"\";\"\");HSTACK(\"Tier theo mục 8 • C+: ½R mô phỏng • J1 dùng chấp góc FT ở dòng thứ 5\";\"\";\"\";\"\";\"\";\"\";\"\";\"\");HSTACK(\"Trận\";\"Cửa / hướng\";\"Odds\";\"Tier\";\"Nguồn\";\"Mẫu 10 trận\";\"TOP khung giờ\";\"Ưu tiên\");FILTER(HSTACK($AR$150:$AR$399;$AS$150:$AS$399;IF($AT$150:$AT$399=\"\";\"\";$AT$150:$AT$399);IF($AW$150:$AW$399=\"\";\"\";$AW$150:$AW$399);$AX$150:$AX$399;$AU$150:$AU$399;MAP($AY$150:$AY$399;LAMBDA(x;IFERROR(REGEXEXTRACT(x;\"(?i)★ TOP [12] KHUNG [0-9:]+\");\"\")));MAP($AY$150:$AY$399;LAMBDA(x;IFERROR(REGEXEXTRACT(x;\"Ưu tiên [12]\");\"\"))));$AQ$150:$AQ$399=ngay);MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2)\";\"\";\"\";\"\";\"\";\"\";\"\";\"\");HSTACK(\"Khung\";\"TOP\";\"Trận\";\"Cửa / hướng\";\"Odds\";\"Tier\";\"Kết quả\";\"Thực tế\");IFNA(SORT(FILTER(HSTACK(IF(ISNUMBER($BC$150:$BC$399);TEXT($BC$150:$BC$399;\"hh:mm\");$BC$150:$BC$399);MAP($AY$150:$AY$399;LAMBDA(x;IFERROR(REGEXEXTRACT(x;\"(?i)TOP [12]\");\"\")));$AR$150:$AR$399;$AS$150:$AS$399;IF($AT$150:$AT$399=\"\";\"\";$AT$150:$AT$399);$AW$150:$AW$399;IF($BA$150:$BA$399<>\"\";$BA$150:$BA$399;IF($AT$150:$AT$399=\"\";\"Chờ giá\";\"Chưa đá\"));IF($AZ$150:$AZ$399=\"\";\"\";$AZ$150:$AZ$399));$AQ$150:$AQ$399=ngay;REGEXMATCH($AY$150:$AY$399;\"(?i)★ TOP [12]\"));1;TRUE;2;TRUE);HSTACK(\"Chưa có kèo TOP cho ngày này\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"));MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN\";\"\";\"\";\"\";\"\";\"\";\"\";\"\");HSTACK(\"Trận\";\"Cửa / hướng\";\"Odds\";\"Tier\";\"Kết quả\";\"TOP khung giờ\";\"Thực tế\";\"Ưu tiên\");IFNA(FILTER(HSTACK($AR$150:$AR$399;$AS$150:$AS$399;IF($AT$150:$AT$399=\"\";\"\";$AT$150:$AT$399);IF($AW$150:$AW$399=\"\";\"\";$AW$150:$AW$399);IF($BA$150:$BA$399<>\"\";$BA$150:$BA$399;IF($AT$150:$AT$399=\"\";\"Chờ giá\";\"Chưa đá\"));MAP($AY$150:$AY$399;LAMBDA(x;IFERROR(REGEXEXTRACT(x;\"(?i)★ TOP [12] KHUNG [0-9:]+\");\"\")));IF($AZ$150:$AZ$399=\"\";\"\";$AZ$150:$AZ$399);MAP($AY$150:$AY$399;LAMBDA(x;IFERROR(REGEXEXTRACT(x;\"Ưu tiên [12]\");\"\"))));$AQ$150:$AQ$399=ngay;REGEXMATCH($AY$150:$AY$399;\"^Ưu tiên [12]\"));HSTACK(\"Không có kèo Ưu tiên\";MAKEARRAY(1;7;LAMBDA(r;c;\"\"))));MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"KẾT QUẢ CÁC TRẬN • RR\";\"\";\"\";\"\";\"\";\"\";\"\";\"\");ARRAYFORMULA(LET(dd;$AQ$150:$AQ$399=ngay;tran;$AR$150:$AR$399;keo;$AS$150:$AS$399;kq;$BA$150:$BA$399;tt;$AZ$150:$AZ$399;gc;$AY$150:$AY$399;od;IFERROR(1*$AT$150:$AT$399;0);uu;REGEXMATCH(gc;\"^Ưu tiên [12]\");tp;REGEXMATCH(gc;\"★ TOP\");pl;IF(REGEXMATCH(kq;\"^Thắng nửa\");(od-1)/2;IF(REGEXMATCH(kq;\"^Thắng\");od-1;IF(REGEXMATCH(kq;\"^Thua nửa\");-0,5;IF(REGEXMATCH(kq;\"^Thua\");-1;0))));chot;REGEXMATCH(kq;\"^(Thắng|Thua|Hoàn)\");ds;UNIQUE(FILTER(tran;dd));rr;LAMBDA(s;c;IF(c=0;\"Chưa chốt\";TEXT(s;\"+0.00;-0.00;0.00\")&\" R\"));kuu;LAMBDA(x;so;IFERROR(INDEX(FILTER(keo&\" → \"&IF(kq=\"\";\"chưa có\";kq);tran=x;dd;REGEXMATCH(gc;\"^Ưu tiên \"&so));1);\"\"));ff;LAMBDA(lbl;m;LET(w;SUM(m*dd*(od>1)*REGEXMATCH(kq;\"^Thắng\"));l;SUM(m*dd*(od>1)*REGEXMATCH(kq;\"^Thua\"));h;SUM(m*dd*(od>1)*REGEXMATCH(kq;\"^Hoàn\"));p;SUM(m*dd*(od>1)*REGEXMATCH(kq;\"^Chờ\"));n;w+l+h;s;SUM(m*dd*(od>1)*pl);HSTACK(lbl;w;l;h;p;n;rr(s;n);IF(n=0;\"\";TEXT(s/n;\"0.0%\")))));VSTACK(HSTACK(\"Trận\";\"Tỷ số (H1 | FT)\";\"Ưu tiên 1 → KQ\";\"Ưu tiên 2 → KQ\";\"RR 2 kèo ưu tiên\";\"Góc FT\";\"Thẻ FT\";\"TOP khung giờ → KQ\");HSTACK(ds;MAP(ds;LAMBDA(x;IFERROR(REGEXEXTRACT(XLOOKUP(x;tran;tt;\"\");\"H1 [0-9]+–[0-9]+ \\| FT [0-9]+–[0-9]+\");\"Chưa đá\")));MAP(ds;LAMBDA(x;kuu(x;\"1\")));MAP(ds;LAMBDA(x;kuu(x;\"2\")));MAP(ds;LAMBDA(x;IFERROR(rr(SUM(FILTER(pl;tran=x;dd;uu));SUM(FILTER(chot*1;tran=x;dd;uu)));\"Không vào\")));MAP(ds;LAMBDA(x;IFERROR(REGEXEXTRACT(TEXTJOIN(\"|\";TRUE;FILTER(tt;tran=x;dd));\"Góc FT ([0-9]+–[0-9]+ = [0-9]+)\");IF(TEXTJOIN(\"\";TRUE;FILTER(tt;tran=x;dd))=\"\";\"\";\"Chờ số liệu\"))));MAP(ds;LAMBDA(x;IFERROR(REGEXEXTRACT(TEXTJOIN(\"|\";TRUE;FILTER(tt;tran=x;dd));\"Vàng [0-9]+–[0-9]+[^|]*\");IF(TEXTJOIN(\"\";TRUE;FILTER(tt;tran=x;dd))=\"\";\"\";\"Chờ số liệu\"))));MAP(ds;LAMBDA(x;IFERROR(TEXTJOIN(\" • \";TRUE;FILTER(\"★ \"&IFERROR(REGEXEXTRACT(gc;\"(?i)TOP [12] KHUNG [0-9:]+\");\"\")&\" → \"&IF(kq=\"\";\"chưa có\";kq);tran=x;dd;tp));\"\"))));HSTACK(\"BẢNG RR THEO NHÓM\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Nhóm (1R/kèo)\";\"Thắng\";\"Thua\";\"Hoàn\";\"Chờ số liệu\";\"Đã chốt\";\"Tổng RR\";\"ROI\");ff(\"★ TOP khung giờ (trừ thẻ)\";tp*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"2 kèo ưu tiên/trận (trừ thẻ)\";uu*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"Tier A (trừ thẻ)\";($AW$150:$AW$399=\"A\")*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"Tier B (trừ thẻ)\";($AW$150:$AW$399=\"B\")*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"Tier C+ (trừ thẻ)\";($AW$150:$AW$399=\"C+\")*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"Tier C (trừ thẻ)\";($AW$150:$AW$399=\"C\")*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"Toàn bộ kèo có odds (trừ thẻ)\";(od>1)*NOT(REGEXMATCH(keo;\"(?i)thẻ\")));ff(\"KÈO THẺ • RR RIÊNG (mục 29)\";(od>1)*REGEXMATCH(keo;\"(?i)thẻ\")))))));IF(IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1))=46348;IFNA(VSTACK(FILTER(IF($BD$5:$BK$200=\"\";\"\";$BD$5:$BK$200);$BB$5:$BB$200=46348;REGEXMATCH($BD$5:$BD$200;\"FC Augsburg|Werder Bremen\"));MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"NHẬN ĐỊNH & TIER\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"n/N là tỷ lệ lịch sử. B: ưu tiên vừa; C: tham khảo. Xem dự đoán và rủi ro ở cột J.\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Cửa đánh giá\";\"Odds chọn\";\"Tier\";\"Mẫu\";\"Đúng sân: đạt / số trận\";\"\";\"Ưu tiên\");FILTER(HSTACK(IF($AR$5:$AT$200=\"\";\"\";$AR$5:$AT$200);$AW$5:$AW$200;$AX$5:$AX$200;$AU$5:$AU$200;MAKEARRAY(196;1;LAMBDA(r;c;\"\"));IF($AW$5:$AW$200=\"\";\"\";IFERROR(REGEXEXTRACT($AY$5:$AY$200;\"^Ưu tiên [12]\");\"Tham khảo\")));$AQ$5:$AQ$200=46348;REGEXMATCH($AR$5:$AR$200;\"FC Augsburg|Werder Bremen\"));MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"2 KÈO KHẢ QUAN / MỖI TRẬN\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Cửa đánh giá\";\"Odds chọn\";\"Tier\";\"Mẫu\";\"Đúng sân: đạt / số trận\";\"\";\"Ưu tiên\");SORT(FILTER(HSTACK(IF($AR$5:$AT$200=\"\";\"\";$AR$5:$AT$200);$AW$5:$AW$200;$AX$5:$AX$200;$AU$5:$AU$200;MAKEARRAY(196;1;LAMBDA(r;c;\"\"));IF($AW$5:$AW$200=\"\";\"\";IFERROR(REGEXEXTRACT($AY$5:$AY$200;\"^Ưu tiên [12]\");\"Tham khảo\")));$AQ$5:$AQ$200=46348;REGEXMATCH($AR$5:$AR$200;\"FC Augsburg|Werder Bremen\");$AT$5:$AT$200>1);1;TRUE;8;TRUE));\"\");IF($B$1=\"\";\"\";IFNA(VSTACK(FILTER(IF($BD$5:$BK$200=\"\";\"\";$BD$5:$BK$200);$BB$5:$BB$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"NHẬN ĐỊNH & TIER\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Mẫu đúng sân VĐQG: T/½T/H/½B/B = thắng/ thắng nửa/ hoàn/ thua nửa/ thua kèo. Không phải xác suất dự báo.\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Kèo\";\"Odds\";\"Tier\";\"Tin cậy\";\"Mẫu lịch sử*\";\"\";\"Ưu tiên / KQ\");FILTER(HSTACK(IF($AR$5:$AT$200=\"\";\"\";$AR$5:$AT$200);$AW$5:$AW$200;$AX$5:$AX$200;$AU$5:$AU$200;IF($AR$5:$AR$200<>\"\";\"\";\"\");IF($BA$5:$BA$200<>\"\";$BA$5:$BA$200;IF($AW$5:$AW$200=\"A\";\"Ưu tiên\";IF($AW$5:$AW$200=\"B\";\"Cân nhắc\";\"Theo dõi\"))));$AQ$5:$AQ$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));IF(COUNTIF($EN$5:$EN$200;IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)))=0;MAKEARRAY(1;8;LAMBDA(r;c;\"\"));VSTACK(MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"RÀ SOÁT GÓC H1 & THẺ VÀNG FT\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Giá bạn cung cấp • Tần suất mẫu không phải xác suất dự báo • Ô thiếu không tính là 0\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Thị trường\";\"Mốc\";\"Tài\";\"Xỉu\";\"Mẫu đúng sân*\";\"Đánh giá\";\"Căn cứ / Giới hạn\");FILTER(IF($EO$5:$EV$200=\"\";\"\";$EO$5:$EV$200);$EN$5:$EN$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)))));MAKEARRAY(1;8;LAMBDA(r;c;\"\"));HSTACK(\"REVIEW KÈO SAU TRẬN\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));LET(ngay;IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1));ma;MAP($BA$5:$BA$200;LAMBDA(x;IFERROR(REGEXEXTRACT(UPPER(TRIM(x));\"^(THẮNG NỬA|THUA NỬA|THẮNG|THUA|HOÀN)\");\"\")));gia;ARRAYFORMULA(IFERROR(1*$AT$5:$AT$200;0));hop;ARRAYFORMULA(($AQ$5:$AQ$200=ngay)*(gia>1)*(ma<>\"\"));lai;ARRAYFORMULA(IF(ma=\"THẮNG\";gia-1;IF(ma=\"THẮNG NỬA\";(gia-1)/2;IF(ma=\"THUA\";-1;IF(ma=\"THUA NỬA\";-0,5;0))))*hop);n;SUM(hop);net;SUM(lai);lo;SUM(ARRAYFORMULA(IF(lai<0;-lai;0)));loi;SUM(ARRAYFORMULA(IF(lai>0;lai;0)));VSTACK(HSTACK(\"TỔNG KẾT REVIEW\";\"Thắng đủ\";\"Thắng nửa\";\"Hoàn\";\"Thua nửa\";\"Thua đủ\";\"Đã chốt\";\"Chờ / chưa chốt\");HSTACK(\"Ngày đang chọn\";SUM(ARRAYFORMULA(hop*(ma=\"THẮNG\")));SUM(ARRAYFORMULA(hop*(ma=\"THẮNG NỬA\")));SUM(ARRAYFORMULA(hop*(ma=\"HOÀN\")));SUM(ARRAYFORMULA(hop*(ma=\"THUA NỬA\")));SUM(ARRAYFORMULA(hop*(ma=\"THUA\")));n;SUM(ARRAYFORMULA(($AQ$5:$AQ$200=ngay)*(gia>1)*(ma=\"\"))));HSTACK(\"TỔNG RR (R) • 1R/kèo\";IF(n=0;\"Chưa có\";TEXT(net;\"+0.00;-0.00;0.00\")&\" R\");\"ROI\";IF(n=0;\"\";TEXT(net/n;\"0.0%\"));\"Lãi/lỗ gộp\";IF(n=0;\"\";TEXT(loi;\"0.00\")&\"R / \"&TEXT(lo;\"0.00\")&\"R\");\"Profit factor\";IF(n=0;\"\";IF(lo=0;\"Chưa có thua\";TEXT(loi/lo;\"0.00\")&\":1\")));HSTACK(\"Quy ước\";\"1R = vốn mỗi kèo\";\"Thắng: odds−1 R\";\"Nửa: chia đôi\";\"Hoàn: 0R\";\"ROI = netR / số đã chốt\";\"PF = tổng lãi / tổng lỗ\";\"Mô phỏng, không phải tiền cược thực tế\")));LET(ngay;IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1));ma;MAP($BA$5:$BA$200;LAMBDA(x;IFERROR(REGEXEXTRACT(UPPER(TRIM(x));\"^(THẮNG NỬA|THUA NỬA|THẮNG|THUA|HOÀN)\");\"\")));gia;ARRAYFORMULA(IFERROR(1*$AT$5:$AT$200;0));hop;ARRAYFORMULA((gia>1)*(gia>1)*(ma<>\"\"));lai;ARRAYFORMULA(IF(ma=\"THẮNG\";gia-1;IF(ma=\"THẮNG NỬA\";(gia-1)/2;IF(ma=\"THUA\";-1;IF(ma=\"THUA NỬA\";-0,5;0))))*hop);n;SUM(hop);net;SUM(lai);lo;SUM(ARRAYFORMULA(IF(lai<0;-lai;0)));loi;SUM(ARRAYFORMULA(IF(lai>0;lai;0)));VSTACK(HSTACK(\"LŨY KẾ TOÀN BỘ KÈO ĐỀ XUẤT\";\"Thắng đủ\";\"Thắng nửa\";\"Hoàn\";\"Thua nửa\";\"Thua đủ\";\"Đã chốt\";\"Chờ / chưa chốt\");HSTACK(\"Toàn bộ ngày đã lưu\";SUM(ARRAYFORMULA(hop*(ma=\"THẮNG\")));SUM(ARRAYFORMULA(hop*(ma=\"THẮNG NỬA\")));SUM(ARRAYFORMULA(hop*(ma=\"HOÀN\")));SUM(ARRAYFORMULA(hop*(ma=\"THUA NỬA\")));SUM(ARRAYFORMULA(hop*(ma=\"THUA\")));n;SUM(ARRAYFORMULA((gia>1)*(gia>1)*(ma=\"\"))));HSTACK(\"TỔNG RR (R) • 1R/kèo\";IF(n=0;\"Chưa có\";TEXT(net;\"+0.00;-0.00;0.00\")&\" R\");\"ROI\";IF(n=0;\"\";TEXT(net/n;\"0.0%\"));\"Lãi/lỗ gộp\";IF(n=0;\"\";TEXT(loi;\"0.00\")&\"R / \"&TEXT(lo;\"0.00\")&\"R\");\"Profit factor\";IF(n=0;\"\";IF(lo=0;\"Chưa có thua\";TEXT(loi/lo;\"0.00\")&\":1\")));HSTACK(\"Quy ước\";\"1R = vốn mỗi kèo\";\"Thắng: odds−1 R\";\"Nửa: chia đôi\";\"Hoàn: 0R\";\"ROI = netR / số đã chốt\";\"PF = tổng lãi / tổng lỗ\";\"Mô phỏng, không phải tiền cược thực tế\")));HSTACK(\"Giữ nguyên dự đoán / Tier / odds • Chỉ hiển thị kèo có odds và kết quả đã lưu\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Kèo đã chọn\";\"Odds\";\"Tier gốc\";\"Thực tế\";\"Đối chiếu\";\"Căn cứ trước trận\";\"Review / Bài học\");IFNA(FILTER(HSTACK($AR$5:$AR$200;$AS$5:$AS$200;$AT$5:$AT$200;$AW$5:$AW$200;$AZ$5:$AZ$200;$BA$5:$BA$200;ARRAYFORMULA(LEFT($AV$5:$AV$200;220));MAP($BA$5:$BA$200;LAMBDA(k;IF(REGEXMATCH(UPPER(k);\"CHỜ\");\"Chưa chốt: còn thiếu dữ liệu hoặc quy tắc; không đưa vào tổng thắng/thua.\";IF(REGEXMATCH(UPPER(k);\"THUA NỬA\");\"Mốc ¼: một nửa vốn thua, một nửa hoàn.\";IF(REGEXMATCH(UPPER(k);\"THẮNG NỬA\");\"Mốc ¼: một nửa vốn thắng, một nửa hoàn.\";IF(REGEXMATCH(UPPER(k);\"THUA\");\"Dự đoán không đạt mốc đã chọn. Giữ Tier cũ; cần rà lại mẫu đúng sân và giá trước lần chọn sau.\";IF(REGEXMATCH(UPPER(k);\"THẮNG\");\"Dự đoán đạt mốc đã chọn. Một kết quả thắng chưa chứng minh lợi thế bền vững.\";IF(REGEXMATCH(UPPER(k);\"HOÀN\");\"Chạm đúng mốc hoàn tiền; không tính là thắng.\"; \"Chưa đủ kết luận.\")))))))));$AQ$5:$AQ$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1));$AT$5:$AT$200<>\"\";$AZ$5:$AZ$200<>\"\");HSTACK(\"Chưa có kèo đủ kết quả để review cho ngày này\";MAKEARRAY(1;7;LAMBDA(r;c;\"\")))));\"\"))))"
+    },
+    {
+      "cell": "L5",
+      "value": "=IF(ISNUMBER($B$1);IFNA(VSTACK(FILTER(VSTACK($BQ$2300:$CS$2519;$BQ$2600:$CS$3099);VSTACK($BP$2300:$BP$2519;$BP$2600:$BP$3099)=$B$1);MAKEARRAY(1;29;LAMBDA(r;c;\"\"));HSTACK(\"TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ\";MAKEARRAY(1;28;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Trọng tài\";\"Nguồn mẫu\";\"Số trận\";\"Vàng TB/trận\";\"TB giải\";\"Thẻ đỏ\";\"Lỗi/trận\";\"Đánh giá\";\"Ghi chú thị trường\";MAKEARRAY(1;19;LAMBDA(r;c;\"\")));FILTER($BQ$2520:$CS$2560;$BP$2520:$BP$2560=$B$1));\"\");IF(IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1))=46348;IFNA(VSTACK(HSTACK(FILTER(IF($BQ$5:$CS$500=\"\";\"\";$BQ$5:$CS$500);$BP$5:$BP$500=46348;REGEXMATCH($BQ$5:$BQ$500;\"FC Augsburg|Mainz 05|Werder Bremen|Hamburger SV\"));MAKEARRAY(ROWS(FILTER($BQ$5:$BQ$500;$BP$5:$BP$500=46348;REGEXMATCH($BQ$5:$BQ$500;\"FC Augsburg|Mainz 05|Werder Bremen|Hamburger SV\")));1;LAMBDA(r;c;\"\")));MAKEARRAY(1;30;LAMBDA(r;c;\"\"));HSTACK(\"ĐỐI ĐẦU GIẢI CHÍNH ĐÃ ĐỐI CHIẾU\";MAKEARRAY(1;29;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Ngày / cặp đội / tỷ số\";\"T–H–B chủ hiện tại\";\"Cùng sân\";\"Nguồn\";MAKEARRAY(1;25;LAMBDA(r;c;\"\")));IFNA(LET(h;FILTER(HSTACK($EX$5:$FA$200;$FE$5:$FE$200);$EW$5:$EW$200=46348;REGEXMATCH($EX$5:$EX$200;\"FC Augsburg|Werder Bremen\");REGEXMATCH($EY$5:$EY$200;\"^[0-9]\"));HSTACK(h;MAKEARRAY(ROWS(h);25;LAMBDA(r;c;\"\"))));MAKEARRAY(1;30;LAMBDA(r;c;\"\")));MAKEARRAY(1;30;LAMBDA(r;c;\"\"));HSTACK(\"TRỌNG TÀI • CHỈ THẺ VÀNG / ĐÚNG GIẢI\";MAKEARRAY(1;29;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Trọng tài chính\";\"Giải / mùa\";\"Số trận\";\"Vàng TB\";\">3,5 vàng\";\">4,5 vàng\";\"Ngày / từng trận\";\"Nguồn\";MAKEARRAY(1;21;LAMBDA(r;c;\"\")));IFNA(LET(t;FILTER(HSTACK(IF($FG$5:$FN$200=\"\";\"\";$FG$5:$FN$200);$FP$5:$FP$200);$FF$5:$FF$200=46348;REGEXMATCH($FG$5:$FG$200;\"FC Augsburg|Werder Bremen\"));HSTACK(t;MAKEARRAY(ROWS(t);21;LAMBDA(r;c;\"\"))));MAKEARRAY(1;30;LAMBDA(r;c;\"\"))));\"\");IF($B$1=\"\";\"\";IFNA(VSTACK(FILTER(IF($BQ$5:$CT$500=\"\";\"\";$BQ$5:$CT$500);$BP$5:$BP$500=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));MAKEARRAY(1;30;LAMBDA(r;c;\"\"));HSTACK(\"SÂN NHÀ / SÂN KHÁCH & PHONG ĐỘ TỪNG GIẢI\";MAKEARRAY(1;29;LAMBDA(r;c;\"\")));HSTACK(\"Chỉ VĐQG + Champions League / Europa League; tách riêng từng giải, số liệu trước trận.\";MAKEARRAY(1;29;LAMBDA(r;c;\"\")));HSTACK(\"Đội\";\"Sân trận này\";\"VĐQG cả mùa\";\"VĐQG đúng sân\";\"C1 / Europa riêng từng giải\";\"C1 / Europa đúng sân\";\"Chất lượng đối thủ\";\"Lối chơi / lịch nghỉ\";\"Nguồn\";\"Giới hạn\";MAKEARRAY(1;20;LAMBDA(r;c;\"\")));FILTER(IF($CW$5:$DZ$200=\"\";\"\";$CW$5:$DZ$200);$CV$5:$CV$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));MAKEARRAY(1;30;LAMBDA(r;c;\"\"));HSTACK(\"ĐỐI ĐẦU • TÁCH GIẢI / SÂN\";MAKEARRAY(1;29;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"H2H giải chính gần nhất\";\"T–H–B đội chủ hiện tại\";\"Cùng sân hiện tại\";\"Góc / thẻ H2H\";\"Độ mới / trọng số\";\"Tác động đánh giá\";\"Nguồn\";MAKEARRAY(1;22;LAMBDA(r;c;\"\")));HSTACK(FILTER(IF($EX$5:$FE$200=\"\";\"\";$EX$5:$FE$200);$EW$5:$EW$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));MAKEARRAY(COUNTIF($EW$5:$EW$200;IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));22;LAMBDA(r;c;\"\")));IF(COUNTIF($FF$5:$FF$200;IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)))=0;MAKEARRAY(1;30;LAMBDA(r;c;\"\"));VSTACK(MAKEARRAY(1;30;LAMBDA(r;c;\"\"));HSTACK(\"TRỌNG TÀI • CHỈ THẺ VÀNG / TÁCH MÙA\";MAKEARRAY(1;29;LAMBDA(r;c;\"\")));HSTACK(\"Trận\";\"Trọng tài chính\";\"Giải / giai đoạn mẫu\";\"Số trận mẫu\";\"Vàng TB / trận\";\"Trên 3,5 vàng\";\"Trên 4,5 vàng\";\"5 lần gần nhất: ngày / vàng\";\"Tác động / giới hạn\";\"Nguồn\";MAKEARRAY(1;20;LAMBDA(r;c;\"\")));HSTACK(FILTER(IF($FG$5:$FP$200=\"\";\"\";$FG$5:$FP$200);$FF$5:$FF$200=IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));MAKEARRAY(COUNTIF($FF$5:$FF$200;IF(ISNUMBER($B$1);$B$1;DATEVALUE($B$1)));20;LAMBDA(r;c;\"\"))))));\"\"))))"
+    }
+  ],
+  "batch_update_requests": [
+    {
+      "addConditionalFormatRule": {
+        "index": 0,
+        "rule": {
+          "ranges": [
+            {
+              "sheetId": 207,
+              "startRowIndex": 4,
+              "endRowIndex": 399,
+              "startColumnIndex": 0,
+              "endColumnIndex": 8
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=REGEXMATCH(TO_TEXT($A5);\"^(★ KÈO ƯU TIÊN MỖI KHUNG GIỜ|KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM)\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 0.0784,
+                "green": 0.1569,
+                "blue": 0.2471
+              },
+              "textFormat": {
+                "foregroundColor": {
+                  "red": 1,
+                  "green": 1,
+                  "blue": 1
+                },
+                "bold": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "addConditionalFormatRule": {
+        "index": 0,
+        "rule": {
+          "ranges": [
+            {
+              "sheetId": 207,
+              "startRowIndex": 4,
+              "endRowIndex": 399,
+              "startColumnIndex": 1,
+              "endColumnIndex": 2
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=REGEXMATCH(TO_TEXT(B5);\"^TOP 1($| )\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 0.7,
+                "green": 0.14,
+                "blue": 0.1
+              },
+              "textFormat": {
+                "foregroundColor": {
+                  "red": 1,
+                  "green": 1,
+                  "blue": 1
+                },
+                "bold": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "addConditionalFormatRule": {
+        "index": 0,
+        "rule": {
+          "ranges": [
+            {
+              "sheetId": 207,
+              "startRowIndex": 4,
+              "endRowIndex": 399,
+              "startColumnIndex": 1,
+              "endColumnIndex": 2
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=REGEXMATCH(TO_TEXT(B5);\"^TOP 2($| )\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 0.99,
+                "green": 0.66,
+                "blue": 0.27
+              },
+              "textFormat": {
+                "foregroundColor": {
+                  "red": 0.0784,
+                  "green": 0.1569,
+                  "blue": 0.2471
+                },
+                "bold": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "addConditionalFormatRule": {
+        "index": 0,
+        "rule": {
+          "ranges": [
+            {
+              "sheetId": 207,
+              "startRowIndex": 4,
+              "endRowIndex": 399,
+              "startColumnIndex": 6,
+              "endColumnIndex": 7
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=REGEXMATCH(TO_TEXT(G5);\"^(★ )?TOP 1($| )\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 0.7,
+                "green": 0.14,
+                "blue": 0.1
+              },
+              "textFormat": {
+                "foregroundColor": {
+                  "red": 1,
+                  "green": 1,
+                  "blue": 1
+                },
+                "bold": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "addConditionalFormatRule": {
+        "index": 0,
+        "rule": {
+          "ranges": [
+            {
+              "sheetId": 207,
+              "startRowIndex": 4,
+              "endRowIndex": 399,
+              "startColumnIndex": 6,
+              "endColumnIndex": 7
+            }
+          ],
+          "booleanRule": {
+            "condition": {
+              "type": "CUSTOM_FORMULA",
+              "values": [
+                {
+                  "userEnteredValue": "=REGEXMATCH(TO_TEXT(G5);\"^(★ )?TOP 2($| )\")"
+                }
+              ]
+            },
+            "format": {
+              "backgroundColor": {
+                "red": 0.99,
+                "green": 0.66,
+                "blue": 0.27
+              },
+              "textFormat": {
+                "foregroundColor": {
+                  "red": 0.0784,
+                  "green": 0.1569,
+                  "blue": 0.2471
+                },
+                "bold": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

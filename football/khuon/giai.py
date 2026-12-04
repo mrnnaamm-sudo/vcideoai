@@ -24,6 +24,7 @@ def ten_mau(tour):
     if 'Conference' in nm or 'Youth' in nm or 'Women' in nm: return None
     if nm.startswith('Champions League'): return 'UEFA Champions League'
     if nm.startswith('Europa League'): return 'UEFA Europa League'
-    if nm.startswith('AFC Champions League'): return 'ACL'
+    if nm.startswith('AFC Champions League Two'): return 'ACL Two'
+    if nm.startswith('AFC Champions League'): return 'ACL Elite'
     return None
-CUP_CHAU_LUC=('UEFA Champions League','UEFA Europa League','ACL')
+CUP_CHAU_LUC=('UEFA Champions League','UEFA Europa League','ACL','ACL Elite','ACL Two')

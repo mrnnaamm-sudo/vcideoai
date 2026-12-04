@@ -1,77 +1,161 @@
-"""KHỐI PHONG ĐỘ 10 TRẬN (cột BP:CS của tab, công thức L5 lọc theo $B$1) – cùng định dạng j1/form.py.
-python3 -B khuon/phong_do.py <mã giải> <YYYY-MM-DD> <tệp ra> [<dòng bắt đầu>]
-Có <dòng bắt đầu> (dòng trống đầu tiên sau khối đã có ở cột BP) → thêm results/ke_hoach_phong_do_<mã>_<dd-mm>.json (vùng BP:CO cần ghi).
-Mỗi đội: 10 dòng trận mẫu (mục 1–2, như bộ máy dùng) + 1 dòng 'TB 10 trận'."""
-import json,sys,os,datetime as dt
+"""Xuất phong độ BP:CO và trọng tài BP:BZ từ cùng hồ sơ dùng chấm kèo."""
+import datetime as dt
+import json
+import os
+import sys
+
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon import nap, fotmob as FM
-from corner_style import stats_of,_num
-def pair(St,k,i,j):
-    v=St.get(k); return (_num(v[i]),_num(v[j])) if v else (None,None)
-def n(x): return '' if x is None else (int(x) if float(x).is_integer() else str(x).replace('.',','))
-def ht_of(c,home):
-    try:
-        ev=c['matchFacts']['events']['events']
-        gl=[e for e in ev if e.get('type')=='Goal' and ((e.get('time') or 0)<=45 or str(e.get('timeStr','')).startswith('45+'))]
-        hh=sum(1 for e in gl if e.get('isHome')); aa=len(gl)-hh; return (hh,aa) if home else (aa,hh)
-    except Exception: return None
-def main(ma,ngay,out,dong=None):
-    d0=dt.date.fromisoformat(ngay); SER=(d0-dt.date(1899,12,30)).days
-    F=[]; M=nap.nap_ngay(ma,ngay)
+from corner_style import stats_of, _num
+
+
+def n(x, decimals=1):
+    if x is None:
+        return ''
+    return int(x) if float(x).is_integer() else f'{x:.{decimals}f}'.replace('.',',')
+
+
+def format_pair(pair):
+    return f'{n(pair[0])}–{n(pair[1])}' if pair is not None else ''
+
+
+def avg(values):
+    observed=[v for v in values if v is not None]
+    return n(sum(observed)/len(observed)) if observed else ''
+
+
+def avg_pair(values):
+    observed=[v for v in values if v is not None]
+    return '–'.join(str(avg(col)) for col in zip(*observed)) if observed else ''
+
+
+def record(q):
+    md=FM.tran(q['mid'])
+    c=md['content']
+    S=stats_of(c)
+    i,j=(0,1) if q['home'] else (1,0)
+    stats={'cầm bóng':'BallPossesion','sút':'total_shots','sút trúng':'ShotsOnTarget',
+           'lỗi':'fouls','cứu thua':'keeper_saves'}
+    out={}
+    sources=list(q['nguon_so_lieu'].values())
+    for label,key in stats.items():
+        p=nap._pair(S.get(key))
+        out[label]=(p[i],p[j]) if p else None
+        if p is None:
+            sources.append(f'{label} thiếu – FotMob không công bố')
+    ht=nap.ty_so_ky(md,45)
+    if ht is None:
+        sources.append('bàn H1 thiếu – FotMob chưa có mốc kết thúc hiệp')
+    out['ht']=(ht[i],ht[j]) if ht else None
+    out['xg']=(q['xgf'],q['xga']) if q.get('xgf') is not None else None
+    if out['xg'] is not None:
+        sources.append('xG ghi–lọt '+format_pair(out['xg']))
+    out['nguon']=f"{q['nguon']} trận {q['mid']} • "+' • '.join(sources)
+    return out
+
+
+def thanh_tich(rows):
+    if not rows:
+        return 'thiếu dữ liệu – mẫu không có trận'
+    w=sum(q['gf']>q['ga'] for q in rows)
+    d=sum(q['gf']==q['ga'] for q in rows)
+    return f"{len(rows)} trận, {w}T-{d}H-{len(rows)-w-d}B, bàn ghi/lọt {sum(q['gf'] for q in rows)}–{sum(q['ga'] for q in rows)}"
+
+
+def phong_do_team(ser,lab,R,H1,is_home):
+    rows=[]; data=[]
+    for q in R:
+        p=record(q)
+        data.append(p)
+        lg=q['lg']+(' • BÙ SỐ LIỆU' if q.get('bu_so_lieu') else '')
+        cft,c1=q['cor'],q['h1']
+        h2=cft-c1 if cft is not None and c1 is not None else None
+        y,r=q['yc'] or (None,None),q['rc'] or (None,None)
+        win='Thắng' if q['gf']>q['ga'] else 'Hòa' if q['gf']==q['ga'] else 'Thua'
+        rows.append([ser,lab,q['date'],q['opp'],'Nhà' if q['home'] else 'Khách',lg,win,
+                     format_pair(p['ht']),f"{q['gf']}–{q['ga']}",n(c1),n(h2),n(cft),n(q['cf']),n(q['ca']),
+                     n(y[0]),n(y[1]),n(sum(y)) if q['yc'] else '',n(r[0]),n(r[1]),n(q['cards']),
+                     n(p['cầm bóng'][0]) if p['cầm bóng'] else '',
+                     *(format_pair(p[k]) for k in ('sút','sút trúng','lỗi','cứu thua')),p['nguon']])
+    def avg_col(col):
+        return avg(float(str(row[col]).replace(',','.')) for row in rows if row[col]!='')
+    base={q['mid'] for q in R}
+    b=[q for q in H1 if q['mid'] not in base]
+    h1_count=sum(q.get('h1') is not None for q in H1)
+    h2_count=sum(row[10]!='' for row in rows)
+    notes=[f'FotMob • Góc H1 {h1_count}/{len(H1)}; H2 {h2_count}/{len(R)}',
+           f"xG {avg_pair(p['xg'] for p in data) or 'thiếu – FotMob không công bố'} ({sum(p['xg'] is not None for p in data)}/{len(R)} trận)"]
+    if len(R)<10:
+        notes.append(f'thiếu mẫu – nguồn chỉ có {len(R)} trận hợp lệ và chưa đủ trận cúp để bù')
+    if b:
+        notes.append('Mẫu H1 riêng • BÙ SỐ LIỆU: '+', '.join(
+            f"{q['date']} {q['opp']} ({q['lg']}, #{q['mid']}, H1 {n(q['h1'])}; {q['nguon_h1']})" for q in b))
+    venue='sân nhà' if is_home else 'sân khách'
+    same=thanh_tich([q for q in R if q['home']==is_home])
+    rows.append([ser,lab,f'TB {len(R)} trận','','',f'{venue}: {same}',thanh_tich(R),
+                 avg_pair(p['ht'] for p in data),avg_pair((q['gf'],q['ga']) for q in R),
+                 avg(q['h1'] for q in H1),*(avg_col(i) for i in range(10,21)),
+                 *(avg_pair(p[k] for p in data) for k in ('sút','sút trúng','lỗi','cứu thua')),
+                 ' • '.join(notes)])
+    return rows
+
+
+def dong_trong_tai(m,ma,ser):
+    r=m['ref'] or {}
+    nm=r.get('name')
+    yc,avg_league,rm=r.get('ryc'),r.get('ravg'),r.get('rm') or 0
+    source=r.get('source') or m['nguon_tran'].split(' • ',1)[0]
+    if not nm:
+        label='CHỜ CÔNG BỐ'
+    elif rm<10 or yc is None or avg_league is None:
+        label='MẪU MỎNG'
+    else:
+        label='CHẶT TAY' if yc>=avg_league*1.1 else 'NHẸ TAY' if yc<=avg_league*0.9 else 'TRUNG BÌNH'
+    if ma=='J1':
+        effect='J1 bỏ kèo thẻ theo mục 29(g)'
+    else:
+        effect='Theo mục 5' if label not in ('MẪU MỎNG','CHỜ CÔNG BỐ') else 'Chưa đủ mẫu trọng tài để xét B/C+ theo mục 5'
+    missing=[]
+    if not nm:
+        missing.append('nguồn chưa công bố trọng tài')
+    else:
+        missing.extend(k for k,v in [('số trận',rm or None),('vàng',yc),('TB giải',avg_league),
+                                     ('đỏ',r.get('red')),('lỗi',r.get('fouls'))] if v is None)
+    why=('thiếu dữ liệu – '+', '.join(missing)+' • ') if missing else ''
+    return [ser,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố',source,rm or '',
+            n(yc,2),n(avg_league,2),n(r.get('red'),2),n(r.get('fouls'),2),label,why+effect]
+
+
+def du_lieu(ma,ngay,M):
+    d0=dt.date.fromisoformat(ngay)
+    ser=(d0-dt.date(1899,12,30)).days
+    form=[]
     for m in M:
-        for nm,R in ((m['hn'],m['H']),(m['an'],m['A'])):
-            lab=f"{nm} • {m['hn']} (Nhà) – {m['an']} (Khách)"; rows=[]
-            for q in R:
-                home=q['home']; i,j=(0,1) if home else (1,0)
-                if q.get('nguon')=='ESPN':        # số liệu từ khuon/espn.thong_ke
-                    t=q['t']; P=lambda k:(t[k][i],t[k][j]) if t.get(k) else (None,None)
-                    c1t=q.get('h1'); cf=(q['cf'],q['ca']); y=P('vang'); rd=P('do'); sh=P('sut'); so=P('sut_trung'); fo=P('pham_loi'); sv=(None,None)
-                    po=P('cam_bong')[0]; ht=q.get('ht')
-                else:
-                    d=FM.tran(q['mid'],True); c=d['content']
-                    A=stats_of(c); H1=stats_of(c,'FirstHalf')
-                    c1=pair(H1,'corners',i,j); cf=pair(A,'corners',i,j); y=pair(A,'yellow_cards',i,j); rd=pair(A,'red_cards',i,j)
-                    sh=pair(A,'total_shots',i,j); so=pair(A,'ShotsOnTarget',i,j); fo=pair(A,'fouls',i,j); sv=pair(A,'keeper_saves',i,j)
-                    po=pair(A,'BallPossesion',i,j)[0]; ht=ht_of(c,home)
-                    c1t=sum(c1) if None not in c1 else None
-                cft=sum(cf) if None not in cf else None
-                ry=(rd[0] or 0,rd[1] or 0)
-                lg='ACL Elite' if q.get('acl') else q['lg'] if q['lg']!='J1' else 'J1 League'
-                if q.get('bu_so_lieu'): lg+=' • BÙ SỐ LIỆU'
-                nguon=' • '.join(filter(None,(q.get('nguon','FotMob'),q.get('nguon_ft'),q.get('nguon_h1'))))
-                rows.append([SER,lab,q['date'],q['opp'],'Nhà' if home else 'Khách',lg,
-                  'Thắng' if q['gf']>q['ga'] else ('Hòa' if q['gf']==q['ga'] else 'Thua'),
-                  f"{ht[0]}–{ht[1]}" if ht else '',f"{q['gf']}–{q['ga']}",n(c1t),n(cft-c1t if (cft is not None and c1t is not None) else None),n(cft),n(cf[0]),n(cf[1]),
-                  n(y[0]),n(y[1]),n((y[0] or 0)+(y[1] or 0)) if y[0] is not None else '',n(ry[0]),n(ry[1]),n((y[0] or 0)+(y[1] or 0)+2*(ry[0]+ry[1])) if y[0] is not None else '',
-                  n(po),f"{n(sh[0])}–{n(sh[1])}" if sh[0] is not None else '',f"{n(so[0])}–{n(so[1])}" if so[0] is not None else '',
-                  f"{n(fo[0])}–{n(fo[1])}" if fo[0] is not None else '',f"{n(sv[0])}–{n(sv[1])}" if sv[0] is not None else '',nguon])
-            def avg(ix):
-                v=[float(str(x[ix]).replace(',','.')) for x in rows if x[ix]!='']; return (f"{sum(v)/len(v):.1f}".replace('.',',')) if v else ''
-            gf=sum(q['gf'] for q in R)/len(R) if R else None
-            ga=sum(q['ga'] for q in R)/len(R) if R else None
-            diem=f"{gf:.1f}–{ga:.1f}".replace('.',',') if R else ''
-            nguon_tb=R[0].get('nguon','FotMob') if R else 'FotMob'
-            nguon_goc=dict.fromkeys(q[k] for k in ('nguon_ft','nguon_h1') for q in R if q.get(k))
-            F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',diem,*[avg(k) for k in range(9,21)],'','','','',
-                      ' • '.join((nguon_tb,*nguon_goc))]]
-    json.dump(F,open(out,'w'),ensure_ascii=False); print(len(F),'dòng →',out)
-    TT=[]
-    for m in M:
-        r=m['ref'] or {}; nm=r.get('name') or ''
-        yc,avg,rm=r.get('ryc'),r.get('ravg'),r.get('rm') or 0
-        source=r.get('source') or m.get('nguon_tran','FotMob')
-        if not nm: label='CHỜ CÔNG BỐ'
-        elif rm<10 or yc is None or avg is None: label='MẪU MỎNG'
-        else: label='CHẶT TAY' if yc>=avg*1.1 else 'NHẸ TAY' if yc<=avg*0.9 else 'TRUNG BÌNH'
-        if ma=='J1': effect='J1 không chấm thẻ theo mục 29(g)'
-        else: effect='Theo mục 5 (trọng tài) trong bộ máy' if label not in ('MẪU MỎNG','CHỜ CÔNG BỐ') else 'Chưa đủ mẫu trọng tài để xét B/C+ theo mục 5'
-        why='thiếu dữ liệu – nguồn chưa công bố trọng tài • ' if not nm else ''
-        TT.append([SER,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố',source,rm or '',
-                   n(round(yc,2)) if yc is not None else '',n(round(avg,2)) if avg is not None else '',
-                   n(r.get('red')),n(r.get('fouls')),label,why+effect])
-    json.dump(TT,open(out.replace('.json','_trong_tai.json'),'w'),ensure_ascii=False)
+        for nm,R,H1,home in zip((m['hn'],m['an']),(m['H'],m['A']),m['mau_h1'],(True,False)):
+            form.extend(phong_do_team(ser,f"{nm} • {m['lab']}",R,H1,home))
+    refs=[dong_trong_tai(m,ma,ser) for m in M]
+    return form,refs
+
+
+def xuat(ma,ngay,out,M,dong=None):
+    form,refs=du_lieu(ma,ngay,M)
+    for path,rows in ((out,form),(out.replace('.json','_trong_tai.json'),refs)):
+        with open(path,'w',encoding='utf-8') as f:
+            json.dump(rows,f,ensure_ascii=False)
+        print(len(rows),'dòng →',path)
     if dong:
         from khuon.giai import GIAI
-        tab=GIAI[ma]['tab']; d=int(dong); kh=f"results/ke_hoach_phong_do_{ma}_{d0.strftime('%d-%m')}.json"
-        json.dump([dict(range=f"'{tab}'!BP{d}:CO{d+len(F)-1}",values=F)],open(kh,'w'),ensure_ascii=False); print('kế hoạch ghi',f"'{tab}'!BP{d}:CO{d+len(F)-1}",'→',kh)
-if __name__=='__main__': main(*sys.argv[1:])
+        tab=GIAI[ma]['tab']; d=int(dong)
+        day=dt.date.fromisoformat(ngay)
+        path=f"results/ke_hoach_phong_do_{ma}_{day:%d-%m}.json"
+        with open(path,'w',encoding='utf-8') as f:
+            json.dump([dict(range=f"'{tab}'!BP{d}:CO{d+len(form)-1}",values=form)],f,ensure_ascii=False)
+
+
+
+def main(ma,ngay,out,dong=None):
+    xuat(ma,ngay,out,nap.nap_ngay(ma,ngay),dong)
+
+
+if __name__=='__main__':
+    main(*sys.argv[1:])

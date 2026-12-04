@@ -1,4 +1,4 @@
-"""Nguồn DỰ PHÒNG khi FotMob lỗi (QUY_TRINH Bước 1: FotMob lỗi → ESPN). Chỉ dùng API công khai của ESPN, không khóa.
+"""Công cụ đọc API công khai của ESPN. Bộ máy chuẩn chỉ dùng để bổ sung góc/thẻ trận cũ theo từng trường còn thiếu sau FotMob.
 Kiểm từ cloud Phan-tich-A1-Cloud 04/12/2026: site.api.espn.com trả 200; FotMob API trả 401 từ cloud.
 Có: tỉ số H1/FT, góc FT, góc H1 (đếm dòng 'Corner, …' trong bình luận – J1 thường KHÔNG có bình luận → None), thẻ vàng/đỏ (+ phút),
      phạm lỗi, cầm bóng, sút, đội hình ra sân + sơ đồ, lịch/kết quả đội (mọi giải) để dựng mẫu 10 trận, đối đầu nhiều mùa (doi_dau).

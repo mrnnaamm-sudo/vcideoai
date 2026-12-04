@@ -10,23 +10,24 @@ GIAO_HUU=('friendl','giao hữu','club friendlies')
 def chinh_thuc(comp): return not any(k in (comp or '').lower() for k in GIAO_HUU)
 def loc(ds,kick):
     """(a) Trận chính thức đã đá trước giờ đá, mới nhất trước, tối đa 10; đánh dấu trận cũ hơn 5 năm (chỉ tham khảo)."""
-    k=dt.date.fromisoformat(kick[:10]); moc=k.replace(year=k.year-NAM)
-    out=[dict(q,cu=dt.date.fromisoformat(q['date'])<moc) for q in ds if q['date']<kick[:10] and chinh_thuc(q.get('comp')) and q.get('hg') is not None]
-    out.sort(key=lambda q:q['date'],reverse=True)
+    k=dt.date.fromisoformat(kick[:10]); moc=k.replace(year=k.year-NAM, day=28 if k.month==2 and k.day==29 else k.day)
+    out=[dict(q,cu=dt.date.fromisoformat(q['date'])<moc) for q in ds if q.get('kick',q['date'])<(kick if q.get('kick') else kick[:10]) and chinh_thuc(q.get('comp')) and q.get('hg') is not None]
+    out.sort(key=lambda q:q.get('kick',q['date']),reverse=True)
     return out[:TOI_DA]
 def _tinh(q,th):
     """Bàn của đội nhà HIỆN TẠI (th) và đội khách hiện tại trong trận đối đầu q (bất kể sân)."""
-    return (q['hg'],q['ag']) if str(q['home_id'])==str(th) else (q['ag'],q['hg'])
+    a,b=q.get('score90') or (q['hg'],q['ag'])
+    return (a,b) if str(q['home_id'])==str(th) else (b,a)
 def thb(q,th):
-    if q.get('ket_thuc')=='Pen': return 'H'                       # hoà sau 90' (luân lưu)
+    if q.get('ket_thuc')=='Pen' and not q.get('score90'): return 'H'                       # hoà sau 90' (luân lưu)
     a,b=_tinh(q,th); return 'T' if a>b else ('H' if a==b else 'B')
-def tinh_duoc(q): return q.get('ket_thuc')!='AET'                 # trận hiệp phụ không có tỷ số 90' → không tính % và cờ
+def tinh_duoc(q): return q.get('ket_thuc')!='AET' or q.get('score90') is not None                 # trận hiệp phụ không có tỷ số 90' → không tính % và cờ
 def gia_tri(mk,q,th):
     """Số đo của kèo trên trận đối đầu q, theo góc nhìn đội nhà HIỆN TẠI. None = không có số liệu."""
-    if not tinh_duoc(q): return None
+    if mk in ('hc','tot') and not tinh_duoc(q): return None
     a,b=_tinh(q,th); nha_san=str(q['home_id'])==str(th)
-    if mk=='hc': return 0 if q.get('ket_thuc')=='Pen' else a-b
-    if mk=='tot': return q['hg']+q['ag']
+    if mk=='hc': return 0 if q.get('ket_thuc')=='Pen' and not q.get('score90') else a-b
+    if mk=='tot': return a+b if q.get('ket_thuc')!='Pen' or q.get('score90') or a==b else None
     if mk=='chc':
         if not q.get('cor'): return None
         c1,c2=q['cor']; return (c1-c2) if nha_san else (c2-c1)
@@ -69,13 +70,16 @@ def co(ds,th,ta,hn,an,pts5=(None,None),line_tot=None):
         w=sum(1 for q in L[:4] if thb(q,th)!=('T' if str(tid)==str(th) else 'B'))
         if w>=3: F.append(f"ĐÁ TỆ KHI GẶP: {nm} đang {p}/15 điểm 5 trận nhưng không thắng {w}/4 lần gặp gần nhất")
     if line_tot is not None:
-        tx=['T' if q['hg']+q['ag']>line_tot else ('X' if q['hg']+q['ag']<line_tot else '=') for q in L]
+        def tx_at(q):
+            v=gia_tri('tot',q,th)
+            return '?' if v is None else 'T' if v>line_tot else 'X' if v<line_tot else '='
+        tx=[tx_at(q) for q in L]
         for c,nm in(('T','TÀI'),('X','XỈU')):
-            s3=['T' if q['hg']+q['ag']>line_tot else ('X' if q['hg']+q['ag']<line_tot else '=') for q in S[:3]]
+            s3=[tx_at(q) for q in S[:3]]
             if sum(1 for z in tx if z==c)/len(tx)>=0.8: F.append(f"CẦU {nm}: {sum(1 for z in tx if z==c)}/{len(tx)} trận đối đầu {nm.lower()} mốc {line_tot:g}")
             elif len(s3)==3 and all(z==c for z in s3): F.append(f"CẦU {nm}: 3 lần gần nhất ở sân {hn} đều {nm.lower()} mốc {line_tot:g}")
         t4=tx[:4]
-        if len(t4)==4 and '=' not in t4 and all(t4[i]!=t4[i+1] for i in range(3)):
+        if len(t4)==4 and set(t4)=={'T','X'} and all(t4[i]!=t4[i+1] for i in range(3)):
             F.append(f"XEN KẼ TÀI/XỈU: 4 lần gặp gần nhất {'-'.join(t4)} (mốc {line_tot:g}) → theo cầu lần này {'Xỉu' if t4[0]=='T' else 'Tài'}")
     return F
 def co_ngan(flags):
