@@ -294,6 +294,9 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
                               for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
             errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))
+            if ket_qua is None and ngay>=dt.date(2026,12,5):   # mục 32: kế hoạch phân tích/chốt phải theo khuôn tinh gọn
+                errors.extend(f"{ma} dòng {r}: C32.3 kế hoạch chưa theo khuôn tinh gọn mục 32 (thiếu hồ sơ nguon_chi_tiet)"
+                              for ma,rows in payload.items() for r,d in rows.items() if 'nguon_chi_tiet' not in d)
             if ket_qua is None:   # A1 mục 17/3/4: khung hiển thị chung + dải phong độ/trọng tài (C17.8, C3.2, C4.2)
                 for ma in payload:
                     errors.extend(HT.loi_khung(ma,sim['khung'][ma],[(ngay-dt.date(1899,12,30)).days]))

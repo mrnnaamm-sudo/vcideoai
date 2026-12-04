@@ -4,6 +4,23 @@ from collections import Counter
 from urllib.parse import urlsplit
 from khuon import nguon as NG
 from khuon.giai import COT, GIAI, NHAN_TRONG_TAI
+from khuon import gon as GON
+
+
+def GON_loi(d):
+    """C32.1 không tên nguồn/link trên Sheet; C32.2 ô không vượt giới hạn độ dài (mục 32)."""
+    asy=list(d.get('asy') or [])+['']*7
+    cells={'AU':asy[2],'AV':asy[3],'AX':asy[5],'AY':asy[6],'BK':d.get('bk'),'BL':d.get('bl')}
+    err=[]
+    for col,text in cells.items():
+        text=str(text or '')
+        hit=GON.loi_nguon(text)
+        if hit:
+            err.append(f'C32.1 {col} còn tên nguồn/link "{hit}" (chỉ ghi dữ liệu chính)')
+        cap=GON.GIOI_HAN['AV_hc' if col=='AV' and d.get('mk')=='hc' else col]
+        if len(text)>cap:
+            err.append(f'C32.2 {col} dài {len(text)} ký tự > {cap} (tinh gọn)')
+    return err
 
 _H2H = re.compile(r'Mục 31: H2H (?:[\d,]+/\d+ \(\d+%\) • cùng sân (?:[\d,]+/\d+ \(\d+%\)|–)|'
                   r'chưa có (?:số liệu (?:góc/thẻ|thị trường) từng trận|dữ liệu nguồn đối đầu)|'
@@ -38,10 +55,13 @@ def loi_keo(rows,*,tab='J1'):
     by_match={}
     for r,d in rows.items():
         by_match.setdefault(d['mid'],[]).append((r,d))
-        ax=d['asy'][5] or ''
+        moi='nguon_chi_tiet' in d   # mục 32 (từ 05/12): hồ sơ nguồn nằm ngoài Sheet; bản cũ còn nguồn ở AX
+        ax=(d.get('nguon_chi_tiet') if moi else d['asy'][5]) or ''
         trace=d.get('fotmob') or {}
+        if moi:
+            err.extend(f'{r}: {e}' for e in GON_loi(d))
         if not _fotmob(trace,ax):
-            err.append(f'{d.get("lab",d["mid"])} AX{r}: mục 2/7, thiếu bằng chứng đã thử FotMob chính'
+            err.append(f'{d.get("lab",d["mid"])} dòng {r} (hồ sơ nguồn): mục 2/7, thiếu bằng chứng đã thử FotMob chính'
                        f' và trang công khai khi API lỗi (API {trace.get("api","–")})')
         if (not d['asy'][1]) and (d['asy'][0] or d['t']!='C' or any(d.get('odl',[])[4:])):
             err.append(f'{r}: C06.2 chờ giá nhưng còn mốc, cửa hoặc giá trên Sheet')
