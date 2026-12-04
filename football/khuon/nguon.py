@@ -1,0 +1,163 @@
+"""Chuỗi nguồn và điều kiện dữ liệu theo thị trường/giai đoạn, dùng cho sáu tab."""
+from datetime import datetime, timezone
+
+from khuon.dinh_danh import utc
+
+FM = 'FotMob trang công khai'
+ESPN = 'ESPN'
+ARC = 'Pinnacle Arcadia guest'
+SNAP = 'Bản tin đã đối chiếu'
+USER = 'Giá người dùng'
+PIN = 'Bản giá Pinnacle đã đối chiếu'
+OK, MISSING, PENDING = 'Đủ nguồn', 'Thiếu nguồn', 'Chưa công bố'
+LABEL = {
+    'form':'1–3 phong độ/kết quả', 'ref':'4 trọng tài', 'ref_cards':'4 hồ sơ thẻ trọng tài',
+    'price':'6 giá', 'squad':'7 lực lượng/chấn thương/treo giò', 'corners':'15 góc FT',
+    'corners_h1':'15 góc H1', 'xg':'22 xG', 'table':'23 BXH/mục tiêu',
+    'rest':'23 lịch/nghỉ/xoay tua', 'pred':'27 XI dự kiến',
+    'xi':'27 XI chính thức', 'cards':'29 thẻ', 'h2h':'31 H2H',
+    'score':'kết quả FT', 'score_corners':'kết quả góc FT',
+    'score_h1':'kết quả góc H1', 'score_cards':'kết quả thẻ',
+}
+# Bản tin và giá người dùng là dữ liệu đầu vào có thời điểm. Các nguồn web ở đây
+# phải có đối chiếu trong results/nguon_kiem_cloud.json.
+SOURCES = {
+    'form':(FM, ESPN), 'ref':(FM,), 'ref_cards':(FM,),
+    'price':(PIN, ARC), 'squad':(FM, SNAP), 'corners':(FM, ESPN),
+    'corners_h1':(FM, ESPN), 'xg':(FM,), 'table':(FM, ESPN), 'rest':(FM, ESPN),
+    'pred':(FM, SNAP), 'xi':(FM, ESPN), 'cards':(FM, ESPN), 'h2h':(FM, ESPN),
+    'score':(FM, ESPN), 'score_corners':(FM, ESPN), 'score_h1':(FM, ESPN),
+    'score_cards':(FM, ESPN),
+}
+
+_COMMON = ('form','price','squad','table','rest','pred','h2h')
+_MARKET_DATA = {
+    'hc':('xg',), 'tot':('xg',), 'cor':('corners',),
+    'h1':('corners_h1',), 'chc':('corners',), 'card':('ref','ref_cards','cards'),
+}
+_SETTLE = {
+    'hc':'score','tot':'score','cor':'score_corners','h1':'score_h1',
+    'chc':'score_corners','card':'score_cards',
+}
+REQUIRED = {
+    mk:{
+        'phan_tich':dict.fromkeys((*_COMMON,*fields,'xi'),False) | {'xi':True}
+            | ({'ref':True,'ref_cards':True} if mk=='card' else {}),
+        'chot':dict.fromkeys((*(k for k in _COMMON if k!='pred'),*fields,'xi'),False)
+            | ({'ref':True,'ref_cards':True} if mk=='card' else {}),
+        'cham':{_SETTLE[mk]:True},
+    } for mk,fields in _MARKET_DATA.items()
+}
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
+def truoc_gio(kick):
+    return utc(kick)>datetime.now(timezone.utc)
+
+
+def chain(field,market=None):
+    if field=='price' and market not in ('hc','tot'):
+        return (USER,)
+    return SOURCES[field]
+
+
+def report(tried, *, source=None, pending=False):
+    return dict(trang_thai=OK if source else PENDING if pending else MISSING,
+                nguon=source, kiem_luc_utc=now(), da_thu=list(tried))
+
+
+def resolve(field, readers, *, market=None, pending=False):
+    """Mỗi adapter trả dữ liệu đã kiểm hoặc None. Chỉ báo thiếu khi hết chuỗi."""
+    tried=[]
+    for name in chain(field,market):
+        tried.append(name)
+        reader=readers.get(name)
+        if reader is None:
+            continue
+        try:
+            value=reader()
+        except (OSError, RuntimeError, KeyError, ValueError, TypeError, IndexError, StopIteration):
+            continue
+        if value is not None:
+            return value,report(tried,source=name)
+    return None,report(tried,pending=pending)
+
+
+def text(trace):
+    return f"{trace['trang_thai']} (đã thử: {', '.join(trace['da_thu'])})"
+
+
+def blockers(market, phase, data):
+    return {k:v for k,allow in REQUIRED[market][phase].items()
+            if (v:=data.get(k,{})).get('trang_thai')!=OK
+            and not (allow and v.get('trang_thai')==PENDING)}
+
+
+def reason(market,phase,data):
+    absent=blockers(market,phase,data)
+    if not absent:
+        return None
+    return 'Mục 0(l) • '+ '; '.join(f'{LABEL[k]} {text(v or report(chain(k,market)))}'
+                                    for k,v in absent.items())
+
+
+def apply(bet):
+    data=bet.get('nguon_muc')
+    if data is None:
+        return
+    phase='chot' if bet.get('chot') else 'phan_tich'
+    bet['tier_truoc_nguon']=bet['t']
+    why=reason(bet['mk'],phase,data)
+    if why:
+        bet.update(t='C',no_pri=why,card_pri=False)
+    if bet['mk']=='card' and data['ref']['trang_thai']==PENDING:
+        bet.update(t='C',card_pri=False)
+        bet['notes'].append('Mục 4 • '+text(data['ref']))
+    if data['xi']['trang_thai']==PENDING:
+        bet['notes'].append('Mục 27 XI chính thức • '+text(data['xi']))
+
+
+def validate(market, phase, data):
+    required=REQUIRED[market][phase]
+    if not isinstance(data,dict) or not set(required)<=data.keys():
+        return ['mục 0(l) thiếu hồ sơ chuỗi nguồn bắt buộc']
+    errors=[]
+    for field,v in data.items():
+        allowed=chain(field,market)
+        tried=v.get('da_thu')
+        state=v.get('trang_thai')
+        selected=v.get('nguon')
+        if (not tried or tried!=list(allowed[:len(tried)]) or not v.get('kiem_luc_utc')
+                or state not in (OK,MISSING,PENDING)
+                or (state==OK and selected!=tried[-1])
+                or (state!=OK and (selected or tried!=list(allowed)))
+                or (state==PENDING and field not in ('xi','ref','ref_cards',*_SETTLE.values()))):
+            errors.append(f'mục 0(l) dấu vết không hợp lệ cho {LABEL[field]}')
+            continue
+        try:
+            utc(v['kiem_luc_utc'])
+        except (TypeError, ValueError, AttributeError):
+            errors.append(f'mục 0(l) thiếu giờ UTC cho {LABEL[field]}')
+    return errors
+
+
+def loi_keo(row, displayed):
+    data=row.get('nguon_muc')
+    if data is None:
+        return []
+    market=row['mk']
+    phase='chot' if row.get('chot') else 'phan_tich'
+    errors=validate(market,phase,data)
+    if errors:
+        return errors
+    why=reason(market,phase,data)
+    if why and (row['t']!='C' or row.get('pri') or row.get('top') or why not in displayed):
+        errors.append('mục 0(l) thiếu nguồn bắt buộc: phải tier C, bỏ Ưu tiên/TOP và ghi đủ lý do')
+    if market=='card' and data['ref']['trang_thai']==PENDING and row['t']!='C':
+        errors.append('mục 4 trọng tài chưa công bố: kèo thẻ tối đa C')
+    if phase=='chot' and data['xi']['trang_thai']!=OK:
+        errors.append('mục 27(f) chốt cần XI chính thức của hai đội')
+    return errors

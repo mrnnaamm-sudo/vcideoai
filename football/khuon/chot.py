@@ -3,14 +3,15 @@ python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran PL:Everton,LL:Valencia --so-
 1) giá Pinnacle mới cho từng giải (tệp cũ → _truoc; trang Pinnacle công khai, không tốn lượt Odds API);
 2) chạy chay.py --chot một lần cho mọi trận cùng khung của mỗi tab (A1_META bắt buộc);
 3) gộp: chỉ thay các dòng của trận được chốt trong engine_/sheet_engine_<dd-mm>.json, giữ nguyên ke_hoach_ghi gốc;
-4) qua cổng rồi ghi results/ke_hoach_ghi_chot_<dd-mm>_<hhmm>.json = các ô THAY ĐỔI cần update_values (ô null bỏ qua) + in thay đổi tier/TOP/Ưu tiên.
-Sau đó: ghi các vùng lên sheet → đọc AW150:AW399 các tab đã chốt → audit.py + kiem_lech_tt.py → commit/push."""
-import os,re,sys,shutil,argparse,subprocess,datetime as dt
+4) qua cổng rồi ghi results/ke_hoach_ghi_chot_<dd-mm>_<hhmm>.json = mảng {cell, value} chỉ gồm các ô thay đổi + in thay đổi tier/TOP/Ưu tiên.
+Đọc lại các ô theo cấu hình tab sau khi áp kế hoạch và chạy audit.py + kiem_lech_tt.py."""
+import os,sys,shutil,argparse,subprocess,datetime as dt
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon.giai import GIAI
 from khuon.nap import norm
+from khuon.fotmob import match_id
 from rules import a1_sync, cong_chan
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -25,8 +26,8 @@ def tran_cung_khung(base,requests):
             if r['time'] not in slots:
                 continue
             trace=(r.get('fotmob') or {}).get('url','')
-            match=re.search(r'(?:/match/|[?&]matchId=)(\d+)$',trace)
-            group.add(match[1] if match else r['lab'].split(' (Nhà)',1)[0])
+            fid=match_id(trace)
+            group.add(fid or r['lab'].split(' (Nhà)',1)[0])
     return selected
 
 
@@ -34,22 +35,28 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--ngay',required=True); ap.add_argument('--tran',required=True); ap.add_argument('--so-do',required=True)
     ap.add_argument('--doc-lai',required=True)
     ap.add_argument('--nguon',required=True); ap.add_argument('--khong-gia',action='store_true')
-    ap.add_argument('--ma-tep'); a=ap.parse_args(); D=dt.date.fromisoformat(a.ngay); DK=a.ma_tep or D.strftime('%d-%m'); G=f'khuon/gia/{a.ngay}'
-    a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
-    before=cong_chan.doc(a.doc_lai)
+    ap.add_argument('--ma-tep'); ap.add_argument('--bien-ban',type=Path); a=ap.parse_args(); D=dt.date.fromisoformat(a.ngay); DK=a.ma_tep or D.strftime('%d-%m'); G=f'khuon/gia/{a.ngay}'
+    try:
+        a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
+    except a1_sync.Lech as exc:
+        cong_chan.bao_loi([str(exc)],a.bien_ban)
+    before=cong_chan.doc_bat_buoc(a.doc_lai,a.bien_ban)
     TR=[x.split(':',1) for x in a.tran.split(',')]; F=['engine','sheet_engine','ke_hoach_ghi']
-    BK={f:cong_chan.doc(f'results/{f}_{DK}.json') for f in F[:2]}
+    BK={f:cong_chan.doc_bat_buoc(f'results/{f}_{DK}.json',a.bien_ban) for f in F[:2]}
     try:
         grouped=tran_cung_khung(BK['engine'],TR)
     except ValueError as exc:
         raise SystemExit(f'DỪNG – {exc}')
     if not a.khong_gia:
         for ma in sorted({m for m,_ in TR}):
-            o=f"{G}/pinnacle_{GIAI[ma]['odds']}.json"; shutil.copy(o,o.replace('.json','_truoc.json'))
+            o=f"{G}/pinnacle_{GIAI[ma]['odds']}.json"
+            if os.path.exists(o):
+                shutil.copy(o,o.replace('.json','_truoc.json'))
             r=subprocess.run([sys.executable,'khuon/pinnacle_web.py',ma,o,o.replace('.json','_truoc.json')],capture_output=True,text=True)
             if r.returncode:
-                raise SystemExit(f'DỪNG – chưa lấy được giá chốt {ma}: {r.stderr}')
-            print('[giá]',ma,(r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
+                print(f'[giá] {ma}: lấy giá mới lỗi, chay sẽ thử chuỗi giá • {r.stderr.strip()}',file=sys.stderr)
+            else:
+                print('[giá]',ma,(r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
     NEW={}
     env=dict(os.environ,KHUON_GIA_NGUON=a.nguon)
     with TemporaryDirectory(prefix='chot-') as scratch:
@@ -58,17 +65,21 @@ def main():
             filters=[word for team in sorted(teams) for word in ('--tran',team)]
             cmd=[sys.executable,'-B','khuon/chay.py','--ngay',a.ngay,'--giai',ma,
                  '--so-do',a.so_do,'--ma-tep',tag,'--chot','--ban-truoc',f'results/engine_{DK}.json',
-                 '--doc-lai',a.doc_lai,'--thu-muc-ket-qua',scratch,*filters]
+                 '--doc-lai',a.doc_lai,'--thu-muc-ket-qua',scratch,
+                 '--ho-so-chot',f'results/engine_{DK}.json',*filters]
             r=subprocess.run(cmd,capture_output=True,text=True,env=env)
             if r.returncode:
-                raise SystemExit(f'DỪNG – chay.py {ma}: {r.stderr or r.stdout}')
+                cong_chan.bao_loi([f'chay.py {ma}: {r.stderr or r.stdout}'],a.bien_ban)
             NEW[(ma,tag)]={f:cong_chan.doc(Path(scratch)/f'{f}_{tag}.json') for f in F}
-    keep={}
-    for (ma,_),N in NEW.items(): keep.setdefault(ma,set()).update(o['row'] for o in N['engine'])
-    isk=lambda o:o['row'] in keep.get(o['tab'],())
     EN=[o for N in NEW.values() for o in N['engine']]
-    merged=[o for o in BK['engine'] if not isk(o)]+EN
-    SO={ma:dict(rows) for ma,rows in BK['sheet_engine'].items()}
+    keys={tuple(o['identity']) for o in EN if o.get('identity')}
+    rows={(o['tab'],o['row']) for o in EN}
+    def replaced(o):
+        return (tuple(o.get('identity') or ()) in keys
+                or (o['tab'],o['row']) in rows)
+    merged=[o for o in BK['engine'] if not replaced(o)]+EN
+    SO={ma:{r:d for r,d in data.items() if not replaced(dict(d,tab=ma,row=int(r)))}
+        for ma,data in BK['sheet_engine'].items()}
     for (ma,_),N in NEW.items():
         SO.setdefault(ma,{}).update(N['sheet_engine'][ma])
     blocks=[block for N in NEW.values() for block in N['ke_hoach_ghi']]
@@ -78,8 +89,8 @@ def main():
     scope=set(grouped)
     records=[(f'results/engine_{DK}.json',merged),(f'results/sheet_engine_{DK}.json',SO)]
     cong_chan.xuat(out,D,[o for o in merged if o['tab'] in scope],
-                   {ma:SO[ma] for ma in scope},before,P,giai=sorted(scope),ho_so=records)
-    print(f'{len(P)} vùng thay đổi → {out}')
+                   {ma:SO[ma] for ma in scope},before,P,giai=sorted(scope),ho_so=records,bien_ban=a.bien_ban)
+    print(f'{len(P)} ô thay đổi → {out}')
     for o in EN:
         p=next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         f=lambda b:f"{b.get('mk')} {b.get('line')}/{b.get('side')} @{b.get('odds')} {b.get('t')} {b.get('pri') or ''} {b.get('top') or ''}".strip()

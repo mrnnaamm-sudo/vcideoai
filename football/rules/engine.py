@@ -55,12 +55,20 @@ def check16(b):
         if s['ps']>=0.70 or far: return f"phong độ nghiêng rất mạnh (mẫu {s['ps']*100:.0f}%) mà giá vẫn {s['odds']} (16e)"
     return None
 
+def so_mau_15(league,H,A):
+    need=('cor',) if league=='J1' else ('cor','cards')
+    return tuple(sum(all(q.get(k) is not None for k in need) for q in R) for R in (H,A))
+
+
 def _grade(b):
     """b: dict(league, tab, row, mk, x, s, H, A, names=(tên nhà[], tên khách[]), flags=[cờ lối đá],
        price_src='nhà cái'|'quy đổi'|None, news=[dict(how='down'|'C'|'note', muc, why)],
        card=dict(ref=..., kv_card, elo=(eh,ea), big, pl) cho kèo thẻ)."""
     mk,x,s=b['mk'],b['x'],b['s']; steps=[]; notes=[]
-    def step(muc,kq,doi=None): steps.append((muc,kq,doi))
+    status=b.setdefault('kiem',{})
+    def step(muc,kq,doi=None,*,state='✓'):
+        steps.append((muc,kq,doi))
+        status[muc]=state
     # mục 29(g): J1 bỏ kèo thẻ
     if mk=='card' and b['league']=='J1':
         step('29(g)','J1 bỏ kèo thẻ'); return dict(t='C',steps=steps,notes=notes)
@@ -68,22 +76,23 @@ def _grade(b):
     if s['odds'] and b.get('price_src')=='quy đổi':
         step('6','giá quy đổi từ 1X2 – không phải giá nhà cái → coi như chờ giá','C')
         return dict(t='C',steps=steps,notes=['Mục 6: giá quy đổi từ 1X2, không phải giá nhà cái → chờ giá thật mới chấm'])
-    step('6','giá nhà cái' if s['odds'] else 'chưa có giá')
+    step('6','giá nhà cái' if s['odds'] else 'chưa có giá',state='✓' if s['odds'] else 'thiếu dữ liệu')
     H,A=b['H'],b['A']
     # mục 15: không đủ số liệu góc/thẻ (< 8 trận) → cả trận C
-    need=('cor',) if b['league']=='J1' else ('cor','cards')
-    nmin=min(sum(1 for q in R if all(q.get(k) is not None for k in need)) for R in (H,A))
+    nmin=min(b.get('n_ft') or so_mau_15(b['league'],H,A))
+    if mk=='h1':
+        nmin=min(nmin,*(sum(q.get('h1') is not None for q in R) for R in (H,A)))
     if nmin<8:
-        step('15',f"chỉ {nmin} trận đủ số liệu",'C'); b['nodata']=nmin
+        step('15',f'chỉ {nmin} trận đủ số liệu','C',state='thiếu dữ liệu'); b['nodata']=nmin
         return dict(t='C',steps=steps,notes=[f"KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH (chỉ {nmin} trận có số liệu góc/thẻ)"])
     step('15',f"đủ số liệu ({nmin}/10)")
     # mục 16: kèo bất thường → tối đa C, không Ưu tiên/TOP
     abn=check16(b)
     if abn: step('16','⚠ '+abn,'tối đa C'); b['abn']=abn
     elif not s['odds']:
-        step('16','chưa đánh giá – chưa có giá thật')
+        step('16','chưa đánh giá – chưa có giá thật',state='chưa đánh giá')
     elif b.get('fotmob') and not b.get('move'):
-        step('16','thiếu dữ liệu – mục 16(c1)(d) chờ đối chứng; các điều kiện số đã kiểm')
+        step('16','thiếu dữ liệu – mục 16(c1)(d) chờ đối chứng; các điều kiện số đã kiểm',state='thiếu dữ liệu')
         notes.append('Mục 16(c1)(d): thiếu dữ liệu – chưa có giá đối chứng/cặp giá trước và sau')
     else: step('16','không bất thường')
     # mục 8 (+5 cho thẻ)
@@ -103,7 +112,8 @@ def _grade(b):
         cdev=abs(kvc-x['line']) if kvc is not None else None
         t=tier(s,'card',True,ref_ok,cdev,d_pick)
         if t=='B?': t='C'
-        step('5',f"trọng tài lệch {d_pick:+.2f} theo cửa chọn" if d_pick is not None else 'trọng tài thiếu mẫu (< 10 trận) → không lên C+/B',t)
+        step('5',f"trọng tài lệch {d_pick:+.2f} theo cửa chọn" if d_pick is not None else 'trọng tài thiếu mẫu (< 10 trận) → không lên C+/B',t,
+             state='✓' if d_pick is not None else 'thiếu dữ liệu')
         # mục 24: Tài thẻ chỉ xét B khi hệ số ≥ 1,0; derby/trận quyết định không vào Xỉu thẻ
         if pick_tai and f24<1.0 and t in('A','B'): t='C+'
         if (not pick_tai) and (tc.get('derby') or tc.get('quyet_dinh')): t='C'
@@ -138,7 +148,7 @@ def _grade(b):
     # mục 28: cờ lối đá cho góc FT/H1
     style=(b.get('cs') or {}).get('m')
     if 'cs' in b and mk in('cor','h1','chc') and (not style or (mk=='h1' and style.get('h1') is None)):
-        step('30(c)' if mk=='chc' else '28','thiếu dữ liệu – xem BL')
+        step('30(c)' if mk=='chc' else '28','thiếu dữ liệu – xem BL',state='thiếu dữ liệu')
     elif mk in('cor','h1'):
         v,why=verdict_flags('Tài' if s['side']==0 else 'Xỉu',b.get('flags') or [])
         if v=='phản bác' and t in('A','B','C+'):
@@ -178,13 +188,14 @@ def _grade(b):
         if w+l and w/(w+l)<=0.40 and t in('A','B'):
             t=DOWN[t]; step('14(8b)',f"5 trận gần nhất {w}/{w+l}",t)
             notes.append(f"Mục 14(8b): 5 trận gần nhất của hai đội chỉ đạt {w}/{w+l} ({w/(w+l):.0%}) ở kèo này → hạ 1 bậc")
-        else: step('14(8b)',f"5 trận gần nhất {w}/{w+l} – đạt" if w+l else 'không đủ số liệu')
+        else: step('14(8b)',f"5 trận gần nhất {w}/{w+l} – đạt" if w+l else 'không đủ số liệu',
+                   state='✓' if w+l else 'thiếu dữ liệu')
     # mục 14(2): cửa dưới nhận chấp trước đội mạnh hơn ≥ 150 Elo → chỉ ghi lưu ý (không hạ)
     if mk in('hc','chc') and b.get('elo') and all(b['elo']):
         g=b['elo'][0]-b['elo'][1]
         dog=bool(s['odds']) and ((s['side']==1 and x['line']<0 and g>=150) or (s['side']==0 and x['line']>0 and g<=-150))
         if dog: notes.append(f"Mục 14(2): cửa dưới gặp đội mạnh hơn {abs(g):.0f} Elo – lưu ý (EL 27/11 thua 2/3), không hạ")
-        step('14(2)','lưu ý cửa dưới' if dog else 'không áp')
+        step('14(2)','lưu ý cửa dưới' if dog else 'không áp',state='✓' if dog else 'không áp')
     # mục 20(d): đội khách chấp ≥ 1 trái mà thắng cách biệt ≥ mốc ở < 50% trận sân khách → hạ 1 bậc
     if mk=='hc':
         Lh=x['line']
@@ -198,7 +209,7 @@ def _grade(b):
             hm=[q for q in H if q['home']]; ok=sum(1 for q in hm if q['gf']-q['ga']>=-1)
             if hm and ok/len(hm)>=0.7: notes.append(f"Mục 20(d): đội nhà nhận chấp thua ≤ 1 bàn ở {ok}/{len(hm)} trận sân nhà → điểm cộng")
             step('20(d)','nhà nhận chấp – ghi chú')
-        else: step('20(d)','không áp')
+        else: step('20(d)','không áp',state='không áp')
     # mục 27: đội hình giả định (tối đa ±1 bậc, ủng hộ không nâng)
     LH,LA=b.get('lineup') or (None,None)
     if (LH or LA) and mk!='card':
@@ -223,7 +234,11 @@ def _grade(b):
                 if mk=='tot' and lo(L,'def'): con.append(f"{nm} phòng ngự {L['def'][0]:.2f}")
                 if lo(L,'att'): sup.append(f"{nm} tấn công {L['att'][0]:.2f}")
         b['lineup_contra']=bool(con)
-        if con and b.get('lineup_official'):
+        official=b.get('lineup_official')
+        official_contra=(any(ok and any(text.startswith(nm+' ') for text in con)
+                             for ok,nm in zip(official,(b['hn'],b['an'])))
+                         if isinstance(official,(list,tuple)) else bool(official and con))
+        if official_contra:
             b['no_pri']='đội hình chính thức phản bác (mục 27f)'
         if con and t in('A','B','C+'):
             t=DOWN[t]; step('27','đội hình PHẢN BÁC: '+', '.join(con)+' (≤ 0,90)',t)
@@ -231,13 +246,14 @@ def _grade(b):
         else:
             step('27','phản bác nhưng đã ở C' if con else ('ủng hộ' if sup else 'trung tính')+(' (⚠ hai nguồn lệch: '+', '.join(warn)+')' if warn else ''))
             if sup: notes.append('Mục 27: đội hình ủng hộ ('+', '.join(sup)+') – điểm cộng, không nâng')
-    elif mk!='card': step('27','thiếu dữ liệu – chưa đủ nguồn đối chiếu đội hình, xem BK')
+    elif mk!='card': step('27','thiếu dữ liệu – chưa đủ nguồn đối chiếu đội hình, xem BK',state='thiếu dữ liệu')
     # mục 14(1): giá Pinnacle đi ngược trước giờ đá → C
     mv=b.get('move')
     if mk in('hc','tot'):
         if mv and mv['back'] and t!='C':
             t='C'; step('14(1)','giá đi ngược: '+mv['txt'],'C'); notes.append('Mục 14(1): '+mv['txt']+' → giá đi ngược cửa chọn, hạ thẳng C')
-        else: step('14(1)',(mv['txt']+' – không đi ngược') if mv else 'mới 1 lần giá – kiểm lại lúc chốt')
+        else: step('14(1)',(mv['txt']+' – không đi ngược') if mv else 'mới 1 lần giá – kiểm lại lúc chốt',
+                   state='✓' if mv else 'thiếu dữ liệu')
     # mục 23: lịch thi đấu – xoay tua (không làm TOP), mệt (ghi chú)
     sh,sa=b.get('sched') or (None,None)
     for S_,nm,side_ in ((sh,b['hn'],0),(sa,b['an'],1)):
@@ -271,26 +287,40 @@ def ghi_kiem_du_lieu(b,kq):
     from rules import h2h
     steps=kq['steps']
     notes=kq['notes']
+    status=b.setdefault('kiem',{})
     got={m for m,_,_ in steps}
+    teams=b.get('luc_luong') or ()
+    status['7']='✓' if len(teams)==2 and all(x['du'] for x in teams) else 'thiếu dữ liệu'
     if '7' not in got:
-        teams=b.get('luc_luong') or ()
         steps.append(('7','đã ghi lực lượng' if len(teams)==2 and all(x['du'] for x in teams)
                       else 'thiếu dữ liệu – xem mục 7 ở AV dòng chấp bàn',None))
     if '23' not in got:
         steps.append(('23','xem lịch và cờ ở AV dòng chấp bàn',None))
     sched=b.get('sched') or ()
-    if len(sched)!=2 or any(not x or x.get('rest') is None or not x.get('next') or not x.get('rank') or not x.get('goal') for x in sched):
+    status['23']='✓' if len(sched)==2 and all(x and x.get('rest') is not None and x.get('next')
+            and x.get('rank') and x.get('goal') and (x.get('goal_confirmed',True) or x.get('goal_basis')=='BXH') for x in sched) else 'thiếu dữ liệu'
+    if status['23']!='✓':
         steps[:]=[(m,'thiếu dữ liệu – '+k,d) if m=='23' else (m,k,d) for m,k,d in steps]
     if '27' not in got:
         steps.append(('27','chưa đánh giá – đường chấm kết thúc sớm, xem BK',None))
-    if not all(b.get('lineup') or (None,None)):
+    official=b.get('lineup_official')
+    chua_chot=b.get('chot') and isinstance(official,(tuple,list)) and not all(official)
+    status['27']=('thiếu dữ liệu' if not all(b.get('lineup') or (None,None)) else
+                  'chưa đánh giá' if '27' not in got else 'thiếu dữ liệu' if chua_chot else '✓')
+    if status['27']=='thiếu dữ liệu':
         steps[:]=[(m,'thiếu dữ liệu – xem lý do ở BK'+(' • '+k if d else ''),d) if m=='27' else (m,k,d) for m,k,d in steps]
     if b.get('mk') in ('cor','h1','chc'):
         code='30(c)' if b['mk']=='chc' else '28'
         if not any(m==code for m,_,_ in steps):
             steps.append((code,'chưa đánh giá – đường chấm kết thúc sớm, xem BL',None))
+            status[code]='chưa đánh giá'
     h=h2h.ghi_buoc(b)
-    missing=any(t in h for t in ('thiếu dữ liệu','chưa có dữ liệu','chưa có số liệu','không có trận đủ điều kiện'))
+    hh=b.get('h2h')
+    line,side=b.get('h2h_moc',(b['x']['line'],b['s']['side']))
+    ds=hh['ds'] if hh else ()
+    missing=(line is None or side is None or not hh
+             or not any(not q.get('cu') and h2h.gia_tri(b['mk'],q,hh['th']) is not None for q in ds))
+    status['31']='thiếu dữ liệu' if missing else '✓'
     steps.append(('31','thiếu dữ liệu' if missing else 'chỉ ghi chú',None))
     notes.append(h)
     return kq
@@ -332,14 +362,17 @@ def _order(c):
 
 def rank(matches,slot_of):
     """Mục 9: tối đa 2 Ưu tiên/trận, 2 TOP/khung, thẻ tính riêng."""
+    from khuon.nguon import apply
+
     slots={}
     for mid,rows in matches.items():
         for b in rows:
             for key in ('pri','top','dp'):
                 b.pop(key,None)
+            apply(b)
             b['rank_reason']=kiem_uu_tien(b)
         eligible=[b for b in rows if b['mk']!='card' and b['t'] in ('A','B')
-                  and not b.get('abn') and not b['rank_reason']]
+                  and b['s']['odds'] and not b.get('abn') and not b['rank_reason']]
         _order(eligible)
         for i,b in enumerate(eligible):
             if i>=2:

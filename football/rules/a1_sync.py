@@ -41,7 +41,10 @@ HUONG_DAN=("THIẾU MÃ A1 ĐỌC TỪ SHEET (mục 0i) – chưa được phân
 def require(meta_file,notes_file=None):
     """Dùng trong run_day/audit: BẮT BUỘC có mã A1 đọc từ sheet; lệch → dừng."""
     if not meta_file or not os.path.exists(meta_file): raise Lech('DỪNG PHÂN TÍCH – '+HUONG_DAN)
-    return check(meta_file,notes_file)
+    try:
+        return check(meta_file,notes_file)
+    except (OSError, ValueError) as exc:
+        raise Lech(f'DỪNG PHÂN TÍCH – bản đọc A1 không hợp lệ: {exc}') from exc
 def check(meta_file=None,notes_file=None):
     sys.path.insert(0,os.path.dirname(D)); from rules import registry
     v=version(); err=[]
@@ -55,17 +58,30 @@ def check(meta_file=None,notes_file=None):
     from rules import kiem_thu
     n,ek=kiem_thu.run(); err+=ek
     if meta_file:
-        M=json.load(open(meta_file))
+        with open(meta_file, encoding='utf-8') as f:
+            M=json.load(f)
+        if not isinstance(M,dict):
+            raise ValueError(f'{meta_file}: cần đối tượng mã A1 theo sheetId')
         for sid,name in TABS.items():
             if M.get(str(sid))!=v: err.append(f"tab {name}: mã A1 trên sheet {M.get(str(sid))} ≠ {v} – A1 tab này chưa cập nhật giống bộ máy")
     if notes_file:
-        N=json.load(open(notes_file)); t=text()
+        with open(notes_file, encoding='utf-8') as f:
+            N=json.load(f)
+        if not isinstance(N,dict):
+            raise ValueError(f'{notes_file}: cần đối tượng ghi chú A1 theo sheetId')
+        t=text()
         for sid,name in TABS.items():
             if N.get(str(sid))!=t: err.append(f"tab {name}: nội dung ghi chú A1 khác quy chuẩn của bộ máy")
     if err: raise Lech('DỪNG PHÂN TÍCH – A1 VÀ BỘ MÁY LỆCH NHAU (mục 0):\n - '+'\n - '.join(err))
     return v
 if __name__=='__main__':
-    if sys.argv[1:2]==['--ke-hoach']:   # xuất kế hoạch ghi A1 + siêu dữ liệu cho 6 tab (requests là mảng JSON)
-        json.dump(ke_hoach_ghi(),open(sys.argv[2],'w'),ensure_ascii=False,indent=1); print('Đã xuất',sys.argv[2]); sys.exit()
+    if sys.argv[1:2]==['--ke-hoach']:
+        # Kiểm mã từng mục và ca kiểm trước khi tạo kế hoạch chuyển bản A1.
+        check()
+        with open(sys.argv[2],'w',encoding='utf-8') as f:
+            json.dump(ke_hoach_ghi(),f,ensure_ascii=False,indent=1)
+        print('Đã xuất',sys.argv[2])
+        sys.exit()
     if sys.argv[1:2]==['--ma-muc']: print('MUC_HASH=',json.dumps(muc_hash(),ensure_ascii=False)); sys.exit()
-    print('ĐỒNG BỘ – mã phiên bản',check(*(sys.argv[1:3]+[None,None])[:2]))
+    meta,notes=(sys.argv[1:3]+[None,None])[:2]
+    print('ĐỒNG BỘ – mã phiên bản',require(meta or os.environ.get('A1_META'),notes or os.environ.get('A1_NOTES')))

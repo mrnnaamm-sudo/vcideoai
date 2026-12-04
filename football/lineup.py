@@ -68,6 +68,8 @@ def strength(P,xi,part):
 def availability(next_file,tid,rotation=0.0):
     """Xác suất ra sân: vắng chắc chắn (chấn thương/treo giò có ngày trở lại sau trận) = 0; 'Doubtful'/'A few days' = 0,5;
        rotation (0–0,3): giảm xác suất của cầu thủ trụ cột khi lịch dày/trận sau quan trọng hơn."""
+    if next_file is None:
+        return {},[],[],None
     d=json.load(open(next_file)); lu=(d.get('content') or {}).get('lineup') or {}
     t=lu.get(side_of(d,tid)) or {}
     av={}; outs=[]
@@ -82,17 +84,28 @@ def _name(name):
     return ''.join(c for c in text if c.isalnum())
 
 
-def team_report(match_files,tid,next_file,rotation=0.0,extra=None):
+def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None):
     P,XIs=player_table(match_files,tid)
     if not P: return None
     sh=shape(P,XIs); best=pick_xi(P,{},sh)
     av,outs,fm_pred,ltype=availability(next_file,tid,rotation)
     extra=extra or {}
+    named=extra.get('xi_names') or []
+    if named and (not fm_pred or extra.get('xi_kind')=='standard' and ltype!='standard'):
+        by_name={_name(p['name']):pid for pid,p in P.items()}
+        fm_pred=[by_name[key] for name in named if (key:=_name(name)) in by_name]
+        ltype=extra['xi_kind']
     for category,probability in (('injury',0.0),('suspension',0.0),('doubt',0.5)):
         names={_name(name.split(' (',1)[0]) for name in extra.get(category,())}
         for pid,r in P.items():
             if _name(r['name']) in names and pid not in av:
                 av[pid]=probability
+    if personnel is not None:
+        probability={_name(p['name']):weight for state,weight in (('out',0.0),('in',1.0),('unknown',0.5))
+                     for p in personnel[state]}
+        for pid,r in P.items():
+            if _name(r['name']) in probability:
+                av[pid]=probability[_name(r['name'])]
     if rotation:
         top=sorted(P,key=lambda p:-P[p]['I'])[:6]
         for p in top: av[p]=min(av.get(p,1.0),1-rotation)
@@ -112,7 +125,7 @@ def team_report(match_files,tid,next_file,rotation=0.0,extra=None):
     agree=len(set(mine)&set(fm_pred)) if len(fm_pred)==11 else None
     key=[P[p]['name'] for p in sorted(P,key=lambda p:-P[p]['I'])[:6]]
     missing=[P[p]['name'] for p in best if p not in mine]
-    return dict(shape=sh,fm_names=fm_names,official_unknown=bool(official_ids and not fm_pred),best=[P[p]['name'] for p in best],mine=[P[p]['name'] for p in mine],fm_pred_type=ltype,agree=agree,key=key,missing=missing,outs=outs,idx=res,n=len(XIs))
+    return dict(shape=sh,xi_nguon_names=named,xi_source=extra.get('xi_source'),fm_names=fm_names,official_unknown=bool(official_ids and not fm_pred),best=[P[p]['name'] for p in best],mine=[P[p]['name'] for p in mine],fm_pred_type=ltype,agree=agree,key=key,missing=missing,outs=outs,idx=res,n=len(XIs))
 def compare_official(match_files,tid,next_file,mine_names):
     """Khi có đội hình chính thức: so với đội hình giả định, tính lại chỉ số."""
     P,XIs=player_table(match_files,tid); best=pick_xi(P,{},shape(P,XIs))

@@ -2,9 +2,10 @@
 python3 rules/audit.py results/sheet_engine_<ngày>.json <file json chứa cột AW đọc ngược từ sheet {tab:{row:tier}}>
 Đối số thứ hai cũng nhận bản đọc đủ cấu trúc {tab:{row:{asy,bk,bl}}}; --trong-tai nhận {tab:[dòng BP:BZ]}.
 Có bất kỳ dòng lệch → KHÔNG được báo kèo cho người dùng."""
-import json,sys,re,os
+import json,sys,re,os,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rules import registry, a1_sync
+from khuon.giai import GIAI, mau_hop_le
 from rules.noi_dung import loi_keo,loi_trong_tai,loi_phong_do,loi_hien_thi
 # A1 ↔ bảng đối chiếu: mọi mục trong A1 phải có trong REG và ngược lại
 A1=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'quy_chuan.md')).read()
@@ -17,9 +18,13 @@ def _so(v):
     t=str(v).strip()
     if re.fullmatch(r'[-+]?\d+(?:[.,]\d+)?',t): return round(float(t.replace(',','.')),6)
     return t
-def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
+def _kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None, ngay=None):
     err=[f'A1 có mục {m} nhưng bộ máy không có' for m in sorted(mucA1-mucREG)]+[f'bộ máy có mục {m} nhưng A1 không có' for m in sorted(mucREG-mucA1)]
     for tab,rows in P.items():
+        col=GIAI.get(tab,GIAI['PL'])['cot']
+        addr=dict(asy=f"{col['phan_tich']}:{col['ket_luan']}",odl=f"{col['danh_sach']}:{col['het_danh_sach']}",
+                  bk=col['xi'],bl=col['loi_da'])
+        current=lambda d: ngay>=dt.date(2026,12,4) if ngay else int(d.get('ser',46360))>=46360
         pri={}
         for r,d in rows.items():
             t=d['t']; actual=S.get(tab,{}).get(r)
@@ -31,12 +36,12 @@ def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
                     if key in ('bk','bl'):
                         want=want or ''
                         seen=seen or ''
-                    if _so(seen)!=_so(want): err.append(f"{tab} {d['lab']} {dict(asy='AS:AY',odl='BB:BJ',bk='BK',bl='BL')[key]} dòng {r}: lệch bộ máy")
+                    if _so(seen)!=_so(want): err.append(f"{tab} {d['lab']} {addr[key]} dòng {r}: lệch bộ máy")
             if s!=t: err.append(f"{tab}{r}: sheet {s} ≠ bộ máy {t}")
+            if not current(d): continue
             ay=d['asy'][6]
             # mục 1: mẫu chỉ gồm VĐQG + C1/EL (+ACL với giải châu Á)
-            OKL=set(registry.MAU_GIAI)
-            bad=[l for l in d.get('mau',[]) if l not in OKL]
+            bad=[l for l in d.get('mau',[]) if not mau_hop_le(l)]
             if bad: err.append(f"{tab}{r}: mẫu có giải ngoài mục 1: {bad}")
             # mục 6: chấp/tài xỉu bàn phải là giá Pinnacle; không giá quy đổi
             if d['mk'] in('hc','tot') and d['asy'][1] not in('',None) and not str(d.get('price_src','')).startswith('Pinnacle'): err.append(f"{tab}{r}: giá {d['mk']} không phải Pinnacle (mục 6)")
@@ -50,7 +55,7 @@ def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
                 miss=[m for m in need if m not in got]
                 if miss: err.append(f"{tab}{r}: thiếu mục {miss}")
         observed={r:(dict(d,**S[tab][r]) if isinstance(S.get(tab,{}).get(r),dict) else d) for r,d in rows.items()}
-        err.extend(f'{tab} {e}' for e in loi_keo({r:d for r,d in observed.items() if registry.official(d['mk'])}))
+        err.extend(f'{tab} {e}' for e in loi_keo({r:d for r,d in observed.items() if registry.official(d['mk']) and current(d)},tab=tab))
         for m,rs in pri.items():
             if len(rs)>2: err.append(f"{m}: {len(rs)} Ưu tiên (> 2)")
     # mục 0(h): khóa quy chuẩn thị trường đang có – thêm kèo mới không được đổi mục bắt buộc của kèo cũ
@@ -77,7 +82,7 @@ def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
             elif flag=='--phong-do':
                 errors=check(rows,data.get(tab,[]))
             else:
-                errors=check(data.get(tab,{}))
+                errors=check(data.get(tab,{}),ma=tab)
             err.extend(f'{tab} {e}' for e in errors)
     if ban_truoc:
         for tab,rows in ban_truoc.items():
@@ -86,6 +91,11 @@ def kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None):
                 if n and n['mk']==d['mk'] and registry.official(n['mk']) and n['t']!=d['t'] and n['asy'][1]==d['asy'][1]:
                     err.append(f"{tab}{r}: tier kèo cũ đổi {d['t']}→{n['t']} khi giá không đổi (mục 0h – kèo mới làm lệch quy chuẩn)")
     return err
+
+
+def kiem(P,S,*,meta=None,notes=None,**options):
+    a1_sync.require(meta or os.environ.get('A1_META'),notes or os.environ.get('A1_NOTES'))
+    return _kiem(P,S,**options)
 
 
 if __name__ == '__main__':
@@ -98,12 +108,10 @@ if __name__ == '__main__':
     for name in ('trong-tai','phong-do','hien-thi'):
         ap.add_argument('--'+name)
     a=ap.parse_args()
-    a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
-
     def read(path):
         if path:
-            with open(path,encoding='utf-8') as f:
-                return json.load(f)
+            from rules.cong_chan import doc_bat_buoc
+            return doc_bat_buoc(path)
 
     P=read(a.engine)
     err=kiem(P,read(a.doc_lai),trong_tai=read(a.trong_tai),phong_do=read(a.phong_do),

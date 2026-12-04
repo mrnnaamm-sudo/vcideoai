@@ -2,6 +2,8 @@
 import re
 from collections import Counter
 from urllib.parse import urlsplit
+from khuon import nguon as NG
+from khuon.giai import COT, GIAI, NHAN_TRONG_TAI
 
 _H2H = re.compile(r'Mục 31: H2H (?:[\d,]+/\d+ \(\d+%\) • cùng sân (?:[\d,]+/\d+ \(\d+%\)|–)|'
                   r'chưa có (?:số liệu (?:góc/thẻ|thị trường) từng trận|dữ liệu nguồn đối đầu)|'
@@ -16,6 +18,14 @@ def _fotmob(trace, ax):
     parsed=urlsplit(url)
     if not all(trace.get(k) for k in ('api','checked_utc')) or not url or url not in ax:
         return False
+    if trace.get('source')=='ESPN':
+        from khuon.fotmob import match_id
+        public=urlsplit(trace.get('public_url') or '')
+        return (parsed.scheme=='https' and parsed.hostname=='site.api.espn.com'
+                and parsed.path.endswith('/summary') and 'event=' in parsed.query
+                and public.scheme=='https' and public.hostname=='www.fotmob.com'
+                and match_id(public.geturl()) and len(trace.get('identity') or ())==3
+                and public.geturl() in ax and trace['api']=='lỗi FotMob API và trang công khai')
     if parsed.scheme!='https' or parsed.hostname not in ('www.fotmob.com','fotmob.com'):
         return False
     if str(trace['api'])=='200':
@@ -23,7 +33,7 @@ def _fotmob(trace, ax):
     return trace.get('source')=='FotMob trang công khai' and parsed.path.startswith(('/match/','/matches/'))
 
 
-def loi_keo(rows):
+def loi_keo(rows,*,tab='J1'):
     err=[]
     by_match={}
     for r,d in rows.items():
@@ -36,6 +46,7 @@ def loi_keo(rows):
         if (not d['asy'][1]) and (d['asy'][0] or d['t']!='C' or any(d.get('odl',[])[4:])):
             err.append(f'{r}: C06.2 chờ giá nhưng còn mốc, cửa hoặc giá trên Sheet')
         av,ay=d['asy'][3] or '',d['asy'][6] or ''
+        err.extend(f'{r}: {e}' for e in NG.loi_keo(d,ay))
         h=[_H2H.search(t) for t in (av,ay)]
         if not all(h) or h[0][0]!=h[1][0]:
             err.append(f'{d.get("lab",d["mid"])} AV{r}/AY{r}: mục 31 thiếu nội dung hoặc AV/AY lệch')
@@ -120,7 +131,10 @@ def loi_keo(rows):
                 for m,content in fields.items():
                     if _REASON.search(content) and re.search(rf'(?:^|; ){m} ✓',status):
                         err.append(f'{d.get("lab",mid)} AY{r}: mục {m} có dấu ✓ khi thiếu dữ liệu')
-            if d.get('pri') or d.get('top'):
+            av,ay=d['asy'][3] or '',d['asy'][6] or ''
+            displayed=any(re.search(r'(?:^| • )(?:Ưu tiên(?: [12])?|(?:★ )?TOP [12])(?= • |:|$)',
+                                    text.split('Đã kiểm quy chuẩn:',1)[0],re.I|re.M) for text in (av,ay))
+            if displayed or d.get('pri') or d.get('top'):
                 if d['t'] not in ('A','B') or not d['asy'][1] or d['mk']=='card':
                     err.append(f'{r}: C09.1/C29.1 nhãn ưu tiên/TOP sai điều kiện')
                 if d.get('chot') and 'đã qua mục 26(e)' not in d['asy'][6]:
@@ -130,6 +144,10 @@ def loi_keo(rows):
     for slot,n in tops.items():
         if n>2:
             err.append(f'{slot}: C09.2 quá hai TOP')
+    if tab in GIAI:
+        cols={old:GIAI[tab]['cot'][k] for k,old in COT.items()}
+        pattern=re.compile(r'(?<![A-Z])(?:'+'|'.join(sorted(cols))+r')(?=\d|\b)')
+        err=[pattern.sub(lambda match:cols[match[0]],e) for e in err]
     return err
 
 def loi_trong_tai(matches, refs):
@@ -139,7 +157,7 @@ def loi_trong_tai(matches, refs):
         if len(r)<11 or not all(r[i] for i in (1,2,3,9,10)):
             continue
         label=r[1].split(' • ',1)[-1]
-        if 'FotMob' not in r[3] or r[9] not in ('CHỜ CÔNG BỐ','MẪU MỎNG','TRUNG BÌNH','CHẶT TAY','NHẸ TAY'):
+        if 'FotMob' not in r[3] or r[9] not in NHAN_TRONG_TAI:
             continue
         unknown=r[2].lower() in ('chưa công bố','chưa có','–')
         if (unknown and r[9]!='CHỜ CÔNG BỐ') or (
@@ -184,15 +202,15 @@ def loi_phong_do(rows,form):
             keys=[(r[2],r[3],r[4]) for r in data]
             if dates!=sorted(dates,reverse=True) or len(set(keys))!=len(keys):
                 err('C01.1 mẫu sai thứ tự hoặc trùng')
-            from rules.registry import MAU_GIAI
+            from khuon.giai import mau_hop_le
             observed_xg=[]
             for r in data:
                 source=r[25] or ''
                 comps.add(r[5].split(' • ',1)[0])
-                if r[5].split(' • ',1)[0] not in MAU_GIAI or not all(r[i] for i in (2,3,4,5,6,8)):
+                if not mau_hop_le(r[5].split(' • ',1)[0]) or not all(r[i] for i in (2,3,4,5,6,8)):
                     err('C01.1/C03.1 thiếu cột nền hoặc sai giải mẫu')
-                if 'FotMob' not in source:
-                    err('C02.2 thiếu nguồn FotMob của trận mẫu')
+                if 'FotMob' not in source and 'site.api.espn.com/' not in source:
+                    err('C02.2 thiếu nguồn đã kiểm của trận mẫu')
                 for col,term in ((7,'bàn H1'),(9,'góc H1'),(11,'góc FT'),(14,'vàng'),(17,'đỏ'),
                                  (20,'cầm bóng'),(21,'sút'),(22,'sút trúng'),(23,'lỗi'),(24,'cứu thua')):
                     if r[col] in ('',None) and f'{term} thiếu – ' not in source:
@@ -231,27 +249,47 @@ def _num(value):
     return float(str(value).replace(',','.'))
 
 
-def loi_hien_thi(readback):
+def loi_hien_thi(readback,*,ma='J1',partial=False):
     """Đối chiếu các ô cấu hình hiển thị trên bản mô phỏng hoặc lần đọc Sheet."""
+    cf=GIAI[ma]
+    cot=cf['cot']
+    slots=cf['hien_thi']
+    date_range=f'${cot["ngay"]}$150:${cot["ngay"]}$399'
     rules={
         'A2':('VĐQG + cúp châu lục',),
         'A3':('mục 8','C+'),
-        'I3':('20 phút',),
-        'L1':('VĐQG + cúp châu lục',),
-        'L3':('FotMob','20 phút','401'),
+        slots['chot']:('20 phút',),
+        slots['ten_mau']:('VĐQG', 'cúp châu lục'),
+        slots['nguon']:('FotMob','20 phút','401'),
         'A5':('DANH SÁCH KÈO','NHẬN ĐỊNH & TIER','TOP 1','ƯU TIÊN MỖI TRẬN',
-              'KẾT QUẢ CÁC TRẬN','BẢNG RR THEO NHÓM','Tier C+','$AQ$150:$AQ$399'),
-        'L5':('$BP$2600:$BP$3099','TRỌNG TÀI CÁC TRẬN'),
+              'KẾT QUẢ CÁC TRẬN','BẢNG RR THEO NHÓM','Tier C+',date_range),
+        'L5':(f'${cot["khoi"]}$','TRỌNG TÀI CÁC TRẬN'),
     }
+    if ma!='J1':
+        for k in ('A2','A3'):
+            rules.pop(k)
+    elif cf['dong_phong_do']:
+        start,end=cf['dong_phong_do']
+        rules['L5']=(f'${cot["khoi"]}${start}:${cot["khoi"]}${end}','TRỌNG TÀI CÁC TRẬN')
+    def text(cell):
+        value=readback.get(cell,'')
+        return value.get('formula') or value.get('value','') if isinstance(value,dict) else str(value or '')
+    def in_scope(cell):
+        return (cell in readback or not partial) and (cell not in ('A5','L5') or not partial or text(cell).startswith('='))
     errors=[f'C01.1/C06.1/C10.1/C17.7 {cell} thiếu nội dung: '+', '.join(
-        marker for marker in markers if marker not in readback.get(cell,''))
-        for cell,markers in rules.items() if not all(m in readback.get(cell,'') for m in markers)]
+        marker for marker in markers if marker not in text(cell))
+        for cell,markers in rules.items() if in_scope(cell) and not all(m in text(cell) for m in markers)]
     markers=('DANH SÁCH KÈO','NHẬN ĐỊNH & TIER','TOP 1','ƯU TIÊN MỖI TRẬN',
              'KẾT QUẢ CÁC TRẬN','BẢNG RR THEO NHÓM')
-    positions=[readback.get('A5','').find(m) for m in markers]
-    if positions!=sorted(positions):
+    positions=[text('A5').find(m) for m in markers]
+    if in_scope('A5') and positions!=sorted(positions):
         errors.append('C17.7 khối A5 sai thứ tự')
-    if 'B1' in readback:
+    for cell in (slots['keo'],slots['phong_do']):
+        value=readback.get(cell)
+        shown=value.get('value') if isinstance(value,dict) else value
+        if shown in ('#REF!','#ERROR!','#N/A','#VALUE!'):
+            errors.append(f'C17.7 {cell} lỗi khối hiển thị {shown}')
+    if isinstance(readback.get('B1'),dict) and 'dataValidation' in readback['B1']:
         rule=(readback['B1'].get('dataValidation') or {})
         days={v['userEnteredValue'] for v in (rule.get('condition') or {}).get('values',[])}
         wanted=set(readback.get('ngay',[]))

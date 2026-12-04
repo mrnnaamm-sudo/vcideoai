@@ -22,7 +22,8 @@ def addr(col,row):
 
 
 def grid(block):
-    first,last=block['range'].rsplit('!',1)[-1].split(':')
+    first,_,last=block['range'].rsplit('!',1)[-1].partition(':')
+    last=last or first
     c0,r0=coord(first); c1,r1=coord(last)
     rows=block.get('values') or []
     out={}
@@ -108,3 +109,66 @@ def j1_format_requests():
             cf('=REGEXMATCH(TO_TEXT(B5);"^TOP 2($| )")',1,2,{'red':0.99,'green':0.66,'blue':0.27},navy),
             cf('=REGEXMATCH(TO_TEXT(G5);"^(★ )?TOP 1($| )")',6,7,{'red':0.70,'green':0.14,'blue':0.10},white),
             cf('=REGEXMATCH(TO_TEXT(G5);"^(★ )?TOP 2($| )")',6,7,{'red':0.99,'green':0.66,'blue':0.27},navy)]
+
+
+def tach_o(cell, tab=None):
+    if not isinstance(cell, str):
+        raise ValueError('Địa chỉ ô phải là chuỗi')
+    if '!' in cell:
+        tab, cell = cell.rsplit('!',1)
+        if tab.startswith("'") and tab.endswith("'"):
+            tab = tab[1:-1].replace("''","'")
+    if not isinstance(tab,str) or not tab.strip():
+        raise ValueError(f'Ô {cell} thiếu tên tab')
+    coord(cell)
+    return tab, cell
+
+
+def dia_chi(tab, cell):
+    return "'" + tab.replace("'","''") + "'!" + cell
+
+
+def o_gia_tri(plan):
+    """Chuẩn hóa kế hoạch giá trị, giữ ô xóa ('') và bỏ ô null."""
+    tab = None
+    if isinstance(plan,dict) and {'tab','changes'} <= plan.keys():
+        tab, plan = plan['tab'], plan['changes']
+        if not isinstance(tab,str) or not tab.strip():
+            raise ValueError('Tên tab của kế hoạch không hợp lệ')
+    if not isinstance(plan,list):
+        raise ValueError('Kế hoạch cần là danh sách ô/vùng hoặc {tab, changes}')
+    seen = set()
+    for entry in plan:
+        if not isinstance(entry,dict):
+            raise ValueError('Phần tử kế hoạch phải là đối tượng')
+        if 'range' in entry and 'values' in entry and 'cell' not in entry:
+            area = entry['range']
+            if not isinstance(area,str):
+                raise ValueError('range phải là chuỗi A1')
+            start, sep, end = area.rpartition(':')
+            t, first = tach_o(start if sep else end, tab)
+            c0,r0 = coord(first)
+            c1,r1 = coord(end) if sep else (c0,r0)
+            values = entry['values']
+            if (c1<c0 or r1<r0 or not isinstance(values,list) or len(values)!=r1-r0+1
+                    or any(not isinstance(row,list) or len(row)!=c1-c0+1 for row in values)):
+                raise ValueError(f'{area}: kích thước values khác phạm vi ghi')
+            entries = ((t,addr(c,r),v) for r,row in enumerate(values,r0) for c,v in enumerate(row,c0))
+        elif 'cell' in entry and 'value' in entry and 'range' not in entry:
+            t, cell = tach_o(entry['cell'],entry.get('tab',tab))
+            entries = [(t,cell,entry['value'])]
+        else:
+            raise ValueError('Phần tử kế hoạch cần {cell, value} hoặc {range, values}')
+        for t,cell,value in entries:
+            if value is None:
+                continue
+            if not isinstance(value,(str,int,float,bool)):
+                raise ValueError(f'{dia_chi(t,cell)}: giá trị ô không hợp lệ')
+            if (t,cell) in seen:
+                raise ValueError(f'{dia_chi(t,cell)}: địa chỉ ghi trùng')
+            seen.add((t,cell))
+            yield t,cell,value
+
+
+def ke_hoach_o(plan):
+    return [dict(cell=dia_chi(t,c),value=v) for t,c,v in o_gia_tri(plan)]

@@ -438,6 +438,7 @@ CASES += [
 def _fixture_cong():
     from datetime import date,timedelta
     from khuon.giai import GIAI
+    from khuon import nguon as NG
 
     ngay=date(2026,12,4)
     ser=(ngay-date(1899,12,30)).days
@@ -459,6 +460,8 @@ def _fixture_cong():
         conclusion='Mục 25: Elo 1540–1490 • Mục 31: H2H 4/5 (80%) • cùng sân 3/3 (100%) (theo mốc tham chiếu)'
         if mk=='h1':
             conclusion+=' • chờ số liệu góc H1'
+        d['nguon_muc']={k:NG.report(NG.chain(k,mk)) for k in NG.REQUIRED[mk]['phan_tich']}
+        conclusion+=' • '+NG.reason(mk,'phan_tich',d['nguon_muc'])
         d['asy'][6]=conclusion+chk(d['steps'])
         d.update(mid='J1-fixture',mk=mk,lab=match,ser=ser,odl=[ser,'12:00',f'12:00 • {match}',mk]+['']*5)
         d['bl']='thiếu dữ liệu – FotMob chưa có thống kê lối đá' if mk in ('h1','cor','chc') else ''
@@ -517,13 +520,15 @@ def _ca_cong(kind):
     with TemporaryDirectory() as tmp, redirect_stdout(stream), redirect_stderr(stream), \
             patch('rules.kiem_thu.run',return_value=(0,[])), patch.dict(os.environ,{'A1_META':'','A1_NOTES':''}):
         out=Path(tmp)/'ke_hoach_ghi_thu.json'
+        meta=Path(tmp)/'a1.json'
+        cong_chan.ghi(meta,{str(sid):registry.A1_VERSION for sid in cong_chan.a1_sync.TABS})
         try:
-            cong_chan.xuat(out,ngay,engine,payload,before,plan,giai=['J1'])
+            cong_chan.xuat(out,ngay,engine,payload,before,plan,giai=['J1'],meta=meta)
         except SystemExit as exc:
             if expected and exc.code==1 and not out.exists() and expected in stream.getvalue():
                 return True
             raise AssertionError(stream.getvalue()) from exc
-        return expected is None and out.exists() and cong_chan.doc(out)==plan
+        return expected is None and out.exists() and cong_chan.doc(out)==cong_chan.ke_hoach_o(plan)
 
 
 CASES += [
@@ -548,6 +553,361 @@ def _ca_a1_requests_mang():
 CASES += [
     ('0','Audit so ô theo giá trị: Sheet đổi "0,0" thành 0 không phải lệch, mốc khác nhau vẫn lệch',_ca_so_sheet),
     ('0','Kế hoạch A1 xuất JSON có requests là MẢNG đối tượng, không phải chuỗi',_ca_a1_requests_mang),
+]
+
+
+def _ca13_a1():
+    from rules import a1_sync, audit, cong_chan
+    day,engine,payload,before,plan=_fixture_cong()
+    with patch.dict(os.environ,{'A1_META':'','A1_NOTES':''}),             patch('rules.kiem_thu.run',return_value=(0,[])), TemporaryDirectory() as tmp:
+        errors=cong_chan.kiem(day,engine,payload,before,plan,giai=['J1'])
+        if not any('THIẾU MÃ A1' in e for e in errors):
+            return False
+        try:
+            audit.kiem(payload,payload)
+        except a1_sync.Lech:
+            pass
+        else:
+            return False
+        meta=Path(tmp)/'a1.json'
+        cong_chan.ghi(meta,{'207':registry.A1_VERSION})
+        return any('Champions League' in e for e in cong_chan.kiem(
+                   day,engine,payload,before,plan,giai=['J1'],meta=meta))
+
+
+def _ca13_writer():
+    import subprocess
+    from rules import cong_chan
+    from tools.ghi_sheet_sa import doc_ke_hoach
+    day,engine,payload,before,plan=_fixture_cong()
+    with TemporaryDirectory() as tmp, patch('rules.kiem_thu.run',return_value=(0,[])):
+        folder=Path(tmp)
+        output=folder/'plan.json'
+        meta=folder/'a1.json'
+        cong_chan.ghi(meta,{str(sid):registry.A1_VERSION for sid in cong_chan.a1_sync.TABS})
+        with patch('builtins.print'):
+            count=cong_chan.xuat(output,day,engine,payload,before,plan,giai=['J1'],meta=meta)
+        cmd=[sys.executable,'-B',str(Path(__file__).resolve().parents[1]/'tools/ghi_sheet_sa.py')]
+        dry=subprocess.run([*cmd,str(output)],capture_output=True,text=True)
+        blockfile=folder/'blocks.json'
+        cong_chan.ghi(blockfile,plan)
+        values,_,_=doc_ke_hoach([blockfile])
+        bad=folder/'bad.json'
+        cong_chan.ghi(bad,[{'typo':'AQ200'}])
+        empty=folder/'empty.json'
+        cong_chan.ghi(empty,[])
+        def run(*args):
+            return subprocess.run([*cmd,*map(str,args)],capture_output=True,text=True)
+        return (dry.returncode==0 and f'Ô giá trị: {count} |' in dry.stdout
+                and len(values)==count and run(bad).returncode!=0 and run(empty).returncode!=0
+                and run(empty,'--cho-phep-rong').returncode==0
+                and 'trùng' in run(output,blockfile).stderr)
+
+
+def _ca13_dong():
+    from khuon.giai import GIAI
+    from khuon.dinh_danh import dong_keo
+    from rules.cong_chan import khoi_bo_sung, _loi_dong_thua
+    from datetime import date
+    col=GIAI['CL']['cot']
+    if (col['ngay'],col['loi_da'],col['khoi'],col['het_phong_do'])!=('AN','BI','BM','CL'):
+        return False
+    label='FC Augsburg (Nhà) – Mainz (Khách)'
+    data={'AN219':46362,'AO219':'Augsburg (Nhà) – Mainz (Khách)','BB219':'Chấp góc FT'}
+    if dong_keo(data,col,46362,label,['chc'],[(200,249)],set())!={'chc':219}:
+        return False
+    data.update(AN359=46362,AO359=label,BB359='chc')
+    if not _loi_dong_thua({'Champions League':data},date(2026,12,6),{'CL':{'219':dict(lab=label,mk='chc')}}):
+        return False
+    old=[46362,'FC Augsburg • '+label,'TB 0 trận']+['']*23
+    new=[46362,'Augsburg • '+label,'TB 0 trận']+['']*23
+    read=[dict(range=f"'Bundesliga'!BP{r}:CO{r}",values=[data])
+          for r,data in ((2101,old),(2410,new))]
+    plan=khoi_bo_sung(read,{'BL':[new]},{'BL':[]})
+    return [x['range'] for x in plan]==["'Bundesliga'!BP2410:CO2410"]
+
+
+def _ca13_luc_luong():
+    from khuon.nap import luc_luong
+    lineup={'lineupType':'lastStarting11','homeTeam':{'id':17,'unavailable':[
+        {'name':'João Silva','unavailability':{'type':'injury'}},
+        {'name':'Omar','unavailability':{'type':'suspension','expectedReturn':'09/12'}}],
+        'starters':[{'name':str(i)} for i in range(11)]}}
+    extra={'players':[dict(name='Joao Silva',status='in',reason='injury',source='CLB'),
+                      dict(name='Kai',status='out',reason='injury',source='CLB'),
+                      dict(name='Ben',status='in',reason='injury',source='CLB')]}
+    evidence=luc_luong(dict(content=dict(lineup=lineup)),17,extra)
+    return (evidence['du_luc_luong'] and not evidence['du'] and not evidence['xi'] and 'XI trận trước' in evidence['txt']
+            and [r['name'] for r in evidence['players']['unknown']]==['João Silva']
+            and sorted(r['name'] for r in evidence['players']['out'])==['Kai','Omar']
+            and [r['name'] for r in evidence['players']['in']]==['Ben']
+            and 'Omar (09/12)' in evidence['txt']
+            and next(r for r in evidence['players']['out'] if r['name']=='Omar')['evidence'][0]['expected_return']=='09/12'
+            and len(evidence['players']['unknown'][0]['evidence'])==2)
+
+
+def _ca13_dong_luc():
+    from khuon.nap import dong_luc
+    league={'table':[{'data':{'leagueId':47,'leagueName':'PL','pageUrl':'/leagues/47/table/x',
+              'table':{'all':[{'id':1,'idx':1,'pts':24},{'id':2,'idx':2,'pts':21},{'id':3,'idx':3,'pts':15}]},
+              'legend':[{'tKey':'championsleague','indices':[0]},{'tKey':'relegation','indices':[2]}]}}]}
+    a=dong_luc(league,2,{})
+    c=dong_luc(league,2,dict(goal='đua suất châu Âu',sources=['CLB']))
+    return (a['goal_source'].endswith('/47/table/x') and not a['goal_confirmed']
+            and '-3 điểm so với mốc suất' in a['goal'] and c['goal_confirmed'] and c['goal_source']=='CLB')
+
+
+def _ca13_h2h_pen():
+    from khuon import nap, fotmob
+    md={'content':{'h2h':{'matches':[dict(matchUrl=url,home=dict(id=1,name='A'),away=dict(id=2,name='B'),
+               league=dict(name='FA Cup'),status=dict(utcTime=f'2026-01-0{i}T13:00:00Z',finished=True,
+               scoreStr='4 - 2',reason={'short':k})) for i,url,k in (
+                   (1,'/matches/a-v-b/abcd#802','AET'),(2,'/match/803','Pen'),
+                   (3,'/api/data/matchDetails?matchId=804','AET'))]}}}
+    def detail(fid,_):
+        if fid=='804':
+            return dict(content={})
+        return dict(content={},header=dict(status={'scoreAfter90':'1 - 1'}))
+    rows=nap.doi_dau(md,'2026-12-06T20:00:00Z',1,2,tai_tran=detail)
+    return ([q['fid'] for q in rows]==['804','803','802'] and 'thieu_90' in rows[0]
+            and H2H.gia_tri('tot',rows[0],1) is None and H2H.gia_tri('hc',rows[1],1)==0
+            and H2H.gia_tri('tot',rows[2],1)==2 and fotmob.match_id('/matches/a/any#123')=='123')
+
+
+def _ca13_mau():
+    from khuon.nap import giai_quoc_noi
+    from khuon.giai import ten_mau
+    team={'details':dict(id=9,country='SUI',primaryLeagueId=432)}
+    league={'details':dict(country='SUI',name='Super League',tier=1),
+            'table':[{'data':dict(ccode='SUI',table={'all':[dict(id=9)]})}]}
+    with patch('khuon.fotmob.giai',return_value=league):
+        top=giai_quoc_noi(team)
+        league['details']['tier']=2
+        lower=giai_quoc_noi(team)
+    return (not lower and ten_mau(dict(leagueId=432),top)=='VĐQG FotMob: Super League'
+            and all(ten_mau(dict(leagueId=i)) for i in (262,71,118))
+            and ten_mau(dict(name='Champions League Qualification'))=='UEFA Champions League'
+            and ten_mau(dict(name='Europa League Qualification'))=='UEFA Europa League'
+            and ten_mau(dict(name='Swiss Cup',leagueId=433),top) is None)
+
+
+def _ca13_muc15():
+    from khuon.kiem_du import kiem
+    from rules.cong_chan import _mo_phong
+    bad_h1=bet('h1',H=[dict(_q(1,0),h1=None)]*3+[_q(1,0)]*7)
+    if T(bad_h1)!='C' or any(T(bet(mk,n_ft=(7,10)))!='C' for mk in ('hc','tot','cor','h1','chc')):
+        return False
+    day,engine,payload,before,plan=_fixture_cong()
+    sim,_=_mo_phong(before,plan,day,payload)
+    next(b for b in engine if b['mk']=='h1').update(odds=1.9,line=3.5)
+    return any('dưới 8 mẫu' in err for err in kiem(payload,sim,['J1'],engine=engine))
+
+
+def _ca13_xg_ref():
+    from khuon.nap import xgsum
+    from khuon.phong_do import dong_trong_tai
+    from rules.noi_dung import loi_trong_tai
+    match=dict(lab='A – B',gio='12:00',nguon_tran='FotMob',ref=dict(name='A Ref',ryc=5,ravg=4,rm=12))
+    ref=dong_trong_tai(match,'PL',46362)
+    seen=xgsum([dict(xgf=1.2,xga=0.7)]*6+[dict(xgf=None,xga=None)]*4)
+    wrong=list(ref)
+    wrong[9]='CAO'
+    return (seen['n']==6 and ref[9]=='CHẶT TAY' and 'đỏ, lỗi' in ref[10]
+            and not loi_trong_tai({'A – B'},[ref]) and loi_trong_tai({'A – B'},[wrong]))
+
+
+def _ca13_hien_thi():
+    from rules.cong_chan import _mo_phong
+    day,engine,payload,before,plan=_fixture_cong()
+    addr="'J1 League'!L3"
+    before.append(dict(range=addr,values=[['Chốt 1 tiếng']]))
+    sim,_=_mo_phong(before,plan,day,payload)
+    if not any('L3' in e for e in loi_hien_thi(sim['hien_thi']['J1'],partial=True)):
+        return False
+    sim,_=_mo_phong(before,[*plan,dict(range=addr,values=[['FotMob 401 • 20 phút']])],day,payload)
+    return not loi_hien_thi(sim['hien_thi']['J1'],partial=True)
+
+
+def _ca13_trang_thai():
+    from rules.noi_dung import loi_keo
+    from khuon.trinh_bay import chk
+    with_status=chk([('7','câu chữ bất kỳ',None)],{'7':'thiếu dữ liệu'})
+    d=_readback()
+    d.update(mk='card',t='A')
+    d['asy'][1]=1.95
+    d['asy'][3]='Ưu tiên 1 • '+d['asy'][3]
+    return ('7 thiếu dữ liệu' in with_status
+            and any('nhãn ưu tiên/TOP sai' in e for e in loi_keo({'220':d},tab='CL')))
+
+
+def _ca13_dinh_danh():
+    from khuon import fotmob
+    from khuon.dinh_danh import cung_tran
+    now='2026-12-06T13:00:00Z'
+    if (not cung_tran('FC Augsburg','Brighton',now,'Augsburg','Brighton & Hove Albion','2026-12-06T14:00:00+01:00')
+            or cung_tran('FC Augsburg','Brighton',now,'Augsburg','Other',now)):
+        return False
+    with TemporaryDirectory() as tmp, patch.object(fotmob,'D',tmp):
+        def record(h,a,k):
+            return dict(general=dict(matchId='5795544',homeTeam={'id':h},awayTeam={'id':a}),
+                        header=dict(status={'utcTime':k}),content={})
+        wrong=dict(record(1,2,now),_fotmob={'source':'old'})
+        right=record(3,4,now)
+        path=Path(fotmob.duong_dan_tran('5795544'))
+        fotmob._save(path,wrong)
+        import json
+        with patch.object(fotmob,'_download',return_value=json.dumps(right)) as fetch:
+            d=fotmob.tran('5795544',False,expected=(3,4,now))
+            again=fotmob.tran('5795544',False,expected=(3,4,now))
+        return d==again and d['general']['homeTeam']['id']==3 and fetch.call_count==1
+
+
+def _ca13_bien_ban():
+    import json,subprocess
+    with TemporaryDirectory() as tmp:
+        path=Path(tmp)/'log.json'
+        gone=Path(tmp)/'engine_missing.json'
+        proc=subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('cong_chan.py')),
+             '--ngay','2026-12-06','--giai','PL','--engine',str(gone),'--sheet-engine',str(gone),
+             '--doc-lai',str(gone),'--ke-hoach',str(gone),'--bien-ban',str(path)],
+             env=dict(os.environ,A1_META=''),capture_output=True,text=True)
+        return proc.returncode==1 and 'engine_missing.json' in proc.stderr and 'Traceback' not in proc.stderr             and json.loads(path.read_text())['ket_qua']=='BỊ CHẶN'
+
+
+CASES += [
+    ('0','13.1 – A1 thiếu biến, thiếu tab chặn cổng và audit',_ca13_a1),
+    ('0','13.2 – Cổng → trình ghi khô, giá trị khớp và từ chối trùng/rỗng/lạ',_ca13_writer),
+    ('17','13.3 – CL lệch cột, tìm chấp góc ngoài vùng, dùng khối BL mới nhất',_ca13_dong),
+    ('7','13.4 – Hợp nhất từng cầu thủ, mâu thuẫn và XI trận trước',_ca13_luc_luong),
+    ('23','13.5 – Mục tiêu có nguồn và trạng thái xác nhận riêng',_ca13_dong_luc),
+    ('31','13.6 – Đọc ID nhiều kiểu URL, AET/Pen và lý do thiếu 90 phút',_ca13_h2h_pen),
+    ('1','13.7 – Primary league theo hạng, vòng loại và loại cúp quốc nội',_ca13_mau),
+    ('15','13.8 – Đếm mẫu FT/H1 và kiểm mốc/giá hồ sơ cũ',_ca13_muc15),
+    ('22','13.9 – Cỡ mẫu xG thực, nhãn trọng tài và lý do từng trường',_ca13_xg_ref),
+    ('17','13.10 – Kiểm L3 trên bản mô phỏng trước/sau áp kế hoạch',_ca13_hien_thi),
+    ('9','13.11 – Trạng thái dữ liệu và nhãn Ưu tiên thẻ trên ô',_ca13_trang_thai),
+    ('6','13.12 – Hai đội + giờ UTC, loại cache sai ID trận theo cặp đội',_ca13_dinh_danh),
+    ('0','13.13 – CLI thiếu đầu vào báo tên tệp và lưu biên bản',_ca13_bien_ban),
+]
+
+
+def _ca14_fallback():
+    from khuon import nguon as NG
+    def fail():
+        raise OSError('HTTP 403')
+    value,trace=NG.resolve('corners',{NG.FM:fail,NG.ESPN:lambda:(4,5)})
+    return (value==(4,5) and trace['nguon']==NG.ESPN
+            and trace['da_thu']==[NG.FM,NG.ESPN] and bool(trace['kiem_luc_utc']))
+
+
+def _ca14_gate():
+    from khuon import nguon as NG
+    from rules.engine import rank
+    from rules.noi_dung import loi_keo
+
+    data={k:NG.report(NG.chain(k,'hc')[:1], source=NG.chain(k,'hc')[0])
+          for k in NG.REQUIRED['hc']['phan_tich']}
+    _,data['h2h']=NG.resolve('h2h',{})
+    b=dict(mk='hc',t='A',s={'odds':2.0},nguon_muc=data,notes=[],steps=[])
+    rank({'match':[b]},{'match':'12:00'})
+    shown=' '.join(b['notes'])
+    corrupt=_readback()
+    corrupt.update(mk='hc',t='B',nguon_muc=data,pri=1)
+    return (b['t']=='C' and not b.get('pri') and not b.get('top')
+            and 'Thiếu nguồn (đã thử: FotMob trang công khai, ESPN)' in shown
+            and not NG.loi_keo(b,shown)
+            and any('thiếu nguồn bắt buộc' in e for e in loi_keo({200:corrupt})))
+
+
+def _ca14_bxh():
+    from khuon.nap import dong_luc
+    table=[dict(id=1,pts=33,played=17),dict(id=2,pts=22,played=17),dict(id=3,pts=20,played=17)]
+    data={'leagueId':223,'legend':[{'tKey':'relegation','indices':[2]}],
+          'table':{'all':table}}
+    league={'table':[{'data':data}],'fixtures':{'allMatches':[
+        {'home':{'id':2},'away':{'id':3}} for _ in range(38)]}}
+    context=dong_luc(league,2,{},suy_bxh=True)
+    return (context['goal_basis']=='BXH' and context['goal_source'] and not context['goal_confirmed']
+            and all(t in context['goal'] for t in ('trụ hạng','kém đầu bảng 11','còn 21 trận')))
+
+
+def _ca14_xi():
+    from khuon import nguon as NG
+    from khuon.nap_espn import xi
+    data={k:NG.report(NG.chain(k,'hc')[:1],source=NG.chain(k,'hc')[0])
+          for k in NG.REQUIRED['hc']['phan_tich']}
+    _,data['xi']=NG.resolve('xi',{},pending=True)
+    roster=lambda name,n:{'team':{'displayName':name},'roster':[
+                 {'starter':True,'athlete':{'displayName':f'{name} {i}'}} for i in range(n)]}
+    b=dict(mk='hc',t='B',nguon_muc=data)
+    return (not NG.loi_keo(b,'') and any('XI chính thức' in e for e in NG.loi_keo(dict(b,chot=True),''))
+            and xi({'rosters':[roster('A',10),roster('B',11)]},'A','B') is None
+            and all(len(t)==11 for t in xi({'rosters':[roster('A',11),roster('B',11)]},'A','B')))
+
+
+def _ca14_cham():
+    from khuon import nguon as NG
+    from khuon.ket_qua import ket_qua_keo
+    o=ket_qua_keo(dict(mk='h1',t='A',pri=1,top='TOP',odds=2,chot=True),
+                  {'nguon_cham':{'score_h1':NG.report(NG.chain('score_h1'))}})
+    return (o['t']=='C' and o['pri'] is None and o['top'] is None and o['rr'] is None
+            and 'Thiếu nguồn (đã thử:' in o['az'])
+
+
+CASES += [
+    ('0','14.1 – Nguồn chính lỗi, dùng nguồn kế với đầy đủ dấu vết',_ca14_fallback),
+    ('9','14.2 – Hết chuỗi, tier C, bỏ Ưu tiên/TOP và cổng bắt lỗi',_ca14_gate),
+    ('23','14.3 – Mục tiêu suy từ BXH, số điểm và số trận còn lại',_ca14_bxh),
+    ('27','14.4 – XI chưa công bố hợp lệ khi phân tích, chốt bắt buộc hai đội',_ca14_xi),
+    ('13','14.5 – Thiếu chỉ tiêu sau trận, giữ chờ và không tính RR',_ca14_cham),
+]
+
+
+def _luc_luong_fotmob(home,kind='predicted'):
+    from khuon.nap import luc_luong
+
+    lineup=dict(lineupType=kind,homeTeam=home,awayTeam=dict(id=18,unavailable=[]))
+    return luc_luong(dict(content=dict(lineup=lineup)),17)
+
+
+def _ca15_danh_sach_vang():
+    starters=[dict(name=f'Cầu thủ {i}') for i in range(11)]
+    injury=dict(name='Kai',unavailability=dict(type='injury'))
+    for unavailable in ([injury],[]):
+        result=_luc_luong_fotmob(dict(id=17,starters=starters,unavailable=unavailable))
+        if not (result['du_luc_luong'] and result['du'] and result['xi']['kind']=='predicted'
+                and len(result['xi']['players'])==11
+                and 'treo giò: FotMob không ghi nhận trường hợp' in result['txt']):
+            return False
+        if unavailable:
+            if 'chấn thương: Kai' not in result['txt']:
+                return False
+        elif result['txt'].count('FotMob không ghi nhận trường hợp')!=3:
+            return False
+    return True
+
+
+def _ca15_nghi_ngo():
+    player=dict(name='Omar',unavailability=dict(type='injury',expectedReturn='Doubtful'))
+    result=_luc_luong_fotmob(dict(id=17,unavailable=[player]))
+    return (result['du_luc_luong'] and 'chưa xác nhận: Omar' in result['txt']
+            and [p['name'] for p in result['players']['unknown']]==['Omar'])
+
+
+def _ca15_khong_phu():
+    from khuon import nguon as NG
+
+    result=_luc_luong_fotmob(dict(id=17,starters=[dict(name=str(i)) for i in range(11)],
+                                  subs=[],lastMatch=dict(id=123)),kind='lastStarting11')
+    _,trace=NG.resolve('squad',{NG.FM:lambda:result if result['du_luc_luong'] else None})
+    return (trace['trang_thai']==NG.MISSING and trace['da_thu']==[NG.FM,NG.SNAP]
+            and not result['xi'] and 'XI trận trước' in result['txt'])
+
+
+CASES += [
+    ('7','15.1 – Danh sách vắng FotMob đủ kể cả nhóm trống và danh sách rỗng',_ca15_danh_sach_vang),
+    ('7','15.2 – Cầu thủ nghi ngờ vẫn ghi chưa xác nhận trong danh sách đủ',_ca15_nghi_ngo),
+    ('7','15.3 – Thiếu khóa unavailable thì thử nguồn kế, XI trận trước không dùng',_ca15_khong_phu),
 ]
 
 

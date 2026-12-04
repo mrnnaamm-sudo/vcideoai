@@ -6,8 +6,12 @@ from gen3 import line_text,f2,pc,sg,lg
 from corner_style import verdict_flags
 from rules import h2h as H2H
 NM={'hc':'Chấp bàn FT','tot':'Tài/Xỉu bàn FT','cor':'Góc FT','h1':'Góc H1','card':'Thẻ FT (vàng + 2×đỏ)','chc':'Chấp góc FT'}
-def chk(steps):
+def chk(steps,status=None):
     def result(m,k,d):
+        if status and m in status and status[m]!='✓':
+            return status[m]+(' → '+d if d and status[m]=='thiếu dữ liệu' else '')
+        if status and m in status:
+            return '→ '+d if d else '= '+k.removeprefix('tier ') if m=='8' else '✓'
         if k.startswith(('thiếu dữ liệu','chưa có','mới 1 lần giá','chờ số liệu','không đủ số liệu','trọng tài thiếu mẫu','không có trận đủ điều kiện')):
             return 'thiếu dữ liệu'+(' → '+d if d else '')
         if k.startswith(('chưa đánh giá','chờ tích hợp','không áp')): return k.split(' – ',1)[0]
@@ -71,6 +75,10 @@ def truoc_tran(b):
         a=('mệt' if S['tired'] else 'không cờ mệt') if rest is not None else 'chưa đánh giá mệt'
         b_=('nguy cơ xoay tua' if S['rot'] else 'không cờ xoay tua') if S.get('next') else 'chưa đánh giá xoay tua'
         goal=S.get('goal') or 'thiếu dữ liệu – chưa có mục tiêu được xác nhận'
+        if S.get('goal_source'):
+            goal+=f" (nguồn {S['goal_source']})"
+        if S.get('goal') and not (S.get('goal_confirmed',True) or S.get('goal_basis')=='BXH'):
+            goal+='; thiếu dữ liệu – '+S['goal_reason']
         c='hết động lực đã xác nhận' if nm in het else 'chưa có căn cứ gắn cờ hết động lực'
         lich.append(f"{nm}: {nghi}, kế tiếp {nxt}, BXH {bxh}, mục tiêu {goal}, (a) {a}, (b) {b_}, (c) {c}")
     return 'Mục 7: '+' | '.join(luc_luong)+'\nMục 23: '+' | '.join(lich)
@@ -111,10 +119,12 @@ def bk_text(b,raw):
             rel=x['rel'] if v is None else (v if ch else (x['rel']+v)/2)
             label='YẾU HƠN mẫu' if rel<=0.90 else 'MẠNH HƠN mẫu' if rel>=1.10 else 'tương đương mẫu'
             return f"{lg(round(rel,2))} ({label})"
-        mode='đội hình CHÍNH THỨC' if ch else ('giả định + FotMob dự kiến' if r.get('agree') is not None else 'đội hình giả định')
-        xi=r.get('fm_names') if ch else r['mine']
+        mode='đội hình CHÍNH THỨC' if ch else ('giả định + XI dự kiến đã đối chiếu' if r.get('agree') is not None else 'đội hình giả định')
+        xi=(r.get('xi_nguon_names') or r['fm_names']) if ch else r['mine']
         out.append(f"{nm}: {mode} – {', '.join(xi or r['mine'])} • tấn công {idx('att')} • phòng ngự {idx('def')} • tổng {idx('all')}"
                    +(f" • trùng {r['agree']}/11" if r.get('agree') is not None and not ch else ''))
+        if r.get('xi_source'):
+            out[-1]+=' • nguồn XI: '+r['xi_source']
         if ch:
             out[-1]+=' • '+doi_chieu_xi(r)
         if r.get('unconfirmed'):
@@ -155,7 +165,7 @@ def payload(MATCH,ser,src_txt):
             if b.get('lineup_review'):
                 notes.append('Mục 27(f): '+b['lineup_review'])
             if b['mk']=='hc': notes.insert(0,f"Mục 25: Elo gốc {round(b['elo'][0])}–{round(b['elo'][1])}")
-            ay=' • '.join(pre+[core]+notes)+chk(b['steps'])+(f" • [Thử mục 8 (a)(b); tier cách cũ: {b['t_old']}]" if b.get('t_old') and b['mk']!='card' else '')+'.'
+            ay=' • '.join(pre+[core]+notes)+chk(b['steps'],b.get('kiem'))+(f" • [Thử mục 8 (a)(b); tier cách cũ: {b['t_old']}]" if b.get('t_old') and b['mk']!='card' else '')+'.'
             fh,fa=full_names(b['lab']); x=b['x']
             c1,c2=(fh,fa) if b['mk'] in('hc','chc') else ('Tài','Xỉu')
             o1,o2=x['sides'][0]['odds'],x['sides'][1]['odds']
@@ -177,5 +187,5 @@ def payload(MATCH,ser,src_txt):
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],
                 asy=[c if s['odds'] else '',s['odds'] or '',vn_num(au_of(b)),vn_num(av_of(b)),t,nguon,vn_num(ay)],odl=odl,bl=vn_num(bl),
                 bk=vn_num(b.get('bk')) if b['mk']=='hc' else None,lab=b['lab'],ser=ser,
-                pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'))
+                pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'),identity=b.get('identity'),kiem=b.get('kiem'),nguon_muc=b.get('nguon_muc'))
     return PAY
