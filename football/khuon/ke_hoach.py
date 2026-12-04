@@ -1,5 +1,6 @@
 """So từng ô với bản đọc Sheet và áp kế hoạch trên bản sao để audit."""
 import re
+from khuon.dinh_danh import HET_KEO
 from decimal import Decimal, InvalidOperation
 
 
@@ -87,7 +88,7 @@ def _doi_so(bieu_thuc, ham):
 def _a5_hien_thi(nhanh, cot, *, nhan_tier):
     ngay = cot['ngay']
     end, = set(re.findall(rf'\${ngay}\$150:\${ngay}\$(\d+)', nhanh))
-    nhanh = re.sub(rf'(\$[A-Z]+\$150:\$[A-Z]+\$){end}\b', r'\g<1>399', nhanh)
+    nhanh = re.sub(rf'(\$[A-Z]+\$150:\$[A-Z]+\$){end}\b', r'\g<1>'+str(HET_KEO), nhanh)
     nhan_cu = ('A: lợi thế lớn • B: lợi thế vừa • C: tham khảo (không vào) • '
                'Kèo thẻ chỉ lên B khi mẫu đội và trọng tài cùng chiều')
     nhanh = nhanh.replace(nhan_cu, nhan_tier)
@@ -99,7 +100,7 @@ def _a5_hien_thi(nhanh, cot, *, nhan_tier):
         nhanh = nhanh.replace(rr, khoang_trong+';HSTACK("BẢNG RR THEO NHÓM";'
                               'MAKEARRAY(1;7;LAMBDA(r;c;"")));HSTACK("Nhóm (1R/kèo)"', 1)
     tier = cot['tier']
-    c = f'ff("Tier C (trừ thẻ)";(${tier}$150:${tier}$399="C")*NOT(REGEXMATCH(keo;"(?i)thẻ")))'
+    c = f'ff("Tier C (trừ thẻ)";(${tier}$150:${tier}${HET_KEO}="C")*NOT(REGEXMATCH(keo;"(?i)thẻ")))'
     if c not in nhanh:
         raise ValueError('Không tìm thấy nhóm Tier C ở A5')
     c_plus = c.replace('Tier C', 'Tier C+').replace('="C"', '="C+"')

@@ -245,7 +245,7 @@ CASES+=[
  ('23','Thiếu khối lịch bị báo lỗi',lambda: (lambda d: (d['asy'].__setitem__(3,d['asy'][3].replace('Mục 23:','')),any('mục 23' in e for e in loi_keo({200:d})))[1])(_readback())),
  ('27','BK mất lý do hoặc để trống bị báo lỗi',lambda: any('mục 27' in e for e in loi_keo({200:dict(_readback(),bk='chưa có')}))),
  ('31','AV/AY sai khác bị báo lỗi',lambda: (lambda d:(d['asy'].__setitem__(6,d['asy'][6].replace('4/5 (80%)','2/5 (40%)')),any('AV/AY' in e for e in loi_keo({200:d})))[1])(_readback())),
- ('4','Trọng tài chưa công bố chỉ đạt khi có lý do',lambda: bool(loi_trong_tai(['A – B'],[])) and not loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']])),
+ ('4','Trọng tài chưa công bố chỉ đạt khi có lý do',lambda: bool(loi_trong_tai(['A – B'],[])) and not loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','–','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']]) and bool(loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']]))),
 ]
 
 from pathlib import Path
@@ -487,14 +487,14 @@ def _fixture_cong():
         for i in range(1,11):
             stamp=(ngay-timedelta(days=i)).strftime('%d/%m/%Y')
             comp='ACL Elite' if i==1 else 'J1 League'
-            src='FotMob • xG thiếu – chưa công bố • góc H1 thiếu – chưa công bố'
+            src='xG thiếu – chưa công bố • góc H1 thiếu – chưa công bố'
             form.append([ser,label,stamp,f'Đội {i}','Nhà',comp,'Thắng','1–0','2–0',
                          *([3,4,7] if i<=7 else ['','',7]),4,3,1,2,3,0,0,3,50,
                          '8–6','5–4','4–3','3–2',src])
         form.append([ser,label,'TB 10 trận','','','sân nhà: 10 trận','10T','1–0','2–0',3,4,7,4,3,1,2,
                      3,0,0,3,50,'8–6','5–4','4–3','3–2',
-                     'FotMob • Góc H1 7/10; H2 7/10 • xG thiếu – FotMob không công bố (0/10 trận)'])
-    ref=[ser,f'12:00 • {match}','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ',
+                     'Góc H1 7/10; H2 7/10 • xG thiếu – chưa công bố (0/10 trận)'])
+    ref=[ser,f'12:00 • {match}','Chưa công bố','–','','','','','','CHỜ CÔNG BỐ',
          'thiếu dữ liệu – nguồn chưa công bố trọng tài']
     for span,rows in (('BP2600:CO2621',form),('BP2530:BZ2530',[ref])):
         before.append(dict(range=f"'{tab}'!{span}",values=[]))
@@ -507,7 +507,7 @@ def _fixture_cong():
                        formulas=dict({c:'=IF(ISNUMBER($B$1);"khung";"")' for c in ('I1','I2','J2','I4','J4','I5')},
                                      I3='=IF(ISNUMBER($B$1);"Chốt giá và đội hình 20 phút trước giờ đá";"")',
                                      A5='=IF(ISNUMBER($B$1);"DANH SÁCH KÈO|NHẬN ĐỊNH & TIER|TOP 1|ƯU TIÊN MỖI TRẬN|'
-                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|Tier C+|$AQ$150:$AQ$399";"")',
+                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|Tier C+|$AQ$150:$AQ$2199";"")',
                                      L5='=IF(ISNUMBER($B$1);"'+'|'.join(_j1_l5_dai())+'|TRỌNG TÀI CÁC TRẬN";"")')))
     return ngay,engine,{'J1':sheet},before,plan
 
@@ -1241,9 +1241,9 @@ def _ca_khung_cl():
     src={c:'=IF(OR($B$1=46351;$B$1=46352);"x";"y")' for c in ('A2','A3','I1','I4','J4','A5','I5','J5','J2','L3')}
     moi=H.ke_hoach_khung('CL',src,H.MAU_A5)
     gop=dict(src,**moi)
-    return (not H.loi_khung('CL',gop,[46365]) and '$AN$150:$AN$399' in gop['I5']
-            and '$AN$150:$AN$399=ngay' in H._doi_so(gop['A5'][1:],'IF')[1]
-            and '$AY$150:$AY$399=ngay' in H._doi_so(gop['A5'][1:],'IF')[1] and 'VSTACK($BM$3000:$BM$3399;$BM$3700:$BM$4999)=ngay' in gop['J5'])
+    return (not H.loi_khung('CL',gop,[46365]) and '$AN$150:$AN$2199' in gop['I5']
+            and '$AN$150:$AN$2199=ngay' in H._doi_so(gop['A5'][1:],'IF')[1]
+            and '$AY$150:$AY$2199=ngay' in H._doi_so(gop['A5'][1:],'IF')[1] and 'VSTACK($BM$3000:$BM$3399;$BM$3700:$BM$4999)=ngay' in gop['J5'])
 
 
 def _ca_dai_phong_do():
@@ -1443,7 +1443,23 @@ def _ca32_tinh_gon():
             and G.ax(dict(mk='cor',s={'odds':1.9}))=='Giá người dùng gửi' and G.ax(dict(mk='cor',s={'odds':None}))=='Chờ giá'
             and '(kém đầu 2đ' in G.lich('mục tiêu x (suy từ BXH: kém đầu bảng 2 điểm, còn 3 trận theo lịch mùa)'))
 
+
+def _ca32_vung_b1():
+    from khuon.dinh_danh import dong_keo, HET_KEO
+    from khuon.giai import GIAI
+    from khuon.ke_hoach import addr, coord
+    from rules.noi_dung import loi_hien_thi
+    cf=GIAI['EL']; col=cf['cot']
+    first,last=coord(col['ngay']+'1')[0],coord(col['loi_da']+'1')[0]
+    cells={addr(c,r):'' for r in range(150,HET_KEO+1) for c in range(first,last+1)}
+    for r in range(200,250): cells[f"{col['ngay']}{r}"]=46350
+    row=dong_keo(cells,col,46366,'A (Nhà) – B (Khách)',['chc'],cf['vung_chc'],set())
+    rule=dict(strict=True,condition=dict(type='ONE_OF_RANGE',values=[{'userEnteredValue':"='Champions League'!$BK$5:$BK$5000"}]))
+    b1=[e for e in loi_hien_thi({'B1':dict(value='',dataValidation=rule),'ngay':['10/12/2026']},ma='CL',partial=True) if 'B1' in e]
+    return row=={'chc':400} and HET_KEO==2199 and not b1 and cf['vung_chinh'][-1]==(600,2199)
+
 CASES+=[
+    ('32','Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách',_ca32_vung_b1),
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),

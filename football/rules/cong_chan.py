@@ -12,7 +12,7 @@ from uuid import uuid4
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from khuon import hien_thi as HT, kiem_du
 from khuon.giai import GIAI
-from khuon.dinh_danh import doi_key, nhan_tran, thi_truong
+from khuon.dinh_danh import HET_KEO, doi_key, nhan_tran, thi_truong
 from khuon.ke_hoach import (
     addr, coord, dia_chi, equal_cell, grid, ke_hoach_o, o_gia_tri, requests_ke_hoach, simulate, tach_o,
 )
@@ -183,7 +183,7 @@ def _loi_dong_thua(cells,ngay,payload):
         C=cells[cf['tab']]
         col=cf['cot']
         keys={(nhan_tran(d['lab']),d['mk']):int(r) for r,d in rows.items()}
-        for r in range(150,400):
+        for r in range(150,HET_KEO+1):
             label=C.get(f'{col["tran"]}{r}')
             if not label or not equal_cell(C.get(f'{col["ngay"]}{r}'),serial):
                 continue
@@ -255,7 +255,7 @@ def khoi_bo_sung(before, form, refs):
 
 
 def loi_mat_gia(before, plan):
-    """C06.4: ô giá/mốc/cửa đang có trên Sheet (dòng kèo 150–399) không được bị kế hoạch xóa trống
+    """C06.4: ô giá/mốc/cửa đang có trên Sheet (dòng kèo 150–HET_KEO) không được bị kế hoạch xóa trống
     (vd. tên đội nguồn giá không khớp → bộ máy tưởng chờ giá)."""
     cells,_ = ban_doc(before)
     errors = []
@@ -266,7 +266,7 @@ def loi_mat_gia(before, plan):
         watch.update({first+i:ten for i,ten in ((4,'mốc'),(5,'cửa 1'),(6,'giá 1'),(7,'cửa 2'),(8,'giá 2'))})
         for change in _updates(plan).get(cf['tab'],()):
             c,r = coord(change['cell'])
-            if c not in watch or not 150<=r<=399 or change['value'] not in ('',None):
+            if c not in watch or not 150<=r<=HET_KEO or change['value'] not in ('',None):
                 continue
             old = cells[cf['tab']].get(change['cell'])
             if old not in ('',None):

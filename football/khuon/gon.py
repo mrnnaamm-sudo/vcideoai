@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 # Giới hạn ký tự mỗi ô (C32.2). AV dòng chấp bàn chứa thêm H2H + mục 7 + mục 23 nên rộng hơn.
-GIOI_HAN = {'AU': 300, 'AV_hc': 1600, 'AV': 450, 'AX': 40, 'AY': 1100, 'BK': 600, 'BL': 750}
+GIOI_HAN = {'AU': 300, 'AV_hc': 1600, 'AV': 450, 'AX': 40, 'AY': 1100, 'BK': 600, 'BL': 900}
 # Dấu hiệu nguồn/link không được xuất hiện trên Sheet (C32.1)
 _NGUON = re.compile(r'https?://|www\.|\.com\b|\.jp\b|\(đã thử|\bAPI \d{3}\b|\bArcadia\b|\bOdds API\b'
                     r'|\bFotMob\b|\bESPN\b|\bPinnacle\b|\bPitchLab|\bTransfermarkt\b|\bClubElo\b|\bSports Mole\b'
@@ -137,3 +137,25 @@ def lich(text):
     for a, b in _LICH:
         text = re.sub(a, b, text)
     return text
+
+
+def thieu(values):
+    """Phong độ (mục 32): chỉ giữ ghi chú 'x thiếu – chưa công bố', bỏ tên nguồn."""
+    out = []
+    for v in values:
+        v = str(v or '')
+        if ' thiếu' in v or v.startswith('thiếu'):
+            nhan = v.split(' – ', 1)[0].split(':', 1)[0].strip()
+            nhan = nhan if ' thiếu' in nhan or nhan.startswith('thiếu') else nhan + ' thiếu'
+            ly_do = v.split(' – ', 1)[1].strip() if ' – ' in v else ''
+            out.append(f"{nhan} – {ly_do if ly_do and not loi_nguon(ly_do) else 'chưa công bố'}")
+    return list(dict.fromkeys(out))
+
+
+def pham_vi_trong_tai(source, ryc):
+    """Khối trọng tài (mục 32): cột 'Phạm vi mẫu' thay cho nguồn."""
+    import re as _re
+    m = _re.search(r'mùa ([^,•]+), qua ([^•]+)', str(source or ''))
+    if m:
+        return f'mùa {m[1].strip()}, qua {m[2].strip()}'
+    return '12 tháng' if ryc is not None else '–'

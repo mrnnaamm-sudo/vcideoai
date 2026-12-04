@@ -3,6 +3,9 @@ import datetime as dt
 import re
 import unicodedata
 
+# Hàng cuối vùng kèo (mục 17/32, nới 04/12: 150–2199; phong độ/trọng tài bắt đầu từ 2300 (J1) / 2800+).
+HET_KEO = 2199
+
 ALIASES = {
     'brighton hove albion':'brighton', 'brighton and hove albion':'brighton',
     'nottingham forest':'nottingham forest', 'nottm forest':'nottingham forest',
@@ -67,7 +70,7 @@ def dong_keo(cells,col,serial,label,markets,bounds,used,*,known=None):
     pair=nhan_tran(label)
     occupied={}
     unresolved=[]
-    for r in range(150,400):
+    for r in range(150,HET_KEO+1):
         day,name,market=(cells.get(f'{col[k]}{r}') for k in ('ngay','tran','thi_truong'))
         if str(day)!=str(serial) or nhan_tran(name)!=pair:
             continue

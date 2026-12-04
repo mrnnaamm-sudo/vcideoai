@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from khuon import nguon as NG
 from khuon.giai import COT, GIAI, NHAN_TRONG_TAI
 from khuon import gon as GON
+from khuon.dinh_danh import HET_KEO
 
 
 def GON_loi(d):
@@ -170,15 +171,14 @@ def loi_keo(rows,*,tab='J1'):
         err=[pattern.sub(lambda match:cols[match[0]],e) for e in err]
     return err
 
-def loi_trong_tai(matches, refs):
+def loi_trong_tai(matches, refs, gon=True):
     """Mỗi trận có đúng một dòng và nguồn hoặc lý do có thể đối chiếu."""
     counts=Counter()
     for r in refs:
         if len(r)<11 or not all(r[i] for i in (1,2,3,9,10)):
             continue
         label=r[1].split(' • ',1)[-1]
-        has_source=any(name in r[3] for name in ('FotMob', 'https://www.jleague.jp/'))
-        if not has_source or r[9] not in NHAN_TRONG_TAI:
+        if not str(r[3]).strip() or (gon and GON.loi_nguon(r[3])) or r[9] not in NHAN_TRONG_TAI:   # mục 32: phạm vi mẫu, không tên nguồn
             continue
         unknown=r[2].lower() in ('chưa công bố','chưa có','–')
         if (unknown and r[9]!='CHỜ CÔNG BỐ') or (
@@ -193,6 +193,7 @@ def loi_phong_do(rows,form):
     from collections import defaultdict
     from datetime import datetime
 
+    moi=any('nguon_chi_tiet' in d for d in rows.values())   # mục 32: lượt theo khuôn mới
     groups=defaultdict(list)
     for r in form:
         if len(r)==26:
@@ -230,8 +231,8 @@ def loi_phong_do(rows,form):
                 comps.add(r[5].split(' • ',1)[0])
                 if not mau_hop_le(r[5].split(' • ',1)[0]) or not all(r[i] for i in (2,3,4,5,6,8)):
                     err('C01.1/C03.1 thiếu cột nền hoặc sai giải mẫu')
-                if 'FotMob' not in source and 'site.api.espn.com/' not in source:
-                    err('C02.2 thiếu nguồn đã kiểm của trận mẫu')
+                if moi and GON.loi_nguon(source):
+                    err(f'C32.1 phong độ {r[2]} còn tên nguồn/link (mục 32)')
                 for col,term in ((7,'bàn H1'),(9,'góc H1'),(11,'góc FT'),(14,'vàng'),(17,'đỏ'),
                                  (20,'cầm bóng'),(21,'sút'),(22,'sút trúng'),(23,'lỗi'),(24,'cứu thua')):
                     if r[col] in ('',None) and f'{term} thiếu – ' not in source:
@@ -247,6 +248,8 @@ def loi_phong_do(rows,form):
                 elif not re.search(r'xG thiếu – [^\s•]',source):
                     err(f'mục 22 CO ngày {r[2]}: xG thiếu số hoặc lý do')
             tb=end[0]
+            if moi and GON.loi_nguon(tb[25]):
+                err('C32.1 dòng TB phong độ còn tên nguồn/link (mục 32)')
             if not all(str(tb[c]) for c in (5,6,8,25)) or not all(s in tb[25] for s in ('Góc H1','H2','xG')):
                 err('C03.1/C20.1/C22.1 TB thiếu thành tích đúng sân, cỡ mẫu hoặc xG')
             summary=re.search(rf'xG ({_DEC})–({_DEC}) \((\d+)/{len(data)} trận\)',tb[25] or '')
@@ -275,13 +278,13 @@ def loi_hien_thi(readback,*,ma='J1',partial=False):
     cf=GIAI[ma]
     cot=cf['cot']
     slots=cf['hien_thi']
-    date_range=f'${cot["ngay"]}$150:${cot["ngay"]}$399'
+    date_range=f'${cot["ngay"]}$150:${cot["ngay"]}${HET_KEO}'
     rules={
         'A2':('VĐQG + cúp châu lục',),
         'A3':('mục 8','C+'),
         slots['chot']:('20 phút',),
         slots['ten_mau']:('VĐQG', 'cúp châu lục'),
-        slots['nguon']:('FotMob','20 phút','401'),
+        slots['nguon']:('20 phút',),
         'A5':('DANH SÁCH KÈO','NHẬN ĐỊNH & TIER','TOP 1','ƯU TIÊN MỖI TRẬN',
               'KẾT QUẢ CÁC TRẬN','BẢNG RR THEO NHÓM','Tier C+',date_range),
         'L5':(f'${cot["khoi"]}$','TRỌNG TÀI CÁC TRẬN'),
@@ -314,6 +317,7 @@ def loi_hien_thi(readback,*,ma='J1',partial=False):
         rule=(readback['B1'].get('dataValidation') or {})
         days={v['userEnteredValue'] for v in (rule.get('condition') or {}).get('values',[])}
         wanted=set(readback.get('ngay',[]))
-        if not rule.get('strict') or not wanted<=days:
+        tu_vung=(rule.get('condition') or {}).get('type')=='ONE_OF_RANGE'   # CL: B1 lấy danh sách ngày từ cột UNIQUE(danh sách kèo) → ngày mới tự có
+        if not rule.get('strict') or not (tu_vung and any(str(v).startswith("='") for v in days) or wanted<=days):
             errors.append('C17.7 B1 thiếu ngày hoặc validation không chặt')
     return errors
