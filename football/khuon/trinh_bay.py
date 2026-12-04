@@ -131,8 +131,8 @@ def bk_text(b,raw):
             reason='XI chính thức có cầu thủ ngoài mẫu' if r.get('official_unknown') else 'chưa có XI dự kiến/chính thức đủ để đối chiếu'
             out[-1]+=f" • thiếu dữ liệu – {reason} (chỉ số sơ bộ)"
     return 'ĐỘI HÌNH (mục 27) • '+' | '.join(out)
-def doi_chieu_xi(r):
-    return GON.doi_chieu_xi(r)
+def doi_chieu_xi(r, ngan=False):
+    return GON.doi_chieu_xi(r, ngan)
 
 
 def payload(MATCH,ser,src_txt):
@@ -161,6 +161,7 @@ def payload(MATCH,ser,src_txt):
                 notes.append('Mục 27(f): '+b['lineup_review'])
             if b['mk']=='hc': notes.insert(0,f"Mục 25: Elo gốc {round(b['elo'][0])}–{round(b['elo'][1])}")
             ay=' • '.join(pre+[core]+notes)+chk(b['steps'],b.get('kiem'))+(f" • [Thử mục 8 (a)(b); tier cách cũ: {b['t_old']}]" if b.get('t_old') and b['mk']!='card' else '')+'.'
+            ay=GON.rut_gon_ay(ay)   # mục 32 C32.2: rút cụm dài khi vượt giới hạn
             fh,fa=full_names(b['lab']); x=b['x']
             c1,c2=(fh,fa) if b['mk'] in('hc','chc') else ('Tài','Xỉu')
             o1,o2=x['sides'][0]['odds'],x['sides'][1]['odds']

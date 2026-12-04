@@ -1470,7 +1470,21 @@ def _ca32_khung_sach():
             and plan['A5']=='=HSTACK("Tier";"Giá lúc";"Mẫu")' and '"Phạm vi mẫu"' in plan['L5'] and '"Ghi chú"' in plan['AJ4']
             and plan['L3'].endswith('Trọng tài: mẫu 12 tháng') and H.lam_sach_khung(fin,{})=={})
 
+def _ca32_xi_gon():
+    from khuon import gon as G
+    from unittest.mock import patch
+    mine=['Jano ter Horst','Raphael Obermair','Laurin Ulrich','Gabriel Vidović','Marvin Pieringer']+[f'Cầu thủ {i}' for i in range(6)]
+    off=['Felix Götze','Tom Baack','Clemens Lippmann','Ruben Müller','Deniz Zeitler']+[f'Cầu thủ {i}' for i in range(6)]
+    r={'mine':mine,'fm_names':off,'fm_pred_type':'standard'}
+    with patch.object(G,'tru_cot',return_value=mine[:5]):
+        bk,ay=G.doi_chieu_xi(r),G.doi_chieu_xi(r,ngan=True)
+    dai='x'*1060+' • Mục 16(c1)(d): thiếu dữ liệu – chưa có giá đối chứng/cặp giá trước và sau'
+    return (len(G.rut_gon_ay(dai))<=1100 and G.rut_gon_ay('ngắn – lưu ý ')=='ngắn – lưu ý '
+            and ay=='khớp mô phỏng 6/11 (55%) • ⚠ lệch 5 trụ cột → thận trọng' and len(bk)<230
+            and 'vào Götze, Baack' in bk and 'ter Horst, Obermair, Ulrich, Vidović, Pieringer dự bị' in bk)
+
 CASES+=[
+    ('32','C32.2 – XI chính thức: AY chỉ % khớp + số trụ cột lệch, BK tên gọn (không vượt giới hạn ô khi chốt)',_ca32_xi_gon),
     ('32','C32.4 – khung hàng 1–5 (cả nhánh ngày cũ) không còn tên nguồn/tiêu đề Nguồn; bộ máy tự làm sạch, giá trị tràn bỏ qua',_ca32_khung_sach),
     ('32','Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách',_ca32_vung_b1),
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
