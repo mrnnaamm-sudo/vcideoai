@@ -300,6 +300,7 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
             if ket_qua is None:   # A1 mục 17/3/4: khung hiển thị chung + dải phong độ/trọng tài (C17.8, C3.2, C4.2)
                 for ma in payload:
                     errors.extend(HT.loi_khung(ma,sim['khung'][ma],[(ngay-dt.date(1899,12,30)).days]))
+                    errors.extend(HT.loi_nguon_khung(ma,sim['khung'][ma]))   # mục 32(d) C32.4
                     errors.extend(HT.loi_dai(ma,sim['o_ghi'][ma]))
         if ket_qua is not None:
             errors.extend(kiem_du.kiem_ket_qua(cells,ket_qua,rr))
