@@ -10,6 +10,7 @@ vào nhánh mẫu cũ và các khối "Căn cứ / Kết luận / Phong độ / 
   • Chạy lại nhiều lần cho cùng kết quả (bỏ nhánh khung chuẩn cũ rồi dựng lại).
   • loi_khung() là phép kiểm tĩnh của cổng chặn; loi_hien_thi_that() kiểm giá trị đã tính trên Sheet.
 """
+from khuon.dinh_danh import HET_KEO
 import re
 
 from khuon.ke_hoach import _doi_so, addr, coord
@@ -58,7 +59,7 @@ def _bo_nhanh_chuan(formula, moc):
 def _khoi_cot(cot, nhan, cot_du_lieu, so_cot_sort=True):
     """Khối 1 cột: n+5 dòng trống (canh với khối NHẬN ĐỊNH & TIER của A5), tiêu đề, rồi dữ liệu theo ngày."""
     q, bb, ar, bc = cot['ngay'], cot['danh_sach'], cot['tran'], cot['gio']
-    r = lambda c: f'${c}$150:${c}$399'
+    r = lambda c: f'${c}$150:${c}${HET_KEO}'
     gio = f'IF(ISNUMBER({r(bc)});TEXT({r(bc)};"hh:mm");{r(bc)})&"|"&{r(ar)}'
     data = (f'CHOOSECOLS(SORT(FILTER(HSTACK(IF({r(cot_du_lieu)}="";"";{r(cot_du_lieu)});{gio};ROW({r(cot_du_lieu)}));'
             f'{r(q)}=ngay);2;TRUE;3;TRUE);1)')
@@ -101,7 +102,14 @@ def ke_hoach_j1(source):
         if new.count(a) != 1:
             raise ValueError(f'C17.8 J1 L5: không thấy đúng 1 mệnh đề dải {cu} để mở rộng')
         new = new.replace(a, b)
-    return {} if new == f else {'L5': new}
+    out = {} if new == f else {'L5': new}
+    # Nới vùng kèo (04/12): mọi tham chiếu $150:$…$399 của khung J1 → $150:$…$HET_KEO
+    for cell in ('A5', 'I5', 'J5', 'K5', 'L5'):
+        cur = out.get(cell, str(source.get(cell, '')))
+        moi = re.sub(r'(\$[A-Z]+\$150:\$[A-Z]+\$)399\b', r'\g<1>' + str(HET_KEO), cur)
+        if moi != cur:
+            out[cell] = moi
+    return out
 
 
 def _khoi_phong_do(cf, tieu_de, tieu_de_tt, cot_tt):
@@ -125,8 +133,8 @@ TIEU_DE_PHONG_DO = ('Đội / trận sắp tới', 'Ngày lịch sử', 'Đối 
                     'Bàn FT (đội–đối thủ)', 'Góc H1 tổng', 'Góc H2 tổng', 'Góc FT tổng', 'Góc đội', 'Góc đối thủ',
                     'Vàng đội', 'Vàng đối thủ', 'Vàng tổng', 'Đỏ đội', 'Đỏ đối thủ', 'Thẻ quy đổi (vàng+2×đỏ)',
                     'Cầm bóng %', 'Sút (đội–đối thủ)', 'Sút trúng (đội–đối thủ)', 'Phạm lỗi (đội–đối thủ)',
-                    'Cứu thua (đội–đối thủ)', 'Nguồn')
-TIEU_DE_TRONG_TAI = ('Trận', 'Trọng tài', 'Nguồn mẫu', 'Số trận', 'Vàng TB/trận', 'TB giải', 'Thẻ đỏ', 'Lỗi/trận',
+                    'Cứu thua (đội–đối thủ)', 'Ghi chú')
+TIEU_DE_TRONG_TAI = ('Trận', 'Trọng tài', 'Phạm vi mẫu', 'Số trận', 'Vàng TB/trận', 'TB giải', 'Thẻ đỏ', 'Lỗi/trận',
                      'Đánh giá', 'Ghi chú thị trường')
 NHAN_CAN_CU = 'CĂN CỨ • LỰC LƯỢNG • TRỌNG TÀI'
 NHAN_KET_LUAN = 'KẾT LUẬN • ƯU TIÊN'
@@ -136,6 +144,7 @@ NHAN_TIER = 'Tier theo mục 8 • A/B: xét Ưu tiên/TOP • C+: ½R mô phỏ
 def a5_chuan(a5_mau):
     """Khung A5 6 khối (mục 17) dùng ngày trong B1: lấy từ nhánh đã kiểm của mẫu, bỏ mọi ngày cứng."""
     out = re.sub(r'LET\(ngay;\d{5};', 'LET(ngay;$B$1;', a5_mau, count=1)
+    out = re.sub(r'(\$[A-Z]+\$150:\$[A-Z]+\$)399\b', r'\g<1>' + str(HET_KEO), out)   # nới vùng kèo 04/12
     if re.search(r'(?<![\d$])4636\d(?!\d)', out):
         raise ValueError('Mẫu A5 còn ngày cứng')
     return out
@@ -355,7 +364,7 @@ def vung_doc(ma):
     cf = GIAI[ma]
     cot, tab = cf['cot'], cf['tab']
     q = lambda r: f"'{tab}'!{r}"
-    out = [q(o_khung(ma)), q('AN150:BI399' if ma == 'CL' else 'AQ150:BL399')]
+    out = [q(o_khung(ma)), q(f'AN150:BI{HET_KEO}' if ma == 'CL' else f'AQ150:BL{HET_KEO}')]
     for dai, het in ((cf['vung_phong_do'], cot['het_phong_do']), (cf['vung_trong_tai'], cot['het_trong_tai'])):
         out += [q(f"{cot['khoi']}{a}:{het}{b}") for a, b in dai]
     return out

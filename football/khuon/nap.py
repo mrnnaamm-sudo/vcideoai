@@ -487,7 +487,9 @@ def luc_luong(md,tid,bo_sung=None):
         parts.append('thiếu dữ liệu – chưa có đội hình dự kiến/chính thức'+
                      (' (FotMob chỉ nêu XI trận trước)' if kind=='lastStarting11' else ''))
     return dict(du_luc_luong=complete,du=complete and xi is not None,
-                txt=' • '.join(parts),players=by_status,xi=xi)
+                txt=' • '.join(parts),players=by_status,xi=xi,so_do=team.get('formation') if xi else None,
+                nhom_thieu=[label for label in ('chấn thương','treo giò','nghi ngờ')
+                            if f'{label}: thiếu dữ liệu' in ' • '.join(parts)])
 
 
 def pred_names(tin):

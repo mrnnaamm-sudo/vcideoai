@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 import ghi_sheet_sa as G
 from khuon.giai import GIAI
 from khuon.hien_thi import loi_hien_thi_that, format_thieu
+from khuon.dinh_danh import HET_KEO
 from khuon.ke_hoach import addr, coord
 
 
@@ -36,11 +37,11 @@ def luoi(vr):
 
 def dem(tok, cf, s, tab=None):
     col = cf['cot']
-    vr = doc(tok, [f"'{tab or cf['tab']}'!{col['ngay']}150:{col['het_danh_sach']}399"], 'UNFORMATTED_VALUE')[0]
+    vr = doc(tok, [f"'{tab or cf['tab']}'!{col['ngay']}150:{col['het_danh_sach']}{HET_KEO}"], 'UNFORMATTED_VALUE')[0]
     g = luoi(vr)
     c_ngay, c_tran, c_ds = (coord(col[k] + '1')[0] for k in ('ngay', 'tran', 'danh_sach'))
-    so_keo = sum(1 for r in range(150, 400) if g.get(addr(c_ds, r)) == s)
-    tran = {g.get(addr(c_tran, r)) for r in range(150, 400) if g.get(addr(c_ngay, r)) == s}
+    so_keo = sum(1 for r in range(150, HET_KEO + 1) if g.get(addr(c_ds, r)) == s)
+    tran = {g.get(addr(c_tran, r)) for r in range(150, HET_KEO + 1) if g.get(addr(c_ngay, r)) == s}
     return so_keo, len(tran - {None})
 
 
@@ -49,11 +50,11 @@ def gia_lap(tok, ma, tam, sid, s0, s1):
     dải khung đọc) để nghiệm thu khung chuẩn của tab chưa có ngày nào từ mốc (vd CL)."""
     import re
     cf = GIAI[ma]; col = cf['cot']
-    vr = doc(tok, [f"'{tam}'!{col['ngay']}150:{col['het_danh_sach']}399"], 'UNFORMATTED_VALUE')[0]
+    vr = doc(tok, [f"'{tam}'!{col['ngay']}150:{col['het_danh_sach']}{HET_KEO}"], 'UNFORMATTED_VALUE')[0]
     g = luoi(vr); data = []
     for k in ('ngay', 'danh_sach'):
         c = coord(col[k] + '1')[0]
-        data += [{'range': f"'{tam}'!{addr(c, r)}", 'values': [[s1]]} for r in range(150, 400) if g.get(addr(c, r)) == s0]
+        data += [{'range': f"'{tam}'!{addr(c, r)}", 'values': [[s1]]} for r in range(150, HET_KEO + 1) if g.get(addr(c, r)) == s0]
     c0, c1 = coord(col['khoi'] + '1')[0], coord(col['het_phong_do'] + '1')[0]
     vr = doc(tok, [f"'{tam}'!{col['khoi']}2000:{col['het_phong_do']}5000"], 'UNFORMATTED_VALUE')[0]
     pd, tt = [], []

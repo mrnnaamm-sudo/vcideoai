@@ -98,7 +98,8 @@ def kiem(payload, sim, giai, *, engine=None):
                 errors.append(f'{ma} {mid} AQ:BL: mục 17/31 thiếu hoặc trùng thị trường của trận')
         errors.extend(f'{ma} {e}' for e in loi_keo(rows,tab=ma))
         errors.extend(f'{ma} {cot["khoi"]}:{cot["het_phong_do"]} {e}' for e in loi_phong_do(rows,form))
-        errors.extend(f'{ma} {cot["khoi"]}:{cot["het_trong_tai"]} {e}' for e in loi_trong_tai({d['lab'] for d in rows.values()},refs))
+        errors.extend(f'{ma} {cot["khoi"]}:{cot["het_trong_tai"]} {e}' for e in loi_trong_tai({d['lab'] for d in rows.values()},refs,
+                      gon=any('nguon_chi_tiet' in d for d in rows.values())))   # mục 32 chỉ áp lượt theo khuôn mới
         if ma in sim.get('hien_thi',{}):
             errors.extend(f'{ma} {e}' for e in loi_hien_thi(sim['hien_thi'][ma],ma=ma,partial=True))
     return errors
@@ -166,7 +167,7 @@ def main():
     for ma in leagues:
         cf=GIAI[ma]
         c=cf['cot']
-        print(f"{cf['tab']}: B1, {c['ngay']}150:{c['ket_luan']}399, {c['danh_sach']}150:{c['loi_da']}399, "
+        print(f"{cf['tab']}: B1, {c['ngay']}150:{c['ket_luan']}2199, {c['danh_sach']}150:{c['loi_da']}2199, "
               f"TOP/Ưu tiên, phong độ và trọng tài ở L"
               + (f" • {c['thuc_te']}:{c['ket_qua']} và RR ngày" if a.sau_tran else ''))
     if errors:

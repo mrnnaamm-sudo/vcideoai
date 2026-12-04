@@ -20,6 +20,7 @@ from khuon.dinh_danh import cung_tran, doi_key, dong_keo, khoa_keo, utc
 from khuon.ke_hoach import dia_chi
 from khuon import hien_thi as HT
 from khuon.trinh_bay import payload,bk_text,chk,doi_chieu_xi
+from khuon import gon as GON
 from khuon.phong_do import du_lieu
 from pathlib import Path
 from functools import lru_cache
@@ -217,6 +218,8 @@ for ma in a.giai.split(','):
         comparison=PREV.get(mid) or [None,None]
         official=[dict(q,mine=before or q['mine']) if q else None for q,before in zip(r['lineup_raw'],comparison)]
         bk=bk_text(r,official)
+        # mục 27(f)+32: XI chính thức lệch trụ cột so với mô phỏng → thận trọng (ngưỡng phản bác 0,95)
+        lineup=tuple(dict(L,than_trong=bool(GON.key_lech(q))) if L else L for L,q in zip(r['lineup'],official))
         # mục 31: đối đầu – chỉ ghi chú (cờ CẦU/XEN KẼ theo mốc Tài/Xỉu bàn hiện tại; ĐÁ TỆ KHI GẶP theo điểm 5 trận mẫu)
         p5=(pts5(r['H']) if len(r['H'])>=5 else None,pts5(r['A']) if len(r['A'])>=5 else None)
         h2h_th=r.get('h2h_th',r['th'])
@@ -250,7 +253,7 @@ for ma in a.giai.split(','):
                 h2h_nguon=r.get('h2h_nguon'),
                 names=([shown_h],[shown_a]),flags=r['cs']['fl'],cs=r['cs'],kv=kv,
                 price_src=(('Pinnacle '+(P2.get('stamp') or ('thiếu giờ chụp, ngày '+NGAY))+' • '+P2['source']) if mk in('hc','tot') else 'người dùng') if s['odds'] else None,
-                move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') else None,elo=(eh,ea),sched=r['sched'],lineup=r['lineup'],
+                move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
                 card=dict(ref=ref,kv_card=kv.get('card'),char=char,elo=(eh,ea),big=(eh>=1800 and ea>=1800) or derby or decisive,pl=(ma=='PL')),
                 time=r['gio'],lab=r['lab'],hn=shown_h,an=shown_a,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=' • '.join(filter(None,(r.get('nguon_tran'),odds_text))),tinh_chat=dict(tcm,derby=derby,quyet_dinh=decisive,nhieu_loi=many_fouls,het_dong_luc=no_motivation),
                 fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,identity=identity[mk],kick=r['kick'],
@@ -290,9 +293,9 @@ for b in BETS:
             b['nguon_muc']['xi']['trang_thai']==NG.PENDING) else ''
         PAY.setdefault(b['tab'],{})[b['row']]=dict(
             mau=sorted({q['lg'] for q in b['H']+b['A']}),price_src=None,mk='h1',
-            asy=['','',note,H2H.ghi_buoc(b),'C',' • '.join(filter(None,(SRC,b['nguon_tran'],b['h2h_nguon'],b['nguon_ft'],b['nguon_h1']))),'KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH • '+note+' • C • không vào • '+H2H.ghi_buoc(b)+(' • '+why if why else '')+pending+chk(b['steps'],b['kiem'])],
+            asy=['','',note,H2H.ghi_buoc(b),'C','Chờ giá','KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH • '+note+' • C • không vào • '+H2H.ghi_buoc(b)+(' • '+why if why else '')+pending+chk(b['steps'],b['kiem'])],
             odl=[SER,b['time'],f"{b['time']} • {b['lab']}",'Góc H1','','','','',''],
-            bl='thiếu dữ liệu – dưới 8 mẫu góc H1 • '+b['cs']['txt'],bk=None,fotmob=b['fotmob'],chot=b['chot'],lab=b['lab'],ser=SER,pri=None,top=None,t='C',mid=b['mid'],steps=b['steps'],abn=None,identity=b['identity'],kiem=b['kiem'],nguon_muc=b['nguon_muc'])
+            bl='thiếu dữ liệu – dưới 8 mẫu góc H1 • '+b['cs']['txt'],bk=None,nguon_chi_tiet=' • '.join(filter(None,(SRC,b['nguon_tran'],b['h2h_nguon'],b['nguon_ft'],b['nguon_h1']))),fotmob=b['fotmob'],chot=b['chot'],lab=b['lab'],ser=SER,pri=None,top=None,t='C',mid=b['mid'],steps=b['steps'],abn=None,identity=b['identity'],kiem=b['kiem'],nguon_muc=b['nguon_muc'])
 out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b['lab'],side=b['s']['side'],line=None if b.get('nodata') is not None else b['x']['line'],odds=b['s']['odds'],
           ps=b['s']['ps'],psa=b['s']['psa'],pm=b['s']['pm'],pf=b['s']['pf'],ev=b['s']['ev'],evm=b['s']['evm'],t=b['t'],tier_truoc_nguon=b.get('tier_truoc_nguon'),steps=b['steps'],notes=b['notes'],
           pri=b.get('pri'),top=b.get('top'),abn=b.get('abn'),sides=[dict(side=z['side'],odds=z['odds']) for z in b['x']['sides']],price_src=b['price_src'],elo=b['elo'],

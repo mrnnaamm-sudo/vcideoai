@@ -65,6 +65,7 @@ CASES=[
  ('27','Đội hình giả định phản bác (tấn công đội mình theo ≤ 0,90) → hạ 1 bậc', lambda: T(bet(lineup=({'att':(0.85,False),'def':(1.0,False)},{'att':(1.0,False),'def':(1.0,False)})))=='B'),
  ('27','Đội hình ủng hộ → chỉ điểm cộng, KHÔNG nâng (B giữ B)', lambda: T(bet(ev=0.06,evm=0.03,lineup=({'att':(1.0,False),'def':(1.0,False)},{'att':(0.8,False),'def':(0.8,False)})))=='B'),
  ('27','Hai nguồn đội hình lệch (⚠) → chưa hạ', lambda: T(bet(lineup=({'att':(0.85,True),'def':(1.0,False)},{'att':(1.0,False),'def':(1.0,False)})))=='A'),
+ ('27','27(f)+32: XI chính thức lệch trụ cột → thận trọng: 0,93 bị hạ (ngưỡng 0,95), không lệch thì 0,93 giữ', lambda: T(bet(lineup=({'att':(0.93,False),'def':(1.0,False),'than_trong':True},{'att':(1.0,False),'def':(1.0,False)})))=='B' and T(bet(lineup=({'att':(0.93,False),'def':(1.0,False)},{'att':(1.0,False),'def':(1.0,False)})))=='A'),
  ('14(8c)','Tin lực lượng ỦNG HỘ kèo chỉ ghi điểm cộng, KHÔNG nâng tier', lambda: T(bet(ev=0.06,evm=0.03,news=[dict(how='note',muc='7',why='tin ủng hộ')]))=='B'),
  ('7','Tin lực lượng phản bác (hạ) → hạ 1 bậc', lambda: T(bet(news=[dict(how='down',muc='7',why='vắng trụ cột')]))=='B'),
  ('14(1)','Giá Pinnacle đi ngược cửa chọn trước giờ đá → hạ thẳng C', lambda: T(bet(move=dict(back=True,txt='mốc dịch ngược ¼')))=='C'),
@@ -244,7 +245,7 @@ CASES+=[
  ('23','Thiếu khối lịch bị báo lỗi',lambda: (lambda d: (d['asy'].__setitem__(3,d['asy'][3].replace('Mục 23:','')),any('mục 23' in e for e in loi_keo({200:d})))[1])(_readback())),
  ('27','BK mất lý do hoặc để trống bị báo lỗi',lambda: any('mục 27' in e for e in loi_keo({200:dict(_readback(),bk='chưa có')}))),
  ('31','AV/AY sai khác bị báo lỗi',lambda: (lambda d:(d['asy'].__setitem__(6,d['asy'][6].replace('4/5 (80%)','2/5 (40%)')),any('AV/AY' in e for e in loi_keo({200:d})))[1])(_readback())),
- ('4','Trọng tài chưa công bố chỉ đạt khi có lý do',lambda: bool(loi_trong_tai(['A – B'],[])) and not loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']])),
+ ('4','Trọng tài chưa công bố chỉ đạt khi có lý do',lambda: bool(loi_trong_tai(['A – B'],[])) and not loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','–','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']]) and bool(loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']]))),
 ]
 
 from pathlib import Path
@@ -430,7 +431,7 @@ CASES += [
  ('26','C26.1: nhóm không có EV chốt ghi thiếu, không gộp lẫn mẫu số',
     lambda: grp([{'rr':.5,'res':'Thắng nửa','pe':None,'ev':None}])['z'] is None),
  ('27','C27.3: đối chiếu XI vào/ra so lượt trước, tính lại số trùng',
-    lambda: 'trùng 1/11, vào Á, ra C' in __import__('khuon.trinh_bay',fromlist=['doi_chieu_xi'])
+    lambda: 'khớp mô phỏng 1/11 (9%), vào Á, ra C' in __import__('khuon.trinh_bay',fromlist=['doi_chieu_xi'])
        .doi_chieu_xi({'mine':['A','C'],'fm_names':['A','Á'],'agree':0})),
 ]
 
@@ -486,14 +487,14 @@ def _fixture_cong():
         for i in range(1,11):
             stamp=(ngay-timedelta(days=i)).strftime('%d/%m/%Y')
             comp='ACL Elite' if i==1 else 'J1 League'
-            src='FotMob • xG thiếu – chưa công bố • góc H1 thiếu – chưa công bố'
+            src='xG thiếu – chưa công bố • góc H1 thiếu – chưa công bố'
             form.append([ser,label,stamp,f'Đội {i}','Nhà',comp,'Thắng','1–0','2–0',
                          *([3,4,7] if i<=7 else ['','',7]),4,3,1,2,3,0,0,3,50,
                          '8–6','5–4','4–3','3–2',src])
         form.append([ser,label,'TB 10 trận','','','sân nhà: 10 trận','10T','1–0','2–0',3,4,7,4,3,1,2,
                      3,0,0,3,50,'8–6','5–4','4–3','3–2',
-                     'FotMob • Góc H1 7/10; H2 7/10 • xG thiếu – FotMob không công bố (0/10 trận)'])
-    ref=[ser,f'12:00 • {match}','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ',
+                     'Góc H1 7/10; H2 7/10 • xG thiếu – chưa công bố (0/10 trận)'])
+    ref=[ser,f'12:00 • {match}','Chưa công bố','–','','','','','','CHỜ CÔNG BỐ',
          'thiếu dữ liệu – nguồn chưa công bố trọng tài']
     for span,rows in (('BP2600:CO2621',form),('BP2530:BZ2530',[ref])):
         before.append(dict(range=f"'{tab}'!{span}",values=[]))
@@ -506,7 +507,7 @@ def _fixture_cong():
                        formulas=dict({c:'=IF(ISNUMBER($B$1);"khung";"")' for c in ('I1','I2','J2','I4','J4','I5')},
                                      I3='=IF(ISNUMBER($B$1);"Chốt giá và đội hình 20 phút trước giờ đá";"")',
                                      A5='=IF(ISNUMBER($B$1);"DANH SÁCH KÈO|NHẬN ĐỊNH & TIER|TOP 1|ƯU TIÊN MỖI TRẬN|'
-                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|Tier C+|$AQ$150:$AQ$399";"")',
+                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|Tier C+|$AQ$150:$AQ$2199";"")',
                                      L5='=IF(ISNUMBER($B$1);"'+'|'.join(_j1_l5_dai())+'|TRỌNG TÀI CÁC TRẬN";"")')))
     return ngay,engine,{'J1':sheet},before,plan
 
@@ -925,7 +926,7 @@ def _ca14_gate():
     corrupt=_readback()
     corrupt.update(mk='hc',t='B',nguon_muc=data,pri=1)
     return (b['t']=='C' and not b.get('pri') and not b.get('top')
-            and 'Thiếu nguồn (đã thử: FotMob trang công khai, ESPN)' in shown
+            and 'H2H Thiếu nguồn' in shown and 'đã thử' not in shown
             and not NG.loi_keo(b,shown)
             and any('thiếu nguồn bắt buộc' in e for e in loi_keo({200:corrupt})))
 
@@ -962,7 +963,7 @@ def _ca14_cham():
     o=ket_qua_keo(dict(mk='h1',t='A',pri=1,top='TOP',odds=2,chot=True),
                   {'nguon_cham':{'score_h1':NG.report(NG.chain('score_h1'))}})
     return (o['t']=='C' and o['pri'] is None and o['top'] is None and o['rr'] is None
-            and 'Thiếu nguồn (đã thử:' in o['az'])
+            and 'Thiếu nguồn' in o['az'] and 'đã thử' not in o['az'])
 
 
 CASES += [
@@ -1240,9 +1241,9 @@ def _ca_khung_cl():
     src={c:'=IF(OR($B$1=46351;$B$1=46352);"x";"y")' for c in ('A2','A3','I1','I4','J4','A5','I5','J5','J2','L3')}
     moi=H.ke_hoach_khung('CL',src,H.MAU_A5)
     gop=dict(src,**moi)
-    return (not H.loi_khung('CL',gop,[46365]) and '$AN$150:$AN$399' in gop['I5']
-            and '$AN$150:$AN$399=ngay' in H._doi_so(gop['A5'][1:],'IF')[1]
-            and '$AY$150:$AY$399=ngay' in H._doi_so(gop['A5'][1:],'IF')[1] and 'VSTACK($BM$3000:$BM$3399;$BM$3700:$BM$4999)=ngay' in gop['J5'])
+    return (not H.loi_khung('CL',gop,[46365]) and '$AN$150:$AN$2199' in gop['I5']
+            and '$AN$150:$AN$2199=ngay' in H._doi_so(gop['A5'][1:],'IF')[1]
+            and '$AY$150:$AY$2199=ngay' in H._doi_so(gop['A5'][1:],'IF')[1] and 'VSTACK($BM$3000:$BM$3399;$BM$3700:$BM$4999)=ngay' in gop['J5'])
 
 
 def _ca_dai_phong_do():
@@ -1422,7 +1423,44 @@ def _ca06_mat_gia():
     loi=loi_mat_gia(before,xoa)
     return len(loi)==2 and all('C06.4' in e for e in loi) and not loi_mat_gia(before,giu)
 
+
+def _ca32_tinh_gon():
+    from khuon import gon as G
+    from rules.noi_dung import GON_loi
+    raw=dict(best=['A','B','C'],key=['A','D'],fm_names=['A','X','C','E','F','G','H','I','J','K','L'],
+             mine=['A','B','C','E','F','G','H','I','J','K','L'],fm_pred_type='standard',shape={'DEF':4,'MID':3,'FWD':3})
+    ll=dict(players={'out':[dict(name='D',evidence=[dict(reason='injury')]),dict(name='Z',evidence=[dict(reason='injury')])],
+                     'unknown':[],'in':[]},xi=dict(kind='predicted',players=['A','C']),so_do='4-3-3',nhom_thieu=[])
+    t=G.luc_luong('Đội',ll,raw)
+    xi=G.doi_chieu_xi(raw)
+    sach=dict(mk='tot',asy=['','','Mẫu','Gộp 60%','B','Giá lúc 18:30 04/12','kết luận'],bk='',bl='',nguon_chi_tiet='Pinnacle 2026-12-04T11:30Z')
+    ban=dict(sach,asy=['','','Mẫu','x'*451,'B','FotMob: https://www.fotmob.com/match/1','kết luận'])
+    loi=GON_loi(ban)
+    return (t.startswith('Đội: chấn thương: D (+1 ít ra sân)') and 'đội hình dự kiến 4-3-3, trụ cột có thể dự bị: B' in t
+            and 'khớp mô phỏng 10/11 (91%)' in xi and '⚠ lệch trụ cột: B dự bị' in xi and G.key_lech(raw)==['B dự bị']
+            and not GON_loi(sach) and any('C32.1 AX' in e for e in loi) and any('C32.2 AV' in e for e in loi)
+            and G.ax(dict(mk='hc',s={'odds':1.9},price_src='Pinnacle 2026-12-04T11:30:32Z'))=='Giá lúc 18:30 04/12'
+            and G.ax(dict(mk='cor',s={'odds':1.9}))=='Giá người dùng gửi' and G.ax(dict(mk='cor',s={'odds':None}))=='Chờ giá'
+            and '(kém đầu 2đ' in G.lich('mục tiêu x (suy từ BXH: kém đầu bảng 2 điểm, còn 3 trận theo lịch mùa)'))
+
+
+def _ca32_vung_b1():
+    from khuon.dinh_danh import dong_keo, HET_KEO
+    from khuon.giai import GIAI
+    from khuon.ke_hoach import addr, coord
+    from rules.noi_dung import loi_hien_thi
+    cf=GIAI['EL']; col=cf['cot']
+    first,last=coord(col['ngay']+'1')[0],coord(col['loi_da']+'1')[0]
+    cells={addr(c,r):'' for r in range(150,HET_KEO+1) for c in range(first,last+1)}
+    for r in range(200,250): cells[f"{col['ngay']}{r}"]=46350
+    row=dong_keo(cells,col,46366,'A (Nhà) – B (Khách)',['chc'],cf['vung_chc'],set())
+    rule=dict(strict=True,condition=dict(type='ONE_OF_RANGE',values=[{'userEnteredValue':"='Champions League'!$BK$5:$BK$5000"}]))
+    b1=[e for e in loi_hien_thi({'B1':dict(value='',dataValidation=rule),'ngay':['10/12/2026']},ma='CL',partial=True) if 'B1' in e]
+    return row=={'chc':400} and HET_KEO==2199 and not b1 and cf['vung_chinh'][-1]==(600,2199)
+
 CASES+=[
+    ('32','Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách',_ca32_vung_b1),
+    ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
 ]

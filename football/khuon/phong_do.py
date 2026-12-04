@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from khuon import nap, fotmob as FM, nguon as NG
+from khuon import nap, fotmob as FM, nguon as NG, gon as GON
 from corner_style import stats_of, _num
 
 
@@ -42,20 +42,19 @@ def record(q):
     stats={'cầm bóng':('BallPossesion','cam_bong'),'sút':('total_shots','sut'),
            'sút trúng':('ShotsOnTarget','sut_trung'),'lỗi':('fouls','pham_loi'),'cứu thua':('keeper_saves',None)}
     out={}
-    sources=list(q['nguon_so_lieu'].values())
-    chosen='ESPN' if external else 'FotMob'
+    sources=GON.thieu(q['nguon_so_lieu'].values())   # mục 32: không ghi tên nguồn
     for label,(key,alt) in stats.items():
         p=nap._pair(external.get(alt) if external else S.get(key))
         out[label]=(p[i],p[j]) if p else None
         if p is None:
-            sources.append(f'{label} thiếu – {chosen} không công bố')
+            sources.append(f'{label} thiếu – chưa công bố')
     if ht is None:
-        sources.append(f'bàn H1 thiếu – {chosen} chưa có mốc kết thúc hiệp')
+        sources.append('bàn H1 thiếu – chưa có mốc kết thúc hiệp')
     out['ht']=(ht[i],ht[j]) if ht else None
     out['xg']=(q['xgf'],q['xga']) if q.get('xgf') is not None else None
     if out['xg'] is not None:
         sources.append('xG ghi–lọt '+format_pair(out['xg']))
-    out['nguon']=f"{q['nguon']} trận {q['mid']} • "+' • '.join(sources)
+    out['nguon']=' • '.join(dict.fromkeys(sources)) or 'đủ số liệu'
     return out
 
 
@@ -88,13 +87,13 @@ def phong_do_team(ser,lab,R,H1,is_home):
     b=[q for q in H1 if q['mid'] not in base]
     h1_count=sum(q.get('h1') is not None for q in H1)
     h2_count=sum(row[10]!='' for row in rows)
-    notes=[f'FotMob • Góc H1 {h1_count}/{len(H1)}; H2 {h2_count}/{len(R)}',
-           f"xG {avg_pair(p['xg'] for p in data) or 'thiếu – FotMob không công bố'} ({sum(p['xg'] is not None for p in data)}/{len(R)} trận)"]
+    notes=[f'Góc H1 {h1_count}/{len(H1)}; H2 {h2_count}/{len(R)}',
+           f"xG {avg_pair(p['xg'] for p in data) or 'thiếu – chưa công bố'} ({sum(p['xg'] is not None for p in data)}/{len(R)} trận)"]
     if len(R)<10:
-        notes.append(f'thiếu mẫu – nguồn chỉ có {len(R)} trận hợp lệ và chưa đủ trận cúp để bù')
+        notes.append(f'thiếu mẫu – chỉ có {len(R)} trận hợp lệ và chưa đủ trận cúp để bù')
     if b:
         notes.append('Mẫu H1 riêng • BÙ SỐ LIỆU: '+', '.join(
-            f"{q['date']} {q['opp']} ({q['lg']}, #{q['mid']}, H1 {n(q['h1'])}; {q['nguon_h1']})" for q in b))
+            f"{q['date']} {q['opp']} ({q['lg']}, H1 {n(q['h1'])})" for q in b))
     venue='sân nhà' if is_home else 'sân khách'
     same=thanh_tich([q for q in R if q['home']==is_home])
     rows.append([ser,lab,f'TB {len(R)} trận','','',f'{venue}: {same}',thanh_tich(R),
@@ -129,15 +128,15 @@ def dong_trong_tai(m,ma,ser):
         effect='Theo mục 5' if label not in ('MẪU MỎNG','CHỜ CÔNG BỐ') else 'Chưa đủ mẫu trọng tài để xét B/C+ theo mục 5'
     missing=[]
     if not nm:
-        missing.append('nguồn chưa công bố trọng tài')
+        missing.append('trọng tài')
     else:
         missing.extend(k for k,v in [('số trận',rm or None),('vàng',yc),('TB giải',avg_league),
                                      ('đỏ',r.get('red')),('lỗi',r.get('fouls'))] if v is None)
-    why=('thiếu dữ liệu – nguồn chưa công bố: '+', '.join(missing)+' • ') if missing else ''
+    why=('thiếu dữ liệu – chưa công bố: '+', '.join(missing)+' • ') if missing else ''
     trace=(m.get('nguon_muc') or {}).get('ref')
-    if trace and not nm:
-        why+=' • '+NG.text(trace)+' • '
-    return [ser,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố',source,rm or '',
+    if trace and not nm and NG.text(trace)!=NG.PENDING:
+        why=why.removesuffix(' • ')+f' ({NG.text(trace).lower()}) • '
+    return [ser,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố',GON.pham_vi_trong_tai(source,yc),rm or '',
             n(yc,2),n(avg_league,2),n(r.get('red'),2),n(r.get('fouls'),2),label,why+effect]
 
 

@@ -1,0 +1,161 @@
+"""MỤC 32 – TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23:20, mọi tab):
+Sheet chỉ ghi dữ liệu chính – không tên nguồn, link, tên trang, mã HTTP, 'đã thử'. Hồ sơ nguồn đầy đủ lưu trong
+engine/sheet_engine (khóa nguon_chi_tiet, fotmob, nguon_muc, price_src) để cổng chặn kiểm. Đội hình: sơ đồ + tên
+trụ cột vắng/nghi ngờ/có thể dự bị, không liệt kê cả 11 người. Mỗi ô có giới hạn độ dài (GIOI_HAN)."""
+import re
+from datetime import datetime, timedelta, timezone
+
+# Giới hạn ký tự mỗi ô (C32.2). AV dòng chấp bàn chứa thêm H2H + mục 7 + mục 23 nên rộng hơn.
+GIOI_HAN = {'AU': 300, 'AV_hc': 1600, 'AV': 450, 'AX': 40, 'AY': 1100, 'BK': 600, 'BL': 900}
+# Dấu hiệu nguồn/link không được xuất hiện trên Sheet (C32.1)
+_NGUON = re.compile(r'https?://|www\.|\.com\b|\.jp\b|\(đã thử|\bAPI \d{3}\b|\bArcadia\b|\bOdds API\b'
+                    r'|\bFotMob\b|\bESPN\b|\bPinnacle\b|\bPitchLab|\bTransfermarkt\b|\bClubElo\b|\bSports Mole\b'
+                    r'|\bJ\.League\b|nguồn bổ sung|\(nguồn ')
+_VN = timezone(timedelta(hours=7))
+TRU_COT_TOI_DA = 4
+
+
+def loi_nguon(text):
+    m = _NGUON.search(str(text or ''))
+    return m[0] if m else None
+
+
+def gio_vn(stamp):
+    m = re.search(r'(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?)', str(stamp or ''))
+    if not m:
+        return None
+    t = datetime.fromisoformat(m[1].replace('Z', '+00:00'))
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    return t.astimezone(_VN).strftime('%H:%M %d/%m')
+
+
+def ax(b):
+    """Cột AX: chỉ thời điểm giá (dữ liệu chính), không tên nguồn."""
+    s = b['s']
+    if not s.get('odds'):
+        return 'Chờ giá'
+    if b['mk'] in ('hc', 'tot'):
+        gio = gio_vn(b.get('price_src'))
+        return f'Giá lúc {gio}' if gio else 'Giá sát giờ (thiếu giờ chụp)'
+    return 'Giá người dùng gửi'
+
+
+def tru_cot(raw):
+    """Cầu thủ quan trọng = đội hình mạnh nhất từ 10 trận mẫu + 6 chỉ số cao nhất (mục 27a)."""
+    if not raw:
+        return None
+    return list(dict.fromkeys([*(raw.get('best') or ()), *(raw.get('key') or ())]))
+
+
+def _ds(names, quan_trong):
+    if quan_trong is None:
+        chinh, phu = list(names), []
+    else:
+        chinh = [n for n in names if n in quan_trong]
+        phu = [n for n in names if n not in quan_trong]
+    them = len(chinh) - TRU_COT_TOI_DA if len(chinh) > TRU_COT_TOI_DA else 0
+    txt = ', '.join(chinh[:TRU_COT_TOI_DA]) + (f' +{them}' if them else '')
+    if phu:
+        txt = (txt + ' ' if txt else 'không trụ cột ') + f'(+{len(phu)} ít ra sân)'
+    return txt or 'không'
+
+
+def du_bi(raw, ll):
+    """Trụ cột có thể bị thay ra: có trong đội hình mạnh nhất nhưng không ở XI dự kiến/giả định, không vắng."""
+    if not raw:
+        return []
+    vang = {r['name'] for st in ('out',) for r in ((ll or {}).get('players') or {}).get(st, ())}
+    xi = ((ll or {}).get('xi') or {}).get('players') or raw.get('fm_names') or raw.get('mine') or ()
+    return [p for p in raw.get('best') or () if p not in xi and p not in vang]
+
+
+def luc_luong(nm, ll, raw):
+    """Mục 7 gọn: sơ đồ + trụ cột chấn thương/treo giò/nghi ngờ + trụ cột có thể dự bị."""
+    if not ll:
+        return f'{nm}: thiếu dữ liệu – chưa nhận được tin lực lượng'
+    qt = tru_cot(raw)
+    by = ll.get('players') or {}
+    nhom = {'injury': [], 'suspension': [], 'doubt': []}
+    for st in ('out', 'unknown'):
+        for rec in by.get(st, ()):
+            for reason in dict.fromkeys(e['reason'] for e in rec.get('evidence', ()) if e['reason'] in nhom):
+                nhom[reason].append(rec['name'])
+    thieu = set(ll.get('nhom_thieu') or ())
+    parts = []
+    so_do = ll.get('so_do') or (raw and '-'.join(str(raw['shape'][g]) for g in ('DEF', 'MID', 'FWD')
+                                                if isinstance(raw.get('shape'), dict)))
+    for key, label in (('injury', 'chấn thương'), ('suspension', 'treo giò'), ('doubt', 'nghi ngờ')):
+        if label in thieu and not nhom[key]:
+            parts.append(f'{label}: thiếu dữ liệu – chưa xác nhận đủ danh sách')
+        else:
+            parts.append(f'{label}: {_ds(nhom[key], qt)}')
+    xi = ll.get('xi') or {}
+    loai = 'chính thức' if xi.get('kind') == 'standard' else 'dự kiến' if xi else None
+    if loai:
+        db = du_bi(raw, ll)
+        parts.append(f"đội hình {loai} {so_do or ''}".rstrip() + (f", trụ cột có thể dự bị: {', '.join(db[:TRU_COT_TOI_DA])}" if db else ''))
+    else:
+        parts.append('đội hình: thiếu dữ liệu – chưa có đội hình dự kiến/chính thức'
+                     + (f' (sơ đồ quen dùng {so_do})' if so_do else ''))
+    return f'{nm}: ' + ' • '.join(parts)
+
+
+def doi_chieu_xi(r):
+    """Mục 27(f) gọn: % khớp XI chính thức với đội hình mô phỏng + trụ cột lệch (thận trọng)."""
+    off, mine = r.get('fm_names') or [], r.get('mine') or []
+    same = len(set(off) & set(mine))
+    vao = [p for p in off if p not in mine]
+    ra = [p for p in mine if p not in off]
+    lech = key_lech(r)
+    txt = f"XI chính thức khớp mô phỏng {same}/11 ({round(same*100/11)}%)"
+    if vao or ra:
+        txt += f", vào {', '.join(vao) or '–'}, ra {', '.join(ra) or '–'}"
+    if lech:
+        txt += ' • ⚠ lệch trụ cột: ' + ', '.join(lech) + ' → thận trọng (ngưỡng phản bác 0,95)'
+    return txt
+
+
+def key_lech(r):
+    """Trụ cột mô phỏng đá chính nhưng chính thức dự bị, hoặc ngược lại."""
+    if not r or r.get('fm_pred_type') != 'standard' or len(r.get('fm_names') or ()) != 11:
+        return []
+    qt = set(tru_cot(r) or ())
+    off, mine = set(r['fm_names']), set(r.get('mine') or ())
+    return ([f'{p} dự bị' for p in r['mine'] if p in qt and p not in off]
+            + [f'{p} đá chính' for p in r['fm_names'] if p in qt and p not in mine])
+
+
+_LICH = ((r'\(suy từ BXH(?: ESPN)?: ', '('), (r'kém đầu bảng (\d+) điểm', r'kém đầu \1đ'),
+         (r'([+-]?\d+) điểm so với mốc suất đi tiếp/châu lục', r'\1đ so suất châu lục/đi tiếp'),
+         (r'([+-]?\d+) điểm so với mốc xuống hạng', r'\1đ so nhóm xuống hạng'),
+         (r', còn (\d+) trận theo lịch mùa', r', còn \1 trận'),
+         (r'\(c\) chưa có căn cứ gắn cờ hết động lực', '(c) không cờ hết động lực'))
+
+
+def lich(text):
+    """Mục 23 gọn (chỉ chữ hiển thị; hồ sơ giữ nguyên)."""
+    for a, b in _LICH:
+        text = re.sub(a, b, text)
+    return text
+
+
+def thieu(values):
+    """Phong độ (mục 32): chỉ giữ ghi chú 'x thiếu – chưa công bố', bỏ tên nguồn."""
+    out = []
+    for v in values:
+        v = str(v or '')
+        if ' thiếu' in v or v.startswith('thiếu'):
+            nhan = v.split(' – ', 1)[0].split(':', 1)[0].strip()
+            nhan = nhan if ' thiếu' in nhan or nhan.startswith('thiếu') else nhan + ' thiếu'
+            ly_do = v.split(' – ', 1)[1].strip() if ' – ' in v else ''
+            out.append(f"{nhan} – {ly_do if ly_do and not loi_nguon(ly_do) else 'chưa công bố'}")
+    return list(dict.fromkeys(out))
+
+
+def pham_vi_trong_tai(source, ryc):
+    """Khối trọng tài (mục 32): cột 'Phạm vi mẫu' thay cho nguồn."""
+    import re as _re
+    m = _re.search(r'mùa ([^,•]+), qua ([^•]+)', str(source or ''))
+    if m:
+        return f'mùa {m[1].strip()}, qua {m[2].strip()}'
+    return '12 tháng' if ryc is not None else '–'
