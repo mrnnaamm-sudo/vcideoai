@@ -4,7 +4,7 @@ python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran PL:Everton,LL:Valencia --so-
 2) chạy chay.py --tran cho từng trận (A1_META bắt buộc);
 3) gộp: chỉ thay các dòng của trận được chốt trong engine_/sheet_engine_<dd-mm>.json, giữ nguyên ke_hoach_ghi gốc;
 4) ghi results/chot_<dd-mm>_<hhmm>.json = các ô THAY ĐỔI cần update_values (ô null bỏ qua) + in thay đổi tier/TOP/Ưu tiên.
-Sau đó: ghi các vùng lên sheet → đọc AW150:AW249 các tab đã chốt → audit.py + kiem_lech_tt.py → commit/push."""
+Sau đó: ghi các vùng lên sheet → đọc AW150:AW399 các tab đã chốt → audit.py + kiem_lech_tt.py → commit/push."""
 import json,os,re,sys,shutil,argparse,subprocess,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon.giai import GIAI

@@ -51,19 +51,22 @@ def user_odds(ma,hn,an):
         h,_,w=k.partition(' – ')
         if toks(h)&toks(hn) and toks(w)&toks(an): return v
     return {}
+# Vùng dòng (người dùng 04/12: nới tới 399). Kèo chính: 150–199 rồi 250–399; chấp góc: 200–249 rồi 250–399; J1 (chấp góc nằm trong kèo chính): 150–399.
+VUNG_CHINH=[(150,199),(250,399)]; VUNG_CHC=[(200,249),(250,399)]; VUNG_J1=[(150,399)]
 def cap_dong(ma,lab,n,vung):
-    """Dòng ghi: dùng lại dòng đã có cùng ngày + cùng trận; nếu chưa có thì lấy dòng trống liền nhau trong vùng."""
+    """Dòng ghi: dùng lại dòng đã có cùng ngày + cùng trận; nếu chưa có thì lấy dòng trống liền nhau trong vùng (danh sách vùng, xét lần lượt)."""
     rows=SO.get(ma,[])
     def same(l):
         try: h1,a1=l.replace(' (Nhà)','').replace(' (Khách)','').split(' – '); h2,a2=lab.replace(' (Nhà)','').replace(' (Khách)','').split(' – ')
         except ValueError: return False
         return l==lab or (bool(toks(h1)&toks(h2)) and bool(toks(a1)&toks(a2)))
-    have=sorted(r for r,s,l in rows if str(s)==str(SER) and same(l) and vung[0]<=r<=vung[1])
+    have=sorted(r for r,s,l in rows if str(s)==str(SER) and same(l) and any(v0<=r<=v1 for v0,v1 in vung))
     if len(have)>=n: return have[:n]
     used={r for r,s,l in rows if s or l}|{r for t_,rs in CAP.items() if t_==ma for r in rs}
-    for st in range(vung[0],vung[1]-n+2):
-        if all((st+i) not in used for i in range(n)):
-            CAP.setdefault(ma,set()).update(range(st,st+n)); return list(range(st,st+n))
+    for v0,v1 in vung:
+        for st in range(v0,v1-n+2):
+            if all((st+i) not in used for i in range(n)):
+                CAP.setdefault(ma,set()).update(range(st,st+n)); return list(range(st,st+n))
     raise SystemExit(f'DỪNG – hết dòng trống trong vùng {vung} của tab {GIAI[ma]["tab"]}')
 CAP={}
 BETS=[];MATCH={};SLOT={};WARN=[]
@@ -93,9 +96,9 @@ for ma in a.giai.split(','):
         ev['chc']=chc_eval(r['H'],r['A'],*(chc if chc else (None,None,None)),kv)
         mid=f"{ma}{r['mid']}"; MATCH[mid]=[]; SLOT[mid]=f"{r['gio']}"
         main=[m for m in tt if m!='chc' or ma=='J1']
-        rows=cap_dong(ma,r['lab'],len(main),(150,199) if ma!='J1' else (150,299))
+        rows=cap_dong(ma,r['lab'],len(main),VUNG_CHINH if ma!='J1' else VUNG_J1)
         rmap=dict(zip(main,rows))
-        if 'chc' not in rmap: rmap['chc']=cap_dong(ma,r['lab'],1,(200,249))[0]
+        if 'chc' not in rmap: rmap['chc']=cap_dong(ma,r['lab'],1,VUNG_CHC)[0]
         tcm=TC.get(mid,{}) or TC.get(r['lab'],{})
         bk=bk_text(dict(hn=hn,an=an),r['lineup_raw'])
         for mk in tt:
