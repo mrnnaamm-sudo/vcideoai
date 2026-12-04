@@ -1,16 +1,16 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 28/11/2026 10:56 (giờ VN) • Mã phiên bản quy chuẩn: **7fd416a771fb** • Bộ máy ghim: **7fd416a771fb**
+Lập lúc 04/12/2026 09:32 (giờ VN) • Mã phiên bản quy chuẩn: **84d00da6f076** • Bộ máy ghim: **84d00da6f076**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 7fd416a771fb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 7fd416a771fb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 7fd416a771fb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 7fd416a771fb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 7fd416a771fb | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 7fd416a771fb | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | 84d00da6f076 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 84d00da6f076 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 84d00da6f076 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 84d00da6f076 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 84d00da6f076 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 84d00da6f076 | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
 ## 2. Ca kiểm ý nghĩa: 97/97 ĐẠT
 
@@ -24,7 +24,7 @@ Lập lúc 28/11/2026 10:56 (giờ VN) • Mã phiên bản quy chuẩn: **7fd41
 | 3 | Bảng phong độ (cột L trở đi) | d2a2163b7d65 | d2a2163b7d65 | ✔ | Khuôn ghi sheet • khối phong độ BP2300+ | 0/0 |
 | 4 | Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ | eb31f57853de | eb31f57853de | ✔ | Khuôn ghi sheet • khối trọng tài BP2520+ | 0/0 |
 | 5 | Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24) (SIẾT sau RR kỳ 0 | 7e7d5bb8fbdd | 7e7d5bb8fbdd | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ | 11/11 |
-| 6 | Trước trận | 87970b0e64ec | 87970b0e64ec | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 1/1 |
+| 6 | Trước trận | d5a2ca6fa814 | d5a2ca6fa814 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 1/1 |
 | 7 | Tin lực lượng | 88a54636765c | 88a54636765c | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 5/5 |
 | 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | 9777014347f9 | 9777014347f9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 19/19 |
 | 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | 378f413cce2e | 378f413cce2e | ✔ | Xếp Ưu tiên/TOP (engine.rank) • engine.rank | 4/4 |
@@ -45,7 +45,7 @@ Lập lúc 28/11/2026 10:56 (giờ VN) • Mã phiên bản quy chuẩn: **7fd41
 | 24 | TÍNH CHẤT TRẬN CHO KÈO THẺ (nhân vào kỳ vọng thẻ) | 0a40c7974de7 | 0a40c7974de7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '24' • áp cho: Thẻ | 4/4 |
 | 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 0/0 |
 | 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 38c0101423d3 | 38c0101423d3 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 0/0 |
-| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 5a2e0fc9d366 | 5a2e0fc9d366 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 4/4 |
+| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 47065848ef8e | 47065848ef8e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 4/4 |
 | 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | c4cbb5e5ae76 | c4cbb5e5ae76 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 2/2 |
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | e799394475f8 | e799394475f8 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 7/7 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | 6b62412dd08a | 6b62412dd08a | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
@@ -121,10 +121,10 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Thẻ C+: EV 2,01% → C+; 1,99% → C
 - ✔ ĐẠT — Thẻ C+: odds 1,65 → C+; 1,64 → C
 
-### Mục 6 — ✔ khớp (mã 87970b0e64ec)
+### Mục 6 — ✔ khớp (mã d5a2ca6fa814)
 **A1:**
 
-6. Trước trận: cập nhật liên tục; chốt 1 tiếng trước mỗi khung giờ (trọng tài, đội hình, odds, chấn thương), phân tích lại đủ 6 thị trường (chấp bàn, tài xỉu bàn, góc FT, góc H1, thẻ, chấp góc FT; J1 bỏ thẻ theo mục 29g), xếp lại tier, gửi người dùng 2 kèo tự tin nhất mỗi khung. Kèo/mốc/odds KHÔNG tìm được thì BỎ TRỐNG (không tự đoán, không bịa), người dùng sẽ tự điền; khi có giá thì chấm lại ngay theo đủ mục 8, 15, 16. Nguồn giá: chấp bàn và tài xỉu bàn lấy Pinnacle (Odds API) mới nhất; góc FT, góc H1, thẻ, chấp góc lấy giá người dùng gửi; KHÔNG dùng giá quy đổi từ 1X2 hay giá tự ước tính (có giá quy đổi → coi như chờ giá, tier C).
+6. Trước trận: cập nhật liên tục; chốt 20 phút trước giờ đá cho mọi trận của khung (người dùng 01/12, xác nhận 04/12) (trọng tài, đội hình, odds, chấn thương), phân tích lại đủ 6 thị trường (chấp bàn, tài xỉu bàn, góc FT, góc H1, thẻ, chấp góc FT; J1 bỏ thẻ theo mục 29g), xếp lại tier, gửi người dùng 2 kèo tự tin nhất mỗi khung. Kèo/mốc/odds KHÔNG tìm được thì BỎ TRỐNG (không tự đoán, không bịa), người dùng sẽ tự điền; khi có giá thì chấm lại ngay theo đủ mục 8, 15, 16. Nguồn giá: chấp bàn và tài xỉu bàn lấy Pinnacle (Odds API) mới nhất; góc FT, góc H1, thẻ, chấp góc lấy giá người dùng gửi; KHÔNG dùng giá quy đổi từ 1X2 hay giá tự ước tính (có giá quy đổi → coi như chờ giá, tier C).
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ
 
@@ -381,10 +381,10 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Bộ máy:** Quy trình theo lịch • review/ sau mỗi lượt chấm
 
-### Mục 27 — ✔ khớp (mã 5a2e0fc9d366)
+### Mục 27 — ✔ khớp (mã 47065848ef8e)
 **A1:**
 
-27. ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước trận, dựng cho mỗi đội 1 đội hình 11 người mạnh nhất có thể ra sân, dựa trên 10 trận mẫu (mục 1): số phút, số trận đá chính, điểm FotMob, giá trị cầu thủ, các trận quan trọng (C1/EL, đại chiến) → chỉ số chất lượng từng cầu thủ; giữ sơ đồ quen thuộc (số hậu vệ/tiền vệ/tiền đạo hay dùng nhất). (b) Xác suất ra sân: vắng chắc chắn (chấn thương, treo giò được xác nhận) = 0; tin nghi ngờ/chưa xác thực xếp theo % độ tin tưởng (mặc định 50%); xoay tua do lịch dày (mục 23), trận ít quan trọng hoặc trước trận lớn → giảm 10–30% cho trụ cột. (c) Đối chiếu với đội hình dự kiến của FotMob (độ trùng x/11) và lấy trung bình hai nguồn. (d) Tính chỉ số TẤN CÔNG (tiền vệ + tiền đạo), PHÒNG NGỰ (thủ môn + hậu vệ) và TỔNG so với đội hình trung bình trong 10 trận mẫu: ≤ 0,90 = YẾU HƠN mẫu (mẫu đang đánh giá cao đội này), ≥ 1,10 = MẠNH HƠN mẫu. Ghi vào cột BK 'Đội hình giả định (mục 27)' và vào kết luận AY của kèo liên quan. (e) Ảnh hưởng tối đa ±1 bậc tier: đội hình phản bác kèo → hạ 1 bậc (A → B, B → C+, C+ → C). Bộ máy áp: chấp bàn – đội mình theo có tấn công hoặc phòng ngự ≤ 0,90; chấp góc – đội mình theo có tấn công ≤ 0,90; Tài bàn/góc/góc H1 – một trong hai đội tấn công ≤ 0,90; Xỉu bàn – một trong hai đội phòng ngự ≤ 0,90 (chỉ số = trung bình đội hình giả định và FotMob dự kiến); đội hình ủng hộ kèo → chỉ ghi 'điểm cộng', không nâng tier. Hai nguồn lệch nhau (trùng ≤ 6/11 hoặc chênh ngược chiều > 0,2) → chưa hạ, ghi ⚠ và chờ đội hình chính thức. (f) Khi có đội hình chính thức (khoảng 1 giờ trước trận, lúc chốt): so với đội hình giả định (ai vào/ra), tính lại chỉ số; nếu xác nhận yếu hơn mẫu ≥ 10% ở phần phản bác kèo → hạ 1 bậc, bỏ khỏi Ưu tiên/TOP; ghi kết quả đối chiếu vào AY. (g) Đây chỉ là 1 tiêu chí phụ bên cạnh mẫu, mô hình, thị trường; không tự tạo kèo và không dùng một mình để phán đoán. Sau mỗi tuần rà soát RR các kèo có/không có cờ đội hình để đánh giá tiêu chí.
+27. ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước trận, dựng cho mỗi đội 1 đội hình 11 người mạnh nhất có thể ra sân, dựa trên 10 trận mẫu (mục 1): số phút, số trận đá chính, điểm FotMob, giá trị cầu thủ, các trận quan trọng (C1/EL, đại chiến) → chỉ số chất lượng từng cầu thủ; giữ sơ đồ quen thuộc (số hậu vệ/tiền vệ/tiền đạo hay dùng nhất). (b) Xác suất ra sân: vắng chắc chắn (chấn thương, treo giò được xác nhận) = 0; tin nghi ngờ/chưa xác thực xếp theo % độ tin tưởng (mặc định 50%); xoay tua do lịch dày (mục 23), trận ít quan trọng hoặc trước trận lớn → giảm 10–30% cho trụ cột. (c) Đối chiếu với đội hình dự kiến của FotMob (độ trùng x/11) và lấy trung bình hai nguồn. (d) Tính chỉ số TẤN CÔNG (tiền vệ + tiền đạo), PHÒNG NGỰ (thủ môn + hậu vệ) và TỔNG so với đội hình trung bình trong 10 trận mẫu: ≤ 0,90 = YẾU HƠN mẫu (mẫu đang đánh giá cao đội này), ≥ 1,10 = MẠNH HƠN mẫu. Ghi vào cột BK 'Đội hình giả định (mục 27)' và vào kết luận AY của kèo liên quan. (e) Ảnh hưởng tối đa ±1 bậc tier: đội hình phản bác kèo → hạ 1 bậc (A → B, B → C+, C+ → C). Bộ máy áp: chấp bàn – đội mình theo có tấn công hoặc phòng ngự ≤ 0,90; chấp góc – đội mình theo có tấn công ≤ 0,90; Tài bàn/góc/góc H1 – một trong hai đội tấn công ≤ 0,90; Xỉu bàn – một trong hai đội phòng ngự ≤ 0,90 (chỉ số = trung bình đội hình giả định và FotMob dự kiến); đội hình ủng hộ kèo → chỉ ghi 'điểm cộng', không nâng tier. Hai nguồn lệch nhau (trùng ≤ 6/11 hoặc chênh ngược chiều > 0,2) → chưa hạ, ghi ⚠ và chờ đội hình chính thức. (f) Khi có đội hình chính thức (thường công bố khoảng 1 giờ trước trận; đối chiếu lúc chốt, 20 phút trước giờ đá): so với đội hình giả định (ai vào/ra), tính lại chỉ số; nếu xác nhận yếu hơn mẫu ≥ 10% ở phần phản bác kèo → hạ 1 bậc, bỏ khỏi Ưu tiên/TOP; ghi kết quả đối chiếu vào AY. (g) Đây chỉ là 1 tiêu chí phụ bên cạnh mẫu, mô hình, thị trường; không tự tạo kèo và không dùng một mình để phán đoán. Sau mỗi tuần rà soát RR các kèo có/không có cờ đội hình để đánh giá tiêu chí.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '27' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc
 
