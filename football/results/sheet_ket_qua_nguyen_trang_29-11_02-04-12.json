@@ -1,0 +1,1665 @@
+{
+ "mo_ta": "Lưu nguyên trạng kết quả đã có trên Sheet \"Make money online\" theo quyết định của Nam ngày 04/12/2026 (\"Nhận như hiện có (nhưng phải lưu lại)\"). Không chấm lại, không sửa Sheet.",
+ "doc_luc": "2026-12-04 (giờ VN ~09:40), luồng 02 – Rà soát, đọc bằng kết nối Google Sheets của Claude",
+ "nguon_va_nguoi_ghi": {
+  "chung": "Lịch sử phiên bản Drive ghi mọi bản sửa dưới tên tài khoản Google của người dùng (Claude, Codex và người dùng dùng chung tài khoản) → KHÔNG xác định được người ghi từ Drive.",
+  "ket_qua_29_11_chieu_toi": "Chưa xác định người ghi. Repo không có tệp ket_qua cho các trận này (chỉ có ket_qua_29-11-dem, commit 45edfb0). Bản sửa Drive gần nhất có thể: 1099 (30/11 13:03 VN) hoặc 1110 (30/11 23:22 VN).",
+  "ve_32_34": "Chưa xác định người ghi. Mốc trên vé \"30/11/2026 22:57 GMT+7\"; không có commit Claude 29/11 22:32 → 01/12 00:45 VN; bản sửa Drive 1110 (23:22 VN).",
+  "ve_35": "Mốc trên vé \"04/12/2026 06:13 GMT+7\", trùng bản sửa Drive 1186 (06:13:52 VN); không có commit → phù hợp Codex phía ChatGPT (chưa xác minh).",
+  "ket_qua_02_04_12": "Chưa xác định người ghi. PL 250–254, 295–299 có định dạng của khuon/ket_qua.py; PL 255–294, 210–219 và LL 190–199, 208–209 dùng định dạng khác (\"Đỏ 0–0\"). Repo không có ket_qua_02/03/04-12. Chấp góc 02–04/12 nằm ở PL 210–219 trên Sheet (engine ghi 350–359)."
+ },
+ "chua_xac_minh": "Tỉ số chưa đối chiếu FotMob (FotMob bị chặn từ container ngày 04/12). PL259 đã ghi lại theo repo (Xỉu 5,5 thẻ, chưa giá, tier C); BA259 đã xóa trống theo quyết định của Nam ngày 04/12 (kèo thiếu giá đã đá thì không chấm).",
+ "ket_qua_29_11_chieu_toi": {
+  "Ngoại hạng Anh": [
+   {
+    "dong": 170,
+    "ngay_serial": "46355",
+    "tran": "Everton (Nhà) – Liverpool (Khách)",
+    "keo": "Everton +0,75 FT",
+    "gia": "1,971",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 thẻ (quy đổi 2–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 171,
+    "ngay_serial": "46355",
+    "tran": "Everton (Nhà) – Liverpool (Khách)",
+    "keo": "Tài 3 bàn FT",
+    "gia": "1,926",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 thẻ (quy đổi 2–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 172,
+    "ngay_serial": "46355",
+    "tran": "Everton (Nhà) – Liverpool (Khách)",
+    "keo": "Tài 10,5 góc FT",
+    "gia": "1,92",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 thẻ (quy đổi 2–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 173,
+    "ngay_serial": "46355",
+    "tran": "Everton (Nhà) – Liverpool (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,71",
+    "tier": "C+",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 thẻ (quy đổi 2–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 174,
+    "ngay_serial": "46355",
+    "tran": "Everton (Nhà) – Liverpool (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "1,75",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 thẻ (quy đổi 2–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 175,
+    "ngay_serial": "46355",
+    "tran": "Brighton & Hove Albion (Nhà) – Newcastle United (Khách)",
+    "keo": "Newcastle United +1 FT",
+    "gia": "1,926",
+    "tier": "B",
+    "thuc_te": "H1 0–1 | FT 0–1 | Góc H1 2 | Góc FT 3–5 = 8 | Vàng 3–4 = 7 thẻ (quy đổi 3–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 176,
+    "ngay_serial": "46355",
+    "tran": "Brighton & Hove Albion (Nhà) – Newcastle United (Khách)",
+    "keo": "Xỉu 3 bàn FT",
+    "gia": "2,11",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–1 | Góc H1 2 | Góc FT 3–5 = 8 | Vàng 3–4 = 7 thẻ (quy đổi 3–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 177,
+    "ngay_serial": "46355",
+    "tran": "Brighton & Hove Albion (Nhà) – Newcastle United (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,82",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–1 | Góc H1 2 | Góc FT 3–5 = 8 | Vàng 3–4 = 7 thẻ (quy đổi 3–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 178,
+    "ngay_serial": "46355",
+    "tran": "Brighton & Hove Albion (Nhà) – Newcastle United (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "2",
+    "tier": "C+",
+    "thuc_te": "H1 0–1 | FT 0–1 | Góc H1 2 | Góc FT 3–5 = 8 | Vàng 3–4 = 7 thẻ (quy đổi 3–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 179,
+    "ngay_serial": "46355",
+    "tran": "Brighton & Hove Albion (Nhà) – Newcastle United (Khách)",
+    "keo": "Tài 4,5 thẻ FT",
+    "gia": "2",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–1 | Góc H1 2 | Góc FT 3–5 = 8 | Vàng 3–4 = 7 thẻ (quy đổi 3–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 180,
+    "ngay_serial": "46355",
+    "tran": "Crystal Palace (Nhà) – Hull City (Khách)",
+    "keo": "Hull City +0,5 FT",
+    "gia": "1,893",
+    "tier": "C+",
+    "thuc_te": "H1 0–1 | FT 2–3 | Góc H1 5 | Góc FT 5–5 = 10 | Vàng 1–4 = 5 thẻ (quy đổi 1–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 181,
+    "ngay_serial": "46355",
+    "tran": "Crystal Palace (Nhà) – Hull City (Khách)",
+    "keo": "Tài 2,75 bàn FT",
+    "gia": "2,12",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–3 | Góc H1 5 | Góc FT 5–5 = 10 | Vàng 1–4 = 5 thẻ (quy đổi 1–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 182,
+    "ngay_serial": "46355",
+    "tran": "Crystal Palace (Nhà) – Hull City (Khách)",
+    "keo": "Tài 10,5 góc FT",
+    "gia": "1,99",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–3 | Góc H1 5 | Góc FT 5–5 = 10 | Vàng 1–4 = 5 thẻ (quy đổi 1–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 183,
+    "ngay_serial": "46355",
+    "tran": "Crystal Palace (Nhà) – Hull City (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,9",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–3 | Góc H1 5 | Góc FT 5–5 = 10 | Vàng 1–4 = 5 thẻ (quy đổi 1–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 184,
+    "ngay_serial": "46355",
+    "tran": "Crystal Palace (Nhà) – Hull City (Khách)",
+    "keo": "Tài 3,5 thẻ FT",
+    "gia": "1,61",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–3 | Góc H1 5 | Góc FT 5–5 = 10 | Vàng 1–4 = 5 thẻ (quy đổi 1–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 185,
+    "ngay_serial": "46355",
+    "tran": "Fulham (Nhà) – AFC Bournemouth (Khách)",
+    "keo": "AFC Bournemouth 0 FT",
+    "gia": "1,826",
+    "tier": "A",
+    "thuc_te": "H1 1–1 | FT 1–2 | Góc H1 1 | Góc FT 3–2 = 5 | Vàng 2–5 = 7 thẻ (quy đổi 2–5) | Đỏ 1 (thẻ vàng thứ hai)",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 186,
+    "ngay_serial": "46355",
+    "tran": "Fulham (Nhà) – AFC Bournemouth (Khách)",
+    "keo": "Tài 2,75 bàn FT",
+    "gia": "2,12",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–2 | Góc H1 1 | Góc FT 3–2 = 5 | Vàng 2–5 = 7 thẻ (quy đổi 2–5) | Đỏ 1 (thẻ vàng thứ hai)",
+    "ket_qua": "Thắng nửa"
+   },
+   {
+    "dong": 187,
+    "ngay_serial": "46355",
+    "tran": "Fulham (Nhà) – AFC Bournemouth (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,72",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–2 | Góc H1 1 | Góc FT 3–2 = 5 | Vàng 2–5 = 7 thẻ (quy đổi 2–5) | Đỏ 1 (thẻ vàng thứ hai)",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 188,
+    "ngay_serial": "46355",
+    "tran": "Fulham (Nhà) – AFC Bournemouth (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,96",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–2 | Góc H1 1 | Góc FT 3–2 = 5 | Vàng 2–5 = 7 thẻ (quy đổi 2–5) | Đỏ 1 (thẻ vàng thứ hai)",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 189,
+    "ngay_serial": "46355",
+    "tran": "Fulham (Nhà) – AFC Bournemouth (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "1,82",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–2 | Góc H1 1 | Góc FT 3–2 = 5 | Vàng 2–5 = 7 thẻ (quy đổi 2–5) | Đỏ 1 (thẻ vàng thứ hai)",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 190,
+    "ngay_serial": "46355",
+    "tran": "Sunderland (Nhà) – Tottenham Hotspur (Khách)",
+    "keo": "Sunderland +0,5 FT",
+    "gia": "1,917",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–2 | Góc H1 1 | Góc FT 1–5 = 6 | Vàng 2–2 = 6 thẻ (quy đổi 4–2) | Đỏ 1",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 191,
+    "ngay_serial": "46355",
+    "tran": "Sunderland (Nhà) – Tottenham Hotspur (Khách)",
+    "keo": "Xỉu 2,5 bàn FT",
+    "gia": "1,885",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–2 | Góc H1 1 | Góc FT 1–5 = 6 | Vàng 2–2 = 6 thẻ (quy đổi 4–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 192,
+    "ngay_serial": "46355",
+    "tran": "Sunderland (Nhà) – Tottenham Hotspur (Khách)",
+    "keo": "Tài 9,5 góc FT",
+    "gia": "1,79",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–2 | Góc H1 1 | Góc FT 1–5 = 6 | Vàng 2–2 = 6 thẻ (quy đổi 4–2) | Đỏ 1",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 193,
+    "ngay_serial": "46355",
+    "tran": "Sunderland (Nhà) – Tottenham Hotspur (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,78",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–2 | Góc H1 1 | Góc FT 1–5 = 6 | Vàng 2–2 = 6 thẻ (quy đổi 4–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 194,
+    "ngay_serial": "46355",
+    "tran": "Sunderland (Nhà) – Tottenham Hotspur (Khách)",
+    "keo": "Tài 4,5 thẻ FT",
+    "gia": "1,96",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–2 | Góc H1 1 | Góc FT 1–5 = 6 | Vàng 2–2 = 6 thẻ (quy đổi 4–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 195,
+    "ngay_serial": "46355",
+    "tran": "Arsenal (Nhà) – Manchester City (Khách)",
+    "keo": "Arsenal -0,5 FT",
+    "gia": "2,13",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–2 | Góc H1 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 thẻ (quy đổi 4–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 196,
+    "ngay_serial": "46355",
+    "tran": "Arsenal (Nhà) – Manchester City (Khách)",
+    "keo": "Tài 2,75 bàn FT",
+    "gia": "1,826",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–2 | Góc H1 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 thẻ (quy đổi 4–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 197,
+    "ngay_serial": "46355",
+    "tran": "Arsenal (Nhà) – Manchester City (Khách)",
+    "keo": "Tài 10 góc FT",
+    "gia": "1,97",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–2 | Góc H1 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 thẻ (quy đổi 4–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 198,
+    "ngay_serial": "46355",
+    "tran": "Arsenal (Nhà) – Manchester City (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,9",
+    "tier": "C+",
+    "thuc_te": "H1 1–1 | FT 2–2 | Góc H1 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 thẻ (quy đổi 4–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 199,
+    "ngay_serial": "46355",
+    "tran": "Arsenal (Nhà) – Manchester City (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "2,03",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–2 | Góc H1 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 thẻ (quy đổi 4–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 204,
+    "ngay_serial": "46355",
+    "tran": "Everton (Nhà) – Liverpool (Khách)",
+    "keo": "Liverpool -1 góc FT",
+    "gia": "1,81",
+    "tier": "B",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 thẻ (quy đổi 2–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 205,
+    "ngay_serial": "46355",
+    "tran": "Brighton & Hove Albion (Nhà) – Newcastle United (Khách)",
+    "keo": "Newcastle United +2,5 góc FT",
+    "gia": "1,84",
+    "tier": "C+",
+    "thuc_te": "H1 0–1 | FT 0–1 | Góc H1 2 | Góc FT 3–5 = 8 | Vàng 3–4 = 7 thẻ (quy đổi 3–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 206,
+    "ngay_serial": "46355",
+    "tran": "Crystal Palace (Nhà) – Hull City (Khách)",
+    "keo": "Hull City +2 góc FT",
+    "gia": "1,72",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–3 | Góc H1 5 | Góc FT 5–5 = 10 | Vàng 1–4 = 5 thẻ (quy đổi 1–4) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 207,
+    "ngay_serial": "46355",
+    "tran": "Fulham (Nhà) – AFC Bournemouth (Khách)",
+    "keo": "AFC Bournemouth 0 góc FT",
+    "gia": "2,1",
+    "tier": "B",
+    "thuc_te": "H1 1–1 | FT 1–2 | Góc H1 1 | Góc FT 3–2 = 5 | Vàng 2–5 = 7 thẻ (quy đổi 2–5) | Đỏ 1 (thẻ vàng thứ hai)",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 208,
+    "ngay_serial": "46355",
+    "tran": "Sunderland (Nhà) – Tottenham Hotspur (Khách)",
+    "keo": "Tottenham Hotspur 0 góc FT",
+    "gia": "1,82",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 0–2 | Góc H1 1 | Góc FT 1–5 = 6 | Vàng 2–2 = 6 thẻ (quy đổi 4–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 209,
+    "ngay_serial": "46355",
+    "tran": "Arsenal (Nhà) – Manchester City (Khách)",
+    "keo": "Manchester City 0 góc FT",
+    "gia": "2,18",
+    "tier": "C+",
+    "thuc_te": "H1 1–1 | FT 2–2 | Góc H1 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 thẻ (quy đổi 4–4) | Đỏ 0",
+    "ket_qua": "Thua"
+   }
+  ],
+  "La Liga": [
+   {
+    "dong": 175,
+    "ngay_serial": "46355",
+    "tran": "Valencia (Nhà) – Osasuna (Khách)",
+    "keo": "Osasuna +0,25 FT",
+    "gia": "2,02",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–1 | Góc H1 3 | Góc FT 6–5 = 11 | Vàng 3–2 = 5 thẻ (quy đổi 3–2) | Đỏ 0",
+    "ket_qua": "Thắng nửa"
+   },
+   {
+    "dong": 176,
+    "ngay_serial": "46355",
+    "tran": "Valencia (Nhà) – Osasuna (Khách)",
+    "keo": "Tài 2,25 bàn FT",
+    "gia": "2,05",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–1 | Góc H1 3 | Góc FT 6–5 = 11 | Vàng 3–2 = 5 thẻ (quy đổi 3–2) | Đỏ 0",
+    "ket_qua": "Thua nửa"
+   },
+   {
+    "dong": 177,
+    "ngay_serial": "46355",
+    "tran": "Valencia (Nhà) – Osasuna (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,83",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–1 | Góc H1 3 | Góc FT 6–5 = 11 | Vàng 3–2 = 5 thẻ (quy đổi 3–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 178,
+    "ngay_serial": "46355",
+    "tran": "Valencia (Nhà) – Osasuna (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,75",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–1 | Góc H1 3 | Góc FT 6–5 = 11 | Vàng 3–2 = 5 thẻ (quy đổi 3–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 179,
+    "ngay_serial": "46355",
+    "tran": "Valencia (Nhà) – Osasuna (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "1,97",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–1 | Góc H1 3 | Góc FT 6–5 = 11 | Vàng 3–2 = 5 thẻ (quy đổi 3–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 180,
+    "ngay_serial": "46355",
+    "tran": "Deportivo A Coruña (Nhà) – Barcelona (Khách)",
+    "keo": "Deportivo A Coruña +1,75 FT",
+    "gia": "2,12",
+    "tier": "C+",
+    "thuc_te": "H1 1–2 | FT 1–5 | Góc H1 8 | Góc FT 4–8 = 12 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 181,
+    "ngay_serial": "46355",
+    "tran": "Deportivo A Coruña (Nhà) – Barcelona (Khách)",
+    "keo": "Xỉu 3,75 bàn FT",
+    "gia": "1,935",
+    "tier": "B",
+    "thuc_te": "H1 1–2 | FT 1–5 | Góc H1 8 | Góc FT 4–8 = 12 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 182,
+    "ngay_serial": "46355",
+    "tran": "Deportivo A Coruña (Nhà) – Barcelona (Khách)",
+    "keo": "Xỉu 10 góc FT",
+    "gia": "1,9",
+    "tier": "B",
+    "thuc_te": "H1 1–2 | FT 1–5 | Góc H1 8 | Góc FT 4–8 = 12 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 183,
+    "ngay_serial": "46355",
+    "tran": "Deportivo A Coruña (Nhà) – Barcelona (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,96",
+    "tier": "C+",
+    "thuc_te": "H1 1–2 | FT 1–5 | Góc H1 8 | Góc FT 4–8 = 12 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 184,
+    "ngay_serial": "46355",
+    "tran": "Deportivo A Coruña (Nhà) – Barcelona (Khách)",
+    "keo": "Tài 3,5 thẻ FT",
+    "gia": "2,03",
+    "tier": "C",
+    "thuc_te": "H1 1–2 | FT 1–5 | Góc H1 8 | Góc FT 4–8 = 12 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 205,
+    "ngay_serial": "46355",
+    "tran": "Valencia (Nhà) – Osasuna (Khách)",
+    "keo": "Osasuna +1,5 góc FT",
+    "gia": "1,7",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–1 | Góc H1 3 | Góc FT 6–5 = 11 | Vàng 3–2 = 5 thẻ (quy đổi 3–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 206,
+    "ngay_serial": "46355",
+    "tran": "Deportivo A Coruña (Nhà) – Barcelona (Khách)",
+    "keo": "Deportivo A Coruña +3 góc FT",
+    "gia": "1,85",
+    "tier": "C+",
+    "thuc_te": "H1 1–2 | FT 1–5 | Góc H1 8 | Góc FT 4–8 = 12 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   }
+  ],
+  "Bundesliga": [
+   {
+    "dong": 180,
+    "ngay_serial": "46355",
+    "tran": "Freiburg (Nhà) – RB Leipzig (Khách)",
+    "keo": "Freiburg 0 FT",
+    "gia": "1,901",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–2 | Góc H1 5 | Góc FT 4–4 = 8 | Vàng 0–3 = 3 thẻ (quy đổi 0–3) | Đỏ 0",
+    "ket_qua": "Hoàn"
+   },
+   {
+    "dong": 181,
+    "ngay_serial": "46355",
+    "tran": "Freiburg (Nhà) – RB Leipzig (Khách)",
+    "keo": "Tài 3,25 bàn FT",
+    "gia": "2,07",
+    "tier": "A",
+    "thuc_te": "H1 2–0 | FT 2–2 | Góc H1 5 | Góc FT 4–4 = 8 | Vàng 0–3 = 3 thẻ (quy đổi 0–3) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 182,
+    "ngay_serial": "46355",
+    "tran": "Freiburg (Nhà) – RB Leipzig (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,92",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–2 | Góc H1 5 | Góc FT 4–4 = 8 | Vàng 0–3 = 3 thẻ (quy đổi 0–3) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 183,
+    "ngay_serial": "46355",
+    "tran": "Freiburg (Nhà) – RB Leipzig (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,85",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–2 | Góc H1 5 | Góc FT 4–4 = 8 | Vàng 0–3 = 3 thẻ (quy đổi 0–3) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 184,
+    "ngay_serial": "46355",
+    "tran": "Freiburg (Nhà) – RB Leipzig (Khách)",
+    "keo": "Xỉu 3,5 thẻ FT",
+    "gia": "1,85",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–2 | Góc H1 5 | Góc FT 4–4 = 8 | Vàng 0–3 = 3 thẻ (quy đổi 0–3) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 185,
+    "ngay_serial": "46355",
+    "tran": "Hoffenheim (Nhà) – Augsburg (Khách)",
+    "keo": "Augsburg +0,75 FT",
+    "gia": "1,84",
+    "tier": "C",
+    "thuc_te": "H1 0–4 | FT 0–4 | Góc H1 8 | Góc FT 8–7 = 15 | Vàng 0–2 = 4 thẻ (quy đổi 2–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 186,
+    "ngay_serial": "46355",
+    "tran": "Hoffenheim (Nhà) – Augsburg (Khách)",
+    "keo": "Xỉu 3,75 bàn FT",
+    "gia": "2,14",
+    "tier": "C",
+    "thuc_te": "H1 0–4 | FT 0–4 | Góc H1 8 | Góc FT 8–7 = 15 | Vàng 0–2 = 4 thẻ (quy đổi 2–2) | Đỏ 1",
+    "ket_qua": "Thua nửa"
+   },
+   {
+    "dong": 187,
+    "ngay_serial": "46355",
+    "tran": "Hoffenheim (Nhà) – Augsburg (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,89",
+    "tier": "C",
+    "thuc_te": "H1 0–4 | FT 0–4 | Góc H1 8 | Góc FT 8–7 = 15 | Vàng 0–2 = 4 thẻ (quy đổi 2–2) | Đỏ 1",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 188,
+    "ngay_serial": "46355",
+    "tran": "Hoffenheim (Nhà) – Augsburg (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "2,15",
+    "tier": "C",
+    "thuc_te": "H1 0–4 | FT 0–4 | Góc H1 8 | Góc FT 8–7 = 15 | Vàng 0–2 = 4 thẻ (quy đổi 2–2) | Đỏ 1",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 189,
+    "ngay_serial": "46355",
+    "tran": "Hoffenheim (Nhà) – Augsburg (Khách)",
+    "keo": "Tài 3,5 thẻ FT",
+    "gia": "1,72",
+    "tier": "C",
+    "thuc_te": "H1 0–4 | FT 0–4 | Góc H1 8 | Góc FT 8–7 = 15 | Vàng 0–2 = 4 thẻ (quy đổi 2–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 206,
+    "ngay_serial": "46355",
+    "tran": "Freiburg (Nhà) – RB Leipzig (Khách)",
+    "keo": "Freiburg 0 góc FT",
+    "gia": "1,67",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–2 | Góc H1 5 | Góc FT 4–4 = 8 | Vàng 0–3 = 3 thẻ (quy đổi 0–3) | Đỏ 0",
+    "ket_qua": "Hoàn"
+   },
+   {
+    "dong": 207,
+    "ngay_serial": "46355",
+    "tran": "Hoffenheim (Nhà) – Augsburg (Khách)",
+    "keo": "Augsburg +2,5 góc FT",
+    "gia": "1,81",
+    "tier": "C+",
+    "thuc_te": "H1 0–4 | FT 0–4 | Góc H1 8 | Góc FT 8–7 = 15 | Vàng 0–2 = 4 thẻ (quy đổi 2–2) | Đỏ 1",
+    "ket_qua": "Thắng"
+   }
+  ],
+  "J1 League": [
+   {
+    "dong": 175,
+    "ngay_serial": "46355",
+    "tran": "Mito Hollyhock (Nhà) – V-Varen Nagasaki (Khách)",
+    "keo": "V-Varen Nagasaki +0,25 FT",
+    "gia": "1,901",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–3 = 10 | Vàng 0–1 = 1 thẻ (quy đổi 0–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 176,
+    "ngay_serial": "46355",
+    "tran": "Mito Hollyhock (Nhà) – V-Varen Nagasaki (Khách)",
+    "keo": "Xỉu 2,25 bàn FT",
+    "gia": "2",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–3 = 10 | Vàng 0–1 = 1 thẻ (quy đổi 0–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 177,
+    "ngay_serial": "46355",
+    "tran": "Mito Hollyhock (Nhà) – V-Varen Nagasaki (Khách)",
+    "keo": "Xỉu 8,5 góc FT",
+    "gia": "2,08",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–3 = 10 | Vàng 0–1 = 1 thẻ (quy đổi 0–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 178,
+    "ngay_serial": "46355",
+    "tran": "Mito Hollyhock (Nhà) – V-Varen Nagasaki (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,69",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–3 = 10 | Vàng 0–1 = 1 thẻ (quy đổi 0–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 179,
+    "ngay_serial": "46355",
+    "tran": "Mito Hollyhock (Nhà) – V-Varen Nagasaki (Khách)",
+    "keo": "Mito Hollyhock 0 góc FT",
+    "gia": "1,78",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–3 = 10 | Vàng 0–1 = 1 thẻ (quy đổi 0–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 180,
+    "ngay_serial": "46355",
+    "tran": "Yokohama F.Marinos (Nhà) – FC Tokyo (Khách)",
+    "keo": "Yokohama F.Marinos +1 FT",
+    "gia": "1,847",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 5 | Góc FT 3–6 = 9 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 181,
+    "ngay_serial": "46355",
+    "tran": "Yokohama F.Marinos (Nhà) – FC Tokyo (Khách)",
+    "keo": "Xỉu 2,75 bàn FT",
+    "gia": "1,962",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 5 | Góc FT 3–6 = 9 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 182,
+    "ngay_serial": "46355",
+    "tran": "Yokohama F.Marinos (Nhà) – FC Tokyo (Khách)",
+    "keo": "Tài 9,5 góc FT",
+    "gia": "1,71",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 5 | Góc FT 3–6 = 9 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 183,
+    "ngay_serial": "46355",
+    "tran": "Yokohama F.Marinos (Nhà) – FC Tokyo (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,94",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 5 | Góc FT 3–6 = 9 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 184,
+    "ngay_serial": "46355",
+    "tran": "Yokohama F.Marinos (Nhà) – FC Tokyo (Khách)",
+    "keo": "Yokohama F.Marinos +1 góc FT",
+    "gia": "2",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 5 | Góc FT 3–6 = 9 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 185,
+    "ngay_serial": "46355",
+    "tran": "Kawasaki Frontale (Nhà) – Gamba Osaka (Khách)",
+    "keo": "Gamba Osaka +0,5 FT",
+    "gia": "1,862",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 1–2 | Góc H1 7 | Góc FT 6–7 = 13 | Vàng 0–0 = 0 thẻ (quy đổi 0–0) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 186,
+    "ngay_serial": "46355",
+    "tran": "Kawasaki Frontale (Nhà) – Gamba Osaka (Khách)",
+    "keo": "Xỉu 3 bàn FT",
+    "gia": "1,901",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 1–2 | Góc H1 7 | Góc FT 6–7 = 13 | Vàng 0–0 = 0 thẻ (quy đổi 0–0) | Đỏ 0",
+    "ket_qua": "Hoàn"
+   },
+   {
+    "dong": 187,
+    "ngay_serial": "46355",
+    "tran": "Kawasaki Frontale (Nhà) – Gamba Osaka (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,83",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 1–2 | Góc H1 7 | Góc FT 6–7 = 13 | Vàng 0–0 = 0 thẻ (quy đổi 0–0) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 188,
+    "ngay_serial": "46355",
+    "tran": "Kawasaki Frontale (Nhà) – Gamba Osaka (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,88",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 1–2 | Góc H1 7 | Góc FT 6–7 = 13 | Vàng 0–0 = 0 thẻ (quy đổi 0–0) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 189,
+    "ngay_serial": "46355",
+    "tran": "Kawasaki Frontale (Nhà) – Gamba Osaka (Khách)",
+    "keo": "Gamba Osaka +1 góc FT",
+    "gia": "1,74",
+    "tier": "C+",
+    "thuc_te": "H1 1–0 | FT 1–2 | Góc H1 7 | Góc FT 6–7 = 13 | Vàng 0–0 = 0 thẻ (quy đổi 0–0) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 190,
+    "ngay_serial": "46355",
+    "tran": "Nagoya Grampus (Nhà) – Avispa Fukuoka (Khách)",
+    "keo": "Nagoya Grampus -0,5 FT",
+    "gia": "1,943",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–2 = 9 | Vàng 1–1 = 2 thẻ (quy đổi 1–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 191,
+    "ngay_serial": "46355",
+    "tran": "Nagoya Grampus (Nhà) – Avispa Fukuoka (Khách)",
+    "keo": "Xỉu 2,25 bàn FT",
+    "gia": "1,971",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–2 = 9 | Vàng 1–1 = 2 thẻ (quy đổi 1–1) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 192,
+    "ngay_serial": "46355",
+    "tran": "Nagoya Grampus (Nhà) – Avispa Fukuoka (Khách)",
+    "keo": "Xỉu 8,5 góc FT",
+    "gia": "2,14",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–2 = 9 | Vàng 1–1 = 2 thẻ (quy đổi 1–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 193,
+    "ngay_serial": "46355",
+    "tran": "Nagoya Grampus (Nhà) – Avispa Fukuoka (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,73",
+    "tier": "C+",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–2 = 9 | Vàng 1–1 = 2 thẻ (quy đổi 1–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 194,
+    "ngay_serial": "46355",
+    "tran": "Nagoya Grampus (Nhà) – Avispa Fukuoka (Khách)",
+    "keo": "Avispa Fukuoka +1,5 góc FT",
+    "gia": "1,87",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 1–0 | Góc H1 5 | Góc FT 7–2 = 9 | Vàng 1–1 = 2 thẻ (quy đổi 1–1) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 195,
+    "ngay_serial": "46355",
+    "tran": "Machida Zelvia (Nhà) – Tokyo Verdy (Khách)",
+    "keo": "Tokyo Verdy +0,75 FT",
+    "gia": "2,01",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 4–1 | Góc H1 3 | Góc FT 2–5 = 7 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 196,
+    "ngay_serial": "46355",
+    "tran": "Machida Zelvia (Nhà) – Tokyo Verdy (Khách)",
+    "keo": "Xỉu 2,25 bàn FT",
+    "gia": "1,84",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 4–1 | Góc H1 3 | Góc FT 2–5 = 7 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 197,
+    "ngay_serial": "46355",
+    "tran": "Machida Zelvia (Nhà) – Tokyo Verdy (Khách)",
+    "keo": "Tài 8,5 góc FT",
+    "gia": "1,79",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 4–1 | Góc H1 3 | Góc FT 2–5 = 7 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 198,
+    "ngay_serial": "46355",
+    "tran": "Machida Zelvia (Nhà) – Tokyo Verdy (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "2,14",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 4–1 | Góc H1 3 | Góc FT 2–5 = 7 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 199,
+    "ngay_serial": "46355",
+    "tran": "Machida Zelvia (Nhà) – Tokyo Verdy (Khách)",
+    "keo": "Tokyo Verdy +3 góc FT",
+    "gia": "1,82",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 4–1 | Góc H1 3 | Góc FT 2–5 = 7 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   }
+  ]
+ },
+ "ket_qua_02_04_12": {
+  "Ngoại hạng Anh": [
+   {
+    "dong": 210,
+    "ngay_serial": "46358",
+    "tran": "Coventry City (Nhà) – Ipswich Town (Khách)",
+    "keo": "Ipswich Town +1 góc FT",
+    "gia": "1,74",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–0 | Góc H1 4 | Góc FT 4–7 = 11 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 211,
+    "ngay_serial": "46359",
+    "tran": "Chelsea (Nhà) – Crystal Palace (Khách)",
+    "keo": "Crystal Palace +2,5 góc FT",
+    "gia": "1,95",
+    "tier": "B",
+    "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 212,
+    "ngay_serial": "46359",
+    "tran": "Hull City (Nhà) – Nottingham Forest (Khách)",
+    "keo": "Hull City +1,5 góc FT",
+    "gia": "1,71",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 8 | Góc FT 8–2 = 10 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 213,
+    "ngay_serial": "46359",
+    "tran": "Liverpool (Nhà) – Sunderland (Khách)",
+    "keo": "Sunderland +3 góc FT",
+    "gia": "1,88",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–1 | Góc H1 5 | Góc FT 10–2 = 12 | Vàng 1–1 = 2 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 214,
+    "ngay_serial": "46359",
+    "tran": "Manchester City (Nhà) – Leeds United (Khách)",
+    "keo": "Leeds United +3 góc FT",
+    "gia": "1,82",
+    "tier": "C+",
+    "thuc_te": "H1 2–0 | FT 2–0 | Góc H1 2 | Góc FT 5–5 = 10 | Vàng 0–0 = 0 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 215,
+    "ngay_serial": "46359",
+    "tran": "AFC Bournemouth (Nhà) – Brighton & Hove Albion (Khách)",
+    "keo": "AFC Bournemouth -0,5 góc FT",
+    "gia": "1,86",
+    "tier": "B",
+    "thuc_te": "H1 0–0 | FT 0–0 | Góc H1 2 | Góc FT 1–7 = 8 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 216,
+    "ngay_serial": "46359",
+    "tran": "Aston Villa (Nhà) – Everton (Khách)",
+    "keo": "Everton +1,5 góc FT",
+    "gia": "1,89",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–1 | Góc H1 7 | Góc FT 9–6 = 15 | Vàng 3–4 = 7 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 217,
+    "ngay_serial": "46359",
+    "tran": "Brentford (Nhà) – Arsenal (Khách)",
+    "keo": "Brentford +1,5 góc FT",
+    "gia": "1,76",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 2 | Góc FT 3–3 = 6 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 218,
+    "ngay_serial": "46359",
+    "tran": "Newcastle United (Nhà) – Manchester United (Khách)",
+    "keo": "Manchester United +0,5 góc FT",
+    "gia": "1,97",
+    "tier": "B",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 1 | Góc FT 4–3 = 7 | Vàng 3–3 = 6 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 219,
+    "ngay_serial": "46360",
+    "tran": "Tottenham Hotspur (Nhà) – Fulham (Khách)",
+    "keo": "Fulham +1,5 góc FT",
+    "gia": "2,02",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 3 | Góc FT 5–1 = 6 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 250,
+    "ngay_serial": "46358",
+    "tran": "Coventry City (Nhà) – Ipswich Town (Khách)",
+    "keo": "Ipswich Town +0,25 FT",
+    "gia": "1,885",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–0 | Góc H1 4 | Góc FT 4–7 = 11 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 251,
+    "ngay_serial": "46358",
+    "tran": "Coventry City (Nhà) – Ipswich Town (Khách)",
+    "keo": "Tài 2,75 bàn FT",
+    "gia": "1,926",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–0 | Góc H1 4 | Góc FT 4–7 = 11 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 252,
+    "ngay_serial": "46358",
+    "tran": "Coventry City (Nhà) – Ipswich Town (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,71",
+    "tier": "C+",
+    "thuc_te": "H1 1–0 | FT 2–0 | Góc H1 4 | Góc FT 4–7 = 11 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 253,
+    "ngay_serial": "46358",
+    "tran": "Coventry City (Nhà) – Ipswich Town (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,67",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–0 | Góc H1 4 | Góc FT 4–7 = 11 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 254,
+    "ngay_serial": "46358",
+    "tran": "Coventry City (Nhà) – Ipswich Town (Khách)",
+    "keo": "Xỉu 3,5 thẻ FT",
+    "gia": "1,85",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–0 | Góc H1 4 | Góc FT 4–7 = 11 | Vàng 0–2 = 2 thẻ (quy đổi 0–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 255,
+    "ngay_serial": "46359",
+    "tran": "Chelsea (Nhà) – Crystal Palace (Khách)",
+    "keo": "Crystal Palace +1 FT",
+    "gia": "1,971",
+    "tier": "A",
+    "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
+    "ket_qua": "Hoàn"
+   },
+   {
+    "dong": 256,
+    "ngay_serial": "46359",
+    "tran": "Chelsea (Nhà) – Crystal Palace (Khách)",
+    "keo": "Tài 3,25 bàn FT",
+    "gia": "2,02",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua nửa"
+   },
+   {
+    "dong": 257,
+    "ngay_serial": "46359",
+    "tran": "Chelsea (Nhà) – Crystal Palace (Khách)",
+    "keo": "Tài 9,5 góc FT",
+    "gia": "1,72",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 258,
+    "ngay_serial": "46359",
+    "tran": "Chelsea (Nhà) – Crystal Palace (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,97",
+    "tier": "C+",
+    "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 259,
+    "ngay_serial": "46359",
+    "tran": "Chelsea (Nhà) – Crystal Palace (Khách)",
+    "keo": "Xỉu 5,5 thẻ FT",
+    "gia": "",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 2–1 | Góc H1 2 | Góc FT 12–1 = 13 | Vàng 1–4 = 5 thẻ | Đỏ 0–0",
+    "ket_qua": ""
+   },
+   {
+    "dong": 260,
+    "ngay_serial": "46359",
+    "tran": "Hull City (Nhà) – Nottingham Forest (Khách)",
+    "keo": "Hull City +0,5 FT",
+    "gia": "1,962",
+    "tier": "C+",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 8 | Góc FT 8–2 = 10 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 261,
+    "ngay_serial": "46359",
+    "tran": "Hull City (Nhà) – Nottingham Forest (Khách)",
+    "keo": "Xỉu 2,5 bàn FT",
+    "gia": "1,935",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 8 | Góc FT 8–2 = 10 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 262,
+    "ngay_serial": "46359",
+    "tran": "Hull City (Nhà) – Nottingham Forest (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,9",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 8 | Góc FT 8–2 = 10 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 263,
+    "ngay_serial": "46359",
+    "tran": "Hull City (Nhà) – Nottingham Forest (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,9",
+    "tier": "C+",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 8 | Góc FT 8–2 = 10 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 264,
+    "ngay_serial": "46359",
+    "tran": "Hull City (Nhà) – Nottingham Forest (Khách)",
+    "keo": "Xỉu 3,5 thẻ FT",
+    "gia": "2",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 1–1 | Góc H1 8 | Góc FT 8–2 = 10 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 265,
+    "ngay_serial": "46359",
+    "tran": "Liverpool (Nhà) – Sunderland (Khách)",
+    "keo": "Sunderland +1,5 FT",
+    "gia": "2",
+    "tier": "A",
+    "thuc_te": "H1 1–1 | FT 2–1 | Góc H1 5 | Góc FT 10–2 = 12 | Vàng 1–1 = 2 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 266,
+    "ngay_serial": "46359",
+    "tran": "Liverpool (Nhà) – Sunderland (Khách)",
+    "keo": "Xỉu 3 bàn FT",
+    "gia": "1,926",
+    "tier": "C+",
+    "thuc_te": "H1 1–1 | FT 2–1 | Góc H1 5 | Góc FT 10–2 = 12 | Vàng 1–1 = 2 thẻ | Đỏ 0–0",
+    "ket_qua": "Hoàn"
+   },
+   {
+    "dong": 267,
+    "ngay_serial": "46359",
+    "tran": "Liverpool (Nhà) – Sunderland (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,73",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–1 | Góc H1 5 | Góc FT 10–2 = 12 | Vàng 1–1 = 2 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 268,
+    "ngay_serial": "46359",
+    "tran": "Liverpool (Nhà) – Sunderland (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,75",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–1 | Góc H1 5 | Góc FT 10–2 = 12 | Vàng 1–1 = 2 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 269,
+    "ngay_serial": "46359",
+    "tran": "Liverpool (Nhà) – Sunderland (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "1,615",
+    "tier": "C",
+    "thuc_te": "H1 1–1 | FT 2–1 | Góc H1 5 | Góc FT 10–2 = 12 | Vàng 1–1 = 2 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 270,
+    "ngay_serial": "46359",
+    "tran": "Manchester City (Nhà) – Leeds United (Khách)",
+    "keo": "Leeds United +0,75 FT",
+    "gia": "2,1",
+    "tier": "C+",
+    "thuc_te": "H1 2–0 | FT 2–0 | Góc H1 2 | Góc FT 5–5 = 10 | Vàng 0–0 = 0 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 271,
+    "ngay_serial": "46359",
+    "tran": "Manchester City (Nhà) – Leeds United (Khách)",
+    "keo": "Xỉu 3 bàn FT",
+    "gia": "1,952",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–0 | Góc H1 2 | Góc FT 5–5 = 10 | Vàng 0–0 = 0 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 272,
+    "ngay_serial": "46359",
+    "tran": "Manchester City (Nhà) – Leeds United (Khách)",
+    "keo": "Xỉu 10 góc FT",
+    "gia": "1,76",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–0 | Góc H1 2 | Góc FT 5–5 = 10 | Vàng 0–0 = 0 thẻ | Đỏ 0–0",
+    "ket_qua": "Hoàn"
+   },
+   {
+    "dong": 273,
+    "ngay_serial": "46359",
+    "tran": "Manchester City (Nhà) – Leeds United (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,83",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–0 | Góc H1 2 | Góc FT 5–5 = 10 | Vàng 0–0 = 0 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 274,
+    "ngay_serial": "46359",
+    "tran": "Manchester City (Nhà) – Leeds United (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "1,615",
+    "tier": "C",
+    "thuc_te": "H1 2–0 | FT 2–0 | Góc H1 2 | Góc FT 5–5 = 10 | Vàng 0–0 = 0 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 275,
+    "ngay_serial": "46359",
+    "tran": "AFC Bournemouth (Nhà) – Brighton & Hove Albion (Khách)",
+    "keo": "AFC Bournemouth -0,25 FT",
+    "gia": "1,917",
+    "tier": "C+",
+    "thuc_te": "H1 0–0 | FT 0–0 | Góc H1 2 | Góc FT 1–7 = 8 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua nửa"
+   },
+   {
+    "dong": 276,
+    "ngay_serial": "46359",
+    "tran": "AFC Bournemouth (Nhà) – Brighton & Hove Albion (Khách)",
+    "keo": "Xỉu 2,75 bàn FT",
+    "gia": "2",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–0 | Góc H1 2 | Góc FT 1–7 = 8 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 277,
+    "ngay_serial": "46359",
+    "tran": "AFC Bournemouth (Nhà) – Brighton & Hove Albion (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,97",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–0 | Góc H1 2 | Góc FT 1–7 = 8 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 278,
+    "ngay_serial": "46359",
+    "tran": "AFC Bournemouth (Nhà) – Brighton & Hove Albion (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,88",
+    "tier": "B",
+    "thuc_te": "H1 0–0 | FT 0–0 | Góc H1 2 | Góc FT 1–7 = 8 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 279,
+    "ngay_serial": "46359",
+    "tran": "AFC Bournemouth (Nhà) – Brighton & Hove Albion (Khách)",
+    "keo": "Tài 4,5 thẻ FT",
+    "gia": "1,833",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–0 | Góc H1 2 | Góc FT 1–7 = 8 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 280,
+    "ngay_serial": "46359",
+    "tran": "Aston Villa (Nhà) – Everton (Khách)",
+    "keo": "Everton +0,5 FT",
+    "gia": "1,935",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–1 | Góc H1 7 | Góc FT 9–6 = 15 | Vàng 3–4 = 7 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 281,
+    "ngay_serial": "46359",
+    "tran": "Aston Villa (Nhà) – Everton (Khách)",
+    "keo": "Xỉu 2,75 bàn FT",
+    "gia": "1,971",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–1 | Góc H1 7 | Góc FT 9–6 = 15 | Vàng 3–4 = 7 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua nửa"
+   },
+   {
+    "dong": 282,
+    "ngay_serial": "46359",
+    "tran": "Aston Villa (Nhà) – Everton (Khách)",
+    "keo": "Tài 10,5 góc FT",
+    "gia": "2,11",
+    "tier": "C+",
+    "thuc_te": "H1 0–1 | FT 2–1 | Góc H1 7 | Góc FT 9–6 = 15 | Vàng 3–4 = 7 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 283,
+    "ngay_serial": "46359",
+    "tran": "Aston Villa (Nhà) – Everton (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,83",
+    "tier": "C+",
+    "thuc_te": "H1 0–1 | FT 2–1 | Góc H1 7 | Góc FT 9–6 = 15 | Vàng 3–4 = 7 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 284,
+    "ngay_serial": "46359",
+    "tran": "Aston Villa (Nhà) – Everton (Khách)",
+    "keo": "Xỉu 3,5 thẻ FT",
+    "gia": "2,03",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 2–1 | Góc H1 7 | Góc FT 9–6 = 15 | Vàng 3–4 = 7 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 285,
+    "ngay_serial": "46359",
+    "tran": "Brentford (Nhà) – Arsenal (Khách)",
+    "keo": "Brentford +0,5 FT",
+    "gia": "1,943",
+    "tier": "B",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 2 | Góc FT 3–3 = 6 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 286,
+    "ngay_serial": "46359",
+    "tran": "Brentford (Nhà) – Arsenal (Khách)",
+    "keo": "Tài 2,75 bàn FT",
+    "gia": "2,09",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 2 | Góc FT 3–3 = 6 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 287,
+    "ngay_serial": "46359",
+    "tran": "Brentford (Nhà) – Arsenal (Khách)",
+    "keo": "Xỉu 9,5 góc FT",
+    "gia": "1,91",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 2 | Góc FT 3–3 = 6 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 288,
+    "ngay_serial": "46359",
+    "tran": "Brentford (Nhà) – Arsenal (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,98",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 2 | Góc FT 3–3 = 6 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 289,
+    "ngay_serial": "46359",
+    "tran": "Brentford (Nhà) – Arsenal (Khách)",
+    "keo": "Tài 3,5 thẻ FT",
+    "gia": "1,833",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 2 | Góc FT 3–3 = 6 | Vàng 1–2 = 3 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 290,
+    "ngay_serial": "46359",
+    "tran": "Newcastle United (Nhà) – Manchester United (Khách)",
+    "keo": "Newcastle United -0,25 FT",
+    "gia": "2,06",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 1 | Góc FT 4–3 = 7 | Vàng 3–3 = 6 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 291,
+    "ngay_serial": "46359",
+    "tran": "Newcastle United (Nhà) – Manchester United (Khách)",
+    "keo": "Xỉu 3,25 bàn FT",
+    "gia": "1,952",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 1 | Góc FT 4–3 = 7 | Vàng 3–3 = 6 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng nửa"
+   },
+   {
+    "dong": 292,
+    "ngay_serial": "46359",
+    "tran": "Newcastle United (Nhà) – Manchester United (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,78",
+    "tier": "C+",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 1 | Góc FT 4–3 = 7 | Vàng 3–3 = 6 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 293,
+    "ngay_serial": "46359",
+    "tran": "Newcastle United (Nhà) – Manchester United (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "2,03",
+    "tier": "C+",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 1 | Góc FT 4–3 = 7 | Vàng 3–3 = 6 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 294,
+    "ngay_serial": "46359",
+    "tran": "Newcastle United (Nhà) – Manchester United (Khách)",
+    "keo": "Tài 4,5 thẻ FT",
+    "gia": "1,8",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 1 | Góc FT 4–3 = 7 | Vàng 3–3 = 6 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 295,
+    "ngay_serial": "46360",
+    "tran": "Tottenham Hotspur (Nhà) – Fulham (Khách)",
+    "keo": "Fulham +0,75 FT",
+    "gia": "1,943",
+    "tier": "B",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 3 | Góc FT 5–1 = 6 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 296,
+    "ngay_serial": "46360",
+    "tran": "Tottenham Hotspur (Nhà) – Fulham (Khách)",
+    "keo": "Xỉu 2,75 bàn FT",
+    "gia": "1,885",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 3 | Góc FT 5–1 = 6 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 297,
+    "ngay_serial": "46360",
+    "tran": "Tottenham Hotspur (Nhà) – Fulham (Khách)",
+    "keo": "Tài 10,5 góc FT",
+    "gia": "1,88",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 3 | Góc FT 5–1 = 6 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 298,
+    "ngay_serial": "46360",
+    "tran": "Tottenham Hotspur (Nhà) – Fulham (Khách)",
+    "keo": "Tài 4,5 góc H1",
+    "gia": "1,69",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 3 | Góc FT 5–1 = 6 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 299,
+    "ngay_serial": "46360",
+    "tran": "Tottenham Hotspur (Nhà) – Fulham (Khách)",
+    "keo": "Xỉu 3,5 thẻ FT",
+    "gia": "1,833",
+    "tier": "C",
+    "thuc_te": "H1 0–1 | FT 1–1 | Góc H1 3 | Góc FT 5–1 = 6 | Vàng 1–2 = 3 thẻ (quy đổi 1–2) | Đỏ 0",
+    "ket_qua": "Thắng"
+   }
+  ],
+  "La Liga": [
+   {
+    "dong": 190,
+    "ngay_serial": "46359",
+    "tran": "Real Sociedad (Nhà) – Real Madrid (Khách)",
+    "keo": "Real Sociedad +1,25 FT",
+    "gia": "1,962",
+    "tier": "B",
+    "thuc_te": "H1 0–0 | FT 0–4 | Góc H1 11 | Góc FT 4–12 = 16 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 191,
+    "ngay_serial": "46359",
+    "tran": "Real Sociedad (Nhà) – Real Madrid (Khách)",
+    "keo": "Tài 3,75 bàn FT",
+    "gia": "2,02",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–4 | Góc H1 11 | Góc FT 4–12 = 16 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng nửa"
+   },
+   {
+    "dong": 192,
+    "ngay_serial": "46359",
+    "tran": "Real Sociedad (Nhà) – Real Madrid (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,74",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–4 | Góc H1 11 | Góc FT 4–12 = 16 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 193,
+    "ngay_serial": "46359",
+    "tran": "Real Sociedad (Nhà) – Real Madrid (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,99",
+    "tier": "B",
+    "thuc_te": "H1 0–0 | FT 0–4 | Góc H1 11 | Góc FT 4–12 = 16 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 194,
+    "ngay_serial": "46359",
+    "tran": "Real Sociedad (Nhà) – Real Madrid (Khách)",
+    "keo": "Tài 3,5 thẻ FT",
+    "gia": "1,62",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–4 | Góc H1 11 | Góc FT 4–12 = 16 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 195,
+    "ngay_serial": "46359",
+    "tran": "Barcelona (Nhà) – Atlético Madrid (Khách)",
+    "keo": "Atlético Madrid +1,5 FT",
+    "gia": "1,877",
+    "tier": "C+",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 9 | Góc FT 5–7 = 12 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 196,
+    "ngay_serial": "46359",
+    "tran": "Barcelona (Nhà) – Atlético Madrid (Khách)",
+    "keo": "Xỉu 3,75 bàn FT",
+    "gia": "1,952",
+    "tier": "B",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 9 | Góc FT 5–7 = 12 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 197,
+    "ngay_serial": "46359",
+    "tran": "Barcelona (Nhà) – Atlético Madrid (Khách)",
+    "keo": "Xỉu 10,5 góc FT",
+    "gia": "1,71",
+    "tier": "B",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 9 | Góc FT 5–7 = 12 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 198,
+    "ngay_serial": "46359",
+    "tran": "Barcelona (Nhà) – Atlético Madrid (Khách)",
+    "keo": "Xỉu 4,5 góc H1",
+    "gia": "1,98",
+    "tier": "B",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 9 | Góc FT 5–7 = 12 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 199,
+    "ngay_serial": "46359",
+    "tran": "Barcelona (Nhà) – Atlético Madrid (Khách)",
+    "keo": "Xỉu 4,5 thẻ FT",
+    "gia": "1,97",
+    "tier": "C",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 9 | Góc FT 5–7 = 12 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   },
+   {
+    "dong": 208,
+    "ngay_serial": "46359",
+    "tran": "Real Sociedad (Nhà) – Real Madrid (Khách)",
+    "keo": "Real Sociedad +1,5 góc FT",
+    "gia": "1,95",
+    "tier": "C",
+    "thuc_te": "H1 0–0 | FT 0–4 | Góc H1 11 | Góc FT 4–12 = 16 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thua"
+   },
+   {
+    "dong": 209,
+    "ngay_serial": "46359",
+    "tran": "Barcelona (Nhà) – Atlético Madrid (Khách)",
+    "keo": "Atlético Madrid +2,5 góc FT",
+    "gia": "1,83",
+    "tier": "C+",
+    "thuc_te": "H1 1–0 | FT 2–1 | Góc H1 9 | Góc FT 5–7 = 12 | Vàng 3–1 = 4 thẻ | Đỏ 0–0",
+    "ket_qua": "Thắng"
+   }
+  ]
+ },
+ "ve_that": {
+  "tieu_de": [
+   "KÈO ĐÃ VÀO • Nhật ký cược"
+  ],
+  "dong": [
+   {
+    "dong": 32,
+    "A": "29/11/2026",
+    "B": "Everton – Liverpool",
+    "C": "Ngoại hạng Anh",
+    "D": "Liverpool −1,5 góc FT",
+    "E": "1,95",
+    "F": "167491,16",
+    "G": "159.116,6",
+    "H": "0",
+    "I": "",
+    "J": "Thắng",
+    "K": "FT 1–1 (H1 1–1 | Góc H1 2–4 = 6 | Góc FT 5–9 = 14 | Vàng 2–1 = 3 | Đỏ 0) → Liverpool −1,5 góc FT THẮNG (Liverpool hơn 4 góc, lãi ròng +159.116,60 đ) • Bộ máy: Liverpool −1 góc FT @1,81 tier B, Ưu tiên 1, ★ TOP 1 khung 19:00 (mẫu 63% / hòa vốn 55%, EV +6,6%); vé mốc −1,5 @1,95: Liverpool hơn ≥2 góc = thắng, hơn 1 góc hoặc ít hơn = thua (không có hoàn tiền)",
+    "L": "30/11/2026 22:57 GMT+7"
+   },
+   {
+    "dong": 33,
+    "A": "29/11/2026",
+    "B": "Freiburg – RB Leipzig",
+    "C": "Bundesliga",
+    "D": "Tài 3,25 bàn FT",
+    "E": "2,07",
+    "F": "200000",
+    "G": "22.309,",
+    "H": "0",
+    "I": "222309",
+    "J": "Cash out",
+    "K": "FT 2–2 (H1 2–0 | Góc FT 4–4 = 8) – nếu giữ vé: Tài 3,25 bàn FT THẮNG đủ (4 bàn, lãi ròng +214.000 đ) → cash out thấp hơn 191.691 đ so với giữ vé • Cash out • thực nhận 222.309 đ (cược 200.000 đ → lãi ròng +22.309 đ) • Bộ máy lúc chốt 20:05: Tài 3,25 bàn FT @2,07 tier A, Ưu tiên 1, ★ TOP 1 khung 21:30 (mẫu 60% / hòa vốn 48%, EV +11,3%, kỳ vọng 3,9 bàn); vé cùng giá @2,07",
+    "L": "30/11/2026 22:57 GMT+7"
+   },
+   {
+    "dong": 34,
+    "A": "29/11/2026",
+    "B": "Arsenal – Manchester City",
+    "C": "Ngoại hạng Anh",
+    "D": "Tài 4,5 góc H1",
+    "E": "1,88",
+    "F": "222000",
+    "G": "−222.000,",
+    "H": "0",
+    "I": "",
+    "J": "Thua",
+    "K": "FT 2–2 (H1 1–1 | Góc H1 1–2 = 3 | Góc FT 6–3 = 9 | Vàng 4–4 = 8 | Đỏ 0) → Tài 4,5 góc H1 THUA (3 góc, lỗ ròng −222.000 đ) • Bộ máy: Tài 4,5 góc H1 @1,90 là TOP 1 (tier B) tới lúc chốt 22:30 thì HẠ xuống C+ (đội hình chính thức Arsenal vắng Saka, Zubimendi → tấn công 0,86 so với mẫu, mục 27); mẫu 60% / hòa vốn 53%, EV +5,5%, kỳ vọng 5,5 góc H1; vé @1,88 • cần ≥ 5 góc H1 để thắng",
+    "L": "30/11/2026 22:57 GMT+7"
+   },
+   {
+    "dong": 35,
+    "A": "03/12/2026",
+    "B": "Tottenham – Fulham",
+    "C": "Ngoại hạng Anh",
+    "D": "Fulham +0,75 FT",
+    "E": "1,88",
+    "F": "155.000,",
+    "G": "136.400,",
+    "H": "0",
+    "I": "",
+    "J": "Thắng",
+    "K": "H1 0–1 | FT 1–1. Fulham +0,75 FT @1,88 thắng đủ. Cược 155.000 đ, lãi ròng +136.400 đ, tổng hoàn trả 291.400 đ theo giá vé. Cột I trống. Mô hình trên Sheet: Fulham +0,75 FT @1,943, tier B, Ưu tiên 1.",
+    "L": "04/12/2026 06:13 GMT+7"
+   }
+  ]
+ }
+}
