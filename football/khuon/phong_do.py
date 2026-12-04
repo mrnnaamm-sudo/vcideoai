@@ -30,7 +30,7 @@ def avg_pair(values):
 
 
 def record(q):
-    md=FM.tran(q['mid'])
+    md=FM.tran(q['mid'],expected=q.get('identity'))
     c=md['content']
     S=stats_of(c)
     i,j=(0,1) if q['home'] else (1,0)
@@ -100,17 +100,24 @@ def phong_do_team(ser,lab,R,H1,is_home):
     return rows
 
 
+def nhan_trong_tai(name,n,yellow,league_avg):
+    if not name:
+        return 'CHỜ CÔNG BỐ'
+    if n<10 or yellow is None or league_avg is None:
+        return 'MẪU MỎNG'
+    if yellow>=league_avg*1.1:
+        return 'CHẶT TAY'
+    if yellow<=league_avg*0.9:
+        return 'NHẸ TAY'
+    return 'TRUNG BÌNH'
+
+
 def dong_trong_tai(m,ma,ser):
     r=m['ref'] or {}
     nm=r.get('name')
     yc,avg_league,rm=r.get('ryc'),r.get('ravg'),r.get('rm') or 0
     source=r.get('source') or m['nguon_tran'].split(' • ',1)[0]
-    if not nm:
-        label='CHỜ CÔNG BỐ'
-    elif rm<10 or yc is None or avg_league is None:
-        label='MẪU MỎNG'
-    else:
-        label='CHẶT TAY' if yc>=avg_league*1.1 else 'NHẸ TAY' if yc<=avg_league*0.9 else 'TRUNG BÌNH'
+    label=nhan_trong_tai(nm,rm,yc,avg_league)
     if ma=='J1':
         effect='J1 bỏ kèo thẻ theo mục 29(g)'
     else:
@@ -121,7 +128,7 @@ def dong_trong_tai(m,ma,ser):
     else:
         missing.extend(k for k,v in [('số trận',rm or None),('vàng',yc),('TB giải',avg_league),
                                      ('đỏ',r.get('red')),('lỗi',r.get('fouls'))] if v is None)
-    why=('thiếu dữ liệu – '+', '.join(missing)+' • ') if missing else ''
+    why=('thiếu dữ liệu – FotMob chưa công bố: '+', '.join(missing)+' • ') if missing else ''
     return [ser,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố',source,rm or '',
             n(yc,2),n(avg_league,2),n(r.get('red'),2),n(r.get('fouls'),2),label,why+effect]
 
@@ -145,11 +152,11 @@ def xuat(ma,ngay,out,M,dong=None):
         print(len(rows),'dòng →',path)
     if dong:
         from khuon.giai import GIAI
-        tab=GIAI[ma]['tab']; d=int(dong)
+        tab=GIAI[ma]['tab']; col=GIAI[ma]['cot']; d=int(dong)
         day=dt.date.fromisoformat(ngay)
         path=f"results/ke_hoach_phong_do_{ma}_{day:%d-%m}.json"
         with open(path,'w',encoding='utf-8') as f:
-            json.dump([dict(range=f"'{tab}'!BP{d}:CO{d+len(form)-1}",values=form)],f,ensure_ascii=False)
+            json.dump([dict(range=f"'{tab}'!{col['khoi']}{d}:{col['het_phong_do']}{d+len(form)-1}",values=form)],f,ensure_ascii=False)
 
 
 

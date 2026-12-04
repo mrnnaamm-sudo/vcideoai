@@ -1,0 +1,94 @@
+"""Định danh có thể so sánh giữa lịch, nguồn giá và các ô Sheet."""
+import datetime as dt
+import re
+import unicodedata
+
+ALIASES = {
+    'brighton hove albion':'brighton', 'brighton and hove albion':'brighton',
+    'nottingham forest':'nottingham forest', 'nottm forest':'nottingham forest',
+    'man city':'manchester city', 'man utd':'manchester united', 'man united':'manchester united',
+    'newcastle':'newcastle united', 'tottenham hotspur':'tottenham', 'spurs':'tottenham',
+}
+MARKETS = {
+    'hc':('chấp bàn','chấp ft','chấp bàn ft'), 'tot':('tài/xỉu bàn','tài xỉu bàn','tài/xỉu ft','tài/xỉu bàn ft'),
+    'cor':('góc ft','tài/xỉu góc ft','tài xỉu góc ft','tài/xỉu góc'),
+    'h1':('góc h1','tài/xỉu góc h1','tài xỉu góc h1'), 'card':('thẻ','thẻ ft','tài/xỉu thẻ'),
+    'chc':('chấp góc','chấp góc ft'),
+}
+
+
+def doi_key(name):
+    normalized = ''.join(c for c in unicodedata.normalize('NFD',str(name).casefold())
+                         if unicodedata.category(c)!='Mn')
+    label = ' '.join(w for w in re.findall(r'[^\W_]+',normalized) if w not in ('fc','afc','cf','cfp'))
+    return ALIASES.get(label,label)
+
+
+def nhan_tran(label):
+    if not isinstance(label,str):
+        return ()
+    pair = re.sub(r' \((?:Nhà|Khách)\)','',label).split(' – ')
+    return tuple(map(doi_key,pair)) if len(pair)==2 else ()
+
+
+def thi_truong(label):
+    text = str(label).lower().split(' (',1)[0].strip()
+    return next((mk for mk,names in MARKETS.items() if text in names or text==mk),None)
+
+
+def utc(stamp):
+    t = dt.datetime.fromisoformat(stamp.replace('Z','+00:00'))
+    if t.tzinfo is None:
+        raise ValueError(f'Giờ trận thiếu múi giờ: {stamp}')
+    return t.astimezone(dt.timezone.utc)
+
+
+def cung_tran(home,away,kick,other_home,other_away,other_kick):
+    return ((doi_key(home),doi_key(away))==(doi_key(other_home),doi_key(other_away))
+            and utc(kick)==utc(other_kick))
+
+
+def khoa_keo(ngay,match_id,market,home_id,away_id):
+    return str(ngay),str(match_id),market,str(home_id),str(away_id)
+
+
+def dong_keo(cells,col,serial,label,markets,bounds,used,*,known=None):
+    """Dùng thị trường trên Sheet để giữ đúng dòng, chỉ cấp mới sau khi so cả tab."""
+    pair=nhan_tran(label)
+    occupied={}
+    unresolved=[]
+    for r in range(150,400):
+        day,name,market=(cells.get(f'{col[k]}{r}') for k in ('ngay','tran','thi_truong'))
+        if str(day)!=str(serial) or nhan_tran(name)!=pair:
+            continue
+        mk=thi_truong(market)
+        if mk is None:
+            if market or any(a<=r<=b for a,b in bounds):
+                unresolved.append(r)
+            continue
+        if mk in occupied:
+            raise ValueError(f'{label}: trùng thị trường {mk} tại dòng {occupied[mk]} và {r}')
+        occupied[mk]=r
+    if unresolved:
+        raise ValueError(f'{label}: chưa xác định thị trường tại dòng {unresolved}')
+    present={k:occupied[k] for k in markets if k in occupied}
+    if present:
+        if set(present)!=set(markets) or len(markets)>1 and sorted(present.values())!=list(
+                range(min(present.values()),min(present.values())+len(markets))):
+            raise ValueError(f'{label}: khối cũ thiếu hoặc lệch dòng {present}')
+        if known and any(r!=known.get(k,r) for k,r in present.items()):
+            raise ValueError(f'{label}: hồ sơ và Sheet lệch dòng {present}')
+        return present
+    if known and set(known)&set(markets):
+        raise ValueError(f'{label}: hồ sơ có dòng nhưng Sheet không có dòng khớp')
+    from khuon.ke_hoach import addr, coord
+    first=coord(col['ngay']+'1')[0]
+    last=coord(col['loi_da']+'1')[0]
+    for a,b in bounds:
+        for start in range(a,b-len(markets)+2):
+            rows=range(start,start+len(markets))
+            if all(r not in used and all(cells.get(addr(c,r)) in ('',) for c in range(first,last+1))
+                   for r in rows):
+                used.update(rows)
+                return dict(zip(markets,rows))
+    raise ValueError(f'{label}: hết dòng trống đã đọc trong vùng {bounds}')

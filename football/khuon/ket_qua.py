@@ -1,7 +1,6 @@
-"""Chấm kết quả bằng hồ sơ giá chốt, xuất kế hoạch AZ:BA và rà RR mục 26."""
+"""Chấm kết quả bằng hồ sơ giá chốt, xuất các ô kết quả theo cấu hình tab và rà RR mục 26."""
 import argparse
 import datetime as dt
-import json
 import math
 import os
 import sys
@@ -10,6 +9,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from khuon import fotmob as FM, nap
 from khuon.giai import GIAI
+from khuon.dinh_danh import nhan_tran
+from khuon.ke_hoach import dia_chi
 from model import settle as asian_settle
 from rules import a1_sync, cong_chan
 
@@ -22,19 +23,23 @@ def settle(v):
 
 def match_id(b,ngay):
     trace=b.get('fotmob') or {}
-    if '/match/' in trace.get('url',''):
-        return trace['url'].rsplit('/',1)[-1]
-    names=[nap.toks(x) for x in b['lab'].replace(' (Nhà)','').replace(' (Khách)','').split(' – ')]
+    if b.get('identity') and b.get('kick'):
+        _,fid,_,home,away=b['identity']
+        return fid,(home,away,b['kick'])
+    fid=FM.match_id(trace.get('url'))
+    names=nhan_tran(b['lab'])
     fixtures=FM.giai(GIAI[b['tab']]['fotmob'])['fixtures']['allMatches']
     matches=[m for m in fixtures if nap.vn(m['status']['utcTime']).strftime('%Y-%m-%d %H:%M')==f"{ngay} {b['time']}"
-             and all(names[i]&nap.toks(m[s]['name']) for i,s in enumerate(('home','away')))]
+             and (not fid or fid==str(m['id']))
+             and names==nhan_tran(f"{m['home']['name']} – {m['away']['name']}")]
     if len(matches)!=1:
         raise ValueError(f"không khớp đúng một ID FotMob cho {b['lab']}")
-    return matches[0]['id']
+    m=matches[0]
+    return m['id'],(m['home']['id'],m['away']['id'],m['status']['utcTime'])
 
 
-def so_lieu(fid,ma):
-    d=FM.tran(fid,False)
+def so_lieu(fid,identity,ma):
+    d=FM.tran(fid,False,expected=identity)
     st=d['header']['status']
     if not st.get('finished'):
         return None
@@ -156,13 +161,19 @@ def main():
     ap.add_argument('--doc-lai',required=True)
     ap.add_argument('--ma-tep')
     ap.add_argument('--rr-row',type=int)
+    ap.add_argument('--bien-ban',type=Path)
+    ap.add_argument('--thu-muc-ket-qua',type=Path,default=Path('results'))
     a=ap.parse_args()
-    a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
+    try:
+        a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
+    except a1_sync.Lech as exc:
+        cong_chan.bao_loi([str(exc)],a.bien_ban)
     ngay=dt.date.fromisoformat(a.ngay)
     d=a.ma_tep or ngay.strftime('%d-%m')
-    rows=json.loads(Path(f'results/engine_{d}.json').read_text())
-    payload=cong_chan.doc(f'results/sheet_engine_{d}.json')
-    before=cong_chan.doc(a.doc_lai)
+    folder=a.thu_muc_ket_qua
+    rows=cong_chan.doc_bat_buoc(folder/f'engine_{d}.json',a.bien_ban)
+    payload=cong_chan.doc_bat_buoc(folder/f'sheet_engine_{d}.json',a.bien_ban)
+    before=cong_chan.doc_bat_buoc(a.doc_lai,a.bien_ban)
     leagues=a.giai.split(',') if a.giai else list(payload)
     rows=[b for b in rows if b['tab'] in leagues]
     cache={}; out=[]
@@ -170,7 +181,7 @@ def main():
         key=b['mid']
         if key not in cache:
             try:
-                cache[key]=so_lieu(match_id(b,a.ngay),b['tab'])
+                cache[key]=so_lieu(*match_id(b,a.ngay),b['tab'])
             except (ValueError,RuntimeError,KeyError) as exc:
                 cache[key]=None
                 print(f"Thiếu kết quả {b['lab']}: {exc}",file=sys.stderr)
@@ -185,17 +196,22 @@ def main():
                       if o.get('pri') and o['res'].startswith('Thua'))
     calibration=hieu_chuan(out)
     out_rr=bang_rr(a.ngay,groups,calibration,issues)
-    plans=[dict(range=f"'{GIAI[o['tab']]['tab']}'!AZ{o['row']}:BA{o['row']}",
-                values=[[o['az'],o['res'] if o['res']!='Không có giá' else '']]) for o in out]
+    plans=[]
+    for o in out:
+        cf=GIAI[o['tab']]
+        r=o['row']
+        az,ba=cf['cot']['thuc_te'],cf['cot']['ket_qua']
+        plans.append(dict(range=dia_chi(cf['tab'],f'{az}{r}:{ba}{r}'),
+                          values=[[o['az'],o['res'] if o['res']!='Không có giá' else '']]))
     if a.rr_row is not None:
         plans.append(dict(range=f"'Tổng kết RR tuần'!N{a.rr_row}:V{a.rr_row+len(out_rr)-1}",values=out_rr))
     rr=(a.rr_row,out_rr) if a.rr_row is not None else None
-    path=f'results/ke_hoach_ghi_ket_qua_{d}.json'
+    path=folder/f'ke_hoach_ghi_ket_qua_{d}.json'
     report=dict(ngay=a.ngay,keo=out,nhom=groups,ung_vien_bai_hoc=issues,
                 hieu_chuan=calibration,rr_sheet=out_rr)
-    cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
-                   giai=leagues,ket_qua=out,rr=rr,ho_so=[(f'results/ket_qua_{d}.json',report)])
-    print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {len(plans)} vùng')
+    count=cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
+                   giai=leagues,ket_qua=out,rr=rr,bien_ban=a.bien_ban,ho_so=[(folder/f'ket_qua_{d}.json',report)])
+    print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {count} ô')
     for note in issues:
         print(note)
 

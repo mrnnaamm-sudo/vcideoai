@@ -82,7 +82,7 @@ def _name(name):
     return ''.join(c for c in text if c.isalnum())
 
 
-def team_report(match_files,tid,next_file,rotation=0.0,extra=None):
+def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None):
     P,XIs=player_table(match_files,tid)
     if not P: return None
     sh=shape(P,XIs); best=pick_xi(P,{},sh)
@@ -93,6 +93,12 @@ def team_report(match_files,tid,next_file,rotation=0.0,extra=None):
         for pid,r in P.items():
             if _name(r['name']) in names and pid not in av:
                 av[pid]=probability
+    if personnel is not None:
+        probability={_name(p['name']):weight for state,weight in (('out',0.0),('in',1.0),('unknown',0.5))
+                     for p in personnel[state]}
+        for pid,r in P.items():
+            if _name(r['name']) in probability:
+                av[pid]=probability[_name(r['name'])]
     if rotation:
         top=sorted(P,key=lambda p:-P[p]['I'])[:6]
         for p in top: av[p]=min(av.get(p,1.0),1-rotation)

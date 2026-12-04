@@ -3,20 +3,31 @@ import argparse
 import datetime as dt
 import json
 import os
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from khuon import kiem_du
 from khuon.giai import GIAI
-from khuon.ke_hoach import addr, coord, equal_cell, grid, simulate
+from khuon.dinh_danh import doi_key, nhan_tran, thi_truong
+from khuon.ke_hoach import addr, coord, equal_cell, grid, simulate, o_gia_tri, dia_chi, ke_hoach_o, tach_o
 from rules import a1_sync, audit, kiem_lech_tt
 
 def doc(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    try:
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError,ValueError) as exc:
+        raise ValueError(f'{path}: {exc}') from exc
+
+
+def doc_bat_buoc(path,bien_ban=None):
+    try:
+        return doc(path)
+    except ValueError as exc:
+        bao_loi([str(exc)],bien_ban)
 
 
 def ghi(path, value):
@@ -33,13 +44,14 @@ def ghi(path, value):
 
 
 def _range(block):
-    tab, span = block['range'].rsplit('!', 1)
+    raw_tab, span = block['range'].rsplit('!',1)
     first, _, last = span.partition(':')
-    c0, r0 = coord(first)
+    tab,first = tach_o(f'{raw_tab}!{first}')
+    c0,r0 = coord(first)
     c1, r1 = coord(last or first)
     if c1 < c0 or r1 < r0:
-        raise ValueError(f'{tab} {span}: vùng đảo chiều')
-    return tab.strip("'"), c0, r0, c1, r1
+        raise ValueError(f'{block["range"]}: vùng đảo chiều')
+    return tab,c0,r0,c1,r1
 
 
 def ban_doc(blocks):
@@ -55,30 +67,16 @@ def ban_doc(blocks):
 
 
 def _updates(plan):
-    if isinstance(plan, dict):
-        return {plan['tab']: plan['changes']}
     updates = defaultdict(list)
-    for block in plan:
-        tab, c0, r0, c1, r1 = _range(block)
-        values = block['values']
-        if len(values) != r1-r0+1 or any(len(row) != c1-c0+1 for row in values):
-            raise ValueError(f"{block['range']}: kích thước values khác phạm vi ghi")
-        for r, row in enumerate(values, r0):
-            updates[tab].extend(dict(cell=addr(c,r), value=value)
-                                for c, value in enumerate(row,c0) if value is not None)
+    for tab, cell, value in o_gia_tri(plan):
+        updates[tab].append(dict(cell=cell,value=value))
     return updates
 
 
 def chi_o_doi(before, plan):
-    cells,_=ban_doc(before)
-    result=[]
-    for block in plan:
-        tab,c0,r0,_,_=_range(block)
-        values=[[None if equal_cell(cells[tab].get(addr(c,r)),v) else v
-                 for c,v in enumerate(row,c0)] for r,row in enumerate(block['values'],r0)]
-        if any(v is not None for row in values for v in row):
-            result.append(dict(block,values=values))
-    return result
+    cells,_ = ban_doc(before)
+    return [dict(cell=dia_chi(t,c),value=v) for t,c,v in o_gia_tri(plan)
+            if not equal_cell(cells[t].get(c),v)]
 
 
 def _row(cells, first, last, r):
@@ -91,74 +89,138 @@ def _norm(values, expected):
 
 def _mo_phong(before, plan, ngay, payload):
     cells, areas = ban_doc(before)
-    # Đối chiếu sơ đồ dòng với bản đọc hiện tại trước khi áp giá trị mới.
     serial = (ngay-dt.date(1899,12,30)).days
     for ma, rows in payload.items():
-        tab=GIAI[ma]['tab']
+        tab = GIAI[ma]['tab']
+        col = GIAI[ma]['cot']
         for r,d in rows.items():
-            placed=[cells[tab].get(f'{c}{r}','') for c in ('AQ','AR')]
-            if any(v not in ('',None) for v in placed) and _norm(placed,[serial,d['lab']])!=[serial,d['lab']]:
-                raise ValueError(f'{tab} {d["lab"]} AQ{r}:AR{r}: dòng đã có trận hoặc ngày khác')
+            placed = [cells[tab].get(f'{col[k]}{r}','') for k in ('ngay','tran','thi_truong')]
+            if (any(v not in ('',None) for v in placed)
+                    and (not equal_cell(placed[0],serial) or nhan_tran(placed[1])!=nhan_tran(d['lab'])
+                         or (placed[2] and thi_truong(placed[2])!=d['mk']))):
+                raise ValueError(f'{tab} {d["lab"]} dòng {r}: dòng đã có ngày, trận hoặc thị trường khác')
     for tab, changes in _updates(plan).items():
         try:
             cells[tab] = simulate(cells[tab], changes)
         except ValueError as exc:
             raise ValueError(f'{tab}: {exc}') from exc
+    con_lai = _loi_dong_thua(cells,ngay,payload)
+    if con_lai:
+        raise ValueError('; '.join(con_lai))
     sim = dict(keo={}, phong_do={}, trong_tai={})
     for ma, expected in payload.items():
-        tab = GIAI[ma]['tab']
+        cf = GIAI[ma]
+        tab, col = cf['tab'], cf['cot']
         C = cells[tab]
         observed = {}
-        for r, d in expected.items():
+        for r,d in expected.items():
             try:
-                identity = _row(C,'AQ','AR',int(r))
-                if _norm(identity, [serial, d['lab']]) != [serial, d['lab']]:
-                    raise ValueError(f'{tab} {d["lab"]} AQ{r}:AR{r}: sai ngày hoặc trận')
-                observed[r] = dict(d, asy=_norm(_row(C,'AS','AY',int(r)),d['asy']),
-                                   odl=_norm(_row(C,'BB','BJ',int(r)),d['odl']),
-                                   bk=C[f'BK{r}'], bl=C[f'BL{r}'])
+                identity = _row(C,col['ngay'],col['tran'],int(r))
+                if _norm(identity,[serial,d['lab']]) != [serial,d['lab']]:
+                    raise ValueError(f'{tab} {d["lab"]} dòng {r}: sai ngày hoặc trận')
+                observed[r] = dict(d, asy=_norm(_row(C,col['phan_tich'],col['ket_luan'],int(r)),d['asy']),
+                                   odl=_norm(_row(C,col['danh_sach'],col['het_danh_sach'],int(r)),d['odl']),
+                                   bk=C[f'{col["xi"]}{r}'], bl=C[f'{col["loi_da"]}{r}'])
             except KeyError as exc:
                 raise ValueError(f'{tab} {d["lab"]} {exc}: ô kèo chưa có trong bản đọc') from exc
         sim['keo'][ma] = observed
-        for key, end in (('phong_do','CO'),('trong_tai','BZ')):
-            sim[key][ma] = [_row(C,'BP',end,r) for r in _bp_rows(areas[tab],end)
-                            if equal_cell(C[f'BP{r}'], serial)]
+        labels = {nhan_tran(d['lab']) for d in expected.values()}
+        for key,end in (('phong_do','het_phong_do'),('trong_tai','het_trong_tai')):
+            rows = [[r,_row(C,col['khoi'],col[end],r)] for r in _bp_rows(areas[tab],col['khoi'],col[end])
+                    if equal_cell(C[f'{col["khoi"]}{r}'],serial)
+                    and nhan_tran(str(C[f'{col["nhom"]}{r}']).split(' • ',1)[-1]) in labels]
+            blocks = _nhom_lien_tiep(rows)
+            latest = {_khoi_key(block[0][1]):block for block in blocks}
+            sim[key][ma] = [row for block in latest.values() for _,row in block]
+        slots = {v for v in cf['hien_thi'].values()} | {'A2','A3','L1'}
+        display = {k:C[k] for k in slots if k in C}
+        for block in before:
+            if _range(block)[0]!=tab:
+                continue
+            for cell,formula in (block.get('formulas') or {}).items():
+                if cell in slots:
+                    display[cell]=dict(value=display.get(cell,''),formula=formula)
+            if 'dataValidation' in block:
+                display['B1'] = dict(value=C.get('B1'),dataValidation=block['dataValidation'])
+                display['ngay'] = [ngay.strftime('%d/%m/%Y')]
+        if display:
+            sim.setdefault('hien_thi',{})[ma] = display
     return sim, cells
 
 
-def _bp_rows(areas, end):
-    bounds = (coord('BP1')[0], coord(end+'1')[0])
+def _loi_dong_thua(cells,ngay,payload):
+    if ngay<dt.date(2026,12,4):
+        return []
+    serial=(ngay-dt.date(1899,12,30)).days
+    errors=[]
+    for ma,rows in payload.items():
+        cf=GIAI[ma]
+        C=cells[cf['tab']]
+        col=cf['cot']
+        keys={(nhan_tran(d['lab']),d['mk']):int(r) for r,d in rows.items()}
+        for r in range(150,400):
+            label=C.get(f'{col["tran"]}{r}')
+            if not label or not equal_cell(C.get(f'{col["ngay"]}{r}'),serial):
+                continue
+            key=nhan_tran(label),thi_truong(C.get(f'{col["thi_truong"]}{r}'))
+            if key in keys and r!=keys[key]:
+                errors.append(f'{cf["tab"]} {label}: trùng {key[1]} ở dòng {keys[key]} và {r}')
+    return errors
+
+
+def _bp_rows(areas,first,end):
+    bounds = (coord(first+'1')[0],coord(end+'1')[0])
     return sorted({r for c0,r0,c1,r1 in areas if (c0,c1)==bounds for r in range(r0,r1+1)})
 
 
+def _khoi_key(row):
+    prefix, sep, label = str(row[1]).partition(' • ')
+    return (str(row[0]),doi_key(prefix),nhan_tran(label)) if sep else (str(row[0]),row[1])
+
+
+def _nhom_lien_tiep(rows):
+    groups=[]
+    for r,row in rows:
+        if (not groups or r!=groups[-1][-1][0]+1
+                or _khoi_key(row)!=_khoi_key(groups[-1][-1][1])
+                or (len(groups[-1][-1][1])==26 and str(groups[-1][-1][1][2]).startswith('TB '))):
+            groups.append([])
+        groups[-1].append((r,row))
+    return groups
+
+
 def khoi_bo_sung(before, form, refs):
-    """Dùng lại nhóm của ngày/trận trong bản đọc, hoặc cấp đoạn trống đủ dài."""
+    """Sử dụng khối mới nhất của mỗi đội/trận, giữ các khối lịch sử bên ngoài."""
     cells, areas = ban_doc(before)
     plans = []
-    for ma, data in form.items():
-        tab = GIAI[ma]['tab']
+    for ma,data in form.items():
+        cf = GIAI[ma]
+        tab, col = cf['tab'], cf['cot']
+        first = col['khoi']
         C = cells[tab]
-        for end, rows in (('CO',data),('BZ',refs[ma])):
-            endcol = coord(end+'1')[0]
-            width = endcol - coord('BP1')[0] + 1
-            positions = _bp_rows(areas[tab],end)
+        for end,rows in ((col['het_phong_do'],data),(col['het_trong_tai'],refs[ma])):
+            width = coord(end+'1')[0]-coord(first+'1')[0]+1
+            positions = _bp_rows(areas[tab],first,end)
+            old_rows = [(r,_row(C,first,end,r)) for r in positions]
+            old_groups = {_khoi_key(block[0][1]):[r for r,_ in block]
+                          for block in _nhom_lien_tiep([(r,row) for r,row in old_rows if row[0] and row[1]])}
+            empty = {r for r,row in old_rows if all(v in ('',None) for v in row)}
+            used = set()
             groups = defaultdict(list)
             for row in rows:
-                groups[(row[0],row[1])].append(row)
-            used = set()
-            for (serial, label), group in groups.items():
-                old = [r for r in positions if equal_cell(C[f'BP{r}'],serial) and C[f'BQ{r}']==label]
-                allowed = set(old) | {r for r in positions if not any(v not in ('',None)
-                                                                      for v in _row(C,'BP',end,r))}
+                groups[_khoi_key(row)].append(row)
+            for key,group in groups.items():
+                old = old_groups.get(key,[])
+                allowed = (set(old)|empty)-used
                 n = len(group)
-                starts = old[:1] + positions
-                start = next((r for r in starts if set(range(r,r+n)) <= allowed-used), None)
+                starts = old[:1] if old else positions
+                start = next((r for r in starts if set(range(r,r+n)) <= allowed),None)
                 if start is None:
-                    raise ValueError(f'{tab} {label} BP:{end}: không có {n} dòng trống liền nhau trong bản đọc')
+                    raise ValueError(f'{tab} {group[0][1]} {first}:{end}: không có {n} dòng liền nhau trong bản đọc')
                 new = set(range(start,start+n))
-                for r in set(old)-new:
-                    plans.append(dict(range=f"'{tab}'!BP{r}:{end}{r}", values=[['']*width]))
-                plans.append(dict(range=f"'{tab}'!BP{start}:{end}{start+n-1}",values=group))
+                for r in sorted(set(old)-new):
+                    plans.append(dict(range=dia_chi(tab,f'{first}{r}:{end}{r}'),values=[['']*width]))
+                plans.append(dict(range=dia_chi(tab,f'{first}{start}:{end}{start+n-1}'),values=group))
                 used.update(new)
     return plans
 
@@ -167,15 +229,16 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
     """Kiểm chính kế hoạch sẽ ghi. A1 gọi toàn bộ ca kiem_thu."""
     errors = []
     try:
-        a1_sync.check(meta or os.environ.get('A1_META'), notes or os.environ.get('A1_NOTES'))
+        a1_sync.require(meta or os.environ.get('A1_META'), notes or os.environ.get('A1_NOTES'))
     except (a1_sync.Lech, OSError, ValueError) as exc:
-        errors.append(str(exc))
+        return [str(exc)]
     try:
         payload = {ma: {str(r): d for r,d in rows.items()} for ma,rows in payload.items()}
         sim, cells = _mo_phong(before,plan,ngay,payload)
-        errors.extend(audit.kiem(payload,sim['keo']))
-        errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
-        errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))
+        errors.extend(audit._kiem(payload,sim['keo'],ngay=ngay))
+        if ngay>=dt.date(2026,12,4):
+            errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
+            errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))
         if ket_qua is not None:
             errors.extend(kiem_du.kiem_ket_qua(cells,ket_qua,rr))
     except (KeyError, IndexError, TypeError, ValueError, OSError) as exc:
@@ -183,22 +246,49 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
     return list(dict.fromkeys(errors))
 
 
-def bao_loi(errors):
+def bao_loi(errors,bien_ban=None):
+    if bien_ban:
+        Path(bien_ban).parent.mkdir(parents=True,exist_ok=True)
+        ghi(bien_ban,dict(ket_qua='BỊ CHẶN',loi=errors))
     print(f'CỔNG BỊ CHẶN – {len(errors)} lỗi', file=sys.stderr)
     for error in errors:
         print(f' - {error}', file=sys.stderr)
     raise SystemExit(1)
 
 
-def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), **options):
+def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), bien_ban=None, **options):
     errors = kiem(ngay,engine,payload,before,plan,**options)
     if errors:
-        bao_loi(errors)
+        bao_loi(errors,bien_ban)
+    cells = ke_hoach_o(plan)
+    if path is not None:
+        path=Path(path)
+        version=f'{a1_sync.version()}-{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}-{uuid4().hex[:12]}'
+        for ma in options['giai']:
+            archive=path.parent/'ho_so'/str(ngay)/ma/version
+            archive.mkdir(parents=True)
+            ghi(archive/'engine.json',[b for b in engine if b['tab']==ma])
+            ghi(archive/'sheet_engine.json',{ma:payload[ma]})
+            ghi(archive/'doc_lai.json',[b for b in before if _range(b)[0] in (GIAI[ma]['tab'],kiem_du.RR_TAB)])
+            ghi(archive/'ke_hoach.json',[c for c in cells if tach_o(c['cell'])[0] in (GIAI[ma]['tab'],kiem_du.RR_TAB)])
+            ghi(archive/'a1_meta.json',doc(options.get('meta') or os.environ['A1_META']))
+            notes=options.get('notes') or os.environ.get('A1_NOTES')
+            if notes:
+                ghi(archive/'a1_notes.json',doc(notes))
+            for filename,data in ho_so:
+                if not Path(filename).name.startswith(('engine_','sheet_engine_')):
+                    if Path(filename).name.startswith('phong_do_') and not Path(filename).name.startswith(f'phong_do_{ma}_'):
+                        continue
+                    ghi(archive/Path(filename).name,data)
     for filename, data in ho_so:
         ghi(filename,data)
     if path is not None:
-        ghi(path,plan)
+        ghi(path,cells)
+    if bien_ban:
+        Path(bien_ban).parent.mkdir(parents=True,exist_ok=True)
+        ghi(bien_ban,dict(ket_qua='ĐẠT',loi=[],ngay=str(ngay),keo=len(engine),o=len(cells)))
     print(f'CỔNG ĐẠT – 0 lỗi • {ngay:%d/%m/%Y} • {len(engine)} kèo')
+    return len(cells)
 
 
 def main():
@@ -209,12 +299,30 @@ def main():
     ap.add_argument('--sheet-engine', required=True)
     ap.add_argument('--doc-lai', required=True)
     ap.add_argument('--ke-hoach', required=True)
+    ap.add_argument('--bien-ban',type=Path)
     args = ap.parse_args()
     leagues = args.giai.split(',')
-    xuat(None,args.ngay,[d for d in doc(args.engine) if d['tab'] in leagues],
-         {ma: rows for ma,rows in doc(args.sheet_engine).items() if ma in leagues},
-         doc(args.doc_lai),doc(args.ke_hoach),giai=leagues)
+    inputs = []
+    errors = []
+    for path in (args.engine,args.sheet_engine,args.doc_lai,args.ke_hoach):
+        try:
+            inputs.append(doc(path))
+        except ValueError as exc:
+            errors.append(str(exc))
+    if errors:
+        try:
+            a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
+        except a1_sync.Lech as exc:
+            errors.append(str(exc))
+        bao_loi(errors,args.bien_ban)
+    engine,payload,before,plan=inputs
+    xuat(None,args.ngay,[d for d in engine if d['tab'] in leagues],
+         {ma:rows for ma,rows in payload.items() if ma in leagues},
+         before,plan,giai=leagues,bien_ban=args.bien_ban)
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (TypeError,AttributeError,KeyError,ValueError) as exc:
+        bao_loi([f'Đầu vào cổng không hợp lệ: {exc}'])

@@ -6,14 +6,16 @@ from functools import lru_cache
 from pathlib import Path
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon import fotmob as FM
-from khuon.giai import GIAI,ten_mau,CUP_CHAU_LUC
+from khuon.giai import GIAI,ten_mau,CUP_CHAU_LUC,VDQG
+from khuon.dinh_danh import doi_key, utc
 from corner_style import stats_of,_num,match_row,profile_venue,matchup,flags,summary
 import lineup as LU
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-def vn(t): return dt.datetime.fromisoformat(t.replace('Z','+00:00'))+dt.timedelta(hours=7)
+def vn(t): return utc(t).astimezone(dt.timezone(dt.timedelta(hours=7)))
 def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn')
 def toks(s): return {w for w in re.split(r'[^a-z0-9]+',norm(s)) if len(w)>=4 and w not in('borussia','club','real','united','city','sport','football')}
-ELO_ALL=json.load(open(os.path.join(ROOT,'elo/elo_all.json'))); MAP=json.load(open(os.path.join(ROOT,'elo/map.json')))
+ELO_ALL=json.loads(Path(os.environ.get('KHUON_CLUBELO') or Path(ROOT)/'elo/elo_all.json').read_text(encoding='utf-8'))
+MAP=json.load(open(os.path.join(ROOT,'elo/map.json')))
 DERBY=json.load(open(os.path.join(ROOT,'rules/derby.json')))
 def is_derby(a,b): return any((toks(a)&toks(x) and toks(b)&toks(y)) or (toks(a)&toks(y) and toks(b)&toks(x)) for x,y in DERBY)
 ALIAS=json.load(open(os.path.join(ROOT,'khuon','elo_alias.json'))) if os.path.exists(os.path.join(ROOT,'khuon','elo_alias.json')) else {}
@@ -50,12 +52,29 @@ def _red(md,S):
 
 
 def ty_so_ky(md,phut):
-    """Điểm kết thúc hiệp của FotMob xác nhận các bàn trước mốc, kể cả bù giờ."""
-    events=(((md['content'].get('matchFacts') or {}).get('events') or {}).get('events') or [])
-    end=next((i for i,e in enumerate(events) if e.get('type')=='Half' and e.get('time')==phut),None)
-    if end is None:
+    """Ưu tiên tỷ số theo hiệp, rồi tái dựng từ marker kết thúc hiệp."""
+    facts=(md['content'].get('matchFacts') or {})
+    events=((facts.get('events') or {}).get('events') or [])
+    status=(md.get('header') or {}).get('status',{})
+    keys=('halfTimeScore','scoreHT','htScore') if phut==45 else ('regularTimeScore','score90','scoreAfter90')
+    for source in (status,facts):
+        for key in keys:
+            score=source.get(key)
+            if isinstance(score,str):
+                score=re.split(r'\s*[-–:]\s*',score)
+            pair=_pair(score) if isinstance(score,(list,tuple)) else None
+            if pair is not None:
+                return tuple(map(int,pair))
+    marker=next((i for i,e in enumerate(events) if e.get('type') in ('Half','PeriodEnd','EndOfPeriod')
+                 and str(e.get('time'))==str(phut)),None)
+    if marker is None and phut==90 and any((e.get('time') or 0)>90 and not e.get('overloadTime')
+                                        for e in events if isinstance(e.get('time'),int)):
+        # Các bàn bù giờ FotMob vẫn mang time=90 và overloadTime riêng.
+        events=[e for e in events if isinstance(e.get('time'),int) and e['time']<=90]
+        marker=len(events)
+    if marker is None:
         return None
-    goals=[e for e in events[:end] if e.get('type')=='Goal']
+    goals=[e for e in events[:marker] if e.get('type')=='Goal']
     if goals:
         score=goals[-1].get('newScore')
         return tuple(score) if score and len(score)==2 else None
@@ -89,9 +108,9 @@ def thong_ke_mau(md,giai):
     return values,sources
 
 
-def ban_ghi(mid,tid,tour_name):
+def ban_ghi(mid,tid,tour_name,*,expected=None):
     """Một trận mẫu từ FotMob, kèm nguồn từng nhóm thống kê."""
-    d=FM.tran(mid,True)
+    d=FM.tran(mid,True,expected=expected)
     g=d['general']
     if str(tid) not in {str(g[k]['id']) for k in ('homeTeam','awayTeam')}:
         raise ValueError(f'FotMob trận {mid} không có đội {tid}')
@@ -104,6 +123,7 @@ def ban_ghi(mid,tid,tour_name):
         c1=None
         src['h1']='góc H1 thiếu – mâu thuẫn với tổng góc FT'
     return dict(mid=str(mid),lg=tour_name,acl=tour_name.startswith('ACL'),
+        identity=[g['homeTeam']['id'],g['awayTeam']['id'],d['header']['status']['utcTime']],
         date=vn(d['header']['status']['utcTime']).strftime('%d/%m/%Y'),
         opp=g['awayTeam' if home else 'homeTeam']['name'],home=home,gf=score[i],ga=score[j],
         cf=cor[i] if cor else None,ca=cor[j] if cor else None,cor=sum(cor) if cor else None,
@@ -125,15 +145,47 @@ def bo_mau(base,older,key):
     return filled
 
 
-def mau10(tid,kick,*,can_the=False):
+def giai_quoc_noi(team):
+    """Primary league hiện hành của đội, loại giải không cùng quốc gia/hạng dưới."""
+    details=team['details']
+    lid=details.get('primaryLeagueId')
+    if lid in VDQG:
+        return {lid:VDQG[lid]}
+    if not lid:
+        return {}
+    league=FM.giai(lid)
+    info=league['details']
+    if not details.get('country') or info.get('country')!=details['country']:
+        return {}
+    groups=[g.get('data',{}) for g in league.get('table') or []]
+    promotion=any('promotion' in tag.get('tKey','').lower()
+                  for group in groups for tag in group.get('legend') or [])
+    level=info.get('tier') or info.get('level')
+    name=info.get('name') or details.get('primaryLeagueName') or ''
+    if (level is not None and str(level)!='1') or promotion or not name:
+        return {}
+    # Bảng đấu quốc nội có mã quốc gia và đội hiện diện. Giải cúp không có vết này.
+    if not any(group.get('ccode')==details['country'] and any(
+            str(r.get('id'))==str(details['id']) for r in group.get('table',{}).get('all',[]))
+               for group in groups):
+        return {}
+    return {lid:'VĐQG FotMob: '+name}
+
+
+def mau10(tid,kick,*,can_the=False,team=None,vdqg=None,chau_a=None):
     """Mẫu FT 10 trận và mẫu riêng H1; chỉ lùi vào cúp châu lục có số thật."""
-    fx=FM.doi(tid)['fixtures']['allFixtures']['fixtures']
+    team=team or FM.doi(tid)
+    vdqg=giai_quoc_noi(team) if vdqg is None else vdqg
+    eligible=lambda f:ten_mau(f['tournament'],vdqg,chau_a=chau_a)
+    fx=team['fixtures']['allFixtures']['fixtures']
     fin=[f for f in fx if f['status'].get('finished') and not f['status'].get('cancelled')
-         and f['status']['utcTime']<kick and ten_mau(f['tournament'])]
+         and utc(f['status']['utcTime'])<utc(kick) and eligible(f)]
     fin=sorted({f['id']:f for f in fin}.values(),key=lambda f:f['status']['utcTime'],reverse=True)
     def read(f):
         try:
-            r=ban_ghi(f['id'],tid,ten_mau(f['tournament']))
+            pair=tuple((f.get(k) or {}).get('id') for k in ('home','away'))
+            identity=(*pair,f['status']['utcTime']) if all(pair) else None
+            r=ban_ghi(f['id'],tid,eligible(f),expected=identity)
             r['_ft_ok']=1 if r['cor'] is not None and (not can_the or r['cards'] is not None) else None
             return r
         except (RuntimeError,KeyError,ValueError,TypeError) as exc:
@@ -143,7 +195,7 @@ def mau10(tid,kick,*,can_the=False):
         base=[r for r in pool.map(read,fin[:10]) if r]
         older=[]
         if len(base)<10 or any(r['h1'] is None or r['_ft_ok'] is None for r in base):
-            cups=[f for f in fin[10:] if ten_mau(f['tournament']) in CUP_CHAU_LUC]
+            cups=[f for f in fin[10:] if eligible(f) in CUP_CHAU_LUC]
             older=[dict(r,bu_so_lieu=True) for r in pool.map(read,cups) if r]
     R=bo_mau(base,older,'_ft_ok')
     H1=bo_mau(base,older,'h1')
@@ -151,16 +203,17 @@ def mau10(tid,kick,*,can_the=False):
         sample.sort(key=lambda q:dt.datetime.strptime(q['date'],'%d/%m/%Y'),reverse=True)
     return R,[FM.duong_dan_tran(q['mid']) for q in R],fx,H1
 
-def lich(fx,kick,team_name,elo_of):
+def lich(fx,kick,team_name,elo_of,vdqg=None,chau_a=None):
     """Mục 23 (y hệt bộ chạy 28/11): mệt / nguy cơ xoay tua (trận kế tiếp ≤ 4 ngày là C1/EL/ACL, gặp đội Elo ≥ 1800 hoặc derby)."""
-    fx=sorted((x for x in fx if ten_mau(x['tournament']) and not any(x['status'].get(k) for k in ('cancelled','postponed'))),
-              key=lambda x:x['status']['utcTime'])
-    prev=[x for x in fx if x['status'].get('finished') and x['status']['utcTime'][:19]<kick[:19]]
-    nxt=[x for x in fx if x['status']['utcTime']>kick]
+    eligible=lambda f:ten_mau(f['tournament'],vdqg,chau_a=chau_a)
+    fx=sorted((x for x in fx if eligible(x) and not any(x['status'].get(k) for k in ('cancelled','postponed'))),
+              key=lambda x:utc(x['status']['utcTime']))
+    prev=[x for x in fx if x['status'].get('finished') and utc(x['status']['utcTime'])<utc(kick)]
+    nxt=[x for x in fx if utc(x['status']['utcTime'])>utc(kick)]
     p=prev[-1] if prev else None; n=nxt[0] if nxt else None
     k=dt.datetime.fromisoformat(kick.replace('Z','+00:00')); f=lambda x:dt.datetime.fromisoformat(x['status']['utcTime'].replace('Z','+00:00'))
     rest=(k-f(p)).total_seconds()/86400 if p else None; dn=(vn(n['status']['utcTime']).date()-vn(kick).date()).days if n else None
-    cup=lambda x:ten_mau(x['tournament']) in CUP_CHAU_LUC
+    cup=lambda x:eligible(x) in CUP_CHAU_LUC
     eo=(elo_of(n) or (0,))[0] if n else 0
     rot=bool(n and dn<=4 and (cup(n) or eo>=1800 or is_derby(team_name,n['opponent']['name'])))
     return dict(rest=rest,prev=p and p['tournament']['name'],next=n and f"{n['tournament']['name']} gặp {n['opponent']['name']} ngày {vn(n['status']['utcTime']):%d/%m} (sau {dn} ngày)",
@@ -173,8 +226,9 @@ def trong_tai(md):
     y=st.get('yellowCards'); m=st.get('matches')
     rd=st.get('redCards') or {}; fouls=st.get('fouls') or {}
     if not R.get('text'): return None
-    if not y: return dict(name=R['text'],ryc=None,ravg=None,rm=0)
-    return dict(name=R.get('text'),ryc=y.get('value'),ravg=y.get('average'),rm=(m or {}).get('value',0),red=rd.get('value'),fouls=fouls.get('value'))
+    y=y or {}
+    return dict(name=R.get('text'),ryc=y.get('value'),ravg=y.get('average'),rm=(m or {}).get('value') or 0,
+                red=rd.get('value'),fouls=fouls.get('value'))
 def hang(lg,tid):
     tb=(lg.get('table') or [])
     for group in tb:
@@ -186,45 +240,117 @@ def hang(lg,tid):
             return f"#{pos}"+(f' ({pts} điểm)' if pts is not None else '')
     return None
 
+def dong_luc(lg,tid,tin,team=None,vdqg=None):
+    """Ghi vị trí và mục tiêu có căn cứ, không suy cờ hết động lực từ BXH."""
+    tables=list(lg.get('table') or [])
+    if team and vdqg:
+        tables.extend(g for g in team.get('table') or [] if g.get('data',{}).get('leagueId') in vdqg)
+    result=dict(rank=None,goal=None,goal_source=None,goal_confirmed=False,
+                goal_reason='nguồn chưa có mục tiêu hoặc bảng xếp hạng phù hợp')
+    for group in tables:
+        data=group.get('data',{})
+        rows=data.get('table',{}).get('all',[])
+        rank=hang({'table':[group]},tid)
+        if rank is None:
+            continue
+        lid=data.get('leagueId')
+        url='https://www.fotmob.com'+data.get('pageUrl',f'/leagues/{lid}/table/x')
+        result.update(rank=f"{rank} ({data.get('leagueName') or 'FotMob'})",rank_source=url)
+        row=next(r for r in rows if str(r.get('id'))==str(tid))
+        if row.get('pts') is None or not rows or rows[0].get('pts') is None:
+            continue
+        zones=[(tag,tag.get('indices') or []) for tag in data.get('legend') or []]
+        drop=[i for tag,idx in zones if 'relegat' in tag.get('tKey','').lower() for i in idx if i<len(rows)]
+        qual=[i for tag,idx in zones if any(k in tag.get('tKey','').lower()
+              for k in ('championsleague','europaleague','afc','playoff','qualification')) for i in idx if i<len(rows)]
+        details=[f"kém đầu bảng {rows[0]['pts']-row['pts']} điểm"]
+        for indices,label in ((qual,'mốc suất đi tiếp/châu lục'),(drop,'mốc xuống hạng')):
+            if indices and (border:=rows[min(drop) if indices is drop else max(qual)].get('pts')) is not None:
+                details.append(f"{row['pts']-border:+d} điểm so với {label}")
+        result.update(goal='bối cảnh cạnh tranh theo BXH: '+', '.join(details)
+                           +' (mục tiêu do đội công bố: chưa xác nhận)',
+                      goal_source=url,goal_reason='chưa có tuyên bố mục tiêu của đội')
+        break
+    if tin.get('goal') and tin.get('sources'):
+        result.update(goal=tin['goal'],goal_source='; '.join(tin['sources']),goal_confirmed=True,goal_reason=None)
+    return result
+
+
 def luc_luong(md,tid,bo_sung=None):
     lu=(md.get('content') or {}).get('lineup') or {}
     team=next((lu.get(k) for k in ('homeTeam','awayTeam') if str((lu.get(k) or {}).get('id'))==str(tid)),None) or {}
-    parts=[]
     verified=bo_sung or {}
-    for k,label,predicate in (('injury','chấn thương',lambda v:'inj' in v),
-                              ('suspension','treo giò',lambda v:'susp' in v),
-                              ('doubt','nghi ngờ',lambda v:'doubt' in v or 'questionable' in v)):
-        names=[]
-        for p in team.get('unavailable') or []:
-            u=p.get('unavailability') or {}
-            reason=' '.join(str(u.get(key) or '') for key in ('type','expectedReturn')).lower()
-            doubtful='doubt' in reason or 'questionable' in reason or 'few days' in reason
-            if (doubtful if k=='doubt' else not doubtful and predicate(reason)):
-                names.append(p['name'])
-        extra=verified.get(k)
-        if not names and extra: names.extend(extra)
-        if names: result=', '.join(dict.fromkeys(names))
-        elif k=='suspension' and extra==[]:
-            result='không có tên trong danh sách án vòng này (J.League)'
-        elif isinstance(team.get('unavailable'),list):
-            result='FotMob không liệt kê'
-        else: result='thiếu dữ liệu – nguồn chưa công bố/xác nhận'
-        parts.append(f"{label} {result}")
+    facts={}
+    source=(md.get('_fotmob') or {}).get('url') or 'FotMob'
+    extra_sources=verified.get('sources') or []
+    def person(name):
+        return doi_key(name.split(' (',1)[0])
     starters=team.get('starters') or []
     kind=lu.get('lineupType')
+
+    def add(name,reason,state,refs):
+        record=facts.setdefault(person(name),dict(name=name.split(' (',1)[0],evidence=[]))
+        record['evidence'].append(dict(reason=reason,state=state,sources=refs))
+
+    for p in team.get('unavailable') or []:
+        u=p.get('unavailability') or {}
+        text=' '.join(str(u.get(k) or '') for k in ('type','expectedReturn')).lower()
+        reason=('doubt' if any(k in text for k in ('doubt','questionable','few days')) else
+                'injury' if 'inj' in text else 'suspension' if 'susp' in text else 'doubt')
+        add(p['name'],reason,'unknown' if reason=='doubt' else 'out',[source])
+    if extra_sources:
+        for reason in ('injury','suspension','doubt','available'):
+            for name in verified.get(reason) or []:
+                add(name,reason,{'available':'in','doubt':'unknown'}.get(reason,'out'),extra_sources)
+    for p in verified.get('players') or []:
+        if p.get('status') in ('out','in','unknown') and p.get('name') and p.get('source'):
+            add(p['name'],p.get('reason','doubt'),p['status'],[p['source']])
+    if kind=='standard':
+        for p in starters:
+            add(p['name'],'XI chính thức','in',[source])
+
+    by_status={'out':[],'in':[],'unknown':[]}
+    for record in facts.values():
+        states={e['state'] for e in record['evidence']}
+        official=any(e['reason']=='XI chính thức' for e in record['evidence'])
+        state='in' if official else 'unknown' if len(states)>1 else states.pop()
+        by_status[state].append(record)
+    parts=[]
+    complete=True
+    for reason,label in (('injury','chấn thương'),('suspension','treo giò'),('doubt','nghi ngờ')):
+        people=[r['name'] for r in by_status['out']+by_status['unknown']
+                if any(e['reason']==reason for e in r['evidence'])]
+        attested=reason in (verified.get('checked_categories') or []) and bool(extra_sources)
+        if reason=='suspension' and verified.get('suspension')==[] and extra_sources:
+            attested=True
+        if people:
+            parts.append(f"{label}: {', '.join(people)}")
+        elif attested:
+            parts.append(f'{label}: nguồn bổ sung xác nhận không có trường hợp')
+        else:
+            parts.append(f'{label}: thiếu dữ liệu – nguồn chưa xác nhận đủ danh sách')
+            complete=False
+    for state,label in (('out','xác nhận vắng'),('in','xác nhận không vắng'),('unknown','chưa xác nhận')):
+        if by_status[state]:
+            parts.append(f"{label}: "+', '.join(r['name'] for r in by_status[state]))
+    xi=None
     if len(starters)==11 and kind in ('standard','predicted'):
+        xi=dict(kind=kind,players=[p['name'] for p in starters],source=source)
         parts.append(('đội hình chính thức' if kind=='standard' else 'đội hình dự kiến')+
-                     f" {team.get('formation') or ''}: "+', '.join(p['name'] for p in starters))
-    elif verified.get('pred'):
+                     f" {team.get('formation') or ''}: "+', '.join(xi['players']))
+    elif verified.get('pred') and extra_sources:
         parts.append('đội hình dự kiến từ nguồn báo chí, chưa chính thức: '+verified['pred'])
     else:
         parts.append('thiếu dữ liệu – chưa có đội hình dự kiến/chính thức'+
                      (' (FotMob chỉ nêu XI trận trước)' if kind=='lastStarting11' else ''))
-    return dict(du=all('thiếu dữ liệu' not in p for p in parts),txt=' • '.join(parts))
+    return dict(du=complete and not by_status['unknown'] and bool(xi or verified.get('pred') and extra_sources),
+                txt=' • '.join(parts),players=by_status,xi=xi)
 
-def doi_hinh(files,tid,next_path,min_mau=10,*,extra=None,rotation=0.0):
+
+def doi_hinh(files,tid,next_path,min_mau=10,*,extra=None,rotation=0.0,personnel=None):
     """Mục 27: đội hình giả định + FotMob dự kiến/chính thức (lineup.team_report)."""
-    r=LU.team_report(files,str(tid),next_path,rotation=rotation,extra=extra)
+    r=LU.team_report(files,str(tid),next_path,rotation=rotation,extra=extra,
+                     personnel=personnel)
     if not r or r['n']<min_mau or len(r['mine'])!=11: return None,None
     out={}
     for part in('att','def','all'):
@@ -265,17 +391,37 @@ def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None):
         ds.append(dict(date=st['utcTime'][:10],kick=st['utcTime'],comp=(m.get('league') or {}).get('name'),
             home_id=str(m['home']['id']),away_id=str(m['away']['id']),home=m['home']['name'],away=m['away']['name'],
             hg=hg,ag=ag,ket_thuc='Pen' if 'PEN' in sh else ('AET' if sh in ('AET','ET') else 'FT'),
-            fid=(m.get('matchUrl') or '').rpartition('#')[2]))
-    ds=H2H.loc(ds,kick)
+            fid=str(m['id']) if m.get('id') else FM.match_id(m.get('matchUrl') or m.get('pageUrl'))))
+    ids={str(th),str(ta)}
+    ds=[q for q in ds if {q['home_id'],q['away_id']}==ids]
+    seen=set()
+    unique=[]
+    for q in ds:
+        key=q['fid'] or (q['home_id'],q['away_id'],q['kick'])
+        if key not in seen:
+            unique.append(q)
+            seen.add(key)
+    ds=H2H.loc(unique,kick)
+
     def detail(q):
-        if not q['fid'] or q.get('cu'):
+        if q.get('cu'):
+            return
+        if not q['fid']:
+            q['thieu_chi_tiet']='FotMob không có ID trận trong danh sách H2H'
             return
         try:
-            d=(tai_tran or FM.tran)(q['fid'],True)
+            identity=q['home_id'],q['away_id'],q['kick']
+            d=tai_tran(q['fid'],True) if tai_tran else FM.tran(q['fid'],True,expected=identity)
+            q['nguon']=d.get('_fotmob')
             c=d['content']; S1=stats_of(c,'FirstHalf')
             q['h1']=ty_so_ky(d,45)
             if q['ket_thuc'] in ('AET','Pen'):
                 q['score90']=ty_so_ky(d,90)
+                if q['score90'] is None:
+                    q['thieu_90']='FotMob không có tỷ số 90 phút hoặc mốc kết thúc hiệp hai'
+                    if q['ket_thuc']=='Pen' and q['hg']==q['ag']:
+                        q['score90']=q['hg'],q['ag']
+                        q.pop('thieu_90')
                 S2=stats_of(c,'SecondHalf')
                 def pair90(key):
                     p1,p2=_pair(S1.get(key)),_pair(S2.get(key))
@@ -286,6 +432,8 @@ def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None):
                 cor,y,r=_pair(S.get('corners')),_pair(S.get('yellow_cards')),_red(d,S)
             c1=_pair(S1.get('corners'))
             q.update(cor=cor,cor_h1=sum(c1) if c1 else None,cards=sum(y)+2*sum(r) if y and r else None)
+            q['thieu_thong_ke']={k:'FotMob chưa có số trong thời gian chính thức'
+                                for k in ('h1','cor','cor_h1','cards') if q[k] is None}
         except (RuntimeError,KeyError,ValueError,TypeError) as exc:
             q['thieu_chi_tiet']=str(exc)
     if chi_tiet:
@@ -306,15 +454,14 @@ def nap_ngay(ma,ngay,chi_tran=None,*,refresh=False):
     return _nap_fotmob(ma,ngay,chi_tran,refresh=refresh)
 
 
-@lru_cache(maxsize=1)
-def nguon_bo_sung():
-    path=os.environ.get('KHUON_LUC_LUONG')
+@lru_cache(maxsize=4)
+def nguon_bo_sung(path=None):
     p=Path(path) if path else Path(ROOT)/'results'/'nguon_bo_sung_J1_04-06.json'
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() or path else {}
 
 
 def _extra(source,name):
-    key=lambda x: re.sub(r'[^a-z0-9]','',norm(x).removesuffix(' 1969').replace('ichihara','').removesuffix(' fc'))
+    key=lambda x: doi_key(x.removesuffix(' 1969').replace('Ichihara',''))
     return next((r for n,r in source.items() if key(n)==key(name)),{})
 
 def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
@@ -328,13 +475,18 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
     out=[]
     for m in M:
         kick=m['status']['utcTime']; th,ta=str(m['home']['id']),str(m['away']['id']); hn,an=m['home']['name'],m['away']['name']
-        md=FM.tran(m['id'],False,max_age=0 if refresh else 1800); nxt=FM.duong_dan_tran(m['id'])
+        md=FM.tran(m['id'],False,max_age=0 if refresh else 1800,expected=(th,ta,kick))
+        nxt=FM.duong_dan_tran(m['id'])
         with ThreadPoolExecutor(max_workers=2) as pool:
-            home=pool.submit(mau10,th,kick,can_the='card' in cf['tt'])
-            away=pool.submit(mau10,ta,kick,can_the='card' in cf['tt'])
+            jobs=[pool.submit(FM.doi,tid) for tid in (th,ta)]
+            teams=[job.result() for job in jobs]
+            domestic=[giai_quoc_noi(team) for team in teams]
+            home,away=[pool.submit(mau10,tid,kick,can_the='card' in cf['tt'],team=team,
+                                   vdqg=vdqg,chau_a=ma=='J1')
+                       for tid,team,vdqg in zip((th,ta),teams,domestic)]
             H,fh,fxh,HH=home.result()
             A,fa,fxa,AH=away.result()
-        evidence=nguon_bo_sung()
+        evidence=nguon_bo_sung(os.environ.get('KHUON_LUC_LUONG'))
         updates=evidence.get(ma,{}).get(ngay,{})
         eh_tin,ea_tin=(_extra(updates,nm) for nm in (hn,an))
         if (eh_tin or ea_tin) and not evidence.get('kiem_luc_utc'):
@@ -351,14 +503,16 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
             return elo_club(opp['name'])
         if not eh or not ea:
             raise RuntimeError(f'Mục 25 thiếu Elo/BXH FotMob cho {hn} – {an}')
-        sched=tuple(dict(lich(fx,kick,nm,eof),rank=hang(lg,tid),goal=tin.get('goal'))
-                    for fx,nm,tid,tin in ((fxh,hn,th,eh_tin),(fxa,an,ta,ea_tin)))
-        LH,rh=doi_hinh(fh,th,nxt,extra=eh_tin,rotation=0.2 if sched[0]['rot'] else 0.0)
-        LA,ra=doi_hinh(fa,ta,nxt,extra=ea_tin,rotation=0.2 if sched[1]['rot'] else 0.0)
-        starts=md['_fotmob']
-        tin_src=tuple(dict.fromkeys(eh_tin.get('sources',[])+ea_tin.get('sources',[])))
-        source=f"{starts['source']}: {starts['url']} (API {starts['api']}; {starts['checked_utc']})"
+        sched=tuple(dict(lich(fx,kick,nm,eof,vdqg,ma=='J1'),**dong_luc(lg,tid,tin,team,vdqg))
+                    for fx,nm,tid,tin,team,vdqg in zip((fxh,fxa),(hn,an),(th,ta),(eh_tin,ea_tin),teams,domestic))
         ll=(luc_luong(md,th,eh_tin),luc_luong(md,ta,ea_tin))
+        LH,rh=doi_hinh(fh,th,nxt,rotation=0.2 if sched[0]['rot'] else 0.0,personnel=ll[0]['players'])
+        LA,ra=doi_hinh(fa,ta,nxt,rotation=0.2 if sched[1]['rot'] else 0.0,personnel=ll[1]['players'])
+        starts=md['_fotmob']
+        tin_src=tuple(dict.fromkeys(
+            src for tin in (eh_tin,ea_tin) for src in
+            [*(tin.get('sources') or []),*(p['source'] for p in tin.get('players') or [] if p.get('source'))]))
+        source=f"{starts['source']}: {starts['url']} (API {starts['api']}; {starts['checked_utc']})"
         if tin_src:
             source+=' • mục 7/23 bổ sung ('+evidence['kiem_luc_utc']+'): '+'; '.join(tin_src)
         ref=trong_tai(md)
