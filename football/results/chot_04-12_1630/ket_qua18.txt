@@ -1,0 +1,27 @@
+CHỐT 04/12/2026 16:30 VN • J1 League • FC Tokyo – Kawasaki Frontale • FotMob 5803685
+Cổng ĐẠT 0 lỗi • A1 01c6c59cb478 (6/6 tab) • Pinnacle Arcadia guest 16:11:31 VN (09:11:31 UTC); giá góc lấy theo bản người dùng.
+
+Dòng | Cửa | Giá cũ → chốt | P gộp | Hòa vốn (1/giá) | EV gộp | Tier Sheet → chốt | Ưu tiên/TOP
+200 | Kawasaki Frontale +0,75 FT | 2,04 → 2,03 | 48,53% | 49,26% | -1,49% | C → C | —/—
+201 | Xỉu 3,25 bàn FT | 1,862 → 1,847 | 53,20% | 54,14% | -1,74% | C → C | —/—
+202 | Xỉu 9,5 góc FT | 1,90 | 55,36% | 52,63% | +5,18% | C → C | —/—
+203 | Xỉu 4,5 góc H1 | 1,83 | 57,80% | 54,64% | +5,77% | C → C | —/—
+204 | Kawasaki Frontale +1,5 góc FT | 1,89 → 2,00 | 55,73% | 50,00% | +11,47% | C → C | —/—
+Dòng 204 đạt A trước cổng nguồn mục 0(l), chốt C do mục 7.
+
+Kèo phụ Kawasaki +2 góc FT @1,80 (Nam 16:02 VN) • chc_eval chỉ nhận giá Nam cho cửa Kawasaki. Mẫu 12 thắng/4 hoàn/4 thua, tỷ lệ thắng 75,00% khi phân định. P gộp 71,00%, EV gộp +27,80%. Mô hình thắng/hoàn/thua 61,59%/11,05%/27,37%, EV có hoàn +21,90%, giá hòa vốn 1,444. Giá 1,80 cần thắng 55,56% số lượt phân định. Tier B trước cổng nguồn, C theo mục 0(l); —/—. Arcadia 16:12:03 VN tham khảo: Kawasaki +2 @1,971, FC Tokyo −2 @1,775.
+
+XI chính thức, FotMob (standard) đối chiếu hồ sơ trận CLB Kawasaki
+FC Tokyo (4-4-2) • Seung-Gyu Kim, Sei Muroya, Alexander Scholz, Hayato Inamura, Hirokazu Ishihara, Soma Anzai, Takahiro Ko, Kyota Tokiwa, Kota Tawaratsumida, Marcelo Ryan, Motoki Nagakura.
+Kawasaki Frontale (4-2-3-1) • Svend Brodersen, Reon Yamahara, Pedro Romano, Hiroto Taniguchi, Sota Miura, Kento Tachibanada, Yuto Ozeki, Tatsuya Ito, Yasuto Wakizaka, Marcinho, Derik Lacerda.
+Trọng tài Akihiko Ikeuchi (J.League). PitchLabStats mùa 2026/27 đến 29/11: 13 trận, 3,85 vàng/trận, TB giải 2,80; thiếu số lỗi.
+
+Mục 7 • FC Tokyo vắng Kashif Bangnagande (căng cơ gân kheo phải); Teruhito Nakagawa ngoài danh sách, báo có chấn thương. Kawasaki: Yuki Yamamoto ngoài danh sách, chưa rõ nguyên nhân; thiếu danh sách chấn thương đầy đủ. J.League không liệt kê án treo giò cho hai đội. Chuỗi đã thử: FotMob → bản tin đối chiếu → J.League → Transfermarkt.
+Mục 16(c1)(d) • Thiếu bộ giá đối chứng hoặc cặp giá trước–sau đủ chuẩn cho 202–204. +2 có giá Arcadia tham khảo, thiếu giá Nam cửa FC Tokyo −2.
+
+Kế hoạch 20 ô thay đổi (19 ô dòng 200–204 và BV2530, TB vàng của giải 2,8 → 2,80 theo định dạng khuôn). ghi_sheet_sa chạy thử: 20 ô giá trị, 0 batchUpdate, 0 ghi chú. Không ghi Sheet, không commit.
+Chạy bản sao cục bộ bằng --tran J1:FC Tokyo vì chot.py tách dấu phẩy thành yêu cầu riêng; engine khóa đúng FotMob 5803685 và đúng 5 dòng trong bản đọc.
+
+Nguồn: https://www.fotmob.com/match/5803685 | https://www.frontale.co.jp/goto_game/2026-27/j_league1/18.html | https://www.jleague.jp/en/match/j1/2026/120401/lineup/ | https://pitchlabstats.com/referee/akihiko-ikeuchi
+Vắng/treo giò: https://www.fctokyo.co.jp/en/news/details/344613/ | https://www.dailyil.com/en/games/j1-2026-12-04-kaw-tok/ | https://www.jleague.jp/en/news/article/35529/
+Giá: https://guest.api.arcadia.pinnacle.com/0.1/leagues/2157/markets/straight | https://guest.api.arcadia.pinnacle.com/0.1/matchups/1641423519/markets/straight
