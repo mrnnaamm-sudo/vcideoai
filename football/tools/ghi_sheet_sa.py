@@ -34,6 +34,9 @@ SHEET_ID = '1tsZy2D0UZ3xv0nt0xKVtpeFOLX1sNcVbAUgBjNY6ibE'   # "Make money online
 SCOPE = 'https://www.googleapis.com/auth/spreadsheets'
 API = 'https://sheets.googleapis.com/v4/spreadsheets/'
 LO = 500   # số ô mỗi lô values:batchUpdate
+GIOI_HAN_URL_DOC = 7800
+DUONG_DAN_DOC = '/values:batchGet'
+KIEU_DOC = {'value': 'FORMATTED_VALUE', 'formula': 'FORMULA'}
 
 
 def _b64(b):
@@ -132,6 +135,42 @@ def a1_ve_chiso(o):
     return int(m[2]) - 1, col - 1
 
 
+def chia_lo_doc(ranges):
+    # Mỗi ranges lặp lại thành một tham số, tính cả phần trăm mã hóa UTF-8.
+    base = len(API + SHEET_ID + DUONG_DAN_DOC + '?')
+    base += max(len(urllib.parse.urlencode({'valueRenderOption': kieu})) for kieu in KIEU_DOC.values())
+    part, size = [], base
+    for cell in ranges:
+        added = 1 + len(urllib.parse.urlencode({'ranges': cell}))
+        if base + added > GIOI_HAN_URL_DOC:
+            raise ValueError(f'Địa chỉ ô vượt giới hạn URL đọc lại: {cell}')
+        if len(part) == LO or size + added > GIOI_HAN_URL_DOC:
+            yield part
+            part, size = [], base
+        part.append(cell)
+        size += added
+    if part:
+        yield part
+
+
+def doc_lai(token, ranges):
+    out = {}
+    for part in chia_lo_doc(ranges):
+        readings = {}
+        for key, kieu in KIEU_DOC.items():
+            result = goi(token, 'GET', DUONG_DAN_DOC, params={'ranges': part, 'valueRenderOption': kieu})
+            blocks = result.get('valueRanges', [])
+            if len(blocks) != len(part):
+                raise ValueError(f'Đọc lại {kieu}: nhận {len(blocks)} vùng, cần {len(part)}')
+            readings[key] = blocks
+        for rv, rf in zip(readings['value'], readings['formula']):
+            values = rv.get('values') or [[]]
+            formulas = rf.get('values') or [[]]
+            out[rv['range']] = {'value': (values[0] or [''])[0],
+                                'formula': (formulas[0] or [''])[0]}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('ke_hoach', nargs='+')
@@ -173,16 +212,12 @@ def main():
         print(f'  đã gửi requests {i + 1}–{min(i + 50, len(requests))}')
 
     if a.doc_lai and items:
-        out = {}
-        rngs = [it['range'] for it in items]
-        for i in range(0, len(rngs), LO):
-            part = rngs[i:i + LO]
-            v = goi(token, 'GET', '/values:batchGet', params={'ranges': part, 'valueRenderOption': 'FORMATTED_VALUE'})
-            f = goi(token, 'GET', '/values:batchGet', params={'ranges': part, 'valueRenderOption': 'FORMULA'})
-            for rv, rf in zip(v.get('valueRanges', []), f.get('valueRanges', [])):
-                out[rv['range']] = {'value': (rv.get('values') or [['']])[0][0],
-                                    'formula': (rf.get('values') or [['']])[0][0]}
-        json.dump(out, open(a.doc_lai, 'w'), ensure_ascii=False, indent=1)
+        try:
+            out = doc_lai(token, (it['range'] for it in items))
+        except ValueError as exc:
+            ap.exit(1, f'LỖI: {exc}\n')
+        with open(a.doc_lai, 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
         print('Đã đọc lại', len(out), 'ô →', a.doc_lai)
     print('XONG.')
 

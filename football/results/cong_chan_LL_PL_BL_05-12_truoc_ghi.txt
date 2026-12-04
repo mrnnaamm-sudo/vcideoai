@@ -1,0 +1,35 @@
+BIÊN BẢN CỔNG LƯỢT 2 · LL, PL, BL · 05/12/2026 giờ Việt Nam
+
+ĐẠT – 0 lỗi trên bản mô phỏng của kế hoạch bàn giao. 84 kèo, 14 trận.
+Cổng chạy với metadata A1 01c6c59cb478 và bản đọc ghi chú A1 của cả 6 tab.
+Dùng nguyên engine và sheet_engine từ lượt 1. Các sửa đổi thuộc kế hoạch hiển thị và B1, nên không chạy lại chay.py.
+
+ĐỐI CHIẾU KẾ HOẠCH
+9.842 ô dữ liệu dự kiến, bỏ 556 ô giống bản đọc. Kế hoạch còn 9.286 ô dữ liệu và 12 công thức đã duyệt.
+0 ô có dữ liệu cũ bị ghi đè ngoài phạm vi duyệt. Đối chiếu với bản đọc giá trị đầy đủ và công thức A1:BZ10.
+12 công thức giữ nguyên nhánh cũ. L5 lọc đúng ngày 05/12 ở hai dải BP2800:CO3199 và BP3200:BZ3400.
+Mô phỏng xác nhận LL có 66 dòng phong độ và 3 dòng trọng tài, PL có 110 và 5, BL có 132 và 6.
+B1 thêm 05/12/2026 vào cuối danh sách cũ, giữ thứ tự, ONE_OF_LIST strict=true. Giá trị đang chọn được giữ nguyên.
+doc_ke_hoach() đọc 9.298 ô, 18 requests gồm 3 setDataValidation và 15 quy tắc định dạng, 0 ghi chú.
+Kiểm ở mức kế hoạch và bản mô phỏng cục bộ. Chưa có kết quả tính lại công thức từ Google Sheets.
+
+LỆNH ĐÃ CHẠY TỪ /tmp/p05/repo
+PYTHONPATH=football python3 -B /tmp/p05/run/ke_hoach_luot2.py
+PYTHONPATH=football python3 -B /tmp/p05/run/tong_hop_luot2.py
+python3 -B football/rules/kiem_thu.py
+  184 ca kiểm ý nghĩa – ĐẠT
+A1_META=football/results/a1_meta.json A1_NOTES=/tmp/p05/a1_notes.json python3 -B football/rules/cong_chan.py --ngay 2026-12-05 --giai LL,PL,BL --engine /tmp/p05/luot2/engine_05-12.json --sheet-engine /tmp/p05/luot2/sheet_engine_05-12.json --doc-lai /tmp/p05/xuat/doc_lai_05-12.json --ke-hoach /tmp/p05/luot2/ke_hoach_ghi_05-12.json --bien-ban /tmp/p05/luot2/cong_chan.json
+  CỔNG ĐẠT – 0 lỗi • 05/12/2026 • 84 kèo
+python3 -B football/khuon/kiem_du.py --ngay 2026-12-05 --giai LL,PL,BL --thu-muc-ket-qua /tmp/p05/luot2 --mo-phong /tmp/p05/luot2/mo_phong.json
+  ĐẠT – 0 lỗi
+python3 -B football/tools/ghi_sheet_sa.py /tmp/p05/luot2/ke_hoach_ghi_05-12.json
+  Ô giá trị: 9298 | requests batchUpdate: 18 | ghi chú: 0
+cmp football/results/a1_meta.json /tmp/p05/in/a1_meta.json
+git diff --check
+git add -A
+  Không tạo được /home/user/vcideoai/.git/worktrees/repo/index.lock do hệ thống tệp chỉ đọc.
+  Yêu cầu cấp quyền thực thi ngoài sandbox bị từ chối. Commit và git format-patch chưa thực hiện.
+git diff --binary HEAD -- football/khuon/ke_hoach.py football/rules/cong_chan.py football/rules/kiem_thu.py football/results/a1_meta.json
+  Xuất thay_doi_chua_commit.patch gồm mã và metadata lượt 2. Hai tệp Elo đã sửa từ lượt 1 vẫn nằm trong worktree.
+
+Sheet chưa được ghi. Không dùng khóa và không push.

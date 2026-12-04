@@ -13,7 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from khuon import kiem_du
 from khuon.giai import GIAI
 from khuon.dinh_danh import doi_key, nhan_tran, thi_truong
-from khuon.ke_hoach import addr, coord, equal_cell, grid, simulate, o_gia_tri, dia_chi, ke_hoach_o, tach_o
+from khuon.ke_hoach import (
+    addr, coord, dia_chi, equal_cell, grid, ke_hoach_o, o_gia_tri, requests_ke_hoach, simulate, tach_o,
+)
 from rules import a1_sync, audit, kiem_lech_tt
 
 def doc(path):
@@ -87,6 +89,19 @@ def _norm(values, expected):
     return [v if equal_cell(seen, v) else seen for seen, v in zip(values, expected)]
 
 
+def _validation_b1(plan):
+    rules = {}
+    for request in requests_ke_hoach(plan):
+        if 'setDataValidation' not in request:
+            continue
+        update = request['setDataValidation']
+        area = update['range']
+        if (area.get('startRowIndex', 0) <= 0 < area.get('endRowIndex', 1)
+                and area.get('startColumnIndex', 0) <= 1 < area.get('endColumnIndex', 2)):
+            rules[area['sheetId']] = update.get('rule')
+    return rules
+
+
 def _mo_phong(before, plan, ngay, payload):
     cells, areas = ban_doc(before)
     serial = (ngay-dt.date(1899,12,30)).days
@@ -99,7 +114,9 @@ def _mo_phong(before, plan, ngay, payload):
                     and (not equal_cell(placed[0],serial) or nhan_tran(placed[1])!=nhan_tran(d['lab'])
                          or (placed[2] and thi_truong(placed[2])!=d['mk']))):
                 raise ValueError(f'{tab} {d["lab"]} dòng {r}: dòng đã có ngày, trận hoặc thị trường khác')
-    for tab, changes in _updates(plan).items():
+    updates = _updates(plan)
+    validation = _validation_b1(plan)
+    for tab, changes in updates.items():
         try:
             cells[tab] = simulate(cells[tab], changes)
         except ValueError as exc:
@@ -133,16 +150,20 @@ def _mo_phong(before, plan, ngay, payload):
             latest = {_khoi_key(block[0][1]):block for block in blocks}
             sim[key][ma] = [row for block in latest.values() for _,row in block]
         slots = {v for v in cf['hien_thi'].values()} | {'A2','A3','L1'}
+        changed_cells = {c['cell'] for c in updates[tab]}
         display = {k:C[k] for k in slots if k in C}
         for block in before:
             if _range(block)[0]!=tab:
                 continue
             for cell,formula in (block.get('formulas') or {}).items():
-                if cell in slots:
+                if cell in slots and cell not in changed_cells:
                     display[cell]=dict(value=display.get(cell,''),formula=formula)
             if 'dataValidation' in block:
                 display['B1'] = dict(value=C.get('B1'),dataValidation=block['dataValidation'])
                 display['ngay'] = [ngay.strftime('%d/%m/%Y')]
+        if cf['sheet'] in validation:
+            display['B1'] = dict(value=C.get('B1'),dataValidation=validation[cf['sheet']])
+            display['ngay'] = [ngay.strftime('%d/%m/%Y')]
         if display:
             sim.setdefault('hien_thi',{})[ma] = display
     return sim, cells
@@ -286,7 +307,8 @@ def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), bien_ban=None, 
     for filename, data in ho_so:
         ghi(filename,data)
     if path is not None:
-        ghi(path,cells)
+        requests = requests_ke_hoach(plan)
+        ghi(path,[*cells, {'requests':requests}] if requests else cells)
     if bien_ban:
         Path(bien_ban).parent.mkdir(parents=True,exist_ok=True)
         ghi(bien_ban,dict(ket_qua='ĐẠT',loi=[],ngay=str(ngay),keo=len(engine),o=len(cells)))
