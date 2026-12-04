@@ -2,6 +2,7 @@
 Claude = điều phối (chuyển dữ liệu, GHI Google Sheets các vùng Codex chỉ định, commit/push). Codex = worker (đọc Sheet bằng connector Google Drive/Sheets của nó, kiểm A1, chạy bộ máy, chấm kèo, tính RR, lập kế hoạch ghi, audit). Không sửa A1, mã, ngưỡng, trọng số khi người dùng chưa yêu cầu.
 
 ## 0. Chuẩn bị (mỗi lượt)
+- Môi trường cloud Project 'Phan-tich-A1-Cloud' (người dùng 04/12): mạng cho phép api.openai.com, auth.openai.com, chatgpt.com; setup script nên có `command -v codex >/dev/null || npm install -g @openai/codex` để tự cài khi máy dựng mới. Đăng nhập KHÔNG tự động được: máy dựng mới thì mất `~/.codex/auth.json` → chạy ngầm `codex login --device-auth`, gửi người dùng đường dẫn + mã (hết hạn ~15 phút), chờ xác nhận rồi kiểm `codex login status`.
 - `codex --version` – thiếu → `npm install --global @openai/codex`. `codex login status` – chưa đăng nhập → DỪNG, báo 1 dòng "Codex chưa đăng nhập" (người dùng phải xác nhận `codex login --device-auth`).
 - Gọi Codex: `cd /home/claude/vcideoai && codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true "<nhiệm vụ>" </dev/null` (LUÔN đóng stdin; đường dẫn repo của môi trường cloud Project – kiểm 04/12, khác máy thì dùng thư mục repo thực tế). Codex lỗi → báo ngắn bước bị kẹt + dòng lỗi.
 - Năng lực đã kiểm (01/12): Codex ĐỌC được Sheet qua connector; GHI bị chặn ("MCP tool call requires approval, but approval policy is never") → Claude ghi. Lượt nào Codex ghi được thì để Codex làm xuyên suốt tới bước kiểm cuối.
