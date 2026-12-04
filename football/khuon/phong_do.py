@@ -38,18 +38,22 @@ def main(ma,ngay,out,dong=None):
                 ry=(rd[0] or 0,rd[1] or 0)
                 lg='ACL Elite' if q.get('acl') else q['lg'] if q['lg']!='J1' else 'J1 League'
                 if q.get('bu_so_lieu'): lg+=' • BÙ SỐ LIỆU'
+                nguon=' • '.join(filter(None,(q.get('nguon','FotMob'),q.get('nguon_h1'))))
                 rows.append([SER,lab,q['date'],q['opp'],'Nhà' if home else 'Khách',lg,
                   'Thắng' if q['gf']>q['ga'] else ('Hòa' if q['gf']==q['ga'] else 'Thua'),
                   f"{ht[0]}–{ht[1]}" if ht else '',f"{q['gf']}–{q['ga']}",n(c1t),n(cft-c1t if (cft is not None and c1t is not None) else None),n(cft),n(cf[0]),n(cf[1]),
                   n(y[0]),n(y[1]),n((y[0] or 0)+(y[1] or 0)) if y[0] is not None else '',n(ry[0]),n(ry[1]),n((y[0] or 0)+(y[1] or 0)+2*(ry[0]+ry[1])) if y[0] is not None else '',
                   n(po),f"{n(sh[0])}–{n(sh[1])}" if sh[0] is not None else '',f"{n(so[0])}–{n(so[1])}" if so[0] is not None else '',
-                  f"{n(fo[0])}–{n(fo[1])}" if fo[0] is not None else '',f"{n(sv[0])}–{n(sv[1])}" if sv[0] is not None else '',q.get('nguon','FotMob')])
+                  f"{n(fo[0])}–{n(fo[1])}" if fo[0] is not None else '',f"{n(sv[0])}–{n(sv[1])}" if sv[0] is not None else '',nguon])
             def avg(ix):
                 v=[float(str(x[ix]).replace(',','.')) for x in rows if x[ix]!='']; return (f"{sum(v)/len(v):.1f}".replace('.',',')) if v else ''
             gf=sum(q['gf'] for q in R)/len(R) if R else None
             ga=sum(q['ga'] for q in R)/len(R) if R else None
             diem=f"{gf:.1f}–{ga:.1f}".replace('.',',') if R else ''
-            F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',diem,*[avg(k) for k in range(9,21)],'','','','',(R[0].get('nguon','FotMob') if R else 'FotMob')]]
+            nguon_tb=R[0].get('nguon','FotMob') if R else 'FotMob'
+            nguon_h1=next((q['nguon_h1'] for q in R if q.get('nguon_h1')),None)
+            F+=rows+[[SER,lab,f'TB {len(R)} trận','','','','','',diem,*[avg(k) for k in range(9,21)],'','','','',
+                      ' • '.join(filter(None,(nguon_tb,nguon_h1)))]]
     json.dump(F,open(out,'w'),ensure_ascii=False); print(len(F),'dòng →',out)
     TT=[]
     for m in M:

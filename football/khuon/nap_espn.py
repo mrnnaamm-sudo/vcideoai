@@ -2,10 +2,11 @@
 để bộ máy chấm y hệt; chỉ nạp dữ liệu, KHÔNG đổi quy chuẩn.
 Có: 10 trận mẫu (mục 1–2: VĐQG + ACL; trận thiếu góc bỏ, lùi thêm), bàn, góc FT, thẻ, H1 bàn, Elo BXH (mục 25, bảng ESPN mùa hiện tại),
     lịch mệt/xoay tua (mục 23), đối đầu (mục 31, tối đa 10 trận, có góc/thẻ/H1 từng trận).
-Không có (ghi rõ ở báo cáo): xG (mô hình chỉ dùng bàn thắng), góc H1 (J1 ESPN không có bình luận → kèo góc H1 thiếu mẫu),
+Không có (ghi rõ ở báo cáo): xG (mô hình chỉ dùng bàn thắng), góc H1 khi ESPN thiếu bình luận và không có mẫu bổ sung,
     đội hình dự kiến (mục 27 → 'thiếu dữ liệu đội hình'), hồ sơ lối đá (mục 28 → 'thiếu số liệu'), trọng tài (→ 'Chưa công bố')."""
-import os,sys,datetime as dt
+import json,os,sys,datetime as dt
 from functools import lru_cache
+from pathlib import Path
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon import espn as E
 from khuon.giai import GIAI
@@ -15,6 +16,50 @@ MAU={'jpn.1':'J1 League','eng.1':'English Premier League','esp.1':'Spanish LALIG
      'uefa.champions':'UEFA Champions League','uefa.europa':'UEFA Europa League','afc.champions':'ACL','afc.cup':'ACL','afc.championstwo':'ACL'}
 CUP=('UEFA Champions League','UEFA Europa League','ACL')
 CUP_SLUGS={slug for slug,nm in MAU.items() if nm in CUP}
+NGUON_H1='góc H1: FotMob (Sheet phong độ 28–29/11)'
+
+def khoa_h1(doi,ngay,doi_thu):
+    ngay=dt.datetime.strptime(ngay,'%d/%m/%Y').date()
+    return norm(doi),ngay,norm(doi_thu)
+
+@lru_cache(maxsize=1)
+def doc_goc_h1_bo_sung():
+    """[Nhà, ngày, khách, tổng góc H1, góc FT nhà, góc FT khách] theo tên ESPN."""
+    p=Path(__file__).with_name('gia')/'goc_h1_bo_sung.json'
+    out={}
+    if p.exists():
+        for nha,ngay,khach,h1,cf,ca in json.loads(p.read_text(encoding='utf-8')):
+            for a,b,goc in ((nha,khach,(cf,ca)),(khach,nha,(ca,cf))):
+                k=khoa_h1(a,ngay,b)
+                v=(h1,*goc)
+                if k in out and out[k]!=v:
+                    raise ValueError(f'Góc H1 bổ sung mâu thuẫn: {a}, {ngay}, {b}')
+                out[k]=v
+    return out
+
+def ghep_goc_h1(doi,R,H1,bo_sung):
+    """Ghép trong mẫu FT; vẫn dùng các trận cúp ESPN có H1 để bù tối đa 10 trận."""
+    mau={q['mid']:q for q in H1}
+    da_ghep=False
+    for q in R:
+        if q['h1'] is not None:
+            mau[q['mid']]=q
+            continue
+        v=bo_sung.get(khoa_h1(doi,q['date'],q['opp']))
+        if v is None:
+            continue
+        h1,cf,ca=v
+        if (cf,ca,cf+ca)!=(q['cf'],q['ca'],q['cor']) or not 0<=h1<=cf+ca:
+            continue
+        q.update(h1=h1,nguon_h1=NGUON_H1)
+        mau[q['mid']]=q
+        da_ghep=True
+    if not da_ghep:
+        return H1
+    trong_mau=[q for q in R if q['mid'] in mau]
+    ids={q['mid'] for q in trong_mau}
+    return (trong_mau+[q for q in H1 if q['mid'] not in ids])[:10]
+
 def _slug(e): return (e.get('league') or {}).get('slug') or ''
 def _status(e):
     return (e['competitions'][0].get('status') or e.get('status') or {}).get('type',{})
@@ -84,7 +129,7 @@ def lich(tid,kick,team_name,slug,elo_mode):
 @lru_cache(maxsize=None)
 def elo_bxh(slug,tid):
     """Mục 25: 1500 + 110 × hiệu số bàn/trận theo BXH mùa hiện tại (ESPN standings)."""
-    import json,subprocess
+    import subprocess
     p=os.path.join(E.D,f'st_{slug}.json')
     if not os.path.exists(p) or __import__('time').time()-os.path.getmtime(p)>3*3600:
         subprocess.run(['curl','-s','-m','40',f'https://site.api.espn.com/apis/v2/sports/soccer/{slug}/standings','-o',p])
@@ -127,6 +172,7 @@ def doi_dau(th,ta,kick):
 def nap_ngay(ma,ngay,chi_tran=None):
     """ngay: 'YYYY-MM-DD' theo GIỜ VIỆT NAM (quét 2 ngày scoreboard ESPN quanh ngày đó)."""
     cf=GIAI[ma]; slug=E.SLUG[ma]; d0=dt.date.fromisoformat(ngay); M={}
+    bo_sung=doc_goc_h1_bo_sung() if ma=='J1' else {}
     for dd in (d0-dt.timedelta(days=1),d0):
         for e in E.lich_ngay(ma,dd.strftime('%Y%m%d')):
             if vn(e['date']).strftime('%Y-%m-%d')==ngay and _hop_le(e): M[e['id']]=e
@@ -137,6 +183,9 @@ def nap_ngay(ma,ngay,chi_tran=None):
         th,ta=str(h['team']['id']),str(a['team']['id']); hn,an=h['team']['displayName'],a['team']['displayName']
         if chi_tran and not any(norm(chi_tran) in norm(x) for x in (hn,an)): continue
         kick=e['date']; H,H1=mau10(th,kick,'card' in cf['tt']); A,A1=mau10(ta,kick,'card' in cf['tt'])
+        if bo_sung:
+            H1=ghep_goc_h1(hn,H,H1,bo_sung)
+            A1=ghep_goc_h1(an,A,A1,bo_sung)
         if cf['elo']=='bxh': eh=elo_bxh(slug,th); ea=elo_bxh(slug,ta)
         else: raise SystemExit('DỪNG – nạp ESPN hiện chỉ hỗ trợ giải Elo theo BXH (J1); giải ClubElo cần khớp tên ClubElo')
         out.append(dict(giai=ma,mid=str(e['id']),kick=kick,gio=vn(kick).strftime('%H:%M'),ngay=vn(kick).strftime('%d/%m/%Y'),nguon=NGUON,

@@ -99,8 +99,9 @@ def payload(MATCH,ser,src_txt):
             elif b['mk']=='card': bl='KÈO THẺ (mục 29, RR riêng): '+next((k for mm,k,d in b['steps'] if mm in('29','29(g)')),'')
             else: bl=''
             mau=sorted({q.get('lg') for q in b['H']+b['A'] if q.get('lg')})
+            nguon=' • '.join(filter(None,(src_txt,b.get('nguon_h1'))))
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],
-                asy=[c,s['odds'] if s['odds'] else '',vn_num(au_of(b)),vn_num(av_of(b)),t,src_txt,vn_num(ay)],odl=odl,bl=vn_num(bl),
+                asy=[c,s['odds'] if s['odds'] else '',vn_num(au_of(b)),vn_num(av_of(b)),t,nguon,vn_num(ay)],odl=odl,bl=vn_num(bl),
                 bk=vn_num(b.get('bk')) if b['mk']=='hc' else None,lab=b['lab'],ser=ser,
                 pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,steps=b['steps'],abn=b.get('abn'))
     return PAY

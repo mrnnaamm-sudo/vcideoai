@@ -124,6 +124,7 @@ for ma in a.giai.split(','):
                 continue
             H,A=(H1,A1) if mk=='h1' else (r['H'],r['A'])
             BETS.append(dict(league=ma,tab=ma,row=rmap[mk],mid=mid,mk=mk,x=x,s=s,H=H,A=A,n_h1=n_h1 if mk=='h1' else None,
+                nguon_h1=next((q['nguon_h1'] for q in H+A if q.get('nguon_h1')),None) if mk=='h1' else None,
                 names=([hn],[an]),flags=r['cs']['fl'],cs=r['cs'],kv=kv,
                 price_src=(('Pinnacle '+NGAY) if mk in('hc','tot') else 'người dùng') if s['odds'] else None,
                 move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') else None,elo=(eh,ea),sched=r['sched'],lineup=r['lineup'],
@@ -147,13 +148,14 @@ for b in BETS:
         note=b['notes'][0]
         PAY.setdefault(b['tab'],{})[b['row']]=dict(
             mau=sorted({q['lg'] for q in b['H']+b['A']}),price_src=None,mk='h1',
-            asy=['','',note,'','C',SRC,'KHÔNG ĐỦ SỐ LIỆU • '+note+' • C • không vào'+chk(b['steps'])],
+            asy=['','',note,'','C',' • '.join(filter(None,(SRC,b['nguon_h1']))),'KHÔNG ĐỦ SỐ LIỆU • '+note+' • C • không vào'+chk(b['steps'])],
             odl=[SER,b['time'],f"{b['time']} • {b['lab']}",'Góc H1','','','','',''],
             bl='chờ số liệu góc H1',bk=None,lab=b['lab'],ser=SER,pri=None,top=None,t='C',mid=b['mid'],steps=b['steps'],abn=None)
 out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b['lab'],side=b['s']['side'],line=b['x']['line'],odds=b['s']['odds'],
           ps=b['s']['ps'],psa=b['s']['psa'],pm=b['s']['pm'],pf=b['s']['pf'],ev=b['s']['ev'],evm=b['s']['evm'],t=b['t'],steps=b['steps'],notes=b['notes'],
           pri=b.get('pri'),top=b.get('top'),abn=b.get('abn'),sides=[dict(side=z['side'],odds=z['odds']) for z in b['x']['sides']],price_src=b['price_src'],elo=b['elo'],
-          **({'n_h1':b['n_h1']} if b['mk']=='h1' else {}))
+          **({'n_h1':b['n_h1']} if b['mk']=='h1' else {}),
+          **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
 json.dump(out,open(f'results/engine_{DK}.json','w'),ensure_ascii=False,default=str)
 json.dump(PAY,open(f'results/sheet_engine_{DK}.json','w'),ensure_ascii=False,default=str)
