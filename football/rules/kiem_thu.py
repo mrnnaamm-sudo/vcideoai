@@ -534,6 +534,23 @@ CASES += [
 ]
 
 
+def _ca_so_sheet():
+    from rules import audit
+    return (audit._so(['0','Tokyo','1,909'])==audit._so(['0,0','Tokyo',1.909])
+            and audit._so('3')==audit._so('3,0') and audit._so('0,25')!=audit._so('0,5')
+            and audit._so('-1')==audit._so('-1,0') and audit._so('Tài')!=audit._so('Xỉu'))
+def _ca_a1_requests_mang():
+    import json
+    from rules import a1_sync
+    kh=json.loads(json.dumps(a1_sync.ke_hoach_ghi(),ensure_ascii=False))
+    return all(isinstance(e['requests'],list) and isinstance(e['requests'][0],dict) for e in kh)
+
+CASES += [
+    ('0','Audit so ô theo giá trị: Sheet đổi "0,0" thành 0 không phải lệch, mốc khác nhau vẫn lệch',_ca_so_sheet),
+    ('0','Kế hoạch A1 xuất JSON có requests là MẢNG đối tượng, không phải chuỗi',_ca_a1_requests_mang),
+]
+
+
 def _raises(f):
     try: f(); return False
     except ValueError: return True
