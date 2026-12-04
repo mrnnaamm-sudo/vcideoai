@@ -15,7 +15,7 @@ ALIASES = {
     'newcastle':'newcastle united', 'tottenham hotspur':'tottenham', 'spurs':'tottenham',
     # Pinnacle (Arcadia) ↔ FotMob – rà 6 giải 04/12/2026 khi Odds API 401
     'deportivo alaves':'alaves', 'deportivo la coruna':'deportivo a coruna', 'athletic bilbao':'athletic club',
-    'bayern munich':'bayern munchen', 'fc bayern munchen':'bayern munchen', '1 koln':'koln', 'vfb stuttgart':'stuttgart',
+    'bayern munich':'bayern munchen', 'fc bayern munchen':'bayern munchen', '1 koln':'koln', 'cologne':'koln', 'sc paderborn 07':'paderborn', 'sc paderborn':'paderborn', '1 union berlin':'union berlin', 'hamburg sv':'hamburger sv', 'mainz':'mainz 05', '1 fsv mainz 05':'mainz 05', 'sc freiburg':'freiburg', 'tsg hoffenheim':'hoffenheim', 'tsg 1899 hoffenheim':'hoffenheim', 'sv elversberg':'elversberg', 'deportivo':'deportivo a coruna', 'vfb stuttgart':'stuttgart',
     'lask linz':'lask', 'psv eindhoven':'psv', 'internazionale':'inter', 'inter milan':'inter', 'ac milan':'milan',
     'union st gilloise':'union saint gilloise', 'royale union saint gilloise':'union saint gilloise',
     'nk celje':'celje', 'olympiakos':'olympiacos', 'olympiacos piraeus':'olympiacos',

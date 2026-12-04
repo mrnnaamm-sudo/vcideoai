@@ -502,7 +502,7 @@ def _fixture_cong():
     # Khung hiển thị J1 (tổng quát theo ISNUMBER($B$1)) – cổng C17.8 bắt buộc có bản đọc công thức hàng 1–5.
     hang=[['']*12 for _ in range(5)]
     hang[1][0]='Mẫu 10 trận gần nhất (VĐQG + cúp châu lục)'; hang[2][0]='Tier theo mục 8 • C+'
-    hang[0][11]='PHONG ĐỘ (VĐQG + cúp châu lục)'; hang[2][11]='FotMob nguồn chính, 401 • Chốt 20 phút trước giờ đá'
+    hang[0][11]='PHONG ĐỘ (VĐQG + cúp châu lục)'; hang[2][11]='Mẫu 10 trận VĐQG + cúp châu lục • Chốt 20 phút trước giờ đá'
     before.append(dict(range=f"'{tab}'!A1:L5",values=hang,
                        formulas=dict({c:'=IF(ISNUMBER($B$1);"khung";"")' for c in ('I1','I2','J2','I4','J4','I5')},
                                      I3='=IF(ISNUMBER($B$1);"Chốt giá và đội hình 20 phút trước giờ đá";"")',
@@ -1458,7 +1458,34 @@ def _ca32_vung_b1():
     b1=[e for e in loi_hien_thi({'B1':dict(value='',dataValidation=rule),'ngay':['10/12/2026']},ma='CL',partial=True) if 'B1' in e]
     return row=={'chc':400} and HET_KEO==2199 and not b1 and cf['vung_chinh'][-1]==(600,2199)
 
+def _ca32_khung_sach():
+    from khuon import hien_thi as H
+    src={'L3':'FotMob nguồn chính • Odds bàn: Pinnacle • Trọng tài: FotMob 12 tháng','AJ4':'=IF(ISNUMBER($B$1);"Nguồn";"Tắc bóng")',
+         'L5':'=VSTACK(HSTACK("Trận";"Trọng tài";"Nguồn mẫu");HSTACK("Tier";"Nguồn";"x"))','AM4':'=IF(1;"";"Nguồn / phạm vi")',
+         'A3':'=IF(1;"a";"Nguồn và giờ odds được lưu cùng dữ liệu.")','AJ5':'FotMob','A2':'="Elo (không có ClubElo cho J1)"'}
+    bad=H.loi_nguon_khung('PL',src)
+    plan=H.lam_sach_khung(src,{'A5':'=HSTACK("Tier";"Nguồn";"Mẫu")'})
+    fin=dict(src); fin.update(plan)
+    return (len(bad)==6 and not any('AJ5' in e for e in bad) and not H.loi_nguon_khung('PL',fin) and 'AJ5' not in plan
+            and plan['A5']=='=HSTACK("Tier";"Giá lúc";"Mẫu")' and '"Phạm vi mẫu"' in plan['L5'] and '"Ghi chú"' in plan['AJ4']
+            and plan['L3'].endswith('Trọng tài: mẫu 12 tháng') and H.lam_sach_khung(fin,{})=={})
+
+def _ca32_xi_gon():
+    from khuon import gon as G
+    from unittest.mock import patch
+    mine=['Jano ter Horst','Raphael Obermair','Laurin Ulrich','Gabriel Vidović','Marvin Pieringer']+[f'Cầu thủ {i}' for i in range(6)]
+    off=['Felix Götze','Tom Baack','Clemens Lippmann','Ruben Müller','Deniz Zeitler']+[f'Cầu thủ {i}' for i in range(6)]
+    r={'mine':mine,'fm_names':off,'fm_pred_type':'standard'}
+    with patch.object(G,'tru_cot',return_value=mine[:5]):
+        bk,ay=G.doi_chieu_xi(r),G.doi_chieu_xi(r,ngan=True)
+    dai='x'*1060+' • Mục 16(c1)(d): thiếu dữ liệu – chưa có giá đối chứng/cặp giá trước và sau'
+    return (len(G.rut_gon_ay(dai))<=1100 and G.rut_gon_ay('ngắn – lưu ý ')=='ngắn – lưu ý '
+            and ay=='khớp mô phỏng 6/11 (55%) • ⚠ lệch 5 trụ cột → thận trọng' and len(bk)<230
+            and 'vào Götze, Baack' in bk and 'ter Horst, Obermair, Ulrich, Vidović, Pieringer dự bị' in bk)
+
 CASES+=[
+    ('32','C32.2 – XI chính thức: AY chỉ % khớp + số trụ cột lệch, BK tên gọn (không vượt giới hạn ô khi chốt)',_ca32_xi_gon),
+    ('32','C32.4 – khung hàng 1–5 (cả nhánh ngày cũ) không còn tên nguồn/tiêu đề Nguồn; bộ máy tự làm sạch, giá trị tràn bỏ qua',_ca32_khung_sach),
     ('32','Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách',_ca32_vung_b1),
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
