@@ -59,7 +59,10 @@ def gia_lap(tok, ma, tam, sid, s0, s1):
     pd, tt = [], []
     for row in vr.get('values', []):
         if row and row[0] == s0:
-            (tt if re.match(r'^\d{1,2}:\d{2} • ', str(row[1] if len(row) > 1 else '')) else pd).append([s1] + row[1:])
+            nhan = str(row[1] if len(row) > 1 else '')
+            # dòng trọng tài: nhãn 'hh:mm • trận' (mẫu mới) hoặc chỉ 'Nhà – Khách' không có '•' (mẫu cũ CL)
+            la_tt = re.match(r'^\d{1,2}:\d{2} • ', nhan) or (' • ' not in nhan and ' – ' in nhan)
+            (tt if la_tt else pd).append([s1] + row[1:])
     for rows, dai in ((pd, cf['vung_phong_do'][0]), (tt, cf['vung_trong_tai'][0])):
         if rows:
             data.append({'range': f"'{tam}'!{col['khoi']}{dai[0]}", 'values': rows})
