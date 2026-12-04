@@ -276,6 +276,31 @@ def loi_mat_gia(before, plan):
     return errors
 
 
+def loi_ngoai_pham_vi(before, plan, engine, *, cham=False):
+    """C09.5: lượt chốt/phân tích chỉ được đổi tier (AW) và kết luận Ưu tiên/TOP (AY) ở đúng các dòng kèo
+    của lượt (engine); lượt chấm (cham=True) không được đổi AW/AY dòng nào. Chặn việc một lượt ghi đè làm
+    mất Ưu tiên/TOP của trận khác (Nam 05/12)."""
+    cells,_ = ban_doc(before)
+    pham_vi = {(GIAI[b['tab']]['tab'], int(b['row'])) for b in (engine or ()) if b.get('tab') in GIAI and b.get('row')}
+    errors = []
+    for cf in GIAI.values():
+        col = cf['cot']
+        watch = {coord(col['tier']+'1')[0]:'tier', coord(col['ket_luan']+'1')[0]:'kết luận/Ưu tiên/TOP'}
+        for change in _updates(plan).get(cf['tab'],()):
+            c,r = coord(change['cell'])
+            if c not in watch or not 150<=r<=HET_KEO or change['value'] is None:
+                continue
+            old = cells[cf['tab']].get(change['cell'])
+            if old in ('',None) or equal_cell(old,change['value']):
+                continue
+            if cham or (cf['tab'],r) not in pham_vi:
+                tran = cells[cf['tab']].get(f"{col['tran']}{r}",'')
+                luot = 'lượt chấm chỉ ghi kết quả' if cham else 'dòng ngoài phạm vi lượt'
+                errors.append(f"{cf['tab']} {change['cell']} ({tran}): C09.5 {luot} – kế hoạch đổi {watch[c]} đang có "
+                              f"'{str(old)[:40]}' (giữ Ưu tiên/TOP của trận khác)")
+    return errors
+
+
 def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, meta=None, notes=None):
     """Kiểm chính kế hoạch sẽ ghi. A1 gọi toàn bộ ca kiem_thu."""
     errors = []
@@ -287,6 +312,7 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
         payload = {ma: {str(r): d for r,d in rows.items()} for ma,rows in payload.items()}
         sim, cells = _mo_phong(before,plan,ngay,payload)
         errors.extend(loi_mat_gia(before,plan))
+        errors.extend(loi_ngoai_pham_vi(before,plan,engine,cham=ket_qua is not None))
         errors.extend(audit._kiem(payload,sim['keo'],ngay=ngay))
         if ngay>=dt.date(2026,12,4):
             if ket_qua is None and ke_hoach_o(plan):

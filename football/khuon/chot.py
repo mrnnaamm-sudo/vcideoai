@@ -88,6 +88,9 @@ def main():
         SO.setdefault(ma,{}).update(N['sheet_engine'][ma])
     blocks=[block for N in NEW.values() for block in N['ke_hoach_ghi']]
     P=cong_chan.chi_o_doi(before,blocks)
+    loi=cong_chan.loi_ngoai_pham_vi(before,P,EN)   # C09.5: chốt chỉ đổi tier/Ưu tiên/TOP các trận đang chốt
+    if loi:
+        cong_chan.bao_loi(loi,a.bien_ban)
     stamp=dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime('%H%M')
     out=f'results/ke_hoach_ghi_chot_{DK}_{stamp}.json'
     scope=set(grouped)

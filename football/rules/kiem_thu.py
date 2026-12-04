@@ -1424,6 +1424,21 @@ def _ca06_mat_gia():
     return len(loi)==2 and all('C06.4' in e for e in loi) and not loi_mat_gia(before,giu)
 
 
+def _ca09_ngoai_pham_vi():
+    from rules.cong_chan import loi_ngoai_pham_vi
+    tab="Ngoại hạng Anh"
+    before=[dict(range=f"'{tab}'!AQ305:AY306",values=[[46361,'AFC Bournemouth (Nhà) – Hull City (Khách)','','','','','B',
+                                                       '','Ưu tiên 1 • ★ TOP 1 khung 22:00 • Hull City +1,25 FT'],
+                                                      [46361,'AFC Bournemouth (Nhà) – Hull City (Khách)','','','','','C','','x']])]
+    de=[dict(cell=f"'{tab}'!AW305",value='C'),dict(cell=f"'{tab}'!AY305",value='Hull City +1,25 FT')]
+    trong=[dict(cell=f"'{tab}'!AW305",value='B'),dict(cell=f"'{tab}'!AZ305",value='H1 1–0')]
+    eng=[dict(tab='PL',row=305)]
+    return (len(loi_ngoai_pham_vi(before,de,[dict(tab='PL',row=306)]))==2
+            and not loi_ngoai_pham_vi(before,de,eng)
+            and len(loi_ngoai_pham_vi(before,de,eng,cham=True))==2
+            and not loi_ngoai_pham_vi(before,trong,[],cham=True))
+
+
 def _ca32_tinh_gon():
     from khuon import gon as G
     from rules.noi_dung import GON_loi
@@ -1490,6 +1505,7 @@ CASES+=[
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
+    ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
 ]
 
 if __name__=='__main__':
