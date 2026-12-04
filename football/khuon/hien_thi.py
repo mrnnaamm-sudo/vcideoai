@@ -328,6 +328,67 @@ def cong_thuc_ban_doc(before, tab):
     return out
 
 
+_LIT = re.compile(r'"((?:[^"]|"")*)"')
+_TIEU_DE_NGUON = {'Nguồn mẫu': 'Phạm vi mẫu', 'Nguồn / phạm vi': 'Phạm vi', 'Nguồn': 'Ghi chú'}
+_THAY_NGUON = (('(không có ClubElo cho J1)', '(J1 chưa có Elo câu lạc bộ)'),
+               ('Nguồn và giờ odds được lưu cùng dữ liệu.', 'Giờ lấy giá ghi ở cột giá.'))
+
+
+def _sach_chuoi(s):
+    """Một chuỗi chữ của khung (mục 32 C32.4): bỏ tên nguồn / tiêu đề 'Nguồn'."""
+    from khuon.giai import NGUON_TEXT, TRONG_TAI_TEXT
+    if 'nguồn chính' in s or 'Odds bàn' in s:
+        return NGUON_TEXT + (TRONG_TAI_TEXT if 'Trọng tài' in s else '')
+    if s in _TIEU_DE_NGUON:
+        return _TIEU_DE_NGUON[s]
+    for a, b in _THAY_NGUON:
+        s = s.replace(a, b)
+    return s
+
+
+def _o_khung_kiem(cell, v):
+    """Ô khung cần kiểm/làm sạch: hàng 1–4 mọi ô; hàng 5 chỉ ô công thức (giá trị tràn bỏ qua)."""
+    return coord(cell)[1] <= 4 or str(v).startswith('=')
+
+
+def lam_sach(v):
+    s = str(v)
+    if not s.startswith('='):
+        return _sach_chuoi(s)
+    s = s.replace('"Tier";"Nguồn";', '"Tier";"Giá lúc";')   # cột AX (mục 32): chỉ giờ lấy giá
+    return _LIT.sub(lambda m: '"' + _sach_chuoi(m[1].replace('""', '"')).replace('"', '""') + '"', s)
+
+
+def lam_sach_khung(src, plan):
+    """{ô: giá trị mới} – chạy sau khi dựng khung: mọi ô hàng 1–5 còn tên nguồn / tiêu đề 'Nguồn' được làm sạch."""
+    out = dict(plan)
+    for cell in set(src) | set(plan):
+        cur = out.get(cell, src.get(cell, ''))
+        if cur in ('', None) or not _o_khung_kiem(cell, cur):
+            continue
+        moi = lam_sach(cur)
+        if moi != cur:
+            out[cell] = moi
+    return {c: v for c, v in out.items() if v != src.get(c)}
+
+
+def loi_nguon_khung(ma, khung):
+    """Cổng chặn C32.4: ô khung (hàng 1–4, công thức hàng 5) không được còn tên nguồn/link hay tiêu đề 'Nguồn'."""
+    from khuon.gon import loi_nguon
+    errs = []
+    for cell, v in sorted(khung.items()):
+        if v in ('', None) or not _o_khung_kiem(cell, v):
+            continue
+        s = str(v)
+        chu = [m[1] for m in _LIT.finditer(s)] if s.startswith('=') else [s]
+        for c in chu:
+            hit = loi_nguon(c) or ('Nguồn' if re.match(r'\s*Nguồn\b', c) else None)
+            if hit:
+                errs.append(f'C32.4 {ma} {cell}: khung còn nguồn/tiêu đề nguồn ("{hit}")')
+                break
+    return errs
+
+
 def ke_hoach_tu_ban_doc(before, giai, ngay):
     """Bộ máy dựng khung hiển thị + thêm ngày vào B1 cho mọi tab của lượt. Thiếu bản đọc → ValueError (cổng chặn)."""
     from khuon.giai import GIAI
@@ -343,6 +404,7 @@ def ke_hoach_tu_ban_doc(before, giai, ngay):
         if thieu:
             raise ValueError(f'C17.8 {tab}: bản đọc thiếu công thức khung {", ".join(thieu)} (đọc {o_khung(ma)} kèm formulas)')
         khung = ke_hoach_j1(src) if ma == 'J1' else ke_hoach_khung(ma, src, MAU_A5)
+        khung = lam_sach_khung(src, khung)   # mục 32(d) C32.4
         for cell, value in khung.items():
             cells.append(dict(cell=dia_chi(tab, cell), value=value))
         rule = next((b.get('dataValidation') for b in before
