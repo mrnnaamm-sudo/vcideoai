@@ -58,9 +58,17 @@ def main(ma,ngay,out,dong=None):
     TT=[]
     for m in M:
         r=m['ref'] or {}; nm=r.get('name') or ''
-        TT.append([SER,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố','FotMob 12 tháng' if nm else ('ESPN không có trọng tài' if m.get('nguon')=='ESPN' else 'FotMob chưa có'),r.get('rm') or '',n(round(r['ryc'],2)) if r.get('ryc') else '',n(round(r['ravg'],2)) if r.get('ravg') else '','','',
-                   ('CAO' if r.get('ryc') and r.get('ravg') and r['ryc']>=r['ravg']*1.1 else 'THẤP' if r.get('ryc') and r.get('ravg') and r['ryc']<=r['ravg']*0.9 else 'TRUNG BÌNH') if r.get('ryc') else 'CHƯA CÓ',
-                   'Theo mục 5 (trọng tài) trong bộ máy' if r.get('ryc') else 'Chưa xét phần trọng tài của mục 5 → kèo thẻ tối đa C cho tới khi có trọng tài.'])
+        yc,avg,rm=r.get('ryc'),r.get('ravg'),r.get('rm') or 0
+        source=r.get('source') or m.get('nguon_tran','FotMob')
+        if not nm: label='CHỜ CÔNG BỐ'
+        elif rm<10 or yc is None or avg is None: label='MẪU MỎNG'
+        else: label='CHẶT TAY' if yc>=avg*1.1 else 'NHẸ TAY' if yc<=avg*0.9 else 'TRUNG BÌNH'
+        if ma=='J1': effect='J1 không chấm thẻ theo mục 29(g)'
+        else: effect='Theo mục 5 (trọng tài) trong bộ máy' if label not in ('MẪU MỎNG','CHỜ CÔNG BỐ') else 'Chưa đủ mẫu trọng tài để xét B/C+ theo mục 5'
+        why='thiếu dữ liệu – nguồn chưa công bố trọng tài • ' if not nm else ''
+        TT.append([SER,f"{m['gio']} • {m['lab']}",nm or 'Chưa công bố',source,rm or '',
+                   n(round(yc,2)) if yc is not None else '',n(round(avg,2)) if avg is not None else '',
+                   n(r.get('red')),n(r.get('fouls')),label,why+effect])
     json.dump(TT,open(out.replace('.json','_trong_tai.json'),'w'),ensure_ascii=False)
     if dong:
         from khuon.giai import GIAI

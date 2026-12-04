@@ -12,7 +12,7 @@ from rules import a1_sync
 QC=a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))      # mục 0(i): A1 lệch bộ máy → DỪNG
 from model import evaluate,chc_eval
 from gen3 import best
-from rules.engine import grade,rank,pts5
+from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5
 from rules import h2h as H2H
 from rules import registry as REG
 from khuon.giai import GIAI
@@ -109,11 +109,11 @@ for ma in a.giai.split(','):
         rmap=dict(zip(main,rows))
         if 'chc' not in rmap: rmap['chc']=cap_dong(ma,r['lab'],1,VUNG_CHC)[0]
         tcm=TC.get(mid,{}) or TC.get(r['lab'],{})
-        bk=bk_text(dict(hn=hn,an=an),r['lineup_raw'])
+        bk=bk_text(r,r['lineup_raw'])
         # mục 31: đối đầu – chỉ ghi chú (cờ CẦU/XEN KẼ theo mốc Tài/Xỉu bàn hiện tại; ĐÁ TỆ KHI GẶP theo điểm 5 trận mẫu)
         p5=(pts5(r['H']) if len(r['H'])>=5 else None,pts5(r['A']) if len(r['A'])>=5 else None)
         h2h_th=r.get('h2h_th',r['th'])
-        hh=H2H.tom_tat(r['h2h'],h2h_th,r.get('h2h_ta',r['ta']),hn,an,p5,od['tot'][0] if any(od['tot'][1:]) else None)
+        hh=H2H.tom_tat(r['h2h'],h2h_th,r.get('h2h_ta',r['ta']),hn,an,p5,od['tot'][0])
         h2h=dict(ds=r['h2h'],th=h2h_th,co=hh['co'],txt=hh['txt'])
         for mk in tt:
             if mk=='h1' and min(n_h1)<8:
@@ -124,6 +124,15 @@ for ma in a.giai.split(','):
             else:
                 continue
             H,A=(H1,A1) if mk=='h1' else (r['H'],r['A'])
+            h2h_moc=(x['line'],s['side'])
+            if mk=='h1' and x['line'] is None and all(n_h1):
+                # Dữ liệu dưới 8 trận chỉ dùng tính H2H theo tham chiếu, vẫn chặn chấm giá.
+                kv_h1,_=evaluate(H1,A1,{},ref,(eh,ea),(None,None),r['xg'],char)
+                ref_line=h1_od[0] if h1_od else math.floor(kv_h1['h1'])+0.5
+                ref_od=h1_od or (ref_line,None,None)
+                _,ref_eval=evaluate(H1,A1,{'h1':ref_od},ref,(eh,ea),(None,None),r['xg'],char)
+                pick=best(ref_eval['h1'])
+                h2h_moc=(ref_line,pick['side'])
             BETS.append(dict(league=ma,tab=ma,row=rmap[mk],mid=mid,mk=mk,x=x,s=s,H=H,A=A,n_h1=n_h1 if mk=='h1' else None,
                 nguon_h1=(' • '.join(dict.fromkeys(q['nguon_h1'] for q in H+A if q.get('nguon_h1'))) or None) if mk=='h1' else None,
                 nguon_ft=next((q['nguon_ft'] for q in H+A if q.get('nguon_ft')),None) if mk in ('cor','h1','chc') else None,
@@ -132,35 +141,34 @@ for ma in a.giai.split(','):
                 price_src=(('Pinnacle '+NGAY) if mk in('hc','tot') else 'người dùng') if s['odds'] else None,
                 move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') else None,elo=(eh,ea),sched=r['sched'],lineup=r['lineup'],
                 card=dict(ref=ref,kv_card=kv.get('card'),elo=(eh,ea),big=(eh>=1800 and ea>=1800),pl=(ma=='PL')),
-                time=r['gio'],lab=r['lab'],hn=hn,an=an,od=od,bk=bk,h2h=h2h,tinh_chat=dict(tcm,derby=tcm.get('derby') or r['derby']),nguon=r.get('nguon','FotMob')))
+                time=r['gio'],lab=r['lab'],hn=hn,an=an,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=r.get('nguon_tran'),tinh_chat=dict(tcm,derby=tcm.get('derby') or r['derby']),nguon=r.get('nguon','FotMob')))
 for b in BETS:
     if not REG.official(b['mk']): b.update(t='—',steps=[('0(h)','chờ tích hợp',None)],notes=[]); MATCH[b['mid']].append(b); continue
     if b['mk']=='h1' and b['x']['line'] is None:
         nh,na=b['n_h1']
         note=f"Góc H1: {b['hn']} {nh}/10, {b['an']} {na}/10 • chờ số liệu góc H1"
-        b.update(t='C',steps=[('15',note,'C'),('31','chưa có cửa/mốc để tính H2H',None)],notes=[note])
+        b.update(ghi_kiem_du_lieu(b,dict(t='C',steps=[('15',note,'C')],notes=[note])))
     else:
         b.update(grade(b))
-        if not b['s']['odds']:
-            cho_h2h='chờ cửa/mốc thật để tính H2H'
-            b['steps']=[(m,cho_h2h if m=='31' else k,d) for m,k,d in b['steps']]
-            b['notes']=['Mục 31: '+cho_h2h+' (tiêu chí phụ)' if n.startswith('Mục 31:') else n for n in b['notes']]
     MATCH[b['mid']].append(b)
 rank(MATCH,SLOT)
 ESPN_SRC=any(b.get('nguon')=='ESPN' for b in BETS)
-SRC=('ESPN 10 trận gần nhất (VĐQG + ACL) – FotMob lỗi trên cloud → nguồn dự phòng ESPN (thiếu xG, góc H1 tùy trận, thiếu đội hình mục 27, lối đá mục 28, trọng tài) • '+os.environ.get('KHUON_GIA_NGUON','Pinnacle (Odds API)')+' cho chấp/tài xỉu bàn • giá góc/chấp góc: người dùng • Elo ước tính từ BXH ESPN') if ESPN_SRC else 'FotMob 10 trận gần nhất (VĐQG + C1/EL/ACL) • '+os.environ.get('KHUON_GIA_NGUON','Pinnacle (Odds API)')+' cho chấp/tài xỉu bàn • giá góc/thẻ/chấp góc: người dùng • ClubElo / Elo ước tính từ BXH • FotMob (đội hình, lối đá, trọng tài, đối đầu H2H)'
+SRC=('ESPN 10 trận gần nhất (VĐQG + cúp châu lục) • Elo từ BXH ESPN/ClubElo' if ESPN_SRC
+     else 'FotMob 10 trận gần nhất (VĐQG + cúp châu lục) • ClubElo/Elo từ BXH')
+SRC+=' • '+os.environ.get('KHUON_GIA_NGUON','Pinnacle (Odds API)')+' cho chấp/tài xỉu bàn • giá góc/thẻ: người dùng'
 PAY=payload({mid:[b for b in bs if b['x']['line'] is not None] for mid,bs in MATCH.items()},SER,SRC)
 for b in BETS:
     if b['mk']=='h1' and b['x']['line'] is None:
         note=b['notes'][0]
         PAY.setdefault(b['tab'],{})[b['row']]=dict(
             mau=sorted({q['lg'] for q in b['H']+b['A']}),price_src=None,mk='h1',
-            asy=['','',note,'','C',' • '.join(filter(None,(SRC,b['h2h_nguon'],b['nguon_ft'],b['nguon_h1']))),'KHÔNG ĐỦ SỐ LIỆU • '+note+' • C • không vào'+chk(b['steps'])],
+            asy=['','',note,H2H.ghi_buoc(b),'C',' • '.join(filter(None,(SRC,b['nguon_tran'],b['h2h_nguon'],b['nguon_ft'],b['nguon_h1']))),'KHÔNG ĐỦ SỐ LIỆU • '+note+' • C • không vào • '+H2H.ghi_buoc(b)+chk(b['steps'])],
             odl=[SER,b['time'],f"{b['time']} • {b['lab']}",'Góc H1','','','','',''],
             bl='chờ số liệu góc H1',bk=None,lab=b['lab'],ser=SER,pri=None,top=None,t='C',mid=b['mid'],steps=b['steps'],abn=None)
 out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b['lab'],side=b['s']['side'],line=b['x']['line'],odds=b['s']['odds'],
           ps=b['s']['ps'],psa=b['s']['psa'],pm=b['s']['pm'],pf=b['s']['pf'],ev=b['s']['ev'],evm=b['s']['evm'],t=b['t'],steps=b['steps'],notes=b['notes'],
           pri=b.get('pri'),top=b.get('top'),abn=b.get('abn'),sides=[dict(side=z['side'],odds=z['odds']) for z in b['x']['sides']],price_src=b['price_src'],elo=b['elo'],
+          h2h=H2H.ghi_buoc(b),
           **({'n_h1':b['n_h1']} if b['mk']=='h1' else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
@@ -192,7 +200,7 @@ for b in BETS:
 if not a.tran:
     import subprocess
     for _ma in a.giai.split(','):
-        _out=f"results/phong_do_{_ma}_{D.strftime('%d-%m')}.json"
+        _out=f"results/phong_do_{_ma}_{DK}.json"
         r=subprocess.run([sys.executable,'-B','khuon/phong_do.py',_ma,NGAY,_out],capture_output=True,text=True)
         if r.returncode: raise SystemExit(f'⚠ DỪNG – phong độ {_ma} lỗi: {r.stderr}')
         print(f'[phong độ] {_ma}: '+(r.stdout.strip().splitlines() or ['?'])[-1])

@@ -75,7 +75,7 @@ def availability(next_file,tid,rotation=0.0):
         u=p.get('unavailability') or {}; er=str(u.get('expectedReturn') or '')
         pr=0.5 if re.search(r'Doubtful|few days|Questionable',er,re.I) else 0.0
         av[p['id']]=pr; outs.append((p['name'],u.get('type'),er,pr))
-    pred=[p['id'] for p in (t.get('starters') or [])]
+    pred=[p['id'] for p in (t.get('starters') or [])] if lu.get('lineupType') in ('predicted','standard') else []
     return av,outs,pred,lu.get('lineupType')
 def team_report(match_files,tid,next_file,rotation=0.0):
     P,XIs=player_table(match_files,tid)
@@ -93,7 +93,7 @@ def team_report(match_files,tid,next_file,rotation=0.0):
         sm=sum(samp)/len(samp)
         res[part]=dict(best=1.0,sample=sm,mine=strength(P,mine,part)/b,fm=(strength(P,fm_pred,part)/b if len(fm_pred)==11 else None))
         res[part]['rel']=res[part]['mine']/sm if sm else 1
-        if res[part]['fm'] is not None: res[part]['rel_fm']=res[part]['fm']/sm
+        if res[part]['fm'] is not None and sm: res[part]['rel_fm']=res[part]['fm']/sm
     agree=len(set(mine)&set(fm_pred)) if len(fm_pred)==11 else None
     key=[P[p]['name'] for p in sorted(P,key=lambda p:-P[p]['I'])[:6]]
     missing=[P[p]['name'] for p in best if p not in mine]

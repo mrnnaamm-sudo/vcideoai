@@ -4,8 +4,10 @@ import json,sys,os,re,html,datetime,hashlib
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rules import a1_sync, registry, kiem_thu
 D=os.path.dirname(os.path.abspath(__file__))
-meta=json.load(open(sys.argv[1])) if len(sys.argv)>1 else {}
-notes=json.load(open(sys.argv[2])) if len(sys.argv)>2 else {}
+args=[a for a in sys.argv[1:] if a!='--mo-phong']
+sim='--mo-phong' in sys.argv
+meta=json.load(open(args[0])) if args else {}
+notes=json.load(open(args[1])) if len(args)>1 else {}
 t=a1_sync.text(); v=a1_sync.version(); S=a1_sync.sections(); MH=a1_sync.muc_hash()
 res={}
 for m,y,f in kiem_thu.CASES:
@@ -46,8 +48,8 @@ allok=all(r['ok'] for r in rows) and ndat==nca and all(x[2]=='KHỚP' for x in t
 now=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=7)
 # ---------- Markdown ----------
 L=[f"# BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY",f"Lập lúc {now:%d/%m/%Y %H:%M} (giờ VN) • Mã phiên bản quy chuẩn: **{v}** • Bộ máy ghim: **{registry.A1_VERSION}**",
-   f"**KẾT LUẬN: {'ĐỒNG BỘ – A1 và bộ máy giống hệt nhau' if allok else 'LỆCH – DỪNG PHÂN TÍCH'}**","",
-   "## 1. A1 trên từng tab","| Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |","|---|---|---|---|"]
+   f"**KẾT LUẬN: {('MÔ PHỎNG ĐỒNG BỘ – A1 và bộ máy giống hệt nhau' if sim else 'ĐỒNG BỘ – A1 và bộ máy giống hệt nhau') if allok else 'LỆCH – DỪNG PHÂN TÍCH'}**","",
+   "## 1. A1 trên từng tab"+(" (mô phỏng sau kế hoạch ghi)" if sim else ""),"| Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |","|---|---|---|---|"]
 L+=[f"| {a} | {b} | {c} | {d} |" for a,b,c,d in tab_rows]
 L+=["",f"## 2. Ca kiểm ý nghĩa: {ndat}/{nca} ĐẠT","",
     "## 3. Từng mục: mã A1 = mã bộ máy","| Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |","|---|---|---|---|---|---|---|"]
@@ -68,8 +70,8 @@ h1{{font-size:22px}}h2{{font-size:18px;margin-top:28px}}table{{border-collapse:c
 details{{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}}summary{{cursor:pointer;font-weight:600}}.a1{{white-space:pre-wrap;font-size:13.5px}}.mut{{color:var(--mut)}}code{{font-size:12px}}
 </style></head><body><h1>Bảng đối chiếu quy chuẩn chung: A1 ↔ bộ máy</h1>
 <p class="mut">Lập lúc {now:%d/%m/%Y %H:%M} (giờ VN) • Mã phiên bản quy chuẩn <code>{v}</code> • Bộ máy ghim <code>{registry.A1_VERSION}</code></p>
-<p class="big {'ok' if allok else 'bad'}">{'ĐỒNG BỘ – A1 trên cả 6 tab và bộ máy giống hệt nhau' if allok else 'LỆCH – DỪNG PHÂN TÍCH'}</p>
-<h2>1. A1 trên từng tab</h2><div class="wrap"><table><tr><th>Tab</th><th>Mã A1 trên tab</th><th>So với bộ máy</th><th>Toàn văn A1 so với bộ máy</th></tr>"""]
+<p class="big {'ok' if allok else 'bad'}">{('MÔ PHỎNG ĐỒNG BỘ – A1 trên cả 6 tab và bộ máy giống hệt nhau' if sim else 'ĐỒNG BỘ – A1 trên cả 6 tab và bộ máy giống hệt nhau') if allok else 'LỆCH – DỪNG PHÂN TÍCH'}</p>
+<h2>1. A1 trên từng tab{' (mô phỏng sau kế hoạch ghi)' if sim else ''}</h2><div class="wrap"><table><tr><th>Tab</th><th>Mã A1 trên tab</th><th>So với bộ máy</th><th>Toàn văn A1 so với bộ máy</th></tr>"""]
 H+=[f"<tr><td>{e(a)}</td><td><code>{b}</code></td><td class='{'ok' if c=='KHỚP' else 'bad'}'>{c}</td><td class='{'ok' if d.startswith('TRÙNG') else 'bad'}'>{d}</td></tr>" for a,b,c,d in tab_rows]
 H+=[f"</table></div><h2>2. Ca kiểm ý nghĩa: <span class='{'ok' if ndat==nca else 'bad'}'>{ndat}/{nca} ĐẠT</span></h2><p class='mut'>Mỗi ca là một kèo dựng sẵn ghi rõ “theo A1 thì phải ra kết quả gì”; bộ máy chạy thử và phải ra đúng như vậy.</p>",
     "<h2>3. Từng mục: mã A1 = mã bộ máy</h2><div class='wrap'><table><tr><th>Mục</th><th>Nội dung</th><th>Mã A1</th><th>Mã bộ máy</th><th>Khớp</th><th>Bộ máy thực hiện</th><th>Ca kiểm</th></tr>"]

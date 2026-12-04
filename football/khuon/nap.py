@@ -81,13 +81,60 @@ def trong_tai(md):
     except Exception: return None
     st={s['type']:s for s in R.get('stats',[])}
     y=st.get('yellowCards'); m=st.get('matches')
-    if not y: return dict(name=R.get('text'),ryc=None,ravg=None,rm=0)
-    return dict(name=R.get('text'),ryc=y.get('value'),ravg=y.get('average'),rm=(m or {}).get('value',0))
-def doi_hinh(files,tid,next_path):
+    rd=st.get('redCards') or {}; fouls=st.get('fouls') or {}
+    if not R.get('text'): return None
+    if not y: return dict(name=R['text'],ryc=None,ravg=None,rm=0)
+    return dict(name=R.get('text'),ryc=y.get('value'),ravg=y.get('average'),rm=(m or {}).get('value',0),red=rd.get('value'),fouls=fouls.get('value'))
+def hang(lg,tid):
+    tb=(lg.get('table') or [])
+    for group in tb:
+        rows=group.get('data',{}).get('table',{}).get('all',[])
+        for pos,r in enumerate(rows,1):
+            if str(r.get('id'))!=str(tid): continue
+            pts=r.get('pts')
+            pos=r.get('idx') or pos
+            return f"#{pos}"+(f' ({pts} điểm)' if pts is not None else '')
+    return None
+
+def luc_luong(md,tid,bo_sung=None):
+    lu=(md.get('content') or {}).get('lineup') or {}
+    team=next((lu.get(k) for k in ('homeTeam','awayTeam') if str((lu.get(k) or {}).get('id'))==str(tid)),None) or {}
+    parts=[]
+    verified=bo_sung or {}
+    for k,label,predicate in (('injury','chấn thương',lambda v:'inj' in v),
+                              ('suspension','treo giò',lambda v:'susp' in v),
+                              ('doubt','nghi ngờ',lambda v:'doubt' in v or 'questionable' in v)):
+        names=[]
+        for p in team.get('unavailable') or []:
+            u=p.get('unavailability') or {}
+            reason=' '.join(str(u.get(key) or '') for key in ('type','expectedReturn')).lower()
+            doubtful='doubt' in reason or 'questionable' in reason or 'few days' in reason
+            if (doubtful if k=='doubt' else not doubtful and predicate(reason)):
+                names.append(p['name'])
+        extra=verified.get(k)
+        if extra: names.extend(extra)
+        if names: result=', '.join(dict.fromkeys(names))
+        elif (k=='suspension' and extra==[]) or isinstance(team.get('unavailable'),list):
+            result='nguồn không liệt kê'
+        else: result='thiếu dữ liệu – nguồn chưa công bố/xác nhận'
+        parts.append(f"{label} {result}")
+    starters=team.get('starters') or []
+    kind=lu.get('lineupType')
+    if len(starters)==11 and kind in ('standard','predicted'):
+        parts.append(('đội hình chính thức' if kind=='standard' else 'đội hình dự kiến')+
+                     f" {team.get('formation') or ''}: "+', '.join(p['name'] for p in starters))
+    elif verified.get('pred'):
+        parts.append('đội hình dự kiến từ nguồn báo chí, chưa chính thức: '+verified['pred'])
+    else:
+        parts.append('thiếu dữ liệu – chưa có đội hình dự kiến/chính thức'+
+                     (' (FotMob chỉ nêu XI trận trước)' if kind=='lastStarting11' else ''))
+    return dict(du=all('thiếu dữ liệu' not in p for p in parts),txt=' • '.join(parts))
+
+def doi_hinh(files,tid,next_path,min_mau=10):
     """Mục 27: đội hình giả định + FotMob dự kiến/chính thức (lineup.team_report)."""
     try: r=LU.team_report(files,str(tid),next_path)
     except Exception: return None,None
-    if not r: return None,None
+    if not r or r['n']<min_mau or len(r['mine'])!=11: return None,None
     out={}
     for part in('att','def'):
         x=r['idx'][part]; a,b=x.get('rel'),x.get('rel_fm')
@@ -96,12 +143,15 @@ def doi_hinh(files,tid,next_path):
         if r.get('fm_pred_type')=='standard' and b is not None: v,warn=b,False      # mục 27(f): có đội hình chính thức → dùng chính thức
         out[part]=(v,warn)
     return out,r
-def loi_da(files_h,files_a,th,ta,hn,an):
+def loi_da(files_h,files_a,th,ta,hn,an,min_mau=1):
     """Mục 28: hồ sơ lối đá & chuyển đổi ra góc từ 10 trận mẫu."""
     RH=[x for x in (match_row(p,str(th)) for p in files_h) if x]; RA=[x for x in (match_row(p,str(ta)) for p in files_a) if x]
-    if not RH or not RA: return dict(fl=[],txt='Lối đá: thiếu số liệu',m={})
+    if not RH or not RA: return dict(fl=[],txt='Lối đá (mục 28): thiếu dữ liệu – trang trận mẫu không có thống kê góc',m={})
     PH,PA=profile_venue(RH,True),profile_venue(RA,False); m=matchup(PH,PA); F=flags(PH,PA,m,hn,an)
-    return dict(fl=F,txt=summary(hn,an,PH,PA,m),m=m)
+    txt=summary(hn,an,PH,PA,m)
+    if min(len(RH),len(RA))<min_mau or (min_mau>1 and any(P[k] is None for P in (PH,PA) for k in ('xf','xa','tbf','tba','poss'))):
+        return dict(fl=[],txt=f'Lối đá (mục 28): thiếu dữ liệu – chỉ dùng để tham khảo ({len(RH)}/10 và {len(RA)}/10 trận có góc và thiếu hồ sơ chi tiết) • '+txt,m={})
+    return dict(fl=F,txt=txt,m=m)
 def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None):
     """Mục 31: lịch sử đối đầu từ phần H2H trang trận FotMob (content.h2h.matches). chi_tiet=True: mở trang từng trận (bộ nhớ đệm) để lấy H1, góc, thẻ;
     không mở được → chỉ có tỷ số FT (góc/thẻ ghi 'chưa có số liệu từng trận')."""
@@ -167,11 +217,12 @@ def _nap_fotmob(ma,ngay,chi_tran):
             if cf['elo']=='bxh' and f['tournament'].get('leagueId')==cf['fotmob']:
                 return elo_bxh(lg,opp.get('id'))
             return elo_club(opp['name'])
+        sched=(dict(lich(fxh,kick,hn,eof),rank=hang(lg,th)),dict(lich(fxa,kick,an,eof),rank=hang(lg,ta)))
         LH,rh=doi_hinh(fh,th,nxt); LA,ra=doi_hinh(fa,ta,nxt)
         out.append(dict(giai=ma,mid=str(m['id']),kick=kick,gio=vn(kick).strftime('%H:%M'),ngay=vn(kick).strftime('%d/%m/%Y'),
             hn=hn,an=an,th=th,ta=ta,lab=f"{hn} (Nhà) – {an} (Khách)",H=H,A=A,elo=(eh,ea),xg=(xgsum(H),xgsum(A)),
             ref=trong_tai(md),lineup=(LH,LA),lineup_raw=(rh,ra),cs=loi_da(fh,fa,th,ta,hn,an),
-            sched=(lich(fxh,kick,hn,eof),lich(fxa,kick,an,eof)),derby=is_derby(hn,an),h2h=doi_dau(md,kick,th,ta)))
+            sched=sched,luc_luong=(luc_luong(md,th),luc_luong(md,ta)),nguon_tran=f'FotMob: https://www.fotmob.com/match/{m["id"]}',derby=is_derby(hn,an),h2h=doi_dau(md,kick,th,ta)))
     return out
 if __name__=='__main__':
     ma,ngay=sys.argv[1],sys.argv[2]

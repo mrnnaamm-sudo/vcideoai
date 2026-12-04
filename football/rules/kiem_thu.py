@@ -221,9 +221,30 @@ CASES+=[
  ('31','Cờ ĐÁ TỆ KHI GẶP: Khach 10/15 điểm mà không thắng 4/4 lần gặp; 9/15 → không', lambda: any(f.startswith('ĐÁ TỆ KHI GẶP: Khach') for f in H2H.co(_ds(),'1','2','Nha','Khach',(None,10))) and not any('ĐÁ TỆ' in f for f in H2H.co(_ds(),'1','2','Nha','Khach',(None,9)))),
  ('31','Dưới 4 trận trong 5 năm → không gắn cờ; dưới 3 → H2H MỎNG', lambda: H2H.co(_ds()[:3],'1','2','Nha','Khach',(10,10),2.5)==[] and H2H.tom_tat(_ds()[:2],'1','2','Nha','Khach')['mong']),
  ('31','Trận hiệp phụ không tính %; trận luân lưu tính hòa', lambda: H2H.ty_le('hc',-0.5,0,[dict(_m('2026-01-01','1',2,1,kt='AET'),cu=False)],'1')==(None,None) and H2H.thb(_m('2026-01-01','1',2,1,kt='Pen'),'1')=='H'),
- ('31','Liệt kê từ trận mới nhất: dd/mm/yyyy • giải • sân • FT • T/H/B theo đội nhà hiện tại', lambda: (lambda t:'01/05/2026 • Premier League • sân Nha • Nha 2–1 Khach • Nha T | 01/12/2025 • Premier League • sân Khach • Khach 1–1 Nha • Nha H' in t and t.index('01/05/2026')<t.index('01/05/2024'))(H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt'])),
+ ('31','Tóm tắt một dòng, không chứa từng trận và thêm TB khi có', lambda: H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt'].startswith('H2H 5 năm: 5 trận • Nha 4T-1H-0B • TB 2,2 bàn') and '01/05/2026' not in H2H.tom_tat(_ds(),'1','2','Nha','Khach')['txt']),
+ ('31','Kèo góc chờ giá dùng cửa/mốc mô hình', lambda: 'theo mốc tham chiếu Xỉu 9,5' in H2H.ghi_buoc(dict(mk='cor',x=dict(line=9.5),s=dict(side=1,odds=None),h2h=_hh()))),
+ ('31','Kèo thẻ và dừng sớm vẫn ghi kết quả H2H', lambda: bool(st(card(h2h=_hh()),'31')) and bool(st(bet(H=[_q(0,0,cor=None)]*10,h2h=_hh()),'31'))),
+ ('31','Thị trường mới sử dụng số đo đã chuẩn hóa', lambda: 'H2H 1/1 (100%)' in H2H.ghi_keo('moi',2.5,0,[dict(_ds()[0],markets={'moi':3})],'1')),
  ('31','CHỈ GHI CHÚ: cờ đối đầu phản bác không hạ tier (A giữ A), ủng hộ không nâng (B giữ B); có bước 31 trong dòng kiểm', lambda: T(bet(side=1,line=-0.5,h2h=_hh()))==T(bet(side=1,line=-0.5)) and T(bet(h2h=_hh()))=='A' and T(bet(ev=0.06,evm=0.03,h2h=_hh()))=='B' and bool(st(bet(h2h=_hh()),'31'))),
- ('31','Không có dữ liệu đối đầu → vẫn ghi bước 31 (chưa có dữ liệu), tier không đổi', lambda: 'chưa có dữ liệu' in str(st(bet(),'31')) and T(bet())=='A'),
+ ('31','Không có dữ liệu đối đầu → vẫn ghi bước 31 (chưa có dữ liệu), tier không đổi', lambda: 'thiếu dữ liệu' in str(st(bet(),'31')) and T(bet())=='A'),
+]
+
+from rules.noi_dung import loi_keo,loi_trong_tai
+from khuon.trinh_bay import chk
+
+def _readback():
+    h='Mục 31: H2H 4/5 (80%) • cùng sân 3/3 (100%)'
+    av=h+'\nH2H 5 năm: 5 trận • Nha 4T-1H-0B\nMục 7: A thiếu dữ liệu – nguồn chưa công bố | B thiếu dữ liệu – nguồn chưa công bố\nMục 23: A nghỉ 6 ngày, kế tiếp J1 sau 7 ngày, BXH #1, (a) không, (b) không, (c) không | B thiếu dữ liệu – nguồn chưa có lịch'
+    ay=h+chk([('7','thiếu dữ liệu',None),('23','thiếu dữ liệu',None),('27','thiếu dữ liệu',None),('31','chỉ ghi chú',None)])
+    return dict(mk='hc',asy=['',1.9,'',av,'C','',ay],bk='A: chưa đủ dữ liệu – chưa có hồ sơ | B: chưa đủ dữ liệu – chưa có hồ sơ')
+
+CASES+=[
+ ('0','Các mục 7, 23, 27 có lý do thiếu dữ liệu và trạng thái đúng',lambda: not loi_keo({200:_readback()})),
+ ('7','Thiếu khối lực lượng bị báo lỗi',lambda: (lambda d: (d['asy'].__setitem__(3,d['asy'][3].replace('Mục 7:','')),any('mục 7' in e for e in loi_keo({200:d})))[1])(_readback())),
+ ('23','Thiếu khối lịch bị báo lỗi',lambda: (lambda d: (d['asy'].__setitem__(3,d['asy'][3].replace('Mục 23:','')),any('mục 23' in e for e in loi_keo({200:d})))[1])(_readback())),
+ ('27','BK mất lý do hoặc để trống bị báo lỗi',lambda: any('mục 27' in e for e in loi_keo({200:dict(_readback(),bk='chưa có')}))),
+ ('31','AV/AY sai khác bị báo lỗi',lambda: (lambda d:(d['asy'].__setitem__(6,d['asy'][6].replace('4/5 (80%)','2/5 (40%)')),any('AV/AY' in e for e in loi_keo({200:d})))[1])(_readback())),
+ ('4','Trọng tài chưa công bố chỉ đạt khi có lý do',lambda: bool(loi_trong_tai(['A – B'],[])) and not loi_trong_tai(['A – B'],[[1,'12:00 • A – B','Chưa công bố','FotMob','','','','','','CHỜ CÔNG BỐ','thiếu dữ liệu – trang trận để trống']])),
 ]
 
 def _raises(f):

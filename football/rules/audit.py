@@ -1,11 +1,13 @@
 """BƯỚC KIỂM BẮT BUỘC sau khi ghi sheet: so từng dòng trên sheet với kết quả bộ máy quy chuẩn chung.
 python3 rules/audit.py results/sheet_engine_<ngày>.json <file json chứa cột AW đọc ngược từ sheet {tab:{row:tier}}>
+Đối số thứ hai cũng nhận bản đọc đủ cấu trúc {tab:{row:{asy,bk,bl}}}; --trong-tai nhận {tab:[dòng BP:BZ]}.
 Có bất kỳ dòng lệch → KHÔNG được báo kèo cho người dùng."""
 import json,sys,re,os
 import shutil as _sh,glob as _gl,sys as _sy; _sy.dont_write_bytecode=True
 [_sh.rmtree(_p,ignore_errors=True) for _p in _gl.glob(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'**','__pycache__'),recursive=True)]   # không dùng mã biên dịch cũ: bộ máy chạy đúng mã nguồn hiện tại
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rules import registry, a1_sync
+from rules.noi_dung import loi_keo,loi_trong_tai
 a1_sync.require(os.environ.get('A1_META'),os.environ.get('A1_NOTES'))
 # A1 ↔ bảng đối chiếu: mọi mục trong A1 phải có trong REG và ngược lại
 A1=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'quy_chuan.md')).read()
@@ -16,7 +18,11 @@ err=[f'A1 có mục {m} nhưng bộ máy không có' for m in sorted(mucA1-mucRE
 for tab,rows in P.items():
     pri={}
     for r,d in rows.items():
-        t=d['t']; s=S.get(tab,{}).get(r)
+        t=d['t']; actual=S.get(tab,{}).get(r)
+        s=actual['asy'][4] if isinstance(actual,dict) else actual
+        if isinstance(actual,dict):
+            for key in ('asy','bk','bl'):
+                if actual.get(key)!=d.get(key): err.append(f"{tab}{r}: Sheet lệch {key} so với bộ máy")
         if s!=t: err.append(f"{tab}{r}: sheet {s} ≠ bộ máy {t}")
         ay=d['asy'][6]
         # mục 1: mẫu chỉ gồm VĐQG + C1/EL (+ACL với giải châu Á)
@@ -34,6 +40,7 @@ for tab,rows in P.items():
         if not ('15' in got and any(m=='15' and dd for m,k,dd in d['steps'])):
             miss=[m for m in need if m not in got]
             if miss: err.append(f"{tab}{r}: thiếu mục {miss}")
+    err.extend(f'{tab}{e}' for e in loi_keo({r:d for r,d in rows.items() if registry.official(d['mk'])}))
     for m,rs in pri.items():
         if len(rs)>2: err.append(f"{m}: {len(rs)} Ưu tiên (> 2)")
 # mục 0(h): khóa quy chuẩn thị trường đang có – thêm kèo mới không được đổi mục bắt buộc của kèo cũ
@@ -51,8 +58,15 @@ for tab,rows in P.items():
     for r,d in rows.items():
         if not registry.official(d['mk']) and (d.get('pri') or d.get('top') or d['t'] not in('—',)): err.append(f"{tab}{r}: kèo chờ tích hợp bị chấm/xếp (mục 0h)")
 # mục 0(h): kiểm hồi quy – thêm kèo mới không được đổi tier của kèo cũ (so với bản chạy trước, nếu có)
-if len(sys.argv)>3:
-    B=json.load(open(sys.argv[3]))
+args=sys.argv[3:]
+if '--trong-tai' in args:
+    idx=args.index('--trong-tai')
+    refs=json.load(open(args[idx+1]))
+    del args[idx:idx+2]
+    for tab,rows in P.items():
+        err.extend(f'{tab} {e}' for e in loi_trong_tai({d['lab'] for d in rows.values()},refs.get(tab,[])))
+if args:
+    B=json.load(open(args[0]))
     for tab,rows in B.items():
         for r,d in rows.items():
             n=P.get(tab,{}).get(r)

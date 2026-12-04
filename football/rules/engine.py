@@ -55,7 +55,7 @@ def check16(b):
         if s['ps']>=0.70 or far: return f"phong độ nghiêng rất mạnh (mẫu {s['ps']*100:.0f}%) mà giá vẫn {s['odds']} (16e)"
     return None
 
-def grade(b):
+def _grade(b):
     """b: dict(league, tab, row, mk, x, s, H, A, names=(tên nhà[], tên khách[]), flags=[cờ lối đá],
        price_src='nhà cái'|'quy đổi'|None, news=[dict(how='down'|'C'|'note', muc, why)],
        card=dict(ref=..., kv_card, elo=(eh,ea), big, pl) cho kèo thẻ)."""
@@ -228,7 +228,7 @@ def grade(b):
     if mk=='hc' and tc.get('het_dong_luc_doi'):
         Lm=x['line'] if s['side']==0 else -x['line']; nm=b['hn'] if s['side']==0 else b['an']
         if nm in tc['het_dong_luc_doi'] and Lm<=-1 and t!='C':
-            t='C'; notes.append(f"Mục 23(c): {nm} hết động lực mà phải chấp {abs(Lm):g} → không theo, tối đa C")
+            t='C'; step('23(c)','chấp từ 1 trái, hết động lực','C'); notes.append(f"Mục 23(c): {nm} hết động lực mà phải chấp {abs(Lm):g} → không theo, tối đa C")
     step('23','xoay tua: '+(', '.join(nm for S_,nm in ((sh,b['hn']),(sa,b['an'])) if S_ and S_['rot']) or 'không'))
     # mục 16 (áp sau cùng): tối đa C
     if b.get('abn') and t!='C': t='C'; notes.insert(0,f"⚠ KÈO BẤT THƯỜNG ({b['abn']})")
@@ -238,15 +238,37 @@ def grade(b):
         elif n['how']=='down' and t!='C': t=DOWN[t]; step(n['muc'],n['why'],t); notes.append(n['why'])
         else:
             notes.append(n['why']); step(n['muc'],'ghi chú (không nâng tier)')
-    # mục 31: lịch sử đối đầu – CHỈ GHI CHÚ (người dùng 04/12): không đổi tier, không đổi Ưu tiên/TOP
-    hh=b.get('h2h')
-    if hh is None: step('31','chưa có dữ liệu đối đầu – chỉ ghi chú')
-    else:
-        from rules import h2h as H2H
-        kq=H2H.ghi_keo(mk,x['line'],s['side'],hh['ds'],hh['th'])
-        step('31',kq.replace('Mục 31: ','')+' – chỉ ghi chú'+(' • cờ: '+'; '.join(hh['co']) if hh.get('co') else ''))
-        notes.append(kq+(' • cờ đối đầu: '+'; '.join(hh['co']) if hh.get('co') else '')+' (tiêu chí phụ, không đổi tier)')
     return dict(t=t,steps=steps,notes=notes)
+
+def grade(b):
+    return ghi_kiem_du_lieu(b,_grade(b))
+
+def ghi_kiem_du_lieu(b,kq):
+    """Các bước phải hiển thị cả khi đường chấm kết thúc sớm."""
+    from rules import h2h
+    steps=kq['steps']
+    notes=kq['notes']
+    got={m for m,_,_ in steps}
+    if '7' not in got:
+        teams=b.get('luc_luong') or ()
+        steps.append(('7','đã ghi lực lượng' if len(teams)==2 and all(x['du'] for x in teams)
+                      else 'thiếu dữ liệu – xem mục 7 ở AV dòng chấp bàn',None))
+    if '23' not in got:
+        steps.append(('23','xem lịch và cờ ở AV dòng chấp bàn',None))
+    sched=b.get('sched') or ()
+    if len(sched)!=2 or any(not x or x.get('rest') is None or not x.get('next') or not x.get('rank') for x in sched):
+        steps[:]=[(m,'thiếu dữ liệu – '+k,d) if m=='23' else (m,k,d) for m,k,d in steps]
+    if '27' not in got:
+        steps.append(('27','xem báo cáo đội hình ở BK',None))
+    if not all(b.get('lineup') or (None,None)):
+        steps[:]=[(m,'thiếu dữ liệu – xem lý do ở BK',d) if m=='27' else (m,k,d) for m,k,d in steps]
+    if b.get('mk') in ('cor','h1','chc') and not (b.get('cs') or {}).get('m'):
+        steps[:]=[(m,'thiếu dữ liệu – '+k,d) if m in ('28','30(c)') else (m,k,d) for m,k,d in steps]
+    h=h2h.ghi_buoc(b)
+    missing=any(t in h for t in ('thiếu dữ liệu','chưa có dữ liệu','chưa có số liệu'))
+    steps.append(('31','thiếu dữ liệu' if missing else 'chỉ ghi chú',None))
+    notes.append(h)
+    return kq
 
 def rank(matches,slot_of):
     """Mục 9: mỗi trận tối đa 2 Ưu tiên (A trước B, rồi EV); TOP 1–2 mỗi khung giờ trong các kèo Ưu tiên có giá;

@@ -44,3 +44,29 @@ def tran_cong_khai(mid,da_xong=True):
     if da_xong and not (d.get('header') or {}).get('status',{}).get('finished'):
         raise RuntimeError(f'FotMob trang công khai chưa có kết quả trận {mid}')
     return d
+
+def luu_trang_web(mid,data,suffix=''):
+    """Cache tách khỏi API để bộ đọc hồ sơ trận dùng cùng dữ liệu gốc."""
+    from tempfile import NamedTemporaryFile
+    path=f'{D}/web_{mid}{suffix}.json'
+    with NamedTemporaryFile(mode='w',dir=D,delete=False) as tmp:
+        json.dump(data,tmp,ensure_ascii=False)
+    os.replace(tmp.name,path)
+    return path
+
+def tran_web_da_xong(mid,da_xong=True):
+    if not da_xong: return tran_cong_khai(mid,False)
+    path=f'{D}/web_{mid}.json'
+    try:
+        with open(path) as f: return json.load(f)
+    except FileNotFoundError:
+        data=tran_cong_khai(mid,True)
+        luu_trang_web(mid,data)
+        return data
+
+def ho_so_tran_web(mid):
+    try:
+        tran_web_da_xong(mid)
+    except RuntimeError:
+        return None
+    return f'{D}/web_{mid}.json'
