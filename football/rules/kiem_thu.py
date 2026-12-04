@@ -1335,11 +1335,14 @@ def _ca11_tai_dung():
 
 
 def _ca12_dem_the():
-    from khuon.nap import diem_the
-    md=lambda *c:{'content':{'matchFacts':{'events':{'events':[{'type':'Card','card':x} for x in c]}}}}
+    from khuon.nap import diem_the, the_su_kien
+    md=lambda *c:{'content':{'matchFacts':{'events':{'events':[{'type':'Card','card':x,'isHome':i%2==0}
+                                                                 for i,x in enumerate(c)]}}}}
+    ev=the_su_kien(md('Yellow','YellowRed','Red'))   # nhà: vàng + đỏ trực tiếp; khách: thẻ vàng thứ hai
     return (diem_the(md('Yellow'))==1 and diem_the(md('Red'))==2 and diem_the(md('Yellow','Red'))==3
             and diem_the(md('Yellow','YellowRed'))==2 and diem_the(md('Yellow','Yellow','Red'))==4
-            and diem_the({},(2,1),(0,1))==5 and diem_the(md('Lạ'),(1,0),(0,0))==1)
+            and diem_the({},(2,1),(0,1))==5 and diem_the(md('Lạ'),(1,0),(0,0))==1
+            and ev==((1,1),(1,0)) and sum(ev[0])+2*sum(ev[1])==diem_the(md('Yellow','YellowRed','Red')))
 
 
 def _ca19_mo_hinh():

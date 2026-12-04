@@ -71,14 +71,32 @@ def _red(md,S):
 
 
 THE_DIEM={'yellow':1,'yellowred':1,'secondyellow':1,'red':2}
-def diem_the(md,yc=None,rc=None):
-    """Mục 12: vàng = 1; đỏ trực tiếp = 2; 1 vàng rồi đỏ trực tiếp = 3; 2 vàng → đỏ = 2.
-    Theo sự kiện thẻ FotMob (thẻ vàng thứ hai 'YellowRed' tính 1, không cộng thêm đỏ). Thiếu sự kiện hoặc gặp loại
-    thẻ lạ → dùng thống kê vàng + 2×đỏ (cách cũ, sai lệch chỉ khi có thẻ vàng thứ hai)."""
+def the_su_kien(md):
+    """Mục 12 theo sự kiện thẻ FotMob: ((vàng nhà, vàng khách), (đỏ trực tiếp nhà, đỏ trực tiếp khách)).
+    Thẻ vàng thứ hai ('YellowRed') tính là 1 vàng, KHÔNG cộng đỏ → vàng + 2×đỏ đúng A1: vàng 1; đỏ trực tiếp 2;
+    1 vàng rồi đỏ trực tiếp 3; 2 vàng → đỏ 2. Thiếu sự kiện / loại thẻ lạ / không rõ đội → None."""
     ev=((((md.get('content') or {}).get('matchFacts') or {}).get('events') or {}).get('events') or [])
-    cards=[str(e.get('card') or '').replace(' ','').lower() for e in ev if e.get('type')=='Card']
-    if cards and all(c in THE_DIEM for c in cards):
-        return sum(THE_DIEM[c] for c in cards)
+    cards=[e for e in ev if e.get('type')=='Card']
+    if not cards:
+        return None
+    y,r=[0,0],[0,0]
+    for e in cards:
+        c=str(e.get('card') or '').replace(' ','').lower()
+        if c not in THE_DIEM or not isinstance(e.get('isHome'),bool):
+            return None
+        i=0 if e['isHome'] else 1
+        if c=='red':
+            r[i]+=1
+        else:
+            y[i]+=1
+    return tuple(y),tuple(r)
+
+
+def diem_the(md,yc=None,rc=None):
+    """Điểm thẻ trận theo mục 12 (the_su_kien); không có sự kiện → thống kê vàng + 2×đỏ."""
+    ev=the_su_kien(md)
+    if ev:
+        return sum(ev[0])+2*sum(ev[1])
     return sum(yc)+2*sum(rc) if yc and rc else None
 
 
@@ -150,6 +168,8 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
     score=tuple(int(x) for x in d['header']['status']['scoreStr'].split(' - '))
     stat,src=thong_ke_mau(d,tour_name)
     cor=stat['cf_ca']; c1=stat['h1']; yc=stat['yellow_cards']; rc=stat['red_cards']; xg=stat['xg']
+    if yc and rc and the_su_kien(d):   # mục 12: cột vàng/đỏ theo sự kiện để vàng + 2×đỏ = thẻ quy đổi
+        yc,rc=the_su_kien(d)
     if c1 is not None and cor and c1>sum(cor):
         c1=None
         src['h1']='góc H1 thiếu – mâu thuẫn với tổng góc FT'
