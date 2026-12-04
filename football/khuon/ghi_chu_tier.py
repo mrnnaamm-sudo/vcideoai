@@ -1,0 +1,56 @@
+"""A1 mục 9(g): ghi chú thay đổi tier/Ưu tiên/TOP dưới phần kèo Ưu tiên (Nam 05/12).
+
+Mỗi lượt phân tích lại/chốt: so tier (AW) và nhãn Ưu tiên/TOP (đầu AY) đang có trên Sheet với kế hoạch.
+Có thay đổi → thêm một ghi chú ô (note, không ghi giá trị để không chặn khối công thức A5) vào ô tiêu đề
+'2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN' của khung hiển thị khi B1 = ngày của lượt.
+Vị trí tiêu đề theo khung chuẩn: dòng 15 + 2 × số kèo trong danh sách ngày + max(số nhãn TOP, 1)."""
+import re
+
+from khuon.giai import GIAI
+from khuon.dinh_danh import HET_KEO
+from khuon.ke_hoach import equal_cell
+
+NHAN = re.compile(r'^((?:Ưu tiên \d|★ TOP \d khung \d{1,2}:\d{2})(?: • )?)+')
+LY_DO = re.compile(r'(hạ theo [^•]+|Mục 9: [^•]+|Mục 8: [^•]+|Mục 0\(l\) • [^•]+)')
+
+
+def nhan(ay):
+    m = NHAN.match(str(ay or ''))
+    return m.group(0).strip(' •') if m else ''
+
+
+def dong_tieu_de(so_keo, so_top):
+    return 15 + 2*so_keo + max(so_top, 1)
+
+
+def _ten(ay):
+    phan = NHAN.sub('', str(ay or '')).split(' • ')
+    return next((x.split(' @', 1)[0] for x in phan if ' @' in x), phan[0])
+
+
+def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt):
+    """cells_*: {ô: giá trị} của tab; dong: các dòng kèo của lượt. Trả [] hoặc [một mục ghi chú]."""
+    cf = GIAI[ma]; col = cf['cot']
+    dong_doi = []
+    for r in sorted(dong):
+        cu_t, moi_t = cells_truoc.get(f"{col['tier']}{r}"), cells_sau.get(f"{col['tier']}{r}")
+        cu_ay, moi_ay = cells_truoc.get(f"{col['ket_luan']}{r}"), cells_sau.get(f"{col['ket_luan']}{r}")
+        if cu_t in ('', None):
+            continue   # dòng mới phân tích lần đầu: không phải thay đổi
+        cu_n, moi_n = nhan(cu_ay), nhan(moi_ay)
+        if equal_cell(cu_t, moi_t) and cu_n == moi_n:
+            continue
+        tran = str(cells_sau.get(f"{col['tran']}{r}") or '').replace(' (Nhà)', '').replace(' (Khách)', '')
+        phan = [f"tier {cu_t} → {moi_t}" if not equal_cell(cu_t, moi_t) else f"giữ tier {moi_t}"]
+        if cu_n != moi_n:
+            phan.append(f"{cu_n or 'không nhãn'} → {moi_n or 'bỏ nhãn'}")
+        ly_do = LY_DO.findall(str(moi_ay or ''))
+        dong_doi.append(f"• {tran}: {_ten(moi_ay)} – {'; '.join(phan)}" + (f" ({'; '.join(x.strip() for x in ly_do[:2])})" if ly_do else ''))
+    if not dong_doi:
+        return []
+    so_keo = sum(1 for r in range(150, HET_KEO+1) if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial))
+    so_top = sum(1 for r in range(150, HET_KEO+1)
+                 if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial)
+                 and '★ TOP' in nhan(cells_sau.get(f"{col['ket_luan']}{r}")))
+    gia_tri = f"Thay đổi tier/Ưu tiên/TOP ngày {ngay_txt} (mục 9g):\n" + '\n'.join(dong_doi)
+    return [dict(tab=cf['tab'], cell=f'A{dong_tieu_de(so_keo, so_top)}', field='note', value=gia_tri[:3000])]

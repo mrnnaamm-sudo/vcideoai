@@ -1439,6 +1439,20 @@ def _ca09_ngoai_pham_vi():
             and not loi_ngoai_pham_vi(before,trong,[],cham=True))
 
 
+def _ca09_ghi_chu_tier():
+    from khuon import ghi_chu_tier as GC
+    tab='La Liga'; n=18
+    truoc={f'AW{r}':'C' for r in range(250,250+n)} | {f'BB{r}':46361 for r in range(250,250+n)}
+    truoc |= {'AW250':'A','AY250':'Ưu tiên 1 • ★ TOP 1 khung 03:00 • Espanyol +0,5 FT @1,89 • mẫu',
+              'AR250':'Deportivo Alavés (Nhà) – Espanyol (Khách)','AW251':'C','AY251':'Xỉu 2,25 bàn FT @1,94 • C'}
+    sau=dict(truoc, AW250='C', AY250='Espanyol +0,5 FT @2,13 • hạ theo mục 8; hạ theo mục 27 • C • không vào')
+    g=GC.ke_hoach(truoc,sau,46361,'LL',{250,251},'05/12/2026')
+    khong=GC.ke_hoach(truoc,truoc,46361,'LL',{250,251},'05/12/2026')
+    return (len(g)==1 and g[0]['cell']=='A52' and g[0]['field']=='note' and 'tier A → C' in g[0]['value']
+            and 'Ưu tiên 1 • ★ TOP 1 khung 03:00 → bỏ nhãn' in g[0]['value'] and 'hạ theo mục 8' in g[0]['value']
+            and 'Xỉu 2,25' not in g[0]['value'] and khong==[] and GC.dong_tieu_de(30,2)==77)
+
+
 def _ca32_tinh_gon():
     from khuon import gon as G
     from rules.noi_dung import GON_loi
@@ -1505,6 +1519,7 @@ CASES+=[
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
+    ('9','Mục 9(g) – đổi tier/Ưu tiên/TOP so với Sheet → ghi chú ô ở tiêu đề khối Ưu tiên của ngày (không ghi giá trị); không đổi → không ghi',_ca09_ghi_chu_tier),
     ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
 ]
 

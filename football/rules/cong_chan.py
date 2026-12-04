@@ -345,11 +345,28 @@ def bao_loi(errors,bien_ban=None):
     raise SystemExit(1)
 
 
+def ghi_chu_tier_ke_hoach(before, plan, ngay, engine):
+    """A1 mục 9(g): ghi chú thay đổi tier/Ưu tiên/TOP so với Sheet (ô tiêu đề khối Ưu tiên của ngày)."""
+    from khuon import ghi_chu_tier as GC
+    truoc,_ = ban_doc(before)
+    updates = _updates(plan)
+    serial = (ngay-dt.date(1899,12,30)).days
+    out = []
+    for ma, cf in GIAI.items():
+        dong = {int(b['row']) for b in engine if b.get('tab')==ma and b.get('row')}
+        if not dong:
+            continue
+        sau = simulate(dict(truoc[cf['tab']]), updates.get(cf['tab'],[]))
+        out += GC.ke_hoach(truoc[cf['tab']], sau, serial, ma, dong, f'{ngay:%d/%m/%Y}')
+    return out
+
+
 def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), bien_ban=None, **options):
     errors = kiem(ngay,engine,payload,before,plan,**options)
     if errors:
         bao_loi(errors,bien_ban)
     cells = ke_hoach_o(plan)
+    ghi_chu = ghi_chu_tier_ke_hoach(before,plan,ngay,engine) if options.get('ket_qua') is None else []
     if path is not None:
         path=Path(path)
         version=f'{a1_sync.version()}-{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}-{uuid4().hex[:12]}'
@@ -373,7 +390,9 @@ def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), bien_ban=None, 
         ghi(filename,data)
     if path is not None:
         requests = requests_ke_hoach(plan)
-        ghi(path,[*cells, {'requests':requests}] if requests else cells)
+        ghi(path,[*cells,*ghi_chu, {'requests':requests}] if requests else [*cells,*ghi_chu])
+        for g in ghi_chu:
+            print(f"Mục 9(g) ghi chú thay đổi tier → '{g['tab']}'!{g['cell']}:\n{g['value']}")
     if bien_ban:
         Path(bien_ban).parent.mkdir(parents=True,exist_ok=True)
         ghi(bien_ban,dict(ket_qua='ĐẠT',loi=[],ngay=str(ngay),keo=len(engine),o=len(cells)))
