@@ -1,5 +1,5 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 04/12/2026 19:44 (giờ VN) • Mã phiên bản quy chuẩn: **01c6c59cb478** • Bộ máy ghim: **01c6c59cb478**
+Lập lúc 04/12/2026 19:58 (giờ VN) • Mã phiên bản quy chuẩn: **01c6c59cb478** • Bộ máy ghim: **01c6c59cb478**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
