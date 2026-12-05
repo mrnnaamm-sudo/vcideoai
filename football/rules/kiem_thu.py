@@ -1453,6 +1453,27 @@ def _ca09_ghi_chu_tier():
             and 'Xỉu 2,25' not in g[0]['value'] and khong==[] and GC.dong_tieu_de(30,2)==77)
 
 
+
+def _ca09g_noi_ghi_chu():
+    """9(g): nối lịch sử ghi chú, ghim theo ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, không trùng khi chạy lại."""
+    from khuon import ghi_chu_tier as GC
+    n=18
+    truoc={f'AW{r}':'C' for r in range(250,250+n)} | {f'BB{r}':46361 for r in range(250,250+n)}
+    truoc |= {'AW250':'A','AY250':'Ưu tiên 1 • ★ TOP 1 khung 03:00 • Espanyol +0,5 FT @1,89 • mẫu',
+              'AR250':'Deportivo Alavés (Nhà) – Espanyol (Khách)'}
+    sau=dict(truoc, AW250='C', AY250='Espanyol +0,5 FT @2,13 • hạ theo mục 8 • C • không vào')
+    cu={'A50':'Thay đổi tier/Ưu tiên/TOP ngày 04/12/2026 (mục 9g):\n• cũ ở A50','A52':'Ghi chú thay đổi tier cũ A52',
+        'A10':'ghi chú khác (không phải 9g)'}
+    g=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',cu)
+    o={e['cell']:e['value'] for e in g}
+    v=o.get('A52','')
+    lai=GC.ke_hoach(sau,sau,46361,'LL',{250},'05/12/2026',{'A52':v})          # sau khi ghi: không đổi gì
+    trung=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',{'A52':v})      # chạy lại kế hoạch: không nối trùng
+    return (set(o)=={'A52','A50'} and o['A50']=='' and v.startswith('Thay đổi tier/Ưu tiên/TOP ngày 05/12/2026')
+            and v.index('05/12/2026') < v.index('cũ A52') < v.index('cũ ở A50') and 'không phải 9g' not in v
+            and lai==[] and trung==[] and GC.ke_hoach(truoc,truoc,46361,'LL',{250},'05/12/2026',None)==[])
+
+
 def _ca32_tinh_gon():
     from khuon import gon as G
     from rules.noi_dung import GON_loi
@@ -1538,6 +1559,7 @@ CASES+=[
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
     ('9','Mục 9(g) – đổi tier/Ưu tiên/TOP so với Sheet → ghi chú ô ở tiêu đề khối Ưu tiên của ngày (không ghi giá trị); không đổi → không ghi',_ca09_ghi_chu_tier),
+    ('9','Mục 9(g) – ghi chú nối lịch sử (phần mới lên đầu), ghim ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, chạy lại không trùng',_ca09g_noi_ghi_chu),
     ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
 ]
 

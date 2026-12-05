@@ -18,6 +18,8 @@ from khuon import hien_thi as H
 from khuon.giai import GIAI
 from khuon.ke_hoach import addr, coord
 
+GHI_CHU_DEN = 600   # cột A: khung hiển thị (6 khối A5) dài tối đa ~2×số kèo/ngày + 30 dòng
+
 
 def doc(tok, giai):
     """Các khối bản đọc chuẩn cho danh sách mã giải."""
@@ -36,6 +38,13 @@ def doc(tok, giai):
                 block['formulas'] = {addr(c0 + j, r0 + k): v
                                      for k, row in enumerate(khung['valueRanges'][0].get('values', []))
                                      for j, v in enumerate(row) if isinstance(v, str) and v.startswith('=')}
+                # mục 9(g): ghi chú đổi tier ở cột A (ghim theo khối, nối lịch sử) – đọc kèm để không ghi đè
+                gc = G.goi(tok, 'GET', '', params={'ranges': f"'{cf['tab']}'!A2:A{GHI_CHU_DEN}",
+                                                   'fields': 'sheets.data(startRow,rowData.values.note)'})
+                block['ghi_chu_cot_a'] = {f'A{d.get("startRow", 0) + 1 + k}': v['note']
+                                          for d in gc['sheets'][0].get('data', [])
+                                          for k, row in enumerate(d.get('rowData', []))
+                                          for v in row.get('values', [])[:1] if v.get('note')}
                 rule = b1['sheets'][0]['data'][0]['rowData'][0]['values'][0].get('dataValidation')
                 if rule:
                     block['dataValidation'] = rule
