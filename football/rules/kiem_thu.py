@@ -391,6 +391,11 @@ CASES += [
  ('14(3)','C14.3: Hai ưu tiên cửa dưới nhận chấp và Xỉu phải ghi tương quan',_gamba_corr),
  ('17','C17.6/C17.7: Bản thiếu nhãn và tiêu đề RR có lỗi xác định theo ô',
     lambda: not changes({'AQ1':'1','AT1':1.9},{'AQ1':1,'AT1':1.9}) and simulate({'AT1':1.9},[{'cell':'AT1','value':''}])['AT1']==''),
+    # Chốt 05/12 12:00: kế hoạch chay.py có mục ghi chú 9(g) {field:'note'} ở cột A → không được tính là ô giá trị.
+ ('17','C17.8: Mục ghi chú 9(g) trong kế hoạch không bị tính là ô giá trị (A66 chốt J1 05/12)',
+    lambda: list(__import__('khuon.ke_hoach',fromlist=['o_gia_tri']).o_gia_tri(
+        [{'cell':"'J1 League'!AT210",'value':1.9},{'tab':'J1 League','cell':'A66','field':'note','value':'Thay đổi tier'}]))
+        ==[('J1 League','AT210',1.9)]),
  ('22','C22.1: Kashiwa thiếu đường xG, mô hình nhận xG làm đổi EV khi giữ odds',_xg_tier),
  ('23','C23.1: Tính đúng nghỉ và xoay tua từ lịch, bỏ cúp quốc nội',_rota_case),
  ('26','C26.3: Ưu tiên lúc chốt thiếu xác minh đội hình hoặc giá bị chặn',_chot_phai_co_du_lieu),
