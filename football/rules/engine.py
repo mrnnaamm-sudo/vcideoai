@@ -335,12 +335,12 @@ def kiem_uu_tien(b):
         return None
     lineup=b.get('lineup') or ()
     if (len(lineup)!=2 or not all(lineup) or b.get('lineup_contra') or
-            any(part[1] for L in lineup for part in L.values())):
+            any(part[1] for L in lineup for part in L.values() if isinstance(part,(tuple,list)))):   # bỏ cờ than_trong (bool) của 27(f)
         return 'mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
     if b['mk'] in ('cor','h1','chc') and (not (b.get('cs') or {}).get('m') or b.get('style_contra')):
         return 'mục 26(e): lối đá thiếu dữ liệu hoặc phản bác'
     if b['mk'] in ('hc','tot') and (not b.get('move') or b['move']['back']):
-        return 'mục 26(e): thiếu cặp giá Pinnacle hoặc giá đi ngược'
+        return 'mục 26(e): thiếu cặp giá nhà cái 2 lần chụp hoặc giá đi ngược'   # C32.1: không ghi tên nguồn lên Sheet
     s=b['s']
     if not s['odds'] or (s['ev'] or 0)<0.05 or (s['evm'] or 0)<=0 or s['psa']<1/s['odds']:
         return 'mục 26(e): mẫu co, mô hình hoặc EV chưa đạt'

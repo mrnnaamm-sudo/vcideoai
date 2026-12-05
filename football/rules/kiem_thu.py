@@ -1509,6 +1509,31 @@ def _ca09g_noi_ghi_chu():
             and lai==[] and trung==[] and GC.ke_hoach(truoc,truoc,46361,'LL',{250},'05/12/2026',None)==[])
 
 
+
+def _ca26e_doi_hinh_co_than_trong():
+    """26(e) lúc chốt: lineup mang cờ than_trong (bool, 27(f)) không được làm lỗi; cờ ⚠ trong cặp chỉ số vẫn chặn Ưu tiên."""
+    from rules.engine import kiem_uu_tien
+    s=dict(odds=1.9,ev=0.08,evm=0.03,psa=0.56,side=0)
+    L=lambda w=False,tt=False:dict(att=(1.0,w),def_=(1.0,False),than_trong=tt)
+    def b(lineup):
+        return dict(chot=True,mk='tot',t='B',lineup=lineup,move=dict(back=False),s=s)
+    ok=kiem_uu_tien(b((L(tt=True),L())))
+    chan=kiem_uu_tien(b((L(w=True,tt=True),L())))
+    from rules.noi_dung import GON_loi
+    gia=kiem_uu_tien(dict(chot=True,mk='hc',t='B',lineup=(L(),L()),move=None,s=s))
+    ay=dict(mk='hc',asy=['','','','','B','Giá lúc 21:40 05/12','Ưu tiên 1 • x • '+str(gia)],bk='',bl='')
+    return gia and 'Pinnacle' not in gia and not any('C32.1' in e for e in GON_loi(ay)) and ok is None and chan=='mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
+
+
+
+def _ca06_gio_lech_nha_cai():
+    """Mục 6: giá Pinnacle ghi giờ đá lệch FotMob 30 phút vẫn khớp đúng trận; khác ngày hoặc đảo sân thì không."""
+    from khuon.dinh_danh import cung_tran as c
+    return (c('Manchester United','Coventry City','2026-12-05T15:00:00.000Z','Manchester United','Coventry City','2026-12-05T15:30:00Z')
+            and not c('A','B','2026-12-05T15:00:00Z','A','B','2026-12-06T15:00:00Z')
+            and not c('A','B','2026-12-05T15:00:00Z','B','A','2026-12-05T15:00:00Z'))
+
+
 def _ca32_tinh_gon():
     from khuon import gon as G
     from rules.noi_dung import GON_loi
@@ -1595,6 +1620,8 @@ CASES+=[
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
     ('9','Mục 9(g) – đổi tier/Ưu tiên/TOP so với Sheet → ghi chú ô ở tiêu đề khối Ưu tiên của ngày (không ghi giá trị); không đổi → không ghi',_ca09_ghi_chu_tier),
     ('9','Mục 9(g) – ghi chú nối lịch sử (phần mới lên đầu), ghim ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, chạy lại không trùng',_ca09g_noi_ghi_chu),
+    ('6','Mục 6 – giá nhà cái ghi giờ đá lệch ≤ 3 giờ vẫn khớp đúng cặp đội (Man Utd – Coventry 15:00 vs 15:30), khác ngày/đảo sân không khớp',_ca06_gio_lech_nha_cai),
+    ('26','Mục 26(e) – đội hình có cờ than_trong (lệch trụ cột 27(f)) không làm lỗi kiểm tra kép; cặp chỉ số có ⚠ vẫn chặn Ưu tiên',_ca26e_doi_hinh_co_than_trong),
     ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
 ]
 
