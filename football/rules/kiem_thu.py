@@ -1137,7 +1137,23 @@ def _ca16_thu_tu():
             return False
     return (ng.chain('price','cor')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
             and ng.chain('pred',league='LL')==(ng.FM,ng.SNAP,ng.SPORTSMOLE)
-            and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB))
+            and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB)
+            and ng.chain('pred',league='J1')==(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE)
+            and ng.chain('table',league='J1')==(ng.FM,ng.ESPN,ng.SPORTSMOLE)
+            and _ca16_sm_j1())
+
+
+def _ca16_sm_j1():
+    # Sports Mole J1: trang lịch dùng tên rút gọn ('Urawa', 'Reysol'...), giờ London.
+    from bs4 import BeautifulSoup
+    from khuon import nguon_web as W
+    html=('<a class="eventBlock" href="/football/j1-league/kashiwa-reysol-vs-avispa-fukuoka_game_264060.html">'
+          '<span class="team-title">Reysol</span><span class="team-title">Avispa Fukuoka</span>'
+          '<span class="date">Dec 6, 2026 · 7am</span></a>')
+    block=BeautifulSoup(html,'html.parser').select_one('.eventBlock')
+    return ('J1' in W.SM_LEAGUES and W.sports_event(block,'Kashiwa Reysol','Avispa Fukuoka','2026-12-06T07:00Z')
+            and not W.sports_event(block,'Kashiwa Reysol','Avispa Fukuoka','2026-12-06T06:00Z')
+            and not W.sports_event(block,'Avispa Fukuoka','Kashiwa Reysol','2026-12-06T07:00Z'))
 
 
 def _ca16_pinnacle():
