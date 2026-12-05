@@ -1579,5 +1579,12 @@ CASES+=[
     ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
 ]
 
+def _ca13_ve_mau34():
+    """Mục 13 – vé tab 'Kèo đã vào': ghi chú K sinh bằng khuon/ve_that.py tái tạo đúng từng ký tự dòng 34 (Nam 05/12) và chấm đúng các mốc."""
+    from khuon import ve_that
+    return not ve_that.tu_kiem()
+
+CASES+=[('13',"Mục 13 – ghi chú kết quả + nguyên nhân vé 'Kèo đã vào' theo mẫu dòng 34 (khuon/ve_that.py)",_ca13_ve_mau34)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
