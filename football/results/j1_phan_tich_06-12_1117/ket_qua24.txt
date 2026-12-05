@@ -1,0 +1,43 @@
+J1 06/12/2026 • Phân tích trước trận • 4 trận, 20 kèo, dòng 230–249.
+Đã đọc toàn văn rules/quy_chuan.md • A1 d9df0e2bd931 • siêu dữ liệu 6/6 tab khớp • main c81db7f (PR 35).
+Cổng ĐẠT 0 lỗi cho lượt chạy và kế hoạch chênh lệch. Kiểm C32.2 đủ 120 ô AU/AV/AX/AY/BK/BL, 0 ô vượt giới hạn.
+Pinnacle Arcadia guest, chụp 11:17:33 VN ngày 05/12 (04:17:33 UTC), matchups và markets/straight HTTP 200. Giá góc FT, góc H1 và chấp góc FT theo tệp Nam gửi. Thiếu giá 0/20. J1 bỏ kèo thẻ theo 29(g).
+12:00, 13:00, 14:00 VN đều KHÔNG VÀO, trống Ưu tiên/TOP. Tier trên bản đọc 11:17 VN và tier mới đều C. Trước bước chặn nguồn, dòng 233, 234, 236 là B và dòng 239, 242 là C+.
+Xác suất hiệu dụng = (1 + EV) / giá. Hòa vốn = 1 / giá.
+
+Dòng | Cửa | Giá | Xác suất | Hòa vốn | EV | Tier cũ → mới | Ưu tiên/TOP
+12:00 VN • Sanfrecce Hiroshima – Vissel Kobe
+230 | Vissel Kobe +0,5 FT | 1,935 | 51,5% | 51,7% | -0,3% | C → C | —
+231 | Tài 3 bàn FT | 2,03 | 49,8% | 49,3% | +1,2% | C → C | —
+232 | Xỉu 9,5 góc FT | 1,88 | 55,3% | 53,2% | +4,0% | C → C | —
+233 | Xỉu 4,5 góc H1 | 1,85 | 57,6% | 54,1% | +6,5% | C → C | —
+234 | Sanfrecce Hiroshima -1,5 góc FT | 1,78 | 59,7% | 56,2% | +6,2% | C → C | —
+13:00 VN • Gamba Osaka – Yokohama F. Marinos
+235 | Yokohama F. Marinos +0,25 FT | 1,862 | 56,1% | 53,7% | +4,4% | C → C | —
+236 | Xỉu 2,75 bàn FT | 2,02 | 54,1% | 49,5% | +9,2% | C → C | —
+237 | Xỉu 9,5 góc FT | 1,84 | 50,6% | 54,3% | -6,9% | C → C | —
+238 | Tài 4,5 góc H1 | 1,88 | 51,8% | 53,2% | -2,5% | C → C | —
+239 | Gamba Osaka -1 góc FT | 1,93 | 57,8% | 51,8% | +11,6% | C → C | —
+14:00 VN • Machida Zelvia – Fagiano Okayama
+240 | Machida Zelvia -0,5 FT | 1,885 | 53,1% | 53,1% | +0,1% | C → C | —
+241 | Xỉu 2,5 bàn FT | 1,847 | 54,4% | 54,1% | +0,6% | C → C | —
+242 | Tài 9,5 góc FT | 2,00 | 51,7% | 50,0% | +3,4% | C → C | —
+243 | Tài 4,5 góc H1 | 1,98 | 51,8% | 50,5% | +2,6% | C → C | —
+244 | Fagiano Okayama +1,5 góc FT | 1,83 | 53,1% | 54,6% | -2,8% | C → C | —
+14:00 VN • Kashiwa Reysol – Avispa Fukuoka
+245 | Kashiwa Reysol -1 FT | 1,893 | 52,5% | 52,8% | -0,7% | C → C | —
+246 | Tài 2,5 bàn FT | 1,926 | 51,1% | 51,9% | -1,6% | C → C | —
+247 | Xỉu 9,5 góc FT | 1,74 | 55,9% | 57,5% | -2,7% | C → C | —
+248 | Xỉu 4,5 góc H1 | 1,76 | 55,1% | 56,8% | -3,0% | C → C | —
+249 | Avispa Fukuoka +2,5 góc FT | 1,83 | 53,0% | 54,6% | -3,0% | C → C | —
+
+Nguồn còn thiếu
+• Mục 27 XI dự kiến thiếu ở cả 4 trận sau chuỗi FotMob → bản tin đã đối chiếu → J.League → Sports Mole. Mục 23 BXH/mục tiêu đủ từ FotMob ở cả 4 trận.
+• Mục 7 thiếu xác nhận đầy đủ ở Hiroshima–Kobe, Machida–Okayama và Kashiwa–Fukuoka sau chuỗi FotMob → bản tin đã đối chiếu → J.League → Transfermarkt. Hồ sơ có Taichi Yamasaki, Daichi Tagami, Haruya Baba vắng vì chấn thương.
+• Gamba–Yokohama đủ hồ sơ mục 7. Eli Adams và Riku Yamane vắng vì chấn thương. Rui Araki, Welton và Jordy Croux còn nghi ngờ.
+• XI chính thức và trọng tài chưa công bố ở cả 4 trận theo các chuỗi quy định. Hồ sơ thẻ trọng tài chờ phân công. FotMob API trả 200 cho chi tiết cả 4 trận.
+
+Kế hoạch chênh lệch 184 ô giá trị, /tmp/cx/j1_06r/ke_hoach_06-12.json. Trình ghi chạy thử đếm đúng 184 ô. Không có ô ở dòng 200–229.
+Bộ máy sinh 2 thao tác 9(g) để chuyển ghi chú lịch sử A26 → A56. Tệp riêng /tmp/cx/j1_06r/ke_hoach_ghi_chu_09g.json giữ đúng thao tác bộ máy, chạy thử cùng kế hoạch đếm 184 ô và 2 thao tác ghi chú.
+Sheet chưa ghi, không commit.
+Git status cuối cùng (porcelain): sạch.
