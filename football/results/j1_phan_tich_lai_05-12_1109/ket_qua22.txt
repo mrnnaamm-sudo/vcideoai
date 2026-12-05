@@ -1,0 +1,46 @@
+J1 05/12/2026 • 4 trận trước giờ đá • dòng 210–229
+Đã đọc toàn văn rules/quy_chuan.md • A1 c461de990455 • ghi chú và metadata trùng 6/6 tab theo hồ sơ A1 đã lưu.
+CỔNG ĐẠT 0 lỗi cho lượt chạy và kế hoạch chênh lệch so với bản đọc 11:06 VN. Dòng 200–209 giữ nguyên.
+Pinnacle Arcadia guest, chụp 11:09:17 VN (04:09:17 UTC), matchups và markets/straight đều HTTP 200. Giá góc FT, góc H1 và chấp góc FT do Nam gửi.
+Ưu tiên/TOP khung 12:00 và 13:00 đều trống. Không đổi tier hoặc nhãn nên bộ máy không sinh ghi chú 9(g). J1 bỏ kèo thẻ theo 29(g).
+Xác suất là xác suất hiệu dụng của bộ máy, tính bằng (1 + EV) / giá. Hòa vốn = 1 / giá.
+
+Dòng | Cửa | Giá | Xác suất | Hòa vốn | EV | Tier cũ → mới | Ưu tiên/TOP
+12:00 VN • Tokyo Verdy 1969 – Kyoto Sanga
+210 | Kyoto Sanga -0,25 FT | 2,04 | 52,0% | 49,0% | +6,1% | C → C | —
+211 | Tài 2,25 bàn FT | 2,02 | 49,7% | 49,5% | +0,4% | C → C | —
+212 | Xỉu 9,5 góc FT | 1,85 | 59,4% | 54,1% | +9,9% | C → C | —
+213 | Xỉu 4,5 góc H1 | 1,83 | 54,2% | 54,6% | -0,7% | C → C | —
+214 | Kyoto Sanga 0 góc FT | 1,94 | 61,9% | 51,5% | +20,2% | C → C | —
+12:00 VN • Urawa Red Diamonds – Nagoya Grampus
+215 | Nagoya Grampus +0,25 FT | 1,847 | 53,1% | 54,1% | -1,9% | C → C | —
+216 | Xỉu 2,75 bàn FT | 2,01 | 51,0% | 49,8% | +2,4% | C → C | —
+217 | Tài 9,5 góc FT | 1,94 | 50,5% | 51,5% | -2,0% | C → C | —
+218 | Xỉu 4,5 góc H1 | 1,78 | 54,1% | 56,2% | -3,7% | C → C | —
+219 | Nagoya Grampus +1,5 góc FT | 1,8 | 56,6% | 55,6% | +1,8% | C → C | —
+13:00 VN • V-Varen Nagasaki – Shimizu S-Pulse
+220 | V-Varen Nagasaki 0 FT | 2,12 | 50,8% | 47,2% | +7,6% | C → C | —
+221 | Tài 2,25 bàn FT | 1,943 | 49,1% | 51,5% | -4,5% | C → C | —
+222 | Tài 9,5 góc FT | 1,9 | 55,4% | 52,6% | +5,2% | C → C | —
+223 | Tài 4,5 góc H1 | 1,9 | 52,6% | 52,6% | -0,0% | C → C | —
+224 | V-Varen Nagasaki 0 góc FT | 1,9 | 49,9% | 52,6% | -5,2% | C → C | —
+13:00 VN • Cerezo Osaka – Mito Hollyhock
+225 | Mito Hollyhock +0,5 FT | 2,0 | 53,8% | 50,0% | +7,5% | C → C | —
+226 | Xỉu 2,75 bàn FT | 1,877 | 51,3% | 53,3% | -3,7% | C → C | —
+227 | Xỉu 8,5 góc FT | 2,06 | 56,7% | 48,5% | +16,8% | C → C | —
+228 | Xỉu 4,5 góc H1 | 1,69 | 64,3% | 59,2% | +8,7% | C → C | —
+229 | Mito Hollyhock +1,5 góc FT | 1,8 | 57,6% | 55,6% | +3,7% | C → C | —
+
+Kèo thiếu giá • 0/20.
+Thiếu nguồn mục 7 ở cả bốn trận • các nhóm tin còn thiếu theo hồ sơ:
+  210 | Tokyo Verdy 1969 (nghi ngờ); Kyoto Sanga (nghi ngờ)
+  215 | Urawa Red Diamonds (chấn thương, nghi ngờ); Nagoya Grampus (chấn thương, nghi ngờ)
+  220 | V-Varen Nagasaki (nghi ngờ); Shimizu S-Pulse (chấn thương, nghi ngờ)
+  225 | Cerezo Osaka (chấn thương, nghi ngờ)
+Mục 4 • Khung 12:00 chưa xác minh được phân công trọng tài. Khung 13:00 có KOBAYASHI Takuya (220–224) và TAKASAKI Koji (225–229); thiếu số trận, vàng, TB giải, đỏ và lỗi.
+Thiếu nguồn mục 31 H2H ở các dòng 227–229.
+Mục 27 • XI chính thức đủ cho cả bốn trận. Hai trận 12:00 từ FotMob công khai, hai trận 13:00 từ J.League. Hồ sơ có đối chiếu XI, cầu thủ vắng ghi nhận được và chuỗi nguồn từng mục.
+C32.2 • 120 ô AU, AV, AX, AY, BK, BL trong phạm vi đạt giới hạn. Kế hoạch 70 ô thay đổi; chạy thử đếm đúng 70 ô.
+Kế hoạch /tmp/cx/j1_05r/ke_hoach_05-12.json
+Hồ sơ nguồn /tmp/cx/j1_05r/run/engine_05-12.json
+Git status cuối • main 44e62ad, sạch. Không ghi Sheet, không commit.
