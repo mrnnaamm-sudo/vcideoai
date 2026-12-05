@@ -40,6 +40,7 @@ A1_META=results/a1_meta.json python3 -B rules/cong_chan.py --ngay <YYYY-MM-DD> -
    **Nghiệm thu hiển thị thật (bắt buộc sau MỌI lần ghi, luồng 03 chạy):** `python3 tools/kiem_hien_thi.py --giai <mã,...> --ngay <dd/mm/yyyy> --ra <biên bản>` (tab tạm ẩn, đặt B1 từng ngày, đọc giá trị đã tính: đủ 6 khối A5, DANH SÁCH đủ số kèo, CĂN CỨ/KẾT LUẬN không trống, phong độ đủ đội, khối trọng tài, không #REF!, định dạng khung như PL). LỖI → không báo hoàn tất, gửi lỗi cho 01.
 2. Chạy `A1_META=results/a1_meta.json python3 -B rules/audit.py results/sheet_engine_<dd-mm>.json <keo_doc_lai.json> --trong-tai <trong_tai.json> --phong-do <phong_do.json> --hien-thi <hien_thi.json>` và `python3 -B rules/kiem_lech_tt.py results/engine_<dd-mm>.json`. Bản mô phỏng của `kiem_du.py --mo-phong` dùng cùng dữ liệu với các khóa `keo`, `phong_do`, `trong_tai`, `hien_thi`. Bản mô phỏng chỉ xác nhận các ô đã áp kế hoạch và bằng chứng có sẵn.
 3. **Chỉ báo kèo khi ĐẠT 0 lỗi**: TOP 1–2 mỗi khung giờ, Ưu tiên mỗi trận, kèo KHÔNG VÀO; nói rõ kèo nào đang chờ giá.
+3a. GIÁ NAM GỬI CHO TRẬN CHƯA ĐÁ (Nam 05/12 11:08, mọi giải, mọi luồng, mọi lịch): TỰ ĐỘNG lưu giá vào khuon/gia/<ngày>/nguoi_dung.json rồi PHÂN TÍCH LẠI NGAY các trận có giá mới (chay.py/chot.py + cổng chặn → luồng 03 ghi → đọc ngược kiểm), không chờ lịch chốt, không chờ nhắc; chỉ bỏ bước phân tích khi Nam ghi rõ "chỉ ghi giá". Lần chạy bị hủy (vd bộ máy lỗi, Codex sửa sai quyền) → Claude sửa xong chạy lại ngay.
 4. Chốt 20 phút trước giờ đá cho mọi trận của khung (mục 6, 27f; người dùng 01/12, xác nhận 04/12): lấy đội hình chính thức (FotMob tự cập nhật) + giá mới → chạy lại Bước 2–3 cho cả khung đó qua `chot.py` để xếp chung TOP. Không chỉnh tier tay.
    **Lệnh gộp (tiết kiệm token):** `A1_META=results/a1_meta.json python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran PL:<đội>,LL:<đội> --so-do <so_do.json> --doc-lai <doc_lai.json> --nguon 'Pinnacle <dd/mm hh:mm> (pinnacle.com)'` → lấy giá, chạy bộ máy, gộp dòng, ra `results/ke_hoach_ghi_chot_<dd-mm>_<hhmm>.json` (chỉ ô thay đổi) → ghi sheet → đọc AW tab đó → audit + kiem_lech_tt → commit.
 
@@ -48,7 +49,7 @@ A1_META=results/a1_meta.json python3 -B rules/cong_chan.py --ngay <YYYY-MM-DD> -
 A1_META=results/a1_meta.json python3 -B khuon/ket_qua.py --ngay <YYYY-MM-DD> --doc-lai <doc_lai.json> [--giai PL]
 ```
 1. Ghi `results/ke_hoach_ghi_ket_qua_<dd-mm>.json` (CL ghi AW:AX, các tab khác ghi AZ:BA). Trận chưa đủ số liệu → 'Chờ số liệu', đặt lịch kiểm lại.
-2. Kèo người dùng đã vào thật (tab 'Kèo đã vào'): ghi J (Kết quả), K (diễn biến), L (giờ cập nhật).
+2. Kèo người dùng đã vào thật (tab 'Kèo đã vào'): ghi J (Kết quả), K (diễn biến), L (giờ cập nhật) theo MẪU DÒNG 34, sinh bằng `khuon/ve_that.py` (Nam 05/12: K = số liệu trận → kết quả vé + số đo + lãi/lỗ ròng • Bộ máy: tier/Ưu tiên/TOP lúc chốt + nguyên nhân, mẫu/hòa vốn/EV/kỳ vọng; vé @giá • điều kiện thắng).
 3. Sau mỗi lượt chấm, gửi bảng **RÀ SOÁT RR SAU TRẬN** theo mục 26(d) cho luồng 03 ghi vào N:V ở tab 'Tổng kết RR tuần'. Đọc vùng để xác định khối trống và truyền `--rr-row <dòng>` khi lập kế hoạch. Tổng kết tuần 7 phần vẫn chạy theo lịch riêng.
 
 ## Bước 5 – Rút bài học (mục 0k)

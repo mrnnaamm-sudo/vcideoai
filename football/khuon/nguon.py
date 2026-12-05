@@ -34,7 +34,7 @@ SOURCES = {
     'score_cards':(FM, ESPN),
 }
 SOURCE_LEAGUES = {
-    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL'},
+    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL','J1'},
     PITCHLAB: {'J1'},
 }
 
@@ -66,11 +66,28 @@ def truoc_gio(kick):
     return utc(kick)>datetime.now(timezone.utc)
 
 
-def chain(field,market=None,*,league=None):
+# Nguồn thêm vào chuỗi của một giải từ một thời điểm (UTC): dấu vết kiểm TRƯỚC mốc này được chấm theo chuỗi
+# đang hiệu lực lúc kiểm, để hồ sơ đã ghi không bị coi là thiếu bước (PR 35: Sports Mole cho J1).
+SOURCE_SINCE = {(SPORTSMOLE,'J1'): '2026-12-05T04:16:00+00:00'}
+
+
+def chain(field,market=None,*,league=None,luc=None):
     if field=='price' and market not in ('hc','tot'):
         return (USER,)
     sources=SOURCES[field]
-    return tuple(name for name in sources if name not in SOURCE_LEAGUES or league in SOURCE_LEAGUES[name]) if league else sources
+    if not league:
+        return sources
+    def co(name):
+        if name in SOURCE_LEAGUES and league not in SOURCE_LEAGUES[name]:
+            return False
+        since=SOURCE_SINCE.get((name,league))
+        if since and luc:
+            try:
+                return utc(luc)>=utc(since)
+            except (TypeError, ValueError, AttributeError):
+                return True
+        return True
+    return tuple(name for name in sources if co(name))
 
 
 def report(tried, *, source=None, pending=False, league=None):
@@ -143,7 +160,7 @@ def validate(market, phase, data):
         return ['mục 0(l) thiếu hồ sơ chuỗi nguồn bắt buộc']
     errors=[]
     for field,v in data.items():
-        allowed=chain(field,market,league=v.get('giai'))
+        allowed=chain(field,market,league=v.get('giai'),luc=v.get('kiem_luc_utc'))
         tried=v.get('da_thu')
         state=v.get('trang_thai')
         selected=v.get('nguon')

@@ -125,7 +125,14 @@ def ho(name):
     return w[-1] if w else str(name)
 
 
-def doi_chieu_xi(r, ngan=False):
+def _ds_xi(ten, toi_da=None):
+    """Danh sách tên gọn; toi_da → chỉ ghi toi_da tên đầu và số người còn lại."""
+    if toi_da is None or len(ten) <= toi_da:
+        return ', '.join(ten) or '–'
+    return ', '.join(ten[:toi_da]) + f' +{len(ten) - toi_da}'
+
+
+def doi_chieu_xi(r, ngan=False, toi_da=None):
     """Mục 27(f) gọn: % khớp XI chính thức với đội hình mô phỏng + trụ cột lệch (thận trọng).
     ngan=True (cột AY): chỉ % khớp + số trụ cột lệch; chi tiết vào/ra ghi ở BK bằng tên gọn."""
     off, mine = r.get('fm_names') or [], r.get('mine') or []
@@ -137,7 +144,7 @@ def doi_chieu_xi(r, ngan=False):
     if ngan:
         return txt + (f" • ⚠ lệch {len(lech)} trụ cột → thận trọng" if lech else '')
     if vao or ra:
-        txt += f", vào {', '.join(vao) or '–'}, ra {', '.join(ra) or '–'}"
+        txt += f", vào {_ds_xi(vao, toi_da)}, ra {_ds_xi(ra, toi_da)}"
     if lech:
         nhom = {}
         for x in lech:

@@ -252,6 +252,8 @@ def o_gia_tri(plan):
             raise ValueError('Phần tử kế hoạch phải là đối tượng')
         if 'requests' in entry and set(entry)=={'requests'}:
             continue
+        if entry.get('field')=='note':
+            continue   # ghi chú ô (mục 9(g)) không phải giá trị ô; trình ghi xử lý riêng
         if 'range' in entry and 'values' in entry and 'cell' not in entry:
             area = entry['range']
             if not isinstance(area,str):

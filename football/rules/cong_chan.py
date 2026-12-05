@@ -276,6 +276,31 @@ def loi_mat_gia(before, plan):
     return errors
 
 
+def loi_ngoai_pham_vi(before, plan, engine, *, cham=False):
+    """C09.5: lượt chốt/phân tích chỉ được đổi tier (AW) và kết luận Ưu tiên/TOP (AY) ở đúng các dòng kèo
+    của lượt (engine); lượt chấm (cham=True) không được đổi AW/AY dòng nào. Chặn việc một lượt ghi đè làm
+    mất Ưu tiên/TOP của trận khác (Nam 05/12)."""
+    cells,_ = ban_doc(before)
+    pham_vi = {(GIAI[b['tab']]['tab'], int(b['row'])) for b in (engine or ()) if b.get('tab') in GIAI and b.get('row')}
+    errors = []
+    for cf in GIAI.values():
+        col = cf['cot']
+        watch = {coord(col['tier']+'1')[0]:'tier', coord(col['ket_luan']+'1')[0]:'kết luận/Ưu tiên/TOP'}
+        for change in _updates(plan).get(cf['tab'],()):
+            c,r = coord(change['cell'])
+            if c not in watch or not 150<=r<=HET_KEO or change['value'] is None:
+                continue
+            old = cells[cf['tab']].get(change['cell'])
+            if old in ('',None) or equal_cell(old,change['value']):
+                continue
+            if cham or (cf['tab'],r) not in pham_vi:
+                tran = cells[cf['tab']].get(f"{col['tran']}{r}",'')
+                luot = 'lượt chấm chỉ ghi kết quả' if cham else 'dòng ngoài phạm vi lượt'
+                errors.append(f"{cf['tab']} {change['cell']} ({tran}): C09.5 {luot} – kế hoạch đổi {watch[c]} đang có "
+                              f"'{str(old)[:40]}' (giữ Ưu tiên/TOP của trận khác)")
+    return errors
+
+
 def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, meta=None, notes=None):
     """Kiểm chính kế hoạch sẽ ghi. A1 gọi toàn bộ ca kiem_thu."""
     errors = []
@@ -287,6 +312,7 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
         payload = {ma: {str(r): d for r,d in rows.items()} for ma,rows in payload.items()}
         sim, cells = _mo_phong(before,plan,ngay,payload)
         errors.extend(loi_mat_gia(before,plan))
+        errors.extend(loi_ngoai_pham_vi(before,plan,engine,cham=ket_qua is not None))
         errors.extend(audit._kiem(payload,sim['keo'],ngay=ngay))
         if ngay>=dt.date(2026,12,4):
             if ket_qua is None and ke_hoach_o(plan):
@@ -319,11 +345,29 @@ def bao_loi(errors,bien_ban=None):
     raise SystemExit(1)
 
 
+def ghi_chu_tier_ke_hoach(before, plan, ngay, engine):
+    """A1 mục 9(g): ghi chú thay đổi tier/Ưu tiên/TOP so với Sheet (ô tiêu đề khối Ưu tiên của ngày)."""
+    from khuon import ghi_chu_tier as GC
+    truoc,_ = ban_doc(before)
+    updates = _updates(plan)
+    serial = (ngay-dt.date(1899,12,30)).days
+    out = []
+    for ma, cf in GIAI.items():
+        dong = {int(b['row']) for b in engine if b.get('tab')==ma and b.get('row')}
+        if not dong:
+            continue
+        sau = simulate(dict(truoc[cf['tab']]), updates.get(cf['tab'],[]))
+        notes = next((b['ghi_chu_cot_a'] for b in before if _range(b)[0]==cf['tab'] and 'ghi_chu_cot_a' in b), None)
+        out += GC.ke_hoach(truoc[cf['tab']], sau, serial, ma, dong, f'{ngay:%d/%m/%Y}', notes)
+    return out
+
+
 def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), bien_ban=None, **options):
     errors = kiem(ngay,engine,payload,before,plan,**options)
     if errors:
         bao_loi(errors,bien_ban)
     cells = ke_hoach_o(plan)
+    ghi_chu = ghi_chu_tier_ke_hoach(before,plan,ngay,engine) if options.get('ket_qua') is None else []
     if path is not None:
         path=Path(path)
         version=f'{a1_sync.version()}-{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}-{uuid4().hex[:12]}'
@@ -347,7 +391,10 @@ def xuat(path, ngay, engine, payload, before, plan, *, ho_so=(), bien_ban=None, 
         ghi(filename,data)
     if path is not None:
         requests = requests_ke_hoach(plan)
-        ghi(path,[*cells, {'requests':requests}] if requests else cells)
+        ghi(path,[*cells,*ghi_chu, {'requests':requests}] if requests else [*cells,*ghi_chu])
+        for g in ghi_chu:
+            print(f"Mục 9(g) ghi chú thay đổi tier → '{g['tab']}'!{g['cell']}:\n{g['value']}" if g['value']
+                  else f"Mục 9(g) chuyển ghi chú cũ khỏi '{g['tab']}'!{g['cell']} (khối dịch dòng) → xóa ở ô cũ")
     if bien_ban:
         Path(bien_ban).parent.mkdir(parents=True,exist_ok=True)
         ghi(bien_ban,dict(ket_qua='ĐẠT',loi=[],ngay=str(ngay),keo=len(engine),o=len(cells)))

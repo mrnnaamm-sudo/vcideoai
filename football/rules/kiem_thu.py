@@ -391,6 +391,11 @@ CASES += [
  ('14(3)','C14.3: Hai ưu tiên cửa dưới nhận chấp và Xỉu phải ghi tương quan',_gamba_corr),
  ('17','C17.6/C17.7: Bản thiếu nhãn và tiêu đề RR có lỗi xác định theo ô',
     lambda: not changes({'AQ1':'1','AT1':1.9},{'AQ1':1,'AT1':1.9}) and simulate({'AT1':1.9},[{'cell':'AT1','value':''}])['AT1']==''),
+    # Chốt 05/12 12:00: kế hoạch chay.py có mục ghi chú 9(g) {field:'note'} ở cột A → không được tính là ô giá trị.
+ ('17','C17.8: Mục ghi chú 9(g) trong kế hoạch không bị tính là ô giá trị (A66 chốt J1 05/12)',
+    lambda: list(__import__('khuon.ke_hoach',fromlist=['o_gia_tri']).o_gia_tri(
+        [{'cell':"'J1 League'!AT210",'value':1.9},{'tab':'J1 League','cell':'A66','field':'note','value':'Thay đổi tier'}]))
+        ==[('J1 League','AT210',1.9)]),
  ('22','C22.1: Kashiwa thiếu đường xG, mô hình nhận xG làm đổi EV khi giữ odds',_xg_tier),
  ('23','C23.1: Tính đúng nghỉ và xoay tua từ lịch, bỏ cúp quốc nội',_rota_case),
  ('26','C26.3: Ưu tiên lúc chốt thiếu xác minh đội hình hoặc giá bị chặn',_chot_phai_co_du_lieu),
@@ -1137,7 +1142,37 @@ def _ca16_thu_tu():
             return False
     return (ng.chain('price','cor')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
             and ng.chain('pred',league='LL')==(ng.FM,ng.SNAP,ng.SPORTSMOLE)
-            and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB))
+            and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB)
+            and ng.chain('pred',league='J1')==(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE)
+            and ng.chain('table',league='J1')==(ng.FM,ng.ESPN,ng.SPORTSMOLE)
+            and _ca16_sm_j1()
+            and not ng.validate('hc','phan_tich',_vet_j1('2026-12-05T04:09:17+00:00',[ng.FM,ng.SNAP,ng.JLEAGUE]))
+            and ng.validate('hc','phan_tich',_vet_j1('2026-12-05T04:30:00+00:00',[ng.FM,ng.SNAP,ng.JLEAGUE]))
+            and not ng.validate('hc','phan_tich',_vet_j1('2026-12-05T04:30:00+00:00',[ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE])))
+
+
+def _vet_j1(luc, pred):
+    # Dấu vết J1: XI dự kiến kiểm trước mốc thêm Sports Mole (04:16Z) chấm theo chuỗi cũ; sau mốc phải đủ Sports Mole.
+    from khuon import nguon as ng
+    out={}
+    for field in ng.REQUIRED['hc']['phan_tich']:
+        tried=list(ng.chain(field,'hc',league='J1',luc=luc))
+        out[field]=dict(trang_thai=ng.OK,nguon=tried[0],kiem_luc_utc=luc,da_thu=tried[:1],giai='J1')
+    out['pred']=dict(trang_thai=ng.MISSING,nguon=None,kiem_luc_utc=luc,da_thu=list(pred),giai='J1')
+    return out
+
+
+def _ca16_sm_j1():
+    # Sports Mole J1: trang lịch dùng tên rút gọn ('Urawa', 'Reysol'...), giờ London.
+    from bs4 import BeautifulSoup
+    from khuon import nguon_web as W
+    html=('<a class="eventBlock" href="/football/j1-league/kashiwa-reysol-vs-avispa-fukuoka_game_264060.html">'
+          '<span class="team-title">Reysol</span><span class="team-title">Avispa Fukuoka</span>'
+          '<span class="date">Dec 6, 2026 · 7am</span></a>')
+    block=BeautifulSoup(html,'html.parser').select_one('.eventBlock')
+    return ('J1' in W.SM_LEAGUES and W.sports_event(block,'Kashiwa Reysol','Avispa Fukuoka','2026-12-06T07:00Z')
+            and not W.sports_event(block,'Kashiwa Reysol','Avispa Fukuoka','2026-12-06T06:00Z')
+            and not W.sports_event(block,'Avispa Fukuoka','Kashiwa Reysol','2026-12-06T07:00Z'))
 
 
 def _ca16_pinnacle():
@@ -1424,6 +1459,56 @@ def _ca06_mat_gia():
     return len(loi)==2 and all('C06.4' in e for e in loi) and not loi_mat_gia(before,giu)
 
 
+def _ca09_ngoai_pham_vi():
+    from rules.cong_chan import loi_ngoai_pham_vi
+    tab="Ngoại hạng Anh"
+    before=[dict(range=f"'{tab}'!AQ305:AY306",values=[[46361,'AFC Bournemouth (Nhà) – Hull City (Khách)','','','','','B',
+                                                       '','Ưu tiên 1 • ★ TOP 1 khung 22:00 • Hull City +1,25 FT'],
+                                                      [46361,'AFC Bournemouth (Nhà) – Hull City (Khách)','','','','','C','','x']])]
+    de=[dict(cell=f"'{tab}'!AW305",value='C'),dict(cell=f"'{tab}'!AY305",value='Hull City +1,25 FT')]
+    trong=[dict(cell=f"'{tab}'!AW305",value='B'),dict(cell=f"'{tab}'!AZ305",value='H1 1–0')]
+    eng=[dict(tab='PL',row=305)]
+    return (len(loi_ngoai_pham_vi(before,de,[dict(tab='PL',row=306)]))==2
+            and not loi_ngoai_pham_vi(before,de,eng)
+            and len(loi_ngoai_pham_vi(before,de,eng,cham=True))==2
+            and not loi_ngoai_pham_vi(before,trong,[],cham=True))
+
+
+def _ca09_ghi_chu_tier():
+    from khuon import ghi_chu_tier as GC
+    tab='La Liga'; n=18
+    truoc={f'AW{r}':'C' for r in range(250,250+n)} | {f'BB{r}':46361 for r in range(250,250+n)}
+    truoc |= {'AW250':'A','AY250':'Ưu tiên 1 • ★ TOP 1 khung 03:00 • Espanyol +0,5 FT @1,89 • mẫu',
+              'AR250':'Deportivo Alavés (Nhà) – Espanyol (Khách)','AW251':'C','AY251':'Xỉu 2,25 bàn FT @1,94 • C'}
+    sau=dict(truoc, AW250='C', AY250='Espanyol +0,5 FT @2,13 • hạ theo mục 8; hạ theo mục 27 • C • không vào')
+    g=GC.ke_hoach(truoc,sau,46361,'LL',{250,251},'05/12/2026')
+    khong=GC.ke_hoach(truoc,truoc,46361,'LL',{250,251},'05/12/2026')
+    return (len(g)==1 and g[0]['cell']=='A52' and g[0]['field']=='note' and 'tier A → C' in g[0]['value']
+            and 'Ưu tiên 1 • ★ TOP 1 khung 03:00 → bỏ nhãn' in g[0]['value'] and 'hạ theo mục 8' in g[0]['value']
+            and 'Xỉu 2,25' not in g[0]['value'] and khong==[] and GC.dong_tieu_de(30,2)==77)
+
+
+
+def _ca09g_noi_ghi_chu():
+    """9(g): nối lịch sử ghi chú, ghim theo ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, không trùng khi chạy lại."""
+    from khuon import ghi_chu_tier as GC
+    n=18
+    truoc={f'AW{r}':'C' for r in range(250,250+n)} | {f'BB{r}':46361 for r in range(250,250+n)}
+    truoc |= {'AW250':'A','AY250':'Ưu tiên 1 • ★ TOP 1 khung 03:00 • Espanyol +0,5 FT @1,89 • mẫu',
+              'AR250':'Deportivo Alavés (Nhà) – Espanyol (Khách)'}
+    sau=dict(truoc, AW250='C', AY250='Espanyol +0,5 FT @2,13 • hạ theo mục 8 • C • không vào')
+    cu={'A50':'Thay đổi tier/Ưu tiên/TOP ngày 04/12/2026 (mục 9g):\n• cũ ở A50','A52':'Ghi chú thay đổi tier cũ A52',
+        'A10':'ghi chú khác (không phải 9g)'}
+    g=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',cu)
+    o={e['cell']:e['value'] for e in g}
+    v=o.get('A52','')
+    lai=GC.ke_hoach(sau,sau,46361,'LL',{250},'05/12/2026',{'A52':v})          # sau khi ghi: không đổi gì
+    trung=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',{'A52':v})      # chạy lại kế hoạch: không nối trùng
+    return (set(o)=={'A52','A50'} and o['A50']=='' and v.startswith('Thay đổi tier/Ưu tiên/TOP ngày 05/12/2026')
+            and v.index('05/12/2026') < v.index('cũ A52') < v.index('cũ ở A50') and 'không phải 9g' not in v
+            and lai==[] and trung==[] and GC.ke_hoach(truoc,truoc,46361,'LL',{250},'05/12/2026',None)==[])
+
+
 def _ca32_tinh_gon():
     from khuon import gon as G
     from rules.noi_dung import GON_loi
@@ -1483,14 +1568,42 @@ def _ca32_xi_gon():
             and ay=='khớp mô phỏng 6/11 (55%) • ⚠ lệch 5 trụ cột → thận trọng' and len(bk)<230
             and 'vào Götze, Baack' in bk and 'ter Horst, Obermair, Ulrich, Vidović, Pieringer dự bị' in bk)
 
+def _ca32_bk_gioi_han():
+    """C32.2 (05/12): ô BK do bộ máy sinh luôn ≤ GIOI_HAN['BK'] kể cả khi XI chính thức lệch nhiều người ở cả hai đội."""
+    from khuon import gon as G, trinh_bay as T
+    from unittest.mock import patch
+    def doi(tag):
+        mine=[f'Cầu Thủ Dài Tên {tag}{i} Nakamura' for i in range(11)]
+        off=[f'Người Vào Rất Dài {tag}{i} Yamamoto' for i in range(9)]+mine[:2]
+        idx={k:{'rel':1.02,'rel_fm':0.97} for k in ('att','def','all')}
+        return {'mine':mine,'fm_names':off,'fm_pred_type':'standard','idx':idx,'shape':{'DEF':4,'MID':4,'FWD':2}}
+    raw=[doi('A'),doi('B')]
+    b={'hn':'Urawa Red Diamonds','an':'Nagoya Grampus','luc_luong':({'so_do':'4-4-2'},{'so_do':'3-4-2-1'})}
+    with patch.object(G,'tru_cot',side_effect=lambda r: r['mine'][:6]):
+        full=T._bk_text(b,raw,0); bk=T.bk_text(b,raw)
+    return (len(full)>G.GIOI_HAN['BK'] and len(bk)<=G.GIOI_HAN['BK'] and bk.startswith('ĐỘI HÌNH (mục 27)')
+            and bk.count('tấn công')==2 and bk.count('khớp mô phỏng 2/11')==2 and '4-4-2' in bk and '3-4-2-1' in bk
+            and 'thận trọng' in bk)
+
 CASES+=[
     ('32','C32.2 – XI chính thức: AY chỉ % khớp + số trụ cột lệch, BK tên gọn (không vượt giới hạn ô khi chốt)',_ca32_xi_gon),
+    ('32','C32.2 – ô BK bộ máy sinh luôn ≤ 600 ký tự: rút gọn dần, giữ sơ đồ, 3 chỉ số, % khớp, cảnh báo trụ cột (05/12)',_ca32_bk_gioi_han),
     ('32','C32.4 – khung hàng 1–5 (cả nhánh ngày cũ) không còn tên nguồn/tiêu đề Nguồn; bộ máy tự làm sạch, giá trị tràn bỏ qua',_ca32_khung_sach),
     ('32','Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách',_ca32_vung_b1),
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
+    ('9','Mục 9(g) – đổi tier/Ưu tiên/TOP so với Sheet → ghi chú ô ở tiêu đề khối Ưu tiên của ngày (không ghi giá trị); không đổi → không ghi',_ca09_ghi_chu_tier),
+    ('9','Mục 9(g) – ghi chú nối lịch sử (phần mới lên đầu), ghim ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, chạy lại không trùng',_ca09g_noi_ghi_chu),
+    ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
 ]
+
+def _ca13_ve_mau34():
+    """Mục 13 – vé tab 'Kèo đã vào': ghi chú K sinh bằng khuon/ve_that.py tái tạo đúng từng ký tự dòng 34 (Nam 05/12) và chấm đúng các mốc."""
+    from khuon import ve_that
+    return not ve_that.tu_kiem()
+
+CASES+=[('13',"Mục 13 – ghi chú kết quả + nguyên nhân vé 'Kèo đã vào' theo mẫu dòng 34 (khuon/ve_that.py)",_ca13_ve_mau34)]
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
