@@ -57,18 +57,18 @@ def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=N
             phan.append(f"{cu_n or 'không nhãn'} → {moi_n or 'bỏ nhãn'}")
         ly_do = LY_DO.findall(str(moi_ay or ''))
         dong_doi.append(f"• {tran}: {_ten(moi_ay)} – {'; '.join(phan)}" + (f" ({'; '.join(x.strip() for x in ly_do[:2])})" if ly_do else ''))
-    cu = {c: v for c, v in (notes_cu or {}).items() if c != 'A1' and la_ghi_chu_9g(v)}
+    cu = {c: v for c, v in (notes_cu or {}).items() if c not in ('A1', 'B1') and la_ghi_chu_9g(v)}
     if not dong_doi and not cu:
         return []
     so_keo = sum(1 for r in range(150, HET_KEO+1) if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial))
     so_top = sum(1 for r in range(150, HET_KEO+1)
                  if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial)
                  and '★ TOP' in nhan(cells_sau.get(f"{col['ket_luan']}{r}")))
-    o = f'A{dong_tieu_de(so_keo, so_top)}'
+    o = 'C1'   # mục 9(g): ô cố định, không phụ thuộc ngày chọn ở B1 (khối hiển thị dịch dòng theo ngày)
     moi = f"Thay đổi tier/Ưu tiên/TOP ngày {ngay_txt} (mục 9g):\n" + '\n'.join(dong_doi) if dong_doi else ''
     # Ghi chú cũ đã chứa đúng phần mới (chạy lại kế hoạch) → không nối trùng.
     phan = [moi] if moi and not any(moi in str(v) for v in cu.values()) else []
-    for c in sorted(cu, key=lambda c: (c != o, int(c[1:]))):   # ô đích trước, rồi các ô cũ theo dòng
+    for c in sorted(cu, key=lambda c: (c != o, int(c[1:]))):  # C1 (lịch sử hiện có) trước, rồi cột A theo dòng
         if not any(cu[c].strip() in x for x in phan):
             phan.append(cu[c].strip())
     gia_tri = '\n\n'.join(phan)

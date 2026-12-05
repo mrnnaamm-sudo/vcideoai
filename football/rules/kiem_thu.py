@@ -1483,31 +1483,30 @@ def _ca09_ghi_chu_tier():
     sau=dict(truoc, AW250='C', AY250='Espanyol +0,5 FT @2,13 • hạ theo mục 8; hạ theo mục 27 • C • không vào')
     g=GC.ke_hoach(truoc,sau,46361,'LL',{250,251},'05/12/2026')
     khong=GC.ke_hoach(truoc,truoc,46361,'LL',{250,251},'05/12/2026')
-    return (len(g)==1 and g[0]['cell']=='A52' and g[0]['field']=='note' and 'tier A → C' in g[0]['value']
+    return (len(g)==1 and g[0]['cell']=='C1' and g[0]['field']=='note' and 'tier A → C' in g[0]['value']
             and 'Ưu tiên 1 • ★ TOP 1 khung 03:00 → bỏ nhãn' in g[0]['value'] and 'hạ theo mục 8' in g[0]['value']
             and 'Xỉu 2,25' not in g[0]['value'] and khong==[] and GC.dong_tieu_de(30,2)==77)
 
 
 
 def _ca09g_noi_ghi_chu():
-    """9(g): nối lịch sử ghi chú, ghim theo ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, không trùng khi chạy lại."""
+    """9(g): ghi chú ghim ô C1 (không phụ thuộc ngày chọn), nối lịch sử (C1 cũ rồi cột A), xóa ghi chú 9(g) cũ ở cột A, chạy lại không trùng."""
     from khuon import ghi_chu_tier as GC
     n=18
     truoc={f'AW{r}':'C' for r in range(250,250+n)} | {f'BB{r}':46361 for r in range(250,250+n)}
     truoc |= {'AW250':'A','AY250':'Ưu tiên 1 • ★ TOP 1 khung 03:00 • Espanyol +0,5 FT @1,89 • mẫu',
               'AR250':'Deportivo Alavés (Nhà) – Espanyol (Khách)'}
     sau=dict(truoc, AW250='C', AY250='Espanyol +0,5 FT @2,13 • hạ theo mục 8 • C • không vào')
-    cu={'A50':'Thay đổi tier/Ưu tiên/TOP ngày 04/12/2026 (mục 9g):\n• cũ ở A50','A52':'Ghi chú thay đổi tier cũ A52',
+    cu={'C1':'Thay đổi tier/Ưu tiên/TOP ngày 04/12/2026 (mục 9g):\n• cũ ở C1','A52':'Ghi chú thay đổi tier cũ A52',
         'A10':'ghi chú khác (không phải 9g)'}
     g=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',cu)
     o={e['cell']:e['value'] for e in g}
-    v=o.get('A52','')
-    lai=GC.ke_hoach(sau,sau,46361,'LL',{250},'05/12/2026',{'A52':v})          # sau khi ghi: không đổi gì
-    trung=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',{'A52':v})      # chạy lại kế hoạch: không nối trùng
-    return (set(o)=={'A52','A50'} and o['A50']=='' and v.startswith('Thay đổi tier/Ưu tiên/TOP ngày 05/12/2026')
-            and v.index('05/12/2026') < v.index('cũ A52') < v.index('cũ ở A50') and 'không phải 9g' not in v
+    v=o.get('C1','')
+    lai=GC.ke_hoach(sau,sau,46361,'LL',{250},'05/12/2026',{'C1':v})          # sau khi ghi: không đổi gì
+    trung=GC.ke_hoach(truoc,sau,46361,'LL',{250},'05/12/2026',{'C1':v})      # chạy lại kế hoạch: không nối trùng
+    return (set(o)=={'C1','A52'} and o['A52']=='' and v.startswith('Thay đổi tier/Ưu tiên/TOP ngày 05/12/2026')
+            and v.index('05/12/2026') < v.index('cũ ở C1') < v.index('cũ A52') and 'không phải 9g' not in v
             and lai==[] and trung==[] and GC.ke_hoach(truoc,truoc,46361,'LL',{250},'05/12/2026',None)==[])
-
 
 
 def _ca26e_doi_hinh_co_than_trong():
@@ -1618,8 +1617,8 @@ CASES+=[
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
     ('6','Mục 6 – tên Pinnacle (Arcadia) khớp FotMob ở 6 giải (Alaves, Deportivo La Coruna, Bayern Munich, Bodø, Białystok…)',_ca06_ten_pinnacle),
     ('6','C06.4 – kế hoạch xóa trống giá/mốc/cửa đang có trên Sheet bị chặn; điền giá hoặc giữ nguyên thì qua',_ca06_mat_gia),
-    ('9','Mục 9(g) – đổi tier/Ưu tiên/TOP so với Sheet → ghi chú ô ở tiêu đề khối Ưu tiên của ngày (không ghi giá trị); không đổi → không ghi',_ca09_ghi_chu_tier),
-    ('9','Mục 9(g) – ghi chú nối lịch sử (phần mới lên đầu), ghim ô tiêu đề khối hiện tại, xóa ghi chú 9(g) ở ô cũ, chạy lại không trùng',_ca09g_noi_ghi_chu),
+    ('9','Mục 9(g) – đổi tier/Ưu tiên/TOP so với Sheet → ghi chú ô C1 (không ghi giá trị); không đổi → không ghi',_ca09_ghi_chu_tier),
+    ('9','Mục 9(g) – ghi chú ghim ô C1 (không phụ thuộc ngày chọn), nối lịch sử (phần mới lên đầu), chuyển + xóa ghi chú 9(g) cũ ở cột A, chạy lại không trùng',_ca09g_noi_ghi_chu),
     ('6','Mục 6 – giá nhà cái ghi giờ đá lệch ≤ 3 giờ vẫn khớp đúng cặp đội (Man Utd – Coventry 15:00 vs 15:30), khác ngày/đảo sân không khớp',_ca06_gio_lech_nha_cai),
     ('26','Mục 26(e) – đội hình có cờ than_trong (lệch trụ cột 27(f)) không làm lỗi kiểm tra kép; cặp chỉ số có ⚠ vẫn chặn Ưu tiên',_ca26e_doi_hinh_co_than_trong),
     ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),

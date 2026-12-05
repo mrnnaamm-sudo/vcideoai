@@ -39,9 +39,9 @@ def doc(tok, giai):
                                      for k, row in enumerate(khung['valueRanges'][0].get('values', []))
                                      for j, v in enumerate(row) if isinstance(v, str) and v.startswith('=')}
                 # mục 9(g): ghi chú đổi tier ở cột A (ghim theo khối, nối lịch sử) – đọc kèm để không ghi đè
-                gc = G.goi(tok, 'GET', '', params={'ranges': f"'{cf['tab']}'!A2:A{GHI_CHU_DEN}",
-                                                   'fields': 'sheets.data(startRow,rowData.values.note)'})
-                block['ghi_chu_cot_a'] = {f'A{d.get("startRow", 0) + 1 + k}': v['note']
+                gc = G.goi(tok, 'GET', '', params={'ranges': [f"'{cf['tab']}'!A2:A{GHI_CHU_DEN}", f"'{cf['tab']}'!C1"],
+                                                   'fields': 'sheets.data(startRow,startColumn,rowData.values.note)'})
+                block['ghi_chu_cot_a'] = {f'{"ABC"[d.get("startColumn", 0)]}{d.get("startRow", 0) + 1 + k}': v['note']
                                           for d in gc['sheets'][0].get('data', [])
                                           for k, row in enumerate(d.get('rowData', []))
                                           for v in row.get('values', [])[:1] if v.get('note')}
