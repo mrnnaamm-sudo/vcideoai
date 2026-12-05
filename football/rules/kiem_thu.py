@@ -1145,7 +1145,21 @@ def _ca16_thu_tu():
             and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB)
             and ng.chain('pred',league='J1')==(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE)
             and ng.chain('table',league='J1')==(ng.FM,ng.ESPN,ng.SPORTSMOLE)
-            and _ca16_sm_j1())
+            and _ca16_sm_j1()
+            and not ng.validate('hc','phan_tich',_vet_j1('2026-12-05T04:09:17+00:00',[ng.FM,ng.SNAP,ng.JLEAGUE]))
+            and ng.validate('hc','phan_tich',_vet_j1('2026-12-05T04:30:00+00:00',[ng.FM,ng.SNAP,ng.JLEAGUE]))
+            and not ng.validate('hc','phan_tich',_vet_j1('2026-12-05T04:30:00+00:00',[ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE])))
+
+
+def _vet_j1(luc, pred):
+    # Dấu vết J1: XI dự kiến kiểm trước mốc thêm Sports Mole (04:16Z) chấm theo chuỗi cũ; sau mốc phải đủ Sports Mole.
+    from khuon import nguon as ng
+    out={}
+    for field in ng.REQUIRED['hc']['phan_tich']:
+        tried=list(ng.chain(field,'hc',league='J1',luc=luc))
+        out[field]=dict(trang_thai=ng.OK,nguon=tried[0],kiem_luc_utc=luc,da_thu=tried[:1],giai='J1')
+    out['pred']=dict(trang_thai=ng.MISSING,nguon=None,kiem_luc_utc=luc,da_thu=list(pred),giai='J1')
+    return out
 
 
 def _ca16_sm_j1():
