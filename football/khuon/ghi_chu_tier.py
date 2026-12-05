@@ -28,8 +28,19 @@ def _ten(ay):
     return next((x.split(' @', 1)[0] for x in phan if ' @' in x), phan[0])
 
 
-def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt):
-    """cells_*: {ô: giá trị} của tab; dong: các dòng kèo của lượt. Trả [] hoặc [một mục ghi chú]."""
+DAU_GHI_CHU = ('Thay đổi tier', 'Ghi chú thay đổi tier')
+GIOI_HAN_GHI_CHU = 8000
+
+
+def la_ghi_chu_9g(text):
+    return str(text or '').lstrip().startswith(DAU_GHI_CHU)
+
+
+def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=None):
+    """cells_*: {ô: giá trị} của tab; dong: các dòng kèo của lượt; notes_cu: {ô cột A: ghi chú} đọc từ Sheet
+    (None = bản đọc cũ không có ghi chú → chỉ ghi phần mới). Ghi chú 9(g) GHIM THEO KHỐI: luôn đặt ở ô tiêu đề
+    '2 KÈO / HƯỚNG ƯU TIÊN' hiện tại của ngày; lịch sử cũ (mọi ghi chú 9(g) ở cột A) được NỐI sau phần mới, ô cũ
+    lệch vị trí được xóa ghi chú. Trả danh sách mục ghi chú (có thể rỗng)."""
     cf = GIAI[ma]; col = cf['cot']
     dong_doi = []
     for r in sorted(dong):
@@ -46,11 +57,22 @@ def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt):
             phan.append(f"{cu_n or 'không nhãn'} → {moi_n or 'bỏ nhãn'}")
         ly_do = LY_DO.findall(str(moi_ay or ''))
         dong_doi.append(f"• {tran}: {_ten(moi_ay)} – {'; '.join(phan)}" + (f" ({'; '.join(x.strip() for x in ly_do[:2])})" if ly_do else ''))
-    if not dong_doi:
+    cu = {c: v for c, v in (notes_cu or {}).items() if c != 'A1' and la_ghi_chu_9g(v)}
+    if not dong_doi and not cu:
         return []
     so_keo = sum(1 for r in range(150, HET_KEO+1) if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial))
     so_top = sum(1 for r in range(150, HET_KEO+1)
                  if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial)
                  and '★ TOP' in nhan(cells_sau.get(f"{col['ket_luan']}{r}")))
-    gia_tri = f"Thay đổi tier/Ưu tiên/TOP ngày {ngay_txt} (mục 9g):\n" + '\n'.join(dong_doi)
-    return [dict(tab=cf['tab'], cell=f'A{dong_tieu_de(so_keo, so_top)}', field='note', value=gia_tri[:3000])]
+    o = f'A{dong_tieu_de(so_keo, so_top)}'
+    moi = f"Thay đổi tier/Ưu tiên/TOP ngày {ngay_txt} (mục 9g):\n" + '\n'.join(dong_doi) if dong_doi else ''
+    # Ghi chú cũ đã chứa đúng phần mới (chạy lại kế hoạch) → không nối trùng.
+    phan = [moi] if moi and not any(moi in str(v) for v in cu.values()) else []
+    for c in sorted(cu, key=lambda c: (c != o, int(c[1:]))):   # ô đích trước, rồi các ô cũ theo dòng
+        if not any(cu[c].strip() in x for x in phan):
+            phan.append(cu[c].strip())
+    gia_tri = '\n\n'.join(phan)
+    if len(gia_tri) > GIOI_HAN_GHI_CHU:
+        gia_tri = gia_tri[:GIOI_HAN_GHI_CHU - 1] + '…'
+    out = [] if gia_tri == str(cu.get(o, '')).strip() else [dict(tab=cf['tab'], cell=o, field='note', value=gia_tri)]
+    return out + [dict(tab=cf['tab'], cell=c, field='note', value='') for c in sorted(cu) if c != o]
