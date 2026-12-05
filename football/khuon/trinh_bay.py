@@ -104,7 +104,17 @@ def av_of(b):
         t+='\n'+truoc_tran(b)
     return t
 def bk_text(b,raw):
-    """Mục 27(d) + 32: cột BK gọn – sơ đồ, chỉ số, độ khớp XI; không liệt kê cả 11 người."""
+    """Mục 27(d) + 32: cột BK gọn – sơ đồ, chỉ số, độ khớp XI; không liệt kê cả 11 người.
+    Mục 32(b): ô BK không vượt GON.GIOI_HAN['BK']; nếu bản đầy đủ quá dài thì rút gọn dần
+    (nhãn chỉ số ngắn → tên vào/ra XI tối đa 3 người/đội → chỉ % khớp + số trụ cột lệch),
+    giữ đủ sơ đồ, ba chỉ số, độ khớp XI, cảnh báo trụ cột và lý do thiếu dữ liệu."""
+    cap=GON.GIOI_HAN['BK']
+    txt=''
+    for muc in range(4):
+        txt=_bk_text(b,raw,muc)
+        if len(txt)<=cap: return txt
+    return txt
+def _bk_text(b,raw,muc=0):
     out=[]
     ll=b.get('luc_luong') or (None,None)
     for r,nm,personnel in zip(raw,(b['hn'],b['an']),ll):
@@ -116,14 +126,15 @@ def bk_text(b,raw):
             x=r['idx'][part]
             v=x.get('rel_fm')
             rel=x['rel'] if v is None else (v if ch else (x['rel']+v)/2)
-            label='YẾU HƠN mẫu' if rel<=0.90 else 'MẠNH HƠN mẫu' if rel>=1.10 else 'tương đương mẫu'
+            label=(('YẾU HƠN mẫu' if rel<=0.90 else 'MẠNH HƠN mẫu' if rel>=1.10 else 'tương đương mẫu') if muc==0
+                   else ('yếu hơn' if rel<=0.90 else 'mạnh hơn' if rel>=1.10 else '≈ mẫu'))
             return f"{lg(round(rel,2))} ({label})"
         so_do=(personnel or {}).get('so_do') or '-'.join(str(r['shape'][g]) for g in ('DEF','MID','FWD'))
         mode='XI chính thức' if ch else ('mô phỏng + XI dự kiến' if r.get('agree') is not None else 'mô phỏng')
         out.append(f"{nm} {so_do} ({mode}): tấn công {idx('att')} • phòng ngự {idx('def')} • tổng {idx('all')}"
                    +(f" • khớp XI dự kiến {r['agree']}/11" if r.get('agree') is not None and not ch else ''))
         if ch:
-            out[-1]+=' • '+doi_chieu_xi(r)
+            out[-1]+=' • '+(GON.doi_chieu_xi(r,True) if muc>=3 else GON.doi_chieu_xi(r,toi_da=3) if muc==2 else doi_chieu_xi(r))
         else:
             db=GON.du_bi(r,personnel)
             if db: out[-1]+=' • trụ cột có thể dự bị: '+', '.join(db[:GON.TRU_COT_TOI_DA])

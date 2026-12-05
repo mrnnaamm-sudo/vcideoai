@@ -1512,8 +1512,26 @@ def _ca32_xi_gon():
             and ay=='khớp mô phỏng 6/11 (55%) • ⚠ lệch 5 trụ cột → thận trọng' and len(bk)<230
             and 'vào Götze, Baack' in bk and 'ter Horst, Obermair, Ulrich, Vidović, Pieringer dự bị' in bk)
 
+def _ca32_bk_gioi_han():
+    """C32.2 (05/12): ô BK do bộ máy sinh luôn ≤ GIOI_HAN['BK'] kể cả khi XI chính thức lệch nhiều người ở cả hai đội."""
+    from khuon import gon as G, trinh_bay as T
+    from unittest.mock import patch
+    def doi(tag):
+        mine=[f'Cầu Thủ Dài Tên {tag}{i} Nakamura' for i in range(11)]
+        off=[f'Người Vào Rất Dài {tag}{i} Yamamoto' for i in range(9)]+mine[:2]
+        idx={k:{'rel':1.02,'rel_fm':0.97} for k in ('att','def','all')}
+        return {'mine':mine,'fm_names':off,'fm_pred_type':'standard','idx':idx,'shape':{'DEF':4,'MID':4,'FWD':2}}
+    raw=[doi('A'),doi('B')]
+    b={'hn':'Urawa Red Diamonds','an':'Nagoya Grampus','luc_luong':({'so_do':'4-4-2'},{'so_do':'3-4-2-1'})}
+    with patch.object(G,'tru_cot',side_effect=lambda r: r['mine'][:6]):
+        full=T._bk_text(b,raw,0); bk=T.bk_text(b,raw)
+    return (len(full)>G.GIOI_HAN['BK'] and len(bk)<=G.GIOI_HAN['BK'] and bk.startswith('ĐỘI HÌNH (mục 27)')
+            and bk.count('tấn công')==2 and bk.count('khớp mô phỏng 2/11')==2 and '4-4-2' in bk and '3-4-2-1' in bk
+            and 'thận trọng' in bk)
+
 CASES+=[
     ('32','C32.2 – XI chính thức: AY chỉ % khớp + số trụ cột lệch, BK tên gọn (không vượt giới hạn ô khi chốt)',_ca32_xi_gon),
+    ('32','C32.2 – ô BK bộ máy sinh luôn ≤ 600 ký tự: rút gọn dần, giữ sơ đồ, 3 chỉ số, % khớp, cảnh báo trụ cột (05/12)',_ca32_bk_gioi_han),
     ('32','C32.4 – khung hàng 1–5 (cả nhánh ngày cũ) không còn tên nguồn/tiêu đề Nguồn; bộ máy tự làm sạch, giá trị tràn bỏ qua',_ca32_khung_sach),
     ('32','Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách',_ca32_vung_b1),
     ('32','Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột',_ca32_tinh_gon),
