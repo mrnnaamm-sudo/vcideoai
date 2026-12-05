@@ -1,0 +1,26 @@
+CHỐT J1 • 05/12/2026 • 11:00 VN (04:00 UTC) • JEF United Ichihara-Chiba – Kashima Antlers • dòng 205–209
+CỔNG ĐẠT 0 lỗi (25 kèo trong hồ sơ ngày, 5 kèo cập nhật). A1 c461de990455 khớp toàn văn và metadata 6/6 tab; 209 ca kiểm đạt. Pinnacle Arcadia guest chụp 10:41:47 VN (03:41:47 UTC), đúng trận 1641284251; góc dùng giá người dùng.
+
+Dòng | Cửa cũ → chốt nếu đổi | Giá cũ → chốt | P gộp | Hòa vốn | EV | Tier cũ → mới | Ưu tiên/TOP
+205 | JEF United Ichihara-Chiba +0,75 → +0,5 FT | 2,02 → 2,02 | 56,26% | 49,50% | +13,65% | C → C | —/—
+206 | Xỉu 2,5 bàn FT | 2,05 → 1,98 | 51,94% | 50,51% | +2,84% | C → C | —/—
+207 | Tài 8,5 góc FT | 1,67 → 1,67 | 61,94% | 59,88% | +3,44% | C → C | —/—
+208 | Tài 4,5 góc H1 | 2,03 → 2,03 | 50,14% | 49,26% | +1,78% | C → C | —/—
+209 | Kashima Antlers −1,5 góc FT | 1,80 → 1,80 | 54,88% | 55,56% | −1,21% | C → C | —/—
+Khung 11:00 không có A/B, Ưu tiên hay TOP. Dòng 205 đạt A trước cổng nguồn, giới hạn C theo mục 0(l)/7. Mốc Pinnacle dòng 205 giảm ¼ bàn cho cửa Chiba. Kèo chờ giá: 0/5.
+
+XI CHÍNH THỨC • FotMob standard, trận 5803687. So với XI mô phỏng lưu ở lần trước:
+JEF United Ichihara-Chiba (4-4-2) • José Suárez, Takayuki Mae, Daisuke Suzuki, Boniface Nduka, Masaru Hidaka, Makoto Himeno, Eduardo, Takuya Yasui, Takumi Tsukui, Erison, Ken Yamura.
+Khớp 11/11 (100%), không đổi người, sơ đồ mô phỏng 3-5-2 → 4-4-2. Chỉ số tấn công/phòng ngự/tổng so mẫu 1,10/0,93/1,04. Không có cờ lệch trụ cột.
+Kashima Antlers (4-4-2) • Tomoki Hayakawa, Keisuke Tsukui, Naomichi Ueda, Kaito Chida, Ryoya Ogawa, Yuta Matsumura, Kento Misao, Matheus Bueno, José Élber, Yuma Suzuki, Léo Ceará.
+Khớp 10/11 (91%), Kaito Chida vào, Ikuma Sekigawa ra XI và ngồi dự bị. Chỉ số tấn công/phòng ngự/tổng 1,20/1,01/1,11. Mục 27(f) cờ ⚠ lệch trụ cột Sekigawa, ngưỡng phản bác Kashima 0,95. Bộ máy không ghi nhận kèo bị phản bác vì đội hình.
+
+Trọng tài Futoshi Nakamura (J.League). PitchLabStats J1 mùa 2026/27 đến 29/11: 11 trận, 3,09 vàng/trận so với TB giải 2,80, 0,00 đỏ/trận. Thiếu số lỗi/trận (mục 4).
+Mục 7 • Chiba vắng Matheus Índio (đứt gân bánh chè trái), Hinata Kida (gãy xương mác phải), Yuta Ueda (chấn thương sụn chêm và đã được trả về Kyoto). Kashima vắng Koki Anzai (ACL), Kim Tae-hyeon (gãy xương chày), Yuta Higuchi (gãy xương mác phải). Ryuta Koike ngoài danh sách, tình trạng chấn thương chưa xác nhận. J.League không ghi án treo giò cho hai đội.
+Nguồn còn thiếu • Mục 7 thiếu xác nhận đầy đủ nhóm nghi ngờ của Chiba (FotMob → bản tin đối chiếu → J.League → Transfermarkt JAP1). Mục 16(c1)(d) thiếu giá đối chứng hoặc cặp giá trước/sau cho 207–209.
+
+Kế hoạch 23 ô thay đổi: 15 ô ở dòng 205–209 và 8 ô khối trọng tài dòng 2531. ghi_sheet_sa.py chạy thử đếm 23 ô giá trị, 0 batchUpdate, 0 ghi chú. Đã chạy chot.py trên bản sao cục bộ để giữ kho sạch, dùng --khong-gia sau khi nạp snapshot Arcadia mới và lấy snapshot phân tích lần trước làm mốc so sánh.
+
+Nguồn XI/trọng tài: https://www.fotmob.com/match/5803687 | https://www.jleague.jp/en/match/j1/2026/120502/lineup/ | https://pitchlabstats.com/referee/futoshi-nakamura
+Nguồn lực lượng: https://www.jleague.jp/news/article/35529/ | https://injuriesandsuspensions.com/de/reports/j1-league-injury-report-2026-12-05 | https://jefunited.co.jp/news/detail/5736 | https://jefunited.co.jp/news/detail/5538 | https://jefunited.co.jp/news/detail/5822 | https://www.antlers.co.jp/blogs/news/261029hb37vq | https://www.antlers.co.jp/ja-world/blogs/news/26111216vj03
+Nguồn giá: https://guest.api.arcadia.pinnacle.com/0.1/leagues/2157/markets/straight
