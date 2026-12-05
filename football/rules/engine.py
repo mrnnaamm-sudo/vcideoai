@@ -335,7 +335,7 @@ def kiem_uu_tien(b):
         return None
     lineup=b.get('lineup') or ()
     if (len(lineup)!=2 or not all(lineup) or b.get('lineup_contra') or
-            any(part[1] for L in lineup for part in L.values())):
+            any(part[1] for L in lineup for part in L.values() if isinstance(part,(tuple,list)))):   # bỏ cờ than_trong (bool) của 27(f)
         return 'mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
     if b['mk'] in ('cor','h1','chc') and (not (b.get('cs') or {}).get('m') or b.get('style_contra')):
         return 'mục 26(e): lối đá thiếu dữ liệu hoặc phản bác'
