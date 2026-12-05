@@ -475,7 +475,7 @@ def _fixture_cong():
             conclusion+=' • chờ số liệu góc H1'
         d['nguon_muc']={k:NG.report(NG.chain(k,mk)) for k in NG.REQUIRED[mk]['phan_tich']}
         conclusion+=' • '+NG.reason(mk,'phan_tich',d['nguon_muc'])
-        d['asy'][6]=conclusion+chk(d['steps'])
+        d['asy'][6]=conclusion+' • C • không vào'+chk(d['steps'])
         d.update(mid='J1-fixture',mk=mk,lab=match,ser=ser,odl=[ser,'12:00',f'12:00 • {match}',mk]+['']*5)
         d['bl']='thiếu dữ liệu – FotMob chưa có thống kê lối đá' if mk in ('h1','cor','chc') else ''
         d['bk']=d['bk'] if mk=='hc' else ''
@@ -1474,6 +1474,33 @@ def _ca09_ngoai_pham_vi():
             and not loi_ngoai_pham_vi(before,trong,[],cham=True))
 
 
+def _ca09_ay_khop_tier():
+    """C09.7 (05/12, Rayo–Levante AY260): trận không có A/B, kèo chấp bàn tier C nhưng trận có C+ ở kèo khác →
+    AY ghi 'C+ ½R ở kèo khác: <tên kèo>' (không còn 'C+ ½R mô phỏng' đọc nhầm thành tier dòng); cổng chặn AY lệch tier."""
+    from unittest.mock import patch
+    from khuon import trinh_bay as T
+    from rules.cong_chan import loi_tier_ay
+    def keo(mk,t,row):
+        s=dict(odds=1.9,ps=0.55,psa=0.54,pf=0.5,pm=0.55,ev=0.01,evm=0.02,side=0)
+        x=dict(line=0.5,sides=[dict(odds=1.9),dict(odds=1.9)])
+        return dict(mk=mk,t=t,tab='LL',row=row,s=s,x=x,notes=[],steps=[('8','tier '+t,''),('30(c)','không áp','')],elo=(1700,1650),
+                    lab='Rayo Vallecano (Nhà) – Levante (Khách)',time='22:15',H=[],A=[],kv=dict(ch=5.0,ca_=4.0),cs=dict(txt='x'),
+                    hn='Rayo Vallecano',an='Levante')
+    bs=[keo('hc','C',260),keo('chc','C+',212)]
+    with patch.object(T,'base_of',lambda b:('cửa','cửa @1,90 • mẫu 55%')), patch.object(T,'au_of',lambda b:''), \
+         patch.object(T,'av_of',lambda b:''), patch.object(T.GON,'ax',lambda b:''):
+        pay=T.payload({'m1':bs},46361,'nguồn')['LL']
+    ay_hc,ay_chc=pay[260]['asy'][6],pay[212]['asy'][6]
+    tab="La Liga"
+    before=[dict(range=f"'{tab}'!AQ260:AY260",values=[[46361,'Rayo Vallecano (Nhà) – Levante (Khách)','','','','','C','','']])]
+    cu=[dict(cell=f"'{tab}'!AY260",value='KHÔNG VÀO Ưu tiên/TOP (trận không có A/B) • C+ ½R mô phỏng • x • C • không vào')]
+    moi=[dict(cell=f"'{tab}'!AY260",value=ay_hc)]
+    sai_tier=[dict(cell=f"'{tab}'!AW260",value='C+'),dict(cell=f"'{tab}'!AY260",value=ay_hc)]
+    return ('C+ ½R ở kèo khác: Chấp góc FT' in ay_hc and 'C+ ½R mô phỏng' not in ay_hc and 'C • không vào' in ay_hc
+            and 'C+ • ½R' in ay_chc and 'ở kèo khác' not in ay_chc
+            and len(loi_tier_ay(before,cu))==1 and not loi_tier_ay(before,moi) and len(loi_tier_ay(before,sai_tier))==1)
+
+
 def _ca09_ghi_chu_tier():
     from khuon import ghi_chu_tier as GC
     tab='La Liga'; n=18
@@ -1622,6 +1649,7 @@ CASES+=[
     ('6','Mục 6 – giá nhà cái ghi giờ đá lệch ≤ 3 giờ vẫn khớp đúng cặp đội (Man Utd – Coventry 15:00 vs 15:30), khác ngày/đảo sân không khớp',_ca06_gio_lech_nha_cai),
     ('26','Mục 26(e) – đội hình có cờ than_trong (lệch trụ cột 27(f)) không làm lỗi kiểm tra kép; cặp chỉ số có ⚠ vẫn chặn Ưu tiên',_ca26e_doi_hinh_co_than_trong),
     ('9','C09.5 – lượt chốt/phân tích không đổi tier/Ưu tiên/TOP dòng ngoài trận của lượt; lượt chấm không đổi AW/AY',_ca09_ngoai_pham_vi),
+    ('9','C09.7 – AY khớp tier AW của chính dòng: trận có C+ ở kèo khác ghi "C+ ½R ở kèo khác: <kèo>"; cụm "C+ ½R mô phỏng" bị chặn (05/12)',_ca09_ay_khop_tier),
 ]
 
 def _ca13_ve_mau34():

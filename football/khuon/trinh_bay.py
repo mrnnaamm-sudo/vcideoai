@@ -149,7 +149,7 @@ def doi_chieu_xi(r, ngan=False):
 def payload(MATCH,ser,src_txt):
     PAY={}
     for mid,bs in MATCH.items():
-        hasB=any(o['t'] in('A','B') and o['mk']!='card' and not o.get('abn') for o in bs); hasCp=any(o['t']=='C+' and o['mk']!='card' for o in bs)
+        hasB=any(o['t'] in('A','B') and o['mk']!='card' and not o.get('abn') for o in bs)
         for b in bs:
             s=b['s']; c,base=base_of(b); t=b['t']; notes=list(b['notes']); pre=[]
             if not s['odds']:
@@ -158,7 +158,9 @@ def payload(MATCH,ser,src_txt):
                     pre.append('đủ B chờ giá')
             if b.get('nodata') is not None: pre.append(notes.pop(0))
             if b.get('abn'): pre.append(next((n for n in notes if n.startswith('⚠')),'⚠ KÈO BẤT THƯỜNG')); notes=[n for n in notes if not n.startswith('⚠')]
-            if b['mk']=='hc' and not hasB: pre.append('KHÔNG VÀO Ưu tiên/TOP (trận không có A/B)'+(' • C+ ½R mô phỏng' if hasCp else ''))
+            if b['mk']=='hc' and not hasB:   # mục 9 'KHÔNG VÀO'; C+ ở kèo KHÁC ghi rõ tên kèo để không đọc nhầm thành tier dòng này (C09.7)
+                khac=[NM[o['mk']] for o in bs if o is not b and o['t']=='C+' and o['mk']!='card']
+                pre.append('KHÔNG VÀO Ưu tiên/TOP (trận không có A/B)'+(' • C+ ½R ở kèo khác: '+', '.join(dict.fromkeys(khac)) if khac else ''))
             if b['mk']=='card':
                 if b.get('card_pri'): pre.append('Thẻ ưu tiên (mục 29, RR riêng)')
                 core=f"{base} • kèo thẻ RR riêng (mục 29) • tier {t}"+('' if t in('A','B') else (' • ½R' if t=='C+' else ' • không vào'))

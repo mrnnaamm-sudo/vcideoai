@@ -276,6 +276,34 @@ def loi_mat_gia(before, plan):
     return errors
 
 
+def loi_tier_ay(before, plan):
+    """C09.7: câu chữ tier trong kết luận AY phải khớp tier AW của CHÍNH dòng đó (chỉ kiểm ô AY kế hoạch ghi):
+    tier C ghi 'C • không vào' (tier khác không có cụm này); C+ ghi 'C+ • ½R'; tier khác C+ không được có 'C+ • ½R'; cụm cũ 'C+ ½R mô phỏng'
+    (đọc nhầm thành tier dòng) bị chặn – C+ ở kèo khác của trận ghi 'C+ ½R ở kèo khác: <tên kèo>'."""
+    cells,_ = ban_doc(before)
+    errors = []
+    for cf in GIAI.values():
+        col = cf['cot']
+        moi = {c['cell']:c['value'] for c in _updates(plan).get(cf['tab'],())}
+        c_ay = coord(col['ket_luan']+'1')[0]
+        for cell,ay in moi.items():
+            c,r = coord(cell)
+            if c!=c_ay or not 150<=r<=HET_KEO or ay in ('',None):
+                continue
+            o_t = f"{col['tier']}{r}"
+            t = str(moi.get(o_t) if moi.get(o_t) is not None else cells[cf['tab']].get(o_t,'')).strip()
+            ay = str(ay)
+            sai = ('C+ ½R mô phỏng' in ay and 'cụm cũ "C+ ½R mô phỏng" đọc nhầm thành tier dòng') or \
+                  (t!='C+' and 'C+ • ½R' in ay and 'có "C+ • ½R"') or \
+                  (t=='C' and 'C • không vào' not in ay and 'thiếu "C • không vào"') or \
+                  (t!='C' and 'C • không vào' in ay and 'có "C • không vào"') or \
+                  (t=='C+' and 'C+ • ½R' not in ay and 'thiếu "C+ • ½R"')
+            if sai:
+                tran = cells[cf['tab']].get(f"{col['tran']}{r}",'')
+                errors.append(f"{cf['tab']} {cell} ({tran}): C09.7 kết luận lệch tier {t or '(trống)'} – {sai}")
+    return errors
+
+
 def loi_ngoai_pham_vi(before, plan, engine, *, cham=False):
     """C09.5: lượt chốt/phân tích chỉ được đổi tier (AW) và kết luận Ưu tiên/TOP (AY) ở đúng các dòng kèo
     của lượt (engine); lượt chấm (cham=True) không được đổi AW/AY dòng nào. Chặn việc một lượt ghi đè làm
@@ -313,6 +341,7 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
         sim, cells = _mo_phong(before,plan,ngay,payload)
         errors.extend(loi_mat_gia(before,plan))
         errors.extend(loi_ngoai_pham_vi(before,plan,engine,cham=ket_qua is not None))
+        errors.extend(loi_tier_ay(before,plan))
         errors.extend(audit._kiem(payload,sim['keo'],ngay=ngay))
         if ngay>=dt.date(2026,12,4):
             if ket_qua is None and ke_hoach_o(plan):
