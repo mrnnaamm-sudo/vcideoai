@@ -57,8 +57,14 @@ def utc(stamp):
 
 
 def cung_tran(home,away,kick,other_home,other_away,other_kick):
-    return ((doi_key(home),doi_key(away))==(doi_key(other_home),doi_key(other_away))
-            and utc(kick)==utc(other_kick))
+    # Cùng cặp đội, giờ đá lệch ≤ 3 giờ (nhà cái đôi khi ghi giờ khác FotMob 30–60 phút; một cặp đội không đá hai trận trong 3 giờ)
+    if (doi_key(home),doi_key(away))!=(doi_key(other_home),doi_key(other_away)):
+        return False
+    a,b=utc(kick),utc(other_kick)
+    try:
+        return abs((a-b).total_seconds())<=3*3600
+    except TypeError:
+        return a==b
 
 
 def khoa_keo(ngay,match_id,market,home_id,away_id):
