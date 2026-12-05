@@ -1519,7 +1519,10 @@ def _ca26e_doi_hinh_co_than_trong():
         return dict(chot=True,mk='tot',t='B',lineup=lineup,move=dict(back=False),s=s)
     ok=kiem_uu_tien(b((L(tt=True),L())))
     chan=kiem_uu_tien(b((L(w=True,tt=True),L())))
-    return ok is None and chan=='mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
+    from rules.noi_dung import GON_loi
+    gia=kiem_uu_tien(dict(chot=True,mk='hc',t='B',lineup=(L(),L()),move=None,s=s))
+    ay=dict(mk='hc',asy=['','','','','B','Giá lúc 21:40 05/12','Ưu tiên 1 • x • '+str(gia)],bk='',bl='')
+    return gia and 'Pinnacle' not in gia and not any('C32.1' in e for e in GON_loi(ay)) and ok is None and chan=='mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
 
 
 def _ca32_tinh_gon():
