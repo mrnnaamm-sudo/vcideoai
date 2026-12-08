@@ -904,6 +904,7 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
         LH,rh=doi_hinh(fh,th,nxt,extra=xi_extra(0),rotation=0.2 if sched[0]['rot'] else 0.0,personnel=ll[0]['players'])
         LA,ra=doi_hinh(fa,ta,nxt,extra=xi_extra(1),rotation=0.2 if sched[1]['rot'] else 0.0,personnel=ll[1]['players'])
         h2h=doi_dau(md,kick,th,ta,giai=cf['mau'])
+        h2h_fm_tra_loi=(md.get('_fotmob') or {}).get('source')!=NG.ESPN and 'h2h' in (md.get('content') or {})
         h2h_traces={}
         for mk in cf['tt']:
             stat={'cor':'cor','chc':'cor','h1':'cor_h1','card':'cards'}.get(mk)
@@ -914,8 +915,11 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
                 if stat:
                     return h2h if has(h2h) else None
                 return supplement if has(supplement) else None
+            # Mục 31(a) (08/12): trang trận FotMob có phần H2H nhưng không có trận đủ điều kiện trong 5 năm
+            # (không gặp nhau, chỉ giao hữu hoặc trận cũ) là nguồn đã trả lời → đủ nguồn, không áp 0(l).
+            fm_khong_gap=(h2h_fm_tra_loi and not any(not q.get('cu') for q in h2h))
             supplement,h2h_traces[mk]=NG.resolve('h2h',{
-                NG.FM:lambda:clean if has(clean) else None,NG.ESPN:espn_h2h})
+                NG.FM:lambda:clean if has(clean) else ([] if fm_khong_gap else None),NG.ESPN:espn_h2h})
             if supplement is not None and h2h_traces[mk]['nguon']==NG.ESPN:
                 h2h=H2H.loc(h2h+[q for q in supplement if not any(utc(q['kick'])==utc(t['kick']) for t in h2h)],kick)
         starts=md['_fotmob']

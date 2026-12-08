@@ -34,7 +34,7 @@ def ax(b):
     s = b['s']
     if not s.get('odds'):
         return 'Chờ giá'
-    if b['mk'] in ('hc', 'tot'):
+    if b['mk'] in ('hc', 'tot') and str(b.get('price_src') or '').startswith('Pinnacle'):
         gio = gio_vn(b.get('price_src'))
         return f'Giá lúc {gio}' if gio else 'Giá sát giờ (thiếu giờ chụp)'
     return 'Giá người dùng gửi'

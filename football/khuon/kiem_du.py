@@ -81,17 +81,15 @@ def kiem(payload, sim, giai, *, engine=None):
             ft=tuple(ft_form[f'{team} • {d["lab"]}'] for team in teams)
             if b.get('n_ft') is not None and tuple(b['n_ft'])!=ft:
                 errors.append(f'{prefix} dòng {r}: mục 15 số mẫu FT sau bù lệch khối phong độ')
-            if min(ft)<8 and (b.get('line') is not None or b.get('odds') or d['t']!='C'
-                             or any(d.get('odl',[])[4:]) or any(d['asy'][:2])):
-                errors.append(f'{prefix} dòng {r}: mục 15 dưới 8 mẫu FT, cả trận phải C và chờ dữ liệu')
+            if min(ft)<8 and (d['t']!='C' or 'KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH' not in str(d['asy'][6])):
+                errors.append(f'{prefix} dòng {r}: mục 15 dưới 8 mẫu FT, cả trận phải C (vẫn ghi giá người dùng)')
             if d['mk']=='h1':
                 counts = [h1_form.get(f'{team} • {d["lab"]}') for team in teams]
                 if not all(m and 0<=int(m[1])<=int(m[2])<=10 for m in counts) or (
                         tuple(int(m[1]) for m in counts)!=tuple(b.get('n_h1') or ())):
                     errors.append(f'{prefix} AU{r}/CO: mục 3/15 cỡ mẫu góc H1 không khớp')
-                elif min(int(m[1]) for m in counts)<8 and (
-                        b.get('line') is not None or b.get('odds') or d['t']!='C' or any(d['asy'][:2])
-                        or any(d.get('odl',[])[4:]) or 'chờ số liệu góc H1' not in d['asy'][6]):
+                elif min(int(m[1]) for m in counts)<8 and (d['t']!='C' or not any(
+                        k in str(d['asy'][6]) for k in ('chờ số liệu góc H1','KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH'))):
                     errors.append(f'{prefix} AY{r}: mục 15 góc H1 dưới 8 mẫu phải chờ số liệu')
         for mid, markets in matches.items():
             if sorted(markets)!=sorted(GIAI[ma]['tt']):

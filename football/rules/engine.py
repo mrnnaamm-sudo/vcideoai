@@ -55,8 +55,10 @@ def check16(b):
         if s['ps']>=0.70 or far: return f"phong độ nghiêng rất mạnh (mẫu {s['ps']*100:.0f}%) mà giá vẫn {s['odds']} (16e)"
     return None
 
-def so_mau_15(league,H,A):
-    need=('cor',) if league=='J1' else ('cor','cards')
+def so_mau_15(league,H,A,can_the=True):
+    """Mục 15: số trận đủ số liệu góc; thêm thẻ khi trận có phân tích kèo thẻ (J1 bỏ thẻ 29g;
+    trận người dùng không gửi giá thẻ – vd EL 11/12 Nam bỏ kèo thẻ – chỉ xét góc)."""
+    need=('cor',) if league=='J1' or not can_the else ('cor','cards')
     return tuple(sum(all(q.get(k) is not None for k in need) for q in R) for R in (H,A))
 
 
