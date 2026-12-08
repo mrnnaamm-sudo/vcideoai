@@ -755,8 +755,12 @@ def _ca13_muc15():
         return False
     day,engine,payload,before,plan=_fixture_cong()
     sim,_=_mo_phong(before,plan,day,payload)
-    next(b for b in engine if b['mk']=='h1').update(odds=1.9,line=3.5)
-    return any('dưới 8 mẫu' in err for err in kiem(payload,sim,['J1'],engine=engine))
+    h1=next(b for b in engine if b['mk']=='h1')
+    h1.update(odds=1.9,line=3.5)   # 08/12: thiếu mẫu vẫn được ghi giá người dùng, chỉ bắt buộc tier C
+    giu_gia=[e for e in kiem(payload,sim,['J1'],engine=engine) if 'dưới 8 mẫu' in e]
+    d=sim['keo']['J1'].get(h1['row']) or sim['keo']['J1'].get(str(h1['row']))
+    d['t']='B'
+    return not giu_gia and any('dưới 8 mẫu' in err for err in kiem(payload,sim,['J1'],engine=engine))
 
 
 def _ca13_xg_ref():
@@ -924,14 +928,17 @@ def _ca14_gate():
 
     data={k:NG.report(NG.chain(k,'hc')[:1], source=NG.chain(k,'hc')[0])
           for k in NG.REQUIRED['hc']['phan_tich']}
-    _,data['h2h']=NG.resolve('h2h',{})
+    _,data['h2h']=NG.resolve('h2h',{})          # H2H thiếu: chỉ ghi chú, KHÔNG hạ tier (Nam 08/12)
+    h2h_only=dict(mk='hc',t='A',s={'odds':2.0,'ev':0.1},nguon_muc=dict(data),notes=[],steps=[])
+    rank({'m2':[h2h_only]},{'m2':'12:00'})
+    _,data['squad']=NG.resolve('squad',{})
     b=dict(mk='hc',t='A',s={'odds':2.0},nguon_muc=data,notes=[],steps=[])
     rank({'match':[b]},{'match':'12:00'})
     shown=' '.join(b['notes'])
     corrupt=_readback()
     corrupt.update(mk='hc',t='B',nguon_muc=data,pri=1)
-    return (b['t']=='C' and not b.get('pri') and not b.get('top')
-            and 'H2H Thiếu nguồn' in shown and 'đã thử' not in shown
+    return (h2h_only['t']=='A' and b['t']=='C' and not b.get('pri') and not b.get('top')
+            and 'lực lượng/chấn thương/treo giò Thiếu nguồn' in shown and 'H2H' not in shown and 'đã thử' not in shown
             and not NG.loi_keo(b,shown)
             and any('thiếu nguồn bắt buộc' in e for e in loi_keo({200:corrupt})))
 
@@ -1129,7 +1136,7 @@ def _ca16_thu_tu():
         'pred':(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE),
         'xi':(ng.FM,ng.ESPN,ng.JLEAGUE), 'ref':(ng.FM,ng.JLEAGUE),
         'ref_cards':(ng.FM,ng.PITCHLAB), 'table':(ng.FM,ng.ESPN,ng.SPORTSMOLE),
-        'xg':(ng.FM,), 'price':(ng.PIN,ng.ARC),
+        'xg':(ng.FM,), 'price':(ng.USER,ng.PIN,ng.ARC),
     }
     for field,chain in expect.items():
         attempts=[]
@@ -1141,6 +1148,7 @@ def _ca16_thu_tu():
         if ng.chain(field,'hc')!=chain or attempts!=list(chain) or source!=chain[-1] or trace['da_thu']!=attempts:
             return False
     return (ng.chain('price','cor')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
+            and ng.chain('price','tot',luc='2026-12-06T10:00:00+00:00')==(ng.PIN,ng.ARC)   # hồ sơ trước 08/12 giữ chuỗi cũ
             and ng.chain('pred',league='LL')==(ng.FM,ng.SNAP,ng.SPORTSMOLE)
             and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB)
             and ng.chain('pred',league='J1')==(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE)
@@ -1670,6 +1678,60 @@ def _ca17_cl_j5():
         x for x in loi_hien_thi({'L5':{'formula':f'=FILTER(${GIAI["EL"]["cot"]["khoi"]}$3700) TRỌNG TÀI CÁC TRẬN'}},ma='EL',partial=True)])
 
 CASES+=[('17','C17.7 – tab CL kiểm khối phong độ/trọng tài ở J5 (không kiểm L5 như các tab khác)',_ca17_cl_j5)]
+
+def _ca06_gia_nguoi_dung_ban():
+    """Mục 6 (Nam 08/12): người dùng gửi giá chấp/tài xỉu bàn → chỉ dùng giá đó, không gọi Pinnacle; chưa gửi → Pinnacle."""
+    from khuon import nguon as ng
+    goi=[]
+    def pin():
+        goi.append('pin'); return {'hc':(-0.5,1.9,1.9)}
+    co,vet=ng.resolve('price',{ng.USER:lambda:{'hc':(-0.25,1.98,1.92),'source':ng.USER},ng.PIN:pin},market='hc')
+    khong,vet2=ng.resolve('price',{ng.USER:lambda:None,ng.PIN:pin},market='hc')
+    from khuon import gon as G
+    return (co['hc']==(-0.25,1.98,1.92) and vet['nguon']==ng.USER and vet['da_thu']==[ng.USER] and goi==['pin']
+            and khong['hc']==(-0.5,1.9,1.9) and vet2['da_thu']==[ng.USER,ng.PIN]
+            and G.ax(dict(mk='hc',s={'odds':1.98},price_src='người dùng'))=='Giá người dùng gửi')
+
+def _ca15_khong_gia_the():
+    """Mục 15 (08/12): trận không có giá thẻ chỉ xét số liệu góc; có giá thẻ xét cả góc và thẻ; J1 chỉ góc."""
+    from rules.engine import so_mau_15
+    H=[dict(cor=10,cards=None)]*3+[dict(cor=10,cards=3)]*7
+    A=[dict(cor=9,cards=2)]*10
+    return (so_mau_15('EL',H,A,can_the=False)==(10,10) and so_mau_15('EL',H,A)==(7,10)
+            and so_mau_15('J1',H,A)==(10,10))
+
+def _ca31_khong_gap():
+    """Mục 31(a) (08/12): FotMob trả lời không có trận đủ điều kiện 5 năm → đủ nguồn; không có phần H2H → đi tiếp chuỗi, hết chuỗi thiếu nguồn."""
+    from khuon import nguon as ng
+    du,vet=ng.resolve('h2h',{ng.FM:lambda:[],ng.ESPN:lambda:None})
+    thieu,vet2=ng.resolve('h2h',{ng.FM:lambda:None,ng.ESPN:lambda:None})
+    return (du==[] and vet['trang_thai']==ng.OK and vet['nguon']==ng.FM
+            and thieu is None and vet2['trang_thai']==ng.MISSING
+            and not ng.reason('hc','phan_tich',{k:(vet if k=='h2h' else ng.report([ng.chain(k,'hc')[0]],source=ng.chain(k,'hc')[0])) for k in ng.REQUIRED['hc']['phan_tich']})
+            # H2H chỉ ghi chú (Nam 08/12): thiếu H2H cũng KHÔNG là mục bắt buộc 0(l), không hạ tier
+            and all('h2h' not in ng.REQUIRED[mk][ph] for mk in ng.REQUIRED for ph in ('phan_tich','chot'))
+            and not ng.reason('tot','phan_tich',{k:(vet2 if k=='h2h' else ng.report([ng.chain(k,'tot')[0]],source=ng.chain(k,'tot')[0])) for k in [*ng.REQUIRED['tot']['phan_tich'],'h2h']}))
+
+def _ca06_c065():
+    """C06.5 (08/12): kèo người dùng gửi giá mà bộ máy/Sheet thiếu hoặc lệch giá → cổng chặn; đủ đúng → qua."""
+    import json,tempfile,datetime as dt
+    from rules.cong_chan import loi_gia_nguoi_dung
+    with tempfile.NamedTemporaryFile('w',suffix='.json',delete=False) as f:
+        json.dump({'EL':{'Omonia Nicosia – Celtic':{'chc':[0.5,1.99,1.83]}}},f); p=f.name
+    rec=dict(tab='EL',mk='chc',row=210,lab='Omonia Nicosia (Nhà) – Celtic (Khách)',line=0.5,odds=1.99,
+             sides=[dict(side=0,odds=1.99),dict(side=1,odds=1.83)])
+    ngay=dt.date(2026,12,11)
+    dung=loi_gia_nguoi_dung(ngay,[rec],['EL'],{'EL':{'210':{'asy':['','1,99']}}},gia=p)
+    mat=loi_gia_nguoi_dung(ngay,[dict(rec,odds=None,sides=[dict(side=0,odds=None),dict(side=1,odds=None)])],['EL'],gia=p)
+    trong=loi_gia_nguoi_dung(ngay,[rec],['EL'],{'EL':{'210':{'asy':['','']}}},gia=p)
+    thieu=loi_gia_nguoi_dung(ngay,[],['EL'],gia=p)
+    return not dung and mat and trong and thieu
+
+CASES+=[('6','C06.5 – mọi kèo người dùng gửi giá phải có đúng mốc + giá trong bộ máy và ô giá trên Sheet, thiếu/lệch là chặn (08/12)',_ca06_c065)]
+
+CASES+=[('6','Mục 6 – người dùng đã gửi giá chấp/tài xỉu bàn thì chỉ dùng giá đó, không lấy Pinnacle (Nam 08/12)',_ca06_gia_nguoi_dung_ban),
+        ('15','Mục 15 – trận không có giá thẻ (người dùng bỏ kèo thẻ) chỉ xét số liệu góc (08/12)',_ca15_khong_gia_the),
+        ('31','Mục 31(a) – không có trận đối đầu đủ điều kiện 5 năm là đủ nguồn, không áp 0(l) (08/12)',_ca31_khong_gap)]
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

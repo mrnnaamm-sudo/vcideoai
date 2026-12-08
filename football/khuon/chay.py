@@ -169,14 +169,19 @@ for ma in a.giai.split(','):
         U=user_odds(ma,hn,an)
         for market in tt:
             if market in ('hc','tot'):
+                value=U.get(market)
+                def user_price(value=value,market=market):
+                    ok=(isinstance(value,(list,tuple)) and len(value)==3 and all(
+                        isinstance(v,(float,int)) and math.isfinite(v) for v in value) and min(value[1:])>1)
+                    return {market:tuple(float(v) for v in value),'stamp':None,'source':NG.USER} if ok else None
+                # Mục 6 (Nam 08/12): người dùng đã gửi giá thì chỉ dùng giá đó, không tìm thêm nguồn.
                 selected,price_traces[market]=NG.resolve('price',{
+                    NG.USER:user_price,
                     NG.PIN:lambda:snapshot if snapshot_ok(snapshot,market,a.chot) else None,
                     NG.ARC:lambda:current_price(market)},market=market)
                 if selected:
                     prices[market]=selected
                     od[market]=selected[market]
-                elif market in U:
-                    WARN.append(f"{r['lab']}: bỏ giá {market} người dùng – mục 6 chỉ nhận Pinnacle")
             else:
                 value=U.get(market)
                 selected,price_traces[market]=NG.resolve('price',{NG.USER:lambda:tuple(value)
@@ -226,7 +231,11 @@ for ma in a.giai.split(','):
         hh=H2H.tom_tat(r['h2h'],h2h_th,r.get('h2h_ta',r['ta']),shown_h,shown_a,p5,od['tot'][0])
         h2h=dict(ds=r['h2h'],th=h2h_th,co=hh['co'],txt=hh['txt'])
         for mk in tt:
-            if mk=='h1' and min(n_h1)<8:
+            if mk=='h1' and min(n_h1)<8 and h1_od and all(n_h1):
+                # Mục 15 (Nam 08/12): có giá người dùng thì vẫn ghi cửa/mốc/giá trên mẫu hiện có; mục 15 xếp C.
+                _,ev_it=evaluate(H1,A1,{'h1':h1_od},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
+                x=ev_it['h1']; s=best(x)
+            elif mk=='h1' and min(n_h1)<8:
                 x=dict(line=None,sides=[])
                 s=dict.fromkeys(('side','odds','ps','psa','pm','pf','ev','evm'))
             elif mk in ev:
@@ -252,14 +261,15 @@ for ma in a.giai.split(','):
                 nguon_ft=next((q['nguon_ft'] for q in H+A if q.get('nguon_ft')),None) if mk in ('cor','h1','chc') else None,
                 h2h_nguon=r.get('h2h_nguon'),
                 names=([shown_h],[shown_a]),flags=r['cs']['fl'],cs=r['cs'],kv=kv,
-                price_src=(('Pinnacle '+(P2.get('stamp') or ('thiếu giờ chụp, ngày '+NGAY))+' • '+P2['source']) if mk in('hc','tot') else 'người dùng') if s['odds'] else None,
-                move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
+                price_src=(('Pinnacle '+(P2.get('stamp') or ('thiếu giờ chụp, ngày '+NGAY))+' • '+P2['source'])
+                           if mk in('hc','tot') and P2 and P2.get('source')!=NG.USER else 'người dùng') if s['odds'] else None,
+                move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') and P2 and P2.get('source')!=NG.USER else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
                 card=dict(ref=ref,kv_card=kv.get('card'),char=char,elo=(eh,ea),big=(eh>=1800 and ea>=1800) or derby or decisive,pl=(ma=='PL')),
                 time=r['gio'],lab=r['lab'],hn=shown_h,an=shown_a,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=' • '.join(filter(None,(r.get('nguon_tran'),odds_text))),tinh_chat=dict(tcm,derby=derby,quyet_dinh=decisive,nhieu_loi=many_fouls,het_dong_luc=no_motivation),
                 fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,identity=identity[mk],kick=r['kick'],
                 odds_sources=odds_trace,nguon_muc=provenance,xi_chinh_thuc=r['xi_chinh_thuc'],
                 samples=[r['H'],r['A']] if mk=='hc' else None,
-                n_ft=so_mau_15(ma,r['H'],r['A']),
+                n_ft=so_mau_15(ma,r['H'],r['A'],can_the='card' in U),
                 xi=xi,xi_chi_tiet=official,lineup_review=' | '.join(f'{nm}: {doi_chieu_xi(q,ngan=True)}' for nm,q in zip((shown_h,shown_a),official) if q and q.get('fm_pred_type')=='standard' and q.get('agree') is not None),lineup_official=(bool(r['xi_chinh_thuc']),)*2))
 
 for b in BETS:
@@ -275,15 +285,11 @@ for b in BETS:
             b['notes'][0]='KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH ('+ ', '.join(
                 f'{nm} chỉ có {count} trận có số liệu' for nm,count in zip((b['hn'],b['an']),b['n_ft'])
                 if count<8)+')'
-            before_h2h=H2H.ghi_buoc(b)
-            b['s']=dict(b['s'],odds=None,pf=None,ev=None,evm=None)
-            b['notes']=[H2H.ghi_buoc(b) if n==before_h2h else n for n in b['notes']]
-            b['x']=dict(b['x'],sides=[dict(z,odds=None) for z in b['x']['sides']])
-            b['price_src']=None
+            # Mục 15 (Nam 08/12): thiếu số liệu không làm mất giá – giữ cửa, mốc, giá; chỉ xếp C, không vào.
     MATCH[b['mid']].append(b)
 rank(MATCH,SLOT)
 SRC='FotMob: mẫu VĐQG + cúp châu lục, Elo ClubElo/BXH FotMob'
-SRC+=' • Giá chấp/tài xỉu bàn: Pinnacle • giá góc/thẻ: người dùng'
+SRC+=' • Giá: người dùng gửi (chấp/tài xỉu bàn chưa có giá người dùng thì Pinnacle)'
 PAY=payload({mid:[b for b in bs if b['x']['line'] is not None] for mid,bs in MATCH.items()},SER,SRC)
 for b in BETS:
     if b['mk']=='h1' and b['x']['line'] is None:
@@ -296,7 +302,7 @@ for b in BETS:
             asy=['','',note,H2H.ghi_buoc(b),'C','Chờ giá','KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH • '+note+' • C • không vào • '+H2H.ghi_buoc(b)+(' • '+why if why else '')+pending+chk(b['steps'],b['kiem'])],
             odl=[SER,b['time'],f"{b['time']} • {b['lab']}",'Góc H1','','','','',''],
             bl='thiếu dữ liệu – dưới 8 mẫu góc H1 • '+b['cs']['txt'],bk=None,nguon_chi_tiet=' • '.join(filter(None,(SRC,b['nguon_tran'],b['h2h_nguon'],b['nguon_ft'],b['nguon_h1']))),fotmob=b['fotmob'],chot=b['chot'],lab=b['lab'],ser=SER,pri=None,top=None,t='C',mid=b['mid'],steps=b['steps'],abn=None,identity=b['identity'],kiem=b['kiem'],nguon_muc=b['nguon_muc'])
-out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b['lab'],side=b['s']['side'],line=None if b.get('nodata') is not None else b['x']['line'],odds=b['s']['odds'],
+out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b['lab'],side=b['s']['side'],line=b['x']['line'],odds=b['s']['odds'],
           ps=b['s']['ps'],psa=b['s']['psa'],pm=b['s']['pm'],pf=b['s']['pf'],ev=b['s']['ev'],evm=b['s']['evm'],t=b['t'],tier_truoc_nguon=b.get('tier_truoc_nguon'),steps=b['steps'],notes=b['notes'],
           pri=b.get('pri'),top=b.get('top'),abn=b.get('abn'),sides=[dict(side=z['side'],odds=z['odds']) for z in b['x']['sides']],price_src=b['price_src'],elo=b['elo'],
           h2h=H2H.ghi_buoc(b),h2h_moc=b['h2h_moc'],h2h_matches=b['h2h']['ds'] if b['mk']=='hc' else None,xi=b['xi'] if b['mk']=='hc' else None,fotmob=b['fotmob'],xg=b['xg'],kv=b['kv'],chot=b['chot'],

@@ -329,6 +329,39 @@ def loi_ngoai_pham_vi(before, plan, engine, *, cham=False):
     return errors
 
 
+def loi_gia_nguoi_dung(ngay, engine, giai, keo=None, *, gia=None):
+    """C06.5 (Nam 08/12): mọi kèo người dùng đã gửi giá phải mang đúng mốc + giá đó trong bộ máy và ô giá trên Sheet
+    (bản mô phỏng/đọc ngược). Thiếu hoặc lệch bất kỳ kèo nào → chặn."""
+    from khuon.dinh_danh import doi_key
+    path = Path(gia) if gia else Path(__file__).resolve().parents[1]/'khuon'/'gia'/ngay.isoformat()/'nguoi_dung.json'
+    if not path.exists():
+        return []
+    user = json.loads(path.read_text(encoding='utf-8'))
+    errors = []
+    for ma in giai:
+        for label, markets in (user.get(ma) or {}).items():
+            h, _, w = label.partition(' – ')
+            key = (doi_key(h), doi_key(w))
+            for mk, value in markets.items():
+                rec = [b for b in engine if b.get('tab')==ma and b.get('mk')==mk
+                       and nhan_tran(b.get('lab'))==key]
+                if not rec:
+                    errors.append(f'{ma} {label} {mk}: C06.5 có giá người dùng nhưng bộ máy không có kèo'); continue
+                b = rec[0]
+                line, o1, o2 = (float(v) for v in value)
+                odds = [z.get('odds') for z in b.get('sides') or []]
+                if b.get('line') is None or float(b['line'])!=line or odds!=[o1,o2] or not b.get('odds'):
+                    errors.append(f'{ma} dòng {b.get("row")} {label} {mk}: C06.5 giá người dùng {value} chưa ghi đúng '
+                                  f'(bộ máy mốc {b.get("line")}, giá {odds}, cửa chọn {b.get("odds")})')
+                    continue
+                if keo is not None:
+                    d = (keo.get(ma) or {}).get(str(b['row'])) or (keo.get(ma) or {}).get(b['row'])
+                    shown = (d or {}).get('asy',[None,None])[1] if d else None
+                    if d is None or not equal_cell(shown, b['odds']):
+                        errors.append(f'{ma} dòng {b["row"]} {label} {mk}: C06.5 ô giá trên Sheet {shown!r} ≠ giá người dùng {b["odds"]}')
+    return errors
+
+
 def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, meta=None, notes=None):
     """Kiểm chính kế hoạch sẽ ghi. A1 gọi toàn bộ ca kiem_thu."""
     errors = []
@@ -348,6 +381,8 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
                 errors.extend(f"{b['tab']} dòng {b['row']}: mục 0(l) thiếu hồ sơ chuỗi nguồn"
                               for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
+            if ket_qua is None and ngay>=dt.date(2026,12,8):   # C06.5: đủ giá người dùng trên bộ máy và Sheet
+                errors.extend(loi_gia_nguoi_dung(ngay,engine,giai,sim.get('keo')))
             errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))
             if ket_qua is None and ngay>=dt.date(2026,12,5):   # mục 32: kế hoạch phân tích/chốt phải theo khuôn tinh gọn
                 errors.extend(f"{ma} dòng {r}: C32.3 kế hoạch chưa theo khuôn tinh gọn mục 32 (thiếu hồ sơ nguon_chi_tiet)"

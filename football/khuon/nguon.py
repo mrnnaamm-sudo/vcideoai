@@ -38,7 +38,9 @@ SOURCE_LEAGUES = {
     PITCHLAB: {'J1'},
 }
 
-_COMMON = ('form','price','squad','table','rest','pred','h2h')
+# H2H (mục 31) chỉ là tiêu chí phụ đang quan sát (Nam 04/12, nhấn lại 08/12): vẫn lưu dấu vết nguồn
+# nhưng KHÔNG thuộc mục bắt buộc của 0(l) → thiếu H2H không hạ tier, không bỏ Ưu tiên/TOP.
+_COMMON = ('form','price','squad','table','rest','pred')
 _MARKET_DATA = {
     'hc':('xg',), 'tot':('xg',), 'cor':('corners',),
     'h1':('corners_h1',), 'chc':('corners',), 'card':('ref','ref_cards','cards'),
@@ -71,9 +73,20 @@ def truoc_gio(kick):
 SOURCE_SINCE = {(SPORTSMOLE,'J1'): '2026-12-05T04:16:00+00:00'}
 
 
+# Nam 08/12 (mục 6): người dùng đã gửi giá kèo nào thì CHỈ dùng giá đó, kể cả chấp/tài xỉu bàn.
+# Dấu vết kiểm trước mốc này giữ chuỗi cũ (Pinnacle → Arcadia) để hồ sơ đã ghi không bị coi là sai bước.
+MOC_GIA_NGUOI_DUNG = '2026-12-08T00:00:00+00:00'
+
+
 def chain(field,market=None,*,league=None,luc=None):
     if field=='price' and market not in ('hc','tot'):
         return (USER,)
+    if field=='price':
+        try:
+            cu=bool(luc) and utc(luc)<utc(MOC_GIA_NGUOI_DUNG)
+        except (TypeError, ValueError, AttributeError):
+            cu=False
+        return SOURCES['price'] if cu else (USER,*SOURCES['price'])
     sources=SOURCES[field]
     if not league:
         return sources
