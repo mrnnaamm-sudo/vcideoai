@@ -279,6 +279,7 @@ def loi_hien_thi(readback,*,ma='J1',partial=False):
     cot=cf['cot']
     slots=cf['hien_thi']
     date_range=f'${cot["ngay"]}$150:${cot["ngay"]}${HET_KEO}'
+    o_pd=slots['phong_do']   # ô khối phong độ/trọng tài: CL J5 (khung lệch 3 cột), tab khác L5
     rules={
         'A2':('VĐQG + cúp châu lục',),
         'A3':('mục 8','C+'),
@@ -287,7 +288,7 @@ def loi_hien_thi(readback,*,ma='J1',partial=False):
         slots['nguon']:('20 phút',),
         'A5':('DANH SÁCH KÈO','NHẬN ĐỊNH & TIER','TOP 1','ƯU TIÊN MỖI TRẬN',
               'KẾT QUẢ CÁC TRẬN','BẢNG RR THEO NHÓM','Tier C+',date_range),
-        'L5':(f'${cot["khoi"]}$','TRỌNG TÀI CÁC TRẬN'),
+        o_pd:(f'${cot["khoi"]}$','TRỌNG TÀI CÁC TRẬN'),
     }
     if ma!='J1':
         for k in ('A2','A3'):
@@ -299,7 +300,7 @@ def loi_hien_thi(readback,*,ma='J1',partial=False):
         value=readback.get(cell,'')
         return value.get('formula') or value.get('value','') if isinstance(value,dict) else str(value or '')
     def in_scope(cell):
-        return (cell in readback or not partial) and (cell not in ('A5','L5') or not partial or text(cell).startswith('='))
+        return (cell in readback or not partial) and (cell not in ('A5',o_pd) or not partial or text(cell).startswith('='))
     errors=[f'C01.1/C06.1/C10.1/C17.7 {cell} thiếu nội dung: '+', '.join(
         marker for marker in markers if marker not in text(cell))
         for cell,markers in rules.items() if in_scope(cell) and not all(m in text(cell) for m in markers)]
