@@ -1659,5 +1659,17 @@ def _ca13_ve_mau34():
 
 CASES+=[('13',"Mục 13 – ghi chú kết quả + nguyên nhân vé 'Kèo đã vào' theo mẫu dòng 34 (khuon/ve_that.py)",_ca13_ve_mau34)]
 
+def _ca17_cl_j5():
+    """C17.7 – tab CL: khối phong độ/trọng tài nằm ở J5 (khung CL lệch 3 cột), audit kiểm J5 chứ không kiểm L5 (08/12)."""
+    from khuon.giai import GIAI
+    k=GIAI['CL']['cot']['khoi']
+    dung={'J5':{'formula':f'=FILTER(${k}$3000:${k}$3399) • TRỌNG TÀI CÁC TRẬN'},'L5':{'value':'Ngày lịch sử'}}
+    thieu={'J5':{'formula':'=FILTER(X)'},'L5':{'value':'Ngày lịch sử'}}
+    loi=lambda r:[e for e in loi_hien_thi(r,ma='CL',partial=True) if 'TRỌNG TÀI' in e]
+    return not loi(dung) and any('J5' in e for e in loi(thieu)) and not any('J5' in e for e in [
+        x for x in loi_hien_thi({'L5':{'formula':f'=FILTER(${GIAI["EL"]["cot"]["khoi"]}$3700) TRỌNG TÀI CÁC TRẬN'}},ma='EL',partial=True)])
+
+CASES+=[('17','C17.7 – tab CL kiểm khối phong độ/trọng tài ở J5 (không kiểm L5 như các tab khác)',_ca17_cl_j5)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
