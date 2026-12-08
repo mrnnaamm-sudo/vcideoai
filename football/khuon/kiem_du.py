@@ -41,6 +41,10 @@ def kiem(payload, sim, giai, *, engine=None):
                    for r in form if len(r)==26 and str(r[2]).startswith('TB ')}
         ft_form=Counter(r[1] for r in form if len(r)==26 and not str(r[2]).startswith('TB ')
                         and r[11] not in ('',None) and (ma=='J1' or r[19] not in ('',None)))
+        # Mục 15 (08/12): trận không có giá thẻ chỉ xét số liệu góc
+        ft_goc=Counter(r[1] for r in form if len(r)==26 and not str(r[2]).startswith('TB ')
+                       and r[11] not in ('',None))
+        co_the={o['mid'] for o in engine or () if o.get('mk')=='card' and o.get('odds')}
         for r,d in rows.items():
             matches[d['mid']].append(d['mk'])
             b = indexed.get((ma,str(r)))
@@ -78,7 +82,7 @@ def kiem(payload, sim, giai, *, engine=None):
                 if list(b['xg'])!=[xgsum(sample) for sample in b['mau_tran']]:
                     errors.append(f'{prefix} dòng {r}: mục 22 xG engine lệch mẫu từng trận')
             teams = d['lab'].replace(' (Nhà)','').replace(' (Khách)','').split(' – ')
-            ft=tuple(ft_form[f'{team} • {d["lab"]}'] for team in teams)
+            ft=tuple((ft_form if ma!='J1' and b.get('mid') in co_the else ft_goc)[f'{team} • {d["lab"]}'] for team in teams)
             if b.get('n_ft') is not None and tuple(b['n_ft'])!=ft:
                 errors.append(f'{prefix} dòng {r}: mục 15 số mẫu FT sau bù lệch khối phong độ')
             if min(ft)<8 and (d['t']!='C' or 'KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH' not in str(d['asy'][6])):
