@@ -1724,10 +1724,11 @@ def _ca06_c065():
     dung=loi_gia_nguoi_dung(ngay,[rec],['EL'],{'EL':{'210':{'asy':['','1,99']}}},gia=p)
     mat=loi_gia_nguoi_dung(ngay,[dict(rec,odds=None,sides=[dict(side=0,odds=None),dict(side=1,odds=None)])],['EL'],gia=p)
     trong=loi_gia_nguoi_dung(ngay,[rec],['EL'],{'EL':{'210':{'asy':['','']}}},gia=p)
-    thieu=loi_gia_nguoi_dung(ngay,[],['EL'],gia=p)
-    return not dung and mat and trong and thieu
+    thieu=loi_gia_nguoi_dung(ngay,[dict(rec,mk='tot')],['EL'],gia=p)          # trận trong lượt thiếu kèo có giá → chặn
+    ngoai=loi_gia_nguoi_dung(ngay,[dict(rec,lab='Viking (Nhà) – Brann (Khách)')],['EL'],gia=p)  # trận ngoài lượt --tran → không xét
+    return not dung and mat and trong and thieu and not ngoai
 
-CASES+=[('6','C06.5 – mọi kèo người dùng gửi giá phải có đúng mốc + giá trong bộ máy và ô giá trên Sheet, thiếu/lệch là chặn (08/12)',_ca06_c065)]
+CASES+=[('6','C06.5 – mọi kèo người dùng gửi giá phải có đúng mốc + giá trong bộ máy và ô giá trên Sheet, thiếu/lệch là chặn, chỉ xét trận trong lượt (08/12)',_ca06_c065)]
 
 CASES+=[('6','Mục 6 – người dùng đã gửi giá chấp/tài xỉu bàn thì chỉ dùng giá đó, không lấy Pinnacle (Nam 08/12)',_ca06_gia_nguoi_dung_ban),
         ('15','Mục 15 – trận không có giá thẻ (người dùng bỏ kèo thẻ) chỉ xét số liệu góc (08/12)',_ca15_khong_gia_the),

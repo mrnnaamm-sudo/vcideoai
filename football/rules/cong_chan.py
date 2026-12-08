@@ -331,7 +331,7 @@ def loi_ngoai_pham_vi(before, plan, engine, *, cham=False):
 
 def loi_gia_nguoi_dung(ngay, engine, giai, keo=None, *, gia=None):
     """C06.5 (Nam 08/12): mọi kèo người dùng đã gửi giá phải mang đúng mốc + giá đó trong bộ máy và ô giá trên Sheet
-    (bản mô phỏng/đọc ngược). Thiếu hoặc lệch bất kỳ kèo nào → chặn."""
+    (bản mô phỏng/đọc ngược). Thiếu hoặc lệch bất kỳ kèo nào → chặn. Chỉ xét trận có trong engine của lượt."""
     from khuon.dinh_danh import doi_key
     path = Path(gia) if gia else Path(__file__).resolve().parents[1]/'khuon'/'gia'/ngay.isoformat()/'nguoi_dung.json'
     if not path.exists():
@@ -342,6 +342,8 @@ def loi_gia_nguoi_dung(ngay, engine, giai, keo=None, *, gia=None):
         for label, markets in (user.get(ma) or {}).items():
             h, _, w = label.partition(' – ')
             key = (doi_key(h), doi_key(w))
+            if not any(b.get('tab')==ma and nhan_tran(b.get('lab'))==key for b in engine):
+                continue   # trận ngoài lượt (chốt --tran): không xét
             for mk, value in markets.items():
                 rec = [b for b in engine if b.get('tab')==ma and b.get('mk')==mk
                        and nhan_tran(b.get('lab'))==key]
