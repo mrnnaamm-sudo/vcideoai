@@ -164,12 +164,51 @@ def kiem_goi(doc, ten='gói'):
         _kiem_doi_hinh(K, m, nhan, thieu, gd)
         _kiem_luc_luong(K, m, nhan, thieu)
         _kiem_gia(K, m, nhan, thieu, tt, gio, gd)
+        _kiem_pinnacle_mo(K, m, nhan, tt)
         if gd == 'truoc':
             _kiem_phong_do(K, m, nhan, thieu, gio)
             _kiem_doi_dau(K, m, nhan, thieu, gio)
+            _kiem_tong_hop(K, m, nhan, thieu)
         else:
             _kiem_t20(K, m, nhan, thieu, tt)
     return K.loi
+
+
+def _kiem_pinnacle_mo(K, m, nhan, tt):
+    """C33.11 (mục 33(f)): Pinnacle đang mở kèo (pinnacle_mo do máy chụp từ Arcadia, gồm trận con Corners/Bookings)
+    mà gói thiếu mốc chính Pinnacle → chặn; không được ghi 'thiếu giá' cho kèo Pinnacle đang mở."""
+    mo = m.get('pinnacle_mo')
+    if mo is None:
+        return
+    if not isinstance(mo, list):
+        K.them('C33.11', nhan, 'pinnacle_mo', 'danh sách mã thị trường Pinnacle đang mở (máy ghi)')
+        return
+    for mk in tt:
+        if mk in mo and not any(isinstance(g, dict) and g.get('tt') == mk and g.get('loai_moc') == 'chinh'
+                                and 'pinnacle' in str(g.get('nha_cai', '')).lower() for g in m.get('gia') or []):
+            K.them('C33.11', nhan, f'gia.{mk}', f'Pinnacle đang mở {TEN_TT[mk]} mà gói thiếu mốc chính Pinnacle '
+                                                 '(lấy trận con Corners/Bookings qua leagues/<id>/markets/straight)')
+    from khuon.anti_may import THEM
+    for j, g in enumerate(m.get('keo_them') or []):
+        if not isinstance(g, dict) or g.get('tt') not in THEM:
+            K.them('C33.11', nhan, f'keo_them[{j}].tt', f'mã kèo thêm phải thuộc {THEM}')
+        elif _kiem_mot_gia(K, nhan, f'keo_them[{j}]', g) and g.get('loai_moc') not in ('chinh', 'phu'):
+            K.them('C33.11', nhan, f'keo_them[{j}].loai_moc', "'chinh' hoặc 'phu'")
+
+
+def _kiem_tong_hop(K, m, nhan, thieu):
+    """C33.12 (mục 33(f)): bảng tổng hợp phong độ (10 trận / chỉ VĐQG / cùng sân) + đối đầu (toàn bộ, 5 năm) và
+    BXH sân nhà/sân khách – máy tính từ chính các dòng của gói, phải khớp."""
+    from khuon.anti_may import tong_hop
+    th = m.get('tong_hop')
+    if not isinstance(th, dict):
+        K.them('C33.12', nhan, 'tong_hop', 'thiếu bảng tổng hợp (máy tính: anti_may.tong_hop)')
+    elif json.dumps(th, sort_keys=True) != json.dumps(tong_hop(m), sort_keys=True):
+        K.them('C33.12', nhan, 'tong_hop', 'không khớp số tính lại từ phong_do/doi_dau – không sửa tay, để máy tính')
+    for b in ('nha', 'khach'):
+        x = (m.get('bxh') or {}).get(b)
+        if not (isinstance(x, dict) and isinstance(x.get('san'), str) and x['san'].strip()) and not _co_ly_do(thieu, f'bxh.{b}.san'):
+            K.them('C33.12', nhan, f'bxh.{b}.san', 'thiếu BXH sân nhà (đội nhà) / sân khách (đội khách)')
 
 
 def _kiem_elo(K, m, nhan, thieu):
@@ -615,7 +654,10 @@ def tom_tat(ngay):
     for p in goi_ngay(ngay):
         d = doc(p)
         for m in d.get('tran') or []:
-            gia = {g['tt']: g for g in m.get('gia') or [] if g.get('loai_moc') == 'chinh'}
+            gia = {}
+            for g in sorted((g for g in m.get('gia') or [] if g.get('loai_moc') == 'chinh'),
+                            key=lambda g: 'pinnacle' not in str(g.get('nha_cai', '')).lower()):
+                gia.setdefault(g['tt'], g)          # mốc chính Pinnacle đứng trước nguồn dự phòng
             gs = ' | '.join(f"{k} {gia[k]['moc']:g} {gia[k]['gia1']}/{gia[k]['gia2']}" for k in THI_TRUONG if k in gia)
             xi = (m.get('doi_hinh') or {}).get('trang_thai')
             th = '; '.join(f"{x.get('muc')}: {x.get('ly_do')}" for x in m.get('thieu') or [])
@@ -713,15 +755,24 @@ PROMPT_ANTI = (
     "Bạn là Anti (Antigravity), worker THU THẬP DỮ LIỆU của dự án kèo bóng đá. Đọc kỹ GEMINI.md ở gốc kho, "
     "football/khuon/anti_mau/KHUON.md và mẫu football/khuon/anti_mau/{mau} trước khi làm. "
     "Nhiệm vụ: giai đoạn '{gd}', giải {giai}, ngày {ngay} (giờ VN){tran}. "
-    "Ghi đúng MỘT tệp JSON khuôn anti-1: {out}. Độ chi tiết phải bằng mẫu. Tìm NHIỀU NGUỒN cho đủ kèo và giá "
-    "(Pinnacle trước, rồi nhà cái khác, mỗi nhà cái một dòng mốc chính). Không bịa số: không tìm được thì null + mục 'thieu' có lý do. "
+    "Tệp {out} ĐÃ CÓ PHẦN MÁY (A1 mục 33(f)): giá Pinnacle đủ mọi kèo kể cả góc FT/H1, chấp góc, thẻ, chấp thẻ, kèo H1, tổng từng đội "
+    "(gia, keo_them, pinnacle_mo – một lần gọi Arcadia toàn giải gồm trận con Corners/Bookings), phong độ 10 trận và toàn bộ đối đầu "
+    "chính thức lấy thẳng từ FotMob stats.Periods (phong_do, doi_dau), tong_hop, bxh_may (BXH tổng/sân nhà/sân khách), lich_may, "
+    "Elo, số trọng tài 12 tháng. GIỮ NGUYÊN phần máy (bộ máy sẽ ghi đè lại bằng số máy); KHÔNG ghi 'thiếu giá' cho kèo đã có dòng Pinnacle. "
+    "Việc của bạn: hoàn thiện tệp đúng khuôn anti-1 với độ chi tiết bằng mẫu – bxh (giai_dang_da, vdqg, muc_tieu, san = BXH sân nhà của đội nhà "
+    "/ sân khách của đội khách, chép từ bxh_may), Elo hạng và xác suất thắng-hòa-thua ClubElo (elo.hang_nha, elo.hang_khach, elo.ce) nếu tìm được, "
+    "lich (trận trước, ngày nghỉ, trận kế), trọng tài (quốc tịch, pen, mẫu theo giải, tổ VAR), doi_hinh (XI dự kiến từ ít nhất 2 nguồn, "
+    "khác biệt giữa nguồn), luc_luong (từng cầu thủ: lý do, trạng thái, tập lại, mâu thuẫn nguồn, án treo giò ở giải nào), "
+    "giá nhà cái KHÁC Pinnacle để đối chiếu (mỗi nhà cái một dòng mốc chính), và 'thieu' cho phần thật sự không tìm được. "
+    "Không bịa số. "
     "{t20}"
-    "Chỉ dùng tìm kiếm web và công cụ ghi tệp; KHÔNG chạy lệnh shell (bộ máy tự chạy cổng C33 và gửi lại lỗi nếu có). "
+    "Chỉ dùng tìm kiếm web và công cụ sửa tệp; KHÔNG chạy lệnh shell (bộ máy tự chạy cổng C33 và gửi lại lỗi nếu có). "
     "KHÔNG sửa tệp nào khác ngoài {out}; không git commit/push; không ghi Google Sheet. "
     "Cuối cùng in một dòng: số trận, số mục thiếu, đường dẫn tệp."
 )
-PROMPT_T20 = ("Mốc gốc lấy từ gói 'truoc' mới nhất cùng thư mục (hoặc giá Nam gửi trong football/khuon/gia/{ngay}/nguoi_dung.json – giá Nam đứng trước). "
-              "Chụp lúc này (gói t20 phải trong 35 phút trước giờ đá): giá 6 kèo + t20.keo_goc, đội hình chính thức 11+11, dự bị, vắng, trọng tài/VAR. ")
+PROMPT_T20 = ("Mốc gốc lấy từ gói 'truoc' mới nhất cùng thư mục (hoặc giá Nam gửi trong football/khuon/gia/{ngay}/nguoi_dung.json – giá Nam đứng trước); "
+              "giá hiện tại của cả mốc gốc và mốc chính đọc từ dòng Pinnacle máy vừa chụp (gia, mốc phụ). "
+              "Điền t20.keo_goc, đội hình chính thức 11+11, dự bị, vắng, trọng tài/VAR, tin lực lượng mới (gói t20 phải trong 35 phút trước giờ đá). ")
 
 
 # Quyền của Anti trên cloud: chỉ tự duyệt ghi tệp trong kho, shell bị hạn chế (không dùng --dangerously-skip-permissions).
@@ -740,10 +791,28 @@ def chay_anti(giai, ngay, gd, tran=None, phut=25, agy='agy'):
     prompt = PROMPT_ANTI.format(mau='t20_mau.json' if gd == 't20' else 'truoc_mau.json', gd=gd, giai=giai, ngay=ngay,
                                 tran=(f", chỉ các trận có đội nhà: {tran}" if tran else ", mọi trận của giải trong ngày"),
                                 out=rel, t20=PROMPT_T20.format(ngay=ngay) if gd == 't20' else '')
+    from khuon import anti_may
+    khung = anti_may.dung_khung(giai, ngay, tran)          # phần máy: Pinnacle đủ kèo + FotMob (mục 33(f))
+    if not khung:
+        raise LoiGoi(f'FotMob không có trận {giai} ngày {ngay}' + (f' ({tran})' if tran else ''))
+    thu = dt.datetime.now(VN).isoformat(timespec='seconds')
+    out.write_text(json.dumps(dict(khuon=KHUON, giai_doan=gd, giai=giai, ngay=ngay, thu_luc=thu,
+                                   ghi_chu='Phần máy dựng sẵn (anti_may); Anti bổ sung phần web.', tran=khung),
+                              ensure_ascii=False, indent=1), encoding='utf-8')
     cmd = [agy, '-p', prompt, *CO_AGY, '--print-timeout', f'{phut}m']
     log = out.with_suffix('.log')
     for vong in range(3):
         r = subprocess.run(cmd, cwd=ROOT.parent, capture_output=True, text=True)
+        if out.exists():
+            try:
+                g = doc(out)
+                lech = anti_may.ap_may(g, khung)              # số máy là chuẩn; giữ phần web của Anti
+                g['thu_luc'] = thu
+                out.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding='utf-8')
+                if lech:
+                    log.write_text((log.read_text(encoding='utf-8') if log.exists() else '') + '\nLệch Anti↔máy: ' + '; '.join(lech), encoding='utf-8')
+            except (ValueError, OSError):
+                pass
         log.write_text((log.read_text(encoding='utf-8') if log.exists() else '') +
                        f'\n=== vòng {vong + 1} rc={r.returncode}\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}', encoding='utf-8')
         if 'auth' in (r.stderr or '').lower() and r.returncode:

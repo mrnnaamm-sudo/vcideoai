@@ -16,6 +16,9 @@ Tệp này chỉ dành cho Antigravity. Claude đọc CLAUDE.md, Codex đọc h�
 - Phong độ: đúng 10 trận VĐQG + cúp châu lục (C1/EL, J1 thêm ACL Elite/Two), không lấy cúp quốc nội, giao hữu, Conference League.
 - Giá: Anti tìm NHIỀU NGUỒN cho đủ 6 kèo (J1 5). Giá Anti tìm được là giá phân tích; Nam chỉ gửi giá kèo Anti không tìm được. Mỗi thị trường cần ít nhất một mốc chính đủ giá hai cửa cùng một nhà cái (Pinnacle trước, rồi nhà cái khác, mỗi nhà cái một dòng), kèm thang mốc phụ và thời điểm chụp. Mốc chấp ghi theo đội nhà. Không tìm được ở nguồn nào thì ghi `thieu` kèm các nguồn đã thử.
 
+## Phần máy (A1 mục 33(f))
+- Tệp được giao đã có sẵn phần máy: giá Pinnacle đủ mọi kèo (cả góc FT/H1, chấp góc, thẻ, chấp thẻ, kèo H1, tổng từng đội), phong độ, toàn bộ đối đầu, tổng hợp, BXH tổng/sân nhà/sân khách, lịch, Elo, số trọng tài. Giữ nguyên, không ghi "thiếu giá" cho kèo đã có dòng Pinnacle. Việc của Anti là phần web còn lại.
+
 ## Cách chạy (từ 11/12: Anti chạy trên cloud Phan-tich-A1-Cloud, như Codex)
 - Claude gọi Anti bằng `python3 -B football/khuon/anti.py chay <GIAI> <YYYY-MM-DD> <truoc|t20> [--tran 'Đội nhà']`. Lệnh này giao việc cho Anti (`agy -p`, chế độ accept-edits + sandbox), nên Anti chỉ cần tìm web và ghi đúng tệp được giao. Anti không chạy lệnh shell.
 - Bộ máy tự chạy cổng C33 trên tệp Anti ghi. Còn lỗi thì gửi lại danh sách lỗi cho Anti sửa đúng trường đó (tìm thêm nguồn hoặc ghi lý do ở `thieu`), tối đa 3 vòng.

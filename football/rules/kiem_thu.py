@@ -1447,6 +1447,73 @@ def _ca33_cloud_chung_va_quyen():
             anti.CHUNG,anti.THU_MUC,anti._git=cu
     return ok and '--dangerously-skip-permissions' not in anti.CO_AGY and '--sandbox' in anti.CO_AGY
 
+def _arc_mau():
+    """Arcadia tổng hợp: trận cha + trận con Corners/Bookings (parentId) – như HSV–S04 11/12."""
+    P=dict(type='matchup',id=1,participants=[dict(alignment='home',name='Hamburger SV'),dict(alignment='away',name='Schalke 04')],
+           startTime='2026-12-11T19:30:00Z',units='Regular')
+    C=dict(type='matchup',id=2,parentId=1,units='Corners',participants=[])
+    Bk=dict(type='matchup',id=3,parentId=1,units='Bookings',participants=[])
+    def sp(mid,per,pt,a,b,alt=False): return dict(matchupId=mid,period=per,type='spread',isAlternate=alt,status='open',
+        prices=[dict(designation='home',points=pt,price=a),dict(designation='away',points=-pt,price=b)])
+    def to(mid,per,pt,a,b,alt=False): return dict(matchupId=mid,period=per,type='total',isAlternate=alt,status='open',
+        prices=[dict(designation='over',points=pt,price=a),dict(designation='under',points=pt,price=b)])
+    K=[sp(1,0,-0.25,101,-110),to(1,0,2.75,101,-114),to(2,0,9.5,-109,-111),to(2,1,4.5,-103,-126),sp(2,0,-0.5,-114,-110),
+       to(3,0,4.0,-105,-118),to(3,0,4.5,138,-178,True),sp(3,0,0.5,-152,112)]
+    return [P,C,Bk],K
+
+
+def _ca33_pinnacle_tran_con():
+    """Mục 33(f): một lần gọi Arcadia toàn giải lấy đủ 6 kèo kể cả trận con Corners/Bookings; mốc phụ thẻ 4,5 vẫn giữ."""
+    from khuon import anti_may
+    M,K=_arc_mau()
+    t=anti_may.pinnacle_giai('BL',matchups=M,markets=K,now='2026-12-11T10:40:00+07:00')[1]
+    chinh={g['tt']:(g['moc'],g['gia1'],g['gia2']) for g in t['gia'] if g['loai_moc']=='chinh'}
+    phu=[g for g in t['gia'] if g['loai_moc']=='phu']
+    return (set(chinh)=={'hc','tot','cor','h1','chc','card'} and chinh['cor']==(9.5,1.917,1.901)
+            and chinh['h1']==(4.5,1.971,1.794) and chinh['card'][0]==4.0 and phu and phu[0]['moc']==4.5
+            and any(g['tt']=='card_hc' for g in t['keo_them']) and {'cor','h1','chc','card'}<=set(t['pinnacle_mo']))
+
+
+def _ca33_chan_thieu_keo_pinnacle_mo():
+    """C33.11: Pinnacle đang mở góc/thẻ mà gói ghi 'thiếu giá' (lỗi Anti 11/12 HSV–S04) → chặn; ap_may bù đúng → đạt."""
+    import copy
+    from khuon import anti, anti_may
+    d=_anti_mau('truoc_mau.json'); m=d['tran'][0]
+    m['pinnacle_mo']=['hc','tot','cor','h1','chc','card']
+    m['gia']=[g for g in m['gia'] if g['tt']!='cor']
+    m['thieu'].append(dict(muc='gia.cor',ly_do='hơn 10 nguồn không có cặp giá công khai'))
+    chan=any('C33.11' in x and 'gia.cor' in x for x in anti.kiem_goi(d))
+    k=copy.deepcopy(m); k['gia']=[dict(g,nha_cai='Pinnacle') for g in _anti_mau('truoc_mau.json')['tran'][0]['gia']
+                                    if g['loai_moc']=='chinh' and 'pinnacle' in g['nha_cai'].lower()]
+    k['keo_them']=[]; k['thieu']=[]; k['phong_do']=m['phong_do']; k['doi_dau']=m['doi_dau']
+    anti_may.ap_may(d,[k])
+    return chan and not any('C33.11' in x for x in anti.kiem_goi(d)) and not any(x['muc']=='gia.cor' for x in m['thieu'])
+
+
+def _ca33_tong_hop_may():
+    """C33.12: tong_hop phải đúng số tính lại từ phong_do/doi_dau; sửa tay → chặn."""
+    from khuon import anti
+    d=_anti_mau('truoc_mau.json'); ok=not anti.kiem_goi(d)
+    d['tran'][0]['tong_hop']['nha']['muoi_tran']['so_tran']=9
+    return ok and any('C33.12' in x and 'tong_hop' in x for x in anti.kiem_goi(d))
+
+
+def _ca33_tom_tat_pinnacle_truoc():
+    """tom-tat in mốc chính Pinnacle, không lấy mốc của nguồn dự phòng (lỗi 2,5 thay 2,75 ngày 11/12)."""
+    import json as _js, tempfile
+    from khuon import anti
+    d=_anti_mau('truoc_mau.json'); m=d['tran'][0]
+    pin=next(g for g in m['gia'] if g['tt']=='tot' and g['loai_moc']=='chinh' and 'pinnacle' in g['nha_cai'].lower())
+    m['gia'].insert(0,dict(pin,nha_cai='Fox Sports',moc=pin['moc']-0.25))
+    cu=anti.THU_MUC
+    with tempfile.TemporaryDirectory() as tmp:
+        anti.THU_MUC=Path(tmp); (Path(tmp)/d['ngay']).mkdir()
+        (Path(tmp)/d['ngay']/'CL_truoc_0900.json').write_text(_js.dumps(d,ensure_ascii=False))
+        try: tt=anti.tom_tat(d['ngay'])
+        finally: anti.THU_MUC=cu
+    return f"tot {pin['moc']:g} " in tt and f"tot {pin['moc']-0.25:g} " not in tt
+
+
 CASES+=[('12','Mục 12 – chấm kết quả quy đổi thẻ vàng thứ hai như mẫu, bù đỏ thống kê tổng có mà sự kiện thiếu (09/12)',_ca12_chuan_hoa_ket_qua)]
 
 
@@ -1897,7 +1964,11 @@ CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, khôn
         ('33','Mục 33(d) – giá người dùng vẫn đứng trước bản giá Pinnacle trong chuỗi giá',_ca33_gia_nguoi_dung_truoc),
         ('33','Mục 33(e) – không có gói → không chặn, bộ máy nạp như cũ',_ca33_khong_goi_khong_chan),
         ('33','Mục 33(d) – gộp giá giữ bản mới nhất, bản cũ sang _truoc (14(1))',_ca33_gop_giu_moi_nhat),
-        ('33','Mục 33 – Anti trên cloud: gói ĐẠT chép thư mục chung, lay lấy về, quyền hạn chế (Nam 11/12)',_ca33_cloud_chung_va_quyen)]
+        ('33','Mục 33 – Anti trên cloud: gói ĐẠT chép thư mục chung, lay lấy về, quyền hạn chế (Nam 11/12)',_ca33_cloud_chung_va_quyen),
+        ('33','Mục 33(f) – Pinnacle một lần gọi toàn giải đủ 6 kèo gồm trận con Corners/Bookings + mốc phụ',_ca33_pinnacle_tran_con),
+        ('33','C33.11 – Pinnacle mở kèo mà gói ghi thiếu giá → chặn; phần máy bù → đạt (HSV–S04 11/12)',_ca33_chan_thieu_keo_pinnacle_mo),
+        ('33','C33.12 – tổng hợp phong độ/đối đầu do máy tính, sửa tay → chặn',_ca33_tong_hop_may),
+        ('33','Mục 33 – tom-tat ưu tiên mốc chính Pinnacle hơn nguồn dự phòng',_ca33_tom_tat_pinnacle_truoc)]
 
 def _ca12_cham_the_hlv():
     """Lượt chấm (ket_qua.so_lieu): thẻ vàng HLV và thẻ cầu thủ không trên sân tính cho đội đó (Nam 11/12)."""

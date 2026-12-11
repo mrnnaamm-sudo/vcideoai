@@ -1498,8 +1498,210 @@
     {
      "muc": "doi_hinh.trang_thai",
      "ly_do": "XI chính thức dự kiến công bố ~02:00 10/12 – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "bxh.nha.san",
+     "ly_do": "Mẫu Nam 10/12 (tệp xlsx) chưa có BXH sân nhà – từ 11/12 máy lấy từ bảng FotMob"
+    },
+    {
+     "muc": "bxh.khach.san",
+     "ly_do": "Mẫu Nam 10/12 (tệp xlsx) chưa có BXH sân khách – từ 11/12 máy lấy từ bảng FotMob"
     }
-   ]
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 10,
+      "t_h_b": "4-6-0",
+      "ban": "15-10",
+      "ban_tb": [
+       1.5,
+       1.0
+      ],
+      "h1": "9-3",
+      "xg_tb": [
+       1.75,
+       1.33
+      ],
+      "sut_tb": 16.0,
+      "trung_dich_tb": 5.0,
+      "goc_tb": [
+       5.3,
+       4.1,
+       9.4
+      ],
+      "goc_h1_tb": 4.7,
+      "vang_tb": [
+       2.1,
+       2.4,
+       4.5
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 7,
+      "t_h_b": "3-4-0",
+      "ban": "10-6",
+      "ban_tb": [
+       1.43,
+       0.86
+      ],
+      "h1": "5-2",
+      "xg_tb": [
+       1.64,
+       1.1
+      ],
+      "sut_tb": 14.86,
+      "trung_dich_tb": 5.14,
+      "goc_tb": [
+       5.43,
+       4.14,
+       9.57
+      ],
+      "goc_h1_tb": 4.71,
+      "vang_tb": [
+       2.43,
+       3.29,
+       5.71
+      ]
+     },
+     "cung_san": {
+      "so_tran": 4,
+      "t_h_b": "2-2-0",
+      "ban": "6-3",
+      "ban_tb": [
+       1.5,
+       0.75
+      ],
+      "h1": "3-1",
+      "xg_tb": [
+       2.0,
+       0.79
+      ],
+      "sut_tb": 21.0,
+      "trung_dich_tb": 5.75,
+      "goc_tb": [
+       8.25,
+       3.75,
+       12.0
+      ],
+      "goc_h1_tb": 6.75,
+      "vang_tb": [
+       1.75,
+       3.25,
+       5.0
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 10,
+      "t_h_b": "8-1-1",
+      "ban": "28-9",
+      "ban_tb": [
+       2.8,
+       0.9
+      ],
+      "h1": "8-4",
+      "xg_tb": [
+       2.71,
+       1.04
+      ],
+      "sut_tb": 19.0,
+      "trung_dich_tb": 7.7,
+      "goc_tb": [
+       7.2,
+       3.0,
+       10.2
+      ],
+      "goc_h1_tb": 4.5,
+      "vang_tb": [
+       2.0,
+       2.7,
+       4.7
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 7,
+      "t_h_b": "5-1-1",
+      "ban": "16-5",
+      "ban_tb": [
+       2.29,
+       0.71
+      ],
+      "h1": "6-2",
+      "xg_tb": [
+       2.24,
+       0.91
+      ],
+      "sut_tb": 17.71,
+      "trung_dich_tb": 7.0,
+      "goc_tb": [
+       7.71,
+       4.0,
+       11.71
+      ],
+      "goc_h1_tb": 5.43,
+      "vang_tb": [
+       2.14,
+       3.43,
+       5.57
+      ]
+     },
+     "cung_san": {
+      "so_tran": 6,
+      "t_h_b": "5-1-0",
+      "ban": "16-4",
+      "ban_tb": [
+       2.67,
+       0.67
+      ],
+      "h1": "7-1",
+      "xg_tb": [
+       2.23,
+       0.73
+      ],
+      "sut_tb": 16.67,
+      "trung_dich_tb": 7.17,
+      "goc_tb": [
+       6.67,
+       4.0,
+       10.67
+      ],
+      "goc_h1_tb": 5.17,
+      "vang_tb": [
+       2.0,
+       3.33,
+       5.33
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 4,
+      "doi_nha_t_h_b": "3-1-0",
+      "cung_chu_nha": 2,
+      "ban_tb": 1.75,
+      "goc_ft_tb": 11.0,
+      "co_goc_ft": 2,
+      "goc_h1_tb": 5.5,
+      "co_goc_h1": 2,
+      "the_quy_doi_tb": 4.5,
+      "co_the": 4
+     },
+     "nam_nam": {
+      "so_tran": 2,
+      "doi_nha_t_h_b": "2-0-0",
+      "cung_chu_nha": 1,
+      "ban_tb": 3.0,
+      "goc_ft_tb": 11.0,
+      "co_goc_ft": 2,
+      "goc_h1_tb": 5.5,
+      "co_goc_h1": 2,
+      "the_quy_doi_tb": 4.5,
+      "co_the": 2
+     }
+    }
+   }
   }
  ]
 }
