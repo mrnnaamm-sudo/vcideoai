@@ -348,6 +348,13 @@ def dung_khung(giai, ngay, tran=None, *, pinnacle=None, now=None):
             md = FM.tran(str(r['mid']), False, max_age=1800)
             m['vong'] = md['general'].get('leagueRoundName')
             m['san'] = ((md['content']['matchFacts'].get('infoBox') or {}).get('Stadium') or {}).get('name')
+            lu = md['content'].get('lineup') or {}
+            m['xi_fotmob'] = {b: dict(so_do=(lu.get(s) or {}).get('formation'), xi=[q.get('name') for q in (lu.get(s) or {}).get('starters') or []],
+                                      vang=[dict(ten=q.get('name'), loai=(q.get('unavailability') or {}).get('type'),
+                                                 tro_lai=(q.get('unavailability') or {}).get('expectedReturn'))
+                                            for q in (lu.get(s) or {}).get('unavailable') or []],
+                                      loai=lu.get('lineupType'))
+                              for b, s in (('nha', 'homeTeam'), ('khach', 'awayTeam'))}
         except Exception:  # noqa: BLE001
             c = None
         (eh, _), (ea, _) = r['elo']
@@ -397,7 +404,7 @@ def ap_may(goi, khung):
             if k.get(f) and json.dumps(m.get(f), sort_keys=True, default=str) != json.dumps(k[f], sort_keys=True, default=str):
                 lech.append(f"{m['nha']}–{m['khach']}: {f} của Anti khác FotMob – dùng số máy")
                 m[f] = k[f]
-        for f in ('ma_fotmob', 'bxh_may', 'lich_may', 'may_luc'):
+        for f in ('ma_fotmob', 'bxh_may', 'lich_may', 'may_luc', 'xi_fotmob'):
             if k.get(f) is not None:
                 m[f] = k[f]
         for b in ('nha', 'khach'):
