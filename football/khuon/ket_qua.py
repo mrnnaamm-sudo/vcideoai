@@ -56,6 +56,8 @@ def so_lieu(fid,identity,ma,names):
             ht=nap.ty_so_ky(d,45)
             if short=='FT':
                 stats,source=nap.thong_ke_mau(d,g)
+                if stats.get('yellow_cards') and stats.get('red_cards'):   # mục 12: quy đổi vàng thứ hai như mẫu
+                    stats['yellow_cards'],stats['red_cards']=nap.the_chuan_hoa(d,stats['yellow_cards'],stats['red_cards'])
             else:
                 first,second=(nap.stats_of(d['content'],part) for part in ('FirstHalf','SecondHalf'))
                 for field,k in (('cf_ca','corners'),('yellow_cards','yellow_cards'),('red_cards','red_cards')):
@@ -63,10 +65,6 @@ def so_lieu(fid,identity,ma,names):
                     stats[field]=tuple(x+y for x,y in zip(a,b)) if a and b else None
                 c1=nap._pair(first.get('corners'))
                 stats['h1']=sum(c1) if c1 else None
-            ev=nap.the_su_kien(d) if short=='FT' else None   # hiệp phụ: sự kiện gồm cả ngoài 90 phút
-            if ev and stats.get('yellow_cards') is not None and stats.get('red_cards') is not None:
-                # mục 12: vàng thứ hai tính 1 vàng, không cộng đỏ → vàng + 2×đỏ = điểm thẻ (như nap.ban_ghi)
-                stats['yellow_cards'],stats['red_cards']=ev
     except (RuntimeError,KeyError,ValueError,TypeError):
         pass
     pending=bool(d and not d['header']['status'].get('finished') and not d['header']['status'].get('cancelled')
