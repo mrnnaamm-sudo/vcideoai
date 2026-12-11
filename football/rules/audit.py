@@ -44,7 +44,7 @@ def _kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None,
             bad=[l for l in d.get('mau',[]) if not mau_hop_le(l)]
             if bad: err.append(f"{tab}{r}: mẫu có giải ngoài mục 1: {bad}")
             # mục 6: chấp/tài xỉu bàn là giá người dùng gửi (Nam 08/12) hoặc Pinnacle; không giá quy đổi
-            if d['mk'] in('hc','tot') and d['asy'][1] not in('',None) and not str(d.get('price_src','')).startswith(('Pinnacle','người dùng')): err.append(f"{tab}{r}: giá {d['mk']} không phải giá người dùng/Pinnacle (mục 6)")
+            if d['mk'] in('hc','tot') and d['asy'][1] not in('',None) and not str(d.get('price_src','')).startswith(('Pinnacle','người dùng','Anti')): err.append(f"{tab}{r}: giá {d['mk']} không phải giá người dùng/Pinnacle/Anti (mục 6)")
             if 'Đã kiểm quy chuẩn' not in ay: err.append(f"{tab}{r}: thiếu dòng kiểm quy chuẩn")
             if re.match(r'^(?:Ưu tiên [12]|★ TOP [12])(?: |$)',ay) and t not in('A','B'): err.append(f"{tab}{r}: Ưu tiên/TOP trên tier {t}")
             if d.get('pri'): pri.setdefault(d['mid'],[]).append(r)

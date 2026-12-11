@@ -29,5 +29,5 @@
 # Antigravity (Anti) – co-worker thu dữ liệu (Nam 11/12, mọi tab, A1 mục 33)
 - Luồng: Anti (máy Nam) thu gói khuôn `anti-1` → `khuon/anti.py kiem` ĐẠT → `khuon/anti.py day` đẩy lên nhánh `anti/du-lieu` → Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>" → Claude/Codex `khuon/anti.py lay` → chay.py tự nạp gói (cổng C33) → Claude kiểm → 03 ghi → báo Nam. T−20: lịch Windows chạy kỹ năng `anti-t20` khoảng T−33 → gói t20 → lịch chốt cloud T−20 chạy `anti.py lay` + chot.py.
 - Quy tắc Anti: `GEMINI.md` + `.agents/skills/anti-*`. Khuôn và mẫu: `football/khuon/anti_mau/`. Hướng dẫn cài: `football/khuon/anti_mau/HUONG_DAN_KET_NOI.md`.
-- Gói chỉ là dữ liệu: giá Nam gửi luôn là giá duy nhất; Pinnacle chấp/tài xỉu bàn từ gói chỉ dùng khi Nam chưa gửi giá; góc/thẻ/chấp góc trong gói chỉ đối chiếu. Không có gói → bộ máy tự nạp như cũ.
+- Giá (Nam 11/12): Nam chỉ gửi giá khi Anti không tìm được. Giá Anti tìm từ nhiều nguồn là giá phân tích cho cả 6 kèo (mốc chính đủ hai cửa cùng nhà cái, Pinnacle trước); kèo Nam đã gửi giá thì chỉ dùng giá Nam. Kèo Anti ghi thiếu giá → gom hỏi Nam một lần. Không có gói → bộ máy tự nạp như cũ.
 - Thẻ (A1 mục 12, Nam 11/12): thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, HLV, ban huấn luyện) đều tính cho đội đó.

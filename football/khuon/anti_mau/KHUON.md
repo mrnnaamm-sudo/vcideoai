@@ -44,7 +44,10 @@ Vàng = 1, đỏ trực tiếp = 2, 1 vàng rồi đỏ trực tiếp = 3, 2 và
 
 ## Giá (A1 mục 6, 33(d))
 
-Giá Nam gửi luôn là giá duy nhất. Giá Pinnacle chấp bàn và tài xỉu bàn trong gói chỉ được dùng khi Nam chưa gửi giá. Giá góc FT, góc H1, thẻ, chấp góc trong gói chỉ để đối chiếu. Anti vẫn phải chụp đủ để Codex so sánh.
+Nam chỉ gửi giá khi Anti không tìm được (Nam 11/12). Vì vậy giá Anti tìm được **là giá phân tích** cho cả 6 kèo, trừ kèo Nam đã gửi giá (giá Nam luôn đứng trước).
+- Anti phải tìm **nhiều nguồn** để có đủ kèo và giá: Pinnacle trước, rồi các nhà cái khác (bet365, nhà cái châu Á, trang so sánh kèo…). Mỗi nhà cái tìm được ghi một dòng `loai_moc: "chinh"` riêng.
+- Bộ máy chọn mốc chính đủ hai cửa cùng một nhà cái, Pinnacle trước, rồi nhà cái khác theo thứ tự trong gói.
+- Không tìm được kèo nào ở bất kỳ nguồn nào thì ghi `thieu` (`gia.<mã>` + các nguồn đã thử). Đó là kèo Claude sẽ hỏi Nam gửi giá.
 
 ## Lỗi cổng C33
 

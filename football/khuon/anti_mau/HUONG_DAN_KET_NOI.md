@@ -53,7 +53,7 @@ Vào **Settings → Agent**. Mục quyền chạy lệnh terminal có các chế
 | Thu dữ liệu trước trận | Anti | `Anti, lấy dữ liệu <giải> ngày <dd/mm/yyyy>` (có thể thêm `trận <đội nhà>, …`) |
 | Phân tích | Claude (chat 01) | `Phân tích <giải> ngày <dd/mm/yyyy>` |
 | Đặt lịch T−20 | Anti | `Anti, đặt lịch T−20 ngày <dd/mm/yyyy>` |
-| Gửi giá | Claude (chat 01) | như hiện nay. Giá Nam gửi luôn là giá duy nhất |
+| Gửi giá | Claude (chat 01) | chỉ khi Claude báo kèo Anti không tìm được giá. Giá Nam gửi luôn đứng trước |
 | T−20 làm tay | Anti | `Anti, T−20 <giải> <đội nhà>` (trong khoảng 35 đến 25 phút trước giờ đá) |
 
 ## Khi có lỗi

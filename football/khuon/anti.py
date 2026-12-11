@@ -3,7 +3,8 @@
 Anti chỉ thu thập; bộ máy dùng gói như sau (mục 33(d)):
 - giá chấp/tài xỉu bàn Pinnacle → bản giá Pinnacle có thời điểm (khuon/gia/<ngày>/pinnacle_<odds>.json, khuôn Odds API);
   giá người dùng vẫn đứng trước trong chuỗi giá nên giá Nam gửi luôn là giá duy nhất;
-- giá góc/thẻ/chấp góc và mọi giá khác → khuon/gia/<ngày>/anti_tham_chieu.json (chỉ đối chiếu, không làm giá phân tích);
+- mọi giá của gói → khuon/gia/<ngày>/anti_tham_chieu.json; gia_chinh() lấy giá phân tích cho góc FT, góc H1, thẻ, chấp góc
+  (và chấp/tài xỉu bàn khi không có Pinnacle) khi người dùng chưa gửi (Nam 11/12: Nam chỉ gửi khi Anti không tìm được);
 - lực lượng, XI dự kiến/chính thức, mục tiêu → bản tin đã đối chiếu (khuôn KHUON_LUC_LUONG) khuon/anti_goi/<ngày>/luc_luong.json.
 
 CLI:
@@ -578,6 +579,24 @@ def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True):
         gd.mkdir(parents=True, exist_ok=True)
         (gd / 'anti_tham_chieu.json').write_text(json.dumps(tham_chieu, ensure_ascii=False, indent=1), encoding='utf-8')
     return dict(goi=[p.name for p in paths], tran=len(best), gia_pinnacle=gia_ghi, tin=tin)
+
+
+def gia_chinh(tc, ma, hn, an, market):
+    """Mục 6/33 (Nam 11/12): giá phân tích từ gói Anti – mốc chính đủ hai cửa cùng nhà cái, Pinnacle trước.
+    tc = nội dung gia/<ngày>/anti_tham_chieu.json. Trả ((mốc, giá cửa 1, giá cửa 2), thời điểm, nhà cái) hoặc None."""
+    ky = 'H1' if market == 'h1' else 'FT'
+    for k, v in (tc or {}).get(ma, {}).items():
+        h, _, w = k.partition(' – ')
+        if (doi_key(h), doi_key(w)) != (doi_key(hn), doi_key(an)):
+            continue
+        rows = [g for g in v.get('gia') or [] if isinstance(g, dict) and g.get('tt') == market
+                and g.get('loai_moc') == 'chinh' and g.get('ky', ky) == ky]
+        rows.sort(key=lambda g: not str(g.get('nha_cai', '')).lower().startswith('pinnacle'))
+        for g in rows:
+            line, o1, o2 = g.get('moc'), g.get('gia1'), g.get('gia2')
+            if all(_so(x) for x in (line, o1, o2)) and min(o1, o2) > 1:
+                return (float(line), float(o1), float(o2)), g.get('thoi_diem'), g.get('nha_cai')
+    return None
 
 
 def duong_luc_luong(ngay):
