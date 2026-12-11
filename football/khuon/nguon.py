@@ -201,7 +201,11 @@ def loi_keo(row, displayed):
     if errors:
         return errors
     why=reason(market,phase,data)
-    if why and (row['t']!='C' or row.get('pri') or row.get('top') or why not in displayed):
+    # Ghi đủ lý do: mọi mục thiếu nguồn hiện hành phải có trong ô; ô ghi THÊM mục thiếu nguồn theo A1 cũ lúc chốt
+    # (vd mục 31 H2H trước 08/12) không làm thiếu lý do (11/12, lượt chấm hồ sơ chốt trước khi A1 đổi).
+    thieu=[] if not why else [m for m in why.removeprefix('Mục 0(l) • ').split('; ')
+                               if m not in displayed or 'Mục 0(l)' not in displayed]
+    if why and (row['t']!='C' or row.get('pri') or row.get('top') or thieu):
         errors.append('mục 0(l) thiếu nguồn bắt buộc: phải tier C, bỏ Ưu tiên/TOP và ghi đủ lý do')
     if market=='card' and data['ref']['trang_thai']==PENDING and row['t']!='C':
         errors.append('mục 4 trọng tài chưa công bố: kèo thẻ tối đa C')
