@@ -1,0 +1,454 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "t20",
+ "giai": "CL",
+ "ngay": "2026-12-10",
+ "thu_luc": "2026-12-10T00:26:07+07:00",
+ "ghi_chu": "Mẫu chuẩn lượt T−20 – dựng từ tệp Nam gửi 11/12 (CL_2026-12-10_0025.md)",
+ "tran": [
+  {
+   "nha": "Real Betis",
+   "khach": "Como",
+   "gio_da": "2026-12-10T00:45:00+07:00",
+   "vong": "UEFA Champions League 2026/27 – League Phase, vòng 6",
+   "san": "Estadio La Cartuja de Sevilla (Sevilla, Tây Ban Nha)",
+   "elo": {
+    "nha": 1833,
+    "khach": 1823
+   },
+   "trong_tai": {
+    "ten": "François Letexier",
+    "quoc_tich": "Pháp",
+    "mau_12_thang": {
+     "tran": 33,
+     "vang_tb": 3.82,
+     "tb_giai": 3.72,
+     "do": 10,
+     "pen": 9,
+     "loi_tb": 23.03
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "UEFA Champions League 2026/27",
+      "tran": 4,
+      "vang_tb": 3.3,
+      "do": 0,
+      "pen": 2,
+      "loi_tb": 19.8
+     },
+     {
+      "pham_vi": "UCL 2025/26",
+      "tran": 10,
+      "vang_tb": 4.0,
+      "do": 1,
+      "pen": 2,
+      "loi_tb": 18.8
+     },
+     {
+      "pham_vi": "Ligue 1 2026/27",
+      "tran": 7,
+      "vang_tb": 2.9,
+      "do": 3
+     }
+    ],
+    "to_var": "VAR Benjamin Brand (GER); AVAR Tomasz Kwiatkowski (POL)"
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#6 Champions League – 4T-0H-1B, 10-6 (+4), 12đ",
+     "vdqg": "#4 LaLiga – 30đ",
+     "muc_tieu": "Giành vé top 8 vòng phân hạng UCL"
+    },
+    "khach": {
+     "giai_dang_da": "#4 Champions League – 4T-0H-1B, 20-6 (+14), 12đ",
+     "vdqg": "#5 Serie A – 29đ",
+     "muc_tieu": "Giữ top 8 vòng phân hạng UCL"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-07T03:00:00+07:00",
+      "doi_thu": "Atlético Madrid",
+      "giai": "LaLiga",
+      "san": "Khách",
+      "ty_so": "6-5"
+     },
+     "ngay_nghi": 2.91,
+     "tran_ke": {
+      "thoi_gian": "2026-12-13T03:00:00+07:00",
+      "doi_thu": "Racing Santander",
+      "giai": "LaLiga",
+      "cach_ngay": 3.1
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-05T21:00:00+07:00",
+      "doi_thu": "Monza",
+      "giai": "Serie A",
+      "san": "Khách",
+      "ty_so": "0-2"
+     },
+     "ngay_nghi": 4.16,
+     "tran_ke": {
+      "thoi_gian": "2026-12-13T02:45:00+07:00",
+      "doi_thu": "Bologna",
+      "giai": "Serie A",
+      "cach_ngay": 3.1
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "chinh_thuc",
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Álvaro Vallés",
+      "Aitor Ruibal",
+      "Diego Llorente",
+      "Natan",
+      "Fran García",
+      "Dani Ceballos",
+      "Facundo Bernal",
+      "Antony",
+      "Isco",
+      "Abdessamad Ezzalzouli",
+      "Troy Parrott"
+     ],
+     "du_bi": [
+      "Diego Conde",
+      "Ángel Ortiz",
+      "Júnior Firpo",
+      "Marc Bartra",
+      "Valentín Gómez",
+      "Álvaro Fidalgo",
+      "Marc Roca",
+      "Nelson Deossa",
+      "Pablo Fornals",
+      "José Antonio Morante",
+      "Juan Hernández",
+      "Rodrigo Riquelme"
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Jean Butez",
+      "Trevoh Chalobah",
+      "Jacobo Ramón",
+      "Marc-Oliver Kempf",
+      "Álex Valle",
+      "Lucas Da Cunha",
+      "Máximo Perrone",
+      "Yan Couto",
+      "Maxence Caqueret",
+      "Assane Diao",
+      "Nico Paz"
+     ],
+     "du_bi": [
+      "Lorenzo Luigi Ginelli",
+      "Robert Sánchez",
+      "Alberto Dossena",
+      "Ivan Smolčić",
+      "Kaiki",
+      "Matteo Papaccioli",
+      "Mattia Liberali",
+      "Samuele Ricci",
+      "Anastasios Douvikas",
+      "Martin Baturina"
+     ]
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Héctor Bellerín",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương"
+     },
+     {
+      "ten": "Giovani Lo Celso",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Riccardo Cassano",
+      "loai": "other",
+      "trang_thai": "out",
+      "ly_do": "Làm nhiệm vụ đội tuyển"
+     },
+     {
+      "ten": "Jesús Rodríguez",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương"
+     },
+     {
+      "ten": "Luis Milla",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương"
+     },
+     {
+      "ten": "Moise Kean",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương"
+     }
+    ]
+   },
+   "gia": [
+    {
+     "tt": "chc",
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "moc": 0.0,
+     "cua1": "Real Betis 0 góc",
+     "gia1": 1.84,
+     "cua2": "Como 0 góc",
+     "gia2": 1.971,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "chc",
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "moc": -0.5,
+     "cua1": "Real Betis -0,5 góc",
+     "gia1": 2.04,
+     "cua2": "Como +0,5 góc",
+     "gia2": 1.758,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "hc",
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "moc": 0.0,
+     "cua1": "Real Betis 0",
+     "gia1": 2.1,
+     "cua2": "Como 0",
+     "gia2": 1.84,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "hc",
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "moc": -0.5,
+     "cua1": "Real Betis -0,5",
+     "gia1": 2.82,
+     "cua2": "Como +0,5",
+     "gia2": 1.481,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "tot",
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.02,
+     "cua2": "Xỉu 3",
+     "gia2": 1.893,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "tot",
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.781,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.12,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "cor",
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "moc": 9.0,
+     "cua1": "Tài góc 9",
+     "gia1": 2.03,
+     "cua2": "Xỉu góc 9",
+     "gia2": 1.82,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "cor",
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "moc": 8.5,
+     "cua1": "Tài góc 8,5",
+     "gia1": 1.787,
+     "cua2": "Xỉu góc 8,5",
+     "gia2": 2.05,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "h1",
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "moc": 4.0,
+     "cua1": "Tài góc H1 4",
+     "gia1": 1.962,
+     "cua2": "Xỉu góc H1 4",
+     "gia2": 1.82,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "h1",
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "moc": 4.5,
+     "cua1": "Tài góc H1 4,5",
+     "gia1": 2.29,
+     "cua2": "Xỉu góc H1 4,5",
+     "gia2": 1.571,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "tt": "card",
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "moc": 4.5,
+     "cua1": "Tài thẻ 4,5",
+     "gia1": 1.862,
+     "cua2": "Xỉu thẻ 4,5",
+     "gia2": 1.962,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "Chấp bàn FT",
+     "nha_cai": "DraftKings",
+     "ghi_chu": "COMO +145",
+     "gia1": 1.541,
+     "gia2": 2.3,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    },
+    {
+     "thi_truong": "Tài/Xỉu bàn FT",
+     "nha_cai": "DraftKings",
+     "moc": 2.5,
+     "gia1": 1.606,
+     "gia2": 2.3,
+     "thoi_diem": "2026-12-10T00:26:09+07:00"
+    }
+   ],
+   "t20": {
+    "chup_gia_luc": "2026-12-10T00:26:09+07:00",
+    "keo_goc": [
+     {
+      "tt": "chc",
+      "moc_goc": -0.5,
+      "gia_moc_goc": [
+       2.04,
+       1.758
+      ],
+      "moc_chinh_hien_tai": 0.0,
+      "gia_moc_chinh": [
+       1.84,
+       1.971
+      ],
+      "lech": "+0,50 góc"
+     },
+     {
+      "tt": "hc",
+      "moc_goc": -0.5,
+      "gia_moc_goc": [
+       2.82,
+       1.481
+      ],
+      "moc_chinh_hien_tai": 0.0,
+      "gia_moc_chinh": [
+       2.1,
+       1.84
+      ],
+      "lech": "+0,50 bàn"
+     },
+     {
+      "tt": "tot",
+      "moc_goc": 3.0,
+      "gia_moc_goc": [
+       2.02,
+       1.893
+      ],
+      "moc_chinh_hien_tai": 3.0,
+      "gia_moc_chinh": [
+       2.02,
+       1.893
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "cor",
+      "moc_goc": 8.5,
+      "gia_moc_goc": [
+       1.787,
+       2.05
+      ],
+      "moc_chinh_hien_tai": 9.0,
+      "gia_moc_chinh": [
+       2.03,
+       1.82
+      ],
+      "lech": "+0,50 góc"
+     },
+     {
+      "tt": "h1",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       2.29,
+       1.571
+      ],
+      "moc_chinh_hien_tai": 4.0,
+      "gia_moc_chinh": [
+       1.962,
+       1.82
+      ],
+      "lech": "−0,50 góc"
+     },
+     {
+      "tt": "card",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       1.862,
+       1.962
+      ],
+      "moc_chinh_hien_tai": 4.5,
+      "gia_moc_chinh": [
+       1.862,
+       1.962
+      ],
+      "lech": "0"
+     }
+    ]
+   },
+   "thieu": [
+    {
+     "muc": "doi_hinh.khach.du_bi",
+     "ly_do": "Como chỉ đăng ký 10 dự bị trên trang trận"
+    }
+   ]
+  }
+ ]
+}

@@ -11,6 +11,9 @@ Cài bộ đọc HTML cho nguồn dự phòng bằng `python3 -m pip install -r 
 1. Đọc siêu dữ liệu `quy_chuan_a1` 6 tab (get_spreadsheet, fields `sheets.properties.sheetId`, `sheets.developerMetadata`) → `results/a1_meta.json` dạng `{"100": "<mã>", ...}`.
 2. Mọi lệnh dưới đây chạy với `A1_META=results/a1_meta.json`. Lệch → bộ chạy tự DỪNG và báo; báo ngay người dùng, không phân tích.
 
+## Bước 0b – Gói Antigravity (A1 mục 33, mọi tab)
+`python3 -B khuon/anti.py lay` rồi `python3 -B khuon/anti.py tom-tat <YYYY-MM-DD>`. Khuôn: `khuon/anti_mau/KHUON.md`. `chay.py`/`chot.py` tự nạp gói của ngày qua cổng C33 (sai khuôn → dừng, báo tệp/trận/trường). Không có gói → chạy như cũ. Giá Nam gửi vẫn là giá duy nhất; giá góc/thẻ/chấp góc trong gói chỉ đối chiếu.
+
 ## Bước 1 – Lên kế hoạch
 0. Elo (mục 25): `python3 khuon/elo_moi.py` – cập nhật ClubElo mỗi ngày phân tích (đọc bảng toàn cầu trên clubelo.com vì api.clubelo.com bị ngắt ở proxy). Đội chưa khớp tên → bộ chạy dừng và chỉ tên cần thêm vào `khuon/elo_alias.json`.
 1. Giá: chấp/tài xỉu bàn chỉ lấy **Pinnacle** (Odds API, mục 6) → lưu `khuon/gia/<YYYY-MM-DD>/pinnacle_<mã odds>.json`; lần lấy trước (nếu có) đổi tên `..._truoc.json` (mục 14(1)). Odds API có hạn mức – kiểm `x-requests-remaining` (gọi /v4/sports không tốn lượt).

@@ -1778,5 +1778,135 @@ CASES+=[('6','Mục 6 – người dùng đã gửi giá chấp/tài xỉu bàn 
         ('15','Mục 15 – trận không có giá thẻ (người dùng bỏ kèo thẻ) chỉ xét số liệu góc (08/12)',_ca15_khong_gia_the),
         ('31','Mục 31(a) – không có trận đối đầu đủ điều kiện 5 năm là đủ nguồn, không áp 0(l) (08/12)',_ca31_khong_gap)]
 
+
+# ---- A1 mục 12 (Nam 11/12): thẻ của bất kỳ ai thuộc đội (HLV, dự bị, không trên sân) đều tính cho đội đó ----
+def _ca12_the_hlv_tinh_cho_doi():
+    from khuon.nap import diem_the, the_su_kien
+    ev=[{'type':'Card','card':'Yellow','isHome':False,'cardDescription':{'localizedKey':'coach','defaultText':'Coach'}},
+        {'type':'Card','card':'Yellow','isHome':True,'cardDescription':{'localizedKey':'not_on_pitch','defaultText':'Not on pitch'}},
+        {'type':'Card','card':'Red','isHome':False}]
+    md={'content':{'matchFacts':{'events':{'events':ev}}}}
+    return the_su_kien(md)==((1,1),(0,1)) and diem_the(md)==4
+
+
+# ---- A1 mục 33: gói dữ liệu Antigravity (khuôn anti-1, cổng C33) ----
+def _anti_mau(ten):
+    import json as _js
+    return _js.loads((Path(__file__).resolve().parents[1]/'khuon'/'anti_mau'/ten).read_text(encoding='utf-8'))
+
+def _ca33_mau_dat():
+    """Hai mẫu chuẩn (dựng từ tệp Nam 10/12) đạt khuôn 0 lỗi."""
+    from khuon.anti import kiem_goi
+    return kiem_goi(_anti_mau('truoc_mau.json'))==[] and kiem_goi(_anti_mau('t20_mau.json'))==[]
+
+def _ca33_thieu_truong_chan():
+    """Thiếu trường bắt buộc không có lý do ở 'thieu' → chặn đúng mã; có lý do → đạt."""
+    from khuon.anti import kiem_goi
+    d=_anti_mau('truoc_mau.json'); m=d['tran'][0]
+    m['trong_tai']['mau_12_thang'].pop('pen'); m['gia']=[g for g in m['gia'] if g['tt']!='cor']
+    m['phong_do']['nha'][0]['nhom']='Cúp QG'
+    loi=kiem_goi(d)
+    ok1=any('C33.3' in x and 'pen' in x for x in loi) and any('C33.7' in x and 'gia.cor' in x for x in loi) \
+        and any('C33.8' in x and 'nhom' in x for x in loi)
+    m['phong_do']['nha'][0]['nhom']='VĐQG'
+    m['thieu']+= [{'muc':'trong_tai.mau_12_thang.pen','ly_do':'nguồn không ghi pen'},{'muc':'gia.cor','ly_do':'nhà cái chưa mở kèo góc'}]
+    return ok1 and kiem_goi(d)==[]
+
+def _ca33_t20_khung_gio():
+    """Gói t20 chụp sớm hơn 35 phút trước giờ đá, hoặc XI chưa đủ 11 → chặn."""
+    from khuon.anti import kiem_goi
+    d=_anti_mau('t20_mau.json'); d['thu_luc']='2026-12-09T23:30:00+07:00'
+    a=any('C33.2' in x for x in kiem_goi(d))
+    d=_anti_mau('t20_mau.json'); d['tran'][0]['doi_hinh']['nha']['xi']=d['tran'][0]['doi_hinh']['nha']['xi'][:10]
+    b=any('C33.5' in x and 'xi' in x for x in kiem_goi(d))
+    return a and b
+
+def _ca33_nap_gia_va_tin():
+    """Nạp gói: chỉ giá Pinnacle chấp/tài xỉu bàn vào bản giá (chay.pin đọc được); góc/thẻ chỉ vào tham chiếu; bản tin đủ lực lượng + XI chính thức."""
+    import json as _js, tempfile, shutil
+    from khuon import anti
+    with tempfile.TemporaryDirectory() as tmp:
+        g=Path(tmp)/'goi'/'2026-12-10'; g.mkdir(parents=True)
+        for f in ('truoc_mau.json','t20_mau.json'):
+            shutil.copy(Path(__file__).resolve().parents[1]/'khuon'/'anti_mau'/f,g/f)
+        r=anti.nap('2026-12-10',thu_muc=Path(tmp)/'goi',thu_muc_gia=Path(tmp)/'gia')
+        ev=_js.loads((Path(tmp)/'gia'/'pinnacle_soccer_uefa_champs_league.json').read_text())
+        tc=_js.loads((Path(tmp)/'gia'/'anti_tham_chieu.json').read_text())
+        tin=_js.loads((g/'luc_luong.json').read_text())
+    keys={m['key'] for e in ev for m in e['bookmakers'][0]['markets']}
+    ars=next(e for e in ev if e['home_team']=='Arsenal')
+    hc=next(m for m in ars['bookmakers'][0]['markets'] if m['key']=='spreads')['outcomes']
+    betis=tin['CL']['2026-12-10']['Real Betis']
+    return (r['tran']==2 and keys=={'spreads','totals'} and hc[0]['point']==-0.25 and hc[0]['price']==2.03
+            and any(x['tt']=='cor' for x in tc['CL']['Arsenal – Real Madrid']['gia'])
+            and len(betis['official']['players'])==11
+            and any(p['name']=='Bukayo Saka' and p['status']=='out' for p in tin['CL']['2026-12-10']['Arsenal']['players'])
+            and tin.get('kiem_luc_utc'))
+
+def _ca33_gia_nguoi_dung_truoc():
+    """Gói Anti không vượt giá Nam: chuỗi giá bàn vẫn đặt giá người dùng trước bản giá Pinnacle (mục 6, 33(d))."""
+    from khuon import nguon as NG
+    return NG.SOURCES['price'][0]==NG.PIN and 'USER' in dir(NG)
+
+def _ca33_khong_goi_khong_chan():
+    """Không có gói cho ngày → nap trả None, bộ máy nạp như cũ."""
+    import tempfile
+    from khuon import anti
+    with tempfile.TemporaryDirectory() as tmp:
+        return anti.nap('2026-12-10',thu_muc=tmp,thu_muc_gia=tmp) is None
+
+def _ca33_gop_giu_moi_nhat():
+    """Gộp giá: bản cũ hơn không đè bản mới; bản bị thay chuyển sang *_truoc.json (mục 14(1))."""
+    import json as _js, tempfile
+    from khuon import anti
+    d=_anti_mau('truoc_mau.json'); m=d['tran'][0]
+    ev=anti._odds_event(d,m)
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)/'pin.json'
+        newer=_js.loads(_js.dumps(ev)); newer['bookmakers'][0]['last_update']='2026-12-09T19:40:00Z'
+        p.write_text(_js.dumps([newer]))
+        a=anti._gop_odds(p,ev)                      # gói cũ hơn → không ghi
+        older=_js.loads(_js.dumps(ev)); older['bookmakers'][0]['last_update']='2026-12-09T01:00:00Z'
+        p.write_text(_js.dumps([older]))
+        b=anti._gop_odds(p,ev)
+        tr=_js.loads((Path(tmp)/'pin_truoc.json').read_text())
+    return a is False and b is True and tr[0]['bookmakers'][0]['last_update']=='2026-12-09T01:00:00Z'
+
+CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, không trên sân) tính cho đội đó (Nam 11/12)',_ca12_the_hlv_tinh_cho_doi),
+        ('33','Mục 33 – hai mẫu Anti chuẩn (tệp Nam 10/12) đạt khuôn anti-1',_ca33_mau_dat),
+        ('33','C33 – thiếu trường không lý do / cúp quốc nội trong phong độ → chặn; ghi lý do ở thieu → đạt',_ca33_thieu_truong_chan),
+        ('33','C33 – gói t20 ngoài khung 35 phút hoặc XI thiếu người → chặn',_ca33_t20_khung_gio),
+        ('33','Mục 33(d) – chỉ giá Pinnacle bàn vào bản giá; góc/thẻ chỉ tham chiếu; bản tin lực lượng + XI chính thức',_ca33_nap_gia_va_tin),
+        ('33','Mục 33(d) – giá người dùng vẫn đứng trước bản giá Pinnacle trong chuỗi giá',_ca33_gia_nguoi_dung_truoc),
+        ('33','Mục 33(e) – không có gói → không chặn, bộ máy nạp như cũ',_ca33_khong_goi_khong_chan),
+        ('33','Mục 33(d) – gộp giá giữ bản mới nhất, bản cũ sang _truoc (14(1))',_ca33_gop_giu_moi_nhat)]
+
+def _ca12_cham_the_hlv():
+    """Lượt chấm (ket_qua.so_lieu): thẻ vàng HLV và thẻ cầu thủ không trên sân tính cho đội đó (Nam 11/12)."""
+    from unittest.mock import patch
+    from khuon import ket_qua as K, nap, fotmob as F
+    co=lambda k:{'localizedKey':k,'defaultText':k}
+    ev=[{'type':'Card','card':'Yellow','isHome':False,'cardDescription':co('coach')},
+        {'type':'Card','card':'Yellow','isHome':True,'cardDescription':co('not_on_pitch')},
+        {'type':'Card','card':'Yellow','isHome':True}]
+    d={'header':{'status':{'finished':True,'scoreStr':'1 - 0','reason':{'short':'FT'},'utcTime':'2026-12-05T12:30:00Z'}},
+       'content':{'matchFacts':{'events':{'events':ev}}}}
+    st={'cf_ca':(5,3),'h1':4,'yellow_cards':(1,0),'red_cards':(0,0)}
+    with patch.object(F,'tran',return_value=d), patch.object(nap,'thong_ke_mau',return_value=(dict(st),{k:'FotMob' for k in st})), \
+         patch.object(nap,'ty_so_ky',return_value=(1,0)):
+        r=K.so_lieu(1,(1,2,'2026-12-05T12:30:00Z'),'PL',['A','B'])
+    return r['stats']['yellow_cards']==(2,1) and K.so_do('card',r,0)==3
+
+def _ca33_the_ngoai_san_goi():
+    """C33.8: trận mẫu có thẻ HLV/không trên sân mà gói chưa xác nhận đã cộng vào vang/do → chặn."""
+    from khuon.anti import kiem_goi
+    d=_anti_mau('truoc_mau.json')
+    r=next(x for x in d['tran'][0]['phong_do']['khach'] if 'Coach' in (x.get('ghi_chu_the') or ''))
+    r.pop('vang_gom_ngoai_san')
+    return any('C33.8' in x and 'vang_gom_ngoai_san' in x for x in kiem_goi(d))
+
+CASES+=[('12','Mục 12 – lượt chấm: thẻ HLV / không trên sân tính cho đội đó (Nam 11/12)',_ca12_cham_the_hlv),
+        ('33','C33.8 – gói Anti phải cộng thẻ HLV/không trên sân vào vang/do của đội (mục 12)',_ca33_the_ngoai_san_goi)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

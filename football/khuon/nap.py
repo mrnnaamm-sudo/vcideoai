@@ -642,6 +642,11 @@ def nap_ngay(ma,ngay,chi_tran=None,*,refresh=False):
     return _nap_fotmob(ma,ngay,chi_tran,refresh=refresh)
 
 
+def anti_luc_luong(ngay):
+    from khuon.anti import duong_luc_luong
+    return duong_luc_luong(ngay)
+
+
 @lru_cache(maxsize=4)
 def nguon_bo_sung(path=None):
     p=Path(path) if path else Path(ROOT)/'results'/'nguon_bo_sung_J1_04-06.json'
@@ -736,7 +741,7 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
                        for tid,team,vdqg,name in zip((th,ta),teams,domestic,(hn,an))]
             H,fh,fxh,HH=home.result()
             A,fa,fxa,AH=away.result()
-        evidence=nguon_bo_sung(os.environ.get('KHUON_LUC_LUONG'))
+        evidence=nguon_bo_sung(os.environ.get('KHUON_LUC_LUONG') or anti_luc_luong(ngay))   # mục 33(d): bản tin gói Anti
         updates=evidence.get(ma,{}).get(ngay,{})
         eh_tin,ea_tin=(_extra(updates,nm) for nm in (hn,an))
         if (eh_tin or ea_tin) and not evidence.get('kiem_luc_utc'):

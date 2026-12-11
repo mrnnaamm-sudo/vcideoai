@@ -39,6 +39,14 @@ NGAY=a.ngay; D=dt.date.fromisoformat(NGAY); DK=a.ma_tep or D.strftime('%d-%m'); 
 GD=a.thu_muc_gia or Path(f'khuon/gia/{NGAY}')
 if D<dt.date(2026,12,4):
     cong_chan.bao_loi(['Ngày trước 04/12/2026: dùng hồ sơ lịch sử đã lưu'])
+# Mục 33(d): gói Antigravity của ngày (nếu có) – cổng C33 kiểm khuôn rồi chuyển vào chỗ bộ máy đọc; không có gói → như cũ.
+from khuon import anti as ANTI
+try:
+    ANTI_NAP=ANTI.nap(NGAY,thu_muc_gia=GD)
+except ANTI.LoiGoi as exc:
+    cong_chan.bao_loi([str(exc)],a.bien_ban)
+if ANTI_NAP:
+    print(f"[Anti] {len(ANTI_NAP['goi'])} gói, {ANTI_NAP['tran']} trận; giá Pinnacle bàn từ gói: {ANTI_NAP['gia_pinnacle'] or 'không đổi'}",file=sys.stderr)
 UO=json.load(open(f'{GD}/nguoi_dung.json')) if os.path.exists(f'{GD}/nguoi_dung.json') else {}
 TC=json.load(open(f'rules/tinh_chat_{DK}.json')) if os.path.exists(f'rules/tinh_chat_{DK}.json') else {}
 BEFORE=cong_chan.doc_bat_buoc(a.doc_lai,a.bien_ban)

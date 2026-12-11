@@ -1,0 +1,63 @@
+# Khuôn dữ liệu Antigravity "anti-1" (A1 mục 33)
+
+Áp cho cả 6 tab: CL, EL, PL, LL, BL, J1. Mỗi tệp JSON là **một giải, một ngày (giờ VN của giờ đá), một giai đoạn**.
+
+- Tên tệp: `football/khuon/anti_goi/<YYYY-MM-DD>/<GIAI>_<truoc|t20>_<HHMM>.json`, ví dụ `CL_truoc_1430.json`, `CL_t20_0025.json`. HHMM là giờ VN lúc thu.
+- Kiểm trước khi chuyển: `python3 football/khuon/anti.py kiem <tệp>`. Chỉ chuyển khi in **"CỔNG C33 – ĐẠT 0 lỗi"**.
+- Mẫu đúng độ chi tiết: `truoc_mau.json` (Arsenal – Real Madrid, trước trận) và `t20_mau.json` (Real Betis – Como, T−20).
+- Không bịa số. Trường không tìm được thì để `null` và thêm vào `thieu` một mục `{"muc": "<đường trường>", "ly_do": "<lý do>"}`. Đường trường bỏ chỉ số, ví dụ `phong_do.khach.xg`, `gia.card`, `trong_tai.mau_12_thang.pen`.
+- Thời điểm luôn ở dạng ISO có múi giờ, ví dụ `2026-12-10T03:00:00+07:00`. Giá dùng số thập phân, ví dụ `1.877`. Mốc dùng số, ví dụ `-0.25`.
+
+## Phần đầu tệp
+
+| Trường | Bắt buộc | Ghi chú |
+|---|---|---|
+| `khuon` | có | luôn `"anti-1"` |
+| `giai_doan` | có | `"truoc"` (phân tích trước trận) hoặc `"t20"` (chụp trong 35 phút trước giờ đá) |
+| `giai` | có | `CL`, `EL`, `PL`, `LL`, `BL`, `J1` |
+| `ngay` | có | ngày VN của giờ đá, `YYYY-MM-DD` |
+| `thu_luc` | có | thời điểm thu gói |
+| `bo_thi_truong` | không | kèo người dùng bỏ, ví dụ `["card"]` (EL 11/12). J1 đã tự bỏ thẻ |
+| `tran` | có | danh sách trận (mọi trận của giải trong ngày, hoặc đúng danh sách Nam giao) |
+
+## Mỗi trận
+
+| Trường | Nội dung |
+|---|---|
+| `nha`, `khach`, `gio_da`, `vong`, `san` | tên đội theo FotMob, giờ đá +07:00, vòng, sân (thành phố, sức chứa) |
+| `elo` | `{"nha": 2034, "khach": 1995}` theo ClubElo (J1: Elo BXH) |
+| `trong_tai` | `ten`, `quoc_tich`, `mau_12_thang` {`tran`, `vang_tb`, `tb_giai`, `do`, `pen`, `loi_tb`}, `mau_theo_giai` [{`pham_vi`, `tran`, `vang_tb`, `do`, `pen`, `loi_tb`}], `to_var`. Chưa công bố: bỏ `ten`, ghi `ly_do_chua_cong_bo` |
+| `bxh.nha` / `bxh.khach` | `giai_dang_da` (hạng, T-H-B, bàn, điểm), `vdqg` (hạng, số trận, điểm, khoảng cách), `muc_tieu` (động lực có căn cứ) |
+| `lich.nha` / `lich.khach` | `tran_truoc` {`thoi_gian`, `doi_thu`, `giai`, `san`, `ty_so`}, `ngay_nghi` (số ngày, vd 3.15), `tran_ke` {`thoi_gian`, `doi_thu`, `giai`, `cach_ngay`} |
+| `doi_hinh` | `trang_thai`: `chinh_thuc` / `du_kien` / `chua_cong_bo`; `du_kien_cong_bo` (giờ). Mỗi đội: `so_do` ("4-2-3-1"); chính thức thì `xi` đủ 11 + `du_bi`; dự kiến thì `nguon_du_kien` [{`nguon`, `so_do`, `xi` 11 người, `khac_biet`}]; `trieu_tap` khi CLB công bố |
+| `luc_luong.nha` / `.khach` | danh sách (rỗng nếu đủ quân). Mỗi người: `ten`, `loai` (`injury`/`suspension`/`doubt`/`available`/`illness`/`other`), `trang_thai` (`out` vắng / `unknown` nghi ngờ / `in` sẵn sàng), `ly_do`, `tap_lai`, `mau_thuan` (nguồn nói khác nhau), `du_kien_tro_lai`; treo giò bắt buộc `ap_dung_giai` (án chỉ ở giải quốc nội thì không vắng ở cúp châu Âu) |
+| `gia` | danh sách giá. Mỗi dòng: `tt` (`hc` chấp bàn, `tot` tài xỉu bàn, `cor` góc FT, `h1` góc H1, `card` thẻ, `chc` chấp góc), `ky` (`FT`/`H1`), `loai_moc` (`chinh` = mốc chính đang hiển thị, `phu` = mốc phụ), `nha_cai`, `moc`, `cua1`, `gia1`, `cua2`, `gia2`, `thoi_diem`, `quy_tac` (tùy chọn). Chấp: cửa 1 là đội nhà, mốc theo đội nhà. Tài xỉu: cửa 1 là Tài. Mỗi thị trường của giải cần **một mốc chính đủ giá hai cửa cùng nhà cái**, kèm thang mốc phụ |
+| `gia_tham_khao` | 1X2, chấp góc H1, chấp thẻ, nhà cái thứ hai… (chỉ đối chiếu) |
+| `phong_do.nha` / `.khach` | **10 trận** VĐQG + C1/EL (J1: ACL), mới nhất trước, không cúp quốc nội, giao hữu, Conference League. Mỗi trận: `thoi_gian`, `giai`, `nhom` (`VĐQG`/`C1`/`EL`/`ACL`), `san` (`Nhà`/`Khách`), `doi_thu`, và các cặp [đội, đối thủ]: `h1`, `ft`, `goc_h1`, `goc_ft`, `vang`, `do`, `xg`, `sut`, `trung_dich`; `ghi_chu_the` |
+| `doi_dau` | `tran` [{`thoi_gian`, `giai`, `san`, `chu_nha`, `h1`, `ft` (chủ nhà–khách), `goc_h1`, `goc_ft`, `vang`, `do`}], `giao_huu_bo` (giao hữu để riêng), `do_phu` |
+| `thieu` | mục còn thiếu hoặc cần cập nhật sát giờ, mỗi mục có `ly_do` |
+| `t20` (chỉ gói t20) | `chup_gia_luc`, `keo_goc` [{`tt`, `moc_goc` (mốc lần phân tích trước), `gia_moc_goc` [cửa 1, cửa 2] ở đúng mốc gốc lúc T−20, `moc_chinh_hien_tai`, `gia_moc_chinh`, `lech`}] cho mọi thị trường của giải |
+
+## Đếm thẻ (A1 mục 12)
+
+Vàng = 1, đỏ trực tiếp = 2, 1 vàng rồi đỏ trực tiếp = 3, 2 vàng → đỏ = 2. **Thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, cầu thủ không trên sân, HLV, ban huấn luyện) đều tính cho đội đó.** Trận có thẻ HLV hoặc thẻ "Not on pitch": cộng vào `vang`/`do` của đội đó, ghi rõ ở `ghi_chu_the` và đặt `"vang_gom_ngoai_san": true`. Thiếu cờ này thì cổng C33.8 chặn.
+
+## Giá (A1 mục 6, 33(d))
+
+Giá Nam gửi luôn là giá duy nhất. Giá Pinnacle chấp bàn và tài xỉu bàn trong gói chỉ được dùng khi Nam chưa gửi giá. Giá góc FT, góc H1, thẻ, chấp góc trong gói chỉ để đối chiếu. Anti vẫn phải chụp đủ để Codex so sánh.
+
+## Lỗi cổng C33
+
+| Mã | Phần |
+|---|---|
+| C33.0 | đầu tệp |
+| C33.1 | định danh trận, Elo |
+| C33.2 | thời điểm thu (trước giờ đá; t20 trong 35 phút) |
+| C33.3 | trọng tài |
+| C33.4 | BXH, mục tiêu, lịch, ngày nghỉ |
+| C33.5 | đội hình |
+| C33.6 | lực lượng |
+| C33.7 | giá |
+| C33.8 | phong độ 10 trận |
+| C33.9 | đối đầu |
+| C33.10 | so sánh T−20 |
