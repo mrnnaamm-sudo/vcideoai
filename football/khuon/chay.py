@@ -60,7 +60,10 @@ if len(KNOWN)!=sum(bool(b.get('identity')) for b in BASE):
     cong_chan.bao_loi(['Hồ sơ chốt trùng khóa ngày/trận/thị trường/đội'])
 
 OUT=a.thu_muc_ket_qua
-PREV={x['mid']:x.get('xi') for x in cong_chan.doc_bat_buoc(a.ban_truoc,a.bien_ban) if x['mk']=='hc'} if a.ban_truoc else {}
+_BAN_TRUOC=cong_chan.doc_bat_buoc(a.ban_truoc,a.bien_ban) if a.ban_truoc else []
+PREV={x['mid']:x.get('xi') for x in _BAN_TRUOC if x['mk']=='hc'}
+# Nam 11/12 (3.4): giá/mốc lần phân tích trước để lượt chốt so – engine.gia_nguoc
+PREV_GIA={(x['mid'],x['mk']):dict(line=x.get('line'),side=x.get('side'),odds=x.get('odds')) for x in _BAN_TRUOC}
 for _ma in a.giai.split(','):
     if a.so_do and _ma not in SO:
         cong_chan.bao_loi([f'{a.so_do}: sơ đồ dòng chưa có tab {_ma}'])
@@ -296,7 +299,7 @@ for ma in a.giai.split(','):
                      and not str(P2.get('source')).startswith('Anti ') else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
                 card=dict(ref=ref,kv_card=kv.get('card'),char=char,elo=(eh,ea),big=(eh>=1800 and ea>=1800) or derby or decisive,pl=(ma=='PL')),
                 time=r['gio'],lab=r['lab'],hn=shown_h,an=shown_a,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=' • '.join(filter(None,(r.get('nguon_tran'),odds_text))),tinh_chat=dict(tcm,derby=derby,quyet_dinh=decisive,nhieu_loi=many_fouls,het_dong_luc=no_motivation),
-                fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,identity=identity[mk],kick=r['kick'],
+                fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,gia_truoc=PREV_GIA.get((mid,mk)) if a.chot else None,identity=identity[mk],kick=r['kick'],
                 odds_sources=odds_trace,nguon_muc=provenance,xi_chinh_thuc=r['xi_chinh_thuc'],
                 samples=[r['H'],r['A']] if mk=='hc' else None,
                 n_ft=so_mau_15(ma,r['H'],r['A'],can_the='card' in U),
