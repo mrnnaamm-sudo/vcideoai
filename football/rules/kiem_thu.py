@@ -1430,6 +1430,23 @@ def _ca12_chuan_hoa_ket_qua():
     return (a==((4,0),(0,1)) and diem_the(v,(2,0),(1,1))==6 and b==((4,4),(0,2)) and diem_the(k,(2,4),(1,2))==12
             and the_chuan_hoa({},(1,2),(0,1))==((1,2),(0,1)))
 
+def _ca33_cloud_chung_va_quyen():
+    """Anti trên cloud: gói ĐẠT chép sang thư mục chung; lay lấy từ thư mục chung; agy không dùng --dangerously-skip-permissions."""
+    import tempfile, shutil
+    from khuon import anti
+    cu=(anti.CHUNG,anti.THU_MUC,anti._git)
+    with tempfile.TemporaryDirectory() as tmp:
+        t=Path(tmp); anti.CHUNG=t/'chung'/'anti_goi'; anti.THU_MUC=t/'kho'; (t/'chung').mkdir()
+        anti._git=lambda *a,**k: type('R',(),{'returncode':1})()
+        try:
+            src=t/'x'/'2026-12-10'/'CL_truoc_0900.json'; src.parent.mkdir(parents=True)
+            shutil.copy2(Path(anti.__file__).parent/'anti_mau'/'truoc_mau.json',src)
+            q=anti._sao_chung(src); r=anti.lay()
+            ok=Path(q).exists() and (anti.THU_MUC/'2026-12-10'/'CL_truoc_0900.json').exists() and 'thư mục chung' in r
+        finally:
+            anti.CHUNG,anti.THU_MUC,anti._git=cu
+    return ok and '--dangerously-skip-permissions' not in anti.CO_AGY and '--sandbox' in anti.CO_AGY
+
 CASES+=[('12','Mục 12 – chấm kết quả quy đổi thẻ vàng thứ hai như mẫu, bù đỏ thống kê tổng có mà sự kiện thiếu (09/12)',_ca12_chuan_hoa_ket_qua)]
 
 
@@ -1879,7 +1896,8 @@ CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, khôn
         ('33','Mục 33(d) – giá Pinnacle bàn vào bản giá; mọi giá vào tham chiếu (giá phân tích góc/thẻ qua gia_chinh); bản tin lực lượng + XI chính thức',_ca33_nap_gia_va_tin),
         ('33','Mục 33(d) – giá người dùng vẫn đứng trước bản giá Pinnacle trong chuỗi giá',_ca33_gia_nguoi_dung_truoc),
         ('33','Mục 33(e) – không có gói → không chặn, bộ máy nạp như cũ',_ca33_khong_goi_khong_chan),
-        ('33','Mục 33(d) – gộp giá giữ bản mới nhất, bản cũ sang _truoc (14(1))',_ca33_gop_giu_moi_nhat)]
+        ('33','Mục 33(d) – gộp giá giữ bản mới nhất, bản cũ sang _truoc (14(1))',_ca33_gop_giu_moi_nhat),
+        ('33','Mục 33 – Anti trên cloud: gói ĐẠT chép thư mục chung, lay lấy về, quyền hạn chế (Nam 11/12)',_ca33_cloud_chung_va_quyen)]
 
 def _ca12_cham_the_hlv():
     """Lượt chấm (ket_qua.so_lieu): thẻ vàng HLV và thẻ cầu thủ không trên sân tính cho đội đó (Nam 11/12)."""
