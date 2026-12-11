@@ -56,6 +56,8 @@ def so_lieu(fid,identity,ma,names):
             ht=nap.ty_so_ky(d,45)
             if short=='FT':
                 stats,source=nap.thong_ke_mau(d,g)
+                if stats.get('yellow_cards') and stats.get('red_cards'):   # mục 12: quy đổi vàng thứ hai như mẫu
+                    stats['yellow_cards'],stats['red_cards']=nap.the_chuan_hoa(d,stats['yellow_cards'],stats['red_cards'])
             else:
                 first,second=(nap.stats_of(d['content'],part) for part in ('FirstHalf','SecondHalf'))
                 for field,k in (('cf_ca','corners'),('yellow_cards','yellow_cards'),('red_cards','red_cards')):

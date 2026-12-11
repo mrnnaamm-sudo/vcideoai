@@ -1391,6 +1391,22 @@ def _ca12_dem_the():
             and ev==((1,1),(1,0)) and sum(ev[0])+2*sum(ev[1])==diem_the(md('Yellow','YellowRed','Red')))
 
 
+def _ca12_chuan_hoa_ket_qua():
+    """Mục 12 (09/12): chấm kết quả quy đổi vàng thứ hai như mẫu, và bù đỏ thống kê tổng có mà sự kiện thiếu."""
+    from khuon.nap import the_chuan_hoa, diem_the
+    md=lambda *c:{'content':{'matchFacts':{'events':{'events':[{'type':'Card','card':x,'isHome':h} for x,h in c]}}}}
+    # Villarreal–Sabah: nhà 3 vàng + 1 vàng thứ hai, khách 1 đỏ trực tiếp; tổng FotMob vàng 2–0, đỏ 1–1
+    v=md(('Yellow',True),('Yellow',True),('Yellow',True),('YellowRed',True),('Red',False))
+    a=the_chuan_hoa(v,(2,0),(1,1))
+    # AEK–Galatasaray: sự kiện thiếu đỏ của cầu thủ dự bị khách; tổng đỏ 1–2
+    k=md(*[('Yellow',True)]*3,('YellowRed',True),*[('Yellow',False)]*4,('Red',False))
+    b=the_chuan_hoa(k,(2,4),(1,2))
+    return (a==((4,0),(0,1)) and diem_the(v,(2,0),(1,1))==6 and b==((4,4),(0,2)) and diem_the(k,(2,4),(1,2))==12
+            and the_chuan_hoa({},(1,2),(0,1))==((1,2),(0,1)))
+
+CASES+=[('12','Mục 12 – chấm kết quả quy đổi thẻ vàng thứ hai như mẫu, bù đỏ thống kê tổng có mà sự kiện thiếu (09/12)',_ca12_chuan_hoa_ket_qua)]
+
+
 def _ca19_mo_hinh():
     from model import evaluate
     rec=lambda home:dict(gf=1,ga=1,cf=5,ca=5,cor=10,h1=4,cards=4,home=home)
