@@ -63,6 +63,10 @@ def so_lieu(fid,identity,ma,names):
                     stats[field]=tuple(x+y for x,y in zip(a,b)) if a and b else None
                 c1=nap._pair(first.get('corners'))
                 stats['h1']=sum(c1) if c1 else None
+            ev=nap.the_su_kien(d) if short=='FT' else None   # hiệp phụ: sự kiện gồm cả ngoài 90 phút
+            if ev and stats.get('yellow_cards') is not None and stats.get('red_cards') is not None:
+                # mục 12: vàng thứ hai tính 1 vàng, không cộng đỏ → vàng + 2×đỏ = điểm thẻ (như nap.ban_ghi)
+                stats['yellow_cards'],stats['red_cards']=ev
     except (RuntimeError,KeyError,ValueError,TypeError):
         pass
     pending=bool(d and not d['header']['status'].get('finished') and not d['header']['status'].get('cancelled')
