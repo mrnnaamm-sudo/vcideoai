@@ -27,7 +27,7 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 5. Anti lỗi hoặc chưa đăng nhập ở máy chạy lịch thì vẫn chốt như cũ (bộ máy tự lấy Pinnacle và FotMob), báo Nam một dòng.
 
 ## Quyền của Anti
-- Chạy ở chế độ `--mode accept-edits --sandbox`: chỉ tìm web và ghi tệp được giao. Không chạy shell, không git push, không ghi Sheet, không sửa A1/bộ máy.
+- Model Gemini 4 Hydrogen (High) (`--model gemini-4-hydrogen-high`, settings.json do `tools/khoi_phuc_dang_nhap.sh` ghi). Chạy ở chế độ `--mode accept-edits --sandbox`: chỉ tìm web và ghi tệp được giao. Không chạy shell, không git push, không ghi Sheet, không sửa A1/bộ máy.
 - Quy tắc: `GEMINI.md` (gốc kho) và kỹ năng `.agents/skills/anti-lay-du-lieu`, `.agents/skills/anti-t20`.
 
 ## Dự phòng: Anti trên Windows
