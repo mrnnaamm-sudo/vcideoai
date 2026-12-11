@@ -23,7 +23,8 @@ def kiem(engine,ngay):
                 if abs(pf2-o['pf'])>1e-6: err.append(f"{tag}: mục 8 AT/AU: xác suất công bằng lưu {o['pf']:.4f} ≠ tính lại {pf2:.4f}")
             pm_gia=(o['evm']+1)/o['odds']
             psa=(o['ps']+o['pf'])/2
-            ev_check=o['odds']*(0.4*pm_gia+0.3*psa+0.3*o['pf'])-1
+            w=(0.1,0.3,0.6) if o['mk']=='cor' else (0.4,0.3,0.3)   # mục 8 (Nam 11/12, PR 86): góc FT 10/30/60
+            ev_check=o['odds']*(w[0]*pm_gia+w[1]*psa+w[2]*o['pf'])-1
             if abs(psa-o['psa'])>1e-6 or abs(ev_check-o['ev'])>1e-6:
                 err.append(f"{tag}: mẫu co hoặc EV không khớp mục 8")
             pe=(o['ev']+1)/o['odds']; gap=pe-o['pf']

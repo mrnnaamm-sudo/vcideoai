@@ -28,6 +28,16 @@ def _ten(ay):
     return next((x.split(' @', 1)[0] for x in phan if ' @' in x), phan[0])
 
 
+def _ly_do_ev(ay):
+    """Lý do dự phòng (11/12): khi AY không có câu 'Mục 8/9/hạ theo', ghi EV mới + câu nhận định ngay sau kỳ vọng
+    (vd 'EV +1,4% • EV dưới 2% sau khi co mẫu về thị trường', 'EV +5,7% • kèo thẻ RR riêng (mục 29)')."""
+    phan = [x.strip() for x in str(ay or '').split(' • ')]
+    ev = next((x.split(' (', 1)[0] for x in phan if x.startswith('EV ')), None)
+    i = next((k for k, x in enumerate(phan) if x.startswith('kỳ vọng')), None)
+    nd = phan[i + 1] if i is not None and i + 1 < len(phan) and not re.match(r'^(C\+?|B|A|tier |Mục )', phan[i + 1]) else None
+    return [x for x in (ev, nd) if x]
+
+
 DAU_GHI_CHU = ('Thay đổi tier', 'Ghi chú thay đổi tier')
 GIOI_HAN_GHI_CHU = 8000
 
@@ -55,7 +65,7 @@ def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=N
         phan = [f"tier {cu_t} → {moi_t}" if not equal_cell(cu_t, moi_t) else f"giữ tier {moi_t}"]
         if cu_n != moi_n:
             phan.append(f"{cu_n or 'không nhãn'} → {moi_n or 'bỏ nhãn'}")
-        ly_do = LY_DO.findall(str(moi_ay or ''))
+        ly_do = LY_DO.findall(str(moi_ay or '')) or _ly_do_ev(moi_ay)
         dong_doi.append(f"• {tran}: {_ten(moi_ay)} – {'; '.join(phan)}" + (f" ({'; '.join(x.strip() for x in ly_do[:2])})" if ly_do else ''))
     cu = {c: v for c, v in (notes_cu or {}).items() if c not in ('A1', 'B1') and la_ghi_chu_9g(v)}
     if not dong_doi and not cu:
