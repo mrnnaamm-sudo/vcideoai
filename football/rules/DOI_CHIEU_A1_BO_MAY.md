@@ -1,5 +1,5 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 11/12/2026 15:54 (giờ VN) • Mã phiên bản quy chuẩn: **6952c39847ad** • Bộ máy ghim: **6952c39847ad**
+Lập lúc 11/12/2026 15:57 (giờ VN) • Mã phiên bản quy chuẩn: **59f07fc7a40d** • Bộ máy ghim: **59f07fc7a40d**
 **KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
@@ -12,7 +12,7 @@ Lập lúc 11/12/2026 15:54 (giờ VN) • Mã phiên bản quy chuẩn: **6952c
 | Europa League | — | LỆCH | chưa đọc |
 | J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 246/246 ĐẠT
+## 2. Ca kiểm ý nghĩa: 247/247 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -26,7 +26,7 @@ Lập lúc 11/12/2026 15:54 (giờ VN) • Mã phiên bản quy chuẩn: **6952c
 | 5 | Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24). LỌC VÀO KÈO THẺ (Nam | 1f62da4fcdf9 | 1f62da4fcdf9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ | 12/12 |
 | 6 | Trước trận | 75cbf34fe73b | 75cbf34fe73b | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 10/10 |
 | 7 | Tin lực lượng | 5c199614424f | 5c199614424f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong / nguon_web.py (án J1, Transfermarkt); AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 10/10 |
-| 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | 9777014347f9 | 9777014347f9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 19/19 |
+| 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | a35cb303024c | a35cb303024c | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 20/20 |
 | 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | d16aee37363f | d16aee37363f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 13/13 |
 | 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 1/1 |
 | 11 | Tái sử dụng dữ liệu đã có trong file trước, chỉ tra web phần mới/thiếu. | 1ce05d97aac1 | 1ce05d97aac1 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • tái dùng tệp đã tải (g/, d28/fm, j1/fm) | 1/1 |
@@ -36,7 +36,7 @@ Lập lúc 11/12/2026 15:54 (giờ VN) • Mã phiên bản quy chuẩn: **6952c
 | 15 | TRẬN KHÔNG ĐỦ SỐ LIỆU | f1764f438a5d | f1764f438a5d | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '15' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 5/5 |
 | 16 | KIỂM TRA KÈO BẤT THƯỜNG (bắt buộc trước khi chấm tier) | cf37705765d5 | cf37705765d5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '16' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 17/17 |
 | 17 | BỐ CỤC BẮT BUỘC MỖI TAB (mọi giải, mọi ngày, giống hệt tab Champions League) | d5d60086fa69 | d5d60086fa69 | ✔ | Khuôn ghi sheet • khung hiển thị chung theo B1 (khuon/hien_thi.py: A5 6 khối, I5 căn cứ, kết luận, phong độ, trọng tài); cổng C17.8 + nghiệm thu thật tools/kiem_hien_thi.py | 13/13 |
-| 18 | RR LÀ THƯỚC ĐO HIỆU QUẢ PHÂN TÍCH | da8ba0477da9 | da8ba0477da9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • C+ trong model.tier; tổng kết tuần theo lịch | 20/20 |
+| 18 | RR LÀ THƯỚC ĐO HIỆU QUẢ PHÂN TÍCH | da8ba0477da9 | da8ba0477da9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • C+ trong model.tier; tổng kết tuần theo lịch | 21/21 |
 | 19 | MÔ HÌNH XÁC SUẤT (mẫu tối đa 10 trận/đội) | 7e7d6be2a5b5 | 7e7d6be2a5b5 | ✔ | Mô hình xác suất (model.py) • model.evaluate, model.chc_eval | 1/1 |
 | 20 | SÂN NHÀ / SÂN KHÁCH (bắt buộc tách) | c7c4b84d609e | c7c4b84d609e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '20(d)' • áp cho: Chấp bàn • (a)(b) trong model.vblend | 4/4 |
 | 21 | HỆ SỐ GIẢI (thông số PHỤ, chỉ dùng khi hai đội khác giải – cúp châu Âu) | 2c6531a1a9dc | 2c6531a1a9dc | ✔ | Mô hình xác suất (model.py) • model.evaluate tham số coef (trận khác giải) | 1/1 |
@@ -246,10 +246,10 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — 16.2 – Transfermarkt JAP1: án hiện tại, nguy cơ vòng sau và độ phủ
 - ✔ ĐẠT — Mục 7/33 – XI dự kiến từ gói Anti bỏ qua XI trận trước (lastStarting11), lấy nguồn dự kiến kế tiếp (11/12)
 
-### Mục 8 — ✔ khớp (mã 9777014347f9)
+### Mục 8 — ✔ khớp (mã a35cb303024c)
 **A1:**
 
-8. Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11): (a) mẫu = tỷ lệ đạt trong 10 trận hai đội (gộp, tính hoàn/thắng-thua nửa); MẪU CO VỀ THỊ TRƯỜNG = (mẫu + xác suất công bằng nhà cái)/2 trước khi tính EV và lợi thế; hòa vốn = 1/odds (giá người dùng nếu có). (b) Xác suất mô hình theo mục 19. Xác suất công bằng = (1/odds cửa chọn) ÷ (1/odds cửa chọn + 1/odds cửa kia). Xác suất ước tính = 40% mô hình + 30% mẫu đã co + 30% công bằng (thiếu giá cửa kia: 55% mô hình + 45% mẫu); EV% = xác suất ước tính × odds − 1. Tier A: EV ≥ 10%, EV mô hình ≥ 10%, lệch so với thị trường (ước tính − công bằng) ≤ 8 điểm %, mẫu thô nghiêng hơn thị trường, mẫu đã co ≥ hòa vốn, tin tức/trọng tài không phản bác. Kèo đạt A/B mà lệch thị trường > 8 điểm → tối đa C+, không Ưu tiên/TOP (rà soát 28/11: nhóm lệch > 8 điểm 12 kèo ROI −23,8%, dự báo thắng 63% – thực tế 40%). Tier B: EV ≥ 5%, EV mô hình > 0, mẫu thô nghiêng hơn thị trường, mẫu đã co ≥ hòa vốn. C+ (mục 18b): EV ≥ 2%, mẫu đã co ≥ hòa vốn +3 điểm, odds ≥ 1,65, mô hình cùng chiều, mẫu ≥ 8 trận (dưới 8 → C). Mô hình NGƯỢC CHIỀU → tối đa C. Kèo thẻ vẫn theo mục 5. Chờ giá: kèo chưa có giá thật luôn tier C (không vào); nếu mẫu ≥ 65% và mô hình ≥ 58% thì ghi 'đủ B chờ giá' để chấm lại ngay khi có giá. Kết luận ghi 'mẫu x% / hòa vốn y% • EV +z% (mô hình w%) • kỳ vọng …' và '[Thử mục 8 (a)(b); tier cách cũ: …]'. Cách cũ (để so sánh): A = mẫu ≥ hòa vốn +25 điểm & EV ≥ 12%; B = mẫu ≥ hòa vốn +9 điểm, mẫu ≥ 55%, EV ≥ 5%.
+8. Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11): (a) mẫu = tỷ lệ đạt trong 10 trận hai đội (gộp, tính hoàn/thắng-thua nửa); MẪU CO VỀ THỊ TRƯỜNG = (mẫu + xác suất công bằng nhà cái)/2 trước khi tính EV và lợi thế; hòa vốn = 1/odds (giá người dùng nếu có). (b) Xác suất mô hình theo mục 19. Xác suất công bằng = (1/odds cửa chọn) ÷ (1/odds cửa chọn + 1/odds cửa kia). Xác suất ước tính = 40% mô hình + 30% mẫu đã co + 30% công bằng (thiếu giá cửa kia: 55% mô hình + 45% mẫu); RIÊNG kèo GÓC FT (Nam duyệt 11/12 sau backtest 178 kèo góc 23/11–06/12: mô hình góc FT dự báo kém hơn thị trường, Brier 0,2437 so với 0,2360 sau sửa, RR 1R −18,06R → −5,11R, tốt hơn ở cả hai tuần): kỳ vọng góc co 50% về mốc thị trường trước khi tính xác suất mô hình (λ = (kỳ vọng + mốc)/2, phương sai 1,35λ) và trọng số 10% mô hình + 30% mẫu đã co + 60% công bằng; góc H1 và chấp góc giữ 40/30/30 (backtest không cải thiện); EV% = xác suất ước tính × odds − 1. Tier A: EV ≥ 10%, EV mô hình ≥ 10%, lệch so với thị trường (ước tính − công bằng) ≤ 8 điểm %, mẫu thô nghiêng hơn thị trường, mẫu đã co ≥ hòa vốn, tin tức/trọng tài không phản bác. Kèo đạt A/B mà lệch thị trường > 8 điểm → tối đa C+, không Ưu tiên/TOP (rà soát 28/11: nhóm lệch > 8 điểm 12 kèo ROI −23,8%, dự báo thắng 63% – thực tế 40%). Tier B: EV ≥ 5%, EV mô hình > 0, mẫu thô nghiêng hơn thị trường, mẫu đã co ≥ hòa vốn. C+ (mục 18b): EV ≥ 2%, mẫu đã co ≥ hòa vốn +3 điểm, odds ≥ 1,65, mô hình cùng chiều, mẫu ≥ 8 trận (dưới 8 → C). Mô hình NGƯỢC CHIỀU → tối đa C. Kèo thẻ vẫn theo mục 5. Chờ giá: kèo chưa có giá thật luôn tier C (không vào); nếu mẫu ≥ 65% và mô hình ≥ 58% thì ghi 'đủ B chờ giá' để chấm lại ngay khi có giá. Kết luận ghi 'mẫu x% / hòa vốn y% • EV +z% (mô hình w%) • kỳ vọng …' và '[Thử mục 8 (a)(b); tier cách cũ: …]'. Cách cũ (để so sánh): A = mẫu ≥ hòa vốn +25 điểm & EV ≥ 12%; B = mẫu ≥ hòa vốn +9 điểm, mẫu ≥ 55%, EV ≥ 5%.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc
 
@@ -273,6 +273,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Trọng số ước tính 40/30/30 (thiếu giá cửa kia 55/45) và mẫu đã co = (mẫu + công bằng)/2 – đúng như A1 mục 8(b)
 - ✔ ĐẠT — C+ cần mẫu ≥ 8 trận: 8 trận → C+; 7 trận → C
 - ✔ ĐẠT — Kết luận có tier cách cũ để so sánh (mục 8)
+- ✔ ĐẠT — Mục 8 (Nam 11/12): góc FT co kỳ vọng 50% về mốc + trọng số 10/30/60; góc H1 giữ 40/30/30
 
 ### Mục 9 — ✔ khớp (mã d16aee37363f)
 **A1:**
@@ -456,6 +457,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Trọng số ước tính 40/30/30 (thiếu giá cửa kia 55/45) và mẫu đã co = (mẫu + công bằng)/2 – đúng như A1 mục 8(b)
 - ✔ ĐẠT — C+ cần mẫu ≥ 8 trận: 8 trận → C+; 7 trận → C
 - ✔ ĐẠT — Kết luận có tier cách cũ để so sánh (mục 8)
+- ✔ ĐẠT — Mục 8 (Nam 11/12): góc FT co kỳ vọng 50% về mốc + trọng số 10/30/60; góc H1 giữ 40/30/30
 
 ### Mục 19 — ✔ khớp (mã 7e7d6be2a5b5)
 **A1:**

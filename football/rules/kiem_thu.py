@@ -2082,6 +2082,21 @@ def _ca26e_gia_nguoc():
 
 CASES+=[('26','Mục 26(e) lúc chốt (Nam 11/12): mốc ngược ≥ ¼ hoặc giá cửa chọn tăng ≥ 0,05 so với lần phân tích → bỏ Ưu tiên/TOP',_ca26e_gia_nguoc)]
 
+def _ca8_goc_ft():
+    """Mục 8 (Nam 11/12): góc FT co kỳ vọng 50% về mốc và trọng số 10/30/60; góc H1 giữ 40/30/30."""
+    import model
+    H=[dict(gf=1,ga=1,cf=6,ca=6,cor=13,h1=6,cards=4,home=True) for _ in range(10)]
+    A=[dict(gf=1,ga=1,cf=6,ca=6,cor=13,h1=6,cards=4,home=False) for _ in range(10)]
+    kv,out=model.evaluate(H,A,{'cor':(9.5,1.9,1.9),'h1':(4.5,1.9,1.9)})
+    c=out['cor']['sides'][0]; h=out['h1']['sides'][0]
+    lam=(kv['cor']+9.5)/2
+    pm_co=(model.tot_ev(model.nb_pmf(lam,lam*1.35),9.5,1.9,True)+1)/1.9
+    return (abs((c['evm']+1)/1.9-pm_co)<1e-9 and kv['cor']>lam
+            and abs(c['pe']-(0.1*pm_co+0.3*c['psa']+0.6*c['pf']))<1e-9
+            and abs(h['pe']-(0.4*(h['evm']+1)/1.9+0.3*h['psa']+0.3*h['pf']))<1e-9)
+
+CASES+=[('8','Mục 8 (Nam 11/12): góc FT co kỳ vọng 50% về mốc + trọng số 10/30/60; góc H1 giữ 40/30/30',_ca8_goc_ft)]
+
 CASES+=[('6','Mục 6/33 – Nam chưa gửi giá: góc/thẻ/chấp góc lấy giá Anti nhiều nguồn (Pinnacle trước); Nam gửi thì chỉ giá Nam (Nam 11/12)',_ca06_gia_anti)]
 
 if __name__=='__main__':
