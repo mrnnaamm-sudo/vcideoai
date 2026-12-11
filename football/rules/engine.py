@@ -112,9 +112,20 @@ def _grade(b):
         elif kvc is not None:
             kvc*=f24
         cdev=abs(kvc-x['line']) if kvc is not None else None
-        t=tier(s,'card',True,ref_ok,cdev,d_pick)
-        if t=='B?': t='C'
-        step('5',f"trọng tài lệch {d_pick:+.2f} theo cửa chọn" if d_pick is not None else 'trọng tài thiếu mẫu (< 10 trận) → không lên C+/B',t,
+        # mục 5 (Nam 11/12, review RR 23/11–06/12: thẻ 90 kèo −6,38R; lọc dưới đây 31 kèo +13,38R):
+        # (T1) chỉ VÀO khi giá ≤ 2,0 VÀ mô hình − công bằng ≥ 5 điểm VÀ trọng tài đủ mẫu ≥ 10 trận, không ngược cửa ≥ 0,5;
+        # đạt → C+ (½R), không đạt → C (không vào). (T3) tạm khóa tier A/B thẻ → không có 'Thẻ ưu tiên'.
+        pmh=(s['evm']+1)/s['odds'] if (s['odds'] and s.get('evm') is not None) else None
+        lech=(pmh-s['pf']) if (pmh is not None and s.get('pf') is not None) else None
+        ly=[]
+        if not s['odds'] or s['odds']>2.0: ly.append('giá > 2,0' if s['odds'] else 'chưa có giá')
+        if lech is None or lech<0.05: ly.append('mô hình lệch thị trường < 5 điểm' if lech is not None else 'thiếu xác suất công bằng')
+        if d_pick is None: ly.append('trọng tài thiếu mẫu (< 10 trận)')
+        elif not ref_ok: ly.append(f'trọng tài ngược cửa {d_pick:+.2f}')
+        t='C' if ly else 'C+'
+        step('5',(f"trọng tài lệch {d_pick:+.2f} theo cửa chọn" if d_pick is not None else 'trọng tài thiếu mẫu')+
+             (f"; lệch mô hình {lech*100:+.1f} điểm" if lech is not None else '')+
+             ('; không vào (T1): '+', '.join(ly) if ly else '; đạt lọc T1 → C+ (½R); khóa A/B (T3)'),t,
              state='✓' if d_pick is not None else 'thiếu dữ liệu')
         # mục 24: Tài thẻ chỉ xét B khi hệ số ≥ 1,0; derby/trận quyết định không vào Xỉu thẻ
         if pick_tai and f24<1.0 and t in('A','B'): t='C+'

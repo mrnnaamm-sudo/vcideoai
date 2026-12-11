@@ -1,5 +1,5 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 11/12/2026 13:17 (giờ VN) • Mã phiên bản quy chuẩn: **9a48ff37aaac** • Bộ máy ghim: **9a48ff37aaac**
+Lập lúc 11/12/2026 15:43 (giờ VN) • Mã phiên bản quy chuẩn: **265a7e0d4cff** • Bộ máy ghim: **265a7e0d4cff**
 **KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
@@ -12,20 +12,20 @@ Lập lúc 11/12/2026 13:17 (giờ VN) • Mã phiên bản quy chuẩn: **9a48f
 | Europa League | — | LỆCH | chưa đọc |
 | J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 240/240 ĐẠT
+## 2. Ca kiểm ý nghĩa: 244/244 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
 |---|---|---|---|---|---|---|
 | đầu | QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ tab NBA), MỌI GIẢI | c656364a4952 | c656364a4952 | ✔ | Phần mở đầu – phạm vi áp dụng (mọi tab bóng đá, trừ NBA, RR tuần, Kèo đã vào) | 0/0 |
 | 0 | A1 = BỘ MÁY (bắt buộc, từ 27/11 tối) | 07032fe9d24d | 07032fe9d24d | ✔ | Quy trình theo lịch • khuon/nguon.py: REQUIRED, resolve, apply; khuon/chay.py, rules/a1_sync.py, rules/audit.py, rules/noi_dung.py và khuon/kiem_du.py | 19/19 |
-| 1 | Dữ liệu | 041eb27e2e03 | 041eb27e2e03 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: mẫu 10 trận VĐQG + C1/EL (ACL với giải châu Á); audit kiểm đầu vào | 3/3 |
+| 1 | Dữ liệu | 041eb27e2e03 | 041eb27e2e03 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: mẫu 10 trận VĐQG + C1/EL (ACL với giải châu Á); audit kiểm đầu vào | 4/4 |
 | 2 | Bù số liệu | 756db4814bac | 756db4814bac | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • run_day: bù số liệu từ trận C1/EL gần nhất | 3/3 |
 | 3 | Bảng phong độ (cột L trở đi) | 10f220b0754f | 10f220b0754f | ✔ | Khuôn ghi sheet • khối phong độ trong dải vung_phong_do của khuon/giai.py (cong_chan.khoi_bo_sung chỉ cấp dòng trong dải; cổng C3.2) | 2/2 |
 | 4 | Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ | 658296451e0e | 658296451e0e | ✔ | Khuôn ghi sheet • nap.py / nguon_web.py (J.League, PitchLabStats); nap.py / nguon_web.py (J.League, PitchLabStats); khối trọng tài trong dải vung_trong_tai của khuon/giai.py, khung đọc ở khuon/hien_thi.py (phong_do.py / noi_dung.py) | 5/5 |
-| 5 | Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24) (SIẾT sau RR kỳ 0 | 3888a52deb55 | 3888a52deb55 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ | 11/11 |
+| 5 | Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24). LỌC VÀO KÈO THẺ (Nam | 1f62da4fcdf9 | 1f62da4fcdf9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ | 12/12 |
 | 6 | Trước trận | 75cbf34fe73b | 75cbf34fe73b | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 10/10 |
-| 7 | Tin lực lượng | 5c199614424f | 5c199614424f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong / nguon_web.py (án J1, Transfermarkt); AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 9/9 |
+| 7 | Tin lực lượng | 5c199614424f | 5c199614424f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong / nguon_web.py (án J1, Transfermarkt); AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 10/10 |
 | 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | 9777014347f9 | 9777014347f9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 19/19 |
 | 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | d16aee37363f | d16aee37363f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 12/12 |
 | 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 1/1 |
@@ -45,12 +45,12 @@ Lập lúc 11/12/2026 13:17 (giờ VN) • Mã phiên bản quy chuẩn: **9a48f
 | 24 | TÍNH CHẤT TRẬN CHO KÈO THẺ (nhân vào kỳ vọng thẻ) | 0a40c7974de7 | 0a40c7974de7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '24' • áp cho: Thẻ | 4/4 |
 | 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 1/1 |
 | 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 38c0101423d3 | 38c0101423d3 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 3/3 |
-| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | a57ec37c9ce3 | a57ec37c9ce3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 19/19 |
+| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | a57ec37c9ce3 | a57ec37c9ce3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 21/21 |
 | 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | c4cbb5e5ae76 | c4cbb5e5ae76 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
-| 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | e799394475f8 | e799394475f8 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 7/7 |
+| 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | a60bcf2a03f4 | a60bcf2a03f4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 6/6 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | a9cbc00dc87c | a9cbc00dc87c | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
 | 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ – là dữ kiện bổ sung giúp phân | 64bbca7a18a4 | 64bbca7a18a4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 22/22 |
-| 32 | TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23 | 5a3092608558 | 5a3092608558 | ✔ | Khuôn ghi sheet • khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung) | 5/5 |
+| 32 | TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23 | 5a3092608558 | 5a3092608558 | ✔ | Khuôn ghi sheet • khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung) | 6/6 |
 | 33 | ĐẦU VÀO TỪ ANTIGRAVITY (Anti) – KHUÔN DỮ LIỆU VÀ LƯỢT T−20 (Nam 11/12, mọi tab, | ab37c90f099d | ab37c90f099d | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33 | 13/13 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
@@ -148,6 +148,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mẫu chỉ VĐQG + C1/EL (+ACL); không cúp quốc nội
 - ✔ ĐẠT — C01.1: ACL Two và Elite East là hai nhãn riêng
 - ✔ ĐẠT — 13.7 – Primary league theo hạng, vòng loại và loại cúp quốc nội
+- ✔ ĐẠT — Mục 1 – gói Anti: phong độ chỉ VĐQG cao nhất + cúp châu lục; cúp quốc nội/hạng dưới → chặn (Nam 11/12)
 
 ### Mục 2 — ✔ khớp (mã 756db4814bac)
 **A1:**
@@ -186,25 +187,26 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — 16.5 – PitchLabStats: khớp trọng tài, mẫu thẻ cùng mùa trước trận
 - ✔ ĐẠT — C3.2/C4.2 – J1 L5 đọc thêm dải mở rộng (chạy lại không đổi); ghi ngoài dải bị chặn
 
-### Mục 5 — ✔ khớp (mã 3888a52deb55)
+### Mục 5 — ✔ khớp (mã 1f62da4fcdf9)
 **A1:**
 
-5. Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24) (SIẾT sau RR kỳ 0: thẻ 6T–12B = −7,47R): chỉ lên Tier B khi mẫu đội ≥ 70% VÀ trọng tài cùng chiều rõ (lệch ≥ ±0,5 vàng/trận so với TB giải, mẫu ≥ 10 trận) VÀ kỳ vọng thẻ (TB hai đội × hệ số trọng tài) lệch mốc ≥ 0,6; thiếu một điều kiện → không lên B: chỉ xét C+ (½R mô phỏng, không Ưu tiên/TOP) theo điều kiện C+ của mục 8 khi trọng tài đủ mẫu ≥ 10 trận và không ngược cửa chọn từ 0,5 vàng/trận trở lên (lệch theo cửa chọn > −0,5); không đạt → Tier C (người dùng chọn 05/12); không vào Tài thẻ mốc thấp giá cao. Kèo thẻ tính RR RIÊNG và chỉ được ưu tiên theo mục 29.
+5. Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24). LỌC VÀO KÈO THẺ (Nam 11/12, thay quy tắc B/C+ cũ; review RR 23/11–06/12: thẻ 90 kèo −6,38R, trong đó giá > 2,0 có 17 kèo −10,78R và Tài thẻ trận quá lệch 14 kèo −8,68R; kèo đạt lọc dưới đây 31 kèo +13,38R, hai tuần đều dương): (T1) kèo thẻ chỉ VÀO (Tier C+, ½R mô phỏng) khi đủ cả: giá cửa chọn ≤ 2,0; xác suất mô hình (EV mô hình + 1)/giá trừ xác suất công bằng ≥ 5 điểm % (thiếu giá cửa kia → không vào); trọng tài đủ mẫu ≥ 10 trận và không ngược cửa chọn từ 0,5 vàng/trận trở lên (lệch theo cửa chọn > −0,5). Thiếu một điều kiện → Tier C (không vào). Các giới hạn mục 24 và 29 (trận QUÁ LỆCH, derby/trận quyết định với Xỉu thẻ, tin lực lượng, kèo bất thường) áp tiếp sau T1. (T3) TẠM KHÓA Tier A/B cho kèo thẻ: thẻ tối đa C+, không có nhãn 'Thẻ ưu tiên' cho đến khi có ≥ 30 kèo thẻ đã vào với RR dương (xét lại ở tổng kết tuần). (T2, chờ backtest) Hạ kỳ vọng thẻ 0,2 thẻ (mô hình đang dự báo cao hơn thực tế +0,22) – chưa áp. Kèo thẻ tính RR RIÊNG (mục 29): RR thẻ chính thức = kèo thẻ đã VÀO (C+); RR toàn bộ kèo thẻ ghi kèm để tham khảo.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
-- ✔ ĐẠT — Thẻ: mẫu ≥ 70%, trọng tài cùng chiều ≥ 0,5, kỳ vọng lệch mốc ≥ 0,6, EV ≥ 5% → B
+- ✔ ĐẠT — Thẻ đạt T1 (giá ≤ 2,0, mô hình lệch thị trường ≥ 5 điểm, trọng tài đủ mẫu không ngược) → C+ (½R); khóa A/B (T3, Nam 11/12)
 - ✔ ĐẠT — Thẻ: trọng tài thiếu mẫu (< 10 trận) → không lên B
-- ✔ ĐẠT — Biên: trọng tài lệch +0,51 → B; +0,49 → không B
-- ✔ ĐẠT — Biên: kỳ vọng thẻ lệch mốc 0,61 → B; 0,59 → không B
-- ✔ ĐẠT — Biên: mẫu thẻ 70% → B; 69% → không B
-- ✔ ĐẠT — Biên: trọng tài đủ 10 trận → xét B; 9 trận → không B
-- ✔ ĐẠT — Biên: Thẻ EV 5,01% → B; 4,99% → không B
+- ✔ ĐẠT — Biên T1: giá thẻ 2,00 → C+; 2,01 → C (không vào)
+- ✔ ĐẠT — Biên T1: mô hình lệch thị trường 5,1 điểm → C+; 4,9 điểm → C
+- ✔ ĐẠT — T3: thẻ không lên A/B kể cả mẫu 90%, trọng tài +1,0, kỳ vọng lệch mốc 2,0
+- ✔ ĐẠT — T1: Tài thẻ giá 2,30 dù EV cao → C (không vào)
+- ✔ ĐẠT — Biên: trọng tài đủ 10 trận → C+; 9 trận → C (không vào)
+- ✔ ĐẠT — T1: thiếu xác suất công bằng (thiếu giá cửa kia) → C
 - ✔ ĐẠT — Thẻ C+: trọng tài ngược −0,49 → C+; −0,51 → C
-- ✔ ĐẠT — Thẻ C+: mẫu co ≥ hòa vốn +3 → C+; +2,9 → C
-- ✔ ĐẠT — Thẻ C+: EV 2,01% → C+; 1,99% → C
-- ✔ ĐẠT — Thẻ C+: odds 1,65 → C+; 1,64 → C
+- ✔ ĐẠT — T1 không xét mẫu co: mẫu co thấp vẫn C+ khi đạt T1
+- ✔ ĐẠT — T1: mô hình ngược chiều (EV mô hình < 0) → C
+- ✔ ĐẠT — T1: không có sàn giá – giá 1,60 lệch 7,5 điểm → C+
 
 ### Mục 6 — ✔ khớp (mã 75cbf34fe73b)
 **A1:**
@@ -242,6 +244,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — 15.3 – Thiếu khóa unavailable thì thử nguồn kế, XI trận trước không dùng
 - ✔ ĐẠT — 16.1 – J.League: đúng giải, đội, ngày áp án và giờ công bố
 - ✔ ĐẠT — 16.2 – Transfermarkt JAP1: án hiện tại, nguy cơ vòng sau và độ phủ
+- ✔ ĐẠT — Mục 7/33 – XI dự kiến từ gói Anti bỏ qua XI trận trước (lastStarting11), lấy nguồn dự kiến kế tiếp (11/12)
 
 ### Mục 8 — ✔ khớp (mã 9777014347f9)
 **A1:**
@@ -523,7 +526,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Tài thẻ khi hệ số tính chất < 1,0 (hết động lực) → tối đa C+
 - ✔ ĐẠT — Derby / trận quyết định → không vào Xỉu thẻ (C)
-- ✔ ĐẠT — Biên: Tài thẻ hệ số đúng 1,0 → được B
+- ✔ ĐẠT — Biên: Tài thẻ hệ số đúng 1,0 → giữ C+
 - ✔ ĐẠT — Hệ số: derby ×1,15; trận quyết định ×1,10; phạm lỗi nhiều ×1,05; hết động lực ×0,92
 
 ### Mục 25 — ✔ khớp (mã 06f00223529f)
@@ -566,6 +569,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — C27.3: đối chiếu XI vào/ra so lượt trước, tính lại số trùng
 - ✔ ĐẠT — 14.4 – XI chưa công bố hợp lệ khi phân tích, chốt bắt buộc hai đội
 - ✔ ĐẠT — 16.3 – J.League: 11 starter mỗi đội, đúng trận, bỏ XI thiếu người
+- ✔ ĐẠT — Mục 27(c)(d) – XI dự kiến nguồn ngoài ghép tên viết khác (tên đệm/họ), không ghép khi mơ hồ (11/12)
 - ✔ ĐẠT — Tin lực lượng phản bác (hạ) → hạ 1 bậc
 - ✔ ĐẠT — Thiếu khối lực lượng bị báo lỗi
 - ✔ ĐẠT — C07.1: Án Yuta Arai đi vào lực lượng Tokyo Verdy đúng ngày
@@ -575,6 +579,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — 15.3 – Thiếu khóa unavailable thì thử nguồn kế, XI trận trước không dùng
 - ✔ ĐẠT — 16.1 – J.League: đúng giải, đội, ngày áp án và giờ công bố
 - ✔ ĐẠT — 16.2 – Transfermarkt JAP1: án hiện tại, nguy cơ vòng sau và độ phủ
+- ✔ ĐẠT — Mục 7/33 – XI dự kiến từ gói Anti bỏ qua XI trận trước (lastStarting11), lấy nguồn dự kiến kế tiếp (11/12)
 
 ### Mục 28 — ✔ khớp (mã c4cbb5e5ae76)
 **A1:**
@@ -588,20 +593,19 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Góc: cờ lối đá ỦNG HỘ → chỉ điểm cộng, không nâng
 - ✔ ĐẠT — C28.1/C28.2: Hồ sơ lối đá thiếu không được kết luận trung tính hay ✓
 
-### Mục 29 — ✔ khớp (mã e799394475f8)
+### Mục 29 — ✔ khớp (mã a60bcf2a03f4)
 **A1:**
 
-29. KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người dùng). (a) Kèo thẻ phụ thuộc nhiều vào diễn biến trên sân (thẻ đỏ, tỷ số, cách điều hành) nên không đòi hỏi RR cao như các kèo khác, nhưng KHÔNG được bỏ qua: mọi trận vẫn phân tích đủ mục 4, 5, 24 (trọng tài, mẫu đội, tính chất trận). (b) TÁCH RR: kèo thẻ KHÔNG tính vào khung RR chung (TOP, 2 kèo ưu tiên, Tier A/B/C, toàn bộ kèo, rà soát mục 26, tổng kết tuần mục 18); có bảng 'KÈO THẺ • RR RIÊNG' ở mỗi tab và ở tab 'Tổng kết RR tuần' (theo tier, Tài/Xỉu, loại trận). Các kèo còn lại (chấp, bàn, góc FT, góc H1) phải phân tích chuẩn xác và được đánh giá bằng RR chung. (c) PHÂN LOẠI TRẬN cho kèo thẻ theo Elo (mục 25), chênh = |Elo nhà + 65 − Elo khách|: CÂN BẰNG < 100; CHÊNH VỪA 100–199; QUÁ LỆCH ≥ 200. TRẬN LỚN = hai đội ≥ 1800, derby/kình địch, trận quyết định (mục 24). NGOẠI HẠNG ANH = giải tranh chấp quyết liệt. Ghi loại trận ở cột BL dòng kèo thẻ. (d) ƯU TIÊN THẺ: chỉ ở trận CÂN BẰNG, TRẬN LỚN hoặc Ngoại hạng Anh (chênh < 200); mỗi trận tối đa 1 kèo nhãn 'Thẻ ưu tiên' (nhãn riêng, không chiếm chỗ Ưu tiên 1/2 và TOP khung giờ), phải đạt tier B theo mục 5. Trận QUÁ LỆCH: kèo thẻ tối đa C, không ưu tiên (nhất là Tài thẻ). Trận CHÊNH VỪA ngoài PL/trận lớn: tối đa B, không ưu tiên. (e) Số liệu nền tuần 23–29/11 (36 kèo thẻ C1 + EL): toàn bộ −6,89R; trận cân bằng 7T–4B +1,93R (Tài thẻ 6T–2B +3,18R); chênh vừa 6T–6B −0,75R; quá lệch 3T–10B −8,07R (Tài thẻ 1T–7B −6,29R) → xác nhận quy tắc. Khi tách thẻ, RR chung tuần từ +2,04R lên +8,93R (ROI 6,2%), 2 kèo ưu tiên B+ +5,61R (ROI 14,0%). (f) Tổng kết tuần so RR thẻ theo loại trận để chỉnh ngưỡng chênh Elo. (g) J1 LEAGUE: kèo thẻ khó đoán → TẠM BỎ QUA kèo thẻ ở tab J1 theo người dùng (27/11); dòng thứ 5 mỗi trận J1 dùng cho chấp góc FT (mục 30).
+29. KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người dùng). (a) Kèo thẻ phụ thuộc nhiều vào diễn biến trên sân (thẻ đỏ, tỷ số, cách điều hành) nên không đòi hỏi RR cao như các kèo khác, nhưng KHÔNG được bỏ qua: mọi trận vẫn phân tích đủ mục 4, 5, 24 (trọng tài, mẫu đội, tính chất trận). (b) TÁCH RR: kèo thẻ KHÔNG tính vào khung RR chung (TOP, 2 kèo ưu tiên, Tier A/B/C, toàn bộ kèo, rà soát mục 26, tổng kết tuần mục 18); có bảng 'KÈO THẺ • RR RIÊNG' ở mỗi tab và ở tab 'Tổng kết RR tuần' (theo tier, Tài/Xỉu, loại trận). Các kèo còn lại (chấp, bàn, góc FT, góc H1) phải phân tích chuẩn xác và được đánh giá bằng RR chung. (c) PHÂN LOẠI TRẬN cho kèo thẻ theo Elo (mục 25), chênh = |Elo nhà + 65 − Elo khách|: CÂN BẰNG < 100; CHÊNH VỪA 100–199; QUÁ LỆCH ≥ 200. TRẬN LỚN = hai đội ≥ 1800, derby/kình địch, trận quyết định (mục 24). NGOẠI HẠNG ANH = giải tranh chấp quyết liệt. Ghi loại trận ở cột BL dòng kèo thẻ. (d) ƯU TIÊN THẺ (TẠM KHÓA từ 11/12 theo mục 5 T3 – thẻ tối đa C+, không gắn nhãn; quy tắc dưới đây áp lại khi mở khóa): chỉ ở trận CÂN BẰNG, TRẬN LỚN hoặc Ngoại hạng Anh (chênh < 200); mỗi trận tối đa 1 kèo nhãn 'Thẻ ưu tiên' (nhãn riêng, không chiếm chỗ Ưu tiên 1/2 và TOP khung giờ), phải đạt tier B theo mục 5. Trận QUÁ LỆCH: kèo thẻ tối đa C, không ưu tiên (nhất là Tài thẻ). Trận CHÊNH VỪA ngoài PL/trận lớn: tối đa B, không ưu tiên. (e) Số liệu nền tuần 23–29/11 (36 kèo thẻ C1 + EL): toàn bộ −6,89R; trận cân bằng 7T–4B +1,93R (Tài thẻ 6T–2B +3,18R); chênh vừa 6T–6B −0,75R; quá lệch 3T–10B −8,07R (Tài thẻ 1T–7B −6,29R) → xác nhận quy tắc. Khi tách thẻ, RR chung tuần từ +2,04R lên +8,93R (ROI 6,2%), 2 kèo ưu tiên B+ +5,61R (ROI 14,0%). (f) Tổng kết tuần so RR thẻ theo loại trận để chỉnh ngưỡng chênh Elo. (g) J1 LEAGUE: kèo thẻ khó đoán → TẠM BỎ QUA kèo thẻ ở tab J1 theo người dùng (27/11); dòng thứ 5 mỗi trận J1 dùng cho chấp góc FT (mục 30).
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Trận QUÁ LỆCH (chênh ≥ 200 Elo) → thẻ tối đa C
 - ✔ ĐẠT — Trận CHÊNH VỪA ngoài PL/trận lớn → thẻ tối đa B
-- ✔ ĐẠT — Biên: chênh 200 Elo → QUÁ LỆCH (C); 199 → CHÊNH VỪA (PL giữ B)
+- ✔ ĐẠT — Biên: chênh 200 Elo → QUÁ LỆCH (C); 199 → CHÊNH VỪA (giữ C+)
 - ✔ ĐẠT — Biên: CHÊNH VỪA ngoài PL/trận lớn bị giới hạn B (không lên A)
-- ✔ ĐẠT — Biên: chênh 99 Elo = CÂN BẰNG → Thẻ ưu tiên; 100 = CHÊNH VỪA (ngoài PL) → không ưu tiên
-- ✔ ĐẠT — Biên: Ngoại hạng Anh chênh 190 Elo vẫn được Thẻ ưu tiên (chênh < 200)
+- ✔ ĐẠT — T3: không còn nhãn Thẻ ưu tiên (khóa B) – kể cả trận cân bằng / Ngoại hạng Anh
 - ✔ ĐẠT — J1 bỏ kèo thẻ
 
 ### Mục 30 — ✔ khớp (mã a9cbc00dc87c)
@@ -653,6 +657,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Bộ máy:** Khuôn ghi sheet • khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung)
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — C32.2 – ô AV chấp bàn rút gọn dần chữ mục tiêu dài, giữ Mục 7/23 và cờ (a)(b)(c) (11/12)
 - ✔ ĐẠT — C32.2 – XI chính thức: AY chỉ % khớp + số trụ cột lệch, BK tên gọn (không vượt giới hạn ô khi chốt)
 - ✔ ĐẠT — C32.2 – ô BK bộ máy sinh luôn ≤ 600 ký tự: rút gọn dần, giữ sơ đồ, 3 chỉ số, % khớp, cảnh báo trụ cột (05/12)
 - ✔ ĐẠT — C32.4 – khung hàng 1–5 (cả nhánh ngày cũ) không còn tên nguồn/tiêu đề Nguồn; bộ máy tự làm sạch, giá trị tràn bỏ qua
