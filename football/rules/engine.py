@@ -169,7 +169,7 @@ def _grade(b):
             t=DOWN[t]; step('28','cờ lối đá PHẢN BÁC: '+'; '.join(why),t); notes.append('Mục 28: cờ lối đá PHẢN BÁC ('+'; '.join(why)+') → hạ 1 bậc')
         else:
             step('28',f"lối đá {v}")
-            if v=='ủng hộ': notes.append('Mục 28: lối đá ủng hộ (điểm cộng, không nâng)')
+            if v=='ủng hộ': notes.append('Mục 28: lối đá ủng hộ (chỉ ghi nhận, không tính điểm cộng)')
     # mục 30(c): cờ NHIỀU GÓC CHO / DỒN ÉP của đối thủ phản bác cửa mình
     if mk=='chc' and ('cs' not in b or style):
         mine,opp=(b['names'][0],b['names'][1]) if s['side']==0 else (b['names'][1],b['names'][0])
@@ -371,6 +371,18 @@ def _order(c):
             if g['t']!=b['t'] or (b['s']['ev'] or 0)-(g['s']['ev'] or 0)>0.02000001:
                 break
             if g['mk'] in ('cor','h1','chc'):
+                c.insert(i,c.pop(j))
+                break
+    # mục 9: trong nhóm góc, kèo GÓC H1 đứng trước góc FT/chấp góc cùng tier khi EV chênh ≤ 2 điểm
+    for i in range(len(c)):
+        b=c[i]
+        if b['mk'] not in ('cor','chc'):
+            continue
+        for j in range(i+1,len(c)):
+            g=c[j]
+            if g['t']!=b['t'] or (b['s']['ev'] or 0)-(g['s']['ev'] or 0)>0.02000001:
+                break
+            if g['mk']=='h1':
                 c.insert(i,c.pop(j))
                 break
 

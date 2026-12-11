@@ -1,5 +1,5 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 11/12/2026 15:43 (giờ VN) • Mã phiên bản quy chuẩn: **265a7e0d4cff** • Bộ máy ghim: **265a7e0d4cff**
+Lập lúc 11/12/2026 15:49 (giờ VN) • Mã phiên bản quy chuẩn: **77781bc2b347** • Bộ máy ghim: **77781bc2b347**
 **KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
@@ -12,7 +12,7 @@ Lập lúc 11/12/2026 15:43 (giờ VN) • Mã phiên bản quy chuẩn: **265a7
 | Europa League | — | LỆCH | chưa đọc |
 | J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 244/244 ĐẠT
+## 2. Ca kiểm ý nghĩa: 245/245 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -27,7 +27,7 @@ Lập lúc 11/12/2026 15:43 (giờ VN) • Mã phiên bản quy chuẩn: **265a7
 | 6 | Trước trận | 75cbf34fe73b | 75cbf34fe73b | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 10/10 |
 | 7 | Tin lực lượng | 5c199614424f | 5c199614424f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong / nguon_web.py (án J1, Transfermarkt); AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 10/10 |
 | 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | 9777014347f9 | 9777014347f9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 19/19 |
-| 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | d16aee37363f | d16aee37363f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 12/12 |
+| 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | d16aee37363f | d16aee37363f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 13/13 |
 | 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 1/1 |
 | 11 | Tái sử dụng dữ liệu đã có trong file trước, chỉ tra web phần mới/thiếu. | 1ce05d97aac1 | 1ce05d97aac1 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • tái dùng tệp đã tải (g/, d28/fm, j1/fm) | 1/1 |
 | 12 | Cách đếm thẻ | 7b35a9ea7714 | 7b35a9ea7714 | ✔ | Mô hình xác suất (model.py) • model / recs: thẻ = vàng + 2×đỏ | 5/5 |
@@ -46,7 +46,7 @@ Lập lúc 11/12/2026 15:43 (giờ VN) • Mã phiên bản quy chuẩn: **265a7
 | 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 1/1 |
 | 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 38c0101423d3 | 38c0101423d3 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 3/3 |
 | 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | a57ec37c9ce3 | a57ec37c9ce3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 21/21 |
-| 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | c4cbb5e5ae76 | c4cbb5e5ae76 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
+| 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | fb7227aca7cd | fb7227aca7cd | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | a60bcf2a03f4 | a60bcf2a03f4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 6/6 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | a9cbc00dc87c | a9cbc00dc87c | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
 | 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ – là dữ kiện bổ sung giúp phân | 64bbca7a18a4 | 64bbca7a18a4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 22/22 |
@@ -284,6 +284,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mỗi trận tối đa 2 Ưu tiên, chỉ tier A/B
 - ✔ ĐẠT — Cùng tier, EV kém ≤ 2 điểm → kèo góc xếp TOP trên kèo bàn
+- ✔ ĐẠT — Cùng tier, EV kém ≤ 2 điểm → góc H1 xếp TOP trên góc FT; kém > 2 điểm → giữ góc FT
 - ✔ ĐẠT — Cửa có nguy cơ xoay tua không làm TOP
 - ✔ ĐẠT — Chọn Ưu tiên: kèo góc cùng tier, EV kém ≤ 2 điểm → xếp trên kèo bàn
 - ✔ ĐẠT — C00.2/C09.1: Lý do xếp hạng nằm sau mục 31, chốt thiếu kiểm tra kép ghi lý do
@@ -581,16 +582,16 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — 16.2 – Transfermarkt JAP1: án hiện tại, nguy cơ vòng sau và độ phủ
 - ✔ ĐẠT — Mục 7/33 – XI dự kiến từ gói Anti bỏ qua XI trận trước (lastStarting11), lấy nguồn dự kiến kế tiếp (11/12)
 
-### Mục 28 — ✔ khớp (mã c4cbb5e5ae76)
+### Mục 28 — ✔ khớp (mã fb7227aca7cd)
 **A1:**
 
-28. LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp dụng từ 28/11; kèo góc đang có RR tốt nhất). (a) Từ 10 trận mẫu (FotMob, tách sân theo mục 20), ghi cho mỗi đội: cầm bóng %; hướng tấn công cánh trái + phải / trung lộ % (≥ 72% cánh = ĐÁ CÁNH, ≤ 66% = TRUNG LỘ); số quả tạt/trận (≥ 20 tạt nhiều, ≤ 13 ít tạt) và số quả tạt đối thủ được phép thực hiện; chạm bóng trong vòng cấm đối thủ (ghi/để lọt); số cú đánh đầu (≥ 2,5 cú + tạt ≥ 17 = TẠT CÁNH ĐÁNH ĐẦU); cú sút bị chặn; góc được hưởng/để đối thủ hưởng FT và H1. (b) TỶ LỆ CHUYỂN ĐỔI RA GÓC: góc/quả tạt (≥ 0,33 cao, ≤ 0,20 thấp), góc/chạm bóng vòng cấm; và chiều ngược lại cho phòng ngự (góc thủng/quả tạt của đối thủ). (c) KỲ VỌNG GÓC THEO LỐI ĐÁ mỗi đội = trung bình của [(tạt của đội + tạt đối thủ cho phép)/2 × (chuyển đổi của đội + chuyển đổi đối thủ để thủng)/2] và cách tính tương tự với chạm bóng vòng cấm; cộng hai đội = kỳ vọng FT; H1 theo tỷ lệ góc H1 của hai đội. Cầm bóng dự kiến = (cầm bóng đội nhà + 100 − cầm bóng đội khách)/2. (d) CỜ LỐI ĐÁ: DỒN ÉP TẠO GÓC (một đội dự kiến cầm bóng ≥ 57%, đá cánh/tạt nhiều, đối thủ để chạm vòng cấm ≥ 27/trận) → bất lợi Xỉu góc (bài học EL 27/11: đội mạnh dồn ép làm thua Xỉu góc); TẠT GẶP ĐỐI THỦ CHO TẠT (đội tạt ≥ 17 gặp đối thủ cho tạt ≥ 21 và dự kiến ≥ 5,8 góc) → bất lợi Xỉu góc; HAI ĐỘI ĐÁ CÁNH + TẠT NHIỀU (cánh ≥ 72% và tạt ≥ 17 cả hai) → bất lợi Xỉu góc; HAI ĐỘI ÍT TẠT (≤ 15), HAI ĐỘI ĐÁ TRUNG LỘ (≤ 66%) hoặc HAI ĐỘI CHUYỂN ĐỔI THẤP (góc/tạt ≤ 0,22) → bất lợi Tài góc. (e) Ảnh hưởng (giống mục 27): cờ phản bác kèo đang chọn → hạ 1 bậc (A → B, B → C+, C+ → C) và bỏ khỏi Ưu tiên/TOP nếu xuống dưới B; cờ ủng hộ → chỉ ghi 'điểm cộng', không nâng tier; kỳ vọng theo lối đá gần như trùng mô hình mục 19 nên KHÔNG dùng riêng con số kỳ vọng để đổi tier, chỉ dùng cờ. Ghi vào cột BL 'Lối đá & góc (mục 28)' ở dòng Góc FT và Góc H1 của mỗi trận, và tóm tắt trong kết luận AY của kèo góc ưu tiên. (f) Kiểm chứng ban đầu trên 18 trận EL 27/11: cờ lối đá đúng 6 – sai 3 – hoàn 1 (mẫu rất nhỏ); 3 kèo Xỉu góc FT thua (Beşiktaş, Celta, Dinamo) không bị cờ nào bắt → tiếp tục theo dõi, tổng kết tuần 30/11 so RR kèo góc có cờ ủng hộ / phản bác / trung tính để chỉnh ngưỡng.
+28. LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp dụng từ 28/11; kèo góc đang có RR tốt nhất). (a) Từ 10 trận mẫu (FotMob, tách sân theo mục 20), ghi cho mỗi đội: cầm bóng %; hướng tấn công cánh trái + phải / trung lộ % (≥ 72% cánh = ĐÁ CÁNH, ≤ 66% = TRUNG LỘ); số quả tạt/trận (≥ 20 tạt nhiều, ≤ 13 ít tạt) và số quả tạt đối thủ được phép thực hiện; chạm bóng trong vòng cấm đối thủ (ghi/để lọt); số cú đánh đầu (≥ 2,5 cú + tạt ≥ 17 = TẠT CÁNH ĐÁNH ĐẦU); cú sút bị chặn; góc được hưởng/để đối thủ hưởng FT và H1. (b) TỶ LỆ CHUYỂN ĐỔI RA GÓC: góc/quả tạt (≥ 0,33 cao, ≤ 0,20 thấp), góc/chạm bóng vòng cấm; và chiều ngược lại cho phòng ngự (góc thủng/quả tạt của đối thủ). (c) KỲ VỌNG GÓC THEO LỐI ĐÁ mỗi đội = trung bình của [(tạt của đội + tạt đối thủ cho phép)/2 × (chuyển đổi của đội + chuyển đổi đối thủ để thủng)/2] và cách tính tương tự với chạm bóng vòng cấm; cộng hai đội = kỳ vọng FT; H1 theo tỷ lệ góc H1 của hai đội. Cầm bóng dự kiến = (cầm bóng đội nhà + 100 − cầm bóng đội khách)/2. (d) CỜ LỐI ĐÁ: DỒN ÉP TẠO GÓC (một đội dự kiến cầm bóng ≥ 57%, đá cánh/tạt nhiều, đối thủ để chạm vòng cấm ≥ 27/trận) → bất lợi Xỉu góc (bài học EL 27/11: đội mạnh dồn ép làm thua Xỉu góc); TẠT GẶP ĐỐI THỦ CHO TẠT (đội tạt ≥ 17 gặp đối thủ cho tạt ≥ 21 và dự kiến ≥ 5,8 góc) → bất lợi Xỉu góc; HAI ĐỘI ĐÁ CÁNH + TẠT NHIỀU (cánh ≥ 72% và tạt ≥ 17 cả hai) → bất lợi Xỉu góc; HAI ĐỘI ÍT TẠT (≤ 15), HAI ĐỘI ĐÁ TRUNG LỘ (≤ 66%) hoặc HAI ĐỘI CHUYỂN ĐỔI THẤP (góc/tạt ≤ 0,22) → bất lợi Tài góc. (e) Ảnh hưởng (giống mục 27): cờ phản bác kèo đang chọn → hạ 1 bậc (A → B, B → C+, C+ → C) và bỏ khỏi Ưu tiên/TOP nếu xuống dưới B; cờ ủng hộ → chỉ ghi nhận, KHÔNG tính điểm cộng, không nâng tier và không dùng làm lý do chọn Ưu tiên/TOP (Nam 11/12, review RR 23/11–06/12: kèo góc có cờ ủng hộ 30 kèo −10,68R, z −2,23; kèo bị cờ phản bác 20 kèo −9,75R nên GIỮ hạ bậc khi phản bác); kỳ vọng theo lối đá gần như trùng mô hình mục 19 nên KHÔNG dùng riêng con số kỳ vọng để đổi tier, chỉ dùng cờ. Ghi vào cột BL 'Lối đá & góc (mục 28)' ở dòng Góc FT và Góc H1 của mỗi trận, và tóm tắt trong kết luận AY của kèo góc ưu tiên. (f) Kiểm chứng ban đầu trên 18 trận EL 27/11: cờ lối đá đúng 6 – sai 3 – hoàn 1 (mẫu rất nhỏ); 3 kèo Xỉu góc FT thua (Beşiktaş, Celta, Dinamo) không bị cờ nào bắt → tiếp tục theo dõi, tổng kết tuần 30/11 so RR kèo góc có cờ ủng hộ / phản bác / trung tính để chỉnh ngưỡng.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Góc: cờ lối đá PHẢN BÁC cửa chọn → hạ 1 bậc (A → B)
-- ✔ ĐẠT — Góc: cờ lối đá ỦNG HỘ → chỉ điểm cộng, không nâng
+- ✔ ĐẠT — Góc: cờ lối đá ỦNG HỘ → chỉ ghi nhận, không tính điểm cộng, không nâng
 - ✔ ĐẠT — C28.1/C28.2: Hồ sơ lối đá thiếu không được kết luận trung tính hay ✓
 
 ### Mục 29 — ✔ khớp (mã a60bcf2a03f4)
