@@ -1514,6 +1514,16 @@ def _ca33_tom_tat_pinnacle_truoc():
     return f"tot {pin['moc']:g} " in tt and f"tot {pin['moc']-0.25:g} " not in tt
 
 
+def _ca01_phong_do_chi_vdqg_cao_nhat():
+    """Mục 1 (Nam 11/12): 10 trận chỉ VĐQG cao nhất + cúp châu lục; DFB-Pokal hay 2. Bundesliga ghi nhãn VĐQG → C33.8 chặn."""
+    from khuon import anti
+    ok=True
+    for ten in ('DFB Pokal','2. Bundesliga','EFL Championship'):
+        d=_anti_mau('truoc_mau.json'); d['tran'][0]['phong_do']['nha'][0]['giai']=ten
+        ok=ok and any('C33.8' in x and 'phong_do.nha[0].giai' in x for x in anti.kiem_goi(d))
+    return ok
+
+
 CASES+=[('12','Mục 12 – chấm kết quả quy đổi thẻ vàng thứ hai như mẫu, bù đỏ thống kê tổng có mà sự kiện thiếu (09/12)',_ca12_chuan_hoa_ket_qua)]
 
 
@@ -1968,7 +1978,8 @@ CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, khôn
         ('33','Mục 33(f) – Pinnacle một lần gọi toàn giải đủ 6 kèo gồm trận con Corners/Bookings + mốc phụ',_ca33_pinnacle_tran_con),
         ('33','C33.11 – Pinnacle mở kèo mà gói ghi thiếu giá → chặn; phần máy bù → đạt (HSV–S04 11/12)',_ca33_chan_thieu_keo_pinnacle_mo),
         ('33','C33.12 – tổng hợp phong độ/đối đầu do máy tính, sửa tay → chặn',_ca33_tong_hop_may),
-        ('33','Mục 33 – tom-tat ưu tiên mốc chính Pinnacle hơn nguồn dự phòng',_ca33_tom_tat_pinnacle_truoc)]
+        ('33','Mục 33 – tom-tat ưu tiên mốc chính Pinnacle hơn nguồn dự phòng',_ca33_tom_tat_pinnacle_truoc),
+        ('1','Mục 1 – gói Anti: phong độ chỉ VĐQG cao nhất + cúp châu lục; cúp quốc nội/hạng dưới → chặn (Nam 11/12)',_ca01_phong_do_chi_vdqg_cao_nhat)]
 
 def _ca12_cham_the_hlv():
     """Lượt chấm (ket_qua.so_lieu): thẻ vàng HLV và thẻ cầu thủ không trên sân tính cho đội đó (Nam 11/12)."""

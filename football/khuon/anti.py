@@ -39,6 +39,9 @@ GIAI_DOAN = ('truoc', 't20')
 THI_TRUONG = ('hc', 'tot', 'cor', 'h1', 'card', 'chc')
 TEN_TT = {'hc': 'Chấp bàn FT', 'tot': 'Tài/Xỉu bàn FT', 'cor': 'Tài/Xỉu góc FT', 'h1': 'Tài/Xỉu góc H1',
           'card': 'Tài/Xỉu thẻ FT', 'chc': 'Chấp góc FT'}
+HANG_DUOI = re.compile(r'(^|\s)(2|3)\.\s*(bundesliga|liga)|2\. bundesliga|championship|league one|league two|segunda|hypermotion|'
+                       r'laliga ?2|\bj2\b|\bj3\b|serie b|ligue 2|eerste divisie|liga portugal 2|cúp|pokal|fa cup|copa del rey|'
+                       r'carabao|efl cup|emperor|levain|coupe de france|coppa italia|conference league', re.I)
 NHOM_GIAI = ('VĐQG', 'C1', 'EL', 'ACL')          # mục 1: không cúp quốc nội, giao hữu, Conference League
 TRANG_THAI_XI = ('chinh_thuc', 'du_kien', 'chua_cong_bo')
 TRANG_THAI_CT = ('out', 'unknown', 'in')         # vắng / nghi ngờ / sẵn sàng
@@ -405,6 +408,8 @@ def _kiem_phong_do(K, m, nhan, thieu, gio):
                 if truoc and t > truoc:
                     K.them('C33.8', nhan, path + '.thoi_gian', 'xếp mới nhất trước')
                 truoc = t
+            if r.get('nhom') == 'VĐQG' and HANG_DUOI.search(str(r.get('giai') or '')):
+                K.them('C33.8', nhan, path + '.giai', 'VĐQG chỉ lấy giải CAO NHẤT của nước đó – bỏ hạng dưới (2. Bundesliga, Championship…) (mục 1)')
             if r.get('nhom') not in NHOM_GIAI:
                 K.them('C33.8', nhan, path + '.nhom', f'chỉ {NHOM_GIAI} – bỏ cúp quốc nội, giao hữu, Conference League (mục 1)')
             if r.get('san') not in ('Nhà', 'Khách'):
