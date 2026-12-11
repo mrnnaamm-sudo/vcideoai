@@ -9,6 +9,7 @@ ARC = 'Pinnacle Arcadia guest'
 SNAP = 'Bản tin đã đối chiếu'
 USER = 'Giá người dùng'
 PIN = 'Bản giá Pinnacle đã đối chiếu'
+ANTI = 'Gói Antigravity (nhiều nguồn)'
 JLEAGUE = 'J.League chính thức (J1)'
 TRANSFER = 'Transfermarkt (J1 JAP1)'
 SPORTSMOLE = 'Sports Mole'
@@ -76,17 +77,27 @@ SOURCE_SINCE = {(SPORTSMOLE,'J1'): '2026-12-05T04:16:00+00:00'}
 # Nam 08/12 (mục 6): người dùng đã gửi giá kèo nào thì CHỈ dùng giá đó, kể cả chấp/tài xỉu bàn.
 # Dấu vết kiểm trước mốc này giữ chuỗi cũ (Pinnacle → Arcadia) để hồ sơ đã ghi không bị coi là sai bước.
 MOC_GIA_NGUOI_DUNG = '2026-12-08T00:00:00+00:00'
+# Nam 11/12 (mục 6, 33): Anti tìm giá nhiều nguồn cho cả 6 kèo; Nam chỉ gửi giá khi Anti không tìm được.
+MOC_GIA_ANTI = '2026-12-11T00:00:00+00:00'
+
+
+def _tu(luc, moc):
+    try:
+        return not luc or utc(luc)>=utc(moc)
+    except (TypeError, ValueError, AttributeError):
+        return True
 
 
 def chain(field,market=None,*,league=None,luc=None):
+    anti=(ANTI,) if _tu(luc,MOC_GIA_ANTI) else ()
     if field=='price' and market not in ('hc','tot'):
-        return (USER,)
+        return (USER,*anti)
     if field=='price':
         try:
             cu=bool(luc) and utc(luc)<utc(MOC_GIA_NGUOI_DUNG)
         except (TypeError, ValueError, AttributeError):
             cu=False
-        return SOURCES['price'] if cu else (USER,*SOURCES['price'])
+        return SOURCES['price'] if cu else (USER,*SOURCES['price'],*anti)
     sources=SOURCES[field]
     if not league:
         return sources

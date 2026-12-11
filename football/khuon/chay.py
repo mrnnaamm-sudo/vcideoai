@@ -122,6 +122,14 @@ def moved(o1,o2,mk,side):
     back=((l2-l1>=0.25) if side==0 else (l1-l2>=0.25)) if mk=='hc' else ((l2-l1<=-0.25) if side==0 else (l2-l1>=0.25))
     p1,p2=(a1,a2) if side==0 else (b1,b2)
     return dict(back=back or ((l1==l2) and p2>=p1*1.05),txt=f"Pinnacle lần trước → lần chốt: mốc {l1:g} → {l2:g}, giá cửa chọn {p1} → {p2}")
+ANTI_TC=None
+def anti_odds(ma,hn,an,market):
+    """Mục 6/33 (Nam 11/12): giá Anti tìm được – khuon/anti.gia_chinh."""
+    global ANTI_TC
+    if ANTI_TC is None:
+        p=GD/'anti_tham_chieu.json'
+        ANTI_TC=json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+    return ANTI.gia_chinh(ANTI_TC,ma,hn,an,market)
 def user_odds(ma,hn,an):
     for k,v in UO.get(ma,{}).items():
         h,_,w=k.partition(' – ')
@@ -183,18 +191,29 @@ for ma in a.giai.split(','):
                         isinstance(v,(float,int)) and math.isfinite(v) for v in value) and min(value[1:])>1)
                     return {market:tuple(float(v) for v in value),'stamp':None,'source':NG.USER} if ok else None
                 # Mục 6 (Nam 08/12): người dùng đã gửi giá thì chỉ dùng giá đó, không tìm thêm nguồn.
+                def anti_price(market=market):
+                    q=anti_odds(ma,hn,an,market)
+                    return {market:q[0],'stamp':q[1],'source':f'Anti {q[2]}'} if q else None
                 selected,price_traces[market]=NG.resolve('price',{
                     NG.USER:user_price,
                     NG.PIN:lambda:snapshot if snapshot_ok(snapshot,market,a.chot) else None,
-                    NG.ARC:lambda:current_price(market)},market=market)
+                    NG.ARC:lambda:current_price(market),
+                    NG.ANTI:anti_price},market=market)
                 if selected:
                     prices[market]=selected
                     od[market]=selected[market]
             else:
                 value=U.get(market)
+                def anti_other(market=market):
+                    q=anti_odds(ma,hn,an,market)
+                    if q:
+                        prices[market]={market:q[0],'stamp':q[1],'source':f'Anti {q[2]}'}
+                        return q[0]
+                    return None
                 selected,price_traces[market]=NG.resolve('price',{NG.USER:lambda:tuple(value)
                     if isinstance(value,(list,tuple)) and len(value)==3 and all(
-                        isinstance(v,(float,int)) and math.isfinite(v) for v in value) and min(value[1:])>1 else None},
+                        isinstance(v,(float,int)) and math.isfinite(v) for v in value) and min(value[1:])>1 else None,
+                    NG.ANTI:anti_other},
                     market=market)
                 if selected:
                     od[market]=selected
@@ -269,9 +288,12 @@ for ma in a.giai.split(','):
                 nguon_ft=next((q['nguon_ft'] for q in H+A if q.get('nguon_ft')),None) if mk in ('cor','h1','chc') else None,
                 h2h_nguon=r.get('h2h_nguon'),
                 names=([shown_h],[shown_a]),flags=r['cs']['fl'],cs=r['cs'],kv=kv,
-                price_src=(('Pinnacle '+(P2.get('stamp') or ('thiếu giờ chụp, ngày '+NGAY))+' • '+P2['source'])
+                price_src=((f"Anti {P2.get('stamp') or 'thiếu giờ chụp'} • {P2['source'][5:]}")
+                           if P2 and str(P2.get('source','')).startswith('Anti ') else
+                           ('Pinnacle '+(P2.get('stamp') or ('thiếu giờ chụp, ngày '+NGAY))+' • '+P2['source'])
                            if mk in('hc','tot') and P2 and P2.get('source')!=NG.USER else 'người dùng') if s['odds'] else None,
-                move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') and P2 and P2.get('source')!=NG.USER else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
+                move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') and P2 and P2.get('source') not in (NG.USER,None)
+                     and not str(P2.get('source')).startswith('Anti ') else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
                 card=dict(ref=ref,kv_card=kv.get('card'),char=char,elo=(eh,ea),big=(eh>=1800 and ea>=1800) or derby or decisive,pl=(ma=='PL')),
                 time=r['gio'],lab=r['lab'],hn=shown_h,an=shown_a,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=' • '.join(filter(None,(r.get('nguon_tran'),odds_text))),tinh_chat=dict(tcm,derby=derby,quyet_dinh=decisive,nhieu_loi=many_fouls,het_dong_luc=no_motivation),
                 fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,identity=identity[mk],kick=r['kick'],

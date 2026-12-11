@@ -37,6 +37,9 @@ def ax(b):
     if b['mk'] in ('hc', 'tot') and str(b.get('price_src') or '').startswith('Pinnacle'):
         gio = gio_vn(b.get('price_src'))
         return f'Giá lúc {gio}' if gio else 'Giá sát giờ (thiếu giờ chụp)'
+    if str(b.get('price_src') or '').startswith('Anti'):
+        gio = gio_vn(b.get('price_src'))
+        return f'Giá lúc {gio}' if gio else 'Giá sát giờ (thiếu giờ chụp)'
     return 'Giá người dùng gửi'
 
 

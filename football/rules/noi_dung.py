@@ -90,7 +90,7 @@ def loi_keo(rows,*,tab='J1'):
             if m not in keys or not re.search(rf'(?:^|; ){m} (?:✓|thiếu dữ liệu|chưa đánh giá|→ )',check):
                 err.append(f'{d.get("lab",d["mid"])} {cell}{r}/AY{r}: mục {m} thiếu trạng thái kiểm')
         if (d['asy'][1] and d['mk'] in ('hc','tot') and not str(d.get('price_src') or '').startswith('người dùng')
-                and not re.search(r'Pinnacle (?:\d{4}-\d\d-\d\dT\d\d:\d\d|thiếu giờ chụp)',ax)):
+                and not re.search(r'(?:Pinnacle|Anti) (?:\d{4}-\d\d-\d\dT\d\d:\d\d|thiếu giờ chụp)',ax)):
             err.append(f'{r}: C06.3 thiếu dấu thời điểm giá Pinnacle')
         if 'thiếu dữ liệu – mục 16(c1)(d)' in str(steps) and '16 thiếu dữ liệu' not in check:
             err.append(f'{r}: C16.2 ✓ nhưng thiếu đối chứng giá')

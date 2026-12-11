@@ -15,7 +15,7 @@ Claude = điều phối (chuyển dữ liệu, GHI Google Sheets các vùng Code
 
 ## 0b. Gói dữ liệu Antigravity (A1 mục 33, Nam 11/12, mọi tab)
 - Đầu mỗi lượt phân tích/chốt: `cd football && python3 -B khuon/anti.py lay` (kéo `khuon/anti_goi/` từ nhánh `anti/du-lieu`), rồi `python3 -B khuon/anti.py tom-tat <YYYY-MM-DD>` để xem gói, trận, giá, XI và mục thiếu. Không có gói → chạy như cũ.
-- `chay.py`/`chot.py` TỰ nạp gói của ngày (`khuon/anti.py nap`): cổng C33 kiểm khuôn; giá Pinnacle chấp/tài xỉu bàn vào bản giá khi Nam chưa gửi giá; giá góc/thẻ/chấp góc vào `khuon/gia/<ngày>/anti_tham_chieu.json` (chỉ đối chiếu); lực lượng, XI, mục tiêu vào bản tin `khuon/anti_goi/<ngày>/luc_luong.json`. Không chuyển tay, không sửa gói.
+- `chay.py`/`chot.py` TỰ nạp gói của ngày (`khuon/anti.py nap`): cổng C33 kiểm khuôn; giá Pinnacle chấp/tài xỉu bàn vào bản giá khi Nam chưa gửi giá; mọi giá vào `khuon/gia/<ngày>/anti_tham_chieu.json`, bộ máy lấy làm giá phân tích góc/thẻ/chấp góc (và bàn khi không có Pinnacle) khi Nam chưa gửi (Nam 11/12: Nam chỉ gửi khi Anti không tìm được); lực lượng, XI, mục tiêu vào bản tin `khuon/anti_goi/<ngày>/luc_luong.json`. Không chuyển tay, không sửa gói.
 - C33 chặn → dừng lượt, báo 01 nguyên văn (tệp, trận, trường, lý do) để Nam nhắc Anti sửa và đẩy lại.
 - Codex đối chiếu phong độ, trọng tài, đối đầu trong gói với số bộ máy tự nạp; lệch thì ghi lưu ý trong biên bản, không ghi đè. Lượt T−20: so `t20.keo_goc` (giá ở đúng mốc gốc, mốc chính hiện tại) và XI chính thức với lần phân tích trước, nêu trong báo cáo thay đổi.
 

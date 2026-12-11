@@ -1136,7 +1136,7 @@ def _ca16_thu_tu():
         'pred':(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE),
         'xi':(ng.FM,ng.ESPN,ng.JLEAGUE), 'ref':(ng.FM,ng.JLEAGUE),
         'ref_cards':(ng.FM,ng.PITCHLAB), 'table':(ng.FM,ng.ESPN,ng.SPORTSMOLE),
-        'xg':(ng.FM,), 'price':(ng.USER,ng.PIN,ng.ARC),
+        'xg':(ng.FM,), 'price':(ng.USER,ng.PIN,ng.ARC,ng.ANTI),
     }
     for field,chain in expect.items():
         attempts=[]
@@ -1147,7 +1147,7 @@ def _ca16_thu_tu():
         source,trace=ng.resolve(field,readers,market='hc')
         if ng.chain(field,'hc')!=chain or attempts!=list(chain) or source!=chain[-1] or trace['da_thu']!=attempts:
             return False
-    return (ng.chain('price','cor')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
+    return (ng.chain('price','cor')==(ng.USER,ng.ANTI) and ng.chain('price','cor',luc='2026-12-09T10:00:00+00:00')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
             and ng.chain('price','tot',luc='2026-12-06T10:00:00+00:00')==(ng.PIN,ng.ARC)   # hồ sơ trước 08/12 giữ chuỗi cũ
             and ng.chain('pred',league='LL')==(ng.FM,ng.SNAP,ng.SPORTSMOLE)
             and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB)
@@ -1876,7 +1876,7 @@ CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, khôn
         ('33','Mục 33 – hai mẫu Anti chuẩn (tệp Nam 10/12) đạt khuôn anti-1',_ca33_mau_dat),
         ('33','C33 – thiếu trường không lý do / cúp quốc nội trong phong độ → chặn; ghi lý do ở thieu → đạt',_ca33_thieu_truong_chan),
         ('33','C33 – gói t20 ngoài khung 35 phút hoặc XI thiếu người → chặn',_ca33_t20_khung_gio),
-        ('33','Mục 33(d) – chỉ giá Pinnacle bàn vào bản giá; góc/thẻ chỉ tham chiếu; bản tin lực lượng + XI chính thức',_ca33_nap_gia_va_tin),
+        ('33','Mục 33(d) – giá Pinnacle bàn vào bản giá; mọi giá vào tham chiếu (giá phân tích góc/thẻ qua gia_chinh); bản tin lực lượng + XI chính thức',_ca33_nap_gia_va_tin),
         ('33','Mục 33(d) – giá người dùng vẫn đứng trước bản giá Pinnacle trong chuỗi giá',_ca33_gia_nguoi_dung_truoc),
         ('33','Mục 33(e) – không có gói → không chặn, bộ máy nạp như cũ',_ca33_khong_goi_khong_chan),
         ('33','Mục 33(d) – gộp giá giữ bản mới nhất, bản cũ sang _truoc (14(1))',_ca33_gop_giu_moi_nhat)]
@@ -1907,6 +1907,23 @@ def _ca33_the_ngoai_san_goi():
 
 CASES+=[('12','Mục 12 – lượt chấm: thẻ HLV / không trên sân tính cho đội đó (Nam 11/12)',_ca12_cham_the_hlv),
         ('33','C33.8 – gói Anti phải cộng thẻ HLV/không trên sân vào vang/do của đội (mục 12)',_ca33_the_ngoai_san_goi)]
+
+def _ca06_gia_anti():
+    """Mục 6/33 (Nam 11/12): Nam chưa gửi → giá góc/thẻ/chấp góc lấy từ gói Anti (Pinnacle trước, rồi nhà cái khác); Nam gửi → chỉ giá Nam."""
+    from khuon import anti, nguon as ng, gon
+    d=_anti_mau('truoc_mau.json'); m=d['tran'][0]
+    tc={'CL':{'Arsenal – Real Madrid':{'gia':m['gia']+[dict(tt='cor',ky='FT',loai_moc='chinh',nha_cai='bet365',moc=10.5,cua1='Tài',gia1=1.9,cua2='Xỉu',gia2=1.9,thoi_diem='2026-12-09T14:00:00+07:00')]}}}
+    cor=anti.gia_chinh(tc,'CL','Arsenal','Real Madrid','cor'); h1=anti.gia_chinh(tc,'CL','Arsenal','Real Madrid','h1')
+    chc=anti.gia_chinh(tc,'CL','Arsenal','Real Madrid','chc')
+    chi_bet=anti.gia_chinh({'CL':{'Arsenal – Real Madrid':{'gia':[g for g in tc['CL']['Arsenal – Real Madrid']['gia'] if g['nha_cai']!='Pinnacle']}}},'CL','Arsenal','Real Madrid','cor')
+    readers={ng.USER:lambda:(9.5,1.8,2.0),ng.ANTI:lambda:cor[0]}
+    v_user,_=ng.resolve('price',readers,market='cor')
+    v_anti,tr=ng.resolve('price',{ng.USER:lambda:None,ng.ANTI:lambda:cor[0]},market='cor')
+    return (cor[0]==(9.5,1.893,1.935) and cor[2]=='Pinnacle' and h1[0]==(4.5,1.952,1.813) and chc[0]==(-1.0,1.917,1.877)
+            and chi_bet[0]==(10.5,1.9,1.9) and v_user==(9.5,1.8,2.0) and v_anti==cor[0] and tr['nguon']==ng.ANTI
+            and gon.ax(dict(mk='cor',s={'odds':1.9},price_src='Anti 2026-12-09T14:30:47+07:00 • Pinnacle'))=='Giá lúc 14:30 09/12')
+
+CASES+=[('6','Mục 6/33 – Nam chưa gửi giá: góc/thẻ/chấp góc lấy giá Anti nhiều nguồn (Pinnacle trước); Nam gửi thì chỉ giá Nam (Nam 11/12)',_ca06_gia_anti)]
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
