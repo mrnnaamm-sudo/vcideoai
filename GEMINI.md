@@ -13,7 +13,7 @@ Tệp này chỉ dành cho Antigravity. Claude đọc CLAUDE.md, Codex đọc h�
 - Một tệp cho mỗi giải, ngày (giờ VN) và giai đoạn: `football/khuon/anti_goi/<YYYY-MM-DD>/<GIAI>_<truoc|t20>_<HHMM>.json`.
 - Không bịa số. Không tìm được thì để `null` và ghi vào `thieu` kèm lý do.
 - Thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, HLV, ban huấn luyện) đều tính cho đội đó (A1 mục 12).
-- Phong độ: đúng 10 trận VĐQG + cúp châu lục (C1/EL, J1 thêm ACL Elite/Two), không lấy cúp quốc nội, giao hữu, Conference League.
+- Phong độ: đúng 10 trận VĐQG (chỉ giải CAO NHẤT, không hạng dưới) + cúp châu lục (C1/EL, J1 thêm ACL Elite/Two), không lấy cúp quốc nội, giao hữu, Conference League.
 - Giá: Anti tìm NHIỀU NGUỒN cho đủ 6 kèo (J1 5). Giá Anti tìm được là giá phân tích; Nam chỉ gửi giá kèo Anti không tìm được. Mỗi thị trường cần ít nhất một mốc chính đủ giá hai cửa cùng một nhà cái (Pinnacle trước, rồi nhà cái khác, mỗi nhà cái một dòng), kèm thang mốc phụ và thời điểm chụp. Mốc chấp ghi theo đội nhà. Không tìm được ở nguồn nào thì ghi `thieu` kèm các nguồn đã thử.
 
 ## Phần máy (A1 mục 33(f))
