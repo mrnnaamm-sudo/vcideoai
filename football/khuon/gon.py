@@ -68,8 +68,13 @@ def du_bi(raw, ll):
     if not raw:
         return []
     vang = {r['name'] for st in ('out',) for r in ((ll or {}).get('players') or {}).get(st, ())}
-    xi = ((ll or {}).get('xi') or {}).get('players') or raw.get('fm_names') or raw.get('mine') or ()
-    return [p for p in raw.get('best') or () if p not in xi and p not in vang]
+    fm = raw.get('fm_names') or ()
+    xi = fm if len(fm) == 11 else ((ll or {}).get('xi') or {}).get('players') or ()
+    if not xi:                                           # A1 32(c): chưa có XI dự kiến → không suy 'có thể dự bị' từ mô phỏng
+        return []
+    import lineup as LU                                  # tên XI nguồn ngoài có thể viết khác (mục 27, 11/12)
+    co = lambda p, ds: p in ds or LU.khop_ten(p, {i: {'name': n} for i, n in enumerate(ds)}) is not None
+    return [p for p in raw.get('best') or () if not co(p, xi) and not co(p, vang)]
 
 
 def luc_luong(nm, ll, raw):
@@ -172,6 +177,21 @@ _LICH = ((r'\(suy từ BXH(?: ESPN)?: ', '('), (r'kém đầu bảng (\d+) đi�
          (r'([+-]?\d+) điểm so với mốc xuống hạng', r'\1đ so nhóm xuống hạng'),
          (r', còn (\d+) trận theo lịch mùa', r', còn \1 trận'),
          (r'\(c\) chưa có căn cứ gắn cờ hết động lực', '(c) không cờ hết động lực'))
+
+
+def muc_tieu_gon(goal, muc=0):
+    """C32.2 (11/12): chữ mục tiêu (mục 23) trong ô AV rút gọn dần – muc 0 giữ nguyên; 1 cắt ở dấu ';' đầu, ≤ 160 ký tự;
+    2 giữ ý chính trước ' – ', ≤ 90 ký tự; 3 ≤ 50 ký tự. Hồ sơ bộ máy vẫn giữ bản đầy đủ."""
+    goal = str(goal or '')
+    if muc <= 0:
+        return goal
+    if muc >= 2 and ' – ' in goal and not goal.startswith('thiếu dữ liệu'):
+        goal = goal.split(' – ', 1)[0]
+    goal = goal.split(';', 1)[0].strip()
+    cap = (160, 90, 50)[min(muc, 3) - 1]
+    if len(goal) > cap:
+        goal = goal[:cap - 1].rsplit(' ', 1)[0].rstrip(',;– ') + '…'
+    return goal
 
 
 def lich(text):

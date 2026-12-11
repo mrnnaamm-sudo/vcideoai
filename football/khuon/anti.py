@@ -562,6 +562,9 @@ def _gop_odds(path, ev):
     return True
 
 
+XI_TRUOC = re.compile(r'lastStarting11|lastMatch|last ?starting|XI trận trước', re.I)
+
+
 def _tin_doi(m, b, d):
     """Một đội → khuôn bản tin KHUON_LUC_LUONG (nap.luc_luong / nap._extra)."""
     src = f"Antigravity {d['giai_doan']} {d['thu_luc']}"
@@ -581,7 +584,9 @@ def _tin_doi(m, b, d):
     x = dh.get(b) or {}
     if dh.get('trang_thai') == 'chinh_thuc' and isinstance(x.get('xi'), list) and len(x['xi']) == 11:
         out['official'] = {'players': x['xi'], 'source': src}
-    nd = [p for p in x.get('nguon_du_kien') or [] if isinstance(p, dict) and len(p.get('xi') or []) == 11]
+    # A1 mục 7: bỏ qua XI trận trước (lastStarting11/lastMatch) khi xét XI dự kiến (J1 12/12)
+    nd = [p for p in x.get('nguon_du_kien') or [] if isinstance(p, dict) and len(p.get('xi') or []) == 11
+          and not XI_TRUOC.search(str(p.get('nguon') or ''))]
     if nd:
         out['pred'] = f"{nd[0].get('so_do') or x.get('so_do') or ''} • " + ', '.join(nd[0]['xi'])
         out['pred_source'] = src

@@ -61,7 +61,8 @@ def au_of(b):
     def d(nm,v): return f"{nm} TB {lg(round(sum(v)/len(v),1))}, Tài {sum(1 for z in v if z>L)}/{len(v)}" if v else f"{nm} không có số liệu"
     moc='mốc' if b['s']['odds'] else 'mốc tham chiếu mô hình'
     return f"Mẫu VĐQG + cúp châu lục ({len(H)}–{len(A)} trận; {moc} {lg(L)}): {d(h_,vals(H))}; {d(a_,vals(A))}."
-def truoc_tran(b):
+def truoc_tran(b,muc=0):
+    """muc 0 đầy đủ; muc ≥ 1 rút gọn chữ mục tiêu (C32.2 – ô AV chấp bàn không vượt GIOI_HAN['AV_hc'])."""
     teams=b.get('luc_luong') or (None,None)
     sched=b.get('sched') or (None,None)
     het=(b.get('tinh_chat') or {}).get('het_dong_luc_doi') or []
@@ -79,6 +80,7 @@ def truoc_tran(b):
         goal=S.get('goal') or 'thiếu dữ liệu – chưa có mục tiêu được xác nhận'
         if S.get('goal') and not (S.get('goal_confirmed',True) or S.get('goal_basis')=='BXH'):
             goal+='; thiếu dữ liệu – '+S['goal_reason']
+        goal=GON.muc_tieu_gon(goal,muc)
         c='hết động lực đã xác nhận' if nm in het else 'chưa có căn cứ gắn cờ hết động lực'
         lich.append(GON.lich(f"{nm}: {nghi}, kế tiếp {nxt}, BXH {bxh}, mục tiêu {goal}, (a) {a}, (b) {b_}, (c) {c}"))
     return 'Mục 7: '+' | '.join(luc_luong)+'\nMục 23: '+' | '.join(lich)
@@ -101,7 +103,11 @@ def av_of(b):
     if b['mk']=='hc':
         hh=b.get('h2h')
         if hh: t+='\n'+hh['txt']
-        t+='\n'+truoc_tran(b)
+        cap=GON.GIOI_HAN['AV_hc']
+        for muc in range(4):            # C32.2: rút gọn dần chữ mục tiêu khi ô vượt giới hạn, giữ đủ mục 7/23
+            tt=t+'\n'+truoc_tran(b,muc)
+            if len(tt)<=cap: break
+        t=tt
     return t
 def bk_text(b,raw):
     """Mục 27(d) + 32: cột BK gọn – sơ đồ, chỉ số, độ khớp XI; không liệt kê cả 11 người.

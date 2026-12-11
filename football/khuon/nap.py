@@ -333,7 +333,8 @@ def trong_tai(md):
     """Mục 4/5: trọng tài và vàng TB/trận so với TB giải (FotMob)."""
     try: R=md['content']['matchFacts']['infoBox']['Referee']
     except Exception: return None
-    st={s['type']:s for s in R.get('stats',[])}
+    if not isinstance(R,dict): return None   # FotMob để Referee = null khi chưa công bố (J1 12/12)
+    st={s['type']:s for s in (R.get('stats') or []) if isinstance(s,dict)}
     y=st.get('yellowCards'); m=st.get('matches')
     rd=st.get('redCards') or {}; fouls=st.get('fouls') or {}
     if not R.get('text'): return None
