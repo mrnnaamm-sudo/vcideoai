@@ -196,6 +196,8 @@ def nhom_rr(out):
         groups['Tier '+t]=[o for o in nc if o['t']==t]
     for mk,nm in (('hc','Chấp bàn'),('tot','Tài/Xỉu bàn'),('cor','Góc FT'),('h1','Góc H1'),('chc','Chấp góc FT'),('card','Thẻ (RR riêng)')):
         groups[nm]=[o for o in out if o['mk']==mk]
+    # mục 5(T1) Nam 11/12: RR thẻ chính thức = kèo thẻ đã VÀO (C+ trở lên); dòng 'Thẻ (RR riêng)' là toàn bộ để tham khảo
+    groups['Thẻ vào (C+, mục 5 T1)']=[o for o in out if o['mk']=='card' and o['t'] in('A','B','C+')]
     return {label:grp(rows) for label,rows in groups.items() if rows}
 
 
