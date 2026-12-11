@@ -1,0 +1,3015 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "truoc",
+ "giai": "BL",
+ "ngay": "2026-12-12",
+ "thu_luc": "2026-12-11T13:18:30+07:00",
+ "ghi_chu": "Phần máy dựng sẵn (anti_may) + Anti hoàn thiện phần web theo khuôn anti-1.",
+ "tran": [
+  {
+   "nha": "Hamburger SV",
+   "khach": "Schalke 04",
+   "gio_da": "2026-12-12T02:30+07:00",
+   "ma_fotmob": "5881254",
+   "vong": "Bundesliga 2026/27 – vòng 13",
+   "san": "Volksparkstadion (Hamburg, Đức – 57.000 chỗ)",
+   "elo": {
+    "nha": 1686,
+    "khach": 1613,
+    "hang_nha": 153,
+    "hang_khach": 302,
+    "ce": "54% – 26–27% – 19–20% (ClubElo)"
+   },
+   "trong_tai": {
+    "ten": "Richard Hempel",
+    "quoc_tich": "Đức",
+    "mau_12_thang": {
+     "tran": 22,
+     "vang_tb": 5.45,
+     "tb_giai": 4.54,
+     "do": 3,
+     "pen": null,
+     "loi_tb": 27.18
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Bundesliga 2026/27",
+      "tran": 4,
+      "vang_tb": 3.75,
+      "do": 1,
+      "pen": 0,
+      "loi_tb": 24.75
+     },
+     {
+      "pham_vi": "DFB-Pokal 2026/27",
+      "tran": 1,
+      "vang_tb": 0.0,
+      "do": 0
+     }
+    ],
+    "su_nghiep": "78 trận chuyên nghiệp theo dữ liệu tổng hợp: ~4,4–4,6 vàng/trận, 21 phạt đền (~0,27 pen/trận); mới lên nhóm trọng tài Bundesliga DFB từ mùa 2026/27",
+    "to_var": "Trợ lý Sven Waschitzki-Günther, Steven Greif; VAR Günter Perl; AVAR Markus Sinn; TT4 Dr. Robin Braun",
+    "ghi_chu": "Trọng tài thuộc Liên đoàn Sachsen (Dresden). Mùa 2026/27 còn bắt 2–3 trận 2. Bundesliga (12–13 vàng, 1 pen); một số nguồn Đức (fussballtransfers) ghi Bundesliga 2026/27 là 16 vàng/4 trận (4,0/trận) so với WhoScored 15 vàng/4 trận (3,75/trận)."
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#11 Bundesliga – 12 trận 5T-1H-6B, 12-25 (-13), 16đ",
+     "vdqg": "#11 Bundesliga – 12 trận, 16đ (kém #1 Borussia Dortmund 11đ, kém #5 RB Leipzig 6đ, hơn #16 Schalke 04 và #17 Union Berlin 9đ)",
+     "san": "#12 (5tr: 3T-1H-1B, 6-7, 10đ)",
+     "muc_tieu": "Giữ vị trí an toàn giữa BXH, củng cố khoảng cách +9đ so với nhóm xuống hạng (vị trí play-off #16 Schalke 04) và hướng tới nửa trên BXH ở trận sân nhà cuối năm 2026"
+    },
+    "khach": {
+     "giai_dang_da": "#16 Bundesliga (play-off trụ hạng) – 12 trận 1T-4H-7B, 6-20 (-14), 7đ",
+     "vdqg": "#16 Bundesliga – 12 trận, 7đ (kém #15 TSG Hoffenheim vùng an toàn 6đ, bằng điểm #17 Union Berlin nhờ hiệu số, hơn #18 Borussia Mönchengladbach 2đ)",
+     "san": "#13 (6tr: 1T-1H-4B, 6-16, 4đ)",
+     "muc_tieu": "Đua trụ hạng quyết liệt: đang đứng #16 (play-off) cùng chuỗi 10 trận chính thức chưa thắng, cần điểm gấp để rút ngắn khoảng cách 6đ với nhóm an toàn (#15 Hoffenheim) và tránh tụt xuống nhóm rớt hạng trực tiếp"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-05T21:30:00+07:00",
+      "doi_thu": "Union Berlin",
+      "giai": "Bundesliga",
+      "san": "Khách",
+      "ty_so": "2-1"
+     },
+     "ngay_nghi": 6.21,
+     "tran_ke": {
+      "thoi_gian": "2026-12-19T21:30:00+07:00",
+      "doi_thu": "SV Elversberg",
+      "giai": "Bundesliga",
+      "san": "Khách",
+      "cach_ngay": 7.79
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-06T21:30:00+07:00",
+      "doi_thu": "Borussia Dortmund",
+      "giai": "Bundesliga",
+      "san": "Nhà",
+      "ty_so": "0-1"
+     },
+     "ngay_nghi": 5.21,
+     "tran_ke": {
+      "thoi_gian": "2026-12-21T01:30:00+07:00",
+      "doi_thu": "Borussia Mönchengladbach",
+      "giai": "Bundesliga",
+      "san": "Nhà",
+      "cach_ngay": 8.96
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-12T01:30:00+07:00",
+    "nha": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "LigaInsider / kicker / fussballnationalmannschaft.net",
+       "so_do": "3-3-2-2",
+       "xi": [
+        "Daniel Heuer Fernandes",
+        "Nicolás Capaldo",
+        "Mario Vušković",
+        "Sebastiaan Bornauw",
+        "Zakaria El Ouahdi",
+        "Martin Adeline",
+        "David Møller Wolfe",
+        "Alexander Røssing-Lelesiit",
+        "Albert Grønbæk",
+        "Fábio Vieira",
+        "Otto Stange"
+       ],
+       "khac_biet": "Xếp Otto Stange đá cặp tiền đạo với Fábio Vieira (3-3-2-2), kéo Nicolás Capaldo xuống hàng thủ 3 người thay Warmed Omari; khác mylineups/Tipico dùng Patson Daka đá cắm (3-4-2-1) và một số nguồn cân nhắc Jordan Torunarigha đá trung vệ thay Capaldo."
+      },
+      {
+       "nguon": "mylineups.app / Tipico",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Daniel Heuer Fernandes",
+        "Nicolás Capaldo",
+        "Mario Vušković",
+        "Sebastiaan Bornauw",
+        "Zakaria El Ouahdi",
+        "Martin Adeline",
+        "Albert Grønbæk",
+        "David Møller Wolfe",
+        "Fábio Vieira",
+        "Alexander Røssing-Lelesiit",
+        "Patson Daka"
+       ],
+       "khac_biet": "Dùng Patson Daka đá trung phong thay Otto Stange so với LigaInsider/kicker; đẩy Albert Grønbæk xuống tuyến giữa 4 người trong sơ đồ 3-4-2-1."
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "Eurosport.de / LigaInsider / Bulinews",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Loris Karius",
+        "Mertcan Ayhan",
+        "Nikola Katić",
+        "Hasan Kuruçay",
+        "Vitalie Becker",
+        "Soufian El-Faouzi",
+        "Dejan Ljubičić",
+        "Robin Gosens",
+        "Kenan Karaman",
+        "Adil Aouchiche",
+        "Moussa Sylla"
+       ],
+       "khac_biet": "Xếp Vitalie Becker đá biên phải và Adil Aouchiche hỗ trợ Moussa Sylla cùng Kenan Karaman; khác mylineups.app xếp Timo Becker thay Vitalie Becker, còn một số dự báo (Tipico/Bundesliga.com) cân nhắc Hwang Hee-chan hoặc Edin Džeko trên hàng công."
+      },
+      {
+       "nguon": "mylineups.app",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Loris Karius",
+        "Mertcan Ayhan",
+        "Nikola Katić",
+        "Hasan Kuruçay",
+        "Timo Becker",
+        "Soufian El-Faouzi",
+        "Dejan Ljubičić",
+        "Robin Gosens",
+        "Kenan Karaman",
+        "Adil Aouchiche",
+        "Moussa Sylla"
+       ],
+       "khac_biet": "Xếp Timo Becker đá chính thay Vitalie Becker dù Timo Becker mới hồi phục chấn thương bàn chân (Reviersport/Sport1 đánh giá Timo Becker mới đủ thể lực ngồi dự bị)."
+      }
+     ]
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Warmed Omari",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Đứt dây chằng khớp chày-mác cổ chân phải (Syndesmosebandriss) khi tập sát trận; phẫu thuật ngày 11/12 (trước đó cũng đã nhận 4 thẻ vàng)",
+      "tap_lai": "Chưa tập, phẫu thuật đúng ngày thi đấu",
+      "du_kien_tro_lai": "Nghỉ dài hạn nhiều tháng (2027)"
+     },
+     {
+      "ten": "Miro Muheim",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương bắp chân",
+      "tap_lai": "Đang tập hồi phục riêng (Reha-Training), chưa tập cùng đội",
+      "du_kien_tro_lai": "Có thể kịp trận gặp SV Elversberg (19/12/2026)"
+     },
+     {
+      "ten": "Yussuf Poulsen",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi",
+      "tap_lai": "Đang tập hồi phục riêng (Aufbautraining/Reha), HLV Merlin Polzin xác nhận chưa kịp đá trận Schalke",
+      "du_kien_tro_lai": "Có thể kịp trận gặp SV Elversberg (19/12/2026)"
+     },
+     {
+      "ten": "Bilal Nadir",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ",
+      "tap_lai": "Đang tập hồi phục riêng (Aufbautraining), vắng mặt trận Schalke"
+     },
+     {
+      "ten": "Nicolai Remberg",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Đứt dây chằng chéo trước đầu gối (Kreuzbandriss)",
+      "tap_lai": "Nghỉ dài hạn, chưa tập cùng đội"
+     },
+     {
+      "ten": "Immanuel Pherai",
+      "loai": "illness",
+      "trang_thai": "out",
+      "ly_do": "Ốm/nhiễm trùng sát trận (Infekt)",
+      "tap_lai": "HLV Merlin Polzin xác nhận vắng mặt ở trận gặp Schalke"
+     },
+     {
+      "ten": "Albert Sambi Lokonga",
+      "loai": "doubt",
+      "trang_thai": "unknown",
+      "ly_do": "Vừa hồi phục chấn thương bắp chân",
+      "tap_lai": "Trở lại danh sách đăng ký dự bị theo hsv.de nhưng chỉ là phương án cho cuối trận",
+      "mau_thuan": "hsv.de xác nhận trở lại danh sách cho giai đoạn cuối trận; WhoScored vẫn liệt kê bỏ ngỏ (doubtful) vì vấn đề bắp chân"
+     },
+     {
+      "ten": "Jordan Torunarigha",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Đã bình phục chấn thương hông (từng lỡ trận Bremen và Bayern)",
+      "tap_lai": "Đã vào sân cuối trận thắng Union Berlin 2-1 (05/12) và tập đầy đủ, cạnh tranh suất trung vệ thay Omari",
+      "mau_thuan": "Một số trang tổng hợp sớm vẫn ghi tên trong nhóm vắng mặt, nhưng nurdieraute.de/tufutbolero.com xác nhận đã bình phục và sẵn sàng thi đấu"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Junior Dina Ebimbe",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi dính ở trận gặp Paderborn (28/11)",
+      "tap_lai": "Nghỉ chưa rõ ngày trở lại (bis auf Weiteres), chưa tập cùng đội"
+     },
+     {
+      "ten": "Maximilian Wöber",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi",
+      "tap_lai": "Đang tập hồi phục riêng (Aufbautraining), chưa kịp trận HSV",
+      "du_kien_tro_lai": "Trong tháng 12/2026"
+     },
+     {
+      "ten": "Ron Schallenberg",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương chân (Beinverletzung)",
+      "tap_lai": "Đang tập hồi phục riêng (Aufbautraining), vắng mặt trận HSV"
+     },
+     {
+      "ten": "Bryan Lasme",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi",
+      "tap_lai": "Chưa trở lại tập cùng đội, xác nhận vắng mặt"
+     },
+     {
+      "ten": "Luca Vozar",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương đùi/dây chằng trong",
+      "tap_lai": "Chưa trở lại tập cùng đội, vắng mặt trận HSV"
+     },
+     {
+      "ten": "Satoshi Tanaka",
+      "loai": "illness",
+      "trang_thai": "out",
+      "ly_do": "Ốm/nhiễm bệnh sát trận (Erkrankung)",
+      "tap_lai": "Không kịp hồi phục để ra sân trận HSV"
+     },
+     {
+      "ten": "Timo Becker",
+      "loai": "doubt",
+      "trang_thai": "unknown",
+      "ly_do": "Đang hồi phục sau chấn thương bàn chân kéo dài",
+      "tap_lai": "Đã từng bước trở lại tập cùng đội, có thể góp mặt trong danh sách đăng ký",
+      "mau_thuan": "Reviersport/Sport1 đánh giá mới là phương án dự bị do vừa trở lại tập luyện; mylineups.app dự báo đá chính thay Vitalie Becker"
+     }
+    ]
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#11 (12tr: 5T-1H-6B, 12-25, 16đ)",
+      "san_nha": "#12 (5tr: 3T-1H-1B, 6-7, 10đ)",
+      "san_khach": "#10 (7tr: 2T-0H-5B, 6-18, 6đ)"
+     },
+     "muc_tieu_may": "cạnh tranh/giữ suất châu lục hoặc đi tiếp (suy từ BXH: kém đầu bảng 11 điểm, -6 điểm so với mốc suất đi tiếp/châu lục, +9 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#11 (16 điểm) (Bundesliga)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#16 (12tr: 1T-4H-7B, 6-20, 7đ)",
+      "san_nha": "#17 (6tr: 0T-3H-3B, 0-4, 3đ)",
+      "san_khach": "#13 (6tr: 1T-1H-4B, 6-16, 4đ)"
+     },
+     "muc_tieu_may": "cạnh tranh trụ hạng (suy từ BXH: kém đầu bảng 20 điểm, -15 điểm so với mốc suất đi tiếp/châu lục, +0 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#16 (7 điểm) (Bundesliga)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 6.21,
+     "tran_ke": "Bundesliga gặp Elversberg ngày 19/12 (sau 7 ngày)",
+     "tran_ke_utc": "2026-12-19T14:30:00.000Z"
+    },
+    {
+     "nghi": 5.21,
+     "tran_ke": "Bundesliga gặp M'gladbach ngày 21/12 (sau 9 ngày)",
+     "tran_ke_utc": "2026-12-20T18:30:00.000Z"
+    }
+   ],
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-05T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Union Berlin",
+      "ma_tran": "FM-5881250",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.5,
+       2.3
+      ],
+      "sut": [
+       14,
+       22
+      ],
+      "trung_dich": [
+       6,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Bayern München",
+      "ma_tran": "FM-5881236",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       0.55,
+       0.47
+      ],
+      "sut": [
+       9,
+       11
+      ],
+      "trung_dich": [
+       3,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T23:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Werder Bremen",
+      "ma_tran": "FM-5881232",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       4
+      ],
+      "goc_h1": [
+       3,
+       0
+      ],
+      "goc_ft": [
+       8,
+       1
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.54,
+       1.51
+      ],
+      "sut": [
+       17,
+       18
+      ],
+      "trung_dich": [
+       2,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-07T02:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Borussia Mönchengladbach",
+      "ma_tran": "FM-5881218",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       3,
+       1
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       5,
+       3
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.27,
+       2.22
+      ],
+      "sut": [
+       18,
+       19
+      ],
+      "trung_dich": [
+       9,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-01T23:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Eintracht Frankfurt",
+      "ma_tran": "FM-5881210",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       3,
+       5
+      ],
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.16,
+       1.95
+      ],
+      "sut": [
+       12,
+       15
+      ],
+      "trung_dich": [
+       3,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-24T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Paderborn",
+      "ma_tran": "FM-5881203",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.46,
+       1.37
+      ],
+      "sut": [
+       8,
+       16
+      ],
+      "trung_dich": [
+       1,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-17T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "VfB Stuttgart",
+      "ma_tran": "FM-5881193",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       5,
+       9
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.5,
+       2.28
+      ],
+      "sut": [
+       14,
+       24
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-10T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Hoffenheim",
+      "ma_tran": "FM-5881183",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.28,
+       0.93
+      ],
+      "sut": [
+       15,
+       17
+      ],
+      "trung_dich": [
+       4,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "1. FC Köln",
+      "ma_tran": "FM-5881174",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.45,
+       1.41
+      ],
+      "sut": [
+       12,
+       18
+      ],
+      "trung_dich": [
+       7,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-13T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "RB Leipzig",
+      "ma_tran": "FM-5881168",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       5
+      ],
+      "goc_h1": [
+       4,
+       3
+      ],
+      "goc_ft": [
+       7,
+       7
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.1,
+       2.43
+      ],
+      "sut": [
+       10,
+       19
+      ],
+      "trung_dich": [
+       4,
+       6
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-06T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Borussia Dortmund",
+      "ma_tran": "FM-5881249",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.42,
+       2.18
+      ],
+      "sut": [
+       15,
+       15
+      ],
+      "trung_dich": [
+       3,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Paderborn",
+      "ma_tran": "FM-5881239",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       3
+      ],
+      "ft": [
+       1,
+       8
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       3,
+       2
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.29,
+       4.93
+      ],
+      "sut": [
+       8,
+       24
+      ],
+      "trung_dich": [
+       3,
+       11
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T00:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "VfB Stuttgart",
+      "ma_tran": "FM-5881230",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.83,
+       2.46
+      ],
+      "sut": [
+       21,
+       15
+      ],
+      "trung_dich": [
+       7,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-09T01:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Hoffenheim",
+      "ma_tran": "FM-5881219",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       4,
+       6
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.6,
+       2.23
+      ],
+      "sut": [
+       23,
+       15
+      ],
+      "trung_dich": [
+       6,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "RB Leipzig",
+      "ma_tran": "FM-5881212",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.49,
+       3.66
+      ],
+      "sut": [
+       6,
+       18
+      ],
+      "trung_dich": [
+       1,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-24T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "1. FC Köln",
+      "ma_tran": "FM-5881199",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       5
+      ],
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.61,
+       1.24
+      ],
+      "sut": [
+       9,
+       14
+      ],
+      "trung_dich": [
+       1,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-17T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Mainz 05",
+      "ma_tran": "FM-5881194",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       4,
+       1
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.43,
+       1.94
+      ],
+      "sut": [
+       9,
+       10
+      ],
+      "trung_dich": [
+       3,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-11T22:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Freiburg",
+      "ma_tran": "FM-5881182",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       1,
+       6
+      ],
+      "goc_ft": [
+       2,
+       7
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       0.32,
+       1.15
+      ],
+      "sut": [
+       5,
+       10
+      ],
+      "trung_dich": [
+       1,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-20T22:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Elversberg",
+      "ma_tran": "FM-5881176",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.01,
+       1.01
+      ],
+      "sut": [
+       13,
+       11
+      ],
+      "trung_dich": [
+       1,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-12T01:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Union Berlin",
+      "ma_tran": "FM-5881169",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       3,
+       1
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       5,
+       4
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.52,
+       1.95
+      ],
+      "sut": [
+       19,
+       20
+      ],
+      "trung_dich": [
+       10,
+       8
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2025-04-20T01:30+07:00",
+      "giai": "2. Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-4535100",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       4,
+       2
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "VELTINS-Arena"
+     },
+     {
+      "thoi_gian": "2024-11-24T02:30+07:00",
+      "giai": "2. Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-4534947",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Volksparkstadion"
+     },
+     {
+      "thoi_gian": "2024-01-21T02:30+07:00",
+      "giai": "2. Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-4222556",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       5,
+       3
+      ],
+      "goc_ft": [
+       11,
+       5
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "VELTINS-Arena"
+     },
+     {
+      "thoi_gian": "2023-07-29T01:30+07:00",
+      "giai": "2. Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-4222430",
+      "ft": [
+       5,
+       3
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       9,
+       3
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Volksparkstadion"
+     },
+     {
+      "thoi_gian": "2021-12-19T02:30+07:00",
+      "giai": "2. Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-3624920",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       13
+      ],
+      "vang": [
+       2,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Volksparkstadion"
+     },
+     {
+      "thoi_gian": "2021-07-24T01:30+07:00",
+      "giai": "2. Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-3624763",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "VELTINS-Arena"
+     },
+     {
+      "thoi_gian": "2018-04-07T23:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-2544172",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       1
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Volksparkstadion"
+     },
+     {
+      "thoi_gian": "2017-11-19T21:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-2544016",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       6
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "VELTINS-Arena"
+     },
+     {
+      "thoi_gian": "2017-05-13T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-2272587",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       7
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "VELTINS-Arena"
+     },
+     {
+      "thoi_gian": "2016-12-21T02:00+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-2272438",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Volksparkstadion"
+     },
+     {
+      "thoi_gian": "2016-03-03T02:00+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-2002301",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       6
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Veltins Arena"
+     },
+     {
+      "thoi_gian": "2015-09-26T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-2002148",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Volksparkstadion"
+     },
+     {
+      "thoi_gian": "2015-05-23T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-1733024",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Imtech Arena"
+     },
+     {
+      "thoi_gian": "2014-12-20T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-1732865",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       4
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Veltins Arena"
+     },
+     {
+      "thoi_gian": "2014-01-26T23:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-1479152",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       3
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Imtech Arena, Hamburg"
+     },
+     {
+      "thoi_gian": "2013-08-11T22:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-1478945",
+      "ft": [
+       3,
+       3
+      ],
+      "h1": [
+       2,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Veltins Arena"
+     },
+     {
+      "thoi_gian": "2013-04-28T22:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-1239745",
+      "ft": [
+       4,
+       1
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Veltins Arena"
+     },
+     {
+      "thoi_gian": "2012-11-28T02:00+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-1239592",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Imtech Arena, Hamburg"
+     },
+     {
+      "thoi_gian": "2012-03-11T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-1030304",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       3,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       7
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Veltins Arena"
+     },
+     {
+      "thoi_gian": "2011-10-02T22:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-1029915",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       5
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Imtech Arena, Hamburg"
+     },
+     {
+      "thoi_gian": "2011-01-16T00:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Schalke 04",
+      "khach": "Hamburger SV",
+      "ma_tran": "FM-857100",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": null,
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": null,
+      "do": null
+     },
+     {
+      "thoi_gian": "2010-08-21T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Hamburger SV",
+      "khach": "Schalke 04",
+      "ma_tran": "FM-856880",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       4
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Imtech Arena, Hamburg"
+     }
+    ],
+    "do_phu": "22 trận chính thức (FotMob), 19/22 có góc FT, 4/22 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.962,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 1.855
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card",
+     "moc": 3.0,
+     "cua1": "Tài 3 thẻ",
+     "gia1": 1.341,
+     "cua2": "Xỉu 3 thẻ",
+     "gia2": 3.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.625,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.26
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.39,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.568
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 3.17,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.331
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Hamburger SV -0,5 góc",
+     "gia1": 1.877,
+     "cua2": "Schalke 04 +0,5 góc",
+     "gia2": 1.909
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Hamburger SV -1,5 góc",
+     "gia1": 2.31,
+     "cua2": "Schalke 04 +1,5 góc",
+     "gia2": 1.552
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Hamburger SV -1 góc",
+     "gia1": 2.09,
+     "cua2": "Schalke 04 +1 góc",
+     "gia2": 1.69
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc",
+     "moc": 0.0,
+     "cua1": "Hamburger SV 0 góc",
+     "gia1": 1.667,
+     "cua2": "Schalke 04 0 góc",
+     "gia2": 2.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc",
+     "moc": 0.5,
+     "cua1": "Hamburger SV +0,5 góc",
+     "gia1": 1.532,
+     "cua2": "Schalke 04 -0,5 góc",
+     "gia2": 2.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.926,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.893
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.541,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.39
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.69,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.14
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.16,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.671
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.4,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.532
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.971,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.794
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.667,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.11
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.34,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.538
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Hamburger SV -0,25",
+     "gia1": 1.99,
+     "cua2": "Schalke 04 +0,25",
+     "gia2": 1.917
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Hamburger SV -1,25",
+     "gia1": 3.96,
+     "cua2": "Schalke 04 +1,25",
+     "gia2": 1.277
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Hamburger SV -1",
+     "gia1": 3.52,
+     "cua2": "Schalke 04 +1",
+     "gia2": 1.33
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Hamburger SV -0,75",
+     "gia1": 2.71,
+     "cua2": "Schalke 04 +0,75",
+     "gia2": 1.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Hamburger SV -0,5",
+     "gia1": 2.29,
+     "cua2": "Schalke 04 +0,5",
+     "gia2": 1.69
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Hamburger SV 0",
+     "gia1": 1.676,
+     "cua2": "Schalke 04 0",
+     "gia2": 2.31
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Hamburger SV +0,25",
+     "gia1": 1.505,
+     "cua2": "Schalke 04 -0,25",
+     "gia2": 2.72
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Hamburger SV +0,5",
+     "gia1": 1.398,
+     "cua2": "Schalke 04 -0,5",
+     "gia2": 3.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Hamburger SV +0,75",
+     "gia1": 1.282,
+     "cua2": "Schalke 04 -0,75",
+     "gia2": 3.92
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.0,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.885
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.291,
+     "cua2": "Xỉu 1,75",
+     "gia2": 3.76
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.36,
+     "cua2": "Xỉu 2",
+     "gia2": 3.27
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.578,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.49
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.794,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.1
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.33,
+     "cua2": "Xỉu 3",
+     "gia2": 1.654
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.63,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.524
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.92,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.433
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 3.5,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.324
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "bet365",
+     "thoi_diem": "2026-12-11T13:18:30+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.8,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.0
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bet365",
+     "gia": {
+      "Hamburger SV": 2.25,
+      "Hòa": 3.5,
+      "Schalke 04": 3.1
+     },
+     "thoi_diem": "2026-12-11T13:18:30+07:00"
+    },
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bwin",
+     "gia": {
+      "Hamburger SV": 2.25,
+      "Hòa": 3.6,
+      "Schalke 04": 3.0
+     },
+     "thoi_diem": "2026-12-11T13:18:30+07:00"
+    },
+    {
+     "thi_truong": "Draw No Bet (Chấp 0)",
+     "nha_cai": "Thị trường châu Âu (tham khảo)",
+     "moc": 0.0,
+     "cua1": "Hamburger SV 0",
+     "gia1": 1.67,
+     "thoi_diem": "2026-12-11T13:18:30+07:00"
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card_hc",
+     "moc": 0.5,
+     "cua1": "Hamburger SV +0,5 thẻ",
+     "gia1": 1.662,
+     "cua2": "Schalke 04 -0,5 thẻ",
+     "gia2": 2.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Hamburger SV 0 thẻ",
+     "gia1": 2.15,
+     "cua2": "Schalke 04 0 thẻ",
+     "gia2": 1.629
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card_hc",
+     "moc": 1.0,
+     "cua1": "Hamburger SV +1 thẻ",
+     "gia1": 1.368,
+     "cua2": "Schalke 04 -1 thẻ",
+     "gia2": 2.88
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Hamburger SV",
+     "gia1": 2.79,
+     "cua2": "Schalke 04",
+     "gia2": 2.13,
+     "hoa": 3.91
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc_h1",
+     "moc": -0.5,
+     "cua1": "Hamburger SV -0,5 góc H1",
+     "gia1": 2.02,
+     "cua2": "Schalke 04 +0,5 góc H1",
+     "gia2": 1.746
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc_h1",
+     "moc": -1.0,
+     "cua1": "Hamburger SV -1 góc H1",
+     "gia1": 2.49,
+     "cua2": "Schalke 04 +1 góc H1",
+     "gia2": 1.476
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Hamburger SV 0 góc H1",
+     "gia1": 1.685,
+     "cua2": "Schalke 04 0 góc H1",
+     "gia2": 2.08
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Hamburger SV 0 H1",
+     "gia1": 1.725,
+     "cua2": "Schalke 04 0 H1",
+     "gia2": 2.2
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc_h1",
+     "moc": -0.5,
+     "cua1": "Hamburger SV -0,5 H1",
+     "gia1": 2.9,
+     "cua2": "Schalke 04 +0,5 H1",
+     "gia2": 1.437
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Hamburger SV -0,25 H1",
+     "gia1": 2.32,
+     "cua2": "Schalke 04 +0,25 H1",
+     "gia2": 1.649
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Hamburger SV +0,25 H1",
+     "gia1": 1.429,
+     "cua2": "Schalke 04 -0,25 H1",
+     "gia2": 2.95
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "hc_h1",
+     "moc": 0.5,
+     "cua1": "Hamburger SV +0,5 H1",
+     "gia1": 1.302,
+     "cua2": "Schalke 04 -0,5 H1",
+     "gia2": 3.67
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Hamburger SV",
+     "gia1": 2.29,
+     "cua2": "Schalke 04",
+     "gia2": 3.15,
+     "hoa": 3.61
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Hamburger SV",
+     "gia1": 2.92,
+     "cua2": "Schalke 04",
+     "gia2": 3.71,
+     "hoa": 2.34
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.719,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 2.16
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot_h1",
+     "moc": 0.5,
+     "cua1": "Tài 0,5 H1",
+     "gia1": 1.339,
+     "cua2": "Xỉu 0,5 H1",
+     "gia2": 3.3
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.465,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 2.74
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 2.19,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.694
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 2.64,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.488
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.59,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.521
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.31,
+     "cua2": "Xỉu 0,5",
+     "gia2": 3.47
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.1,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.769
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.214,
+     "cua2": "Xỉu 0,5",
+     "gia2": 4.42
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 4.41,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.215
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 2.03,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.735
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 1.741,
+     "cua2": "Xỉu 4,5",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_the_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.34,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.543
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-11T13:18:28+07:00",
+     "tt": "tt_the_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.662,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.14
+    }
+   ],
+   "pinnacle_mo": [
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "chc_h1",
+    "h1",
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 10,
+      "t_h_b": "5-1-4",
+      "ban": "12-18",
+      "ban_tb": [
+       1.2,
+       1.8
+      ],
+      "h1": "5-6",
+      "xg_tb": [
+       1.48,
+       1.69
+      ],
+      "sut_tb": 12.9,
+      "trung_dich_tb": 4.2,
+      "goc_tb": [
+       4.8,
+       5.1,
+       9.9
+      ],
+      "goc_h1_tb": 5.0,
+      "vang_tb": [
+       2.1,
+       1.4,
+       3.5
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 10,
+      "t_h_b": "5-1-4",
+      "ban": "12-18",
+      "ban_tb": [
+       1.2,
+       1.8
+      ],
+      "h1": "5-6",
+      "xg_tb": [
+       1.48,
+       1.69
+      ],
+      "sut_tb": 12.9,
+      "trung_dich_tb": 4.2,
+      "goc_tb": [
+       4.8,
+       5.1,
+       9.9
+      ],
+      "goc_h1_tb": 5.0,
+      "vang_tb": [
+       2.1,
+       1.4,
+       3.5
+      ]
+     },
+     "cung_san": {
+      "so_tran": 4,
+      "t_h_b": "3-1-0",
+      "ban": "6-2",
+      "ban_tb": [
+       1.5,
+       0.5
+      ],
+      "h1": "2-1",
+      "xg_tb": [
+       1.44,
+       1.59
+      ],
+      "sut_tb": 13.25,
+      "trung_dich_tb": 5.5,
+      "goc_tb": [
+       4.25,
+       5.25,
+       9.5
+      ],
+      "goc_h1_tb": 5.25,
+      "vang_tb": [
+       2.25,
+       1.0,
+       3.25
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 10,
+      "t_h_b": "1-3-6",
+      "ban": "6-17",
+      "ban_tb": [
+       0.6,
+       1.7
+      ],
+      "h1": "2-9",
+      "xg_tb": [
+       1.25,
+       2.27
+      ],
+      "sut_tb": 12.8,
+      "trung_dich_tb": 3.6,
+      "goc_tb": [
+       3.6,
+       4.6,
+       8.2
+      ],
+      "goc_h1_tb": 4.3,
+      "vang_tb": [
+       1.5,
+       1.2,
+       2.7
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 10,
+      "t_h_b": "1-3-6",
+      "ban": "6-17",
+      "ban_tb": [
+       0.6,
+       1.7
+      ],
+      "h1": "2-9",
+      "xg_tb": [
+       1.25,
+       2.27
+      ],
+      "sut_tb": 12.8,
+      "trung_dich_tb": 3.6,
+      "goc_tb": [
+       3.6,
+       4.6,
+       8.2
+      ],
+      "goc_h1_tb": 4.3,
+      "vang_tb": [
+       1.5,
+       1.2,
+       2.7
+      ]
+     },
+     "cung_san": {
+      "so_tran": 5,
+      "t_h_b": "1-1-3",
+      "ban": "6-13",
+      "ban_tb": [
+       1.2,
+       2.6
+      ],
+      "h1": "2-6",
+      "xg_tb": [
+       1.47,
+       2.3
+      ],
+      "sut_tb": 12.8,
+      "trung_dich_tb": 4.2,
+      "goc_tb": [
+       3.8,
+       5.0,
+       8.8
+      ],
+      "goc_h1_tb": 5.0,
+      "vang_tb": [
+       1.8,
+       1.2,
+       3.0
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 22,
+      "doi_nha_t_h_b": "9-6-7",
+      "cung_chu_nha": 11,
+      "ban_tb": 3.32,
+      "goc_ft_tb": 10.42,
+      "co_goc_ft": 19,
+      "goc_h1_tb": 4.5,
+      "co_goc_h1": 4,
+      "the_quy_doi_tb": 4.24,
+      "co_the": 21
+     },
+     "nam_nam": {
+      "so_tran": 5,
+      "doi_nha_t_h_b": "2-3-0",
+      "cung_chu_nha": 3,
+      "ban_tb": 4.0,
+      "goc_ft_tb": 11.8,
+      "co_goc_ft": 5,
+      "goc_h1_tb": 4.5,
+      "co_goc_h1": 4,
+      "the_quy_doi_tb": 6.0,
+      "co_the": 5
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-12-19 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-07-24 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-04-07 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-11-19 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-05-13 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-12-21 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-03-03 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-09-26 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-05-23 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-12-20 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-01-26 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-08-11 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-04-28 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-04-28 Schalke 04–Hamburger SV: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-11-28 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-11-28 Hamburger SV–Schalke 04: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-03-11 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-10-02 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-01-16 Schalke 04–Hamburger SV: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-01-16 Schalke 04–Hamburger SV: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-01-16 Schalke 04–Hamburger SV: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-01-16 Schalke 04–Hamburger SV: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-08-21 Hamburger SV–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "FotMob/web không công bố tổng số phạt đền trong đúng mẫu 22 trận 12 tháng gần nhất của Richard Hempel (mùa 2026/27: 0 pen/4 trận Bundesliga và 1 pen/2-3 trận 2. Bundesliga; sự nghiệp ~21 pen/78 trận)."
+    }
+   ],
+   "may_luc": "2026-12-11T13:18:28+07:00"
+  }
+ ]
+}

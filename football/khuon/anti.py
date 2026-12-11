@@ -781,7 +781,8 @@ PROMPT_T20 = ("Mốc gốc lấy từ gói 'truoc' mới nhất cùng thư mục
 
 
 # Quyền của Anti trên cloud: chỉ tự duyệt ghi tệp trong kho, shell bị hạn chế (không dùng --dangerously-skip-permissions).
-CO_AGY = ('--mode', 'accept-edits', '--sandbox')
+MODEL_AGY = 'gemini-4-hydrogen-high'   # Nam 11/12: Gemini 4 Hydrogen (High), slug kiểm bằng `agy models`
+CO_AGY = ('--model', MODEL_AGY, '--mode', 'accept-edits', '--sandbox')
 
 
 def chay_anti(giai, ngay, gd, tran=None, phut=25, agy='agy'):
