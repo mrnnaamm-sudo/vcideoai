@@ -49,7 +49,16 @@ Nam chỉ gửi giá khi Anti không tìm được (Nam 11/12). Vì vậy giá A
 - Bộ máy chọn mốc chính đủ hai cửa cùng một nhà cái, Pinnacle trước, rồi nhà cái khác theo thứ tự trong gói.
 - Không tìm được kèo nào ở bất kỳ nguồn nào thì ghi `thieu` (`gia.<mã>` + các nguồn đã thử). Đó là kèo Claude sẽ hỏi Nam gửi giá.
 
+## Phần máy (A1 mục 33(f), Nam 11/12)
+`khuon/anti_may.py` dựng sẵn trước khi Anti làm (lệnh `anti.py chay` tự gọi), Anti giữ nguyên, bộ máy ghi đè lại sau lượt Anti:
+- `gia` (6 kèo, mốc chính + mọi mốc phụ Pinnacle), `keo_them` (mã: hc_h1, tot_h1, chc_h1, card_hc, ml, ml_h1, card_ml, tt_ban_nha/khach, tt_goc_nha/khach, tt_the_nha/khach; 1X2 có thêm `hoa`), `pinnacle_mo` (thị trường Pinnacle đang mở lúc chụp). Nguồn: một lần gọi Arcadia `leagues/<id>/matchups` + `leagues/<id>/markets/straight`, gồm trận con Corners/Bookings (parentId).
+- `phong_do`, `doi_dau` (toàn bộ đối đầu chính thức) từ FotMob `stats.Periods.All/FirstHalf` + sự kiện HT; mỗi dòng có `ma_tran` (FM-<id>).
+- `tong_hop`: `nha`/`khach` → `muoi_tran`, `chi_vdqg`, `cung_san`; `doi_dau` → `toan_bo`, `nam_nam`. Máy tính, không sửa tay (C33.12).
+- `bxh_may` (BXH tổng/sân nhà/sân khách), `lich_may`, `ma_fotmob`, `may_luc`. Anti chép BXH sân vào `bxh.<đội>.san`.
+- Anti bổ sung: `elo.hang_nha`, `elo.hang_khach`, `elo.ce` (xác suất thắng-hòa-thua ClubElo) nếu tìm được.
+
 ## Lỗi cổng C33
+- C33.11: Pinnacle đang mở kèo (theo `pinnacle_mo`) mà gói thiếu mốc chính Pinnacle. C33.12: thiếu/sai `tong_hop`, thiếu BXH sân nhà/sân khách.
 
 | Mã | Phần |
 |---|---|
