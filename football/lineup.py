@@ -84,6 +84,22 @@ def _name(name):
     return ''.join(c for c in text if c.isalnum())
 
 
+def _tu(name):
+    text=unicodedata.normalize('NFKD',name.casefold())
+    return {w for w in re.split(r'[^a-z0-9]+',''.join(c for c in text if not unicodedata.combining(c))) if len(w)>=2}
+
+
+def khop_ten(name,P):
+    """Ghép tên XI dự kiến (nguồn ngoài) với cầu thủ trong mẫu: trùng khóa trước; không trùng thì tập từ của một bên
+    chứa trọn bên kia (vd 'Henry Heroki Mochizuki' ~ 'Henry Mochizuki', 'Juanpe Jiménez' ~ 'Juanpe') và chỉ một ứng viên."""
+    by_name={_name(p['name']):pid for pid,p in P.items()}
+    if _name(name) in by_name: return by_name[_name(name)]
+    w=_tu(name)
+    if not w: return None
+    c=[pid for pid,p in P.items() if (v:=_tu(p['name'])) and (v<=w or w<=v) and max(map(len,v&w),default=0)>=4]
+    return c[0] if len(c)==1 else None
+
+
 def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None):
     P,XIs=player_table(match_files,tid)
     if not P: return None
@@ -92,8 +108,8 @@ def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None
     extra=extra or {}
     named=extra.get('xi_names') or []
     if named and (not fm_pred or extra.get('xi_kind')=='standard' and ltype!='standard'):
-        by_name={_name(p['name']):pid for pid,p in P.items()}
-        fm_pred=[by_name[key] for name in named if (key:=_name(name)) in by_name]
+        fm_pred=[pid for name in named if (pid:=khop_ten(name,P)) is not None]
+        fm_pred=list(dict.fromkeys(fm_pred))
         ltype=extra['xi_kind']
     for category,probability in (('injury',0.0),('suspension',0.0),('doubt',0.5)):
         names={_name(name.split(' (',1)[0]) for name in extra.get(category,())}

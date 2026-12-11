@@ -1782,7 +1782,45 @@ def _ca32_bk_gioi_han():
             and bk.count('tấn công')==2 and bk.count('khớp mô phỏng 2/11')==2 and '4-4-2' in bk and '3-4-2-1' in bk
             and 'thận trọng' in bk)
 
+def _ca32_av_muc_tieu():
+    """C32.2 (11/12, J1 12/12): ô AV chấp bàn rút gọn dần chữ mục tiêu dài (bản tin Anti) để ≤ GIOI_HAN['AV_hc'],
+    vẫn giữ Mục 7, Mục 23, cờ (a)(b)(c) và ý chính của mục tiêu; mục tiêu ngắn giữ nguyên."""
+    from khuon import gon as G, trinh_bay as T
+    dai='Đua trụ hạng – chỉ hơn nhóm xuống hạng 3 điểm, '+'không thắng 4 trận gần nhất, bão chấn thương, '*12+'; thêm ghi chú'
+    S=lambda g:dict(rest=7,tired=False,rot=False,next='J. League gặp X ngày 19/12 (sau 7 ngày)',rank='#16 (19 điểm)',goal=g)
+    b=dict(hn='Cerezo Osaka',an='Machida Zelvia',sched=(S(dai),S(dai)),luc_luong=(None,None),xi_chi_tiet=(None,None))
+    full=T.truoc_tran(b,0); m1=T.truoc_tran(b,1); m2=T.truoc_tran(b,2)
+    ngan=G.muc_tieu_gon('Đua vô địch',3)=='Đua vô địch' and G.muc_tieu_gon(dai,0)==dai
+    return (ngan and len(full)>len(m1)>len(m2) and m2.count('mục tiêu Đua trụ hạng,')==2 and 'Mục 7:' in m2 and 'Mục 23:' in m2
+            and m2.count('(c) không cờ hết động lực')==2 and len(G.muc_tieu_gon(dai,1))<=160)
+
+def _ca33_bo_xi_truoc():
+    """Mục 7 + 33 (11/12, J1 12/12): XI dự kiến từ gói Anti bỏ qua nguồn 'FotMob (lastStarting11)'/lastMatch,
+    lấy nguồn dự kiến kế tiếp đủ 11 người; chỉ có XI trận trước → không có XI dự kiến."""
+    from khuon import anti as AN
+    xi=lambda t:[f'{t}{i}' for i in range(11)]
+    d=dict(giai_doan='truoc',thu_luc='2026-12-11T14:07:00+07:00')
+    m=dict(doi_hinh=dict(nha=dict(nguon_du_kien=[dict(nguon='FotMob (lastStarting11)',so_do='4-4-2',xi=xi('A'))]),
+                         khach=dict(nguon_du_kien=[dict(nguon='FotMob (lastStarting11)',so_do='3-4-2-1',xi=xi('B')),
+                                                   dict(nguon='Forebet (11/12)',so_do='3-4-2-1',xi=xi('C'))])))
+    n=AN._tin_doi(m,'nha',d); k=AN._tin_doi(m,'khach',d)
+    return 'pred' not in n and k.get('pred','').startswith('3-4-2-1 • C0')
+
+def _ca27_khop_ten():
+    """Mục 27(c)(d) (11/12, J1 12/12): XI dự kiến nguồn ngoài ghép được tên viết khác (thêm/bớt tên đệm, họ),
+    không ghép khi mơ hồ hoặc chỉ trùng từ ngắn."""
+    import lineup as LU
+    P={1:{'name':'Henry Mochizuki'},2:{'name':'Juanpe'},3:{'name':'Kosuke Nakamura'},4:{'name':'Takuma Nakamura'},5:{'name':'Shu Kurata'}}
+    return (LU.khop_ten('Henry Heroki Mochizuki',P)==1 and LU.khop_ten('Juanpe Jiménez',P)==2
+            and LU.khop_ten('Nakamura',P) is None and LU.khop_ten('Kosuke Nakamura',P)==3 and LU.khop_ten('Shu',P) is None
+            and __import__('khuon.gon',fromlist=['du_bi']).du_bi({'best':['Henry Mochizuki','Juanpe','Shu Kurata']},
+                {'xi':{'players':['Henry Heroki Mochizuki','Juanpe Jiménez']+[f'X{i}' for i in range(9)]}})==['Shu Kurata']
+            and __import__('khuon.gon',fromlist=['du_bi']).du_bi({'best':['Shu Kurata'],'mine':['X']},{})==[])
+
 CASES+=[
+    ('27','Mục 27(c)(d) – XI dự kiến nguồn ngoài ghép tên viết khác (tên đệm/họ), không ghép khi mơ hồ (11/12)',_ca27_khop_ten),
+    ('7','Mục 7/33 – XI dự kiến từ gói Anti bỏ qua XI trận trước (lastStarting11), lấy nguồn dự kiến kế tiếp (11/12)',_ca33_bo_xi_truoc),
+    ('32','C32.2 – ô AV chấp bàn rút gọn dần chữ mục tiêu dài, giữ Mục 7/23 và cờ (a)(b)(c) (11/12)',_ca32_av_muc_tieu),
     ('32','C32.2 – XI chính thức: AY chỉ % khớp + số trụ cột lệch, BK tên gọn (không vượt giới hạn ô khi chốt)',_ca32_xi_gon),
     ('32','C32.2 – ô BK bộ máy sinh luôn ≤ 600 ký tự: rút gọn dần, giữ sơ đồ, 3 chỉ số, % khớp, cảnh báo trụ cột (05/12)',_ca32_bk_gioi_han),
     ('32','C32.4 – khung hàng 1–5 (cả nhánh ngày cũ) không còn tên nguồn/tiêu đề Nguồn; bộ máy tự làm sạch, giá trị tràn bỏ qua',_ca32_khung_sach),
