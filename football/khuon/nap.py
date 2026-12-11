@@ -92,12 +92,29 @@ def the_su_kien(md):
     return tuple(y),tuple(r)
 
 
-def diem_the(md,yc=None,rc=None):
-    """Điểm thẻ trận theo mục 12 (the_su_kien); không có sự kiện → thống kê vàng + 2×đỏ."""
+def the_chuan_hoa(md,yc=None,rc=None):
+    """Mục 12 (bài học 09/12): vàng/đỏ theo sự kiện FotMob (thẻ vàng thứ hai = 1 vàng, không cộng đỏ), rồi bù thẻ đỏ
+    mà thống kê tổng có nhưng danh sách sự kiện thiếu (vd đỏ cho cầu thủ dự bị): đỏ = đỏ trực tiếp sự kiện
+    + max(0, đỏ tổng − đỏ trực tiếp − vàng thứ hai) mỗi đội. yc/rc là thống kê tổng THÔ. Không có sự kiện → (yc, rc)."""
     ev=the_su_kien(md)
-    if ev:
-        return sum(ev[0])+2*sum(ev[1])
-    return sum(yc)+2*sum(rc) if yc and rc else None
+    if not ev:
+        return (tuple(yc),tuple(rc)) if yc and rc else None
+    y,r=ev
+    if not rc:
+        return y,r
+    evs=((((md.get('content') or {}).get('matchFacts') or {}).get('events') or {}).get('events') or [])
+    yr=[0,0]
+    for e in evs:
+        if e.get('type')=='Card' and str(e.get('card') or '').replace(' ','').lower()!='red' and \
+                str(e.get('card') or '').replace(' ','').lower()!='yellow':
+            yr[0 if e['isHome'] else 1]+=1
+    return y,tuple(r[i]+max(0,rc[i]-r[i]-yr[i]) for i in (0,1))
+
+
+def diem_the(md,yc=None,rc=None):
+    """Điểm thẻ trận theo mục 12 (the_chuan_hoa, yc/rc thống kê tổng thô); không có sự kiện → vàng + 2×đỏ."""
+    v=the_chuan_hoa(md,yc,rc)
+    return sum(v[0])+2*sum(v[1]) if v else None
 
 
 def ty_so_ky(md,phut):
@@ -168,8 +185,9 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
     score=tuple(int(x) for x in d['header']['status']['scoreStr'].split(' - '))
     stat,src=thong_ke_mau(d,tour_name)
     cor=stat['cf_ca']; c1=stat['h1']; yc=stat['yellow_cards']; rc=stat['red_cards']; xg=stat['xg']
-    if yc and rc and the_su_kien(d):   # mục 12: cột vàng/đỏ theo sự kiện để vàng + 2×đỏ = thẻ quy đổi
-        yc,rc=the_su_kien(d)
+    yc0,rc0=yc,rc
+    if yc and rc and the_su_kien(d):   # mục 12: cột vàng/đỏ theo sự kiện (bù đỏ thiếu) để vàng + 2×đỏ = thẻ quy đổi
+        yc,rc=the_chuan_hoa(d,yc,rc)
     if c1 is not None and cor and c1>sum(cor):
         c1=None
         src['h1']='góc H1 thiếu – mâu thuẫn với tổng góc FT'
@@ -179,7 +197,7 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
         opp=g['awayTeam' if home else 'homeTeam']['name'],home=home,gf=score[i],ga=score[j],
         cf=cor[i] if cor else None,ca=cor[j] if cor else None,cor=sum(cor) if cor else None,
         h1=c1,yc=(yc[i],yc[j]) if yc else None,rc=(rc[i],rc[j]) if rc else None,
-        cards=diem_the(d,yc,rc) if yc and rc else None,
+        cards=diem_the(d,yc0,rc0) if yc0 and rc0 else None,
         xgf=xg[i] if xg else None,xga=xg[j] if xg else None,
         fouls=(_pair(stats_of(d['content']).get('fouls')) or (None,None))[i],
         nguon=d['_fotmob']['source'],nguon_ft=src['cf_ca'],nguon_h1=src['h1'],nguon_so_lieu=src)
