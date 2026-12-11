@@ -27,7 +27,7 @@
 - Chạy thử/kiểm thử: làm trên bản sao tạm của football/ và bản Sheet "TEST – Claude Codex" (1RN-cNZDcNlAz1zdeoq80Vul3hLGY7aJA-eTCsdppM44); không ghi Sheet thật.
 
 # Antigravity (Anti) – co-worker thu dữ liệu (Nam 11/12, mọi tab, A1 mục 33)
-- Luồng: Anti (máy Nam) thu gói khuôn `anti-1` → `khuon/anti.py kiem` ĐẠT → `khuon/anti.py day` đẩy lên nhánh `anti/du-lieu` → Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>" → Claude/Codex `khuon/anti.py lay` → chay.py tự nạp gói (cổng C33) → Claude kiểm → 03 ghi → báo Nam. T−20: lịch Windows chạy kỹ năng `anti-t20` khoảng T−33 → gói t20 → lịch chốt cloud T−20 chạy `anti.py lay` + chot.py.
-- Quy tắc Anti: `GEMINI.md` + `.agents/skills/anti-*`. Khuôn và mẫu: `football/khuon/anti_mau/`. Hướng dẫn cài: `football/khuon/anti_mau/HUONG_DAN_KET_NOI.md`.
+- Luồng (Nam 11/12, thay cách Windows): Anti chạy trên cloud 'Phan-tich-A1-Cloud' như Codex, máy Nam tắt vẫn chạy. Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>" → Claude gọi `khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc` (Antigravity CLI `agy`, bộ máy kiểm C33, gói ĐẠT chép sang /mnt/project-files/anti_goi/) → Codex chay.py tự nạp gói → Claude kiểm → 03 ghi → báo Nam. Lịch chốt khởi chạy T−35: `anti.py chay ... t20 --phut 10` (luồng chưa đăng nhập agy thì `anti.py lay`) → chot.py T−20. Máy cloud dựng mới: setup script tự cài agy, Nam đăng nhập lại một lần (`agy login --no-browser`). Hướng dẫn: `football/khuon/anti_mau/HUONG_DAN_KET_NOI.md`.
+- Quy tắc Anti: `GEMINI.md` + `.agents/skills/anti-*`. Khuôn và mẫu: `football/khuon/anti_mau/`.
 - Giá (Nam 11/12): Nam chỉ gửi giá khi Anti không tìm được. Giá Anti tìm từ nhiều nguồn là giá phân tích cho cả 6 kèo (mốc chính đủ hai cửa cùng nhà cái, Pinnacle trước); kèo Nam đã gửi giá thì chỉ dùng giá Nam. Kèo Anti ghi thiếu giá → gom hỏi Nam một lần. Không có gói → bộ máy tự nạp như cũ.
 - Thẻ (A1 mục 12, Nam 11/12): thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, HLV, ban huấn luyện) đều tính cho đội đó.

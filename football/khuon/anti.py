@@ -12,12 +12,17 @@ CLI:
   python3 khuon/anti.py nap <YYYY-MM-DD>          # kiểm mọi gói của ngày rồi chuyển vào bộ máy (chay.py/chot.py tự gọi)
   python3 khuon/anti.py tom-tat <YYYY-MM-DD>      # bảng ngắn cho Codex: gói, trận, giá, XI, mục thiếu
   python  khuon/anti.py day <gói.json> [...]      # (máy Nam/Antigravity) kiểm C33 rồi commit + đẩy lên nhánh anti/du-lieu
-  python3 khuon/anti.py lay                       # (Claude/Codex cloud) kéo khuon/anti_goi/ từ nhánh anti/du-lieu về cây làm việc
+  python3 khuon/anti.py lay                       # lấy gói từ thư mục chung Project /mnt/project-files/anti_goi (+ nhánh anti/du-lieu)
+  python3 khuon/anti.py chay <GIAI> <YYYY-MM-DD> <truoc|t20> [--tran 'Đội nhà,...'] [--phut 25]
+                                                  # (cloud, cách chính từ 11/12) gọi Antigravity CLI `agy` không giao diện,
+                                                  # chờ gói, kiểm C33; chưa đạt → đưa lỗi cho Anti sửa (tối đa 2 vòng);
+                                                  # ĐẠT → chép sang thư mục chung cho mọi luồng
 Khuôn đầy đủ: khuon/anti_mau/KHUON.md; mẫu: khuon/anti_mau/truoc_mau.json, khuon/anti_mau/t20_mau.json.
 """
 import datetime as dt
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -665,19 +670,98 @@ def day(paths):
     return dich
 
 
+# Thư mục dùng chung của Project (mọi luồng cloud cùng thấy, không cần git push): Anti chạy ở luồng đã đăng nhập,
+# các luồng khác (lịch chốt 02, Codex) lấy gói tại đây.
+CHUNG = Path(os.environ.get('ANTI_CHUNG', '/mnt/project-files/anti_goi'))
+
+
+def _sao_chung(p):
+    """Chép gói đã ĐẠT C33 sang thư mục chung của Project (bỏ qua nếu không có thư mục chung)."""
+    import shutil
+    if not CHUNG.parent.is_dir():
+        return None
+    q = CHUNG / Path(p).parent.name / Path(p).name
+    q.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(p, q)
+    return str(q)
+
+
 def lay():
-    """Cloud: lấy toàn bộ khuon/anti_goi/ của nhánh anti/du-lieu vào cây làm việc (không commit)."""
-    if _git('fetch', 'origin', NHANH, check=False).returncode:
-        return 'Chưa có nhánh anti/du-lieu trên GitHub – không có gói Anti'
-    _git('checkout', f'origin/{NHANH}', '--', 'football/khuon/anti_goi')
-    _git('reset', '-q', '--', 'football/khuon/anti_goi', check=False)
+    """Cloud: lấy gói Anti vào khuon/anti_goi/: (1) thư mục chung của Project, (2) nhánh anti/du-lieu (dự phòng). Không commit."""
+    import shutil
+    bao = []
+    if CHUNG.is_dir():
+        k = 0
+        for q in CHUNG.glob('*/*.json'):
+            if q.name == 'luc_luong.json':
+                continue
+            d = THU_MUC / q.parent.name / q.name
+            if not d.exists():
+                d.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(q, d)
+                k += 1
+        bao.append(f'{k} tệp mới từ thư mục chung')
+    if _git('fetch', 'origin', NHANH, check=False).returncode == 0:
+        _git('checkout', f'origin/{NHANH}', '--', 'football/khuon/anti_goi', check=False)
+        _git('reset', '-q', '--', 'football/khuon/anti_goi', check=False)
+        bao.append(f'nhánh {NHANH}')
     n = sum(1 for _ in THU_MUC.glob('*/*.json'))
-    return f'Đã lấy {n} tệp gói Anti từ {NHANH}'
+    return f"Đã lấy gói Anti ({', '.join(bao) or 'không có nguồn'}): có {n} tệp"
+
+
+PROMPT_ANTI = (
+    "Bạn là Anti (Antigravity), worker THU THẬP DỮ LIỆU của dự án kèo bóng đá. Đọc kỹ GEMINI.md ở gốc kho, "
+    "football/khuon/anti_mau/KHUON.md và mẫu football/khuon/anti_mau/{mau} trước khi làm. "
+    "Nhiệm vụ: giai đoạn '{gd}', giải {giai}, ngày {ngay} (giờ VN){tran}. "
+    "Ghi đúng MỘT tệp JSON khuôn anti-1: {out}. Độ chi tiết phải bằng mẫu. Tìm NHIỀU NGUỒN cho đủ kèo và giá "
+    "(Pinnacle trước, rồi nhà cái khác, mỗi nhà cái một dòng mốc chính). Không bịa số: không tìm được thì null + mục 'thieu' có lý do. "
+    "{t20}"
+    "Chỉ dùng tìm kiếm web và công cụ ghi tệp; KHÔNG chạy lệnh shell (bộ máy tự chạy cổng C33 và gửi lại lỗi nếu có). "
+    "KHÔNG sửa tệp nào khác ngoài {out}; không git commit/push; không ghi Google Sheet. "
+    "Cuối cùng in một dòng: số trận, số mục thiếu, đường dẫn tệp."
+)
+PROMPT_T20 = ("Mốc gốc lấy từ gói 'truoc' mới nhất cùng thư mục (hoặc giá Nam gửi trong football/khuon/gia/{ngay}/nguoi_dung.json – giá Nam đứng trước). "
+              "Chụp lúc này (gói t20 phải trong 35 phút trước giờ đá): giá 6 kèo + t20.keo_goc, đội hình chính thức 11+11, dự bị, vắng, trọng tài/VAR. ")
+
+
+# Quyền của Anti trên cloud: chỉ tự duyệt ghi tệp trong kho, shell bị hạn chế (không dùng --dangerously-skip-permissions).
+CO_AGY = ('--mode', 'accept-edits', '--sandbox')
+
+
+def chay_anti(giai, ngay, gd, tran=None, phut=25, agy='agy'):
+    """Cloud: gọi Antigravity CLI không giao diện để thu gói, rồi kiểm C33; chưa đạt → đưa lỗi cho Anti sửa (2 vòng)."""
+    import subprocess
+    if giai not in GIAI or gd not in GIAI_DOAN:
+        raise LoiGoi(f'giải {giai} / giai đoạn {gd} không hợp lệ')
+    hhmm = dt.datetime.now(VN).strftime('%H%M')
+    out = THU_MUC / ngay / f'{giai}_{gd}_{hhmm}.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rel = str(out.relative_to(ROOT.parent))
+    prompt = PROMPT_ANTI.format(mau='t20_mau.json' if gd == 't20' else 'truoc_mau.json', gd=gd, giai=giai, ngay=ngay,
+                                tran=(f", chỉ các trận có đội nhà: {tran}" if tran else ", mọi trận của giải trong ngày"),
+                                out=rel, t20=PROMPT_T20.format(ngay=ngay) if gd == 't20' else '')
+    cmd = [agy, '-p', prompt, *CO_AGY, '--print-timeout', f'{phut}m']
+    log = out.with_suffix('.log')
+    for vong in range(3):
+        r = subprocess.run(cmd, cwd=ROOT.parent, capture_output=True, text=True)
+        log.write_text((log.read_text(encoding='utf-8') if log.exists() else '') +
+                       f'\n=== vòng {vong + 1} rc={r.returncode}\n{r.stdout[-4000:]}\n{r.stderr[-2000:]}', encoding='utf-8')
+        if 'auth' in (r.stderr or '').lower() and r.returncode:
+            raise LoiGoi('Antigravity CLI chưa đăng nhập trên máy này – chạy `agy login --no-browser` và gửi Nam đường dẫn')
+        loi = kiem_goi(doc(out), out.name) if out.exists() else [f'C33.0 {out.name}: Anti chưa ghi tệp']
+        if not loi:
+            _sao_chung(out)
+            return str(out)
+        if all('C33.2' in x for x in loi):          # sai khung giờ thu (vd đã qua giờ đá) – Anti không sửa được, dừng ngay
+            break
+        cmd = [agy, '-c', '-p', 'Cổng C33 còn lỗi, sửa đúng các trường sau rồi kiểm lại, không sửa tệp khác:\n' +
+               '\n'.join(loi[:60]), *CO_AGY, '--print-timeout', f'{phut}m']
+    raise LoiGoi('CỔNG C33 – gói Anti vẫn chưa đạt sau 3 vòng:\n - ' + '\n - '.join(loi[:40]))
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] not in ('kiem', 'nap', 'tom-tat', 'day', 'lay'):
+    if not argv or argv[0] not in ('kiem', 'nap', 'tom-tat', 'day', 'lay', 'chay'):
         print(__doc__)
         return 2
     if argv[0] == 'kiem':
@@ -688,6 +772,18 @@ def main(argv=None):
             print('CỔNG C33 – CHƯA ĐẠT (%d lỗi):\n - ' % len(loi) + '\n - '.join(loi))
             return 1
         print(f'CỔNG C33 – ĐẠT 0 lỗi ({len(argv) - 1} gói)')
+        return 0
+    if argv[0] == 'chay':
+        import argparse
+        ap = argparse.ArgumentParser(prog='anti.py chay')
+        ap.add_argument('giai'); ap.add_argument('ngay'); ap.add_argument('gd', choices=GIAI_DOAN)
+        ap.add_argument('--tran'); ap.add_argument('--phut', type=int, default=25)
+        x = ap.parse_args(argv[1:])
+        try:
+            print('ĐẠT – gói Anti:', chay_anti(x.giai, x.ngay, x.gd, x.tran, x.phut))
+        except LoiGoi as exc:
+            print(exc)
+            return 1
         return 0
     if argv[0] in ('day', 'lay'):
         try:

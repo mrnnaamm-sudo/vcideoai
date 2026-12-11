@@ -2,70 +2,33 @@
 
 Cập nhật 11/12/2026. Áp cho cả 6 tab: CL, EL, PL, LL, BL, J1.
 
-## Quy trình sau khi kết nối
+Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows của Nam không cần bật, không cần mở Antigravity. Anti dùng gói Google của Nam (đăng nhập Google), không dùng API trả phí.
 
-1. **Trước trận.** Nam nhắn Anti: `Anti, lấy dữ liệu CL ngày 16/12/2026`. Anti thu gói theo khuôn `anti-1` (chi tiết như hai tệp mẫu Nam gửi). Anti tự kiểm cổng C33 đến khi ĐẠT 0 lỗi, rồi tự đẩy gói lên GitHub (nhánh `anti/du-lieu`).
-2. Nam nhắn Claude (chat 01): `Phân tích CL ngày 16/12/2026`. Claude kéo gói về, giao Codex chạy bộ máy. Bộ máy tự nạp gói, không cần chuyển tay. Claude kiểm theo A1 = bộ máy, luồng 03 ghi Sheet, rồi Claude báo Nam.
-3. **T−20.** Nam nhắn Anti: `Anti, đặt lịch T−20 ngày 16/12/2026`. Windows tự chạy Anti khoảng 33 phút trước mỗi khung giờ. Anti chụp lại kèo, giá ở đúng mốc đã phân tích, mốc chính mới và đội hình chính thức, rồi đẩy gói t20. Lịch chốt trên cloud chạy đúng 20 phút trước giờ đá: Codex đánh giá lại so với lần phân tích trước, Claude kiểm, 03 ghi Sheet, Claude báo Nam.
+## Cài đặt (đã làm 11/12, chỉ lặp lại khi máy cloud dựng mới)
+1. Môi trường cloud tự cài Antigravity CLI (`agy`) khi máy dựng mới (setup script: `[ -x "$HOME/.local/bin/agy" ] || (curl -fsSL https://antigravity.google/cli/install.sh | bash)`). Mạng đã mở `antigravity.google`, `accounts.google.com`, `dl.google.com` và máy chủ cập nhật của Antigravity.
+2. Đăng nhập: Claude chạy ngầm `agy login --no-browser` rồi gửi Nam đường dẫn Google. Nam mở, chọn tài khoản, dán lại mã cho Claude. Kiểm: `agy login --status`. Giống Codex, máy cloud dựng mới thì phải đăng nhập lại một lần.
+3. Hạn mức: `agy usage` (giới hạn 5 giờ và theo tuần của gói Google). Hết hạn mức thì chờ, không tự chuyển sang API trả phí.
 
-Anti không gọi được Claude trên cloud. Vì vậy, ở bước trước trận, Nam vẫn nhắn Claude một câu sau khi Anti xong. Bước T−20 thì tự chạy hết.
+## Nam giao trận X ngày Y: ai làm gì
 
-## Cài đặt một lần (máy Windows của Nam)
+### Lúc phân tích (Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>")
+1. **Claude** đọc hướng dẫn Project, CLAUDE.md, kiểm A1 6 tab đồng bộ.
+2. **Anti** (Claude gọi `python3 -B khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc [--tran 'Đội nhà']`): tìm web nhiều nguồn, ghi gói khuôn `anti-1` đủ chi tiết như mẫu (Elo, trọng tài, BXH, lịch, XI dự kiến, lực lượng, giá 6 kèo nhiều nhà cái, phong độ 10 trận, đối đầu). Bộ máy kiểm cổng C33, còn lỗi thì đưa lại cho Anti sửa (tối đa 3 vòng). ĐẠT thì gói được chép sang thư mục chung `/mnt/project-files/anti_goi/<ngày>/`.
+3. **Codex** chạy bộ máy (`chay.py`, tự nạp gói Anti): giá Anti là giá phân tích khi Nam chưa gửi; lực lượng, XI, mục tiêu từ gói. Codex chạy cổng chặn `rules/cong_chan.py` đến khi ĐẠT 0 lỗi và lập kế hoạch ghi.
+4. **Claude** kiểm kế hoạch đúng quy chuẩn = A1 = bộ máy. Kèo thiếu giá thì gom hỏi Nam một lần.
+5. **03** ghi Sheet bằng script khóa, đọc ngược, nghiệm thu hiển thị.
+6. **Claude** báo Nam một tin: số trận, Ưu tiên, TOP khung giờ, kèo chờ giá.
 
-### Bước 1. Cài công cụ
-1. **Antigravity**: tải ở trang chính thức `https://antigravity.google` và đăng nhập tài khoản Google. Máy Nam đã có thư mục `.gemini`, có thể đã cài rồi.
-2. **Python 3**: tải ở `https://www.python.org/downloads/`. Khi cài, tích **"Add python.exe to PATH"**.
-3. **Git for Windows**: tải ở `https://git-scm.com/download/win`.
-4. Mở PowerShell, kiểm: `python --version` và `git --version`.
+### Lúc chốt T−20 (tự động, máy Nam tắt cũng chạy)
+1. Lịch chốt trên cloud chạy khoảng **T−35**.
+2. **Anti** chạy `anti.py chay <GIAI> <ngày> t20 --tran '<Đội nhà>' --phut 10`: chụp giá ở đúng mốc đã phân tích, mốc chính mới, XI chính thức, trọng tài, tin lực lượng mới. Gói phải chụp trong 35 phút trước giờ đá (C33.2).
+3. **Codex** chạy `chot.py` (tự nạp gói t20), đánh giá lại so với lần phân tích trước, cổng chặn ĐẠT 0 lỗi.
+4. **Claude (02)** kiểm cơ bản theo mục 6a, giao **03** ghi + đọc ngược, báo 01, rồi **Claude 01** báo Nam.
+5. Anti lỗi hoặc chưa đăng nhập ở máy chạy lịch thì vẫn chốt như cũ (bộ máy tự lấy Pinnacle và FotMob), báo Nam một dòng.
 
-### Bước 2. Tải kho mã riêng cho Anti
-Dùng một thư mục riêng cho Anti để không lẫn với việc khác:
-```
-git clone https://github.com/mrnnaamm-sudo/vcideoai C:\Anti\vcideoai
-```
-Lần đầu đẩy lên GitHub, Windows sẽ mở cửa sổ đăng nhập GitHub. Đăng nhập tài khoản `mrnnaamm-sudo` là xong.
+## Quyền của Anti
+- Chạy ở chế độ `--mode accept-edits --sandbox`: chỉ tìm web và ghi tệp được giao. Không chạy shell, không git push, không ghi Sheet, không sửa A1/bộ máy.
+- Quy tắc: `GEMINI.md` (gốc kho) và kỹ năng `.agents/skills/anti-lay-du-lieu`, `.agents/skills/anti-t20`.
 
-### Bước 3. Mở kho trong Antigravity
-1. Antigravity → **Open Folder** → chọn `C:\Anti\vcideoai`.
-2. Anti tự đọc quy tắc ở `GEMINI.md` (gốc kho) và ba kỹ năng trong `.agents/skills/`: `anti-lay-du-lieu`, `anti-t20`, `anti-dat-lich-t20`.
-3. Kiểm: hỏi Anti `Liệt kê quy tắc và kỹ năng của dự án này`. Anti phải nêu được ba kỹ năng trên. Nếu chưa thấy, gõ `/skills reload` hoặc mở lại thư mục.
-
-### Bước 4. Quyền chạy lệnh
-Vào **Settings → Agent**. Mục quyền chạy lệnh terminal có các chế độ như Request Review / Always Proceed (tên có thể đổi theo phiên bản):
-- Khuyên dùng: **Request Review** và thêm `python` và `git` vào danh sách cho phép (allowlist). Anti chạy hai lệnh này không cần bấm duyệt, lệnh khác vẫn hỏi.
-- Lịch T−20 chạy không có người bấm duyệt. Vì vậy, `python` và `git` phải nằm trong allowlist.
-
-### Bước 5. Antigravity CLI cho lịch T−20
-1. Cài **Antigravity CLI (`agy`)** theo trang `https://antigravity.google/docs/cli`. Kiểm bằng `agy --version`.
-2. Đăng nhập một lần: mở PowerShell ở `C:\Anti\vcideoai`, chạy `agy` và làm theo hướng dẫn. Chế độ không giao diện (`agy -p "..."`) dùng lại phiên đăng nhập này.
-3. Đặt quyền công cụ của CLI cho phép `python` và `git` (trang Headless mode / CLI reference của Antigravity).
-
-### Bước 6. Chạy thử
-1. Trong Anti: `Anti, lấy dữ liệu <giải> ngày <ngày có trận sắp đá> trận <đội nhà>`.
-2. Anti phải báo `CỔNG C33 – ĐẠT 0 lỗi` và `Đã đẩy lên nhánh anti/du-lieu`.
-3. Nhắn Claude: `Phân tích <giải> ngày <dd/mm/yyyy> trận <đội nhà>`. Claude sẽ báo gói đã nạp và kết quả.
-4. Đặt thử lịch: `Anti, đặt lịch T−20 ngày <dd/mm/yyyy>`. Bấm chạy thử một tác vụ trong Task Scheduler khi còn sớm, xem tệp `football\khuon\anti_goi\nhat_ky_t20.txt`.
-
-## Câu lệnh dùng hằng ngày
-
-| Việc | Nhắn ai | Câu |
-|---|---|---|
-| Thu dữ liệu trước trận | Anti | `Anti, lấy dữ liệu <giải> ngày <dd/mm/yyyy>` (có thể thêm `trận <đội nhà>, …`) |
-| Phân tích | Claude (chat 01) | `Phân tích <giải> ngày <dd/mm/yyyy>` |
-| Đặt lịch T−20 | Anti | `Anti, đặt lịch T−20 ngày <dd/mm/yyyy>` |
-| Gửi giá | Claude (chat 01) | chỉ khi Claude báo kèo Anti không tìm được giá. Giá Nam gửi luôn đứng trước |
-| T−20 làm tay | Anti | `Anti, T−20 <giải> <đội nhà>` (trong khoảng 35 đến 25 phút trước giờ đá) |
-
-## Khi có lỗi
-- **Anti báo C33 chưa đạt**: Anti tự sửa trường bị báo, tìm thêm nguồn hoặc ghi lý do ở `thieu`, rồi kiểm lại. Không cần Nam làm gì.
-- **Đẩy GitHub lỗi đăng nhập**: chạy `git push` một lần trong PowerShell ở `C:\Anti\vcideoai` để đăng nhập lại.
-- **Claude báo C33 chặn**: Claude sẽ dán tệp, trận, trường và lý do. Nam chuyển nguyên câu đó cho Anti.
-- **Lịch T−20 không chạy**: mở Task Scheduler, xem tác vụ `Anti T20 …` và tệp `nhat_ky_t20.txt`. Máy phải bật và không ngủ lúc đó.
-- **Không có gói Anti**: bộ máy vẫn tự lấy dữ liệu như trước, không chặn.
-
-## Tệp trong kho
-- `GEMINI.md`: quy tắc cho Anti.
-- `.agents/skills/anti-*/SKILL.md`: ba kỹ năng của Anti.
-- `football/khuon/anti_mau/KHUON.md`: khuôn dữ liệu chi tiết từng trường.
-- `football/khuon/anti_mau/truoc_mau.json`, `t20_mau.json`: hai mẫu chuẩn dựng từ tệp Nam gửi.
-- `football/khuon/anti.py`: kiểm (C33), đẩy (`day`), kéo (`lay`), nạp vào bộ máy (`nap`).
+## Dự phòng: Anti trên Windows
+Nếu cần chạy Anti trên máy Nam: mở kho trong Antigravity, nhờ Anti thu gói, rồi `python football/khuon/anti.py day <tệp>` đẩy lên nhánh `anti/du-lieu`. `anti.py lay` trên cloud lấy cả thư mục chung lẫn nhánh này.

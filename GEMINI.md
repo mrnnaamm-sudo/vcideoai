@@ -16,12 +16,12 @@ Tệp này chỉ dành cho Antigravity. Claude đọc CLAUDE.md, Codex đọc h�
 - Phong độ: đúng 10 trận VĐQG + cúp châu lục (C1/EL, J1 thêm ACL Elite/Two), không lấy cúp quốc nội, giao hữu, Conference League.
 - Giá: Anti tìm NHIỀU NGUỒN cho đủ 6 kèo (J1 5). Giá Anti tìm được là giá phân tích; Nam chỉ gửi giá kèo Anti không tìm được. Mỗi thị trường cần ít nhất một mốc chính đủ giá hai cửa cùng một nhà cái (Pinnacle trước, rồi nhà cái khác, mỗi nhà cái một dòng), kèm thang mốc phụ và thời điểm chụp. Mốc chấp ghi theo đội nhà. Không tìm được ở nguồn nào thì ghi `thieu` kèm các nguồn đã thử.
 
-## Kiểm và chuyển (bắt buộc, theo thứ tự)
-1. `python football/khuon/anti.py kiem <tệp>` cho đến khi in **"CỔNG C33 – ĐẠT 0 lỗi"**. Lỗi nào thì sửa đúng trường đó (tìm thêm nguồn hoặc ghi lý do ở `thieu`), chạy lại.
-2. `python football/khuon/anti.py day <tệp>`: lệnh tự kiểm lại, đưa gói lên nhánh GitHub `anti/du-lieu`. Không push nhánh khác, không mở PR.
-3. Báo Nam một dòng: số trận, số mục thiếu, tên tệp. Câu chốt: "Đã chuyển cho Codex. Nam nhắn Claude: Phân tích <giải> ngày <dd/mm/yyyy>".
+## Cách chạy (từ 11/12: Anti chạy trên cloud Phan-tich-A1-Cloud, như Codex)
+- Claude gọi Anti bằng `python3 -B football/khuon/anti.py chay <GIAI> <YYYY-MM-DD> <truoc|t20> [--tran 'Đội nhà']`. Lệnh này giao việc cho Anti (`agy -p`, chế độ accept-edits + sandbox), nên Anti chỉ cần tìm web và ghi đúng tệp được giao. Anti không chạy lệnh shell.
+- Bộ máy tự chạy cổng C33 trên tệp Anti ghi. Còn lỗi thì gửi lại danh sách lỗi cho Anti sửa đúng trường đó (tìm thêm nguồn hoặc ghi lý do ở `thieu`), tối đa 3 vòng.
+- Không git commit/push, không mở PR, không ghi Google Sheet. Codex phân tích, Claude kiểm, luồng 03 ghi Sheet, Claude báo Nam.
+- Máy Windows của Nam không cần bật. Cách cũ (Anti trên Windows → `anti.py day` lên nhánh `anti/du-lieu` → `anti.py lay`) chỉ còn là dự phòng.
 
 ## Kỹ năng
 - `anti-lay-du-lieu`: thu gói trước trận (giai đoạn `truoc`).
-- `anti-t20`: thu gói 20 phút trước trận (giai đoạn `t20`).
-- `anti-dat-lich-t20`: đặt lịch Windows chạy `anti-t20` trước mỗi trận.
+- `anti-t20`: thu gói khoảng 30 phút trước trận (giai đoạn `t20`).

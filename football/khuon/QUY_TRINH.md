@@ -12,7 +12,7 @@ Cài bộ đọc HTML cho nguồn dự phòng bằng `python3 -m pip install -r 
 2. Mọi lệnh dưới đây chạy với `A1_META=results/a1_meta.json`. Lệch → bộ chạy tự DỪNG và báo; báo ngay người dùng, không phân tích.
 
 ## Bước 0b – Gói Antigravity (A1 mục 33, mọi tab)
-`python3 -B khuon/anti.py lay` rồi `python3 -B khuon/anti.py tom-tat <YYYY-MM-DD>`. Khuôn: `khuon/anti_mau/KHUON.md`. `chay.py`/`chot.py` tự nạp gói của ngày qua cổng C33 (sai khuôn → dừng, báo tệp/trận/trường). Không có gói → chạy như cũ. Giá Nam gửi luôn đứng trước; Nam chỉ gửi khi Anti không tìm được, nên giá Anti (nhiều nguồn, Pinnacle trước) là giá phân tích cho cả 6 kèo.
+Claude gọi Anti trên cloud: `python3 -B khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc [--tran 'Đội nhà']` (Anti tìm web, bộ máy kiểm C33, ĐẠT thì chép sang `/mnt/project-files/anti_goi/`); luồng khác dùng `python3 -B khuon/anti.py lay` rồi `python3 -B khuon/anti.py tom-tat <YYYY-MM-DD>`. Khuôn: `khuon/anti_mau/KHUON.md`. `chay.py`/`chot.py` tự nạp gói của ngày qua cổng C33 (sai khuôn → dừng, báo tệp/trận/trường). Không có gói → chạy như cũ. Giá Nam gửi luôn đứng trước; Nam chỉ gửi khi Anti không tìm được, nên giá Anti (nhiều nguồn, Pinnacle trước) là giá phân tích cho cả 6 kèo.
 
 ## Bước 1 – Lên kế hoạch
 0. Elo (mục 25): `python3 khuon/elo_moi.py` – cập nhật ClubElo mỗi ngày phân tích (đọc bảng toàn cầu trên clubelo.com vì api.clubelo.com bị ngắt ở proxy). Đội chưa khớp tên → bộ chạy dừng và chỉ tên cần thêm vào `khuon/elo_alias.json`.
