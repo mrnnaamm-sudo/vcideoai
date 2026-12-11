@@ -121,7 +121,8 @@ def evaluate(H,A,od,ref=None,elo=(None,None),coef=(None,None),xg=(None,None),cha
             so=[settle(v-line) for v in vals]; su=[-s for s in so]
             ps1,n=rate(so); ps2,_=rate(su)
             if mk=='tot': pmf=tot_pmf
-            elif mk=='cor': pmf=nb_pmf(kv['cor'],kv['cor']*1.35)
+            elif mk=='cor':   # mục 8 (Nam 11/12): góc FT co kỳ vọng 50% về mốc thị trường trước khi tính xác suất
+                lam=(kv['cor']+line)/2; pmf=nb_pmf(lam,lam*1.35)
             elif mk=='h1': pmf=nb_pmf(kv['h1'],kv['h1']*1.3)
             else: pmf=nb_pmf(kv['card'],kv['card']*1.6)
             ev1=tot_ev(pmf,line,o1,True) if o1 else None; ev2=tot_ev(pmf,line,o2,False) if o2 else None
@@ -134,7 +135,8 @@ def evaluate(H,A,od,ref=None,elo=(None,None),coef=(None,None),xg=(None,None),cha
             if o:
                 # (a) co mẫu về phía thị trường: mẫu dùng = (mẫu + xác suất công bằng)/2
                 psa=(ps+pf)/2 if pf else ps
-                pe=0.4*pm+0.3*psa+0.3*pf if pf else 0.55*pm+0.45*psa
+                w=(0.1,0.3,0.6) if mk=='cor' else (0.4,0.3,0.3)   # mục 8 (Nam 11/12): góc FT 10/30/60
+                pe=w[0]*pm+w[1]*psa+w[2]*pf if pf else 0.55*pm+0.45*psa
                 ev=pe*o-1; evm=pm*o-1
             else:
                 pe=0.55*pw+0.45*ps; ev=None; evm=None
