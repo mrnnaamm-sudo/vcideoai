@@ -25,3 +25,9 @@
 - Lịch tự động (chốt trước trận, chấm sau trận, RR tuần) và lệnh gửi tay đều làm theo `football/khuon/DIEU_PHOI_CODEX.md`: chốt 20 phút trước giờ đá cho mọi trận của khung (người dùng 01/12; giá mới, đội hình chính thức, kiểm A1, chạy chot.py, cập nhật Sheet); sau trận Codex chấm, tính RR, cập nhật tab giải + 'Kèo đã vào' rồi đọc ngược kiểm; RR tuần theo đúng mẫu tuần.
 - Tiết kiệm token Claude: Codex làm toàn bộ phân tích, chấm kèo, tính RR, audit và tự ĐỌC Sheet bằng connector của nó; Codex GHI được thì để Codex làm xuyên suốt, chưa được (kiểm 01/12: ghi bị chặn vì cần duyệt) thì luồng 03 ghi các vùng Codex chỉ định (Nam 04/12: mọi việc ghi Sheet giao 03; luồng khác chỉ đọc). Codex lỗi → báo ngắn bước bị kẹt.
 - Chạy thử/kiểm thử: làm trên bản sao tạm của football/ và bản Sheet "TEST – Claude Codex" (1RN-cNZDcNlAz1zdeoq80Vul3hLGY7aJA-eTCsdppM44); không ghi Sheet thật.
+
+# Antigravity (Anti) – co-worker thu dữ liệu (Nam 11/12, mọi tab, A1 mục 33)
+- Luồng: Anti (máy Nam) thu gói khuôn `anti-1` → `khuon/anti.py kiem` ĐẠT → `khuon/anti.py day` đẩy lên nhánh `anti/du-lieu` → Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>" → Claude/Codex `khuon/anti.py lay` → chay.py tự nạp gói (cổng C33) → Claude kiểm → 03 ghi → báo Nam. T−20: lịch Windows chạy kỹ năng `anti-t20` khoảng T−33 → gói t20 → lịch chốt cloud T−20 chạy `anti.py lay` + chot.py.
+- Quy tắc Anti: `GEMINI.md` + `.agents/skills/anti-*`. Khuôn và mẫu: `football/khuon/anti_mau/`. Hướng dẫn cài: `football/khuon/anti_mau/HUONG_DAN_KET_NOI.md`.
+- Gói chỉ là dữ liệu: giá Nam gửi luôn là giá duy nhất; Pinnacle chấp/tài xỉu bàn từ gói chỉ dùng khi Nam chưa gửi giá; góc/thẻ/chấp góc trong gói chỉ đối chiếu. Không có gói → bộ máy tự nạp như cũ.
+- Thẻ (A1 mục 12, Nam 11/12): thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, HLV, ban huấn luyện) đều tính cho đội đó.

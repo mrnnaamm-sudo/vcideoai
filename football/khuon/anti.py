@@ -1,0 +1,695 @@
+"""A1 mục 33 – Gói dữ liệu Antigravity (Anti) theo khuôn 'anti-1'.
+
+Anti chỉ thu thập; bộ máy dùng gói như sau (mục 33(d)):
+- giá chấp/tài xỉu bàn Pinnacle → bản giá Pinnacle có thời điểm (khuon/gia/<ngày>/pinnacle_<odds>.json, khuôn Odds API);
+  giá người dùng vẫn đứng trước trong chuỗi giá nên giá Nam gửi luôn là giá duy nhất;
+- giá góc/thẻ/chấp góc và mọi giá khác → khuon/gia/<ngày>/anti_tham_chieu.json (chỉ đối chiếu, không làm giá phân tích);
+- lực lượng, XI dự kiến/chính thức, mục tiêu → bản tin đã đối chiếu (khuôn KHUON_LUC_LUONG) khuon/anti_goi/<ngày>/luc_luong.json.
+
+CLI:
+  python3 khuon/anti.py kiem <gói.json> [...]     # cổng C33 cho Anti: ĐẠT 0 lỗi mới được chuyển
+  python3 khuon/anti.py nap <YYYY-MM-DD>          # kiểm mọi gói của ngày rồi chuyển vào bộ máy (chay.py/chot.py tự gọi)
+  python3 khuon/anti.py tom-tat <YYYY-MM-DD>      # bảng ngắn cho Codex: gói, trận, giá, XI, mục thiếu
+  python  khuon/anti.py day <gói.json> [...]      # (máy Nam/Antigravity) kiểm C33 rồi commit + đẩy lên nhánh anti/du-lieu
+  python3 khuon/anti.py lay                       # (Claude/Codex cloud) kéo khuon/anti_goi/ từ nhánh anti/du-lieu về cây làm việc
+Khuôn đầy đủ: khuon/anti_mau/KHUON.md; mẫu: khuon/anti_mau/truoc_mau.json, khuon/anti_mau/t20_mau.json.
+"""
+import datetime as dt
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from khuon.giai import GIAI  # noqa: E402
+from khuon.dinh_danh import doi_key  # noqa: E402
+
+KHUON = 'anti-1'
+GIAI_DOAN = ('truoc', 't20')
+THI_TRUONG = ('hc', 'tot', 'cor', 'h1', 'card', 'chc')
+TEN_TT = {'hc': 'Chấp bàn FT', 'tot': 'Tài/Xỉu bàn FT', 'cor': 'Tài/Xỉu góc FT', 'h1': 'Tài/Xỉu góc H1',
+          'card': 'Tài/Xỉu thẻ FT', 'chc': 'Chấp góc FT'}
+NHOM_GIAI = ('VĐQG', 'C1', 'EL', 'ACL')          # mục 1: không cúp quốc nội, giao hữu, Conference League
+TRANG_THAI_XI = ('chinh_thuc', 'du_kien', 'chua_cong_bo')
+TRANG_THAI_CT = ('out', 'unknown', 'in')         # vắng / nghi ngờ / sẵn sàng
+LOAI_CT = ('injury', 'suspension', 'doubt', 'available', 'illness', 'other')
+T20_SOM_PHUT = 35                                 # mục 33(c): gói t20 chụp trong 35 phút trước giờ đá
+VN = dt.timezone(dt.timedelta(hours=7))
+THU_MUC = ROOT / 'khuon' / 'anti_goi'
+
+
+class LoiGoi(ValueError):
+    pass
+
+
+def _tg(value):
+    """Thời điểm ISO có múi giờ → datetime; sai → None."""
+    if not isinstance(value, str):
+        return None
+    try:
+        t = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return t if t.tzinfo else None
+
+
+def _so(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _cap(v):
+    return isinstance(v, list) and len(v) == 2 and all(_so(x) for x in v)
+
+
+def _goc(path):
+    """'phong_do.nha[3].xg' → 'phong_do.nha.xg' (mục thiếu ghi theo đường không chỉ số)."""
+    return re.sub(r'\[\d+\]', '', path)
+
+
+class _Kiem:
+    def __init__(self, ten):
+        self.ten, self.loi = ten, []
+
+    def them(self, ma, tran, truong, ly_do):
+        self.loi.append(f'{ma} {self.ten} • {tran} • {truong}: {ly_do}')
+
+
+def _thieu_set(m):
+    out = set()
+    for x in m.get('thieu') or []:
+        if isinstance(x, dict) and isinstance(x.get('muc'), str) and isinstance(x.get('ly_do'), str) and x['ly_do'].strip():
+            out.add(_goc(x['muc'].strip()))
+    return out
+
+
+def _co_ly_do(thieu, path):
+    p = _goc(path)
+    return any(p == t or p.startswith(t + '.') for t in thieu)
+
+
+def kiem_goi(doc, ten='gói'):
+    """Cổng C33: trả danh sách lỗi (rỗng = ĐẠT)."""
+    K = _Kiem(ten)
+    if not isinstance(doc, dict):
+        K.them('C33.0', '-', 'tệp', 'không phải đối tượng JSON')
+        return K.loi
+    if doc.get('khuon') != KHUON:
+        K.them('C33.0', '-', 'khuon', f"phải là '{KHUON}'")
+    gd, ma = doc.get('giai_doan'), doc.get('giai')
+    if gd not in GIAI_DOAN:
+        K.them('C33.0', '-', 'giai_doan', f'phải là một trong {GIAI_DOAN}')
+    if ma not in GIAI:
+        K.them('C33.0', '-', 'giai', f'mã giải phải thuộc {sorted(GIAI)}')
+    try:
+        ngay = dt.date.fromisoformat(doc.get('ngay') or '')
+    except (TypeError, ValueError):
+        ngay = None
+        K.them('C33.0', '-', 'ngay', 'cần YYYY-MM-DD (ngày giờ VN của giờ đá)')
+    thu = _tg(doc.get('thu_luc'))
+    if not thu:
+        K.them('C33.0', '-', 'thu_luc', 'cần thời điểm ISO có múi giờ, vd 2026-12-09T14:30:48+07:00')
+    tran = doc.get('tran')
+    if not isinstance(tran, list) or not tran:
+        K.them('C33.0', '-', 'tran', 'cần danh sách trận (ít nhất 1)')
+        return K.loi
+    tt = [m for m in GIAI[ma]['tt']] if ma in GIAI else list(THI_TRUONG)
+    bo = set(doc.get('bo_thi_truong') or [])          # vd EL 11/12 Nam bỏ kèo thẻ
+    if not bo <= set(THI_TRUONG):
+        K.them('C33.0', '-', 'bo_thi_truong', f'chỉ gồm mã {THI_TRUONG}')
+    tt = [m for m in tt if m not in bo]
+    seen = set()
+    for i, m in enumerate(tran):
+        if not isinstance(m, dict):
+            K.them('C33.1', f'trận {i + 1}', '-', 'không phải đối tượng')
+            continue
+        nha, khach = m.get('nha'), m.get('khach')
+        nhan = f'{nha} – {khach}'
+        thieu = _thieu_set(m)
+        for x in m.get('thieu') or []:
+            if not (isinstance(x, dict) and x.get('muc') and isinstance(x.get('ly_do'), str) and x['ly_do'].strip()):
+                K.them('C33.1', nhan, 'thieu', "mỗi mục thiếu cần {'muc': đường trường, 'ly_do': lý do}")
+        if not (isinstance(nha, str) and nha.strip() and isinstance(khach, str) and khach.strip()):
+            K.them('C33.1', nhan, 'nha/khach', 'thiếu tên đội')
+            continue
+        key = (doi_key(nha), doi_key(khach))
+        if key in seen:
+            K.them('C33.1', nhan, '-', 'trận lặp trong gói')
+        seen.add(key)
+        gio = _tg(m.get('gio_da'))
+        if not gio:
+            K.them('C33.1', nhan, 'gio_da', 'cần giờ đá ISO có múi giờ (+07:00)')
+        else:
+            if ngay and gio.astimezone(VN).date() != ngay:
+                K.them('C33.1', nhan, 'gio_da', f'ngày VN của giờ đá ≠ ngay {ngay}')
+            if thu and thu >= gio:
+                K.them('C33.2', nhan, 'thu_luc', 'thu sau giờ đá – không dùng cho phân tích trước trận')
+            if thu and gd == 't20' and (gio - thu).total_seconds() > T20_SOM_PHUT * 60:
+                K.them('C33.2', nhan, 'thu_luc', f'gói t20 phải chụp trong {T20_SOM_PHUT} phút trước giờ đá')
+        for f in ('vong', 'san'):
+            if not (isinstance(m.get(f), str) and m[f].strip()) and not _co_ly_do(thieu, f):
+                K.them('C33.1', nhan, f, 'thiếu (hoặc ghi lý do ở thieu)')
+        _kiem_elo(K, m, nhan, thieu)
+        _kiem_trong_tai(K, m, nhan, thieu)
+        _kiem_bxh_lich(K, m, nhan, thieu)
+        _kiem_doi_hinh(K, m, nhan, thieu, gd)
+        _kiem_luc_luong(K, m, nhan, thieu)
+        _kiem_gia(K, m, nhan, thieu, tt, gio, gd)
+        if gd == 'truoc':
+            _kiem_phong_do(K, m, nhan, thieu, gio)
+            _kiem_doi_dau(K, m, nhan, thieu, gio)
+        else:
+            _kiem_t20(K, m, nhan, thieu, tt)
+    return K.loi
+
+
+def _kiem_elo(K, m, nhan, thieu):
+    e = m.get('elo')
+    for b in ('nha', 'khach'):
+        if not (isinstance(e, dict) and _so(e.get(b))) and not _co_ly_do(thieu, f'elo.{b}'):
+            K.them('C33.1', nhan, f'elo.{b}', 'thiếu Elo (mục 25)')
+
+
+def _kiem_trong_tai(K, m, nhan, thieu):
+    r = m.get('trong_tai')
+    if not isinstance(r, dict):
+        if not _co_ly_do(thieu, 'trong_tai'):
+            K.them('C33.3', nhan, 'trong_tai', 'thiếu khối trọng tài (mục 4)')
+        return
+    if not (isinstance(r.get('ten'), str) and r['ten'].strip()):
+        if not (isinstance(r.get('ly_do_chua_cong_bo'), str) and r['ly_do_chua_cong_bo'].strip()):
+            K.them('C33.3', nhan, 'trong_tai.ten', "chưa có tên thì ghi 'ly_do_chua_cong_bo'")
+        return
+    mau = r.get('mau_12_thang')
+    for f in ('tran', 'vang_tb', 'tb_giai', 'do', 'pen', 'loi_tb'):
+        if not (isinstance(mau, dict) and _so(mau.get(f))) and not _co_ly_do(thieu, f'trong_tai.mau_12_thang.{f}'):
+            K.them('C33.3', nhan, f'trong_tai.mau_12_thang.{f}', 'thiếu số mẫu 12 tháng (mục 4)')
+    for f in ('quoc_tich', 'to_var'):
+        if not (isinstance(r.get(f), str) and r[f].strip()) and not _co_ly_do(thieu, f'trong_tai.{f}'):
+            K.them('C33.3', nhan, f'trong_tai.{f}', 'thiếu (hoặc ghi lý do ở thieu)')
+    mg = r.get('mau_theo_giai')
+    if mg is None and not _co_ly_do(thieu, 'trong_tai.mau_theo_giai'):
+        K.them('C33.3', nhan, 'trong_tai.mau_theo_giai', 'thiếu mẫu cùng giải mùa này (hoặc ghi lý do)')
+    for j, x in enumerate(mg or []):
+        if not (isinstance(x, dict) and isinstance(x.get('pham_vi'), str) and _so(x.get('tran')) and _so(x.get('vang_tb'))):
+            K.them('C33.3', nhan, f'trong_tai.mau_theo_giai[{j}]', "cần 'pham_vi', 'tran', 'vang_tb'")
+
+
+def _kiem_bxh_lich(K, m, nhan, thieu):
+    for b in ('nha', 'khach'):
+        x = (m.get('bxh') or {}).get(b)
+        for f in ('giai_dang_da', 'vdqg', 'muc_tieu'):
+            if not (isinstance(x, dict) and isinstance(x.get(f), str) and x[f].strip()) and not _co_ly_do(thieu, f'bxh.{b}.{f}'):
+                K.them('C33.4', nhan, f'bxh.{b}.{f}', 'thiếu BXH/mục tiêu (mục 23)')
+        lc = (m.get('lich') or {}).get(b)
+        if not isinstance(lc, dict):
+            if not _co_ly_do(thieu, f'lich.{b}'):
+                K.them('C33.4', nhan, f'lich.{b}', 'thiếu lịch/nghỉ (mục 23)')
+            continue
+        tr = lc.get('tran_truoc')
+        if not (isinstance(tr, dict) and _tg(tr.get('thoi_gian')) and tr.get('doi_thu') and tr.get('giai') and tr.get('ty_so')) \
+                and not _co_ly_do(thieu, f'lich.{b}.tran_truoc'):
+            K.them('C33.4', nhan, f'lich.{b}.tran_truoc', "cần 'thoi_gian' ISO, 'doi_thu', 'giai', 'ty_so'")
+        if not _so(lc.get('ngay_nghi')) and not _co_ly_do(thieu, f'lich.{b}.ngay_nghi'):
+            K.them('C33.4', nhan, f'lich.{b}.ngay_nghi', 'thiếu số ngày nghỉ')
+        tk = lc.get('tran_ke')
+        if not (isinstance(tk, dict) and _tg(tk.get('thoi_gian')) and tk.get('doi_thu') and tk.get('giai')) \
+                and not _co_ly_do(thieu, f'lich.{b}.tran_ke'):
+            K.them('C33.4', nhan, f'lich.{b}.tran_ke', "cần 'thoi_gian' ISO, 'doi_thu', 'giai'")
+
+
+def _kiem_ten_list(K, nhan, path, xs, n=None):
+    if not (isinstance(xs, list) and all(isinstance(x, str) and x.strip() for x in xs)):
+        K.them('C33.5', nhan, path, 'cần danh sách tên cầu thủ')
+        return False
+    if n and len({doi_key(x) for x in xs}) != n:
+        K.them('C33.5', nhan, path, f'cần đủ {n} cầu thủ khác nhau (đang {len(xs)})')
+        return False
+    return True
+
+
+def _kiem_doi_hinh(K, m, nhan, thieu, gd):
+    d = m.get('doi_hinh')
+    if not isinstance(d, dict):
+        K.them('C33.5', nhan, 'doi_hinh', 'thiếu khối đội hình (mục 27)')
+        return
+    st = d.get('trang_thai')
+    if st not in TRANG_THAI_XI:
+        K.them('C33.5', nhan, 'doi_hinh.trang_thai', f'phải thuộc {TRANG_THAI_XI}')
+    if gd == 't20' and st != 'chinh_thuc' and not _co_ly_do(thieu, 'doi_hinh.trang_thai'):
+        K.them('C33.5', nhan, 'doi_hinh.trang_thai', 'lượt T−20 cần XI chính thức (hoặc lý do ở thieu)')
+    if st != 'chinh_thuc' and not (isinstance(d.get('du_kien_cong_bo'), str) and d['du_kien_cong_bo'].strip()) \
+            and not _co_ly_do(thieu, 'doi_hinh.du_kien_cong_bo'):
+        K.them('C33.5', nhan, 'doi_hinh.du_kien_cong_bo', 'chưa chính thức thì ghi giờ dự kiến công bố')
+    for b in ('nha', 'khach'):
+        x = d.get(b)
+        if not isinstance(x, dict):
+            K.them('C33.5', nhan, f'doi_hinh.{b}', 'thiếu')
+            continue
+        if not (isinstance(x.get('so_do'), str) and re.fullmatch(r'\d(-\d){2,4}', x['so_do'])) \
+                and not _co_ly_do(thieu, f'doi_hinh.{b}.so_do'):
+            K.them('C33.5', nhan, f'doi_hinh.{b}.so_do', "sơ đồ dạng '4-2-3-1'")
+        if st == 'chinh_thuc':
+            _kiem_ten_list(K, nhan, f'doi_hinh.{b}.xi', x.get('xi'), 11)
+            if x.get('du_bi') is not None:
+                _kiem_ten_list(K, nhan, f'doi_hinh.{b}.du_bi', x.get('du_bi'))
+        else:
+            nd = x.get('nguon_du_kien')
+            if not (isinstance(nd, list) and nd) and not _co_ly_do(thieu, f'doi_hinh.{b}.nguon_du_kien'):
+                K.them('C33.5', nhan, f'doi_hinh.{b}.nguon_du_kien', 'cần ít nhất 1 XI dự kiến (mục 27)')
+            for j, p in enumerate(nd or []):
+                if not isinstance(p, dict):
+                    K.them('C33.5', nhan, f'doi_hinh.{b}.nguon_du_kien[{j}]', 'không phải đối tượng')
+                    continue
+                _kiem_ten_list(K, nhan, f'doi_hinh.{b}.nguon_du_kien[{j}].xi', p.get('xi'), 11)
+                if not isinstance(p.get('khac_biet'), str):
+                    K.them('C33.5', nhan, f'doi_hinh.{b}.nguon_du_kien[{j}].khac_biet',
+                           "ghi điểm khác các nguồn khác ('' nếu không có)")
+        if x.get('trieu_tap') is not None:
+            _kiem_ten_list(K, nhan, f'doi_hinh.{b}.trieu_tap', x.get('trieu_tap'))
+
+
+def _kiem_luc_luong(K, m, nhan, thieu):
+    ll = m.get('luc_luong')
+    for b in ('nha', 'khach'):
+        xs = (ll or {}).get(b) if isinstance(ll, dict) else None
+        if not isinstance(xs, list):
+            if not _co_ly_do(thieu, f'luc_luong.{b}'):
+                K.them('C33.6', nhan, f'luc_luong.{b}', 'cần danh sách (rỗng nếu đủ quân) (mục 7)')
+            continue
+        for j, p in enumerate(xs):
+            path = f'luc_luong.{b}[{j}]'
+            if not (isinstance(p, dict) and isinstance(p.get('ten'), str) and p['ten'].strip()):
+                K.them('C33.6', nhan, path, "cần 'ten'")
+                continue
+            if p.get('trang_thai') not in TRANG_THAI_CT:
+                K.them('C33.6', nhan, path + '.trang_thai', f"{p['ten']}: phải thuộc {TRANG_THAI_CT}")
+            if p.get('loai') not in LOAI_CT:
+                K.them('C33.6', nhan, path + '.loai', f"{p['ten']}: phải thuộc {LOAI_CT}")
+            if not (isinstance(p.get('ly_do'), str) and p['ly_do'].strip()):
+                K.them('C33.6', nhan, path + '.ly_do', f"{p['ten']}: ghi lý do (chấn thương gì / án gì)")
+            if p.get('loai') == 'suspension' and not (isinstance(p.get('ap_dung_giai'), str) and p['ap_dung_giai'].strip()):
+                K.them('C33.6', nhan, path + '.ap_dung_giai', f"{p['ten']}: án treo giò áp ở giải nào (mục 7)")
+
+
+def _kiem_mot_gia(K, nhan, path, g):
+    ok = isinstance(g, dict) and _so(g.get('moc')) and _so(g.get('gia1')) and _so(g.get('gia2')) \
+        and g['gia1'] > 1 and g['gia2'] > 1 and isinstance(g.get('cua1'), str) and isinstance(g.get('cua2'), str)
+    if not ok:
+        K.them('C33.7', nhan, path, "cần 'moc', 'cua1', 'gia1' > 1, 'cua2', 'gia2' > 1 (giá thập phân)")
+    return ok
+
+
+def _kiem_gia(K, m, nhan, thieu, tt, gio, gd):
+    gia = m.get('gia')
+    if not isinstance(gia, list):
+        K.them('C33.7', nhan, 'gia', 'cần danh sách giá (mục 6)')
+        return
+    for j, g in enumerate(gia):
+        path = f'gia[{j}]'
+        if not isinstance(g, dict) or g.get('tt') not in THI_TRUONG:
+            K.them('C33.7', nhan, path + '.tt', f'mã thị trường phải thuộc {THI_TRUONG}')
+            continue
+        if not _kiem_mot_gia(K, nhan, path, g):
+            continue
+        if g.get('loai_moc') not in ('chinh', 'phu'):
+            K.them('C33.7', nhan, path + '.loai_moc', "'chinh' (mốc chính đang hiển thị) hoặc 'phu'")
+        if not (isinstance(g.get('nha_cai'), str) and g['nha_cai'].strip()):
+            K.them('C33.7', nhan, path + '.nha_cai', 'thiếu nhà cái')
+        t = _tg(g.get('thoi_diem'))
+        if not t:
+            K.them('C33.7', nhan, path + '.thoi_diem', 'thiếu thời điểm chụp ISO có múi giờ')
+        elif gio and t >= gio:
+            K.them('C33.7', nhan, path + '.thoi_diem', 'chụp sau giờ đá')
+        if g['tt'] in ('hc', 'chc') and doi_key(m['nha']) not in doi_key(g['cua1']):
+            K.them('C33.7', nhan, path + '.cua1', "chấp: cửa 1 là đội nhà, mốc theo đội nhà (vd 'Arsenal -0,25')")
+        if g['tt'] in ('tot', 'cor', 'h1', 'card') and not str(g['cua1']).lower().startswith(('tài', 'over')):
+            K.them('C33.7', nhan, path + '.cua1', "tài/xỉu: cửa 1 là Tài (Over), cửa 2 là Xỉu")
+    for mk in tt:
+        chinh = [g for g in gia if isinstance(g, dict) and g.get('tt') == mk and g.get('loai_moc') == 'chinh']
+        if not chinh and not _co_ly_do(thieu, f'gia.{mk}'):
+            K.them('C33.7', nhan, f'gia.{mk}', f'thiếu mốc chính {TEN_TT[mk]} (hoặc lý do ở thieu – bỏ trống, không đoán)')
+        if len({(g.get('nha_cai'), g.get('ky', 'FT')) for g in chinh}) < len(chinh):
+            K.them('C33.7', nhan, f'gia.{mk}', 'nhiều mốc chính cùng nhà cái – chỉ một mốc chính mỗi nhà cái')
+
+
+def _kiem_phong_do(K, m, nhan, thieu, gio):
+    pd = m.get('phong_do')
+    for b in ('nha', 'khach'):
+        rows = (pd or {}).get(b) if isinstance(pd, dict) else None
+        if not isinstance(rows, list):
+            K.them('C33.8', nhan, f'phong_do.{b}', 'cần 10 trận VĐQG + cúp châu lục (mục 1)')
+            continue
+        if not (8 <= len(rows) <= 10) or (len(rows) < 10 and not _co_ly_do(thieu, f'phong_do.{b}')):
+            K.them('C33.8', nhan, f'phong_do.{b}', f'cần 10 trận (8–9 phải có lý do ở thieu), đang {len(rows)}')
+        truoc = None
+        for j, r in enumerate(rows):
+            path = f'phong_do.{b}[{j}]'
+            if not isinstance(r, dict):
+                K.them('C33.8', nhan, path, 'không phải đối tượng')
+                continue
+            t = _tg(r.get('thoi_gian'))
+            if not t:
+                K.them('C33.8', nhan, path + '.thoi_gian', 'cần ISO có múi giờ')
+            else:
+                if gio and t >= gio:
+                    K.them('C33.8', nhan, path + '.thoi_gian', 'trận mẫu không được sau giờ đá')
+                if truoc and t > truoc:
+                    K.them('C33.8', nhan, path + '.thoi_gian', 'xếp mới nhất trước')
+                truoc = t
+            if r.get('nhom') not in NHOM_GIAI:
+                K.them('C33.8', nhan, path + '.nhom', f'chỉ {NHOM_GIAI} – bỏ cúp quốc nội, giao hữu, Conference League (mục 1)')
+            if r.get('san') not in ('Nhà', 'Khách'):
+                K.them('C33.8', nhan, path + '.san', "'Nhà' hoặc 'Khách'")
+            for f in ('giai', 'doi_thu'):
+                if not (isinstance(r.get(f), str) and r[f].strip()):
+                    K.them('C33.8', nhan, f'{path}.{f}', 'thiếu')
+            if re.search(r'coach|hlv|not on pitch|không trên sân|ban huấn luyện', str(r.get('ghi_chu_the') or ''), re.I) \
+                    and r.get('vang_gom_ngoai_san') is not True:
+                K.them('C33.8', nhan, path + '.vang_gom_ngoai_san',
+                       'trận có thẻ HLV/ban huấn luyện/không trên sân: cộng vào vang/do của đội đó và ghi vang_gom_ngoai_san=true (mục 12)')
+            for f in ('h1', 'ft', 'goc_h1', 'goc_ft', 'vang', 'do', 'xg', 'sut', 'trung_dich'):
+                if not _cap(r.get(f)) and not _co_ly_do(thieu, f'phong_do.{b}.{f}'):
+                    K.them('C33.8', nhan, f'{path}.{f}', '[đội, đối thủ] hai số – thiếu thì null + lý do ở thieu')
+
+
+def _kiem_doi_dau(K, m, nhan, thieu, gio):
+    dd = m.get('doi_dau')
+    if not isinstance(dd, dict) or not isinstance(dd.get('tran'), list):
+        K.them('C33.9', nhan, 'doi_dau.tran', "cần danh sách (rỗng nếu chưa gặp chính thức) (mục 31)")
+        return
+    if not (isinstance(dd.get('do_phu'), str) and dd['do_phu'].strip()):
+        K.them('C33.9', nhan, 'doi_dau.do_phu', 'ghi độ phủ dữ liệu (vd 4 trận, 2/4 có góc)')
+    for j, r in enumerate(dd['tran']):
+        path = f'doi_dau.tran[{j}]'
+        if not isinstance(r, dict):
+            K.them('C33.9', nhan, path, 'không phải đối tượng')
+            continue
+        if 'giao hữu' in str(r.get('giai', '')).lower() or 'friendl' in str(r.get('giai', '')).lower():
+            K.them('C33.9', nhan, path + '.giai', 'giao hữu để ở doi_dau.giao_huu_bo, không vào mẫu chính thức')
+        t = _tg(r.get('thoi_gian'))
+        if not t or (gio and t >= gio):
+            K.them('C33.9', nhan, path + '.thoi_gian', 'cần ISO có múi giờ, trước giờ đá')
+        if not (isinstance(r.get('chu_nha'), str) and r['chu_nha'].strip()):
+            K.them('C33.9', nhan, path + '.chu_nha', 'thiếu đội chủ nhà')
+        for f in ('h1', 'ft'):
+            if not _cap(r.get(f)) and not _co_ly_do(thieu, f'doi_dau.tran.{f}'):
+                K.them('C33.9', nhan, f'{path}.{f}', '[chủ nhà, khách] hai số')
+
+
+def _kiem_t20(K, m, nhan, thieu, tt):
+    t = m.get('t20')
+    if not isinstance(t, dict) or not isinstance(t.get('keo_goc'), list):
+        K.them('C33.10', nhan, 't20.keo_goc', 'cần so mốc gốc ↔ hiện tại cho từng kèo đã phân tích (mục 33c)')
+        return
+    co = set()
+    for j, k in enumerate(t['keo_goc']):
+        path = f't20.keo_goc[{j}]'
+        if not isinstance(k, dict) or k.get('tt') not in THI_TRUONG:
+            K.them('C33.10', nhan, path + '.tt', f'mã thị trường phải thuộc {THI_TRUONG}')
+            continue
+        co.add(k['tt'])
+        if not _so(k.get('moc_goc')):
+            K.them('C33.10', nhan, path + '.moc_goc', 'thiếu mốc gốc (mốc lần phân tích trước)')
+        g = k.get('gia_moc_goc')
+        if not (_cap(g) and min(g) > 1) and not _co_ly_do(thieu, f't20.keo_goc.{k["tt"]}'):
+            K.them('C33.10', nhan, path + '.gia_moc_goc', 'giá hai cửa ở đúng mốc gốc lúc T−20 (từ thang mốc phụ)')
+        if not _so(k.get('moc_chinh_hien_tai')) or not (_cap(k.get('gia_moc_chinh')) and min(k['gia_moc_chinh']) > 1):
+            K.them('C33.10', nhan, path, "cần 'moc_chinh_hien_tai' và 'gia_moc_chinh' [cửa 1, cửa 2]")
+    for mk in tt:
+        if mk not in co and not _co_ly_do(thieu, f't20.keo_goc.{mk}'):
+            K.them('C33.10', nhan, f't20.keo_goc.{mk}', f'thiếu so sánh {TEN_TT[mk]} (hoặc lý do ở thieu)')
+
+
+# ---------------------------------------------------------------- nạp vào bộ máy
+def doc(path):
+    try:
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        raise LoiGoi(f'C33.0 {path}: không đọc được JSON ({exc})') from exc
+
+
+def goi_ngay(ngay, thu_muc=None):
+    d = Path(thu_muc or THU_MUC) / ngay
+    return sorted(p for p in d.glob('*.json') if p.name not in ('luc_luong.json',)) if d.is_dir() else []
+
+
+def _moi_nhat(docs):
+    """Mỗi (giải, trận) giữ bản thu muộn nhất; t20 đứng sau truoc cùng thời điểm."""
+    best = {}
+    for path, d in docs:
+        for m in d['tran']:
+            k = (d['giai'], doi_key(m['nha']), doi_key(m['khach']))
+            rank = (_tg(d['thu_luc']), d['giai_doan'] == 't20')
+            if k not in best or rank > best[k][0]:
+                best[k] = (rank, path, d, m)
+    return best
+
+
+def _odds_event(d, m):
+    """Giá chấp/tài xỉu bàn Pinnacle (mốc chính) → một sự kiện khuôn Odds API mà chay.pin() đọc."""
+    gio = _tg(m['gio_da']).astimezone(dt.timezone.utc)
+    pick = {}
+    for g in m['gia']:
+        if g.get('tt') in ('hc', 'tot') and g.get('loai_moc') == 'chinh' and g.get('ky', 'FT') == 'FT' \
+                and str(g.get('nha_cai', '')).lower().startswith('pinnacle'):
+            pick[g['tt']] = g
+    if not pick:
+        return None
+    stamp = min(_tg(g['thoi_diem']) for g in pick.values()).astimezone(dt.timezone.utc)
+    markets = []
+    if 'hc' in pick:
+        g = pick['hc']
+        markets.append({'key': 'spreads', 'outcomes': [
+            {'name': m['nha'], 'price': g['gia1'], 'point': g['moc']},
+            {'name': m['khach'], 'price': g['gia2'], 'point': -g['moc']}]})
+    if 'tot' in pick:
+        g = pick['tot']
+        markets.append({'key': 'totals', 'outcomes': [
+            {'name': 'Over', 'price': g['gia1'], 'point': g['moc']},
+            {'name': 'Under', 'price': g['gia2'], 'point': g['moc']}]})
+    return {'home_team': m['nha'], 'away_team': m['khach'],
+            'commence_time': gio.isoformat().replace('+00:00', 'Z'),
+            'nguon': f"Pinnacle (gói Anti {d['giai_doan']})",
+            'bookmakers': [{'key': 'pinnacle', 'last_update': stamp.isoformat().replace('+00:00', 'Z'),
+                            'markets': markets}]}
+
+
+def _gop_odds(path, ev):
+    """Thay sự kiện cùng trận nếu gói mới hơn; bản bị thay chuyển sang *_truoc.json (mục 14(1))."""
+    try:
+        cur = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+    except ValueError:
+        cur = []
+    if not isinstance(cur, list):
+        cur = []
+    same = lambda e: (doi_key(e.get('home_team', '')), doi_key(e.get('away_team', ''))) == \
+        (doi_key(ev['home_team']), doi_key(ev['away_team']))
+    old = next((e for e in cur if same(e)), None)
+
+    def stamp(e):
+        try:
+            b = next(b for b in e['bookmakers'] if b['key'] == 'pinnacle')
+            return _tg(b['last_update'])
+        except (KeyError, StopIteration, TypeError):
+            return None
+    if old and stamp(old) and stamp(old) >= stamp(ev):
+        return False
+    if old:
+        tp = path.with_name(path.stem + '_truoc.json')
+        try:
+            tr = json.loads(tp.read_text(encoding='utf-8')) if tp.exists() else []
+        except ValueError:
+            tr = []
+        tr = [e for e in (tr if isinstance(tr, list) else []) if not same(e)] + [old]
+        tp.write_text(json.dumps(tr, ensure_ascii=False, indent=1), encoding='utf-8')
+    cur = [e for e in cur if not same(e)] + [ev]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding='utf-8')
+    return True
+
+
+def _tin_doi(m, b, d):
+    """Một đội → khuôn bản tin KHUON_LUC_LUONG (nap.luc_luong / nap._extra)."""
+    src = f"Antigravity {d['giai_doan']} {d['thu_luc']}"
+    out = {'sources': [src], 'players': [], 'suspension': []}
+    for p in (m.get('luc_luong') or {}).get(b) or []:
+        # nhóm hiển thị mục 7: chấn thương / treo giò / nghi ngờ (lý do cụ thể nằm ở detail)
+        reason = 'doubt' if p['trang_thai'] == 'unknown' else \
+            {'illness': 'injury', 'other': 'injury'}.get(p['loai'], p['loai'])
+        detail = '; '.join(x for x in (p.get('ly_do'), p.get('tap_lai'), p.get('mau_thuan'),
+                                        ('án ' + p['ap_dung_giai']) if p.get('ap_dung_giai') else None) if x)
+        out['players'].append(dict(name=p['ten'], status=p['trang_thai'], reason=reason, source=src, detail=detail,
+                                   expected_return=p.get('du_kien_tro_lai'), checked_utc=d['thu_luc']))
+    bx = (m.get('bxh') or {}).get(b) or {}
+    if bx.get('muc_tieu'):
+        out['goal'] = bx['muc_tieu']
+    dh = (m.get('doi_hinh') or {})
+    x = dh.get(b) or {}
+    if dh.get('trang_thai') == 'chinh_thuc' and isinstance(x.get('xi'), list) and len(x['xi']) == 11:
+        out['official'] = {'players': x['xi'], 'source': src}
+    nd = [p for p in x.get('nguon_du_kien') or [] if isinstance(p, dict) and len(p.get('xi') or []) == 11]
+    if nd:
+        out['pred'] = f"{nd[0].get('so_do') or x.get('so_do') or ''} • " + ', '.join(nd[0]['xi'])
+        out['pred_source'] = src
+    return out
+
+
+def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True):
+    """Kiểm mọi gói của ngày (lỗi → LoiGoi) rồi chuyển vào chỗ bộ máy đọc. Trả tóm tắt; không có gói → None."""
+    paths = goi_ngay(ngay, thu_muc)
+    if not paths:
+        return None
+    docs, loi = [], []
+    for p in paths:
+        d = doc(p)
+        e = kiem_goi(d, p.name)
+        if not e and d.get('ngay') != ngay:
+            e = [f'C33.0 {p.name}: ngay {d.get("ngay")} ≠ thư mục {ngay}']
+        loi += e
+        docs.append((p, d))
+    if loi:
+        raise LoiGoi('CỔNG C33 – gói Antigravity chưa đạt khuôn:\n - ' + '\n - '.join(loi))
+    best = _moi_nhat(docs)
+    gd = Path(thu_muc_gia or ROOT / 'khuon' / 'gia' / ngay)
+    tin = {}
+    tham_chieu = {}
+    gia_ghi = []
+    stamps = []
+    for (ma, _, _), (_, path, d, m) in sorted(best.items(), key=lambda kv: kv[0]):
+        stamps.append(_tg(d['thu_luc']))
+        lab = f"{m['nha']} – {m['khach']}"
+        for b in ('nha', 'khach'):
+            tin.setdefault(ma, {}).setdefault(ngay, {})[m[b]] = _tin_doi(m, b, d)
+        tham_chieu.setdefault(ma, {})[lab] = dict(goi=path.name, giai_doan=d['giai_doan'], thu_luc=d['thu_luc'],
+                                                 gia=m['gia'], gia_tham_khao=m.get('gia_tham_khao') or [],
+                                                 t20=m.get('t20'), trong_tai=m.get('trong_tai'),
+                                                 doi_hinh=m.get('doi_hinh'), thieu=m.get('thieu') or [])
+        ev = _odds_event(d, m)
+        if ev and ghi and _gop_odds(gd / f"pinnacle_{GIAI[ma]['odds']}.json", ev):
+            gia_ghi.append(f'{ma} {lab}')
+    tin['kiem_luc_utc'] = min(stamps).astimezone(dt.timezone.utc).isoformat()
+    if ghi:
+        out = Path(thu_muc or THU_MUC) / ngay / 'luc_luong.json'
+        out.write_text(json.dumps(tin, ensure_ascii=False, indent=1), encoding='utf-8')
+        gd.mkdir(parents=True, exist_ok=True)
+        (gd / 'anti_tham_chieu.json').write_text(json.dumps(tham_chieu, ensure_ascii=False, indent=1), encoding='utf-8')
+    return dict(goi=[p.name for p in paths], tran=len(best), gia_pinnacle=gia_ghi, tin=tin)
+
+
+def duong_luc_luong(ngay):
+    """nap.py: bản tin Anti của ngày (nếu có) – dùng khi chưa đặt KHUON_LUC_LUONG."""
+    p = THU_MUC / ngay / 'luc_luong.json'
+    return str(p) if p.exists() else None
+
+
+def tom_tat(ngay):
+    lines = []
+    for p in goi_ngay(ngay):
+        d = doc(p)
+        for m in d.get('tran') or []:
+            gia = {g['tt']: g for g in m.get('gia') or [] if g.get('loai_moc') == 'chinh'}
+            gs = ' | '.join(f"{k} {gia[k]['moc']:g} {gia[k]['gia1']}/{gia[k]['gia2']}" for k in THI_TRUONG if k in gia)
+            xi = (m.get('doi_hinh') or {}).get('trang_thai')
+            th = '; '.join(f"{x.get('muc')}: {x.get('ly_do')}" for x in m.get('thieu') or [])
+            lines.append(f"{p.name} • {d.get('giai_doan')} {d.get('thu_luc')} • {m.get('nha')} – {m.get('khach')} "
+                         f"{m.get('gio_da')} • XI {xi} • {gs} • thiếu: {th or 'không'}")
+    return '\n'.join(lines)
+
+
+NHANH = 'anti/du-lieu'
+
+
+def _git(*args, check=True):
+    import subprocess
+    r = subprocess.run(['git', *args], cwd=ROOT.parent, capture_output=True, text=True)
+    if check and r.returncode:
+        raise LoiGoi(f"git {' '.join(args)} lỗi: {(r.stderr or r.stdout).strip()[:400]}")
+    return r
+
+
+def day(paths):
+    """Máy Nam: kiểm C33, chép gói vào khuon/anti_goi/<ngày>/, dựng nhánh anti/du-lieu từ origin/main
+    (giữ các gói cũ của nhánh), commit và đẩy. Không đụng tệp nào khác của kho."""
+    import shutil
+    import tempfile
+    docs = [(Path(p), doc(p)) for p in paths]
+    loi = [x for p, d in docs for x in kiem_goi(d, p.name)]
+    if loi:
+        raise LoiGoi('CỔNG C33 – CHƯA ĐẠT, không đẩy:\n - ' + '\n - '.join(loi))
+    with tempfile.TemporaryDirectory() as tmp:
+        keep = []
+        for p, d in docs:                                  # giữ bản sao trước khi đổi nhánh
+            q = Path(tmp) / p.name
+            shutil.copy(p, q)
+            keep.append((q, d))
+        _git('fetch', 'origin', 'main')
+        co_nhanh = _git('fetch', 'origin', NHANH, check=False).returncode == 0
+        _git('checkout', '-B', NHANH, 'origin/main')
+        if co_nhanh:
+            _git('checkout', f'origin/{NHANH}', '--', 'football/khuon/anti_goi', check=False)
+        dich = []
+        for q, d in keep:
+            out = THU_MUC / d['ngay'] / q.name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(q, out)
+            dich.append(str(out.relative_to(ROOT.parent)))
+    _git('add', '--', 'football/khuon/anti_goi')
+    if _git('diff', '--cached', '--quiet', check=False).returncode == 0:
+        return dich
+    ten = ', '.join(Path(x).name for x in dich)
+    _git('commit', '-m', f'Anti: gói dữ liệu {ten}')
+    _git('push', '-f', 'origin', NHANH)
+    return dich
+
+
+def lay():
+    """Cloud: lấy toàn bộ khuon/anti_goi/ của nhánh anti/du-lieu vào cây làm việc (không commit)."""
+    if _git('fetch', 'origin', NHANH, check=False).returncode:
+        return 'Chưa có nhánh anti/du-lieu trên GitHub – không có gói Anti'
+    _git('checkout', f'origin/{NHANH}', '--', 'football/khuon/anti_goi')
+    _git('reset', '-q', '--', 'football/khuon/anti_goi', check=False)
+    n = sum(1 for _ in THU_MUC.glob('*/*.json'))
+    return f'Đã lấy {n} tệp gói Anti từ {NHANH}'
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] not in ('kiem', 'nap', 'tom-tat', 'day', 'lay'):
+        print(__doc__)
+        return 2
+    if argv[0] == 'kiem':
+        loi = []
+        for p in argv[1:]:
+            loi += kiem_goi(doc(p), Path(p).name)
+        if loi:
+            print('CỔNG C33 – CHƯA ĐẠT (%d lỗi):\n - ' % len(loi) + '\n - '.join(loi))
+            return 1
+        print(f'CỔNG C33 – ĐẠT 0 lỗi ({len(argv) - 1} gói)')
+        return 0
+    if argv[0] in ('day', 'lay'):
+        try:
+            r = day(argv[1:]) if argv[0] == 'day' else lay()
+        except LoiGoi as exc:
+            print(exc)
+            return 1
+        print(r if isinstance(r, str) else 'Đã đẩy lên nhánh ' + NHANH + ': ' + ', '.join(r))
+        return 0
+    if argv[0] == 'nap':
+        try:
+            r = nap(argv[1])
+        except LoiGoi as exc:
+            print(exc)
+            return 1
+        print('Không có gói Anti cho ngày này' if r is None else
+              f"Đã nạp {len(r['goi'])} gói, {r['tran']} trận; giá Pinnacle bàn ghi: {r['gia_pinnacle'] or 'không đổi'}")
+        return 0
+    print(tom_tat(argv[1]) or 'Không có gói Anti')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
