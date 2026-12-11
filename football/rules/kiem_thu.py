@@ -1688,14 +1688,15 @@ def _ca26e_doi_hinh_co_than_trong():
     from rules.engine import kiem_uu_tien
     s=dict(odds=1.9,ev=0.08,evm=0.03,psa=0.56,side=0)
     L=lambda w=False,tt=False:dict(att=(1.0,w),def_=(1.0,False),than_trong=tt)
-    def b(lineup):
-        return dict(chot=True,mk='tot',t='B',lineup=lineup,move=dict(back=False),s=s)
+    def b(lineup,steps=(('27','ủng hộ (đội hình chính thức)',None),)):
+        return dict(chot=True,mk='tot',t='B',lineup=lineup,move=dict(back=False),s=s,steps=list(steps))
     ok=kiem_uu_tien(b((L(tt=True),L())))
+    lech=kiem_uu_tien(b((L(tt=True),L()),steps=(('27','trung tính',None),)))
     chan=kiem_uu_tien(b((L(w=True,tt=True),L())))
     from rules.noi_dung import GON_loi
     gia=kiem_uu_tien(dict(chot=True,mk='hc',t='B',lineup=(L(),L()),move=None,s=s))
     ay=dict(mk='hc',asy=['','','','','B','Giá lúc 21:40 05/12','Ưu tiên 1 • x • '+str(gia)],bk='',bl='')
-    return gia and 'Pinnacle' not in gia and not any('C32.1' in e for e in GON_loi(ay)) and ok is None and chan=='mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
+    return gia and 'Pinnacle' not in gia and not any('C32.1' in e for e in GON_loi(ay)) and ok is None and chan=='mục 26(e): đội hình thiếu đối chiếu hoặc phản bác' and 'lệch trụ cột' in str(lech)
 
 
 
@@ -2061,6 +2062,25 @@ def _ca06_gia_anti():
     return (cor[0]==(9.5,1.893,1.935) and cor[2]=='Pinnacle' and h1[0]==(4.5,1.952,1.813) and chc[0]==(-1.0,1.917,1.877)
             and chi_bet[0]==(10.5,1.9,1.9) and v_user==(9.5,1.8,2.0) and v_anti==cor[0] and tr['nguon']==ng.ANTI
             and gon.ax(dict(mk='cor',s={'odds':1.9},price_src='Anti 2026-12-09T14:30:47+07:00 • Pinnacle'))=='Giá lúc 14:30 09/12')
+
+def _ca26e_gia_nguoc():
+    """Nam 11/12 (3.4): lúc chốt, so với lần phân tích trước – mốc ngược ≥ ¼ hoặc giá cửa chọn tăng ≥ 0,05 → bỏ Ưu tiên/TOP (mọi kèo trừ thẻ)."""
+    from rules.engine import kiem_uu_tien, gia_nguoc
+    L=lambda:dict(att=(1.0,False),def_=(1.0,False))
+    def b(mk,side,l1,l2,o1,o2,chot=True):
+        s=dict(odds=o2,ev=0.08,evm=0.03,psa=0.56,side=side)
+        return dict(chot=chot,mk=mk,t='B',lineup=(L(),L()),move=dict(back=False),s=s,x=dict(line=l2),cs={'m':1},
+                    gia_truoc=dict(line=l1,side=side,odds=o1),steps=[])
+    return (gia_nguoc(b('cor',1,9.5,10.5,1.9,1.9)) is not None            # Xỉu góc, mốc lên 10,5 → ngược
+            and gia_nguoc(b('cor',0,9.5,10.5,1.9,1.9)) is None            # Tài góc, mốc lên → thuận
+            and gia_nguoc(b('h1',1,4.5,4.5,1.90,1.95)) is not None        # giá +0,05 → ngược
+            and gia_nguoc(b('h1',1,4.5,4.5,1.90,1.94)) is None            # +0,04 → giữ
+            and gia_nguoc(b('hc',0,-0.5,-0.25,1.9,1.9)) is not None       # đội nhà chấp ít đi ¼ → ngược
+            and gia_nguoc(b('chc',1,-1.5,-1.75,1.9,1.9)) is not None      # khách được chấp ít đi → ngược
+            and gia_nguoc(b('cor',1,9.5,10.5,1.9,1.9,chot=False)) is None  # không phải lượt chốt → không xét
+            and 'mốc đi ngược' in str(kiem_uu_tien(b('cor',1,9.5,10.5,1.9,1.9))))
+
+CASES+=[('26','Mục 26(e) lúc chốt (Nam 11/12): mốc ngược ≥ ¼ hoặc giá cửa chọn tăng ≥ 0,05 so với lần phân tích → bỏ Ưu tiên/TOP',_ca26e_gia_nguoc)]
 
 CASES+=[('6','Mục 6/33 – Nam chưa gửi giá: góc/thẻ/chấp góc lấy giá Anti nhiều nguồn (Pinnacle trước); Nam gửi thì chỉ giá Nam (Nam 11/12)',_ca06_gia_anti)]
 

@@ -1,5 +1,5 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 11/12/2026 15:49 (giờ VN) • Mã phiên bản quy chuẩn: **77781bc2b347** • Bộ máy ghim: **77781bc2b347**
+Lập lúc 11/12/2026 15:54 (giờ VN) • Mã phiên bản quy chuẩn: **6952c39847ad** • Bộ máy ghim: **6952c39847ad**
 **KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
@@ -12,7 +12,7 @@ Lập lúc 11/12/2026 15:49 (giờ VN) • Mã phiên bản quy chuẩn: **77781
 | Europa League | — | LỆCH | chưa đọc |
 | J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 245/245 ĐẠT
+## 2. Ca kiểm ý nghĩa: 246/246 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -44,7 +44,7 @@ Lập lúc 11/12/2026 15:49 (giờ VN) • Mã phiên bản quy chuẩn: **77781
 | 23 | ĐỘNG LỰC & LỊCH THI ĐẤU (ghi ở AV dòng chấp bàn của mọi trận, kể cả khi không gắn cờ) | d85f36f1aafc | d85f36f1aafc | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '23' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • nap.lich / nguon_web.sports_table; AV đủ nghỉ, trận kế, BXH và cờ (a)(b)(c) | 7/7 |
 | 24 | TÍNH CHẤT TRẬN CHO KÈO THẺ (nhân vào kỳ vọng thẻ) | 0a40c7974de7 | 0a40c7974de7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '24' • áp cho: Thẻ | 4/4 |
 | 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 1/1 |
-| 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 38c0101423d3 | 38c0101423d3 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 3/3 |
+| 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 9029e6c6a65d | 9029e6c6a65d | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm | 4/4 |
 | 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | a57ec37c9ce3 | a57ec37c9ce3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 21/21 |
 | 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | fb7227aca7cd | fb7227aca7cd | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | a60bcf2a03f4 | a60bcf2a03f4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 6/6 |
@@ -540,10 +540,10 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 25 – Elo ước tính = 1500 + 110 × hiệu số/trận khi không có ClubElo
 
-### Mục 26 — ✔ khớp (mã 38c0101423d3)
+### Mục 26 — ✔ khớp (mã 9029e6c6a65d)
 **A1:**
 
-26. RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc): (a) Với từng nhóm (TOP, 2 kèo ưu tiên, Tier A, B, C+, C, toàn bộ – đều TRỪ THẺ; thêm theo thị trường chấp/bàn/góc FT/góc H1; kèo thẻ rà soát RIÊNG theo mục 29) so RR THỰC TẾ với RR KỲ VỌNG = tổng EV lúc chốt; độ lệch chuẩn = √Σ[p(odds−1)² + (1−p) − EV²]; z = (thực tế − kỳ vọng)/độ lệch chuẩn. (b) |z| < 1,5: dao động bình thường, ghi nhận. |z| ≥ 1,5: BẤT THƯỜNG → bắt buộc tìm nguyên nhân. |z| ≥ 2: bắt buộc tìm nguyên nhân; có nguyên nhân rõ thì rút bài học và cập nhật ngay vào A1 + bộ máy (mục 0k(1), 0(j)), không chờ tổng kết tuần. Áp cho cả RR tăng bất thường (tìm xem có phải may mắn hay quy tắc đang loại nhầm kèo tốt, ví dụ nhóm bị hạ C nhưng thắng nhiều). (c) Cách tìm nguyên nhân: hiệu chuẩn (tỷ lệ thắng dự báo của mẫu/mô hình/thị trường so với thực tế, Brier); RR theo mức lệch so với thị trường; theo thị trường; theo lý do hạ/nâng tier (PSV, Gala–Villa, thẻ, thiếu số liệu); từng kèo thua lớn: tin lực lượng, xoay tua, giá đi ngược trước giờ đá, diễn biến (thẻ đỏ, phạt đền) hay ngẫu nhiên. (d) Ghi bảng 'RÀ SOÁT RR SAU TRẬN' vào tab 'Tổng kết RR tuần' (nhóm, số kèo, RR thực tế, kỳ vọng, chênh lệch, độ lệch chuẩn, z, đánh giá; hiệu chuẩn; nguyên nhân; xử lý) và báo người dùng ngay sau mỗi lượt chấm. (e) KIỂM SOÁT KÈO ƯU TIÊN (bắt buộc, theo yêu cầu người dùng): kèo Ưu tiên/TOP là kèo trọng tâm, phải tốt hơn tổng kèo. Sau mỗi ngày so ROI '2 kèo ưu tiên' với ROI 'tổng kèo' và 'kèo không ưu tiên'; Ưu tiên ROI thấp hơn tổng kèo hoặc âm → bắt buộc rà soát TỪNG kèo ưu tiên thua (vì sao chọn, mẫu/mô hình/thị trường nói gì, tin lực lượng, giá đi ngược, diễn biến) và ghi nguyên nhân; có bài học rõ thì cập nhật ngay theo mục 0k(1). Cộng dồn 25–27/11: Ưu tiên B+ 24T–19B–2H +2,36R (ROI +5,2%) vs tổng kèo +2,04R (ROI +1,1%), kèo không ưu tiên +3,17R (ROI +2,5%); ngày 27/11 Ưu tiên −5,25R trong khi tổng +2,41R → chưa đạt. Mỗi kèo Ưu tiên khi chốt phải qua bảng kiểm tra kép: đội hình chính thức/dự kiến không phản bác (mục 27); lối đá không phản bác với kèo góc (mục 28); giá Pinnacle không đi ngược (mục 14); mô hình và mẫu đã co cùng chiều, EV ≥ 5%; không phải kèo thẻ; lý do chọn ghi rõ trong kết luận.
+26. RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc): (a) Với từng nhóm (TOP, 2 kèo ưu tiên, Tier A, B, C+, C, toàn bộ – đều TRỪ THẺ; thêm theo thị trường chấp/bàn/góc FT/góc H1; kèo thẻ rà soát RIÊNG theo mục 29) so RR THỰC TẾ với RR KỲ VỌNG = tổng EV lúc chốt; độ lệch chuẩn = √Σ[p(odds−1)² + (1−p) − EV²]; z = (thực tế − kỳ vọng)/độ lệch chuẩn. (b) |z| < 1,5: dao động bình thường, ghi nhận. |z| ≥ 1,5: BẤT THƯỜNG → bắt buộc tìm nguyên nhân. |z| ≥ 2: bắt buộc tìm nguyên nhân; có nguyên nhân rõ thì rút bài học và cập nhật ngay vào A1 + bộ máy (mục 0k(1), 0(j)), không chờ tổng kết tuần. Áp cho cả RR tăng bất thường (tìm xem có phải may mắn hay quy tắc đang loại nhầm kèo tốt, ví dụ nhóm bị hạ C nhưng thắng nhiều). (c) Cách tìm nguyên nhân: hiệu chuẩn (tỷ lệ thắng dự báo của mẫu/mô hình/thị trường so với thực tế, Brier); RR theo mức lệch so với thị trường; theo thị trường; theo lý do hạ/nâng tier (PSV, Gala–Villa, thẻ, thiếu số liệu); từng kèo thua lớn: tin lực lượng, xoay tua, giá đi ngược trước giờ đá, diễn biến (thẻ đỏ, phạt đền) hay ngẫu nhiên. (d) Ghi bảng 'RÀ SOÁT RR SAU TRẬN' vào tab 'Tổng kết RR tuần' (nhóm, số kèo, RR thực tế, kỳ vọng, chênh lệch, độ lệch chuẩn, z, đánh giá; hiệu chuẩn; nguyên nhân; xử lý) và báo người dùng ngay sau mỗi lượt chấm. (e) KIỂM SOÁT KÈO ƯU TIÊN (bắt buộc, theo yêu cầu người dùng): kèo Ưu tiên/TOP là kèo trọng tâm, phải tốt hơn tổng kèo. Sau mỗi ngày so ROI '2 kèo ưu tiên' với ROI 'tổng kèo' và 'kèo không ưu tiên'; Ưu tiên ROI thấp hơn tổng kèo hoặc âm → bắt buộc rà soát TỪNG kèo ưu tiên thua (vì sao chọn, mẫu/mô hình/thị trường nói gì, tin lực lượng, giá đi ngược, diễn biến) và ghi nguyên nhân; có bài học rõ thì cập nhật ngay theo mục 0k(1). Cộng dồn 25–27/11: Ưu tiên B+ 24T–19B–2H +2,36R (ROI +5,2%) vs tổng kèo +2,04R (ROI +1,1%), kèo không ưu tiên +3,17R (ROI +2,5%); ngày 27/11 Ưu tiên −5,25R trong khi tổng +2,41R → chưa đạt. Mỗi kèo Ưu tiên khi chốt phải qua bảng kiểm tra kép: đội hình chính thức/dự kiến không phản bác (mục 27); lối đá không phản bác với kèo góc (mục 28); giá Pinnacle không đi ngược (mục 14); mô hình và mẫu đã co cùng chiều, EV ≥ 5%; không phải kèo thẻ; lý do chọn ghi rõ trong kết luận. (Nam 11/12) Ở lượt chốt T−20, so với lần phân tích trước của chính kèo đó (cùng cửa): mốc đi ngược cửa chọn từ ¼ trở lên hoặc giá cửa chọn tăng từ 0,05 trở lên (mọi kèo trừ thẻ, kể cả góc và chấp góc), hoặc đội hình chính thức lệch trụ cột so với đội hình mô phỏng (27f) mà kiểm mục 27 không ra 'ủng hộ' → BỎ nhãn Ưu tiên/TOP của kèo đó (không đổi tier, ghi lý do). Hai kèo Ưu tiên/TOP cùng trận vẫn được giữ nếu lượt chốt không thấy giá hay đội hình bất thường.
 
 **Bộ máy:** Quy trình theo lịch • review/ sau mỗi lượt chấm
 
@@ -551,6 +551,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — C26.3: Ưu tiên lúc chốt thiếu xác minh đội hình hoặc giá bị chặn
 - ✔ ĐẠT — C26.1: nhóm không có EV chốt ghi thiếu, không gộp lẫn mẫu số
 - ✔ ĐẠT — Mục 26(e) – đội hình có cờ than_trong (lệch trụ cột 27(f)) không làm lỗi kiểm tra kép; cặp chỉ số có ⚠ vẫn chặn Ưu tiên
+- ✔ ĐẠT — Mục 26(e) lúc chốt (Nam 11/12): mốc ngược ≥ ¼ hoặc giá cửa chọn tăng ≥ 0,05 so với lần phân tích → bỏ Ưu tiên/TOP
 
 ### Mục 27 — ✔ khớp (mã a57ec37c9ce3)
 **A1:**

@@ -340,6 +340,24 @@ def ghi_kiem_du_lieu(b,kq):
     notes.append(h)
     return kq
 
+def gia_nguoc(b):
+    """Nam 11/12 (đề xuất 3.4, mọi kèo trừ thẻ): lúc chốt so với lần phân tích trước (b['gia_truoc'] = line/side/odds),
+    cùng cửa mà mốc đi ngược ≥ ¼ hoặc giá cửa chọn tăng ≥ 0,05 → trả lý do (bỏ Ưu tiên/TOP, không đổi tier)."""
+    g=b.get('gia_truoc'); s=b.get('s') or {}
+    if not b.get('chot') or not g or g.get('side')!=s.get('side') or b.get('mk')=='card':
+        return None
+    l1,l2=g.get('line'),(b.get('x') or {}).get('line'); o1,o2=g.get('odds'),s.get('odds')
+    side=s.get('side')
+    if l1 is not None and l2 is not None and l1!=l2:
+        d=l2-l1
+        if b['mk'] in ('hc','chc'): back=(d>=0.25) if side==0 else (-d>=0.25)
+        else: back=(d<=-0.25) if side==0 else (d>=0.25)
+        if back: return f'mốc đi ngược cửa chọn so với lần phân tích ({l1:g} → {l2:g})'
+    elif o1 and o2 and o2-o1>=0.05-1e-9:
+        return f'giá cửa chọn tăng bất thường so với lần phân tích ({o1:g} → {o2:g})'
+    return None
+
+
 def kiem_uu_tien(b):
     """Mục 26(e) tại lúc chốt. Trả lý do cụ thể nếu chưa qua kiểm tra kép."""
     if b.get('no_pri'):
@@ -350,6 +368,13 @@ def kiem_uu_tien(b):
     if (len(lineup)!=2 or not all(lineup) or b.get('lineup_contra') or
             any(part[1] for L in lineup for part in L.values() if isinstance(part,(tuple,list)))):   # bỏ cờ than_trong (bool) của 27(f)
         return 'mục 26(e): đội hình thiếu đối chiếu hoặc phản bác'
+    # Nam 11/12 (đề xuất 3.4): lúc chốt, đội hình chính thức lệch trụ cột so với lần phân tích (27f) mà không ủng hộ kèo → bỏ nhãn
+    if (any(isinstance(L,dict) and L.get('than_trong') for L in lineup)
+            and not any(m=='27' and str(k).startswith('ủng hộ') for m,k,_ in (b.get('steps') or []))):
+        return 'mục 26(e): đội hình chính thức lệch trụ cột so với lần phân tích, không ủng hộ kèo'
+    nguoc=gia_nguoc(b)
+    if nguoc:
+        return 'mục 26(e): '+nguoc
     if b['mk'] in ('cor','h1','chc') and (not (b.get('cs') or {}).get('m') or b.get('style_contra')):
         return 'mục 26(e): lối đá thiếu dữ liệu hoặc phản bác'
     if b['mk'] in ('hc','tot') and (not b.get('move') or b['move']['back']):
