@@ -1819,7 +1819,31 @@ def _ca27_khop_ten():
                 {'xi':{'players':['Henry Heroki Mochizuki','Juanpe Jiménez']+[f'X{i}' for i in range(9)]}})==['Shu Kurata']
             and __import__('khuon.gon',fromlist=['du_bi']).du_bi({'best':['Shu Kurata'],'mine':['X']},{})==[])
 
+def _ca8_lech_tt_goc_ft():
+    """Mục 8 (PR 86, 11/12): kiem_lech_tt (cổng) tính lại EV góc FT theo trọng số 10/30/60, kèo khác 40/30/30."""
+    from rules import kiem_lech_tt as KL
+    import datetime as _dt
+    def row(mk,w):
+        o,oo=1.9,1.95; pf=(1/o)/(1/o+1/oo); pm=0.6; ps=0.55; psa=(ps+pf)/2
+        ev=o*(w[0]*pm+w[1]*psa+w[2]*pf)-1
+        return dict(mk=mk,odds=o,pf=pf,sides=[{'odds':o},{'odds':oo}],side=0,evm=pm*o-1,ps=ps,psa=psa,ev=ev,
+                    steps=[],time='21:00',tab='PL',row=300,lab='A – B',t='C',notes=[])
+    ok=lambda r:not KL.kiem([r],_dt.date(2026,12,12))[0]
+    return ok(row('cor',(0.1,0.3,0.6))) and ok(row('h1',(0.4,0.3,0.3))) and not ok(row('cor',(0.4,0.3,0.3)))
+
+def _ca9g_ly_do_ev():
+    """Mục 9(g) (11/12): ghi chú C1 luôn có lý do – AY không có câu Mục 8/9 thì lấy EV mới + nhận định sau kỳ vọng."""
+    from khuon import ghi_chu_tier as GC
+    ay='Xỉu 9,5 góc FT @1,92 • mẫu 65% / hòa vốn 52% • EV +1,4% (mô hình 57%) • kỳ vọng 8,8 góc • EV dưới 2% sau khi co mẫu về thị trường • C • không vào'
+    tr={'AW300':'B','AY300':'Ưu tiên 1 • ★ TOP 1 khung 20:00 • '+ay.replace('• C •','• B •'),'AR300':'Levante (Nhà) – Alavés (Khách)'}
+    sau={'AW300':'C','AY300':ay,'AR300':'Levante (Nhà) – Alavés (Khách)'}
+    out=GC.ke_hoach(tr,sau,46368,'LL',{300},'12/12/2026',{})
+    v=out[0]['value'] if out else ''
+    return '(EV +1,4%; EV dưới 2% sau khi co mẫu về thị trường)' in v and 'tier B → C' in v
+
 CASES+=[
+    ('9','Mục 9(g) – ghi chú C1 luôn có lý do: EV mới + nhận định khi AY không có câu Mục 8/9 (11/12)',_ca9g_ly_do_ev),
+    ('8','Mục 8 – cổng kiểm lệch thị trường tính EV góc FT theo trọng số 10/30/60 (PR 86, 11/12)',_ca8_lech_tt_goc_ft),
     ('27','Mục 27(c)(d) – XI dự kiến nguồn ngoài ghép tên viết khác (tên đệm/họ), không ghép khi mơ hồ (11/12)',_ca27_khop_ten),
     ('7','Mục 7/33 – XI dự kiến từ gói Anti bỏ qua XI trận trước (lastStarting11), lấy nguồn dự kiến kế tiếp (11/12)',_ca33_bo_xi_truoc),
     ('32','C32.2 – ô AV chấp bàn rút gọn dần chữ mục tiêu dài, giữ Mục 7/23 và cờ (a)(b)(c) (11/12)',_ca32_av_muc_tieu),
