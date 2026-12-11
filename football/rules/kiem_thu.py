@@ -1391,6 +1391,32 @@ def _ca12_dem_the():
             and ev==((1,1),(1,0)) and sum(ev[0])+2*sum(ev[1])==diem_the(md('Yellow','YellowRed','Red')))
 
 
+def _ca12_cham_the_su_kien():
+    """Lượt chấm (khuon/ket_qua.so_lieu) dùng cùng cách đếm mục 12 theo sự kiện: vàng thứ hai không vào cột đỏ."""
+    from unittest.mock import patch
+    from khuon import ket_qua as K, nap, fotmob as F
+    ev=[{'type':'Card','card':x,'isHome':h} for x,h in (('Yellow',False),('YellowRed',False),('Yellow',True))]
+    d={'header':{'status':{'finished':True,'scoreStr':'3 - 0','reason':{'short':'FT'},'utcTime':'2026-12-05T12:30:00Z'}},
+       'content':{'matchFacts':{'events':{'events':ev}}}}
+    st={'cf_ca':(7,3),'h1':7,'yellow_cards':(1,1),'red_cards':(0,1)}
+    with patch.object(F,'tran',return_value=d), patch.object(nap,'thong_ke_mau',return_value=(dict(st),{k:'FotMob' for k in st})), \
+         patch.object(nap,'ty_so_ky',return_value=(1,0)):
+        r=K.so_lieu(1,(1,2,'2026-12-05T12:30:00Z'),'PL',['A','B'])
+    s=r['stats']
+    return s['yellow_cards']==(1,2) and s['red_cards']==(0,0) and K.so_do('card',r,0)==3
+
+def _ca0l_ly_do_du():
+    """Mục 0(l): ô phải có mọi mục thiếu nguồn hiện hành; ghi thêm mục thiếu theo A1 cũ không bị chặn, thiếu một mục thì chặn."""
+    from unittest.mock import patch
+    from khuon import nguon as N
+    row=dict(mk='card',t='C',chot=False,nguon_muc={'xi':{'trang_thai':N.OK},'ref':{'trang_thai':N.OK}})
+    why='Mục 0(l) • 4 hồ sơ thẻ trọng tài Thiếu nguồn'
+    with patch.object(N,'validate',return_value=[]), patch.object(N,'reason',return_value=why):
+        cu='Mục 9: Mục 0(l) • 31 H2H Thiếu nguồn; 4 hồ sơ thẻ trọng tài Thiếu nguồn'
+        return (not N.loi_keo(row,cu) and bool(N.loi_keo(row,'Mục 9: Mục 0(l) • 31 H2H Thiếu nguồn'))
+                and bool(N.loi_keo(dict(row,t='C+'),cu)))
+
+
 def _ca12_chuan_hoa_ket_qua():
     """Mục 12 (09/12): chấm kết quả quy đổi vàng thứ hai như mẫu, và bù đỏ thống kê tổng có mà sự kiện thiếu."""
     from khuon.nap import the_chuan_hoa, diem_the
@@ -1451,6 +1477,8 @@ def _ca_moi_muc_co_ca():
 CASES += [
     ('11','Mục 11 – tệp FotMob còn hạn được dùng lại, không tra web lại',_ca11_tai_dung),
     ('12','Mục 12 – đếm thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2 (theo sự kiện)',_ca12_dem_the),
+    ('12','Mục 12 – lượt chấm đếm thẻ theo sự kiện: vàng thứ hai không vào cột đỏ (11/12)',_ca12_cham_the_su_kien),
+    ('0','Mục 0(l) – ô đủ mọi lý do thiếu nguồn hiện hành; mục thiếu theo A1 cũ ghi thêm không chặn (11/12)',_ca0l_ly_do_du),
     ('19','Mục 19 – Poisson + 25% Elo (Δ+65)/220, góc FT chéo nhà/khách, thẻ TB × trọng tài × tính chất',_ca19_mo_hinh),
     ('21','Mục 21 – bảng hệ số đúng 25 giải A1, chỉ khi khác giải, mũ 0,08, giới hạn 0,93–1,07',_ca21_he_so_giai),
     ('25','Mục 25 – Elo ước tính = 1500 + 110 × hiệu số/trận khi không có ClubElo',_ca25_elo_bxh),

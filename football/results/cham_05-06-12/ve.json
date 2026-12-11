@@ -1,0 +1,211 @@
+[
+  {
+    "dong": 40,
+    "tran": "Chelsea – Liverpool",
+    "cua": "Liverpool −0,5 góc FT",
+    "gia": 1.87,
+    "tien": 170000.0,
+    "kq": {
+      "ft": [
+        3,
+        0
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "h1": [
+        5.0,
+        2.0
+      ],
+      "goc": [
+        7.0,
+        3.0
+      ],
+      "vang": [
+        4,
+        5
+      ],
+      "do": [
+        0,
+        0
+      ]
+    },
+    "may": {
+      "cua": "Liverpool -0,5 góc FT",
+      "gia": 1.91,
+      "tier": "C",
+      "uu_tien": null,
+      "top": null,
+      "khung": "19:30",
+      "chot": "19:18",
+      "ly_do": "EV dưới 2% sau khi co mẫu về thị trường • C • không vào",
+      "mau": 55.0,
+      "hoa_von": 52.0,
+      "ev": 0.8,
+      "ky_vong": "góc 5,3–6,3"
+    }
+  },
+  {
+    "dong": 42,
+    "tran": "Osasuna – Elche",
+    "cua": "Elche +0,5 FT",
+    "gia": 2.08,
+    "tien": 150000.0,
+    "kq": {
+      "ft": [
+        2,
+        0
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "h1": [
+        0.0,
+        4.0
+      ],
+      "goc": [
+        1.0,
+        11.0
+      ],
+      "vang": [
+        1,
+        1
+      ],
+      "do": [
+        0,
+        0
+      ]
+    },
+    "may": {
+      "cua": "Elche +0,5 FT",
+      "gia": 2.09,
+      "tier": "C+",
+      "uu_tien": null,
+      "top": null,
+      "khung": "20:00",
+      "chot": "19:42",
+      "ly_do": "mẫu (co về thị trường) 58%, giá ≥ 1,65 (mục 18b)",
+      "mau": 70.0,
+      "hoa_von": 48.0,
+      "ev": 19.7,
+      "ky_vong": "1,23–1,26 bàn"
+    }
+  },
+  {
+    "dong": 43,
+    "tran": "Schalke 04 – Borussia Dortmund",
+    "cua": "Xỉu 3 bàn FT",
+    "gia": 1.81,
+    "tien": 182000.0,
+    "kq": {
+      "ft": [
+        0,
+        1
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "h1": [
+        0.0,
+        3.0
+      ],
+      "goc": [
+        2.0,
+        4.0
+      ],
+      "vang": [
+        3,
+        1
+      ],
+      "do": [
+        0,
+        0
+      ]
+    },
+    "may": {
+      "cua": "Xỉu 2,75 bàn FT",
+      "gia": 2.07,
+      "tier": "A",
+      "uu_tien": null,
+      "top": null,
+      "khung": "21:30",
+      "chot": "20:56",
+      "ly_do": "mục 26(e) ghi thiếu cặp giá nhà cái hoặc giá đi ngược",
+      "mau": 55.0,
+      "hoa_von": 48.0,
+      "ev": 11.2,
+      "ky_vong": "2,5 bàn"
+    }
+  },
+  {
+    "dong": 44,
+    "tran": "Manchester United – Coventry City",
+    "cua": "Manchester United Tài 1,5 góc H1",
+    "gia": 2.53,
+    "tien": 150000.0,
+    "kq": {
+      "ft": [
+        3.0,
+        1.0
+      ],
+      "ht": [
+        3.0,
+        0.0
+      ],
+      "h1": [
+        2,
+        1
+      ],
+      "goc": [
+        4.0,
+        5.0
+      ],
+      "vang": [
+        1.0,
+        2.0
+      ],
+      "do": [
+        0.0,
+        0.0
+      ]
+    },
+    "may": null
+  },
+  {
+    "dong": 45,
+    "tran": "Schalke 04 – Borussia Dortmund",
+    "cua": "Schalke 04 Tài 2,5 thẻ FT",
+    "gia": 2.0,
+    "tien": 150000.0,
+    "kq": {
+      "ft": [
+        0,
+        1
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "h1": [
+        0.0,
+        3.0
+      ],
+      "goc": [
+        2.0,
+        4.0
+      ],
+      "vang": [
+        3,
+        1
+      ],
+      "do": [
+        0,
+        0
+      ]
+    },
+    "may": null
+  }
+]
