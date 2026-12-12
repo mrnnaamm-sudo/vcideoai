@@ -42,7 +42,7 @@ if D<dt.date(2026,12,4):
 # Mục 33(d): gói Antigravity của ngày (nếu có) – cổng C33 kiểm khuôn rồi chuyển vào chỗ bộ máy đọc; không có gói → như cũ.
 from khuon import anti as ANTI
 try:
-    ANTI_NAP=ANTI.nap(NGAY,thu_muc_gia=GD)
+    ANTI_NAP=ANTI.nap(NGAY,thu_muc_gia=GD,giai=set(a.giai.split(',')))
 except ANTI.LoiGoi as exc:
     cong_chan.bao_loi([str(exc)],a.bien_ban)
 if ANTI_NAP:
