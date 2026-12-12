@@ -56,7 +56,7 @@ NS34_TU=46370   # mục 34 bắt buộc ở dòng chấp góc lượt chốt t�
 
 def loi_34(d,anchor):
     """Cổng C34 (mục 34, Nam 13/12): lượt chốt, dòng chấp góc FT – có bước 34 + hồ sơ ns34; điều kiện áp đúng
-    (tier A/B có giá, cửa chọn đi chấp góc, |mốc chấp bàn| ≤ 0,5 khớp dòng chấp bàn); áp thì AY có kịch bản, kèo xoay, cách đi live."""
+    (tier A/B có giá, cửa chọn đi chấp góc, |mốc chấp bàn| ≤ 0,5 khớp dòng chấp bàn); áp thì AY có kịch bản, kèo gỡ, cách đi live."""
     from rules.engine import NS34_MOC
     g=d.get('ns34'); keys=[k for k,_,_ in d.get('steps') or []]; ay=d['asy'][6] or ''
     if g is None and '34' not in keys:
@@ -74,9 +74,9 @@ def loi_34(d,anchor):
     phai=d['t'] in ('A','B') and bool(d['asy'][1]) and (g.get('lc') or 0)<0 and ngang
     if phai!=bool(g.get('ap')):
         err.append(f"C34.2 điều kiện giả định nổ sớm sai: {'phải áp' if phai else 'không được áp'} (tier {d['t']}, mốc góc cửa chọn {g.get('lc')}, chấp bàn {hc})")
-    co=all(k in ay for k in ('⚡ GIẢ ĐỊNH NỔ SỚM (mục 34)','xoay:','live:'))
+    co=all(k in ay for k in ('⚡ GIẢ ĐỊNH NỔ SỚM (mục 34)','gỡ:','live:'))
     if g.get('ap') and not co:
-        err.append('C34.3 kết luận thiếu kịch bản nổ sớm, kèo xoay hoặc cách đi live')
+        err.append('C34.3 kết luận thiếu kịch bản nổ sớm, kèo gỡ hoặc cách đi live')
     if not g.get('ap') and 'GIẢ ĐỊNH NỔ SỚM' in ay:
         err.append('C34.3 ghi giả định nổ sớm ở kèo không đủ điều kiện')
     return err

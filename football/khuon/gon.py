@@ -122,8 +122,10 @@ def rut_gon_ay(text, cap=None):
         if len(text) <= cap:
             break
         text = text.replace(a, b)
-    if len(text) > cap:   # mục 34(e): bỏ lựa chọn xoay phụ '(hoặc …)', giữ kèo xoay chính và cách đi live
-        text = re.sub(r"( • xoay: [^•]*?) \(hoặc [^)]*\)", r"\1", text)
+    if len(text) > cap:   # mục 34(e): bỏ lựa chọn gỡ phụ '(hoặc …)', giữ kèo gỡ chính và cách đi live
+        text = re.sub(r"( • gỡ: [^•]*?) \(hoặc [^)]*\)", r"\1", text)
+    if len(text) > cap:   # rồi bỏ góc TB trong bằng chứng mục 34
+        text = re.sub(r"(⚡ GIẢ ĐỊNH NỔ SỚM \(mục 34\)[^•]*• [^•]*?), góc TB [\d,]+–[\d,]+", r"\1", text)
     return text
 
 

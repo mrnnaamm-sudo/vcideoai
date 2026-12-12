@@ -414,7 +414,7 @@ def _order(c):
 
 NS34_MOC=0.5       # mục 34(b): |mốc chấp bàn chính| ≤ 0,5 (đồng banh, ¼, ½) = hai đội thực lực tương đương
 NS34_CACH=2        # mục 34(c): 'nổ sớm' = đội chấp góc dẫn ≥ 2 bàn (trước khoảng phút 30)
-NS34_MAU=3         # mục 34(d): cần ≥ 3 trận mẫu thắng cách biệt ≥ 2 bàn mới chọn kèo xoay trước trận; ít hơn → chờ live
+NS34_MAU=3         # mục 34(d): ≥ 3 trận mẫu thắng cách biệt ≥ 2 bàn mới chọn kèo gỡ theo mẫu; ít hơn → gỡ bằng cửa đối thủ chấp góc live
 
 
 def _vn(x): return (f"{x:g}").replace('.',',')
@@ -423,7 +423,7 @@ def _vn(x): return (f"{x:g}").replace('.',',')
 def gia_dinh_no_som(rows):
     """Mục 34 (Nam 13/12, chỉ lượt chốt T−20, mọi tab): kèo chấp góc FT tier A/B mà cửa chọn là đội ĐI CHẤP góc và
     hai đội thực lực tương đương (|mốc chấp bàn| ≤ 0,5; thiếu dòng chấp bàn thì |hiệu số bàn kỳ vọng| ≤ 0,5)
-    → giả định đội chấp góc nổ bàn sớm (dẫn ≥ 2 bàn trước ~phút 30: giảm ép, góc yếu), ghi kèo xoay + cách đi live.
+    → kèo gốc đã vào lúc chốt; giả định đội chấp góc nổ bàn sớm (dẫn ≥ 2 bàn trước ~phút 30: giảm ép, góc yếu) → ghi KÈO GỠ live + cách đi.
     Chỉ cảnh báo + đề xuất: KHÔNG đổi tier, Ưu tiên, TOP. Ghi b['ns34'] (cấu trúc cho cổng C34) và bước '34'."""
     hc=next((b for b in rows if b['mk']=='hc' and (b.get('x') or {}).get('line') is not None),None)
     cor=next((b for b in rows if b['mk']=='cor' and (b.get('x') or {}).get('line') is not None),None)
@@ -451,29 +451,29 @@ def gia_dinh_no_som(rows):
         R=b['H'] if side==0 else b['A']; nm,no=(b['hn'],b['an']) if side==0 else (b['an'],b['hn'])
         big=[q for q in R if q.get('gf') is not None and q['gf']-q['ga']>=NS34_CACH and q.get('cf') is not None and q.get('ca') is not None]
         thang=sum(1 for q in big if q['cf']-q['ca']+lc>0); hoa=sum(1 for q in big if q['cf']-q['ca']+lc==0)
-        doi_thu=len(big)-thang-hoa                 # cửa đối thủ +|lc| góc thắng
-        o_dt=x['sides'][1-side]['odds'] if len(x.get('sides') or ())==2 else None
-        xoay=[(doi_thu,f"{no} +{_vn(-lc)} góc"+(f" @{_vn(round(o_dt,2))}" if o_dt else ''),'doi_thu')]
+        doi_thu=len(big)-thang-hoa                 # kèo gốc thua trong các trận đó = cửa đối thủ ăn góc
+        go=[(doi_thu,f"{no} chấp góc live",'doi_thu')]
         xiu_txt=''
-        if cor and cor['x'].get('sides') and len(cor['x']['sides'])==2:
-            L=cor['x']['line']; o_x=cor['x']['sides'][1]['odds']
-            du=[q for q in big if q.get('cor') is not None]
+        if cor and cor['x'].get('line') is not None:
+            L=cor['x']['line']; du=[q for q in big if q.get('cor') is not None]
             xiu=sum(1 for q in du if q['cor']<L)
-            xoay.append((xiu if len(du)==len(big) else -1,f"Xỉu góc {_vn(L)}"+(f" @{_vn(round(o_x,2))}" if o_x else ''),'xiu'))
+            go.append((xiu if len(du)==len(big) else -1,'Xỉu góc live','xiu'))
             xiu_txt=f", Xỉu góc {_vn(L)} {xiu}/{len(du)}"
+        tb=(f", góc TB {_vn(round(sum(q['cf'] for q in big)/len(big),1))}–{_vn(round(sum(q['ca'] for q in big)/len(big),1))}"
+            if big else '')
         if len(big)>=NS34_MAU:
-            best=max(xoay,key=lambda z:z[0])
-            chon=best[1]; khac=[z[1] for z in xoay if z is not best]
+            best=max(go,key=lambda z:z[0]); mong=''
         else:
-            chon='chờ live (mẫu < 3 trận)'; khac=[z[1] for z in xoay]
-        txt=(f"⚡ GIẢ ĐỊNH NỔ SỚM (mục 34): {can} – {nm} dẫn ≥ 2 bàn trước 30' → góc yếu"
-             f" • mẫu thắng ≥ 2 bàn {len(big)}/{len(R)}: {_vn(lc)} góc {thang}/{len(big)}{xiu_txt}"
-             f" • xoay: {chon}"+(f" (hoặc {', '.join(khac)})" if khac else '')+
-             " • live: dẫn ≥ 2 bàn trước 30' → vào kèo xoay, chưa → giữ kèo gốc")
-        rec.update(doi=nm,doi_thu=no,mau=len(big),thang=thang,xoay=chon,khac=khac,txt=txt)
+            best=go[0]; mong=' (mẫu mỏng)'   # mẫu < 3 trận: gỡ trực tiếp bằng cửa đối thủ chấp góc live
+        chon=best[1]+mong; khac=[z[1] for z in go if z is not best]
+        txt=(f"⚡ GIẢ ĐỊNH NỔ SỚM (mục 34): {can} – đã vào {nm} {_vn(lc)} góc; {nm} dẫn ≥ 2 bàn trước 30' → góc yếu"
+             f" • mẫu thắng ≥ 2 bàn {len(big)}/{len(R)}: {_vn(lc)} góc {thang}/{len(big)}{xiu_txt}{tb}"
+             f" • gỡ: {chon}"+(f" (hoặc {', '.join(khac)})" if khac else '')+
+             " • live: dẫn ≥ 2 bàn trước 30' → vào kèo gỡ, tiền ≤ kèo gốc; chưa → giữ, không gỡ")
+        rec.update(doi=nm,doi_thu=no,mau=len(big),thang=thang,go=chon,khac=khac,txt=txt)
         b['ns34']=rec
         b['notes'].insert(0,txt)
-        b['steps'].append(('34','áp – cảnh báo + kèo xoay: '+chon+' (không đổi tier)',None))
+        b['steps'].append(('34','áp – kèo gỡ khi nổ sớm: '+chon+' (không đổi tier)',None))
 
 
 def rank(matches,slot_of):
