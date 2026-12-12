@@ -2027,6 +2027,25 @@ def _ca33_khong_goi_khong_chan():
     with tempfile.TemporaryDirectory() as tmp:
         return anti.nap('2026-12-10',thu_muc=tmp,thu_muc_gia=tmp) is None
 
+def _ca33_loc_giai():
+    """12/12: lượt chốt chỉ kiểm gói của giải trong lượt – gói giải khác cùng ngày trượt khuôn không chặn; không lọc thì vẫn chặn."""
+    import json as _js, tempfile, shutil
+    from khuon import anti
+    with tempfile.TemporaryDirectory() as tmp:
+        g=Path(tmp)/'goi'/'2026-12-10'; g.mkdir(parents=True)
+        shutil.copy(Path(__file__).resolve().parents[1]/'khuon'/'anti_mau'/'truoc_mau.json',g/'CL_truoc.json')
+        (g/'J1_truoc.json').write_text(_js.dumps({'khuon':'anti-1','giai':'J1','ngay':'2026-12-10','tran':[]}))
+        r=anti.nap('2026-12-10',thu_muc=Path(tmp)/'goi',thu_muc_gia=Path(tmp)/'gia',giai={'CL'})
+        try:
+            anti.nap('2026-12-10',thu_muc=Path(tmp)/'goi',thu_muc_gia=Path(tmp)/'gia'); chan=False
+        except anti.LoiGoi:
+            chan=True
+        khac=anti.nap('2026-12-10',thu_muc=Path(tmp)/'goi',thu_muc_gia=Path(tmp)/'gia',giai={'PL'})
+    return r and r['goi']==['CL_truoc.json'] and chan and khac is None
+
+CASES+=[('33','Mục 33(e) – lượt chỉ kiểm gói của giải trong lượt, gói giải khác cùng ngày không chặn (12/12)',_ca33_loc_giai)]
+
+
 def _ca33_gop_giu_moi_nhat():
     """Gộp giá: bản cũ hơn không đè bản mới; bản bị thay chuyển sang *_truoc.json (mục 14(1))."""
     import json as _js, tempfile

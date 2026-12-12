@@ -625,19 +625,22 @@ def _tin_doi(m, b, d):
     return out
 
 
-def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True):
-    """Kiểm mọi gói của ngày (lỗi → LoiGoi) rồi chuyển vào chỗ bộ máy đọc. Trả tóm tắt; không có gói → None."""
+def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True, giai=None):
+    """Kiểm mọi gói của ngày (lỗi → LoiGoi) rồi chuyển vào chỗ bộ máy đọc. Trả tóm tắt; không có gói → None.
+    giai (12/12): chỉ xét gói của các giải trong lượt – gói giải khác cùng ngày không chặn lượt này."""
     paths = goi_ngay(ngay, thu_muc)
-    if not paths:
-        return None
     docs, loi = [], []
     for p in paths:
         d = doc(p)
+        if giai and d.get('giai') not in giai:
+            continue
         e = kiem_goi(d, p.name)
         if not e and d.get('ngay') != ngay:
             e = [f'C33.0 {p.name}: ngay {d.get("ngay")} ≠ thư mục {ngay}']
         loi += e
         docs.append((p, d))
+    if not docs:
+        return None
     if loi:
         raise LoiGoi('CỔNG C33 – gói Antigravity chưa đạt khuôn:\n - ' + '\n - '.join(loi))
     best = _moi_nhat(docs)
@@ -674,7 +677,7 @@ def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True):
         out.write_text(json.dumps(tin, ensure_ascii=False, indent=1), encoding='utf-8')
         gd.mkdir(parents=True, exist_ok=True)
         (gd / 'anti_tham_chieu.json').write_text(json.dumps(tham_chieu, ensure_ascii=False, indent=1), encoding='utf-8')
-    return dict(goi=[p.name for p in paths], tran=len(best), gia_pinnacle=gia_ghi, tin=tin)
+    return dict(goi=[p.name for p, _ in docs], tran=len(best), gia_pinnacle=gia_ghi, tin=tin)
 
 
 def gia_chinh(tc, ma, hn, an, market):
