@@ -197,6 +197,7 @@ def payload(MATCH,ser,src_txt):
                 bl=f"Chấp góc (mục 30): kỳ vọng mô hình {lg(round(b['kv']['ch'],1))}–{lg(round(b['kv']['ca_'],1))} • {b['cs']['txt']}"+(f" • kèo đang chọn {c} (tier {t}) → cờ lối đá: {kq}" if s['odds'] else '')
             elif b['mk']=='card': bl='KÈO THẺ (mục 29, RR riêng): '+next((k for mm,k,d in b['steps'] if mm in('29','29(g)')),'')
             else: bl=''
+            bl=GON.bl_gon(bl,b['cs']['txt'])
             mau=sorted({q.get('lg') for q in b['H']+b['A'] if q.get('lg')})
             nguon=' • '.join(filter(None,(src_txt,b.get('price_src'),b.get('nguon_tran'),b.get('h2h_nguon'),b.get('nguon_ft'),b.get('nguon_h1'))))
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],

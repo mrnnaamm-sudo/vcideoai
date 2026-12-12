@@ -221,3 +221,19 @@ def pham_vi_trong_tai(source, ryc):
     if m:
         return f'mùa {m[1].strip()}, qua {m[2].strip()}'
     return '12 tháng' if ryc is not None else '–'
+
+
+def bl_gon(bl, cs_txt):
+    """Mục 32(b) – ô BL (lối đá) quá GIOI_HAN: bỏ phần 'Cờ: …' trong hồ sơ lối đá (cờ đã nêu ở kết luận
+    'kèo đang chọn … → cờ lối đá'), còn dài thì cắt phần mô tả, luôn giữ kết luận ở cuối."""
+    cap = GIOI_HAN['BL']
+    bl = str(bl or '')
+    if len(bl) <= cap or not cs_txt or cs_txt not in bl:
+        return bl
+    i = cs_txt.find(' | Cờ: ')
+    ngan = cs_txt[:i] if i >= 0 else cs_txt
+    bl = bl.replace(cs_txt, ngan, 1)
+    if len(bl) > cap:
+        du = len(bl) - cap + 1
+        bl = bl.replace(ngan, ngan[:max(0, len(ngan) - du)].rstrip() + '…', 1)
+    return bl
