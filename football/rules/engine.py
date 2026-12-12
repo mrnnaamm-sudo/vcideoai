@@ -412,16 +412,19 @@ def _order(c):
                 break
 
 
+NS34_DUOC=1.5      # mục 34(a): cửa được chấp góc chỉ áp khi mốc +0,5 / +1 / +1,5 (kèo căng)
 NS34_MOC=0.5       # mục 34(b): |mốc chấp bàn chính| ≤ 0,5 (đồng banh, ¼, ½) = hai đội thực lực tương đương
 NS34_CACH=2        # mục 34(c): 'nổ sớm' = đội chấp góc dẫn ≥ 2 bàn (trước khoảng phút 30)
 NS34_MAU=3         # mục 34(d): ≥ 3 trận mẫu thắng cách biệt ≥ 2 bàn mới chọn kèo gỡ theo mẫu; ít hơn → gỡ bằng cửa đối thủ chấp góc live
 
 
 def _vn(x): return (f"{x:g}").replace('.',',')
+def _sg(x): return ('+' if x>0 else '')+_vn(x)
 
 
 def gia_dinh_no_som(rows):
-    """Mục 34 (Nam 13/12, chỉ lượt chốt T−20, mọi tab): kèo chấp góc FT tier A/B mà cửa chọn là đội ĐI CHẤP góc và
+    """Mục 34 (Nam 13/12, chỉ lượt chốt T−20, mọi tab): kèo chấp góc FT tier A/B mà cửa chọn là đội ĐI CHẤP góc
+    hoặc được chấp +0,5 / +1 / +1,5 góc (kèo căng), và
     hai đội thực lực tương đương (|mốc chấp bàn| ≤ 0,5; thiếu dòng chấp bàn thì |hiệu số bàn kỳ vọng| ≤ 0,5)
     → kèo gốc đã vào lúc chốt; giả định đội chấp góc nổ bàn sớm (dẫn ≥ 2 bàn trước ~phút 30: giảm ép, góc yếu) → ghi KÈO GỠ live + cách đi.
     Chỉ cảnh báo + đề xuất: KHÔNG đổi tier, Ưu tiên, TOP. Ghi b['ns34'] (cấu trúc cho cổng C34) và bước '34'."""
@@ -441,11 +444,11 @@ def gia_dinh_no_som(rows):
         ngang=(abs(hc_line)<=NS34_MOC+1e-9) if hc_line is not None else (sup is not None and abs(sup)<=NS34_MOC+1e-9)
         can=('chấp bàn '+_vn(hc_line)+('' if hc and hc['s'].get('odds') else ' (tham chiếu)')) if hc_line is not None else (
             f"hiệu số bàn kỳ vọng {_vn(round(sup,2))}" if sup is not None else 'thiếu mốc chấp bàn')
-        ap=b['t'] in ('A','B') and bool(s.get('odds')) and lc<0 and ngang
+        ap=b['t'] in ('A','B') and bool(s.get('odds')) and lc<=NS34_DUOC+1e-9 and ngang
         rec=dict(ap=ap,hc_line=hc_line,sup=None if hc_line is not None else sup,lc=lc,tier=b['t'])
         if not ap:
             why=('tier '+b['t'] if b['t'] not in ('A','B') else 'chờ giá' if not s.get('odds') else
-                 'cửa chọn được chấp góc' if lc>=0 else 'hai đội chênh ('+can+')')
+                 f'cửa chọn được chấp +{_vn(lc)} góc (> +1,5)' if lc>NS34_DUOC+1e-9 else 'hai đội chênh ('+can+')')
             b['ns34']=rec
             b['steps'].append(('34','không áp – '+why,None)); continue
         R=b['H'] if side==0 else b['A']; nm,no=(b['hn'],b['an']) if side==0 else (b['an'],b['hn'])
@@ -466,8 +469,8 @@ def gia_dinh_no_som(rows):
         else:
             best=go[0]; mong=' (mẫu mỏng)'   # mẫu < 3 trận: gỡ trực tiếp bằng cửa đối thủ chấp góc live
         chon=best[1]+mong; khac=[z[1] for z in go if z is not best]
-        txt=(f"⚡ GIẢ ĐỊNH NỔ SỚM (mục 34): {can} – đã vào {nm} {_vn(lc)} góc; {nm} dẫn ≥ 2 bàn trước 30' → góc yếu"
-             f" • mẫu thắng ≥ 2 bàn {len(big)}/{len(R)}: {_vn(lc)} góc {thang}/{len(big)}{xiu_txt}{tb}"
+        txt=(f"⚡ GIẢ ĐỊNH NỔ SỚM (mục 34): {can} – đã vào {nm} {_sg(lc)} góc; {nm} dẫn ≥ 2 bàn trước 30' → lui về giữ tỉ số, góc yếu"
+             f" • mẫu thắng ≥ 2 bàn {len(big)}/{len(R)}: {_sg(lc)} góc {thang}/{len(big)}{xiu_txt}{tb}"
              f" • gỡ: {chon}"+(f" (hoặc {', '.join(khac)})" if khac else '')+
              " • live: dẫn ≥ 2 bàn trước 30' → vào kèo gỡ, tiền ≤ kèo gốc; chưa → giữ, không gỡ")
         rec.update(doi=nm,doi_thu=no,mau=len(big),thang=thang,go=chon,khac=khac,txt=txt)

@@ -126,6 +126,8 @@ def rut_gon_ay(text, cap=None):
         text = re.sub(r"( • gỡ: [^•]*?) \(hoặc [^)]*\)", r"\1", text)
     if len(text) > cap:   # rồi bỏ góc TB trong bằng chứng mục 34
         text = re.sub(r"(⚡ GIẢ ĐỊNH NỔ SỚM \(mục 34\)[^•]*• [^•]*?), góc TB [\d,]+–[\d,]+", r"\1", text)
+    if len(text) > cap:   # cuối cùng rút câu kịch bản mục 34
+        text = text.replace(" → lui về giữ tỉ số, góc yếu •", " → góc yếu •")
     return text
 
 
