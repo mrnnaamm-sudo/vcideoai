@@ -1,0 +1,17 @@
+
+=== vòng 1 rc=0
+4 trận, 119 mục thiếu (26 mục web, 93 mục đối đầu lịch sử từ phần máy), [LL_truoc_1449.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-13/LL_truoc_1449.json)
+
+
+=== vòng 2 rc=0
+Đã sửa đúng 14 trường `gia[0..4].cua1` (kèo `chc`) và `gia[13..21].cua1` (kèo `hc`) của trận `Deportivo A Coruña – Athletic Club` trong [LL_truoc_1449.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-13/LL_truoc_1449.json#L10385-L10649), đổi `"Deportivo La Coruna"` thành `"Deportivo A Coruña"` để khớp với `nha`. Không sửa tệp nào khác (không chạy lệnh shell; sẵn sàng để bộ máy chạy kiểm lại cổng C33).
+
+
+=== vòng 3 rc=0
+Đã sửa lại 14 trường `gia[0..4].cua1` và `gia[13..21].cua1` của trận `Deportivo A Coruña – Athletic Club` trong [LL_truoc_1449.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-13/LL_truoc_1449.json#L10385-L10649) (`"Deportivo La Coruna"` → `"Deportivo A Coruña"`), không sửa tệp nào khác.
+
+**Báo cáo lỗi khuôn/bộ máy để Nam chuyển Claude sửa (theo `GEMINI.md` Anti không được sửa `football/khuon/*.py`):**
+1. Khi `chay_anti` ([anti.py](file:///home/user/vcideoai/football/khuon/anti.py#L819-L831)) nhận kết quả của Anti, bước `anti_may.ap_may(g, khung)` ([anti_may.py](file:///home/user/vcideoai/football/khuon/anti_may.py#L398-L400)) **ghi đè toàn bộ dòng Pinnacle** trong `m['gia']` bằng `k['gia']` từ Arcadia, làm `cua1` bị đổi ngược về `"Deportivo La Coruna ..."` ngay trước khi `kiem_goi` chạy.
+2. Sau đó `_kiem_gia` ([anti.py](file:///home/user/vcideoai/football/khuon/anti.py#L375-L376)) kiểm tra `doi_key(m['nha']) not in doi_key(g['cua1'])`. Hàm `doi_key` ([dinh_danh.py](file:///home/user/vcideoai/football/khuon/dinh_danh.py#L17-L37)) chỉ ánh xạ `ALIASES` theo **cả chuỗi** (`'deportivo la coruna': 'deportivo a coruna'`), nên `doi_key("Deportivo La Coruna +0,25")` trả về `"deportivo la coruna 0 25"`, không chứa `doi_key("Deportivo A Coruña")` (`"deportivo a coruna"`).
+3. Vì vòng lặp tự động luôn chạy `ap_may` ghi đè lại `gia` trước `kiem_goi`, lỗi C33.7 này sẽ lặp lại cho tới khi Claude sửa `anti_may` (dùng tên đội chuẩn `r['hn']` khi tạo `cua1` hoặc tách phần tên đội trước số chấp ở `_kiem_gia`).
+

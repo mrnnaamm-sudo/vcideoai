@@ -1,0 +1,16 @@
+
+=== vòng 1 rc=0
+Đã hoàn thiện phần web theo khuôn `anti-1` cho 2 trận LaLiga ngày 2026-12-14 (`Real Sociedad` – `Getafe` và `Real Madrid` – `Osasuna`) trong tệp [LL_truoc_1519.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json), giữ nguyên toàn bộ phần máy và không chạy lệnh shell.
+
+2 trận, 72 mục thiếu (61 mục lịch sử đối đầu FotMob + 11 mục web gồm trọng tài/đội hình chính thức/triệu tập/kèo thẻ chưa mở/giá tham khảo), [LL_truoc_1519.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json) (`football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json`)
+
+
+=== vòng 2 rc=0
+Đã sửa đúng 3 trường `so_do` bị báo lỗi C33.5 trong [LL_truoc_1519.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json) (không sửa tệp nào khác, không chạy lệnh shell):
+
+- `Real Sociedad – Getafe` • `doi_hinh.nha.so_do` ([dòng 180](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json#L180)): `"4-1-4-1"`
+- `Real Sociedad – Getafe` • `doi_hinh.khach.so_do` ([dòng 221](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json#L221)): `"5-3-2"`
+- `Real Madrid – Osasuna` • `doi_hinh.khach.so_do` ([dòng 3376](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json#L3376)): `"4-2-3-1"`
+
+2 trận, 72 mục thiếu, [LL_truoc_1519.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json) (`football/khuon/anti_goi/2026-12-14/LL_truoc_1519.json`)
+

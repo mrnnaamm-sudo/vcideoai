@@ -1,0 +1,134 @@
+[
+ {
+  "home_team": "Borussia Mönchengladbach",
+  "away_team": "Eintracht Frankfurt",
+  "commence_time": "2026-12-12T17:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Borussia Mönchengladbach",
+        "price": 1.952,
+        "point": 0.25
+       },
+       {
+        "name": "Eintracht Frankfurt",
+        "price": 1.952,
+        "point": -0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.813,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 2.09,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Hoffenheim",
+  "away_team": "Bayern München",
+  "commence_time": "2026-12-13T16:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Hoffenheim",
+        "price": 1.862,
+        "point": 0.75
+       },
+       {
+        "name": "Bayern München",
+        "price": 2.05,
+        "point": -0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.06,
+        "point": 3.75
+       },
+       {
+        "name": "Under",
+        "price": 1.84,
+        "point": 3.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Mainz 05",
+  "away_team": "Freiburg",
+  "commence_time": "2026-12-13T14:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Mainz 05",
+        "price": 2.12,
+        "point": -0.25
+       },
+       {
+        "name": "Freiburg",
+        "price": 1.813,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.952,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.935,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

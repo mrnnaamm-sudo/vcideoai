@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Hull City",
+  "away_team": "Tottenham Hotspur",
+  "commence_time": "2026-12-14T20:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:28:15Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Hull City",
+        "price": 1.826,
+        "point": 0.75
+       },
+       {
+        "name": "Tottenham Hotspur",
+        "price": 2.09,
+        "point": -0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.962,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.926,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

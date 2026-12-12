@@ -1,0 +1,90 @@
+[
+ {
+  "home_team": "Real Madrid",
+  "away_team": "Osasuna",
+  "commence_time": "2026-12-13T20:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:19:37Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Real Madrid",
+        "price": 1.98,
+        "point": -2.5
+       },
+       {
+        "name": "Osasuna",
+        "price": 1.909,
+        "point": 2.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.943,
+        "point": 3.75
+       },
+       {
+        "name": "Under",
+        "price": 1.926,
+        "point": 3.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Real Sociedad",
+  "away_team": "Getafe",
+  "commence_time": "2026-12-13T17:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:19:37Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Real Sociedad",
+        "price": 1.962,
+        "point": -1.0
+       },
+       {
+        "name": "Getafe",
+        "price": 1.943,
+        "point": 1.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.05,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.847,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

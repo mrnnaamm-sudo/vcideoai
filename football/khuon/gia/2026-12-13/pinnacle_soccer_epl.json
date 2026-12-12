@@ -1,0 +1,222 @@
+[
+ {
+  "home_team": "Arsenal",
+  "away_team": "AFC Bournemouth",
+  "commence_time": "2026-12-13T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:01:59Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Arsenal",
+        "price": 1.826,
+        "point": -0.75
+       },
+       {
+        "name": "AFC Bournemouth",
+        "price": 2.1,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.03,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.87,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Brighton & Hove Albion",
+  "away_team": "Everton",
+  "commence_time": "2026-12-13T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:01:59Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Brighton & Hove Albion",
+        "price": 1.901,
+        "point": -0.75
+       },
+       {
+        "name": "Everton",
+        "price": 2.01,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.901,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.98,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Coventry City",
+  "away_team": "Aston Villa",
+  "commence_time": "2026-12-13T16:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:01:59Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Coventry City",
+        "price": 1.893,
+        "point": 0.5
+       },
+       {
+        "name": "Aston Villa",
+        "price": 2.02,
+        "point": -0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.813,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.1,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Manchester City",
+  "away_team": "Chelsea",
+  "commence_time": "2026-12-12T17:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:01:59Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Manchester City",
+        "price": 2.04,
+        "point": -1.0
+       },
+       {
+        "name": "Chelsea",
+        "price": 1.87,
+        "point": 1.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.952,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.935,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Sunderland",
+  "away_team": "Nottingham Forest",
+  "commence_time": "2026-12-13T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:01:59Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Sunderland",
+        "price": 2.06,
+        "point": 0.25
+       },
+       {
+        "name": "Nottingham Forest",
+        "price": 1.855,
+        "point": -0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.82,
+        "point": 2.0
+       },
+       {
+        "name": "Under",
+        "price": 2.09,
+        "point": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,3499 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "truoc",
+ "giai": "BL",
+ "ngay": "2026-12-14",
+ "thu_luc": "2026-12-12T15:20:04+07:00",
+ "ghi_chu": "Hoàn thiện gói dữ liệu trước trận theo khuôn anti-1 (giữ nguyên phần máy anti_may).",
+ "tran": [
+  {
+   "nha": "Werder Bremen",
+   "khach": "Bayer Leverkusen",
+   "gio_da": "2026-12-14T01:30+07:00",
+   "ma_fotmob": "5881259",
+   "vong": "Bundesliga 2026/27 – Vòng 13",
+   "san": "Weserstadion (Bremen, Đức – 42.100 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Karl Hein",
+      "Mick Schmetgens",
+      "Amos Pieper",
+      "Oskar Wójcik",
+      "Marco Friedl",
+      "Ludovit Reis",
+      "Youri Regeer",
+      "Eren Dinkçi",
+      "Chuki",
+      "Marco Grüll",
+      "Niclas Füllkrug"
+     ],
+     "vang": [
+      {
+       "ten": "Niklas Stark",
+       "loai": "injury",
+       "tro_lai": "About a week"
+      },
+      {
+       "ten": "Moussa N'Diaye",
+       "loai": "injury",
+       "tro_lai": "Mid December 2026"
+      },
+      {
+       "ten": "Olivier Deman",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Felix Agu",
+       "loai": "injury",
+       "tro_lai": "Mid December 2026"
+      },
+      {
+       "ten": "Jens Stage",
+       "loai": "injury",
+       "tro_lai": "Mid December 2026"
+      },
+      {
+       "ten": "Justin Njinmah",
+       "loai": "injury",
+       "tro_lai": "About 1-2 weeks"
+      },
+      {
+       "ten": "Keke Topp",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Mitchell Weiser",
+       "loai": "injury",
+       "tro_lai": "Late December 2026"
+      },
+      {
+       "ten": "Salim Musah",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Mark Flekken",
+      "Jarell Quansah",
+      "Loïc Badé",
+      "Edmond Tapsoba",
+      "Miguel Gutiérrez",
+      "Aleix García",
+      "Malik Tillman",
+      "Moussa Diaby",
+      "Ibrahim Maza",
+      "Afonso Moreira",
+      "Christian Kofane"
+     ],
+     "vang": [
+      {
+       "ten": "Facundo Medina",
+       "loai": "suspension",
+       "tro_lai": "Mid December 2026"
+      },
+      {
+       "ten": "Robert Andrich",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Martin Terrier",
+       "loai": "injury",
+       "tro_lai": "Mid December 2026"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1712,
+    "khach": 1882,
+    "hang_nha": null,
+    "hang_khach": null,
+    "ce": null
+   },
+   "trong_tai": {
+    "ten": "Sören Storks",
+    "quoc_tich": "Đức",
+    "mau_12_thang": {
+     "tran": 24,
+     "vang_tb": 4.71,
+     "tb_giai": 3.76,
+     "do": 2,
+     "pen": null,
+     "loi_tb": 20.46
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Bundesliga 2026/27",
+      "tran": 5,
+      "vang_tb": 3.6,
+      "do": 0,
+      "pen": 0,
+      "loi_tb": 21.0
+     }
+    ],
+    "to_var": "Trợ lý: Thorben Siewer, Christian Bandurski; TT4: Harm Osmers; VAR: Dr. Robert Kampka; AVAR: Dr. Justus Zorn",
+    "ghi_chu": "Bayer Leverkusen bất bại 7 trận Bundesliga do Sören Storks bắt chính (5T-2H); Werder Bremen thắng 4, hòa 3, thua 8 trong 15 trận (thua cả 3 trận gần nhất)"
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#6 Bundesliga – 12 trận 5T-4H-3B, 25-20 (+5), 19đ",
+     "vdqg": "#6 Bundesliga – 12 trận, 19đ, kém #1 Borussia Dortmund 8đ, kém #4 SC Freiburg 5đ, kém #5 RB Leipzig 3đ, hơn nhóm xuống hạng 9đ",
+     "san": "#4 (6tr: 4T-2H-0B, 17-8, 14đ)",
+     "muc_tieu": "Giữ nhóm dự cúp châu Âu (#6) và duy trì mạch bất bại sân nhà từ đầu mùa (4T-2H-0B); bám đuổi top 4–5"
+    },
+    "khach": {
+     "giai_dang_da": "#3 Bundesliga – 12 trận 8T-1H-3B, 29-19 (+10), 25đ",
+     "vdqg": "#3 Bundesliga – 12 trận, 25đ, kém #1 Borussia Dortmund 2đ, kém #2 Bayern München 1đ, hơn #5 RB Leipzig 3đ; Europa League đang #2 League Phase (6tr 5T-0H-1B, 15đ)",
+     "san": "#5 (6tr: 3T-1H-2B, 12-13, 10đ)",
+     "muc_tieu": "Đua vô địch Bundesliga (kém đầu bảng 2đ) và giữ top 4; vừa thắng Beşiktaş 4-0 giữ #2 Europa League League Phase (vào thẳng vòng 1/8)"
+    }
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#6 (12tr: 5T-4H-3B, 25-20, 19đ)",
+      "san_nha": "#4 (6tr: 4T-2H-0B, 17-8, 14đ)",
+      "san_khach": "#12 (6tr: 1T-2H-3B, 8-12, 5đ)"
+     },
+     "muc_tieu_may": "cạnh tranh/giữ suất châu lục hoặc đi tiếp (suy từ BXH: kém đầu bảng 8 điểm, -3 điểm so với mốc suất đi tiếp/châu lục, +9 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#6 (19 điểm) (Bundesliga)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#3 (12tr: 8T-1H-3B, 29-19, 25đ)",
+      "san_nha": "#2 (6tr: 5T-0H-1B, 17-6, 15đ)",
+      "san_khach": "#5 (6tr: 3T-1H-2B, 12-13, 10đ)"
+     },
+     "muc_tieu_may": "cạnh tranh/giữ suất châu lục hoặc đi tiếp (suy từ BXH: kém đầu bảng 2 điểm, +3 điểm so với mốc suất đi tiếp/châu lục, +15 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#3 (25 điểm) (Bundesliga)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 8.04,
+     "tran_ke": "Bundesliga gặp Bayern München ngày 19/12 (sau 5 ngày)",
+     "tran_ke_utc": "2026-12-18T19:30:00.000Z"
+    },
+    {
+     "nghi": 2.93,
+     "tran_ke": "Bundesliga gặp Frankfurt ngày 19/12 (sau 5 ngày)",
+     "tran_ke_utc": "2026-12-19T14:30:00.000Z"
+    }
+   ],
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-06T00:30:00+07:00",
+      "doi_thu": "Eintracht Frankfurt",
+      "giai": "Bundesliga",
+      "san": "Khách",
+      "ty_so": "1-2"
+     },
+     "ngay_nghi": 8.04,
+     "tran_ke": {
+      "thoi_gian": "2026-12-19T02:30:00+07:00",
+      "doi_thu": "FC Bayern München",
+      "giai": "Bundesliga",
+      "san": "Khách",
+      "cach_ngay": 5.04
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-11T03:15:00+07:00",
+      "doi_thu": "Beşiktaş",
+      "giai": "Europa League",
+      "san": "Nhà",
+      "ty_so": "4-0"
+     },
+     "ngay_nghi": 2.93,
+     "tran_ke": {
+      "thoi_gian": "2026-12-19T21:30:00+07:00",
+      "doi_thu": "Eintracht Frankfurt",
+      "giai": "Bundesliga",
+      "san": "Nhà",
+      "cach_ngay": 5.83
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-14T00:30:00+07:00",
+    "nha": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (enetpulse)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Karl Hein",
+        "Mick Schmetgens",
+        "Amos Pieper",
+        "Oskar Wójcik",
+        "Marco Friedl",
+        "Ludovit Reis",
+        "Youri Regeer",
+        "Eren Dinkçi",
+        "Chuki",
+        "Marco Grüll",
+        "Niclas Füllkrug"
+       ],
+       "khac_biet": "Khác Sports Mole: Oskar Wójcik thay Arthur (chấn thương cơ theo WhoScored); khác bet365.de: Oskar Wójcik thay Olivier Deman (nghỉ hết năm 2026)"
+      },
+      {
+       "nguon": "Sports Mole",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Karl Hein",
+        "Arthur",
+        "Marco Friedl",
+        "Amos Pieper",
+        "Mick Schmetgens",
+        "Ludovit Reis",
+        "Youri Regeer",
+        "Eren Dinkçi",
+        "Chuki",
+        "Marco Grüll",
+        "Niclas Füllkrug"
+       ],
+       "khac_biet": "Xếp Arthur đá hậu vệ phải thay Oskar Wójcik và kéo Schmetgens sang cánh trái; lưu ý WhoScored báo Arthur gặp vấn đề cơ"
+      },
+      {
+       "nguon": "bet365.de",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Karl Hein",
+        "Mick Schmetgens",
+        "Amos Pieper",
+        "Marco Friedl",
+        "Olivier Deman",
+        "Ludovit Reis",
+        "Youri Regeer",
+        "Marco Grüll",
+        "Chuki",
+        "Eren Dinkçi",
+        "Niclas Füllkrug"
+       ],
+       "khac_biet": "Xếp Olivier Deman đá hậu vệ trái thay Oskar Wójcik (CLB đã xác nhận Deman nghỉ hết năm 2026)"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (enetpulse)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Mark Flekken",
+        "Jarell Quansah",
+        "Loïc Badé",
+        "Edmond Tapsoba",
+        "Miguel Gutiérrez",
+        "Aleix García",
+        "Malik Tillman",
+        "Moussa Diaby",
+        "Ibrahim Maza",
+        "Afonso Moreira",
+        "Christian Kofane"
+       ],
+       "khac_biet": "Khác Sports Mole: Malik Tillman thay Ezequiel Fernández; khác Comunio: Malik Tillman thay Ezequiel Fernández, Loïc Badé thay Guéla Doué, Christian Kofane thay Patrik Schick"
+      },
+      {
+       "nguon": "Sports Mole",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Mark Flekken",
+        "Jarell Quansah",
+        "Edmond Tapsoba",
+        "Loïc Badé",
+        "Miguel Gutiérrez",
+        "Aleix García",
+        "Ezequiel Fernández",
+        "Moussa Diaby",
+        "Ibrahim Maza",
+        "Afonso Moreira",
+        "Christian Kofane"
+       ],
+       "khac_biet": "Ezequiel Fernández đá tiền vệ trụ thay Malik Tillman; xếp Kofane đá cắm do Patrik Schick bỏ ngỏ"
+      },
+      {
+       "nguon": "Comunio",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Mark Flekken",
+        "Guéla Doué",
+        "Jarell Quansah",
+        "Edmond Tapsoba",
+        "Miguel Gutiérrez",
+        "Ezequiel Fernández",
+        "Aleix García",
+        "Moussa Diaby",
+        "Ibrahim Maza",
+        "Afonso Moreira",
+        "Patrik Schick"
+       ],
+       "khac_biet": "Guéla Doué thay Loïc Badé, Ezequiel Fernández thay Malik Tillman, Patrik Schick đá cắm thay Christian Kofane (cần kiểm tra thể lực sau trận Beşiktaş)"
+      }
+     ]
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Mitchell Weiser",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ ở trận thua Eintracht Frankfurt (05/12), nghỉ hết năm 2026",
+      "tap_lai": "Chưa tập lại",
+      "du_kien_tro_lai": "Cuối tháng 12/2026 – đầu 01/2027"
+     },
+     {
+      "ten": "Olivier Deman",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Viêm gân bàn chân (Sehnenreizung) và ốm; CLB xác nhận nghỉ hết năm 2026",
+      "tap_lai": "Nghỉ hồi phục đến tháng 01/2027",
+      "mau_thuan": "bet365.de vẫn xếp trong XI dự kiến nhưng werder.de và RotoWire xác nhận nghỉ hết năm 2026",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Moussa N'Diaye",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương háng kéo dài từ khi gia nhập, nghỉ hết tháng 12/2026",
+      "tap_lai": "Chưa tập cùng đội, nhắm trở lại sân tập đầu 01/2027",
+      "mau_thuan": "Một số bản tin ghi nhầm tên thành Mamadou N'Diaye",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Salim Musah",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi nặng khi tập trung U20 Đức",
+      "tap_lai": "Chưa tập cùng đội",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Jens Stage",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ/gân đùi, đang trong quá trình phục hồi",
+      "tap_lai": "Tập phục hồi riêng",
+      "du_kien_tro_lai": "Giữa tháng 12/2026"
+     },
+     {
+      "ten": "Keke Topp",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Đứt dây chằng chéo trước (ACL) đầu gối, nghỉ dài hạn",
+      "tap_lai": "Đang phục hồi dài hạn",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Niklas Stark",
+      "loai": "illness",
+      "trang_thai": "unknown",
+      "ly_do": "Ốm (theo werder.de) và hạn chế thời lượng thi đấu thời gian qua",
+      "tap_lai": "Chưa rõ khả năng kịp bình phục cho vòng 13",
+      "mau_thuan": "xi_fotmob.vang ghi chấn thương (trở lại ~1 tuần), werder.de ghi ốm",
+      "du_kien_tro_lai": "Khoảng 1 tuần"
+     },
+     {
+      "ten": "Justin Njinmah",
+      "loai": "injury",
+      "trang_thai": "unknown",
+      "ly_do": "Vấn đề cơ/đùi từ cuối tháng 11/2026",
+      "tap_lai": "Đã bắt đầu tập lại một phần (Comunio nhận định có thể ngồi dự bị)",
+      "mau_thuan": "xi_fotmob.vang liệt kê vắng (~1-2 tuần), nhưng Comunio ghi đã trở lại tập luyện",
+      "du_kien_tro_lai": "1–2 tuần"
+     },
+     {
+      "ten": "Felix Agu",
+      "loai": "injury",
+      "trang_thai": "unknown",
+      "ly_do": "Vấn đề cơ bắp chân và thể lực",
+      "tap_lai": "Đã trở lại tập riêng/một phần trên sân (werder.de), chưa đủ thể lực đá chính",
+      "mau_thuan": "xi_fotmob.vang ghi vắng (giữa 12/2026), werder.de cập nhật đã tập nhẹ trở lại",
+      "du_kien_tro_lai": "Giữa tháng 12/2026"
+     },
+     {
+      "ten": "Arthur",
+      "loai": "injury",
+      "trang_thai": "unknown",
+      "ly_do": "Vấn đề cơ bắp (theo WhoScored); đang chơi cho Werder Bremen theo dạng mượn từ Bayer Leverkusen",
+      "tap_lai": "Bỏ ngỏ khả năng ra sân",
+      "mau_thuan": "Không nằm trong xi_fotmob.vang và được Sports Mole xếp đá chính, nhưng WhoScored báo chấn thương cơ vắng mặt trận này"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Facundo Medina",
+      "loai": "suspension",
+      "trang_thai": "out",
+      "ly_do": "Thẻ đỏ trực tiếp phút 120 trận DFB-Pokal gặp RB Leipzig (02/12) vì hành vi bạo lực với Brajan Gruda; DFB treo giò 6 trận (3 Bundesliga + 3 DFB-Pokal)",
+      "ap_dung_giai": "Bundesliga (3 trận tháng 12/2026, gồm trận gặp Werder Bremen) và DFB-Pokal (3 trận, chuyển sang mùa sau); không áp dụng tại Europa League",
+      "du_kien_tro_lai": "Sau kỳ nghỉ đông (tháng 01/2027 ở Bundesliga)"
+     },
+     {
+      "ten": "Robert Andrich",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương bắp chân từ cuối tháng 11/2026",
+      "tap_lai": "Chưa tập cùng đội",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Martin Terrier",
+      "loai": "injury",
+      "trang_thai": "unknown",
+      "ly_do": "Chấn thương cơ đùi / gân kheo từ đầu tháng 12/2026",
+      "tap_lai": "Chưa rõ kịp bình phục cho vòng 13",
+      "mau_thuan": "xi_fotmob.vang và bản tin CLB ghi vắng dài hạn (trở lại giữa 12/2026), WhoScored xếp nghi ngờ (doubtful)",
+      "du_kien_tro_lai": "Giữa tháng 12/2026"
+     },
+     {
+      "ten": "Patrik Schick",
+      "loai": "doubt",
+      "trang_thai": "unknown",
+      "ly_do": "Đau nhẹ gân kheo, rời sân ở giờ nghỉ trận thắng Beşiktaş 4-0 (10/12) để đề phòng",
+      "tap_lai": "Chờ kiểm tra thể lực sát giờ đá",
+      "mau_thuan": "Không có trong xi_fotmob.vang (nhưng FotMob xếp Kofane đá chính); Sports Mole xếp nghi ngờ, Comunio vẫn xếp đá chính"
+     },
+     {
+      "ten": "Moussa Diaby",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Thiếu hụt nhẹ khối lượng tập trong tuần nhưng dự kiến đủ thể lực thi đấu",
+      "tap_lai": "Tập lại trước trận, có mặt trong XI dự kiến của cả FotMob, Sports Mole và Comunio"
+     },
+     {
+      "ten": "Victor Boniface",
+      "loai": "illness",
+      "trang_thai": "unknown",
+      "ly_do": "Bị ốm trước trận gặp Beşiktaş (10/12) và ít nằm trong lựa chọn nhân sự gần đây của HLV Carles Martínez",
+      "tap_lai": "Chưa rõ góp mặt danh sách đăng ký trận",
+      "mau_thuan": "Không nằm trong xi_fotmob.vang, SofaScore/Starting11 ghi ngoài danh sách thi đấu"
+     }
+    ]
+   },
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "Pinnacle",
+     "gia": {
+      "Werder Bremen": 3.77,
+      "Hòa": 4.27,
+      "Bayer Leverkusen": 1.877
+     },
+     "thoi_diem": "2026-12-12T15:19:37+07:00"
+    },
+    {
+     "thi_truong": "Chấp góc H1",
+     "nha_cai": "Pinnacle",
+     "moc": 0.5,
+     "cua1": "Werder Bremen +0,5 góc H1",
+     "gia1": 2.02,
+     "cua2": "Bayer Leverkusen -0,5 góc H1",
+     "gia2": 1.741,
+     "thoi_diem": "2026-12-12T15:19:37+07:00"
+    },
+    {
+     "thi_truong": "Chấp thẻ FT",
+     "nha_cai": "Pinnacle",
+     "moc": 0.0,
+     "cua1": "Werder Bremen 0 thẻ",
+     "gia1": 1.694,
+     "cua2": "Bayer Leverkusen 0 thẻ",
+     "gia2": 2.07,
+     "thoi_diem": "2026-12-12T15:19:37+07:00"
+    }
+   ],
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-06T00:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Eintracht Frankfurt",
+      "ma_tran": "FM-5881245",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       1,
+       6
+      ],
+      "goc_ft": [
+       1,
+       13
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.06,
+       2.34
+      ],
+      "sut": [
+       12,
+       27
+      ],
+      "trung_dich": [
+       4,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T02:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Borussia Mönchengladbach",
+      "ma_tran": "FM-5881241",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       3,
+       3
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       7,
+       4
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.47,
+       2.83
+      ],
+      "sut": [
+       20,
+       20
+      ],
+      "trung_dich": [
+       8,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T23:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Hamburger SV",
+      "ma_tran": "FM-5881232",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       1,
+       8
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.51,
+       1.54
+      ],
+      "sut": [
+       18,
+       17
+      ],
+      "trung_dich": [
+       7,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T00:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "VfB Stuttgart",
+      "ma_tran": "FM-5881223",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.4,
+       0.71
+      ],
+      "sut": [
+       23,
+       13
+      ],
+      "trung_dich": [
+       5,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Hoffenheim",
+      "ma_tran": "FM-5881214",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       8,
+       4
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.29,
+       1.06
+      ],
+      "sut": [
+       17,
+       16
+      ],
+      "trung_dich": [
+       4,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-24T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Mainz 05",
+      "ma_tran": "FM-5881202",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       1
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.69,
+       1.7
+      ],
+      "sut": [
+       17,
+       18
+      ],
+      "trung_dich": [
+       8,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-17T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Paderborn",
+      "ma_tran": "FM-5881196",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       5,
+       3
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.21,
+       1.15
+      ],
+      "sut": [
+       18,
+       11
+      ],
+      "trung_dich": [
+       11,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-10T01:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Borussia Dortmund",
+      "ma_tran": "FM-5881180",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       3,
+       9
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.31,
+       2.31
+      ],
+      "sut": [
+       11,
+       21
+      ],
+      "trung_dich": [
+       4,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T20:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Augsburg",
+      "ma_tran": "FM-5881178",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       2,
+       2
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.78,
+       1.12
+      ],
+      "sut": [
+       20,
+       7
+      ],
+      "trung_dich": [
+       11,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-12T23:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "1. FC Köln",
+      "ma_tran": "FM-5881164",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       3,
+       4
+      ],
+      "goc_ft": [
+       5,
+       8
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.12,
+       1.65
+      ],
+      "sut": [
+       14,
+       15
+      ],
+      "trung_dich": [
+       5,
+       6
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-11T03:15+07:00",
+      "giai": "Europa League",
+      "nhom": "EL",
+      "san": "Nhà",
+      "doi_thu": "Beşiktaş",
+      "ma_tran": "FM-6112245",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       5,
+       2
+      ],
+      "goc_ft": [
+       12,
+       5
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.05,
+       0.82
+      ],
+      "sut": [
+       22,
+       15
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-05T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Borussia Mönchengladbach",
+      "ma_tran": "FM-5881243",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       3,
+       1
+      ],
+      "goc_h1": [
+       10,
+       2
+      ],
+      "goc_ft": [
+       14,
+       2
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       4.58,
+       1.09
+      ],
+      "sut": [
+       27,
+       11
+      ],
+      "trung_dich": [
+       10,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-30T01:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Borussia Dortmund",
+      "ma_tran": "FM-5881233",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       3,
+       0
+      ],
+      "goc_ft": [
+       5,
+       2
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.89,
+       1.02
+      ],
+      "sut": [
+       25,
+       13
+      ],
+      "trung_dich": [
+       7,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-27T00:45+07:00",
+      "giai": "Europa League",
+      "nhom": "EL",
+      "san": "Khách",
+      "doi_thu": "Dinamo Zagreb",
+      "ma_tran": "FM-6112290",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       6,
+       4
+      ],
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.28,
+       1.04
+      ],
+      "sut": [
+       9,
+       14
+      ],
+      "trung_dich": [
+       2,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-21T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Paderborn",
+      "ma_tran": "FM-5881225",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       4.37,
+       0.5
+      ],
+      "sut": [
+       20,
+       8
+      ],
+      "trung_dich": [
+       10,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "1. FC Köln",
+      "ma_tran": "FM-5881216",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       5,
+       6
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.87,
+       1.61
+      ],
+      "sut": [
+       14,
+       12
+      ],
+      "trung_dich": [
+       8,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-06T03:00+07:00",
+      "giai": "Europa League",
+      "nhom": "EL",
+      "san": "Nhà",
+      "doi_thu": "Marseille",
+      "ma_tran": "FM-6112242",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.86,
+       1.11
+      ],
+      "sut": [
+       10,
+       8
+      ],
+      "trung_dich": [
+       3,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "VfB Stuttgart",
+      "ma_tran": "FM-5881207",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       4
+      ],
+      "goc_h1": [
+       5,
+       2
+      ],
+      "goc_ft": [
+       12,
+       3
+      ],
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.79,
+       2.61
+      ],
+      "sut": [
+       24,
+       15
+      ],
+      "trung_dich": [
+       8,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T21:30+07:00",
+      "giai": "Bundesliga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Hoffenheim",
+      "ma_tran": "FM-5881201",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       3
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       0.57,
+       3.46
+      ],
+      "sut": [
+       9,
+       20
+      ],
+      "trung_dich": [
+       1,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-22T23:45+07:00",
+      "giai": "Europa League",
+      "nhom": "EL",
+      "san": "Khách",
+      "doi_thu": "OFI Crete",
+      "ma_tran": "FM-6112370",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       10,
+       5
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.4,
+       0.24
+      ],
+      "sut": [
+       33,
+       6
+      ],
+      "trung_dich": [
+       15,
+       2
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2026-01-24T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-4829477",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       5,
+       5
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2025-08-30T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-4829242",
+      "ft": [
+       3,
+       3
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Weserstadion"
+     },
+     {
+      "thoi_gian": "2025-03-08T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-4534756",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       10,
+       3
+      ],
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2024-10-26T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-4534606",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weserstadion"
+     },
+     {
+      "thoi_gian": "2024-04-14T22:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-4222167",
+      "ft": [
+       5,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       5,
+       0
+      ],
+      "goc_ft": [
+       7,
+       0
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2023-11-25T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-4221966",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       1,
+       6
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "wohninvest WESERSTADION"
+     },
+     {
+      "thoi_gian": "2023-03-12T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-3903759",
+      "ft": [
+       2,
+       3
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       3
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "wohninvest WESERSTADION"
+     },
+     {
+      "thoi_gian": "2022-09-17T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-3903599",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       9,
+       6
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2021-05-08T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-3399444",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       6
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "wohninvest WESERSTADION"
+     },
+     {
+      "thoi_gian": "2021-01-09T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-3399284",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       1
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2020-05-19T01:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-3081594",
+      "ft": [
+       1,
+       4
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       9
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weserstadion"
+     },
+     {
+      "thoi_gian": "2019-10-26T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-3081439",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       10,
+       1
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2019-03-17T19:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-2803923",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       10,
+       3
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2018-10-29T00:00+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-2803771",
+      "ft": [
+       2,
+       6
+      ],
+      "h1": [
+       0,
+       3
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weserstadion"
+     },
+     {
+      "thoi_gian": "2018-05-05T20:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-2544204",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       1
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weser-Stadion"
+     },
+     {
+      "thoi_gian": "2018-02-07T02:45+07:00",
+      "giai": "DFB Pokal",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-2694492",
+      "ft": [
+       4,
+       2
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       10
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2017-12-14T02:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-2544053",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       1
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2017-03-11T02:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-2272506",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2016-10-15T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-2272358",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       0,
+       2
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weser-Stadion"
+     },
+     {
+      "thoi_gian": "2016-03-03T02:00+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-2002302",
+      "ft": [
+       1,
+       4
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       9,
+       6
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2016-02-10T01:00+07:00",
+      "giai": "DFB Pokal",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-2149304",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       2
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2015-09-26T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-2002151",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       6
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weser-Stadion"
+     },
+     {
+      "thoi_gian": "2015-02-08T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-1732896",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       7
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weser-Stadion"
+     },
+     {
+      "thoi_gian": "2014-09-13T01:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-1732731",
+      "ft": [
+       3,
+       3
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       4
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2014-05-10T20:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-1479296",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       4
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2013-12-21T21:30+07:00",
+      "giai": "1. Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-1479138",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       9
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weser-Stadion"
+     },
+     {
+      "thoi_gian": "2013-04-27T20:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-1239742",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     },
+     {
+      "thoi_gian": "2012-11-29T02:00+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-1239589",
+      "ft": [
+       1,
+       4
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Weser-Stadion"
+     },
+     {
+      "thoi_gian": "2012-01-28T21:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-1030201",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2011-08-14T22:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-1029775",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2011-02-27T23:30+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Werder Bremen",
+      "khach": "Bayer Leverkusen",
+      "ma_tran": "FM-857228",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": null,
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": null,
+      "do": null
+     },
+     {
+      "thoi_gian": "2010-10-03T22:45+07:00",
+      "giai": "Bundesliga",
+      "chu_nha": "Bayer Leverkusen",
+      "khach": "Werder Bremen",
+      "ma_tran": "FM-856928",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "BayArena"
+     }
+    ],
+    "do_phu": "32 trận chính thức (FotMob), 27/32 có góc FT, 6/32 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.862,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 1.943
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card",
+     "moc": 3.0,
+     "cua1": "Tài 3 thẻ",
+     "gia1": 1.313,
+     "cua2": "Xỉu 3 thẻ",
+     "gia2": 3.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.565,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.28,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.61
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 2.98,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc",
+     "moc": 1.5,
+     "cua1": "Werder Bremen +1,5 góc",
+     "gia1": 1.926,
+     "cua2": "Bayer Leverkusen -1,5 góc",
+     "gia2": 1.855
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc",
+     "moc": 0.5,
+     "cua1": "Werder Bremen +0,5 góc",
+     "gia1": 2.29,
+     "cua2": "Bayer Leverkusen -0,5 góc",
+     "gia2": 1.565
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc",
+     "moc": 1.0,
+     "cua1": "Werder Bremen +1 góc",
+     "gia1": 2.11,
+     "cua2": "Bayer Leverkusen -1 góc",
+     "gia2": 1.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc",
+     "moc": 2.0,
+     "cua1": "Werder Bremen +2 góc",
+     "gia1": 1.719,
+     "cua2": "Bayer Leverkusen -2 góc",
+     "gia2": 2.05
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc",
+     "moc": 2.5,
+     "cua1": "Werder Bremen +2,5 góc",
+     "gia1": 1.581,
+     "cua2": "Bayer Leverkusen -2,5 góc",
+     "gia2": 2.25
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 1.826,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.98
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.461,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.59
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.645,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.21
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.04,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.763
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "cor",
+     "moc": 11.0,
+     "cua1": "Tài 11 góc",
+     "gia1": 2.32,
+     "cua2": "Xỉu 11 góc",
+     "gia2": 1.571
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.8,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.962
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.524,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.37
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.09,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Werder Bremen +0,5",
+     "gia1": 2.03,
+     "cua2": "Bayer Leverkusen -0,5",
+     "gia2": 1.885
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Werder Bremen -0,5",
+     "gia1": 3.72,
+     "cua2": "Bayer Leverkusen +0,5",
+     "gia2": 1.304
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Werder Bremen -0,25",
+     "gia1": 3.32,
+     "cua2": "Bayer Leverkusen +0,25",
+     "gia2": 1.361
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Werder Bremen 0",
+     "gia1": 2.92,
+     "cua2": "Bayer Leverkusen 0",
+     "gia2": 1.45
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Werder Bremen +0,25",
+     "gia1": 2.33,
+     "cua2": "Bayer Leverkusen -0,25",
+     "gia2": 1.658
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Werder Bremen +0,75",
+     "gia1": 1.813,
+     "cua2": "Bayer Leverkusen -0,75",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Werder Bremen +1",
+     "gia1": 1.617,
+     "cua2": "Bayer Leverkusen -1",
+     "gia2": 2.42
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 1.25,
+     "cua1": "Werder Bremen +1,25",
+     "gia1": 1.5,
+     "cua2": "Bayer Leverkusen -1,25",
+     "gia2": 2.7
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc",
+     "moc": 1.5,
+     "cua1": "Werder Bremen +1,5",
+     "gia1": 1.424,
+     "cua2": "Bayer Leverkusen -1,5",
+     "gia2": 3.0
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 1.98,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.909
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.382,
+     "cua2": "Xỉu 2,5",
+     "gia2": 3.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.452,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.78
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 1.559,
+     "cua2": "Xỉu 3",
+     "gia2": 2.49
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 1.763,
+     "cua2": "Xỉu 3,25",
+     "gia2": 2.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 2.2,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.714
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 4.0,
+     "cua1": "Tài 4",
+     "gia1": 2.58,
+     "cua2": "Xỉu 4",
+     "gia2": 1.526
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 4.25,
+     "cua1": "Tài 4,25",
+     "gia1": 2.85,
+     "cua2": "Xỉu 4,25",
+     "gia2": 1.435
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 3.14,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.372
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Werder Bremen 0 thẻ",
+     "gia1": 1.694,
+     "cua2": "Bayer Leverkusen 0 thẻ",
+     "gia2": 2.07
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card_hc",
+     "moc": -0.5,
+     "cua1": "Werder Bremen -0,5 thẻ",
+     "gia1": 2.24,
+     "cua2": "Bayer Leverkusen +0,5 thẻ",
+     "gia2": 1.571
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card_hc",
+     "moc": 0.5,
+     "cua1": "Werder Bremen +0,5 thẻ",
+     "gia1": 1.4,
+     "cua2": "Bayer Leverkusen -0,5 thẻ",
+     "gia2": 2.72
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Werder Bremen",
+     "gia1": 2.26,
+     "cua2": "Bayer Leverkusen",
+     "gia2": 2.74,
+     "hoa": 3.58
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc_h1",
+     "moc": 0.5,
+     "cua1": "Werder Bremen +0,5 góc H1",
+     "gia1": 2.02,
+     "cua2": "Bayer Leverkusen -0,5 góc H1",
+     "gia2": 1.741
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Werder Bremen 0 góc H1",
+     "gia1": 2.51,
+     "cua2": "Bayer Leverkusen 0 góc H1",
+     "gia2": 1.469
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "chc_h1",
+     "moc": 1.0,
+     "cua1": "Werder Bremen +1 góc H1",
+     "gia1": 1.709,
+     "cua2": "Bayer Leverkusen -1 góc H1",
+     "gia2": 2.04
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Werder Bremen +0,25 H1",
+     "gia1": 1.847,
+     "cua2": "Bayer Leverkusen -0,25 H1",
+     "gia2": 2.03
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Werder Bremen -0,25 H1",
+     "gia1": 3.15,
+     "cua2": "Bayer Leverkusen +0,25 H1",
+     "gia2": 1.383
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Werder Bremen 0 H1",
+     "gia1": 2.47,
+     "cua2": "Bayer Leverkusen 0 H1",
+     "gia2": 1.575
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc_h1",
+     "moc": 0.5,
+     "cua1": "Werder Bremen +0,5 H1",
+     "gia1": 1.575,
+     "cua2": "Bayer Leverkusen -0,5 H1",
+     "gia2": 2.46
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "hc_h1",
+     "moc": 0.75,
+     "cua1": "Werder Bremen +0,75 H1",
+     "gia1": 1.388,
+     "cua2": "Bayer Leverkusen -0,75 H1",
+     "gia2": 3.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Werder Bremen",
+     "gia1": 3.77,
+     "cua2": "Bayer Leverkusen",
+     "gia2": 1.877,
+     "hoa": 4.27
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Werder Bremen",
+     "gia1": 3.85,
+     "cua2": "Bayer Leverkusen",
+     "gia2": 2.48,
+     "hoa": 2.66
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 2.04,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.813
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.383,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 3.06
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 1.699,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 2.16
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot_h1",
+     "moc": 1.75,
+     "cua1": "Tài 1,75 H1",
+     "gia1": 2.43,
+     "cua2": "Xỉu 1,75 H1",
+     "gia2": 1.565
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tot_h1",
+     "moc": 2.0,
+     "cua1": "Tài 2 H1",
+     "gia1": 3.32,
+     "cua2": "Xỉu 2 H1",
+     "gia2": 1.336
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.524,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.59
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.6,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.5
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.22,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.685
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.243,
+     "cua2": "Xỉu 0,5",
+     "gia2": 4.06
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 1.806,
+     "cua2": "Xỉu 5,5",
+     "gia2": 1.952
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 2.08,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.699
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_the_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.606,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.21
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:19:37+07:00",
+     "tt": "tt_the_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.44,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.505
+    }
+   ],
+   "pinnacle_mo": [
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "chc_h1",
+    "h1"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 10,
+      "t_h_b": "4-4-2",
+      "ban": "21-15",
+      "ban_tb": [
+       2.1,
+       1.5
+      ],
+      "h1": "4-8",
+      "xg_tb": [
+       1.78,
+       1.64
+      ],
+      "sut_tb": 17.0,
+      "trung_dich_tb": 6.7,
+      "goc_tb": [
+       4.2,
+       6.1,
+       10.3
+      ],
+      "goc_h1_tb": 4.0,
+      "vang_tb": [
+       2.0,
+       1.6,
+       3.6
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 10,
+      "t_h_b": "4-4-2",
+      "ban": "21-15",
+      "ban_tb": [
+       2.1,
+       1.5
+      ],
+      "h1": "4-8",
+      "xg_tb": [
+       1.78,
+       1.64
+      ],
+      "sut_tb": 17.0,
+      "trung_dich_tb": 6.7,
+      "goc_tb": [
+       4.2,
+       6.1,
+       10.3
+      ],
+      "goc_h1_tb": 4.0,
+      "vang_tb": [
+       2.0,
+       1.6,
+       3.6
+      ]
+     },
+     "cung_san": {
+      "so_tran": 5,
+      "t_h_b": "3-2-0",
+      "ban": "14-7",
+      "ban_tb": [
+       2.8,
+       1.4
+      ],
+      "h1": "1-4",
+      "xg_tb": [
+       2.05,
+       1.54
+      ],
+      "sut_tb": 18.6,
+      "trung_dich_tb": 8.2,
+      "goc_tb": [
+       4.6,
+       4.2,
+       8.8
+      ],
+      "goc_h1_tb": 3.4,
+      "vang_tb": [
+       2.2,
+       1.8,
+       4.0
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 10,
+      "t_h_b": "7-0-3",
+      "ban": "21-11",
+      "ban_tb": [
+       2.1,
+       1.1
+      ],
+      "h1": "8-4",
+      "xg_tb": [
+       2.47,
+       1.35
+      ],
+      "sut_tb": 19.3,
+      "trung_dich_tb": 7.0,
+      "goc_tb": [
+       8.2,
+       3.5,
+       11.7
+      ],
+      "goc_h1_tb": 6.4,
+      "vang_tb": [
+       2.4,
+       2.3,
+       4.7
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 6,
+      "t_h_b": "4-0-2",
+      "ban": "13-10",
+      "ban_tb": [
+       2.17,
+       1.67
+      ],
+      "h1": "3-4",
+      "xg_tb": [
+       2.68,
+       1.71
+      ],
+      "sut_tb": 19.83,
+      "trung_dich_tb": 7.33,
+      "goc_tb": [
+       8.0,
+       2.83,
+       10.83
+      ],
+      "goc_h1_tb": 6.17,
+      "vang_tb": [
+       2.83,
+       2.5,
+       5.33
+      ]
+     },
+     "cung_san": {
+      "so_tran": 5,
+      "t_h_b": "4-0-1",
+      "ban": "8-5",
+      "ban_tb": [
+       1.6,
+       1.0
+      ],
+      "h1": "5-1",
+      "xg_tb": [
+       2.0,
+       1.47
+      ],
+      "sut_tb": 18.0,
+      "trung_dich_tb": 6.6,
+      "goc_tb": [
+       6.0,
+       4.0,
+       10.0
+      ],
+      "goc_h1_tb": 5.6,
+      "vang_tb": [
+       2.8,
+       2.8,
+       5.6
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 32,
+      "doi_nha_t_h_b": "7-12-13",
+      "cung_chu_nha": 15,
+      "ban_tb": 3.28,
+      "goc_ft_tb": 9.52,
+      "co_goc_ft": 27,
+      "goc_h1_tb": 4.33,
+      "co_goc_h1": 6,
+      "the_quy_doi_tb": 3.58,
+      "co_the": 31
+     },
+     "nam_nam": {
+      "so_tran": 8,
+      "doi_nha_t_h_b": "1-3-4",
+      "cung_chu_nha": 4,
+      "ban_tb": 3.5,
+      "goc_ft_tb": 9.38,
+      "co_goc_ft": 8,
+      "goc_h1_tb": 4.33,
+      "co_goc_h1": 6,
+      "the_quy_doi_tb": 4.62,
+      "co_the": 8
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-03-12 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-09-17 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-05-08 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-01-09 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-05-19 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-10-26 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-03-17 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-10-29 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-05-05 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-02-07 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-12-14 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-03-11 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-10-15 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-03-03 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-02-10 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-09-26 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-02-08 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-09-13 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-05-10 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-12-21 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-04-27 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-04-27 Bayer Leverkusen–Werder Bremen: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-11-29 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-11-29 Werder Bremen–Bayer Leverkusen: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-01-28 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-01-28 Werder Bremen–Bayer Leverkusen: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-08-14 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-02-27 Werder Bremen–Bayer Leverkusen: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-02-27 Werder Bremen–Bayer Leverkusen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-02-27 Werder Bremen–Bayer Leverkusen: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-02-27 Werder Bremen–Bayer Leverkusen: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-10-03 Bayer Leverkusen–Werder Bremen: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2010-10-03 Bayer Leverkusen–Werder Bremen: FotMob không có goc_ft"
+    },
+    {
+     "muc": "elo.hang_nha",
+     "ly_do": "ClubElo công khai chưa xuất thứ hạng toàn cầu chính xác cho Werder Bremen (tham chiếu ước tính ~#104)"
+    },
+    {
+     "muc": "elo.hang_khach",
+     "ly_do": "ClubElo công khai chưa xuất thứ hạng toàn cầu chính xác cho Bayer Leverkusen"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "Trang tìm kiếm công khai không trả bảng xác suất thắng-hòa-thua 3 cửa của ClubElo cho trận này"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "FotMob không có tổng pen 12 tháng (24 trận); mùa 2026/27 Sören Storks ghi nhận 0 pen/10 trận (5 BL, 2 2.BL, 2 Pokal) và các trận theo dõi 2025/26 trên WhoScored là 0 pen"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức dự kiến công bố ~00:30 14/12 (giờ VN) – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "doi_hinh.nha.trieu_tap",
+     "ly_do": "Werder Bremen chưa công bố danh sách triệu tập cho vòng 13"
+    },
+    {
+     "muc": "doi_hinh.khach.trieu_tap",
+     "ly_do": "Bayer Leverkusen chưa công bố danh sách triệu tập cho vòng 13"
+    },
+    {
+     "muc": "gia_tham_khao.nha_cai_khac",
+     "ly_do": "Nguồn web công khai chỉ hiển thị khoảng giá 1X2 (~3.60–4.30 / ~4.00–4.32 / ~1.80–1.94) và giá một cửa rời rạc, không có cặp giá hai cửa cùng một nhà cái ngoài Pinnacle; đã có đủ 6 thị trường chính và phụ từ Pinnacle"
+    }
+   ],
+   "may_luc": "2026-12-12T15:19:37+07:00"
+  }
+ ]
+}
