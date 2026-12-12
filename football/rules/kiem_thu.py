@@ -2135,6 +2135,25 @@ def _ca32_bl_gon():
 CASES+=[('32','Mục 32(b) – ô BL lối đá quá 900 ký tự: bỏ phần Cờ trùng kết luận, giữ kết luận (14/12 Real Madrid–Osasuna)',_ca32_bl_gon)]
 
 
+def _ca33_khung_luc_luong_j1():
+    """C33.13 (Nam 12/12, mục 33(g), chỉ J1): thiếu khung lực lượng → chặn; đủ 3 nhóm + 2 nguồn → đạt và nhóm trống
+    thành 'nguồn bổ sung xác nhận không có trường hợp' (không còn Thiếu nguồn); tab khác không áp."""
+    from khuon import anti, nap
+    d=_anti_mau('truoc_mau.json'); pl=not any('C33.13' in x for x in anti.kiem_goi(d))
+    d['giai']='J1'; m=d['tran'][0]
+    chan=sum('C33.13' in x for x in anti.kiem_goi(d))==2
+    kk=dict(nhom=['injury','suspension'],nguon=['Trang CLB 12/12','J.League kỷ luật 07/12'],thu_luc='2026-12-12T14:00:00+07:00')
+    m['luc_luong_kiem']={'nha':kk,'khach':dict(kk,nhom=['injury','suspension','doubt'])}
+    thieu_doubt=any('C33.13' in x and 'luc_luong_kiem.nha.nhom' in x for x in anti.kiem_goi(d))
+    m['luc_luong_kiem']['nha']=dict(kk,nhom=['injury','suspension','doubt'])
+    dat=not any('C33.13' in x for x in anti.kiem_goi(d))
+    m['luc_luong']={'nha':[],'khach':[]}
+    tin=anti._tin_doi(m,'nha',dict(d,thu_luc='2026-12-12T14:00:00+07:00'))
+    ll=nap.luc_luong({'content':{},'_fotmob':{}},1,tin)
+    return pl and chan and thieu_doubt and dat and ll['du_luc_luong'] and 'nghi ngờ: nguồn bổ sung xác nhận không có trường hợp' in ll['txt']
+CASES+=[('33','Mục 33(g) – J1 bắt buộc khung lực lượng đủ 3 nhóm (C33.13); nhóm đã rà không có ai = xác nhận không có (Nam 12/12)',_ca33_khung_luc_luong_j1)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
 

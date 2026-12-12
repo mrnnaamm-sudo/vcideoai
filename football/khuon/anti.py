@@ -166,6 +166,7 @@ def kiem_goi(doc, ten='gói'):
         _kiem_bxh_lich(K, m, nhan, thieu)
         _kiem_doi_hinh(K, m, nhan, thieu, gd)
         _kiem_luc_luong(K, m, nhan, thieu)
+        _kiem_khung_luc_luong(K, m, nhan, ma)
         _kiem_gia(K, m, nhan, thieu, tt, gio, gd)
         _kiem_pinnacle_mo(K, m, nhan, tt)
         if gd == 'truoc':
@@ -341,6 +342,32 @@ def _kiem_luc_luong(K, m, nhan, thieu):
                 K.them('C33.6', nhan, path + '.ly_do', f"{p['ten']}: ghi lý do (chấn thương gì / án gì)")
             if p.get('loai') == 'suspension' and not (isinstance(p.get('ap_dung_giai'), str) and p['ap_dung_giai'].strip()):
                 K.them('C33.6', nhan, path + '.ap_dung_giai', f"{p['ten']}: án treo giò áp ở giải nào (mục 7)")
+
+
+NHOM_LL = ('injury', 'suspension', 'doubt')   # A1 mục 33(g): khung lực lượng = đã kiểm đủ 3 nhóm mục 7
+GIAI_KHUNG_LL = ('J1',)                       # giải FotMob không có danh sách vắng → khung lực lượng bắt buộc
+
+
+def _kiem_khung_luc_luong(K, m, nhan, ma):
+    """C33.13 (Nam 12/12, mục 33(g)): mỗi đội có 'luc_luong_kiem' = {nhom: đủ 3 nhóm, nguon: ≥ 2 trang + ngày tin, thu_luc}.
+    Chỉ áp GIAI_KHUNG_LL (J1), bắt buộc, không miễn bằng 'thieu'."""
+    if ma not in GIAI_KHUNG_LL:   # Nam 12/12: chỉ sửa tab J1, các tab khác giữ nguyên
+        return
+    kk = m.get('luc_luong_kiem')
+    for b in ('nha', 'khach'):
+        x = (kk or {}).get(b) if isinstance(kk, dict) else None
+        path = f'luc_luong_kiem.{b}'
+        if not isinstance(x, dict):
+            K.them('C33.13', nhan, path, "cần khung lực lượng: {'nhom': ['injury','suspension','doubt'], 'nguon': [...], 'thu_luc'} – rà toàn bộ trang lực lượng (mục 33(g))")
+            continue
+        thieu_nhom = [n for n in NHOM_LL if n not in (x.get('nhom') or [])]
+        if thieu_nhom:
+            K.them('C33.13', nhan, path + '.nhom', f'chưa kiểm nhóm {thieu_nhom} – rà tiếp đến khi xác nhận đủ chấn thương, treo giò, nghi ngờ')
+        nguon = [n for n in x.get('nguon') or [] if isinstance(n, str) and n.strip()]
+        if len(nguon) < 2:
+            K.them('C33.13', nhan, path + '.nguon', 'cần ít nhất 2 trang đã rà (tên trang + ngày tin)')
+        if not _tg(x.get('thu_luc')):
+            K.them('C33.13', nhan, path + '.thu_luc', 'thiếu thời điểm rà ISO có múi giờ')
 
 
 def _kiem_mot_gia(K, nhan, path, g):
@@ -569,6 +596,11 @@ def _tin_doi(m, b, d):
     """Một đội → khuôn bản tin KHUON_LUC_LUONG (nap.luc_luong / nap._extra)."""
     src = f"Antigravity {d['giai_doan']} {d['thu_luc']}"
     out = {'sources': [src], 'players': [], 'suspension': []}
+    kk = (m.get('luc_luong_kiem') or {}).get(b) if isinstance(m.get('luc_luong_kiem'), dict) else None
+    if d.get('giai') in GIAI_KHUNG_LL and isinstance(kk, dict) and kk.get('nhom'):
+        # mục 33(g): nhóm đã rà mà không có ai = nguồn bổ sung xác nhận không có trường hợp (nap.luc_luong 'checked_categories')
+        out['checked_categories'] = [n for n in NHOM_LL if n in kk['nhom']]
+        out['checked_utc'] = kk.get('thu_luc') or d['thu_luc']
     for p in (m.get('luc_luong') or {}).get(b) or []:
         # nhóm hiển thị mục 7: chấn thương / treo giò / nghi ngờ (lý do cụ thể nằm ở detail)
         reason = 'doubt' if p['trang_thai'] == 'unknown' else \
@@ -773,6 +805,7 @@ PROMPT_ANTI = (
     "/ sân khách của đội khách, chép từ bxh_may), Elo hạng và xác suất thắng-hòa-thua ClubElo (elo.hang_nha, elo.hang_khach, elo.ce) nếu tìm được, "
     "lich (trận trước, ngày nghỉ, trận kế), trọng tài (quốc tịch, pen, mẫu theo giải, tổ VAR), doi_hinh (XI dự kiến từ ít nhất 2 nguồn, nguồn thứ nhất là xi_fotmob, "
     "khác biệt giữa nguồn), lich.tran_ke là trận kế TÍNH CẢ CÚP (xoay tua), luc_luong (từng cầu thủ: lý do, trạng thái, tập lại, mâu thuẫn nguồn – nhất là khi khác xi_fotmob.vang, án treo giò ở giải nào), "
+    "{khung}"
     "giá nhà cái KHÁC Pinnacle để đối chiếu (mỗi nhà cái một dòng mốc chính), và 'thieu' cho phần thật sự không tìm được. "
     "Không bịa số. "
     "{t20}"
@@ -780,6 +813,7 @@ PROMPT_ANTI = (
     "KHÔNG sửa tệp nào khác ngoài {out}; không git commit/push; không ghi Google Sheet. "
     "Cuối cùng in một dòng: số trận, số mục thiếu, đường dẫn tệp."
 )
+PROMPT_KHUNG_J1 = "luc_luong_kiem – KHUNG LỰC LƯỢNG mỗi đội (A1 33(g)): rà TOÀN BỘ trang có tin lực lượng (trang CLB, J.League tin/kỷ luật, Transfermarkt, báo Nhật Nikkan/Sponichi/Hochi/Yahoo/Soccer King/Football Channel/SportsBull, Forebet, các trang dự đoán khác…), ghi {nhom: ['injury','suspension','doubt'] các nhóm đã xác nhận, nguon: ≥ 2 trang + ngày tin, thu_luc}; nhóm đã rà mà không có ai nghĩa là xác nhận không có trường hợp; J1 BẮT BUỘC đủ 3 nhóm (cổng C33.13), chưa đủ thì rà tiếp, không được bỏ, "
 PROMPT_T20 = ("Mốc gốc lấy từ gói 'truoc' mới nhất cùng thư mục (hoặc giá Nam gửi trong football/khuon/gia/{ngay}/nguoi_dung.json – giá Nam đứng trước); "
               "giá hiện tại của cả mốc gốc và mốc chính đọc từ dòng Pinnacle máy vừa chụp (gia, mốc phụ). "
               "Điền t20.keo_goc, đội hình chính thức 11+11, dự bị, vắng, trọng tài/VAR, tin lực lượng mới (gói t20 phải trong 35 phút trước giờ đá). ")
@@ -801,7 +835,8 @@ def chay_anti(giai, ngay, gd, tran=None, phut=25, agy='agy'):
     rel = str(out.relative_to(ROOT.parent))
     prompt = PROMPT_ANTI.format(mau='t20_mau.json' if gd == 't20' else 'truoc_mau.json', gd=gd, giai=giai, ngay=ngay,
                                 tran=(f", chỉ các trận có đội nhà: {tran}" if tran else ", mọi trận của giải trong ngày"),
-                                out=rel, t20=PROMPT_T20.format(ngay=ngay) if gd == 't20' else '')
+                                out=rel, t20=PROMPT_T20.format(ngay=ngay) if gd == 't20' else '',
+                                khung=PROMPT_KHUNG_J1 if giai in GIAI_KHUNG_LL else '')
     from khuon import anti_may
     khung = anti_may.dung_khung(giai, ngay, tran)          # phần máy: Pinnacle đủ kèo + FotMob (mục 33(f))
     if not khung:
