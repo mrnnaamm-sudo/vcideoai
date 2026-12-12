@@ -2202,9 +2202,10 @@ def _ca34_no_som():
     ok=(g['ap'] and g['mau']==4 and g['thang']==0 and g['go']=='Khach chấp góc live' and g['khac']==['Xỉu góc live'] and 'Xỉu góc 9,5 4/4' in g['txt'] and 'đã vào Nha -0,5 góc' in g['txt']
         and a['t']=='B' and a['notes'][0].startswith('⚡ GIẢ ĐỊNH NỔ SỚM (mục 34)') and 'live:' in a['notes'][0]
         and any(z[0]=='34' and z[1].startswith('áp') for z in a['steps']))
-    khong=[tran(hc_line=-0.75),tran(t='C+'),tran(side=1),tran(chot=False)]
+    khong=[tran(hc_line=-0.75),tran(t='C+'),tran(side=1,line=-2),tran(chot=False)]
     ok=ok and not khong[0]['ns34']['ap'] and not khong[1]['ns34']['ap'] and not khong[2]['ns34']['ap'] and 'ns34' not in khong[3]
-    ok=ok and tran(hc_line=0.5)['ns34']['ap'] and tran(hc_line=-0.5)['ns34']['ap']
+    duoc=tran(side=1,line=-1.5)['ns34']   # khách được +1,5 góc (Nam 13/12) → áp
+    ok=ok and tran(hc_line=0.5)['ns34']['ap'] and tran(hc_line=-0.5)['ns34']['ap'] and duoc['ap'] and 'đã vào Khach +1,5 góc' in duoc['txt'] and duoc['go']=='Nha chấp góc live (mẫu mỏng)'
     def d(b,ay=None,hc='0,0'):
         return dict(mk='chc',chot=True,t=b['t'],steps=b['steps'],ns34=b.get('ns34'),odl=[46370],
                     asy=['x',1.9,'','',b['t'],'',ay if ay is not None else ' • '.join(b['notes'])+' • Đã kiểm quy chuẩn: 34'])
