@@ -2123,5 +2123,18 @@ CASES+=[('8','Mục 8 (Nam 11/12): góc FT co kỳ vọng 50% về mốc + trọ
 
 CASES+=[('6','Mục 6/33 – Nam chưa gửi giá: góc/thẻ/chấp góc lấy giá Anti nhiều nguồn (Pinnacle trước); Nam gửi thì chỉ giá Nam (Nam 11/12)',_ca06_gia_anti)]
 
+def _ca32_bl_gon():
+    from khuon import gon as G
+    from rules.noi_dung import GON_loi
+    cs='Real Madrid: kiểm soát bóng (cầm bóng 61%) | Osasuna: phản công | Kỳ vọng góc theo lối đá: 10,5 FT | Cờ: '+'DỒN ÉP TẠO GÓC; '*60
+    bl='Chấp góc (mục 30): kỳ vọng mô hình 7,1–3,2 • '+cs+' • kèo đang chọn Osasuna +5 góc FT (tier C) → cờ lối đá: cờ phản bác: DỒN ÉP'
+    r=G.bl_gon(bl,cs); ngan='x'*20
+    return (len(bl)>900 and len(r)<=900 and r.endswith('cờ lối đá: cờ phản bác: DỒN ÉP') and 'Kỳ vọng góc theo lối đá: 10,5 FT' in r
+            and not any('C32.2' in e for e in GON_loi(dict(mk='chc',asy=['']*7,bk='',bl=r)))
+            and G.bl_gon('ngắn • '+ngan,ngan)=='ngắn • '+ngan)
+CASES+=[('32','Mục 32(b) – ô BL lối đá quá 900 ký tự: bỏ phần Cờ trùng kết luận, giữ kết luận (14/12 Real Madrid–Osasuna)',_ca32_bl_gon)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
+
