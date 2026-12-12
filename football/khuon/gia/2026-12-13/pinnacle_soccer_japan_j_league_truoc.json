@@ -1,0 +1,310 @@
+[
+ {
+  "home_team": "Avispa Fukuoka",
+  "away_team": "FC Tokyo",
+  "commence_time": "2026-12-13T06:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Avispa Fukuoka",
+        "price": 2.11,
+        "point": 1.0
+       },
+       {
+        "name": "FC Tokyo",
+        "price": 1.8,
+        "point": -1.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.99,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.877,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Fagiano Okayama FC",
+  "away_team": "Kashiwa Reysol",
+  "commence_time": "2026-12-13T05:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Fagiano Okayama FC",
+        "price": 2.01,
+        "point": 0.5
+       },
+       {
+        "name": "Kashiwa Reysol",
+        "price": 1.885,
+        "point": -0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.87,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 2.01,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Kyoto Sanga FC",
+  "away_team": "JEF United Chiba",
+  "commence_time": "2026-12-13T05:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Kyoto Sanga FC",
+        "price": 1.917,
+        "point": -0.25
+       },
+       {
+        "name": "JEF United Chiba",
+        "price": 1.971,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.901,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.962,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Nagoya Grampus",
+  "away_team": "Mito Hollyhock",
+  "commence_time": "2026-12-13T06:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Nagoya Grampus",
+        "price": 1.952,
+        "point": -0.75
+       },
+       {
+        "name": "Mito Hollyhock",
+        "price": 1.935,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.893,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.98,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Sanfrecce Hiroshima",
+  "away_team": "Kashima Antlers",
+  "commence_time": "2026-12-13T05:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Sanfrecce Hiroshima",
+        "price": 1.855,
+        "point": -0.25
+       },
+       {
+        "name": "Kashima Antlers",
+        "price": 2.04,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.926,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.943,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Urawa Red Diamonds",
+  "away_team": "Kawasaki Frontale",
+  "commence_time": "2026-12-13T06:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Urawa Red Diamonds",
+        "price": 1.8,
+        "point": 0.0
+       },
+       {
+        "name": "Kawasaki Frontale",
+        "price": 2.11,
+        "point": -0.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.877,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 2.0,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Yokohama F.Marinos",
+  "away_team": "V-Varen Nagasaki",
+  "commence_time": "2026-12-13T04:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Yokohama F.Marinos",
+        "price": 1.971,
+        "point": -0.75
+       },
+       {
+        "name": "V-Varen Nagasaki",
+        "price": 1.917,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.952,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.909,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
