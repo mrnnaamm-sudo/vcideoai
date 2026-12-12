@@ -106,7 +106,7 @@ def main():
         p=next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         f=lambda b:f"{b.get('mk')} {b.get('line')}/{b.get('side')} @{b.get('odds')} {b.get('t')} {b.get('pri') or ''} {b.get('top') or ''}".strip()
         print(('ĐỔI ' if f(p)!=f(o) else '    ')+f"{o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {f(p)} → {f(o)}")
-    # mục 34: giả định nổ bàn sớm – tin báo Nam phải nêu giả định + kèo xoay
+    # mục 34: giả định nổ bàn sớm – tin báo Nam phải nêu giả định + kèo gỡ live
     for o in EN:
         g=o.get('ns34') or {}
         if g.get('ap'):
