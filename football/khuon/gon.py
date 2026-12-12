@@ -122,6 +122,8 @@ def rut_gon_ay(text, cap=None):
         if len(text) <= cap:
             break
         text = text.replace(a, b)
+    if len(text) > cap:   # mục 34(e): bỏ lựa chọn xoay phụ '(hoặc …)', giữ kèo xoay chính và cách đi live
+        text = re.sub(r"( • xoay: [^•]*?) \(hoặc [^)]*\)", r"\1", text)
     return text
 
 

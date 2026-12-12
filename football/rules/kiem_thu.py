@@ -2187,6 +2187,40 @@ def _ca33_khung_luc_luong_j1():
 CASES+=[('33','Mục 33(g) – J1 bắt buộc khung lực lượng đủ 3 nhóm (C33.13); nhóm đã rà không có ai = xác nhận không có (Nam 12/12)',_ca33_khung_luc_luong_j1)]
 
 
+def _ca34_no_som():
+    """Mục 34 (Nam 13/12): chỉ lượt chốt; chấp góc tier A/B, cửa chọn đi chấp góc, |chấp bàn| ≤ 0,5 → ghi giả định + kèo xoay,
+    không đổi tier/Ưu tiên; chênh ≥ ¾, được chấp góc, tier C+ hoặc phân tích trước → không áp. Cổng C34 bắt thiếu/sai."""
+    from rules.noi_dung import loi_34
+    def tran(hc_line=0.0,chot=True,t='B',side=0,line=-0.5):
+        H=[_q(3,0,True,cf=5,ca=5,cor=9) for _ in range(4)]+[_q(1,1,True,cf=8,ca=3,cor=11) for _ in range(6)]
+        c=bet('chc',line=line,side=side,H=H,A=[_q(1,1,False) for _ in range(10)],chot=chot)
+        c.update(t=t,steps=[('8','tier '+t,None)],notes=[])
+        h=bet('hc',line=hc_line); h.update(t='C',steps=[],notes=[])
+        k=bet('cor',line=9.5,side=1,o2=1.9); k.update(t='C',steps=[],notes=[])
+        engine.gia_dinh_no_som([h,c,k]); return c
+    a=tran(); g=a['ns34']
+    ok=(g['ap'] and g['mau']==4 and g['thang']==0 and g['xoay'].startswith('Khach +0,5 góc') and 'Xỉu góc 9,5' in ' '.join(g['khac'])
+        and a['t']=='B' and a['notes'][0].startswith('⚡ GIẢ ĐỊNH NỔ SỚM (mục 34)') and 'live:' in a['notes'][0]
+        and any(z[0]=='34' and z[1].startswith('áp') for z in a['steps']))
+    khong=[tran(hc_line=-0.75),tran(t='C+'),tran(side=1),tran(chot=False)]
+    ok=ok and not khong[0]['ns34']['ap'] and not khong[1]['ns34']['ap'] and not khong[2]['ns34']['ap'] and 'ns34' not in khong[3]
+    ok=ok and tran(hc_line=0.5)['ns34']['ap'] and tran(hc_line=-0.5)['ns34']['ap']
+    def d(b,ay=None,hc='0,0'):
+        return dict(mk='chc',chot=True,t=b['t'],steps=b['steps'],ns34=b.get('ns34'),odl=[46370],
+                    asy=['x',1.9,'','',b['t'],'',ay if ay is not None else ' • '.join(b['notes'])+' • Đã kiểm quy chuẩn: 34'])
+    anc=lambda m:dict(odl=[46370,'','','',m])
+    cong=(not loi_34(d(a),anc('0,0')) and any('C34.2' in e for e in loi_34(d(a),anc('-1,0')))
+          and any('C34.3' in e for e in loi_34(d(a,ay='Ưu tiên 1'),anc('0,0')))
+          and any('C34.1' in e for e in loi_34(dict(mk='chc',chot=True,t='B',steps=[],odl=[46370],asy=['x',1.9,'','','B','','']),None))
+          and not loi_34(dict(mk='chc',chot=True,t='B',steps=[],odl=[46369],asy=['x',1.9,'','','B','','']),None))
+    sai=d(a); sai['ns34']=dict(a['ns34'],ap=False)
+    from khuon import gon as GON
+    dai=GON.rut_gon_ay('x'*850+' • '+a['notes'][0])
+    gon=len(dai)<=1100 and '(hoặc' not in dai and all(k in dai for k in ('⚡ GIẢ ĐỊNH NỔ SỚM (mục 34)','xoay: Khach +0,5 góc','live:'))
+    return ok and cong and gon and any('C34.2' in e for e in loi_34(sai,anc('0,0')))
+CASES+=[('34','Mục 34 – lượt chốt: chấp góc A/B đội đi chấp góc, chấp bàn ≤ ½ → giả định nổ sớm + kèo xoay, không đổi tier; cổng C34 (Levante/Newcastle 12/12)',_ca34_no_som)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
 

@@ -76,6 +76,10 @@ def main():
                 cong_chan.bao_loi([f'chay.py {ma}: {r.stderr or r.stdout}'],a.bien_ban)
             NEW[(ma,tag)]={f:cong_chan.doc(Path(scratch)/f'{f}_{tag}.json') for f in F}
     EN=[o for N in NEW.values() for o in N['engine']]
+    thieu34=[f"{o['tab']}{o['row']} {o['lab']}: C34.1 lượt chốt thiếu bước giả định nổ bàn sớm (mục 34)"
+             for o in EN if o['mk']=='chc' and not any(z[0]=='34' for z in o.get('steps') or ())]
+    if thieu34:
+        cong_chan.bao_loi(thieu34,a.bien_ban)
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
     rows={(o['tab'],o['row']) for o in EN}
     def replaced(o):
@@ -102,6 +106,11 @@ def main():
         p=next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         f=lambda b:f"{b.get('mk')} {b.get('line')}/{b.get('side')} @{b.get('odds')} {b.get('t')} {b.get('pri') or ''} {b.get('top') or ''}".strip()
         print(('ĐỔI ' if f(p)!=f(o) else '    ')+f"{o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {f(p)} → {f(o)}")
+    # mục 34: giả định nổ bàn sớm – tin báo Nam phải nêu giả định + kèo xoay
+    for o in EN:
+        g=o.get('ns34') or {}
+        if g.get('ap'):
+            print(f"GIẢ ĐỊNH 34 {o['tab']}{o['row']} {o['lab'][:38]}: {g['txt']}")
 
 
 if __name__=='__main__':
