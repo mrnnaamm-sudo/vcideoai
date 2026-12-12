@@ -641,6 +641,13 @@ def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True):
     if loi:
         raise LoiGoi('CỔNG C33 – gói Antigravity chưa đạt khuôn:\n - ' + '\n - '.join(loi))
     best = _moi_nhat(docs)
+    cu = {}   # mục 33(d) "t20 trước truoc": giá của các gói cũ hơn cùng trận, mới nhất trước – gói mới thiếu kèo thì lùi về
+    for path, d in docs:
+        for m in d['tran']:
+            k = (d['giai'], doi_key(m['nha']), doi_key(m['khach']))
+            if k in best and best[k][1] != path:
+                cu.setdefault(k, []).append(((_tg(d['thu_luc']), d['giai_doan'] == 't20'), path.name, d['thu_luc'],
+                                             m.get('gia') or []))
     gd = Path(thu_muc_gia or ROOT / 'khuon' / 'gia' / ngay)
     tin = {}
     tham_chieu = {}
@@ -653,6 +660,9 @@ def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True):
             tin.setdefault(ma, {}).setdefault(ngay, {})[m[b]] = _tin_doi(m, b, d)
         tham_chieu.setdefault(ma, {})[lab] = dict(goi=path.name, giai_doan=d['giai_doan'], thu_luc=d['thu_luc'],
                                                  gia=m['gia'], gia_tham_khao=m.get('gia_tham_khao') or [],
+                                                 gia_goi_truoc=[dict(goi=n, thu_luc=t, gia=g) for _, n, t, g in
+                                                                sorted(cu.get((ma, doi_key(m['nha']), doi_key(m['khach'])), []),
+                                                                       key=lambda x: x[0], reverse=True)],
                                                  t20=m.get('t20'), trong_tai=m.get('trong_tai'),
                                                  doi_hinh=m.get('doi_hinh'), thieu=m.get('thieu') or [])
         ev = _odds_event(d, m)
@@ -671,17 +681,27 @@ def gia_chinh(tc, ma, hn, an, market):
     """Mục 6/33 (Nam 11/12): giá phân tích từ gói Anti – mốc chính đủ hai cửa cùng nhà cái, Pinnacle trước.
     tc = nội dung gia/<ngày>/anti_tham_chieu.json. Trả ((mốc, giá cửa 1, giá cửa 2), thời điểm, nhà cái) hoặc None."""
     ky = 'H1' if market == 'h1' else 'FT'
-    for k, v in (tc or {}).get(ma, {}).items():
-        h, _, w = k.partition(' – ')
-        if (doi_key(h), doi_key(w)) != (doi_key(hn), doi_key(an)):
-            continue
-        rows = [g for g in v.get('gia') or [] if isinstance(g, dict) and g.get('tt') == market
+
+    def chon(gia):
+        rows = [g for g in gia or [] if isinstance(g, dict) and g.get('tt') == market
                 and g.get('loai_moc') == 'chinh' and g.get('ky', ky) == ky]
         rows.sort(key=lambda g: not str(g.get('nha_cai', '')).lower().startswith('pinnacle'))
         for g in rows:
             line, o1, o2 = g.get('moc'), g.get('gia1'), g.get('gia2')
             if all(_so(x) for x in (line, o1, o2)) and min(o1, o2) > 1:
                 return (float(line), float(o1), float(o2)), g.get('thoi_diem'), g.get('nha_cai')
+        return None
+    for k, v in (tc or {}).get(ma, {}).items():
+        h, _, w = k.partition(' – ')
+        if (doi_key(h), doi_key(w)) != (doi_key(hn), doi_key(an)):
+            continue
+        q = chon(v.get('gia'))
+        if q:
+            return q
+        for cu in v.get('gia_goi_truoc') or []:   # 33(d) t20 trước truoc: gói mới thiếu kèo → giá gói trước gần nhất
+            q = chon(cu.get('gia'))
+            if q:
+                return q[0], q[1], f"{q[2]} (gói {cu.get('thu_luc')}, gói mới không có kèo này)"
     return None
 
 
