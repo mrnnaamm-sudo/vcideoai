@@ -1,0 +1,178 @@
+[
+ {
+  "home_team": "Atlético Madrid",
+  "away_team": "Valencia",
+  "commence_time": "2026-12-13T13:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Atlético Madrid",
+        "price": 2.0,
+        "point": -1.5
+       },
+       {
+        "name": "Valencia",
+        "price": 1.909,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.877,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.02,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Deportivo A Coruña",
+  "away_team": "Athletic Club",
+  "commence_time": "2026-12-13T15:15:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Deportivo A Coruña",
+        "price": 2.0,
+        "point": 0.25
+       },
+       {
+        "name": "Athletic Club",
+        "price": 1.909,
+        "point": -0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.98,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.909,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Málaga",
+  "away_team": "Barcelona",
+  "commence_time": "2026-12-12T17:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Málaga",
+        "price": 1.935,
+        "point": 2.25
+       },
+       {
+        "name": "Barcelona",
+        "price": 1.952,
+        "point": -2.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.862,
+        "point": 4.0
+       },
+       {
+        "name": "Under",
+        "price": 2.02,
+        "point": 4.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Real Betis",
+  "away_team": "Racing Santander",
+  "commence_time": "2026-12-12T20:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T07:49:35Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Real Betis",
+        "price": 2.0,
+        "point": -1.25
+       },
+       {
+        "name": "Racing Santander",
+        "price": 1.901,
+        "point": 1.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.943,
+        "point": 3.75
+       },
+       {
+        "name": "Under",
+        "price": 1.943,
+        "point": 3.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

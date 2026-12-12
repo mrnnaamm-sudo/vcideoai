@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Crystal Palace",
+  "away_team": "Manchester United",
+  "commence_time": "2026-12-13T19:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:19:37Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Crystal Palace",
+        "price": 1.971,
+        "point": 0.25
+       },
+       {
+        "name": "Manchester United",
+        "price": 1.935,
+        "point": -0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.847,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 2.05,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

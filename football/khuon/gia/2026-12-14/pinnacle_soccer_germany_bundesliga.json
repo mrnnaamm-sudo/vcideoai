@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Werder Bremen",
+  "away_team": "Bayer Leverkusen",
+  "commence_time": "2026-12-13T18:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-12T08:19:37Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Werder Bremen",
+        "price": 2.03,
+        "point": 0.5
+       },
+       {
+        "name": "Bayer Leverkusen",
+        "price": 1.885,
+        "point": -0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.98,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 1.909,
+        "point": 3.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1301 @@
+{
+ "LL": {
+  "Espanyol – Celta Vigo": {
+   "goi": "LL_truoc_1528.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-12T15:28:44+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Espanyol -0,5 góc",
+     "gia1": 1.926,
+     "cua2": "Celta Vigo +0,5 góc",
+     "gia2": 1.87
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Espanyol -1,5 góc",
+     "gia1": 2.37,
+     "cua2": "Celta Vigo +1,5 góc",
+     "gia2": 1.538
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Espanyol -1 góc",
+     "gia1": 2.15,
+     "cua2": "Celta Vigo +1 góc",
+     "gia2": 1.667
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 0.0,
+     "cua1": "Espanyol 0 góc",
+     "gia1": 1.714,
+     "cua2": "Celta Vigo 0 góc",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 0.5,
+     "cua1": "Espanyol +0,5 góc",
+     "gia1": 1.568,
+     "cua2": "Celta Vigo -0,5 góc",
+     "gia2": 2.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.935,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 1.901
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 8.0,
+     "cua1": "Tài 8 góc",
+     "gia1": 1.505,
+     "cua2": "Xỉu 8 góc",
+     "gia2": 2.5
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.714,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 2.16,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.69
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.51,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.503
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.8,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 1.962
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "h1",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 góc H1",
+     "gia1": 1.568,
+     "cua2": "Xỉu 3,5 góc H1",
+     "gia2": 2.27
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 2.1,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.676
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Espanyol 0",
+     "gia1": 1.84,
+     "cua2": "Celta Vigo 0",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Espanyol -1",
+     "gia1": 4.6,
+     "cua2": "Celta Vigo +1",
+     "gia2": 1.223
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Espanyol -0,75",
+     "gia1": 3.23,
+     "cua2": "Celta Vigo +0,75",
+     "gia2": 1.376
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Espanyol -0,5",
+     "gia1": 2.62,
+     "cua2": "Celta Vigo +0,5",
+     "gia2": 1.538
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Espanyol -0,25",
+     "gia1": 2.23,
+     "cua2": "Celta Vigo +0,25",
+     "gia2": 1.719
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Espanyol +0,25",
+     "gia1": 1.581,
+     "cua2": "Celta Vigo -0,25",
+     "gia2": 2.52
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Espanyol +0,5",
+     "gia1": 1.442,
+     "cua2": "Celta Vigo -0,5",
+     "gia2": 2.96
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Espanyol +0,75",
+     "gia1": 1.303,
+     "cua2": "Celta Vigo -0,75",
+     "gia2": 3.73
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Espanyol +1",
+     "gia1": 1.172,
+     "cua2": "Celta Vigo -1",
+     "gia2": 5.55
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.926,
+     "cua2": "Xỉu 2,25",
+     "gia2": 1.962
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 1.25,
+     "cua1": "Tài 1,25",
+     "gia1": 1.244,
+     "cua2": "Xỉu 1,25",
+     "gia2": 4.22
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.375,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.19
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.474,
+     "cua2": "Xỉu 1,75",
+     "gia2": 2.8
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.629,
+     "cua2": "Xỉu 2",
+     "gia2": 2.39
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.21,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.719
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.57,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.546
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 3.21,
+     "cua2": "Xỉu 3",
+     "gia2": 1.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 3.59,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.311
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "Pinnacle",
+     "gia": {
+      "Espanyol": 2.64,
+      "Hòa": 3.18,
+      "Celta Vigo": 2.97
+     },
+     "thoi_diem": "2026-12-12T15:28:15+07:00"
+    },
+    {
+     "thi_truong": "Chấp góc H1",
+     "nha_cai": "Pinnacle",
+     "moc": 0.0,
+     "cua1": "Espanyol 0 góc H1",
+     "gia1": 1.758,
+     "cua2": "Celta Vigo 0 góc H1",
+     "gia2": 2.01,
+     "thoi_diem": "2026-12-12T15:28:15+07:00"
+    },
+    {
+     "thi_truong": "1X2 (giá tốt nhất các nhà cái)",
+     "nha_cai": "Wincomparator",
+     "gia": {
+      "Espanyol": 2.74,
+      "Hòa": 3.39,
+      "Celta Vigo": 2.88
+     },
+     "thoi_diem": "2026-12-12T15:32:00+07:00"
+    },
+    {
+     "thi_truong": "1X2 (một phần đối chiếu)",
+     "nha_cai": "bet365",
+     "gia": {
+      "Espanyol": null,
+      "Hòa": 3.2,
+      "Celta Vigo": 2.88
+     },
+     "ghi_chu": "Theo Statz.ai/Squawka: bet365 có Hòa 3.20, Celta Vigo 2.88, Espanyol DNB 1.80 (4/5), Over 2.5 bàn 2.10",
+     "thoi_diem": "2026-12-12T15:32:00+07:00"
+    },
+    {
+     "thi_truong": "Tài/Xỉu 2,5 bàn",
+     "nha_cai": "Action Network / bet365",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.1,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.714,
+     "ghi_chu": "Quy đổi từ Mỹ (+110 / -140) theo Action Network & Statz.ai",
+     "thoi_diem": "2026-12-12T15:32:00+07:00"
+    }
+   ],
+   "t20": null,
+   "trong_tai": {
+    "ly_do_chua_cong_bo": "Ủy ban Trọng tài RFEF (CTA) chưa công bố phân công trọng tài chính và tổ VAR vòng 16 LaLiga cho trận Espanyol – Celta Vigo (đá rạng sáng 15/12 giờ VN); cập nhật ở lượt T−20.",
+    "du_kien_cong_bo": "Trước trận 24–48 giờ trên cổng RFEF/CTA"
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-15T01:45:00+07:00",
+    "nha": {
+     "so_do": "3-5-2",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (lastStarting11)",
+       "so_do": "3-5-2",
+       "xi": [
+        "Ángel Fortuño",
+        "Omar El Hilali",
+        "Clemens Riedel",
+        "Vanja Drkušić",
+        "Alejandro Santiago",
+        "Javi Hernández",
+        "Gabriel Moscardo",
+        "Edu Expósito",
+        "Tyrhys Dolan",
+        "Pere Milla",
+        "Roberto Fernández"
+       ],
+       "khac_biet": "Là đội hình xuất phát trận trước (lastStarting11) nên vẫn gồm Omar El Hilali (treo giò vòng 16 vì thẻ đỏ trực tiếp) và Gabriel Moscardo (chấn thương dài hạn); FútbolFantasy thay bằng Cabrera, Hartman, Pol Lozano còn Sports Mole/The Stats Zone dùng Cabrera, Pol Lozano và Javi Puado"
+      },
+      {
+       "nguon": "FútbolFantasy 12/12",
+       "so_do": "3-5-2",
+       "xi": [
+        "Ángel Fortuño",
+        "Leandro Cabrera",
+        "Clemens Riedel",
+        "Quilindschy Hartman",
+        "Alejandro Santiago",
+        "Pol Lozano",
+        "Edu Expósito",
+        "Javi Hernández",
+        "Tyrhys Dolan",
+        "Pere Milla",
+        "Roberto Fernández"
+       ],
+       "khac_biet": "Leandro Cabrera, Quilindschy Hartman và Pol Lozano thay Omar El Hilali (treo giò), Gabriel Moscardo (chấn thương) và Vanja Drkušić so với FotMob; giữ Pere Milla đá cặp Roberto Fernández (khác Sports Mole/The Stats Zone xếp Javi Puado và Vanja Drkušić)"
+      },
+      {
+       "nguon": "Sports Mole / The Stats Zone 12/12",
+       "so_do": "3-4-1-2",
+       "xi": [
+        "Ángel Fortuño",
+        "Clemens Riedel",
+        "Leandro Cabrera",
+        "Vanja Drkušić",
+        "Alejandro Santiago",
+        "Pol Lozano",
+        "Edu Expósito",
+        "Tyrhys Dolan",
+        "Javi Hernández",
+        "Roberto Fernández",
+        "Javi Puado"
+       ],
+       "khac_biet": "Xếp Vanja Drkušić thay Quilindschy Hartman ở hàng thủ và dùng Javi Puado thay Pere Milla trên hàng công so với FútbolFantasy"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (lastStarting11)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Ionuț Radu",
+        "Javi Rodríguez",
+        "Yoel Lago",
+        "Marcos Alonso",
+        "Sergio Carreira",
+        "Ilaix Moriba",
+        "Hugo Burcio",
+        "Javi Galán",
+        "Pablo Durán",
+        "Williot Swedberg",
+        "Borja Iglesias"
+       ],
+       "khac_biet": "Khác FútbolFantasy và Sports Mole/The Stats Zone ở 4 vị trí xoay tua sau trận Europa League gặp Marseille: Javi Rueda, Aleix Febas, Hugo Álvarez và Ferran Jutglà thay Sergio Carreira/Javi Galán, Hugo Burcio, Williot Swedberg và Borja Iglesias"
+      },
+      {
+       "nguon": "FútbolFantasy 12/12",
+       "so_do": "3-4-3",
+       "xi": [
+        "Ionuț Radu",
+        "Javi Rodríguez",
+        "Yoel Lago",
+        "Marcos Alonso",
+        "Javi Rueda",
+        "Ilaix Moriba",
+        "Aleix Febas",
+        "Javi Galán",
+        "Pablo Durán",
+        "Ferran Jutglà",
+        "Hugo Álvarez"
+       ],
+       "khac_biet": "Đưa Javi Rueda, Aleix Febas, Hugo Álvarez và Ferran Jutglà vào đội hình chính so với FotMob lastStarting11; giữ Javi Galán cánh trái (khác Sports Mole/The Stats Zone chọn Sergio Carreira)"
+      },
+      {
+       "nguon": "Sports Mole / The Stats Zone 12/12",
+       "so_do": "3-4-3",
+       "xi": [
+        "Ionuț Radu",
+        "Javi Rodríguez",
+        "Yoel Lago",
+        "Marcos Alonso",
+        "Javi Rueda",
+        "Ilaix Moriba",
+        "Aleix Febas",
+        "Sergio Carreira",
+        "Pablo Durán",
+        "Ferran Jutglà",
+        "Hugo Álvarez"
+       ],
+       "khac_biet": "Xếp Sergio Carreira đá cánh trái thay Javi Galán so với FútbolFantasy"
+      }
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-03-19 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-01-04 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-08-13 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-04-10 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-12-18 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-07-20 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-09-27 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-04-25 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-08-18 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-02-12 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-09-19 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-03-02 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-09-26 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-04-20 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-12-13 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-05-23 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-01-18 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-01-19 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-08-20 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-06-02 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-01-13 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-01-13 Espanyol–Celta Vigo: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-12-21 Espanyol–Celta Vigo: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-12-21 Espanyol–Celta Vigo: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-12-14 Celta Vigo–Espanyol: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-12-14 Celta Vigo–Espanyol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-12-14 Celta Vigo–Espanyol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-12-14 Celta Vigo–Espanyol: FotMob không có vang"
+    },
+    {
+     "muc": "trong_tai.ten",
+     "ly_do": "Ủy ban Trọng tài RFEF (CTA) chưa công bố phân công trọng tài chính và tổ VAR vòng 16 LaLiga cho trận Espanyol – Celta Vigo"
+    },
+    {
+     "muc": "gia.card",
+     "ly_do": "Pinnacle chưa mở kèo thẻ (pinnacle_mo không có card); các nguồn đối chiếu bet365/OddsPortal/Oddschecker/Wincomparator/Statz.ai/Action Network chưa niêm yết đủ 2 cửa tỷ lệ thẻ do chưa công bố trọng tài"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "Trang ClubElo không hiển thị sẵn xác suất thắng-hòa-thua trận đấu trên dữ liệu tìm kiếm công khai (chỉ có điểm Elo 1698 vs 1733 và hạng châu Âu 127 vs 74)"
+    },
+    {
+     "muc": "doi_hinh.nha.trieu_tap",
+     "ly_do": "Espanyol chưa công bố danh sách triệu tập (convocatoria) – thường công bố sát giờ thi đấu"
+    },
+    {
+     "muc": "doi_hinh.khach.trieu_tap",
+     "ly_do": "Celta Vigo chưa công bố danh sách triệu tập (convocatoria) – thường công bố sát giờ thi đấu"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức công bố khoảng 01:45 15/12 (+07:00) – cập nhật ở lượt T−20"
+    }
+   ]
+  }
+ },
+ "PL": {
+  "Hull City – Tottenham Hotspur": {
+   "goi": "PL_truoc_1528.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-12T15:28:26+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.87,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 1.943
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "card",
+     "moc": 3.0,
+     "cua1": "Tài 3 thẻ",
+     "gia1": 1.31,
+     "cua2": "Xỉu 3 thẻ",
+     "gia2": 3.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.581,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.27,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.621
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 2.97,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 2.0,
+     "cua1": "Hull City +2 góc",
+     "gia1": 1.833,
+     "cua2": "Tottenham Hotspur -2 góc",
+     "gia2": 1.962
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 1.0,
+     "cua1": "Hull City +1 góc",
+     "gia1": 2.25,
+     "cua2": "Tottenham Hotspur -1 góc",
+     "gia2": 1.595
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 1.5,
+     "cua1": "Hull City +1,5 góc",
+     "gia1": 2.01,
+     "cua2": "Tottenham Hotspur -1,5 góc",
+     "gia2": 1.775
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 2.5,
+     "cua1": "Hull City +2,5 góc",
+     "gia1": 1.676,
+     "cua2": "Tottenham Hotspur -2,5 góc",
+     "gia2": 2.14
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "chc",
+     "moc": 3.0,
+     "cua1": "Hull City +3 góc",
+     "gia1": 1.518,
+     "cua2": "Tottenham Hotspur -3 góc",
+     "gia2": 2.41
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 1.893,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.943
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.495,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.53
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.69,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.15
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.1,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.725
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "cor",
+     "moc": 11.0,
+     "cua1": "Tài 11 góc",
+     "gia1": 2.43,
+     "cua2": "Xỉu 11 góc",
+     "gia2": 1.535
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.862,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.909
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.565,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.29
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.18,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.625
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Hull City +0,75",
+     "gia1": 1.826,
+     "cua2": "Tottenham Hotspur -0,75",
+     "gia2": 2.09
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Hull City -0,25",
+     "gia1": 3.93,
+     "cua2": "Tottenham Hotspur +0,25",
+     "gia2": 1.28
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Hull City 0",
+     "gia1": 3.37,
+     "cua2": "Tottenham Hotspur 0",
+     "gia2": 1.352
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Hull City +0,25",
+     "gia1": 2.49,
+     "cua2": "Tottenham Hotspur -0,25",
+     "gia2": 1.588
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Hull City +0,5",
+     "gia1": 2.07,
+     "cua2": "Tottenham Hotspur -0,5",
+     "gia2": 1.82
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Hull City +1",
+     "gia1": 1.565,
+     "cua2": "Tottenham Hotspur -1",
+     "gia2": 2.55
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 1.25,
+     "cua1": "Hull City +1,25",
+     "gia1": 1.442,
+     "cua2": "Tottenham Hotspur -1,25",
+     "gia2": 2.96
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 1.5,
+     "cua1": "Hull City +1,5",
+     "gia1": 1.357,
+     "cua2": "Tottenham Hotspur -1,5",
+     "gia2": 3.34
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "hc",
+     "moc": 1.75,
+     "cua1": "Hull City +1,75",
+     "gia1": 1.249,
+     "cua2": "Tottenham Hotspur -1,75",
+     "gia2": 4.26
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.962,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.926
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.3,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.365,
+     "cua2": "Xỉu 1,75",
+     "gia2": 3.24
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.467,
+     "cua2": "Xỉu 2",
+     "gia2": 2.82
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.709,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.22
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.21,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.709
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.68,
+     "cua2": "Xỉu 3",
+     "gia2": 1.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 3.01,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.412
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-12T15:28:15+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 3.34,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.347
+    }
+   ],
+   "gia_tham_khao": [],
+   "t20": null,
+   "trong_tai": {
+    "ten": "Tony Harrington",
+    "quoc_tich": "Anh",
+    "mau_12_thang": {
+     "tran": 28,
+     "vang_tb": 3.93,
+     "tb_giai": 3.87,
+     "do": 4,
+     "pen": null,
+     "loi_tb": 21.39
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Premier League 2026/27",
+      "tran": 6,
+      "vang_tb": 3.83,
+      "do": 1,
+      "pen": 3,
+      "loi_tb": 23.33
+     },
+     {
+      "pham_vi": "Premier League 2025/26",
+      "tran": 11,
+      "vang_tb": 3.18,
+      "do": 1,
+      "pen": 2,
+      "loi_tb": 20.91
+     }
+    ],
+    "to_var": "Trợ lý Nick Hopton, Steve Meredith; TT4 Craig Pawson; VAR James Bell; AVAR Adrian Holmes",
+    "ghi_chu": "TB lỗi Premier League 2026/27 khoảng 22,5–23,1 lỗi/trận (WhoScored/FootyPulse)"
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-15T01:45:00+07:00",
+    "nha": {
+     "so_do": "5-4-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (enetpulse)",
+       "so_do": "5-4-1",
+       "xi": [
+        "Konstantinos Tzolakis",
+        "Semi Ajayi",
+        "John Egan",
+        "Nobel Mendy",
+        "Brooke Norton-Cuffy",
+        "Ryan Giles",
+        "Matt Crooks",
+        "Lucas Gourna-Douath",
+        "Regan Slater",
+        "Sorba Thomas",
+        "Mohamed-Ali Cho"
+       ],
+       "khac_biet": "Khác RotoWire/Sports Mole: xếp Lucas Gourna-Douath và Mohamed-Ali Cho thay Mohamed Belloumi và Oliver McBurnie (vừa hết án treo giò 1 trận)"
+      },
+      {
+       "nguon": "RotoWire / Sports Mole (trước trận)",
+       "so_do": "5-4-1",
+       "xi": [
+        "Konstantinos Tzolakis",
+        "Brooke Norton-Cuffy",
+        "Semi Ajayi",
+        "John Egan",
+        "Nobel Mendy",
+        "Ryan Giles",
+        "Mohamed Belloumi",
+        "Matt Crooks",
+        "Regan Slater",
+        "Sorba Thomas",
+        "Oliver McBurnie"
+       ],
+       "khac_biet": "Đưa Oliver McBurnie (mãn hạn treo giò) đá cắm và Mohamed Belloumi đá cánh thay cho Mohamed-Ali Cho và Lucas Gourna-Douath so với FotMob"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (enetpulse)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Antonín Kinský",
+        "Pedro Porro",
+        "Jan Paul van Hecke",
+        "Micky van de Ven",
+        "Andrew Robertson",
+        "Sandro Tonali",
+        "Rodrigo Bentancur",
+        "Mohammed Kudus",
+        "James Maddison",
+        "Lucá Williams-Barnett",
+        "Dominic Solanke"
+       ],
+       "khac_biet": "Trùng 11 cái tên với RotoWire/Ladbrokes (giữ nguyên XI trận hòa Arsenal 1-1 ngày 06/12); một số nhận định báo chí cân nhắc Destiny Udogie thay Andrew Robertson ở cánh trái hoặc xoay tua Lucas Bergvall/Dejan Kulusevski"
+      },
+      {
+       "nguon": "RotoWire / Ladbrokes (trước trận)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Antonín Kinský",
+        "Pedro Porro",
+        "Jan Paul van Hecke",
+        "Micky van de Ven",
+        "Andrew Robertson",
+        "Sandro Tonali",
+        "Rodrigo Bentancur",
+        "Mohammed Kudus",
+        "James Maddison",
+        "Luca Williams-Barnett",
+        "Dominic Solanke"
+       ],
+       "khac_biet": "Giống hệt XI dự kiến của FotMob; các vị trí cạnh tranh từ băng ghế dự bị gồm Destiny Udogie, Lucas Bergvall, Dejan Kulusevski và Mathys Tel"
+      }
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Chưa có tổng số phạt đền đủ cả 28 trận 12 tháng trên nguồn công khai (PL 2026/27: 3 pen/6 trận; PL 2025/26: 2 pen/11 trận; Championship 2025/26: 0 pen/2 trận)"
+    },
+    {
+     "muc": "gia_doi_chieu_nha_cai_khac",
+     "ly_do": "Đã có đủ 6 kèo chính + 13 kèo phụ từ Pinnacle (phần máy Arcadia); tìm web trên bet365, Oddschecker, Oddsportal, Squawka, Goal chỉ có khoảng giá tham khảo (1X2 ~4,50–4,88 / ~3,60–3,75 / ~1,73–1,83; O/U 2,5 ~1,80 / ~1,91–2,00), chưa lấy được đủ hai cửa cùng mốc từ nhà cái khác"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức công bố khoảng 01:45 15/12 (+07:00) – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-05-16 Tottenham Hotspur–Hull City: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-11-23 Hull City–Tottenham Hotspur: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-02-01 Hull City–Tottenham Hotspur: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-10-31 Tottenham Hotspur–Hull City: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-10-31 Tottenham Hotspur–Hull City: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-10-27 Tottenham Hotspur–Hull City: FotMob không có goc_h1"
+    }
+   ]
+  }
+ }
+}

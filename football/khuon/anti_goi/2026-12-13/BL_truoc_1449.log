@@ -1,0 +1,10 @@
+
+=== vòng 1 rc=0
+Đã hoàn thiện gói dữ liệu trước trận giải Bundesliga (`BL`) ngày 2026-12-13 (giờ VN) tại [BL_truoc_1449.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-13/BL_truoc_1449.json), giữ nguyên toàn bộ phần máy (`gia` Pinnacle, `keo_them`, `pinnacle_mo`, `phong_do`, `doi_dau`, `tong_hop`, `bxh_may`, `lich_may`, `xi_fotmob`, `may_luc`) và bổ sung đầy đủ phần web cho cả 3 trận:
+
+- **Borussia Mönchengladbach – Eintracht Frankfurt** (`2026-12-13T00:30+07:00`): bổ sung `elo.hang_nha`/`hang_khach`/`ce` (ClubElo #189 vs #64; 31.6% / 28.1% / 40.3%), tổ trọng tài & VAR DFB (Martin Petersen, VAR Pascal Müller), mẫu Bundesliga 2026/27 & 2025/26–2026/27, BXH & mục tiêu, lịch thi đấu, XI dự kiến 2 nguồn (`FotMob (xi_fotmob)` và `MyLineups (12/12)`), lực lượng chi tiết (ghi nhận mâu thuẫn Robin Hack đã tập lại, Ritsu Doan trở lại tập so với `xi_fotmob.vang`) và `gia_tham_khao`.
+- **Mainz 05 – Freiburg** (`2026-12-13T21:30+07:00`): bổ sung ClubElo (#95 vs #42), tổ trọng tài & VAR DFB (Sascha Stegemann, VAR Christian Dingert), BXH & mục tiêu, lịch thi đấu tính cả cúp (Freiburg vừa đá UECL gặp Panathinaikos 11/12 nên chỉ nghỉ `2.86` ngày, và trận kế gặp Kauno Žalgiris 18/12 ở UECL), XI dự kiến 2 nguồn, lực lượng chi tiết (Florent Muslija treo giò/chấn thương, Maxim Leitsch chấn thương, mâu thuẫn Jan-Niklas Beste), kèo đối chiếu `1xBet` (`hc` -0,25) trong `gia` và `bet365`/`Oddspedia` trong `gia_tham_khao`.
+- **Hoffenheim – Bayern München** (`2026-12-13T23:30+07:00`): bổ sung ClubElo (#73 vs #3; 11.5% / 18.4% / 70.1%), tổ trọng tài & VAR DFB (Felix Zwayer, VAR Robert Schröder), BXH & mục tiêu, lịch thi đấu tính cả EL/UCL, XI dự kiến 2 nguồn (`FotMob (xi_fotmob)` vs `Sports Mole (12/12)`), lực lượng chi tiết (phát hiện mâu thuẫn lớn: Michael Olise vắng mặt dù có tên trong `xi_fotmob`; Ozan Kabak treo giò 4 trận Bundesliga; Joshua Kimmich treo giò 3 trận Bundesliga; Andrej Kramarić bỏ ngỏ) và `gia_tham_khao`.
+
+3 trận, 99 mục thiếu (7 mục web Anti bổ sung + 92 mục `doi_dau.tran.*` từ máy), football/khuon/anti_goi/2026-12-13/BL_truoc_1449.json
+
