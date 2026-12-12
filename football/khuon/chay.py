@@ -342,6 +342,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           identity=b['identity'],kick=b['kick'],n_ft=b['n_ft'],kiem=b['kiem'],odds_sources=b['odds_sources'],nguon_muc=b['nguon_muc'],xi_chinh_thuc=b['xi_chinh_thuc'],
           **({'mau_tran':b['samples'],'luc_luong':b['luc_luong'],'lich':b['sched'],'xi_chi_tiet':b['xi_chi_tiet']} if b['mk']=='hc' else {}),
           **({'n_h1':b['n_h1']} if b['mk']=='h1' else {}),
+          **({'ns34':b['ns34']} if b.get('ns34') is not None else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
 # kế hoạch ghi: AQ:AY, BB:BJ, BK:BL theo từng đoạn dòng liền nhau (không đụng AZ:BA kết quả)

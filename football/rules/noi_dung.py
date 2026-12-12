@@ -51,6 +51,37 @@ def _fotmob(trace, ax):
     return trace.get('source')=='FotMob trang công khai' and parsed.path.startswith(('/match/','/matches/'))
 
 
+NS34_TU=46370   # mục 34 bắt buộc ở dòng chấp góc lượt chốt từ ngày 14/12/2026 (số ngày Sheet); trước đó chỉ kiểm khi dòng có hồ sơ ns34
+
+
+def loi_34(d,anchor):
+    """Cổng C34 (mục 34, Nam 13/12): lượt chốt, dòng chấp góc FT – có bước 34 + hồ sơ ns34; điều kiện áp đúng
+    (tier A/B có giá, cửa chọn đi chấp góc, |mốc chấp bàn| ≤ 0,5 khớp dòng chấp bàn); áp thì AY có kịch bản, kèo xoay, cách đi live."""
+    from rules.engine import NS34_MOC
+    g=d.get('ns34'); keys=[k for k,_,_ in d.get('steps') or []]; ay=d['asy'][6] or ''
+    if g is None and '34' not in keys:
+        return ['C34.1 lượt chốt thiếu bước giả định nổ bàn sớm (mục 34)'] if (d.get('odl') or [0])[0]>=NS34_TU else []
+    if g is None or '34' not in keys:
+        return ['C34.1 lượt chốt thiếu bước 34 hoặc hồ sơ giả định nổ sớm (mục 34)']
+    err=[]; hc=g.get('hc_line')
+    moc=(anchor or {}).get('odl') or []
+    if hc is not None and len(moc)>4 and moc[4] not in ('',None):
+        try: v=float(str(moc[4]).replace(',','.'))
+        except ValueError: v=None
+        if v is not None and abs(v-hc)>1e-9:
+            err.append(f'C34.2 mốc chấp bàn trong giả định ({hc:g}) lệch dòng chấp bàn ({moc[4]})')
+    ngang=abs(hc)<=NS34_MOC+1e-9 if hc is not None else (g.get('sup') is not None and abs(g['sup'])<=NS34_MOC+1e-9)
+    phai=d['t'] in ('A','B') and bool(d['asy'][1]) and (g.get('lc') or 0)<0 and ngang
+    if phai!=bool(g.get('ap')):
+        err.append(f"C34.2 điều kiện giả định nổ sớm sai: {'phải áp' if phai else 'không được áp'} (tier {d['t']}, mốc góc cửa chọn {g.get('lc')}, chấp bàn {hc})")
+    co=all(k in ay for k in ('⚡ GIẢ ĐỊNH NỔ SỚM (mục 34)','xoay:','live:'))
+    if g.get('ap') and not co:
+        err.append('C34.3 kết luận thiếu kịch bản nổ sớm, kèo xoay hoặc cách đi live')
+    if not g.get('ap') and 'GIẢ ĐỊNH NỔ SỚM' in ay:
+        err.append('C34.3 ghi giả định nổ sớm ở kèo không đủ điều kiện')
+    return err
+
+
 def loi_keo(rows,*,tab='J1'):
     err=[]
     by_match={}
@@ -143,6 +174,8 @@ def loi_keo(rows,*,tab='J1'):
             err.append(f'{mid}: C09.1 hơn hai ưu tiên')
         anchor=next((d for _,d in group if d['mk']=='hc'),None)
         for r,d in group:
+            if d['mk']=='chc' and d.get('chot'):
+                err.extend(f'{d.get("lab",mid)} AY{r}: {e}' for e in loi_34(d,anchor))
             if anchor is not None:
                 av=anchor['asy'][3] or ''
                 fields={m:next((x for x in av.splitlines() if x.startswith(f'Mục {m}: ')),'')

@@ -203,5 +203,6 @@ def payload(MATCH,ser,src_txt):
             PAY.setdefault(b['tab'],{})[b['row']]=dict(mau=mau,price_src=b.get('price_src'),mk=b['mk'],
                 asy=[c if s['odds'] else '',s['odds'] or '',vn_num(au_of(b)),vn_num(av_of(b)),t,GON.ax(b),vn_num(ay)],odl=odl,bl=vn_num(bl),nguon_chi_tiet=nguon,
                 bk=vn_num(b.get('bk')) if b['mk']=='hc' else None,lab=b['lab'],ser=ser,
-                pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'),identity=b.get('identity'),kiem=b.get('kiem'),nguon_muc=b.get('nguon_muc'))
+                pri=b.get('pri'),top=b.get('top'),t=t,mid=mid,fotmob=b.get('fotmob'),chot=b.get('chot'),steps=b['steps'],abn=b.get('abn'),identity=b.get('identity'),kiem=b.get('kiem'),nguon_muc=b.get('nguon_muc'),
+                **({'ns34':b['ns34']} if b.get('ns34') is not None else {}))   # mục 34 (cổng C34)
     return PAY
