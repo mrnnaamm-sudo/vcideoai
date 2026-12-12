@@ -377,6 +377,14 @@ def dung_khung(giai, ngay, tran=None, *, pinnacle=None, now=None):
         p = tim_pinnacle(P, r['hn'], r['an'], kick)
         if p:
             m['gia'], m['keo_them'], m['pinnacle_mo'] = p['gia'], p['keo_them'], p['pinnacle_mo']
+            # Tên đội trong cửa theo FotMob (C33.7 so đội nhà): Pinnacle có thể gọi khác (vd 'Deportivo La Coruna')
+            doi_ten = [(p['nha'], r['hn']), (p['khach'], r['an'])]
+            for g in m['gia'] + m['keo_them']:
+                for c in ('cua1', 'cua2'):
+                    if isinstance(g, dict) and isinstance(g.get(c), str):
+                        for cu, moi in doi_ten:
+                            if cu and cu != moi and g[c].startswith(cu):
+                                g[c] = moi + g[c][len(cu):]
         else:
             m['gia'], m['keo_them'], m['pinnacle_mo'] = [], [], []
             thieu.append(dict(muc='pinnacle_mo', ly_do=f'Pinnacle Arcadia chưa mở trận này lúc {now}' + (f' ({loi_pin})' if loi_pin else '')))
