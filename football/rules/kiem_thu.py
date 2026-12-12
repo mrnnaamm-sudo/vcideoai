@@ -1796,6 +1796,20 @@ def _ca32_av_muc_tieu():
     return (ngan and len(full)>len(m1)>len(m2) and m2.count('mục tiêu Đua trụ hạng,')==2 and 'Mục 7:' in m2 and 'Mục 23:' in m2
             and m2.count('(c) không cờ hết động lực')==2 and len(G.muc_tieu_gon(dai,1))<=160)
 
+def _ca33_t20_lui_goi_truoc():
+    """33(d) 't20 trước truoc' (12/12 Ipswich – Newcastle): gói t20 thiếu một kèo → lấy giá gói trước gần nhất, không mất giá (C06.4)."""
+    from khuon.anti import gia_chinh
+    g=lambda tt,l,a,b:dict(tt=tt,loai_moc='chinh',ky='FT',moc=l,gia1=a,gia2=b,nha_cai='Pinnacle',thoi_diem='T')
+    tc={'PL':{'Ipswich Town – Newcastle United':dict(gia=[g('cor',10.5,1.9,1.9)],
+        gia_goi_truoc=[dict(goi='truoc.json',thu_luc='2026-12-12T10:00:00+07:00',gia=[g('card',4,1.758,2.09)])])}}
+    the=gia_chinh(tc,'PL','Ipswich Town','Newcastle United','card')
+    goc=gia_chinh(tc,'PL','Ipswich Town','Newcastle United','cor')
+    return (the and the[0]==(4.0,1.758,2.09) and 'gói 2026-12-12T10:00' in the[2] and goc==((10.5,1.9,1.9),'T','Pinnacle')
+            and gia_chinh(tc,'PL','Ipswich Town','Newcastle United','chc') is None)
+
+CASES+=[('33','Mục 33(d) – gói t20 thiếu kèo thì lùi về giá gói trước gần nhất, không xóa giá đang có (12/12)',_ca33_t20_lui_goi_truoc)]
+
+
 def _ca33_bo_xi_truoc():
     """Mục 7 + 33 (11/12, J1 12/12): XI dự kiến từ gói Anti bỏ qua nguồn 'FotMob (lastStarting11)'/lastMatch,
     lấy nguồn dự kiến kế tiếp đủ 11 người; chỉ có XI trận trước → không có XI dự kiến."""
