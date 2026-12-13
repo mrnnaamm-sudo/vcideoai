@@ -107,6 +107,8 @@ def ke_hoach_j1(source):
     for cell in ('A5', 'I5', 'J5', 'K5', 'L5'):
         cur = out.get(cell, str(source.get(cell, '')))
         moi = re.sub(r'(\$[A-Z]+\$150:\$[A-Z]+\$)399\b', r'\g<1>' + str(HET_KEO), cur)
+        if cell == 'A5' and moi:
+            moi = them_khoi_35(moi, HET_KEO)   # mục 35: khối 7 dưới bảng RR (khung J1 riêng)
         if moi != cur:
             out[cell] = moi
     return out
@@ -141,9 +143,41 @@ NHAN_KET_LUAN = 'KẾT LUẬN • ƯU TIÊN'
 NHAN_TIER = 'Tier theo mục 8 • A/B: xét Ưu tiên/TOP • C+: ½R mô phỏng • C: không vào'
 
 
+NEO_35 = 'ff("KÈO THẺ • RR RIÊNG (mục 29)";(od>1)*REGEXMATCH(keo;"(?i)thẻ"))'
+TIEU_DE_35 = 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20 (mục 35)'
+
+
+def khoi_35(het=399):
+    """A1 mục 35(b): khối 7 ngay dưới BẢNG RR THEO NHÓM – kèo đổi tier A/B lúc chốt (cột BM, CL BJ), dùng chung
+    biến của khối 5–6 (dd, tran, keo, kq, tt, od, pl, ff). Chỉ đọc, không ghi giá trị."""
+    bm = f'$BM$150:$BM${het}'
+    kq_thang = 'REGEXMATCH(kq;"^Thắng")'
+    kq_thua = 'REGEXMATCH(kq;"^Thua")'
+    dg = (f'IF(NOT(xong);"Chờ kết quả";IF(vao;IF({kq_thang};"Vào đúng – thắng";IF({kq_thua};"Vào sai – thua";"Hoàn"));'
+          f'IF({kq_thang};"Bỏ lỡ kèo thắng";IF({kq_thua};"Bỏ đúng – tránh thua";"Hoàn"))))')
+    trong = 'MAKEARRAY(1;8;LAMBDA(r;c;""))'
+    return (f';{trong};LET(dt;IF({bm}="";"";{bm});vao;REGEXMATCH(dt;"→ [AB]");xong;REGEXMATCH(kq;"^(Thắng|Thua|Hoàn)");'
+            f'dg;{dg};VSTACK(HSTACK({_chuoi(TIEU_DE_35)};"";"";"";"";"";"";"");'
+            'HSTACK("Nhóm (1R/kèo)";"Thắng";"Thua";"Hoàn";"Chờ số liệu";"Đã chốt";"Tổng RR";"ROI");'
+            'ff("Lên A/B lúc chốt (vào)";(dt<>"")*vao);ff("Hạ khỏi A/B lúc chốt (bỏ) • RR nếu vào";(dt<>"")*NOT(vao));'
+            'HSTACK("Trận";"Cửa / hướng";"Odds";"Tier trước → chốt";"Kết quả";"RR 1R";"Đánh giá";"Thực tế");'
+            'IFNA(FILTER(HSTACK(tran;keo;IF(od>0;od;"");dt;IF(kq="";"Chưa đá";kq);IF(xong;TEXT(pl;"+0.00;-0.00;0.00");"");'
+            'dg;IF(tt="";"";tt));dd;dt<>"");HSTACK("Không có kèo đổi tier A/B";"";"";"";"";"";"";""))))')
+
+
+def them_khoi_35(formula, het=399):
+    """Chèn khối 7 (mục 35) sau dòng 'KÈO THẺ • RR RIÊNG' của bảng RR; đã có thì giữ nguyên (chạy lại không đổi)."""
+    if TIEU_DE_35 in formula:
+        return formula
+    if formula.count(NEO_35) != 1:
+        raise ValueError('C17.8 A5: không thấy đúng 1 dòng "KÈO THẺ • RR RIÊNG" để chèn khối mục 35')
+    return formula.replace(NEO_35, NEO_35 + khoi_35(het))
+
+
 def a5_chuan(a5_mau):
-    """Khung A5 6 khối (mục 17) dùng ngày trong B1: lấy từ nhánh đã kiểm của mẫu, bỏ mọi ngày cứng."""
+    """Khung A5 (mục 17 + khối 7 mục 35) dùng ngày trong B1: lấy từ nhánh đã kiểm của mẫu, bỏ mọi ngày cứng."""
     out = re.sub(r'LET\(ngay;\d{5};', 'LET(ngay;$B$1;', a5_mau, count=1)
+    out = them_khoi_35(out)
     out = re.sub(r'(\$[A-Z]+\$150:\$[A-Z]+\$)399\b', r'\g<1>' + str(HET_KEO), out)   # nới vùng kèo 04/12
     if re.search(r'(?<![\d$])4636\d(?!\d)', out):
         raise ValueError('Mẫu A5 còn ngày cứng')
@@ -215,6 +249,8 @@ def loi_khung(ma, formulas, ngay_serials):
         for dai in (cf['vung_phong_do'], cf['vung_trong_tai']):
             if _j1_loc(cf['cot'], dai, J1_HET) not in l5:
                 errs.append(f'C3.2/C4.2 {ma} L5 chưa đọc đủ dải {dai}')
+        if TIEU_DE_35 not in str(formulas.get('A5', '')):
+            errs.append(f'C35.1 {ma} A5 thiếu khối "{TIEU_DE_35}" dưới bảng RR')
         return errs
     o_can = ('A2', 'A3', 'I1', 'I4', 'J4', 'A5', 'I5') + (('J2', 'L3', 'J5') if ma == 'CL' else ('I2', 'J2', 'I3', 'K5', 'L5'))
     for cell in o_can:
@@ -225,6 +261,8 @@ def loi_khung(ma, formulas, ngay_serials):
         _, val, _ = _doi_so(f[1:], 'IF')
         if re.search(r'(?<![\d$])4636\d(?!\d)', val):
             errs.append(f'C17.8 {ma} {cell} khung chuẩn còn gắn ngày cứng')
+        if cell == 'A5' and TIEU_DE_35 not in val:
+            errs.append(f'C35.1 {ma} A5 thiếu khối "{TIEU_DE_35}" dưới bảng RR')
     for s in ngay_serials:
         if s < moc:
             errs.append(f'C17.8 {ma} ngày {s} nhỏ hơn mốc khung chuẩn {moc}')
@@ -426,7 +464,7 @@ def vung_doc(ma):
     cf = GIAI[ma]
     cot, tab = cf['cot'], cf['tab']
     q = lambda r: f"'{tab}'!{r}"
-    out = [q(o_khung(ma)), q(f'AN150:BI{HET_KEO}' if ma == 'CL' else f'AQ150:BL{HET_KEO}')]
+    out = [q(o_khung(ma)), q(f'AN150:BJ{HET_KEO}' if ma == 'CL' else f'AQ150:BM{HET_KEO}')]   # BM (CL BJ): mục 35 đổi tier lúc chốt
     for dai, het in ((cf['vung_phong_do'], cot['het_phong_do']), (cf['vung_trong_tai'], cot['het_trong_tai'])):
         out += [q(f"{cot['khoi']}{a}:{het}{b}") for a, b in dai]
     return out
