@@ -2222,6 +2222,19 @@ def _ca34_no_som():
 CASES+=[('34','Mục 34 – lượt chốt: chấp góc A/B đội đi chấp góc, chấp bàn ≤ ½ → giả định nổ sớm + kèo gỡ live, không đổi tier; cổng C34 (Levante/Newcastle 12/12)',_ca34_no_som)]
 
 
+def _ca32_gia_nguoc_khong_ten_nguon():
+    """C32.1 (lỗi chốt J1 13/12 11:00, AY265): mục 14(1) giá đi ngược chép câu giá vào kết luận – không được có tên nhà cái/nguồn."""
+    import ast,inspect
+    from khuon import gon as G
+    src=open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'khuon','chay.py'),encoding='utf-8').read()
+    fn=next(n for n in ast.walk(ast.parse(src)) if isinstance(n,ast.FunctionDef) and n.name=='moved')
+    txt=next(ast.get_source_segment(src,k.value) for n in ast.walk(fn) if isinstance(n,ast.Call) for k in n.keywords if k.arg=='txt')
+    b=bet(move=dict(back=True,txt=eval(txt,{},dict(l1=-0.5,l2=-0.25,p1=1.9,p2=2.05))))
+    ay=' • '.join(G_ for G_ in G(b)['notes']) if False else ' • '.join(engine.grade(copy.deepcopy(b))['notes'])
+    return T(b)=='C' and 'Mục 14(1)' in ay and not G.loi_nguon(ay)
+CASES+=[('32','Mục 32(a) C32.1 – câu giá đi ngược mục 14(1) trong kết luận không chứa tên nhà cái/nguồn (chốt J1 13/12 AY265)',_ca32_gia_nguoc_khong_ten_nguon)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
 
