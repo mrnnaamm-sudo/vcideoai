@@ -1,5 +1,5 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 13/12/2026 06:58 (giờ VN) • Mã phiên bản quy chuẩn: **0756fc1b01a8** • Bộ máy ghim: **0756fc1b01a8**
+Lập lúc 13/12/2026 23:51 (giờ VN) • Mã phiên bản quy chuẩn: **0ed5c185279a** • Bộ máy ghim: **0ed5c185279a**
 **KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
@@ -12,7 +12,7 @@ Lập lúc 13/12/2026 06:58 (giờ VN) • Mã phiên bản quy chuẩn: **0756f
 | Europa League | — | LỆCH | chưa đọc |
 | J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 254/254 ĐẠT
+## 2. Ca kiểm ý nghĩa: 260/260 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -50,9 +50,10 @@ Lập lúc 13/12/2026 06:58 (giờ VN) • Mã phiên bản quy chuẩn: **0756f
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | a60bcf2a03f4 | a60bcf2a03f4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 6/6 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | a9cbc00dc87c | a9cbc00dc87c | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
 | 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ – là dữ kiện bổ sung giúp phân | 64bbca7a18a4 | 64bbca7a18a4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 22/22 |
-| 32 | TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23 | 5a3092608558 | 5a3092608558 | ✔ | Khuôn ghi sheet • khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung) | 7/7 |
+| 32 | TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23 | 5a3092608558 | 5a3092608558 | ✔ | Khuôn ghi sheet • khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung) | 8/8 |
 | 33 | ĐẦU VÀO TỪ ANTIGRAVITY (Anti) – KHUÔN DỮ LIỆU VÀ LƯỢT T−20 (Nam 11/12, mọi tab, | 9179124c848c | 9179124c848c | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33; 33(g) J1: _kiem_khung_luc_luong (C33.13) + _tin_doi → checked_categories (nap.luc_luong) | 16/16 |
 | 34 | GIẢ ĐỊNH NỔ BÀN SỚM CHO KÈO CHẤP GÓC – KÈO GỠ LIVE (Nam 13/12, mọi tab kèo, CHỈ | e8475620548e | e8475620548e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '34' • engine.gia_dinh_no_som (trong rank, chỉ lượt chốt, dòng chấp góc; không đổi tier/Ưu tiên/TOP); trinh_bay ns34; cổng C34 noi_dung.loi_34 + chot.py; chot.py in giả định + kèo gỡ live cho tin báo | 1/1 |
+| 35 | KÈO ĐỔI TIER A/B LÚC CHỐT T−20 – ĐÁNH GIÁ TRONG RR NGÀY VÀ RR TUẦN (Nam 13/12, 6 | e84621cbee29 | e84621cbee29 | ✔ | Quy trình theo lịch • rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung | 5/5 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -672,6 +673,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 32 – vùng dòng nới (chấp góc 400–599, kèo chính tới 2199) và B1 CL tự lấy ngày từ danh sách
 - ✔ ĐẠT — Mục 32 – Sheet không tên nguồn/link, ô không vượt giới hạn, đội hình gọn (trụ cột), XI chính thức % khớp + lệch trụ cột
 - ✔ ĐẠT — Mục 32(b) – ô BL lối đá quá 900 ký tự: bỏ phần Cờ trùng kết luận, giữ kết luận (14/12 Real Madrid–Osasuna)
+- ✔ ĐẠT — Mục 32(a) C32.1 – câu giá đi ngược mục 14(1) trong kết luận không chứa tên nhà cái/nguồn (chốt J1 13/12 AY265)
 
 ### Mục 33 — ✔ khớp (mã 9179124c848c)
 **A1:**
@@ -707,3 +709,17 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 34 – lượt chốt: chấp góc A/B đội đi chấp góc, chấp bàn ≤ ½ → giả định nổ sớm + kèo gỡ live, không đổi tier; cổng C34 (Levante/Newcastle 12/12)
+
+### Mục 35 — ✔ khớp (mã e84621cbee29)
+**A1:**
+
+35. KÈO ĐỔI TIER A/B LÚC CHỐT T−20 – ĐÁNH GIÁ TRONG RR NGÀY VÀ RR TUẦN (Nam 13/12, 6 tab kèo, áp cho mọi RR ngày và RR tuần từ 13/12; các ngày đã chốt có hồ sơ từ 11/12 (đã nối Anti) được tính bù). Người dùng thường nhận phân tích chốt 20 phút trước giờ đá rồi mới vào kèo, nên kèo đổi tier ở lượt chốt là kèo quyết định vào hay bỏ. (a) KÈO ĐỔI TIER A/B: cùng trận, cùng thị trường, tier ở lần phân tích cuối trước lượt chốt khác tier ở lượt chốt T−20 và ít nhất một phía là A hoặc B: lên (C/C+ → B, C/C+ → A), xuống (B → C/C+, A → C/C+), đổi trong nhóm vào (A → B, B → A); đổi giữa C và C+ không tính. Kèo đổi cửa hoặc mốc ở lượt chốt vẫn tính, ghi cửa trước. Lượt chốt (khuon/chot.py) lưu ảnh tier phân tích trước vào hồ sơ dòng (truoc_chot; chốt lại thì giữ ảnh lần phân tích trước) và ghi ô cột BM (Champions League: BJ) của dòng kèo dạng 'C → B' (đổi cửa thì thêm ' • trước: <cửa> @<giá>'), không đổi tier thì để trống; ngày cũ chưa có trường này thì bộ máy dựng lại từ các bản hồ sơ đã lưu (results/ho_so) và lượt chấm ghi bù ô BM. (b) RR NGÀY: khung A5 có khối 7 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20 (mục 35)' ngay dưới BẢNG RR THEO NHÓM: hai dòng tổng 'Lên A/B lúc chốt (vào)' và 'Hạ khỏi A/B lúc chốt (bỏ) • RR nếu vào' (thắng, thua, hoàn, chờ, đã chốt, RR 1R, ROI), rồi từng kèo: trận, cửa, odds, tier trước → chốt, kết quả, RR 1R, đánh giá, thực tế. Đánh giá nên vào hay nên bỏ: tier chốt A/B mà thắng = 'Vào đúng – thắng', thua = 'Vào sai – thua'; tier chốt C/C+ mà thắng = 'Bỏ lỡ kèo thắng', thua = 'Bỏ đúng – tránh thua'; hoàn = 'Hoàn'. Báo cáo chấm (khuon/ket_qua.py, rules/doi_tier.py) ghi cùng mục này dưới bảng RR ngày, thêm 'RR do đổi tier' = (vốn theo tier chốt − vốn theo tier phân tích trước) × RR 1R của kèo, quy ước vốn A/B 1R, C+ ½R, C 0. (c) RR TUẦN: rà toàn bộ kèo đổi tier A/B các ngày trong tuần (rules/doi_tier.py tuan): theo ngày; nhóm lên / xuống / A↔B (số kèo, thắng–thua, RR 1R, RR do đổi tier); theo thị trường, giải, lý do đổi (giá đi ngược, đội hình chính thức, trọng tài, lệch thị trường, giá/EV lúc chốt); số kèo thắng bị bỏ lỡ do hạ khỏi A/B; độ ổn định (số kèo đổi tier mỗi ngày, số kèo đổi cả cửa/mốc, chiều đổi). Kết luận việc đổi tier ở lượt chốt làm tăng hay giảm RR, có làm bỏ lỡ kèo thắng không. (d) BÀI HỌC CHỜ DUYỆT: dưới 10 kèo đổi tier A/B đã chấm chỉ ghi theo dõi; từ 10 kèo trở lên lập đề xuất (ví dụ kèo lên A/B ở T−20 âm → chỉ vào ½R; kèo bị hạ vẫn thắng nhiều → rà điều kiện hạ) ghi ở báo cáo RR tuần và báo Nam; CHỈ áp sau khi Nam duyệt (mục 0k(2)), khi đó sửa đồng bộ theo mục 0(j). (e) CHỈ GHI VÀ ĐÁNH GIÁ KẾT QUẢ: không đổi tier, Ưu tiên, TOP, ngưỡng hay quy tắc; lượt chấm chỉ ghi kết quả và ô BM (cổng C09.5 giữ nguyên). (f) CỔNG C35: khung A5 của tab thiếu khối 7 (C35.1, rules/cong_chan qua khuon/hien_thi.loi_khung) → dừng lượt phân tích/chốt; bản đọc thiếu cột BM ở lượt chốt thì không ghi ô BM, lượt chấm ghi bù.
+
+**Bộ máy:** Quy trình theo lịch • rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→B, C+→A) mới tính; C↔C+ không tính
+- ✔ ĐẠT — Mục 35(b) – đánh giá vào/bỏ + RR 1R + RR do đổi tier (vốn A/B 1R, C+ ½R, C 0) và bảng dưới RR ngày
+- ✔ ĐẠT — Mục 35(a) – lượt chốt lưu tier phân tích trước, chốt lại giữ ảnh cũ, ô BM "B → C • trước: …"
+- ✔ ĐẠT — Mục 35(d) – dưới 10 kèo đã chấm chỉ theo dõi; từ 10 kèo lập đề xuất CHỜ DUYỆT
+- ✔ ĐẠT — Mục 35(b)(f) – khung A5 có khối 7 đọc cột BM (CL BJ), chèn một lần; thiếu khối → C35.1

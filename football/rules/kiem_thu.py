@@ -513,7 +513,7 @@ def _fixture_cong():
                        formulas=dict({c:'=IF(ISNUMBER($B$1);"khung";"")' for c in ('I1','I2','J2','I4','J4','I5')},
                                      I3='=IF(ISNUMBER($B$1);"Chốt giá và đội hình 20 phút trước giờ đá";"")',
                                      A5='=IF(ISNUMBER($B$1);"DANH SÁCH KÈO|NHẬN ĐỊNH & TIER|TOP 1|ƯU TIÊN MỖI TRẬN|'
-                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|Tier C+|$AQ$150:$AQ$2199";"")',
+                                        'KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM|KÈO ĐỔI TIER A/B LÚC CHỐT T−20 (mục 35)|Tier C+|$AQ$150:$AQ$2199";"")',
                                      L5='=IF(ISNUMBER($B$1);"'+'|'.join(_j1_l5_dai())+'|TRỌNG TÀI CÁC TRẬN";"")')))
     return ngay,engine,{'J1':sheet},before,plan
 
@@ -1303,6 +1303,7 @@ def _ca_j1_dai_mo_rong():
     cu='=IF(ISNUMBER($B$1);'+';'.join(H._j1_loc(cot,d,H.J1_HET) for d in H.J1_DAI_CU)+';"")'
     moi=H.ke_hoach_j1({'L5':cu})
     khung={c:'=IF(ISNUMBER($B$1);"x";"")' for c in ('I1','I2','J2','I3','I4','J4','A5','I5')}
+    khung['A5']='=IF(ISNUMBER($B$1);"'+H.TIEU_DE_35+'";"")'   # mục 35: khung J1 có khối 7
     return (bool(moi) and H.ke_hoach_j1(moi)=={} and '$BP$3100:$BP$3300' in moi['L5'] and '$BQ$3400:$CS$4999' in moi['L5']
             and any('L5 chưa đọc đủ dải' in e for e in H.loi_khung('J1',dict(khung,L5=cu),[46362]))
             and not H.loi_khung('J1',dict(khung,**moi),[46362])
@@ -2238,3 +2239,79 @@ CASES+=[('32','Mục 32(a) C32.1 – câu giá đi ngược mục 14(1) trong k�
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
 
+
+
+# ---- A1 mục 35 (Nam 13/12): kèo đổi tier A/B lúc chốt T−20 – RR ngày / RR tuần, chỉ đánh giá kết quả ----
+def _ca35_phan_loai():
+    from rules import doi_tier as DT
+    return (DT.la_doi_ab('C', 'B') and DT.la_doi_ab('B', 'C') and DT.la_doi_ab('B', 'A') and DT.la_doi_ab('A', 'B')
+            and DT.la_doi_ab('C+', 'A') and not DT.la_doi_ab('C', 'C+') and not DT.la_doi_ab('C+', 'C')
+            and not DT.la_doi_ab('B', 'B') and not DT.la_doi_ab(None, 'B')
+            and DT.chieu('C', 'B') == 'lên' and DT.chieu('B', 'C+') == 'xuống' and DT.chieu('A', 'B') == 'A↔B')
+
+
+def _ca35_danh_gia_rr():
+    from rules import doi_tier as DT
+    ds = [dict(tab='PL', row=300, lab='X – Y', mk='hc', time='22:00', odds=2.0, o='C → B',
+               truoc=dict(t='C', side=0, line=-0.5), chot=dict(t='B', side=0, line=-0.5, cua='X -0,5')),
+          dict(tab='PL', row=301, lab='X – Y', mk='tot', time='22:00', odds=1.9, o='B → C',
+               truoc=dict(t='B', side=1, line=2.5), chot=dict(t='C', side=1, line=2.5, cua='Xỉu 2,5 bàn')),
+          dict(tab='PL', row=302, lab='X – Y', mk='cor', time='22:00', odds=1.8, o='B → C+',
+               truoc=dict(t='B', side=0, line=9.5), chot=dict(t='C+', side=0, line=9.5, cua='Tài 9,5 góc FT'))]
+    kq = [dict(tab='PL', row=300, res='Thắng'), dict(tab='PL', row=301, res='Thắng'), dict(tab='PL', row=302, res='Thua')]
+    DT.gan_ket_qua(ds, kq)
+    t = DT.tong(ds)
+    md, rows = DT.bang_ngay('2026-12-13', ds)
+    return (ds[0]['danh_gia'] == 'Vào đúng – thắng' and ds[1]['danh_gia'] == 'Bỏ lỡ kèo thắng'
+            and ds[2]['danh_gia'] == 'Bỏ đúng – tránh thua'
+            and abs(ds[0]['rr_doi'] - 1.0) < 1e-9          # C (0R) → B (1R), thắng @2,0: +1R nhờ đổi tier
+            and abs(ds[1]['rr_doi'] + 0.9) < 1e-9          # B → C bỏ kèo thắng @1,9: −0,9R
+            and abs(ds[2]['rr_doi'] - 0.5) < 1e-9          # B → C+ (½R) kèo thua: tránh được 0,5R
+            and t['xuống']['thang'] == 1 and t['lên']['n'] == 1
+            and DT.TIEU_DE in md and rows[0][0] == DT.TIEU_DE and len(rows) == 5
+            and all(len(r) == 9 for r in rows)
+            and abs(DT.rr_1r('Thắng nửa', 1.9) - 0.45) < 1e-9 and DT.rr_1r('Thua nửa', 1.9) == -0.5 and DT.rr_1r('Chưa đá', 2) is None)
+
+
+def _ca35_chot_o_bm():
+    from rules import doi_tier as DT
+    p = dict(tab='PL', row=300, mk='tot', mid='m1', t='B', side=1, line=3.0, odds=2.01, lab='A – B')
+    o = dict(tab='PL', row=300, mk='tot', mid='m1', t='C', side=1, line=3.25, odds=1.81, lab='A – B', chot=True)
+    o['truoc_chot'] = DT.tu_chot(p, o)
+    lai = dict(o, t='C', truoc_chot=None)                    # chốt lại lần 2: giữ ảnh phân tích trước (B)
+    lai['truoc_chot'] = DT.tu_chot(o, lai)
+    khong = dict(o, t='B'); khong['truoc_chot'] = DT.tu_chot(p, khong)
+    return (DT.o_bm(o) == 'B → C • trước: Xỉu 3 bàn @2,01' and lai['truoc_chot']['t'] == 'B'
+            and DT.o_bm(khong) == '' and '→' not in DT.o_bm(o).split(' • ', 1)[1])
+
+
+def _ca35_de_xuat_cho_duyet():
+    from rules import doi_tier as DT
+    it = DT.de_xuat(dict(lên=dict(xong=3, rr=-2.0, thang=0), xuống=dict(xong=2, rr=1.5, thang=2),
+                         **{'tất cả': dict(rr_doi=-3.5)}), 5)
+    nhieu = DT.de_xuat(dict(lên=dict(xong=6, rr=-2.0, thang=1), xuống=dict(xong=6, rr=1.5, thang=4),
+                            **{'tất cả': dict(rr_doi=-3.5)}), 12)
+    return len(it) == 1 and 'chưa đủ' in it[0] and len(nhieu) == 2 and all('đề xuất' in x for x in nhieu)
+
+
+def _ca35_khung_a5():
+    from khuon import hien_thi as H
+    import re as _re
+    f = H.a5_chuan(H.MAU_A5)
+    bo = _re.sub(r'"(?:[^"]|"")*"', '', f)
+    cl = H.doi_cot(f, -3)
+    co = H.TIEU_DE_35 in f and bo.count('(') == bo.count(')') and '$BM$150:$BM$2199' in f and '$BJ$150:$BJ$2199' in cl
+    lai = H.them_khoi_35(f) == f                               # chạy lại không chèn trùng
+    try:
+        H.them_khoi_35('=VSTACK(1)'); chan = False
+    except ValueError:
+        chan = True
+    loi = H.loi_khung('PL', {c: '=IF(' + H.dieu_kien(46361) + ';"x";"")' for c in ('A2', 'A3', 'I1', 'I4', 'J4', 'A5', 'I5', 'I2', 'J2', 'I3', 'K5', 'L5')}, [46369])
+    return co and lai and chan and any('C35.1' in e for e in loi)
+
+
+CASES += [('35', 'Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→B, C+→A) mới tính; C↔C+ không tính', _ca35_phan_loai),
+          ('35', 'Mục 35(b) – đánh giá vào/bỏ + RR 1R + RR do đổi tier (vốn A/B 1R, C+ ½R, C 0) và bảng dưới RR ngày', _ca35_danh_gia_rr),
+          ('35', 'Mục 35(a) – lượt chốt lưu tier phân tích trước, chốt lại giữ ảnh cũ, ô BM "B → C • trước: …"', _ca35_chot_o_bm),
+          ('35', 'Mục 35(d) – dưới 10 kèo đã chấm chỉ theo dõi; từ 10 kèo lập đề xuất CHỜ DUYỆT', _ca35_de_xuat_cho_duyet),
+          ('35', 'Mục 35(b)(f) – khung A5 có khối 7 đọc cột BM (CL BJ), chèn một lần; thiếu khối → C35.1', _ca35_khung_a5)]

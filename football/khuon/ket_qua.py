@@ -12,7 +12,7 @@ from khuon.giai import GIAI
 from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
 from model import settle as asian_settle
-from rules import a1_sync, cong_chan
+from rules import a1_sync, cong_chan, doi_tier as DT
 
 RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
 
@@ -272,6 +272,11 @@ def main():
                       if o.get('pri') and o['res'].startswith('Thua'))
     calibration=hieu_chuan(out)
     out_rr=bang_rr(a.ngay,groups,calibration,issues)
+    # mục 35: dưới bảng RR ngày – kèo đổi tier A/B giữa phân tích trước trận và lượt chốt T−20 (thắng/thua, vào/bỏ)
+    doi_ab,thieu_ab=DT.dung_lai(a.ngay,folder,engine=rows,giai=leagues)
+    DT.gan_ket_qua(doi_ab,out,DT.ket_qua_sheet(before))
+    md_ab,rows_ab=DT.bang_ngay(a.ngay,doi_ab)
+    out_rr=out_rr+[['']*9]+rows_ab
     plans=[]
     for o in out:
         cf=GIAI[o['tab']]
@@ -279,17 +284,22 @@ def main():
         az,ba=cf['cot']['thuc_te'],cf['cot']['ket_qua']
         plans.append(dict(range=dia_chi(cf['tab'],f'{az}{r}:{ba}{r}'),
                           values=[[o['az'],o['res'] if o['res']!='Không có giá' else '']]))
+    plans.extend(DT.ke_hoach_bm(doi_ab,before))   # bù ô cột đổi tier còn thiếu (ngày trước khi chot.py tự ghi)
     if a.rr_row is not None:
         plans.append(dict(range=f"'Tổng kết RR tuần'!N{a.rr_row}:V{a.rr_row+len(out_rr)-1}",values=out_rr))
     rr=(a.rr_row,out_rr) if a.rr_row is not None else None
     path=folder/f'ke_hoach_ghi_ket_qua_{d}.json'
     report=dict(ngay=a.ngay,keo=out,nhom=groups,ung_vien_bai_hoc=issues,
-                hieu_chuan=calibration,rr_sheet=out_rr)
+                hieu_chuan=calibration,rr_sheet=out_rr,
+                doi_tier_ab=dict(keo=doi_ab,tong=DT.tong(doi_ab),bang=md_ab,thieu=thieu_ab))
     count=cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
                    giai=leagues,ket_qua=out,rr=rr,bien_ban=a.bien_ban,ho_so=[(folder/f'ket_qua_{d}.json',report)])
     print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {count} ô')
     for note in issues:
         print(note)
+    print(md_ab)
+    for note in thieu_ab:
+        print('Mục 35 thiếu hồ sơ:',note)
 
 
 if __name__=='__main__':

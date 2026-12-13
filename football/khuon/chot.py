@@ -12,7 +12,8 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon.giai import GIAI
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, cong_chan
+from rules import a1_sync, cong_chan, doi_tier as DT
+from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
     selected={}
@@ -80,6 +81,11 @@ def main():
              for o in EN if o['mk']=='chc' and not any(z[0]=='34' for z in o.get('steps') or ())]
     if thieu34:
         cong_chan.bao_loi(thieu34,a.bien_ban)
+    # mục 35: ảnh tier phân tích trước (chốt lại thì giữ ảnh cũ) + ô cột đổi tier (BM, CL BJ) cho khung A5 khối 7
+    cu={DT.khoa(x):x for x in BK['engine']}
+    for o in EN:
+        p=cu.get(DT.khoa(o)) or next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
+        o['truoc_chot']=DT.tu_chot(p,o)
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
     rows={(o['tab'],o['row']) for o in EN}
     def replaced(o):
@@ -91,6 +97,14 @@ def main():
     for (ma,_),N in NEW.items():
         SO.setdefault(ma,{}).update(N['sheet_engine'][ma])
     blocks=[block for N in NEW.values() for block in N['ke_hoach_ghi']]
+    da_doc,_=cong_chan.ban_doc(before)
+    for o in EN:
+        cf=GIAI[o['tab']]; o_bm=f"{cf['cot']['doi_tier']}{o['row']}"; v=DT.o_bm(o)
+        if o_bm not in da_doc.get(cf['tab'],{}):
+            if v:
+                print(f"[mục 35] bản đọc thiếu cột {cf['cot']['doi_tier']} ({cf['tab']}) – ô {o_bm} '{v}' sẽ bù ở lượt chấm",file=sys.stderr)
+            continue
+        blocks.append(dict(cell=dia_chi(cf['tab'],o_bm),value=v))
     P=cong_chan.chi_o_doi(before,blocks)
     loi=cong_chan.loi_ngoai_pham_vi(before,P,EN)   # C09.5: chốt chỉ đổi tier/Ưu tiên/TOP các trận đang chốt
     if loi:
@@ -106,6 +120,9 @@ def main():
         p=next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         f=lambda b:f"{b.get('mk')} {b.get('line')}/{b.get('side')} @{b.get('odds')} {b.get('t')} {b.get('pri') or ''} {b.get('top') or ''}".strip()
         print(('ĐỔI ' if f(p)!=f(o) else '    ')+f"{o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {f(p)} → {f(o)}")
+    for o in EN:   # mục 35: kèo đổi tier A/B so với phân tích trước – tin báo Nam liệt kê từng dòng
+        if DT.o_bm(o):
+            print(f"ĐỔI TIER A/B (mục 35) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)}: {DT.o_bm(o)}")
     # mục 34: giả định nổ bàn sớm – tin báo Nam phải nêu giả định + kèo gỡ live
     for o in EN:
         g=o.get('ns34') or {}
