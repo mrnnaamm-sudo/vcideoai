@@ -124,7 +124,7 @@ def moved(o1,o2,mk,side):
     (l1,a1,b1),(l2,a2,b2)=o1[mk],o2[mk]
     back=((l2-l1>=0.25) if side==0 else (l1-l2>=0.25)) if mk=='hc' else ((l2-l1<=-0.25) if side==0 else (l2-l1>=0.25))
     p1,p2=(a1,a2) if side==0 else (b1,b2)
-    return dict(back=back or ((l1==l2) and p2>=p1*1.05),txt=f"Pinnacle lần trước → lần chốt: mốc {l1:g} → {l2:g}, giá cửa chọn {p1} → {p2}")
+    return dict(back=back or ((l1==l2) and p2>=p1*1.05),txt=f"Giá lần trước → lần chốt: mốc {l1:g} → {l2:g}, giá cửa chọn {p1} → {p2}")
 ANTI_TC=None
 def anti_odds(ma,hn,an,market):
     """Mục 6/33 (Nam 11/12): giá Anti tìm được – khuon/anti.gia_chinh."""

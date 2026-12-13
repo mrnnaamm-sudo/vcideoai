@@ -2027,6 +2027,19 @@ def _ca33_khong_goi_khong_chan():
     with tempfile.TemporaryDirectory() as tmp:
         return anti.nap('2026-12-10',thu_muc=tmp,thu_muc_gia=tmp) is None
 
+def _ca32_ay_giai_nguoc():
+    """C32.1 (13/12 Marinos – Nagasaki): ghi chú mục 14(1) giá đi ngược không mang tên nhà cái lên AY."""
+    import re
+    src=open(Path(__file__).resolve().parents[1]/'khuon'/'chay.py',encoding='utf-8').read()
+    m=re.search(r'def moved\(.*?\n(?=\S)',src,re.S)
+    from khuon import gon as GON
+    ns={}; exec(m[0],ns)
+    mv=ns['moved']({'hc':(0.75,1.9,1.9)},{'hc':(0.5,1.92,1.88)},'hc',1)
+    return mv and not GON.loi_nguon(mv['txt']) and not GON.loi_nguon('Mục 14(1): '+mv['txt'])
+
+CASES+=[('32','C32.1 – ghi chú mục 14(1) giá đi ngược trong AY không ghi tên nhà cái (13/12)',_ca32_ay_giai_nguoc)]
+
+
 def _ca33_loc_giai():
     """12/12: lượt chốt chỉ kiểm gói của giải trong lượt – gói giải khác cùng ngày trượt khuôn không chặn; không lọc thì vẫn chặn."""
     import json as _js, tempfile, shutil
