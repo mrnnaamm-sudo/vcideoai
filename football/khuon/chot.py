@@ -122,7 +122,10 @@ def main():
         print(('ĐỔI ' if f(p)!=f(o) else '    ')+f"{o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {f(p)} → {f(o)}")
     for o in EN:   # mục 35: kèo đổi tier A/B so với phân tích trước – tin báo Nam liệt kê từng dòng
         if DT.o_bm(o):
-            print(f"ĐỔI TIER A/B (mục 35) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)}: {DT.o_bm(o)}")
+            # ĐX1 chạy song song 14–28/12 (Nam 14/12): ghi rõ tier nếu áp trần hạ 1 bậc – CHƯA ÁP, không đổi tier/Sheet
+            t1=DT.tier_dx1((o.get('truoc_chot') or {}).get('t'),o.get('t'),o.get('notes'),o.get('ev'))
+            dx1=f"THỬ ĐX1 (chạy thử 2 tuần, CHƯA ÁP): nếu áp trần hạ 1 bậc → {t1}" if t1!=o.get('t') else "THỬ ĐX1 (chạy thử 2 tuần, CHƯA ÁP): không khác"
+            print(f"ĐỔI TIER A/B (mục 35) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)}: {DT.o_bm(o)} • {dx1}")
     # mục 34: giả định nổ bàn sớm – tin báo Nam phải nêu giả định + kèo gỡ live
     for o in EN:
         g=o.get('ns34') or {}
