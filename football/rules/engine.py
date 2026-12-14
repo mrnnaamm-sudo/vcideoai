@@ -2,7 +2,7 @@
 Mọi tab phải chấm qua grade() + rank(); không giải nào được tự cài riêng quy tắc hay sửa tier bằng tay.
 Thứ tự áp (cố định): mục 6 → mục 8 → mục 5/29 (thẻ) → mục 28 (góc) → mục 30(c) (chấp góc) → mục 14(8) → mục 14(8b) → mục 7/27 (tin lực lượng) → mục 9 (Ưu tiên/TOP).
 Mỗi kèo trả về danh sách bước kiểm (steps) để đối chiếu: mục nào đã áp, kết quả, có đổi tier không."""
-import sys,os
+import sys,os,math
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import tier,tier_old
 from corner_style import verdict_flags
@@ -479,6 +479,130 @@ def gia_dinh_no_som(rows):
         b['steps'].append(('34','áp – kèo gỡ khi nổ sớm: '+chon+' (không đổi tier)',None))
 
 
+NS34H_MAU=3        # mục 34(h): ≥ 3 trận mẫu 'chết rõ' mới chọn kèo gỡ theo mẫu
+NS34H_TL=0.6       # mục 34(h): kèo gỡ theo mẫu phải đạt ≥ 60% trong các trận chết rõ
+NS34H_GIA=1.8      # mục 34(h): giá live tối thiểu của kèo gỡ
+NS34H_TT=('hc','tot','cor','h1','card','chc')
+_TEN_TT={'tot':'bàn','cor':'góc','h1':'góc H1','card':'thẻ'}
+# mục 34(h): (thị trường, cửa gốc) → (kèo gỡ khác thị trường được xét theo mẫu, kèo gỡ mặc định live). cửa: 1 = Xỉu, 0 = Tài, 'x' = đội chọn
+NS34H_GO={('tot',1):(('cor:tai',),'Tài bàn live'), ('tot',0):(('cor:xiu',),'Xỉu bàn live'),
+          ('cor',1):(('tot:tai',),'Tài góc live'), ('cor',0):(('tot:xiu',),'Xỉu góc live'),
+          ('h1',1):(('cor:tai',),'Tài góc H1 live'), ('h1',0):(('cor:xiu',),'Xỉu góc H1 live'),
+          ('card',1):((),'Tài thẻ live'), ('card',0):((),'Xỉu thẻ live'),
+          ('hc','x'):(('chc:doi','tot:tai','cor:tai'),'Tài bàn live'),
+          ('chc','x'):(('hc:doi_thu','cor:tai'),'Tài góc live')}
+
+
+def _gt(mk,q):
+    """Giá trị tổng của trận mẫu cho thị trường tài/xỉu (None = thiếu số liệu)."""
+    if mk=='tot':
+        return None if q.get('gf') is None or q.get('ga') is None else q['gf']+q['ga']
+    return q.get({'cor':'cor','h1':'h1','card':'cards'}[mk])
+
+
+def _hs(mk,q):
+    """Hiệu số (bàn / góc) của trận mẫu theo góc nhìn đội của mẫu."""
+    a,b=('gf','ga') if mk=='hc' else ('cf','ca')
+    return None if q.get(a) is None or q.get(b) is None else q[a]-q[b]
+
+
+def _cua(o,side,ten):
+    """Nhãn cửa của dòng o (side 0 = Tài / đội nhà). ten = (đội nhà, đội khách)."""
+    L=o['x']['line']
+    if o['mk'] in ('hc','chc'):
+        return f"{ten[side]} {_sg(L if side==0 else -L)} {'bàn' if o['mk']=='hc' else 'góc'}"
+    return f"{'Tài' if side==0 else 'Xỉu'} {_TEN_TT[o['mk']]} {_vn(L)}"
+
+
+def _an(o,side,doi,q):
+    """Cửa (o, side) có ăn ở trận mẫu q (q thuộc đội doi: 0 nhà, 1 khách) với mốc hiện tại không; None = thiếu số liệu."""
+    L=o['x']['line']
+    if o['mk'] in ('hc','chc'):
+        h=_hs(o['mk'],q)
+        if h is None: return None
+        m=h+(L if doi==0 else -L)          # hiệu số + mốc, theo góc nhìn đội của mẫu (mốc dòng tính cho đội nhà)
+        return m>0 if side==doi else m<0
+    v=_gt(o['mk'],q)
+    if v is None: return None
+    return v>L if side==0 else v<L
+
+
+def _kich_ban(mk,side,L,ten):
+    """Điều kiện kích hoạt 'kèo chết sớm' (mục 34h) và mốc thời gian chờ."""
+    if mk=='tot':
+        return ((f"≥ {max(2,math.ceil(L)-1)} bàn trước 30'","30'") if side==1 else
+                ("0–0 hết H1" if L<3 else "≤ 1 bàn hết H1","HT"))
+    if mk=='cor':
+        return ((f"≥ {math.ceil(L/2)} góc trước 30'","30'") if side==1 else (f"≤ {math.floor(L/4)} góc hết H1","HT"))
+    if mk=='h1':
+        return ((f"≥ {max(2,math.ceil(L)-1)} góc trước 25'","25'") if side==1 else ("≤ 1 góc đến 35'","35'"))
+    if mk=='card':
+        return ((f"≥ {math.ceil(L/2)} thẻ quy đổi hết H1","HT") if side==1 else ("0 thẻ hết H1","HT"))
+    doi,doi_thu=ten[side],ten[1-side]; lx=L if side==0 else -L
+    if mk=='hc':
+        return ((f"{doi_thu} dẫn trước 30'","30'") if lx<=0 else (f"{doi_thu} dẫn ≥ {math.ceil(lx)+1} bàn trước HT","HT"))
+    k=3 if lx<=0 else math.ceil(lx)+3
+    return (f"{doi_thu} hơn {doi} ≥ {k} góc hết H1","HT")
+
+
+def keo_chet_som(rows):
+    """Mục 34(h) (Nam 14/12, chỉ lượt chốt T−20, mọi tab): MỌI kèo tier A/B có giá (chấp bàn, Tài/Xỉu bàn, góc FT, góc H1, thẻ,
+    chấp góc chưa áp 34(a–g)) → ghi sẵn kịch bản 'kèo chết sớm' + KÈO GỠ ĐI RUNG: điều kiện kích hoạt (phút, tỉ số, số góc/thẻ),
+    kèo gỡ chọn theo mẫu 10 trận (trận mẫu kèo gốc 'chết rõ' – cửa nào của các thị trường khác trong trận ăn nhiều nhất, ≥ 3 trận
+    và ≥ 60%; không đạt → cửa ngược cùng thị trường live), mốc/giá live (≥ 1,80) và tiền (½ kèo gốc, tối đa bằng kèo gốc).
+    Chỉ ghi chú: KHÔNG đổi tier, Ưu tiên, TOP. Ghi b['ns34h'] (cổng C34.4–C34.6) và bước '34h'."""
+    for b in rows:
+        if b['mk'] not in NS34H_TT or not b.get('chot') or 'steps' not in b:
+            continue
+        b.pop('ns34h',None)
+        b['steps'][:]=[z for z in b['steps'] if z[0]!='34h']; b['notes'][:]=[n for n in b['notes'] if not n.startswith('⚡ KÈO CHẾT SỚM')]
+        x,s=b['x'],b['s']
+        if x.get('line') is None or s.get('side') is None:
+            b['steps'].append(('34h','không áp – chưa có mốc',None)); continue
+        if b['mk']=='chc' and (b.get('ns34') or {}).get('ap'):
+            b['ns34h']=dict(ap=False,ly_do='34a')
+            b['steps'].append(('34h','không áp – đã có giả định nổ sớm 34(a–g)',None)); continue
+        ap=b['t'] in ('A','B') and bool(s.get('odds'))
+        if not ap:
+            b['ns34h']=dict(ap=False,ly_do='tier' if b['t'] not in ('A','B') else 'gia')
+            b['steps'].append(('34h','không áp – '+('tier '+b['t'] if b['t'] not in ('A','B') else 'chờ giá'),None)); continue
+        mk,side,L=b['mk'],s['side'],x['line']; ten=(b['hn'],b['an'])
+        if mk in ('hc','chc'):
+            mau=[(side,q) for q in (b['H'] if side==0 else b['A'])]
+            lx=L if side==0 else -L; nguong=-1 if mk=='hc' else -2
+            chet=[(d,q) for d,q in mau if _hs(mk,q) is not None and _hs(mk,q)+lx<=nguong]
+        else:
+            mau=[(0,q) for q in b['H']]+[(1,q) for q in b['A']]
+            chet=[(d,q) for d,q in mau if _gt(mk,q) is not None and (_gt(mk,q)-L>=1 if side==1 else L-_gt(mk,q)>=1)]
+        ung=[]
+        for spec in NS34H_GO[(mk,side if mk not in ('hc','chc') else 'x')][0]:
+            m2,ai=spec.split(':')
+            o=next((r for r in rows if r is not b and r['mk']==m2 and (r.get('x') or {}).get('line') is not None),None)
+            if o is None: continue
+            sd={'tai':0,'xiu':1,'doi':side,'doi_thu':1-side}[ai]
+            kq=[_an(o,sd,d,q) for d,q in chet]; kq=[k for k in kq if k is not None]
+            if kq:
+                ung.append((sum(kq),len(kq),_cua(o,sd,ten),o['x']['line']))
+        ung.sort(key=lambda z:(-z[0]/z[1],-z[1]))
+        dat=[z for z in ung if z[1]>=NS34H_MAU and z[0]/z[1]>=NS34H_TL-1e-9]
+        kich,moc=_kich_ban(mk,side,L,ten)
+        goc=_cua(b,side,ten)
+        if dat:
+            best=dat[0]; go=f"{best[2]} (mốc live gần {_vn(best[3])})"; theo='mau'
+        else:
+            go=NS34H_GO[(mk,side if mk not in ('hc','chc') else 'x')][1].replace('<X>',ten[side]).replace('<Y>',ten[1-side])
+            go+=' (mẫu mỏng)' if len(chet)<NS34H_MAU else ' (mặc định)'; theo='mac_dinh'
+        bc=', '.join(f"{z[2]} {z[0]}/{z[1]}" for z in ung[:2])
+        txt=(f"⚡ KÈO CHẾT SỚM (mục 34h): đã vào {goc}; chết sớm khi {kich}"
+             f" • mẫu chết rõ {len(chet)}/{len(mau)}"+(f": {bc}" if bc else '')+
+             f" • gỡ: {go}, giá ≥ {NS34H_GIA:.2f}".replace('.',',')+", tiền ½ kèo gốc (≤ kèo gốc)"
+             f" • live: {kich} → vào gỡ; đến {moc} chưa xảy ra → giữ, không gỡ")
+        b['ns34h']=dict(ap=True,kich=kich,moc=moc,mau=len(mau),chet=len(chet),go=go,theo=theo,
+                        ung=[dict(cua=z[2],an=z[0],n=z[1]) for z in ung[:4]],txt=txt)
+        b['notes'].insert(0,txt)
+        b['steps'].append(('34h','áp – kèo chết sớm, gỡ: '+go+' (không đổi tier)',None))
+
+
 def rank(matches,slot_of):
     """Mục 9: tối đa 2 Ưu tiên/trận, 2 TOP/khung, thẻ tính riêng."""
     from khuon.nguon import apply
@@ -491,6 +615,7 @@ def rank(matches,slot_of):
             apply(b)
             b['rank_reason']=kiem_uu_tien(b)
         gia_dinh_no_som(rows)   # mục 34: chỉ lượt chốt, sau cổng nguồn, chỉ ghi chú (trước mục 9)
+        keo_chet_som(rows)      # mục 34(h): mọi kèo A/B lượt chốt – kịch bản chết sớm + kèo gỡ đi rung, chỉ ghi chú
         eligible=[b for b in rows if b['mk']!='card' and b['t'] in ('A','B')
                   and b['s']['odds'] and not b.get('abn') and not b['rank_reason']]
         _order(eligible)

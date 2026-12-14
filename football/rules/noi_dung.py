@@ -82,6 +82,34 @@ def loi_34(d,anchor):
     return err
 
 
+NS34H_TU=46371   # mục 34(h) bắt buộc ở mọi dòng kèo lượt chốt từ ngày 15/12/2026 (số ngày Sheet)
+
+
+def loi_34h(d):
+    """Cổng C34.4–C34.6 (mục 34(h), Nam 14/12): lượt chốt, mọi dòng kèo hc/tot/cor/h1/card/chc – có bước 34h + hồ sơ ns34h;
+    điều kiện áp đúng (tier A/B có giá; chấp góc đã áp 34(a)–(g) thì không áp); áp thì AY có kịch bản, kèo gỡ, cách đi live."""
+    from rules.engine import NS34H_TT
+    if d.get('mk') not in NS34H_TT:
+        return []
+    g=d.get('ns34h'); keys=[k for k,_,_ in d.get('steps') or []]; ay=d['asy'][6] or ''
+    if g is None and '34h' not in keys:
+        return ['C34.4 lượt chốt thiếu bước kèo chết sớm (mục 34h)'] if (d.get('odl') or [0])[0]>=NS34H_TU else []
+    if '34h' not in keys:
+        return ['C34.4 lượt chốt thiếu bước 34h hoặc hồ sơ kèo chết sớm (mục 34h)']
+    if g is None:   # chưa có mốc/cửa: bước 34h ghi 'không áp', không có hồ sơ
+        return ['C34.6 ghi kèo chết sớm ở kèo không đủ điều kiện'] if 'KÈO CHẾT SỚM' in ay else []
+    err=[]
+    phai=d['t'] in ('A','B') and bool(d['asy'][1]) and not (d['mk']=='chc' and (d.get('ns34') or {}).get('ap'))
+    if phai!=bool(g.get('ap')):
+        err.append(f"C34.5 điều kiện kèo chết sớm sai: {'phải áp' if phai else 'không được áp'} (tier {d['t']}, {d['mk']})")
+    co=all(k in ay for k in ('⚡ KÈO CHẾT SỚM (mục 34h)','gỡ:','live:'))
+    if g.get('ap') and not co:
+        err.append('C34.6 kết luận thiếu kịch bản chết sớm, kèo gỡ hoặc cách đi live')
+    if not g.get('ap') and 'KÈO CHẾT SỚM' in ay:
+        err.append('C34.6 ghi kèo chết sớm ở kèo không đủ điều kiện')
+    return err
+
+
 def loi_keo(rows,*,tab='J1'):
     err=[]
     by_match={}
@@ -176,6 +204,8 @@ def loi_keo(rows,*,tab='J1'):
         for r,d in group:
             if d['mk']=='chc' and d.get('chot'):
                 err.extend(f'{d.get("lab",mid)} AY{r}: {e}' for e in loi_34(d,anchor))
+            if d.get('chot'):
+                err.extend(f'{d.get("lab",mid)} AY{r}: {e}' for e in loi_34h(d))
             if anchor is not None:
                 av=anchor['asy'][3] or ''
                 fields={m:next((x for x in av.splitlines() if x.startswith(f'Mục {m}: ')),'')

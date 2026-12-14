@@ -131,6 +131,11 @@ def main():
         g=o.get('ns34') or {}
         if g.get('ap'):
             print(f"GIẢ ĐỊNH 34 {o['tab']}{o['row']} {o['lab'][:38]}: {g['txt']}")
+    # mục 34(h): kèo chết sớm mọi kèo A/B – tin báo Nam nêu kịch bản + kèo gỡ đi rung
+    for o in EN:
+        g=o.get('ns34h') or {}
+        if g.get('ap'):
+            print(f"KÈO CHẾT SỚM 34h {o['tab']}{o['row']} {o['lab'][:38]}: {g['txt']}")
 
 
 if __name__=='__main__':

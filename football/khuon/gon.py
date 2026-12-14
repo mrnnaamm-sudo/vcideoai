@@ -128,6 +128,10 @@ def rut_gon_ay(text, cap=None):
         text = re.sub(r"(⚡ GIẢ ĐỊNH NỔ SỚM \(mục 34\)[^•]*• [^•]*?), góc TB [\d,]+–[\d,]+", r"\1", text)
     if len(text) > cap:   # cuối cùng rút câu kịch bản mục 34
         text = text.replace(" → lui về giữ tỉ số, góc yếu •", " → góc yếu •")
+    if len(text) > cap:   # mục 34(h)(6): bỏ bằng chứng mẫu, giữ kịch bản, kèo gỡ và cách đi live
+        text = re.sub(r"(⚡ KÈO CHẾT SỚM \(mục 34h\)[^•]*?) • mẫu chết rõ [^•]*?(?= • )", r"\1", text)
+    if len(text) > cap:
+        text = text.replace(", tiền ½ kèo gốc (≤ kèo gốc) •", ", tiền ½ kèo gốc •")
     return text
 
 
