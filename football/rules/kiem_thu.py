@@ -2223,6 +2223,49 @@ def _ca34_no_som():
 CASES+=[('34','Mục 34 – lượt chốt: chấp góc A/B đội đi chấp góc, chấp bàn ≤ ½ → giả định nổ sớm + kèo gỡ live, không đổi tier; cổng C34 (Levante/Newcastle 12/12)',_ca34_no_som)]
 
 
+def _ca34h_chet_som():
+    """Mục 34(h) (Nam 14/12): lượt chốt, mọi kèo A/B có giá → kịch bản chết sớm + kèo gỡ đi rung, không đổi tier.
+    Xỉu bàn 2,5: mẫu chết rõ (≥ 3,5 bàn) 4 trận, Tài góc 9,5 ăn 4/4 → gỡ Tài góc 9,5; Tài bàn: không cửa đạt → Xỉu bàn live (mặc định);
+    chấp bàn đội nhà -0,5: đối thủ dẫn trước 30'; tier C / phân tích trước / chấp góc đã áp 34(a–g) → không áp. Cổng C34.4–C34.6."""
+    from rules.noi_dung import loi_34h
+    from khuon import gon as GON
+    def tran(mk='tot',side=1,line=2.5,t='B',chot=True,odds=1.9):
+        H=[_q(3,1,True,cf=8,ca=4,cor=12) for _ in range(4)]+[_q(1,0,True,cf=5,ca=3,cor=8) for _ in range(6)]
+        A=[_q(0,1,False,cf=3,ca=5,cor=8) for _ in range(10)]
+        b=bet(mk,line=line,side=side,H=H,A=A,chot=chot); b.update(t=t,steps=[('8','tier '+t,None)],notes=[]); b['s']['odds']=odds
+        k=bet('cor',line=9.5,side=0); k.update(t='C',steps=[],notes=[],H=H,A=A,chot=chot)
+        h=bet('hc',line=-0.5,side=0); h.update(t='C',steps=[],notes=[],H=H,A=A,chot=chot)
+        rows=[b,k,h] if mk!='hc' else [b,k]
+        engine.keo_chet_som(rows); return b
+    x=tran(); g=x['ns34h']
+    ok=(g['ap'] and g['chet']==4 and g['theo']=='mau' and g['go'].startswith('Tài góc 9,5') and "≥ 2 bàn trước 30'" in g['kich']
+        and x['t']=='B' and x['notes'][0].startswith('⚡ KÈO CHẾT SỚM (mục 34h)') and 'live:' in x['notes'][0] and 'giá ≥ 1,80' in x['notes'][0]
+        and any(z[0]=='34h' and z[1].startswith('áp') for z in x['steps']))
+    tai=tran(side=0,line=3.5)['ns34h']   # Tài 3,5: chết rõ = tổng ≤ 2,5 (16 trận) – Xỉu góc 9,5 ăn 16/16 → theo mẫu
+    ok=ok and tai['ap'] and tai['go'].startswith('Xỉu góc 9,5') and tai['kich']=='≤ 1 bàn hết H1'
+    hc=tran(mk='hc',side=0,line=-0.5)['ns34h']
+    ok=ok and hc['ap'] and hc['kich']=="Khach dẫn trước 30'" and hc['go']=='Tài bàn live (mẫu mỏng)'
+    the=tran(mk='card',side=1,line=4.5)['ns34h']
+    ok=ok and the['ap'] and the['go'].startswith('Tài thẻ live')
+    c=tran(t='C'); p=tran(chot=False)
+    ok=ok and not c['ns34h']['ap'] and any(z[0]=='34h' and z[1].startswith('không áp') for z in c['steps']) and 'ns34h' not in p
+    chc=bet('chc',line=-0.5,side=0,chot=True); chc.update(t='B',steps=[],notes=[],ns34=dict(ap=True))
+    engine.keo_chet_som([chc]); ok=ok and chc['ns34h']['ap'] is False
+    def d(b,ay=None,odl=46371):
+        return dict(mk=b['mk'],chot=True,t=b['t'],steps=b['steps'],ns34h=b.get('ns34h'),ns34=b.get('ns34'),odl=[odl],
+                    asy=['x',1.9,'','',b['t'],'',ay if ay is not None else ' • '.join(b['notes'])+' • Đã kiểm quy chuẩn: 34h'])
+    sai=d(x); sai['ns34h']=dict(x['ns34h'],ap=False)
+    cong=(not loi_34h(d(x)) and any('C34.6' in e for e in loi_34h(d(x,ay='Ưu tiên 1')))
+          and any('C34.5' in e for e in loi_34h(sai))
+          and any('C34.4' in e for e in loi_34h(dict(mk='tot',chot=True,t='B',steps=[],odl=[46371],asy=['x',1.9,'','','B','',''])))
+          and not loi_34h(dict(mk='tot',chot=True,t='B',steps=[],odl=[46370],asy=['x',1.9,'','','B','','']))
+          and not loi_34h(d(c)) and not loi_34h(d(chc)))
+    dai=GON.rut_gon_ay('x'*850+' • '+x['notes'][0])
+    gon=len(dai)<=1100 and 'mẫu chết rõ' not in dai and all(k in dai for k in ('⚡ KÈO CHẾT SỚM (mục 34h)','gỡ: Tài góc 9,5','live:'))
+    return ok and cong and gon
+CASES+=[('34','Mục 34(h) – lượt chốt: mọi kèo A/B có giá → kịch bản chết sớm + kèo gỡ đi rung (theo mẫu hoặc mặc định), không đổi tier; cổng C34.4–C34.6 (Nam 14/12)',_ca34h_chet_som)]
+
+
 def _ca32_gia_nguoc_khong_ten_nguon():
     """C32.1 (lỗi chốt J1 13/12 11:00, AY265): mục 14(1) giá đi ngược chép câu giá vào kết luận – không được có tên nhà cái/nguồn."""
     import ast,inspect
@@ -2236,8 +2279,6 @@ def _ca32_gia_nguoc_khong_ten_nguon():
 CASES+=[('32','Mục 32(a) C32.1 – câu giá đi ngược mục 14(1) trong kết luận không chứa tên nhà cái/nguồn (chốt J1 13/12 AY265)',_ca32_gia_nguoc_khong_ten_nguon)]
 
 
-if __name__=='__main__':
-    n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
 
 
 
@@ -2327,3 +2368,7 @@ CASES += [('35', 'Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→
           ('35', 'Mục 35(d) – dưới 10 kèo đã chấm chỉ theo dõi; từ 10 kèo lập đề xuất CHỜ DUYỆT', _ca35_de_xuat_cho_duyet),
           ('35', 'Mục 35(d) – ĐX1 chạy song song: chỉ báo tier nếu hạ tối đa 1 bậc, không đổi tier', _ca35_dx1_song_song),
           ('35', 'Mục 35(b)(f) – khung A5 có khối 7 đọc cột BM (CL BJ), chèn một lần; thiếu khối → C35.1', _ca35_khung_a5)]
+
+
+if __name__=='__main__':
+    n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
