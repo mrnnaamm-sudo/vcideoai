@@ -16,3 +16,15 @@ Chỉ đưa vào A1 khi có đủ dữ liệu (nhiều trận, RR rõ). Bài đ�
 - ĐX1: lượt chốt hạ tối đa 1 bậc so với phân tích trước (A→B, B→C+, C+→C); ngoại lệ vẫn hạ thẳng: 14(1) giá đi ngược, 26(e) lệch trụ cột, thiếu nguồn, thiếu/chờ giá, EV lúc chốt < 2%. Gồm ĐX2 (không cộng mục 8 với 27) và ĐX3 (EV 3,5–5% → C+).
 - Cách chạy: rules/doi_tier.py tính 'tier nếu áp ĐX1' (tier_dx1) và in dòng 'Song song ĐX1 … CHƯA ÁP' trong mục 35 của báo cáo RR ngày (ket_qua.py) và RR tuần. KHÔNG đổi tier, Sheet, Ưu tiên, TOP, A1.
 - Mốc xét: tuần 07–14/12 RR do đổi tier −4,05R → nếu áp ĐX1 −1,86R. Đến 28/12 (hoặc đủ ≥ 30 kèo đổi tier A/B đã chấm) báo Nam; ĐX1 vẫn dương thì đề xuất áp chính thức (sửa đồng bộ A1 = quy chuẩn = bộ máy, mục 0(j)). ĐX4 (giữ ngưỡng 27(f) 0,90; tỷ lệ < 0,75 phải kiểm lại nguồn đội hình) theo dõi cùng đợt.
+
+## 7. Review tuần 07–14/12/2026 – Nam duyệt 14/12 08:39 (trừ thẻ; ĐX1–ĐX4 vẫn chạy thử, chưa áp)
+| Mục review | Đã duyệt | Cách áp |
+|---|---|---|
+| Chấp góc FT âm hai tuần (73 kèo −9,50R) | Rà kịch bản nổ sớm, theo dõi RR kèo gỡ mục 34 | Đã có trong A1 34(f)/34(h); RR tuần sau tách RR kèo gỡ |
+| Tier B âm hai tuần (28 kèo −0,17R) | Rà ca hạ chồng T−20 cùng ĐX1 | Theo dõi trong ĐX1 chạy thử (mục 6), không đổi A1 |
+| Chấp bàn A/B (12 kèo +7,82R) | Thu thêm mẫu trước khi chỉnh điều kiện | Theo dõi, xét lại khi ≥ 30 kèo |
+| Mục 26(e) Ưu tiên (19 kèo +1,78R) | Giữ ghi nhận nhãn mất lúc chốt, tích lũy bảng trước/sau | Theo dõi bằng mục 35 + RR tuần |
+| Mục 8 A/B sát 6–8 điểm (12 kèo −0,03R) | Giữ ngưỡng 8 điểm | Không đổi |
+| Mục 35 hạ khỏi A/B | Theo dõi ĐX1 song song | Mục 6, báo Nam 28/12 |
+| Kiểm (9) công cụ lịch sử | Kiểm theo phiên bản trọng số | ĐÃ ÁP: rules/kiem_lech_tt.py dùng góc FT 10/30/60 chỉ từ 11/12 15:57 (PR 86), trước đó 40/30/30 → 09–14/12 0 cảnh báo |
+Mục thẻ (thẻ toàn bộ, thẻ vào T1): CHƯA duyệt, giữ chờ.

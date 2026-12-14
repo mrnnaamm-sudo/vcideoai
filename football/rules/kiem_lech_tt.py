@@ -8,6 +8,7 @@ Chỉ đọc, không sửa gì. Lỗi chấm → in 'SAI' kèm kèo; không lỗ
 import json,sys,glob,re,datetime as dt
 AP=dt.datetime(2026,11,28,10,40)          # thời điểm áp quy tắc (giờ VN)
 NG=0.08
+COR_10_30_60=dt.datetime(2026,12,11,15,57)   # mục 8 góc FT 10/30/60 áp từ PR 86 (aefaad1, 11/12 15:57 VN); trước đó 40/30/30
 def rr(r,o):
     return {'Thắng':o-1,'Thắng nửa':(o-1)/2,'Hoàn':0,'Thua nửa':-0.5,'Thua':-1}.get(r)
 def kiem(engine,ngay):
@@ -23,7 +24,8 @@ def kiem(engine,ngay):
                 if abs(pf2-o['pf'])>1e-6: err.append(f"{tag}: mục 8 AT/AU: xác suất công bằng lưu {o['pf']:.4f} ≠ tính lại {pf2:.4f}")
             pm_gia=(o['evm']+1)/o['odds']
             psa=(o['ps']+o['pf'])/2
-            w=(0.1,0.3,0.6) if o['mk']=='cor' else (0.4,0.3,0.3)   # mục 8 (Nam 11/12, PR 86): góc FT 10/30/60
+            # trọng số theo phiên bản tại giờ đá (review tuần 07–14/12, Nam duyệt 14/12): góc FT 10/30/60 chỉ từ 11/12 15:57
+            w=(0.1,0.3,0.6) if o['mk']=='cor' and ko>=COR_10_30_60 else (0.4,0.3,0.3)
             ev_check=o['odds']*(w[0]*pm_gia+w[1]*psa+w[2]*o['pf'])-1
             if abs(psa-o['psa'])>1e-6 or abs(ev_check-o['ev'])>1e-6:
                 err.append(f"{tag}: mẫu co hoặc EV không khớp mục 8")
