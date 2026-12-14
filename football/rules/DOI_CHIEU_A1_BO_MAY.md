@@ -1,16 +1,16 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 14/12/2026 08:12 (giờ VN) • Mã phiên bản quy chuẩn: **7a6f53463277** • Bộ máy ghim: **7a6f53463277**
-**KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
+Lập lúc 14/12/2026 08:14 (giờ VN) • Mã phiên bản quy chuẩn: **7a6f53463277** • Bộ máy ghim: **7a6f53463277**
+**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 0ed5c185279a | LỆCH | chưa đọc |
-| Ngoại hạng Anh | 0ed5c185279a | LỆCH | chưa đọc |
-| La Liga | 0ed5c185279a | LỆCH | chưa đọc |
-| Bundesliga | 0ed5c185279a | LỆCH | chưa đọc |
-| Europa League | 0ed5c185279a | LỆCH | chưa đọc |
-| J1 League | 0ed5c185279a | LỆCH | chưa đọc |
+| Champions League | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
 ## 2. Ca kiểm ý nghĩa: 262/262 ĐẠT
 
