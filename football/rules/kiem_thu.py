@@ -2294,6 +2294,17 @@ def _ca35_de_xuat_cho_duyet():
     return len(it) == 1 and 'chưa đủ' in it[0] and len(nhieu) == 2 and all('đề xuất' in x for x in nhieu)
 
 
+def _ca35_dx1_song_song():
+    from rules import doi_tier as DT
+    ok = (DT.tier_dx1('B', 'C', [], 0.04) == 'C+' and DT.tier_dx1('A', 'C', [], 0.15) == 'B'
+          and DT.tier_dx1('A', 'C+', [], 0.09) == 'B' and DT.tier_dx1('B', 'C+', [], 0.1) == 'C+'
+          and DT.tier_dx1('B', 'C', ['Mục 14(1): giá đi ngược'], 0.1) == 'C'
+          and DT.tier_dx1('B', 'C', [], 0.01) == 'C' and DT.tier_dx1('C', 'B') == 'B')
+    d = dict(tab='LL', lab='X – Y', mk='tot', row=1, odds=1.9, truoc=dict(t='B'), chot=dict(t='C'), t_dx1='C+')
+    DT.gan_ket_qua([d], [dict(tab='LL', row=1, res='Thắng')])
+    return ok and abs(d['rr_dx1'] - (-0.5 * 0.9)) < 1e-9 and abs(d['rr_doi'] + 0.9) < 1e-9 and 'CHƯA ÁP' in DT.dong_dx1([d])
+
+
 def _ca35_khung_a5():
     from khuon import hien_thi as H
     import re as _re
@@ -2314,4 +2325,5 @@ CASES += [('35', 'Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→
           ('35', 'Mục 35(b) – đánh giá vào/bỏ + RR 1R + RR do đổi tier (vốn A/B 1R, C+ ½R, C 0) và bảng dưới RR ngày', _ca35_danh_gia_rr),
           ('35', 'Mục 35(a) – lượt chốt lưu tier phân tích trước, chốt lại giữ ảnh cũ, ô BM "B → C • trước: …"', _ca35_chot_o_bm),
           ('35', 'Mục 35(d) – dưới 10 kèo đã chấm chỉ theo dõi; từ 10 kèo lập đề xuất CHỜ DUYỆT', _ca35_de_xuat_cho_duyet),
+          ('35', 'Mục 35(d) – ĐX1 chạy song song: chỉ báo tier nếu hạ tối đa 1 bậc, không đổi tier', _ca35_dx1_song_song),
           ('35', 'Mục 35(b)(f) – khung A5 có khối 7 đọc cột BM (CL BJ), chèn một lần; thiếu khối → C35.1', _ca35_khung_a5)]

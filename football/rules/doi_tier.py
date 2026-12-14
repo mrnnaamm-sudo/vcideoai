@@ -98,6 +98,23 @@ def danh_gia(truoc, chot, res):
     return 'Bỏ lỡ kèo thắng' if thang else 'Bỏ đúng – tránh thua' if thua else 'Hoàn'
 
 
+# ĐX1 – trần hạ 1 bậc ở lượt chốt T−20: CHẠY SONG SONG (Nam duyệt 14/12, 2 tuần 14–28/12; rules/BAI_HOC_THEO_DOI.md #6).
+# Chỉ tính 'tier nếu áp ĐX1' để so trong báo cáo RR ngày/tuần; KHÔNG đổi tier, Sheet, Ưu tiên, TOP (mục 35(d)(e)).
+BAC = ('A', 'B', 'C+', 'C')
+DX1_NGOAI_LE = ('14(1)', '26(e)', 'hiếu nguồn', 'chờ giá', 'hiếu giá')
+
+
+def tier_dx1(truoc, chot, notes=(), ev=None):
+    """Tier lúc chốt nếu áp ĐX1: hạ tối đa 1 bậc so với phân tích trước; ngoại lệ vẫn hạ thẳng (giá đi ngược 14(1),
+    lệch trụ cột 26(e), thiếu nguồn, thiếu/chờ giá, EV lúc chốt < 2%)."""
+    if truoc not in BAC or chot not in BAC or BAC.index(chot) - BAC.index(truoc) <= 1:
+        return chot
+    s = ' '.join(str(x) for x in notes or ())
+    if any(k in s for k in DX1_NGOAI_LE) or (ev is not None and ev < 0.02):
+        return chot
+    return BAC[BAC.index(truoc) + 1]
+
+
 def khoa(b):
     ident = b.get('identity')
     return (b['tab'], str(b.get('mid') or (ident[1] if ident else b.get('lab'))), b['mk'])
@@ -154,7 +171,8 @@ def dung_lai(ngay, thu_muc=ROOT / 'results', engine=None, giai=None):
         if la_doi_ab(truoc.get('t'), chot.get('t')):
             out.append(dict(tab=k[0], row=chot.get('row'), lab=chot.get('lab'), mk=k[2], time=chot.get('time'),
                             truoc=truoc, chot=anh(chot), odds=chot.get('odds'), o=nhan_o(truoc, anh(chot)),
-                            ly_do=ly_do(chot)))
+                            ly_do=ly_do(chot),
+                            t_dx1=tier_dx1(truoc.get('t'), chot.get('t'), chot.get('notes'), chot.get('ev'))))
     return out, thieu
 
 
@@ -203,6 +221,8 @@ def gan_ket_qua(ds, ket_qua=None, sheet=None):
         d['chieu'] = chieu(d['truoc']['t'], d['chot']['t'])
         # RR do đổi tier = (vốn theo tier chốt − vốn theo tier phân tích trước) × RR 1R (cùng cửa chốt)
         d['rr_doi'] = None if d['rr'] is None else (VON.get(d['chot']['t'], 0) - VON.get(d['truoc']['t'], 0)) * d['rr']
+        t1 = d.get('t_dx1') or d['chot']['t']
+        d['rr_dx1'] = None if d['rr'] is None else (VON.get(t1, 0) - VON.get(d['truoc']['t'], 0)) * d['rr']
         d['doi_cua'] = (d['truoc'].get('side'), d['truoc'].get('line')) != (d['chot'].get('side'), d['chot'].get('line'))
     return ds
 
@@ -212,7 +232,8 @@ def tong(ds):
         xong = [d for d in rows if d['rr'] is not None]
         return dict(n=len(rows), xong=len(xong), thang=sum(str(d['res']).startswith('Thắng') for d in xong),
                     thua=sum(str(d['res']).startswith('Thua') for d in xong), rr=sum(d['rr'] for d in xong),
-                    rr_doi=sum(d['rr_doi'] for d in xong))
+                    rr_doi=sum(d['rr_doi'] for d in xong), rr_dx1=sum(d.get('rr_dx1') or 0 for d in xong),
+                    khac_dx1=sum((d.get('t_dx1') or d['chot']['t']) != d['chot']['t'] for d in rows))
     return {'lên': g([d for d in ds if d['chieu'] == 'lên']), 'xuống': g([d for d in ds if d['chieu'] == 'xuống']),
             'A↔B': g([d for d in ds if d['chieu'] == 'A↔B']), 'tất cả': g(ds)}
 
@@ -236,7 +257,8 @@ def bang_ngay(ngay, ds):
         md += ['', f"Lên A/B (vào): {t['lên']['n']} kèo, đã chấm {t['lên']['xong']} ({t['lên']['thang']}T–{t['lên']['thua']}B), "
                    f"RR {_r(t['lên']['rr'])} • Hạ khỏi A/B (bỏ): {t['xuống']['n']} kèo, đã chấm {t['xuống']['xong']} "
                    f"({t['xuống']['thang']} kèo thắng bị bỏ lỡ), RR nếu vào {_r(t['xuống']['rr'])} • A↔B: {t['A↔B']['n']} kèo, "
-                   f"RR {_r(t['A↔B']['rr'])} • RR do đổi tier (vốn chốt − vốn trước): {_r(t['tất cả']['rr_doi'])}"]
+                   f"RR {_r(t['A↔B']['rr'])} • RR do đổi tier (vốn chốt − vốn trước): {_r(t['tất cả']['rr_doi'])}",
+               '', dong_dx1(ds)]
     rows = [[TIEU_DE, '', '', '', '', '', '', '', ''],
             ['Kèo (tab • trận • thị trường)', 'Tier trước → chốt', 'Odds', 'Kết quả', 'RR 1R', 'RR do đổi tier', '', 'Đánh giá', '']]
     for d in ds:
@@ -246,6 +268,15 @@ def bang_ngay(ngay, ds):
     if not ds:
         rows.append(['Không có kèo đổi tier A/B', '', '', '', '', '', '', '', ''])
     return '\n'.join(md), rows
+
+
+def dong_dx1(ds):
+    """Dòng so sánh chạy song song ĐX1 (chỉ báo cáo, chưa áp)."""
+    t = tong(ds)['tất cả']
+    kh = [d for d in ds if (d.get('t_dx1') or d['chot']['t']) != d['chot']['t']]
+    ct = '; '.join(f"{d['lab']} {TT.get(d['mk'], d['mk'])}: {d['chot']['t']} → {d['t_dx1']} ({d['res']})" for d in kh)
+    return (f"Song song ĐX1 (trần hạ 1 bậc lúc chốt – CHƯA ÁP, theo dõi 14–28/12): {len(kh)} kèo khác tier"
+            + (f" – {ct}" if ct else '') + f" • RR do đổi tier hiện hành {_r(t['rr_doi'])} | nếu áp ĐX1 {_r(t['rr_dx1'])}")
 
 
 def ke_hoach_bm(ds, before):
@@ -293,6 +324,7 @@ def ra_soat_tuan(tu, den, theo_ngay):
     so_ngay = len(theo_ngay) or 1
     md.append(f"Độ ổn định: {len(ds)} kèo đổi tier A/B trong {so_ngay} ngày có chốt; "
               f"{sum(d['doi_cua'] for d in ds)} kèo đổi cả cửa/mốc lúc chốt; chiều đổi lên {t['lên']['n']} / xuống {t['xuống']['n']} / A↔B {t['A↔B']['n']}.")
+    md += ['', dong_dx1(ds)]
     md += ['', '### Đề xuất (CHỜ NAM DUYỆT – mục 35(d), 0k(2); không tự đổi tier, ngưỡng hay quy tắc)']
     md += de_xuat(t, len(xong))
     return '\n'.join(md)
