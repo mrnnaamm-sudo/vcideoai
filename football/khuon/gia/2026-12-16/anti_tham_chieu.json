@@ -1,0 +1,1002 @@
+{
+ "J1": {
+  "Gamba Osaka – Kashiwa Reysol": {
+   "goi": "J1_truoc_1325.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-14T13:26:49+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Gamba Osaka +0,5",
+     "gia1": 1.893,
+     "cua2": "Kashiwa Reysol -0,5",
+     "gia2": 1.962
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Gamba Osaka -0,5",
+     "gia1": 3.51,
+     "cua2": "Kashiwa Reysol +0,5",
+     "gia2": 1.308
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Gamba Osaka -0,25",
+     "gia1": 3.11,
+     "cua2": "Kashiwa Reysol +0,25",
+     "gia2": 1.373
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Gamba Osaka 0",
+     "gia1": 2.71,
+     "cua2": "Kashiwa Reysol 0",
+     "gia2": 1.478
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Gamba Osaka +0,25",
+     "gia1": 2.17,
+     "cua2": "Kashiwa Reysol -0,25",
+     "gia2": 1.714
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Gamba Osaka +0,75",
+     "gia1": 1.676,
+     "cua2": "Kashiwa Reysol -0,75",
+     "gia2": 2.24
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Gamba Osaka +1",
+     "gia1": 1.472,
+     "cua2": "Kashiwa Reysol -1",
+     "gia2": 2.73
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 1.25,
+     "cua1": "Gamba Osaka +1,25",
+     "gia1": 1.377,
+     "cua2": "Kashiwa Reysol -1,25",
+     "gia2": 3.09
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 1.5,
+     "cua1": "Gamba Osaka +1,5",
+     "gia1": 1.316,
+     "cua2": "Kashiwa Reysol -1,5",
+     "gia2": 3.45
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.806,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.04
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.196,
+     "cua2": "Xỉu 1,5",
+     "gia2": 4.58
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.465,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.72
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.645,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.27
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.05,
+     "cua2": "Xỉu 3",
+     "gia2": 1.787
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.33,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.613
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.58,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.498
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 4.58,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.196
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "Oddspedia / JohnnyBet (thị trường chung)",
+     "gia": {
+      "Gamba Osaka": 3.61,
+      "Hòa": 3.7,
+      "Kashiwa Reysol": 1.9
+     },
+     "thoi_diem": "2026-12-14T13:35:00+07:00"
+    }
+   ],
+   "gia_goi_truoc": [],
+   "t20": null,
+   "trong_tai": {
+    "ly_do_chua_cong_bo": "JFA/J.League chưa công bố tổ trọng tài bắt chính và VAR cho vòng 16 ngày 16/12/2026 tại thời điểm thu (14/12/2026; thường công bố sát ngày thi đấu)"
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-16T15:00:00+07:00",
+    "nha": {
+     "so_do": "4-1-4-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (lastStarting11)",
+       "so_do": "4-1-4-1",
+       "xi": [
+        "Jun Ichimori",
+        "Soya Fujiwara",
+        "Ginjiro Ikegaya",
+        "Shinnosuke Nakatani",
+        "Shinya Nakano",
+        "Juanpe",
+        "Ryoya Yamashita",
+        "Shuto Abe",
+        "Taiki Tono",
+        "Ryotaro Meshino",
+        "Deniz Hümmet"
+       ],
+       "khac_biet": "Khác Forebet ở cặp Ginjiro Ikegaya & Taiki Tono thay bằng Shogo Sasaki & Rin Mito"
+      },
+      {
+       "nguon": "Forebet 14/12",
+       "so_do": "4-1-4-1",
+       "xi": [
+        "Jun Ichimori",
+        "Shinya Nakano",
+        "Soya Fujiwara",
+        "Shogo Sasaki",
+        "Shinnosuke Nakatani",
+        "Juanpe",
+        "Ryoya Yamashita",
+        "Shuto Abe",
+        "Ryotaro Meshino",
+        "Rin Mito",
+        "Deniz Hümmet"
+       ],
+       "khac_biet": "Shogo Sasaki & Rin Mito thay Ginjiro Ikegaya & Taiki Tono so với FotMob"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (lastStarting11)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Kengo Nagai",
+        "Yusei Yamanouchi",
+        "Taiyo Koga",
+        "Daiki Sugioka",
+        "Tojiro Kubo",
+        "Nobuteru Nakagawa",
+        "Sachiro Toshima",
+        "Keita Endo",
+        "Yoshio Koizumi",
+        "Hinata Yamauchi",
+        "Shota Fujio"
+       ],
+       "khac_biet": "Khác Forebet/ScoutingStats ở Sachiro Toshima & Shota Fujio thay bằng Riki Harakawa & Mao Hosoya"
+      },
+      {
+       "nguon": "Forebet / ScoutingStats 14/12",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Kengo Nagai",
+        "Yusei Yamanouchi",
+        "Taiyo Koga",
+        "Daiki Sugioka",
+        "Tojiro Kubo",
+        "Nobuteru Nakagawa",
+        "Riki Harakawa",
+        "Keita Endo",
+        "Yoshio Koizumi",
+        "Hinata Yamauchi",
+        "Mao Hosoya"
+       ],
+       "khac_biet": "Riki Harakawa & Mao Hosoya thay Sachiro Toshima & Shota Fujio so với FotMob"
+      }
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6050022 không có xg"
+    },
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6050014 không có xg"
+    },
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6050006 không có xg"
+    },
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6049998 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6050016 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6050008 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6050002 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6049997 không có xg"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2026-10-03 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2026-10-03 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2026-10-03 Kashiwa Reysol–Gamba Osaka: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-02-18 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-10-01 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-05-14 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-09-26 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-04-11 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-10-24 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-09-09 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-02-16 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2020-02-16 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2020-02-16 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-12-01 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-03-18 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-09-20 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2017-09-20 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2017-09-20 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-08-19 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2017-08-19 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-03-05 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2017-03-05 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2017-03-05 Kashiwa Reysol–Gamba Osaka: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-07-23 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-04-15 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-09-26 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-06-23 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2015-06-23 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-10-22 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2014-10-22 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-04-29 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2014-04-29 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2014-04-29 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-01-01 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-01-01 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2013-01-01 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-11-07 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-11-07 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2012-11-07 Kashiwa Reysol–Gamba Osaka: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-08-08 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-08-08 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2012-08-08 Kashiwa Reysol–Gamba Osaka: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-07-25 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-07-25 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2012-07-25 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-06-30 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-06-30 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2012-06-30 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-08-24 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-08-24 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-08-24 Gamba Osaka–Kashiwa Reysol: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-06-22 Kashiwa Reysol–Gamba Osaka: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-06-22 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-06-22 Kashiwa Reysol–Gamba Osaka: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-06-22 Kashiwa Reysol–Gamba Osaka: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-11-17 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2010-11-17 Gamba Osaka–Kashiwa Reysol: FotMob không có goc_ft"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "ClubElo chỉ có xếp hạng đội (375 vs 188), không công bố xác suất thắng-hòa-thua cho J1 League"
+    },
+    {
+     "muc": "trong_tai",
+     "ly_do": "JFA/J.League chưa công bố tổ trọng tài cho vòng 16 ngày 16/12/2026 – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức J1 League dự kiến công bố ~15:00+07:00 ngày 16/12 (2 giờ trước giờ đá) – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "gia.cor",
+     "ly_do": "Pinnacle chưa mở (pinnacle_mo chỉ có hc/tot); đã thử bet365, Oddspedia, OddsPortal, AiScore, TotalCorner nhưng chưa có đủ 2 cửa góc FT công khai"
+    },
+    {
+     "muc": "gia.h1",
+     "ly_do": "Pinnacle chưa mở; đã thử bet365, Oddspedia, OddsPortal, AiScore, TotalCorner nhưng chưa có đủ 2 cửa góc H1 công khai"
+    },
+    {
+     "muc": "gia.chc",
+     "ly_do": "Pinnacle chưa mở; đã thử bet365, Oddspedia, OddsPortal, AiScore, TotalCorner nhưng chưa có đủ 2 cửa chấp góc FT công khai"
+    }
+   ]
+  },
+  "Kashima Antlers – Machida Zelvia": {
+   "goi": "J1_truoc_1325.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-14T13:26:49+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Kashima Antlers 0",
+     "gia1": 1.781,
+     "cua2": "Machida Zelvia 0",
+     "gia2": 2.1
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Kashima Antlers -1",
+     "gia1": 4.14,
+     "cua2": "Machida Zelvia +1",
+     "gia2": 1.239
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Kashima Antlers -0,75",
+     "gia1": 3.0,
+     "cua2": "Machida Zelvia +0,75",
+     "gia2": 1.395
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Kashima Antlers -0,5",
+     "gia1": 2.47,
+     "cua2": "Machida Zelvia +0,5",
+     "gia2": 1.562
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Kashima Antlers -0,25",
+     "gia1": 2.12,
+     "cua2": "Machida Zelvia +0,25",
+     "gia2": 1.746
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Kashima Antlers +0,25",
+     "gia1": 1.556,
+     "cua2": "Machida Zelvia -0,25",
+     "gia2": 2.5
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Kashima Antlers +0,5",
+     "gia1": 1.427,
+     "cua2": "Machida Zelvia -0,5",
+     "gia2": 2.9
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Kashima Antlers +0,75",
+     "gia1": 1.292,
+     "cua2": "Machida Zelvia -0,75",
+     "gia2": 3.63
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Kashima Antlers +1",
+     "gia1": 1.165,
+     "cua2": "Machida Zelvia -1",
+     "gia2": 5.31
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.847,
+     "cua2": "Xỉu 2,25",
+     "gia2": 1.99
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.342,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.431,
+     "cua2": "Xỉu 1,75",
+     "gia2": 2.85
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.568,
+     "cua2": "Xỉu 2",
+     "gia2": 2.44
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.11,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.746
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.44,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.565
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-14T13:25:32+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 3.75,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.269
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "Oddspedia",
+     "gia": {
+      "Kashima Antlers": 2.2,
+      "Hòa": 3.25,
+      "Machida Zelvia": 3.1
+     },
+     "thoi_diem": "2026-12-14T13:35:00+07:00"
+    },
+    {
+     "thi_truong": "Tài/Xỉu 2,5 (tham khảo từng cửa lệch nhà cái)",
+     "nha_cai": "1xBet (Tài) / Unibet (Xỉu)",
+     "moc": 2.5,
+     "cua1": "Tài 2,5 (1xBet)",
+     "gia1": 2.12,
+     "cua2": "Xỉu 2,5 (Unibet)",
+     "gia2": 1.76,
+     "thoi_diem": "2026-12-14T13:35:00+07:00"
+    }
+   ],
+   "gia_goi_truoc": [],
+   "t20": null,
+   "trong_tai": {
+    "ly_do_chua_cong_bo": "JFA/J.League chưa công bố tổ trọng tài bắt chính và VAR cho vòng 16 ngày 16/12/2026 tại thời điểm thu (14/12/2026; thường công bố sát ngày thi đấu)"
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-16T15:00:00+07:00",
+    "nha": {
+     "so_do": "4-4-2",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (lastStarting11)",
+       "so_do": "4-4-2",
+       "xi": [
+        "Tomoki Hayakawa",
+        "Keisuke Tsukui",
+        "Naomichi Ueda",
+        "Anthony Motosuna",
+        "Ryoya Ogawa",
+        "Yan Matheus",
+        "Gaku Shibasaki",
+        "Matheus Bueno",
+        "Yuta Matsumura",
+        "Yuma Suzuki",
+        "Léo Ceará"
+       ],
+       "khac_biet": "Khác Forebet ở Anthony Motosuna, Gaku Shibasaki, Yan Matheus & Yuma Suzuki vs Kaito Chida, Kento Misao, Élber & Aleksandar Čavrić"
+      },
+      {
+       "nguon": "Forebet 14/12",
+       "so_do": "4-4-2",
+       "xi": [
+        "Tomoki Hayakawa",
+        "Keisuke Tsukui",
+        "Naomichi Ueda",
+        "Kaito Chida",
+        "Ryoya Ogawa",
+        "Élber",
+        "Kento Misao",
+        "Matheus Bueno",
+        "Yuta Matsumura",
+        "Aleksandar Čavrić",
+        "Léo Ceará"
+       ],
+       "khac_biet": "Kento Misao (hết án treo giò), Kaito Chida, Élber & Aleksandar Čavrić thay Gaku Shibasaki, Anthony Motosuna, Yan Matheus & Yuma Suzuki"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (lastStarting11)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Kosei Tani",
+        "Daihachi Okamura",
+        "Kim Min-Tae",
+        "Gen Shōji",
+        "Henry Mochizuki",
+        "Hiroyuki Mae",
+        "Neta Lavi",
+        "Yuki Soma",
+        "Yusuke Matsuo",
+        "Takuma Nishimura",
+        "Tete Yengi"
+       ],
+       "khac_biet": "Khác Forebet ở Yusuke Matsuo vs Mitchell Duke (người lập cú đúp khi vào sân từ ghế dự bị trận 12/12)"
+      },
+      {
+       "nguon": "Forebet 14/12",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Kosei Tani",
+        "Daihachi Okamura",
+        "Kim Min-Tae",
+        "Gen Shōji",
+        "Henry Mochizuki",
+        "Hiroyuki Mae",
+        "Neta Lavi",
+        "Yuki Soma",
+        "Takuma Nishimura",
+        "Tete Yengi",
+        "Mitchell Duke"
+       ],
+       "khac_biet": "Mitchell Duke thay Yusuke Matsuo so với FotMob"
+      }
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6050023 không có xg"
+    },
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6050015 không có xg"
+    },
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6050007 không có xg"
+    },
+    {
+     "muc": "phong_do.nha.xg",
+     "ly_do": "FotMob FM-6049999 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6054842 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6054841 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6054838 không có xg"
+    },
+    {
+     "muc": "phong_do.khach.xg",
+     "ly_do": "FotMob FM-6054837 không có xg"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2025-08-27 Machida Zelvia–Kashima Antlers: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2024-05-22 Machida Zelvia–Kashima Antlers: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2024-05-22 Machida Zelvia–Kashima Antlers: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2024-05-22 Machida Zelvia–Kashima Antlers: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-07-11 Kashima Antlers–Machida Zelvia: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2018-07-11 Kashima Antlers–Machida Zelvia: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2018-07-11 Kashima Antlers–Machida Zelvia: FotMob không có vang"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "ClubElo chỉ có xếp hạng đội (123 vs 112), không công bố xác suất thắng-hòa-thua cho J1 League"
+    },
+    {
+     "muc": "trong_tai",
+     "ly_do": "JFA/J.League chưa công bố tổ trọng tài cho vòng 16 ngày 16/12/2026 – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức J1 League dự kiến công bố ~15:00+07:00 ngày 16/12 (2 giờ trước giờ đá) – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "gia.cor",
+     "ly_do": "Pinnacle chưa mở (pinnacle_mo chỉ có hc/tot); đã thử bet365, Oddspedia, OddsPortal, AiScore, TotalCorner nhưng chưa có đủ 2 cửa góc FT công khai"
+    },
+    {
+     "muc": "gia.h1",
+     "ly_do": "Pinnacle chưa mở; đã thử bet365, Oddspedia, OddsPortal, AiScore, TotalCorner nhưng chưa có đủ 2 cửa góc H1 công khai"
+    },
+    {
+     "muc": "gia.chc",
+     "ly_do": "Pinnacle chưa mở; đã thử bet365, Oddspedia, OddsPortal, AiScore, TotalCorner nhưng chưa có đủ 2 cửa chấp góc FT công khai"
+    }
+   ]
+  }
+ }
+}
