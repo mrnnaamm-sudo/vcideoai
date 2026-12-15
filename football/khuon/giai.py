@@ -25,7 +25,49 @@ COT = dict(ngay='AQ', tran='AR', gio='BC', phan_tich='AS', gia='AT', mau_keo='AU
            het_trong_tai='BZ', het_phong_do='CO')
 CL_COT = {k:addr(coord(c+'1')[0]-3,1)[:-1] for k,c in COT.items()}
 CHOT_TEXT = 'Chốt giá và đội hình 20 phút trước giờ đá'
-NGUON_TEXT = ('Mẫu 10 trận VĐQG + cúp châu lục • Giá bàn lấy sát giờ, giá góc/thẻ người dùng gửi • '
+# Mục 1 (Nam 15/12): mẫu phong độ 15 trận VĐQG + cúp châu lục cho trận từ 17/12/2026 (giờ VN); trận trước đó giữ 10.
+import datetime as _dt
+MAU_TRAN = 15
+MAU_TRAN_CU = 10
+MAU_TU_NGAY = _dt.date(2026, 12, 17)
+MAU_TOI_THIEU = 8   # mục 8/15: dưới 8 trận đủ số liệu → C (không đổi)
+
+
+def mau_tran(ngay=None):
+    """Số trận mẫu mục 1 theo ngày đá (giờ VN): date/datetime, 'dd/mm/YYYY', 'YYYY-MM-DD…' hoặc số ngày Sheet."""
+    if ngay is None or ngay == '':
+        return MAU_TRAN
+    d = ngay
+    if isinstance(d, _dt.datetime):
+        d = d.date()
+    elif isinstance(d, (int, float)):
+        d = _dt.date(1899, 12, 30) + _dt.timedelta(days=int(d))
+    elif isinstance(d, str):
+        t = d.strip()
+        try:
+            d = (_dt.datetime.strptime(t[:10], '%d/%m/%Y') if '/' in t[:10] else _dt.datetime.fromisoformat(t[:10])).date()
+        except ValueError:
+            return MAU_TRAN
+    return MAU_TRAN if d >= MAU_TU_NGAY else MAU_TRAN_CU
+
+
+def mau_tran_kick(kick):
+    """Như mau_tran, từ giờ đá ISO UTC ('...Z') đổi sang ngày giờ VN."""
+    if not kick:
+        return MAU_TRAN
+    if isinstance(kick, _dt.datetime):
+        t = kick
+    else:
+        try:
+            t = _dt.datetime.fromisoformat(str(kick).replace('Z', '+00:00'))
+        except ValueError:
+            return mau_tran(str(kick))
+    if t.tzinfo is not None:
+        t = t.astimezone(_dt.timezone(_dt.timedelta(hours=7)))
+    return mau_tran(t)
+
+
+NGUON_TEXT = ('Mẫu 15 trận VĐQG + cúp châu lục • Giá bàn lấy sát giờ, giá góc/thẻ người dùng gửi • '
               'Chốt 20 phút trước giờ đá')   # mục 32: không ghi tên nguồn
 NHAN_TRONG_TAI=('CHỜ CÔNG BỐ','MẪU MỎNG','TRUNG BÌNH','CHẶT TAY','NHẸ TAY')
 TRONG_TAI_TEXT = ' • Trọng tài: mẫu 12 tháng'

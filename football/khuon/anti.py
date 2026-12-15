@@ -201,7 +201,7 @@ def _kiem_pinnacle_mo(K, m, nhan, tt):
 
 
 def _kiem_tong_hop(K, m, nhan, thieu):
-    """C33.12 (mục 33(f)): bảng tổng hợp phong độ (10 trận / chỉ VĐQG / cùng sân) + đối đầu (toàn bộ, 5 năm) và
+    """C33.12 (mục 33(f)): bảng tổng hợp phong độ (mẫu mục 1 / chỉ VĐQG / cùng sân) + đối đầu (toàn bộ, 5 năm) và
     BXH sân nhà/sân khách – máy tính từ chính các dòng của gói, phải khớp."""
     from khuon.anti_may import tong_hop
     th = m.get('tong_hop')
@@ -412,14 +412,16 @@ def _kiem_gia(K, m, nhan, thieu, tt, gio, gd):
 
 
 def _kiem_phong_do(K, m, nhan, thieu, gio):
+    from khuon.giai import mau_tran_kick
+    n_mau = mau_tran_kick(gio)   # mục 1 (Nam 15/12): 15 trận cho trận từ 17/12, trước đó 10
     pd = m.get('phong_do')
     for b in ('nha', 'khach'):
         rows = (pd or {}).get(b) if isinstance(pd, dict) else None
         if not isinstance(rows, list):
-            K.them('C33.8', nhan, f'phong_do.{b}', 'cần 10 trận VĐQG + cúp châu lục (mục 1)')
+            K.them('C33.8', nhan, f'phong_do.{b}', f'cần {n_mau} trận VĐQG + cúp châu lục (mục 1)')
             continue
-        if not (8 <= len(rows) <= 10) or (len(rows) < 10 and not _co_ly_do(thieu, f'phong_do.{b}')):
-            K.them('C33.8', nhan, f'phong_do.{b}', f'cần 10 trận (8–9 phải có lý do ở thieu), đang {len(rows)}')
+        if not (8 <= len(rows) <= n_mau) or (len(rows) < n_mau and not _co_ly_do(thieu, f'phong_do.{b}')):
+            K.them('C33.8', nhan, f'phong_do.{b}', f'cần {n_mau} trận (8–{n_mau - 1} phải có lý do ở thieu), đang {len(rows)}')
         truoc = None
         for j, r in enumerate(rows):
             path = f'phong_do.{b}[{j}]'
@@ -821,7 +823,7 @@ PROMPT_ANTI = (
     "football/khuon/anti_mau/KHUON.md và mẫu football/khuon/anti_mau/{mau} trước khi làm. "
     "Nhiệm vụ: giai đoạn '{gd}', giải {giai}, ngày {ngay} (giờ VN){tran}. "
     "Tệp {out} ĐÃ CÓ PHẦN MÁY (A1 mục 33(f)): giá Pinnacle đủ mọi kèo kể cả góc FT/H1, chấp góc, thẻ, chấp thẻ, kèo H1, tổng từng đội "
-    "(gia, keo_them, pinnacle_mo – một lần gọi Arcadia toàn giải gồm trận con Corners/Bookings), phong độ 10 trận và toàn bộ đối đầu "
+    "(gia, keo_them, pinnacle_mo – một lần gọi Arcadia toàn giải gồm trận con Corners/Bookings), phong độ 15 trận (trận trước 17/12: 10) và toàn bộ đối đầu "
     "chính thức lấy thẳng từ FotMob stats.Periods (phong_do, doi_dau), tong_hop, bxh_may (BXH tổng/sân nhà/sân khách), lich_may, "
     "Elo, số trọng tài 12 tháng, xi_fotmob (XI dự kiến + danh sách vắng của FotMob). GIỮ NGUYÊN phần máy (bộ máy sẽ ghi đè lại bằng số máy); KHÔNG ghi 'thiếu giá' cho kèo đã có dòng Pinnacle. "
     "Việc của bạn: hoàn thiện tệp đúng khuôn anti-1 với độ chi tiết bằng mẫu – bxh (giai_dang_da, vdqg, muc_tieu, san = BXH sân nhà của đội nhà "

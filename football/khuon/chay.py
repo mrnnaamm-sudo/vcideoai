@@ -14,7 +14,7 @@ from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
 from rules import registry as REG
-from khuon.giai import GIAI
+from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
 from khuon.nap import nap_ngay,mean_fouls
 from khuon.dinh_danh import cung_tran, doi_key, dong_keo, khoa_keo, utc
@@ -302,6 +302,7 @@ for ma in a.giai.split(','):
                 time=r['gio'],lab=r['lab'],hn=shown_h,an=shown_a,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=' • '.join(filter(None,(r.get('nguon_tran'),odds_text))),tinh_chat=dict(tcm,derby=derby,quyet_dinh=decisive,nhieu_loi=many_fouls,het_dong_luc=no_motivation),
                 fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,gia_truoc=PREV_GIA.get((mid,mk)) if a.chot else None,identity=identity[mk],kick=r['kick'],
                 odds_sources=odds_trace,nguon_muc=provenance,xi_chinh_thuc=r['xi_chinh_thuc'],
+                xi_chot=[GON.xi_chot(q) for q in official] if a.chot else None,
                 samples=[r['H'],r['A']] if mk=='hc' else None,
                 n_ft=so_mau_15(ma,r['H'],r['A'],can_the='card' in U),
                 xi=xi,xi_chi_tiet=official,lineup_review=' | '.join(f'{nm}: {doi_chieu_xi(q,ngan=True)}' for nm,q in zip((shown_h,shown_a),official) if q and q.get('fm_pred_type')=='standard' and q.get('agree') is not None),lineup_official=(bool(r['xi_chinh_thuc']),)*2))
@@ -310,7 +311,8 @@ for b in BETS:
     if not REG.official(b['mk']): b.update(t='—',steps=[('0(h)','chờ tích hợp',None)],notes=[]); MATCH[b['mid']].append(b); continue
     if b['mk']=='h1' and b['x']['line'] is None:
         nh,na=b['n_h1']
-        note=f"Góc H1: {b['hn']} {nh}/10, {b['an']} {na}/10 • chờ số liệu góc H1"
+        nm_=mau_tran_kick(b.get('kick'))   # mục 1: 15 trận từ 17/12, trước đó 10
+        note=f"Góc H1: {b['hn']} {nh}/{nm_}, {b['an']} {na}/{nm_} • chờ số liệu góc H1"
         b['kiem']={'15':'thiếu dữ liệu'}
         b.update(ghi_kiem_du_lieu(b,dict(t='C',steps=[('15',note,'C')],notes=[note])))
     else:
@@ -345,6 +347,8 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           **({'n_h1':b['n_h1']} if b['mk']=='h1' else {}),
           **({'ns34':b['ns34']} if b.get('ns34') is not None else {}),
           **({'ns34h':b['ns34h']} if b.get('ns34h') is not None else {}),
+          **({'r37':b['r37']} if b.get('r37') else {}),
+          **({'xi_chot':b['xi_chot']} if b.get('xi_chot') else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
 TH36.gan(out,lambda o:None)   # mục 36 (ĐANG THỬ 15–28/12): nhãn SHADOW vào hồ sơ dòng – không đổi tier/Ưu tiên/TOP/Sheet AW–AY

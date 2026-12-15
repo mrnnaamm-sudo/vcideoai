@@ -115,7 +115,7 @@ def ke_hoach_j1(source):
 
 
 def _khoi_phong_do(cf, tieu_de, tieu_de_tt, cot_tt):
-    """Khối phong độ 10 trận + trọng tài theo ngày, đọc từ hai dải cố định của tab."""
+    """Khối phong độ (mẫu mục 1) + trọng tài theo ngày, đọc từ hai dải cố định của tab."""
     cot = cf['cot']
     first, end, ref_end = cot['khoi'], cot['het_phong_do'], cot['het_trong_tai']
     nxt = addr(coord(first + '1')[0] + 1, 1)[:-1]
@@ -190,7 +190,7 @@ def khung_chuan(ma, source, a5_mau):
     cf = GIAI[ma]
     cot = cf['cot']
     so_tt = len(cf['tt'])
-    a2 = (f'Giờ Việt Nam • Mẫu 10 trận gần nhất (VĐQG + cúp châu lục) • {so_tt} thị trường/trận • '
+    a2 = (f'Giờ Việt Nam • Mẫu 15 trận gần nhất (VĐQG + cúp châu lục) • {so_tt} thị trường/trận • '
           'Odds trống = chờ giá • Thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2')
     out = {'A2': _chuoi(a2), 'A3': _chuoi(NHAN_TIER), 'I1': _chuoi('CĂN CỨ & DỰ ĐOÁN')}
     can_cu = _khoi_cot(cot, NHAN_CAN_CU, cot['can_cu'])
@@ -199,7 +199,7 @@ def khung_chuan(ma, source, a5_mau):
     a5 = a5_chuan(a5_mau)
     if ma == 'CL':
         a5 = doi_cot(a5, -3)
-        out.update({'J2': _chuoi('PHONG ĐỘ 10 TRẬN GẦN NHẤT • VĐQG + cúp châu lục • TRỌNG TÀI CUỐI BẢNG'),
+        out.update({'J2': _chuoi('PHONG ĐỘ 15 TRẬN GẦN NHẤT • VĐQG + cúp châu lục • TRỌNG TÀI CUỐI BẢNG'),
                     'L3': _chuoi(NGUON_TEXT + TRONG_TAI_TEXT),
                     'I4': _chuoi('PHONG ĐỘ • THỐNG KÊ • CĂN CỨ'), 'J4': _chuoi(NHAN_KET_LUAN),
                     'A5': a5, 'I5': f'LET(ngay;$B$1;{can_cu})',

@@ -5,10 +5,10 @@
    /leagues/{lid}/markets/straight (mọi kèo đang mở, mốc chính isAlternate=false + mốc phụ).
    → gia (6 kèo phân tích: hc, tot, cor, h1, chc, card – mốc chính + mốc phụ) và keo_them (chấp/tài xỉu H1, chấp góc H1,
      chấp thẻ, 1X2 FT/H1/thẻ, tổng từng đội bàn/góc/thẻ) và pinnacle_mo (thị trường Pinnacle đang mở lúc chụp – cổng C33.11).
-2) FOTMOB (bộ máy khuon/nap.py, cùng mẫu mục 1 với bộ máy): phong độ 10 trận mỗi đội và toàn bộ đối đầu chính thức, mỗi trận
+2) FOTMOB (bộ máy khuon/nap.py, cùng mẫu mục 1 với bộ máy): phong độ 15 trận mỗi đội (trận trước 17/12: 10) và toàn bộ đối đầu chính thức, mỗi trận
    đọc stats.Periods.All/FirstHalf (góc, vàng, đỏ, xG, sút, trúng đích) và tỷ số H1 (sự kiện HT); trọng tài 12 tháng; Elo; lịch.
    BXH tổng/sân nhà/sân khách từ bảng giải FotMob.
-3) TỔNG HỢP (tong_hop): phong độ 10 trận / chỉ VĐQG / sân nhà-khách, đối đầu toàn bộ + 5 năm – tính lại từ chính các dòng của gói.
+3) TỔNG HỢP (tong_hop): phong độ mẫu mục 1 / chỉ VĐQG / sân nhà-khách, đối đầu toàn bộ + 5 năm – tính lại từ chính các dòng của gói.
 
 CLI: python3 khuon/anti_may.py <GIAI> <YYYY-MM-DD> [--tran 'Đội nhà,...'] [--ra tệp.json]  (in khung gói dựng sẵn)
 """

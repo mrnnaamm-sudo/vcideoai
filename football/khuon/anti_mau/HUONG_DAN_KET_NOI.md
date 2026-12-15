@@ -13,7 +13,7 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 
 ### Lúc phân tích (Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>")
 1. **Claude** đọc hướng dẫn Project, CLAUDE.md, kiểm A1 6 tab đồng bộ.
-2. **Anti** (Claude gọi `python3 -B khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc [--tran 'Đội nhà']`): tìm web nhiều nguồn, ghi gói khuôn `anti-1` đủ chi tiết như mẫu (Elo, trọng tài, BXH, lịch, XI dự kiến, lực lượng, giá 6 kèo nhiều nhà cái, phong độ 10 trận, đối đầu). Bộ máy kiểm cổng C33, còn lỗi thì đưa lại cho Anti sửa (tối đa 3 vòng). ĐẠT thì gói được chép sang thư mục chung `/mnt/project-files/anti_goi/<ngày>/`.
+2. **Anti** (Claude gọi `python3 -B khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc [--tran 'Đội nhà']`): tìm web nhiều nguồn, ghi gói khuôn `anti-1` đủ chi tiết như mẫu (Elo, trọng tài, BXH, lịch, XI dự kiến, lực lượng, giá 6 kèo nhiều nhà cái, phong độ 15 trận (trận trước 17/12: 10), đối đầu). Bộ máy kiểm cổng C33, còn lỗi thì đưa lại cho Anti sửa (tối đa 3 vòng). ĐẠT thì gói được chép sang thư mục chung `/mnt/project-files/anti_goi/<ngày>/`.
 3. **Codex** chạy bộ máy (`chay.py`, tự nạp gói Anti): giá Anti là giá phân tích khi Nam chưa gửi; lực lượng, XI, mục tiêu từ gói. Codex chạy cổng chặn `rules/cong_chan.py` đến khi ĐẠT 0 lỗi và lập kế hoạch ghi.
 4. **Claude** kiểm kế hoạch đúng quy chuẩn = A1 = bộ máy. Kèo thiếu giá thì gom hỏi Nam một lần.
 5. **03** ghi Sheet bằng script khóa, đọc ngược, nghiệm thu hiển thị.

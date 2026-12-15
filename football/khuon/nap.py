@@ -1,5 +1,5 @@
 """NẠP DỮ LIỆU CHUNG cho mọi giải, mọi ngày (mục 1, 2, 19–25, 27, 28, 31): FotMob → hồ sơ trận theo khuôn bộ máy chấm.
-nap_ngay(ma_giai, 'YYYY-MM-DD') → danh sách trận (giờ VN) với H, A (10 trận mẫu), Elo, xG, trọng tài, đội hình (mục 27), lối đá (mục 28), lịch (mục 23)."""
+nap_ngay(ma_giai, 'YYYY-MM-DD') → danh sách trận (giờ VN) với H, A (mẫu mục 1: 15 trận từ 17/12, trước đó 10), Elo, xG, trọng tài, đội hình (mục 27), lối đá (mục 28), lịch (mục 23)."""
 import json,os,sys,datetime as dt,re,unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon import fotmob as FM, nguon as NG, nap_espn as ES
 from khuon import nguon_web as WEB
-from khuon.giai import GIAI,ten_mau,CUP_CHAU_LUC,VDQG
+from khuon.giai import GIAI,ten_mau,CUP_CHAU_LUC,VDQG,MAU_TRAN,mau_tran
 from khuon.dinh_danh import doi_key, utc
 from corner_style import stats_of,_num,match_row,profile_venue,matchup,flags,summary
 import lineup as LU
@@ -224,12 +224,12 @@ def ban_ghi_espn(f,tid,tour,es):
             ('xg','xG',None))},espn=es)
 
 
-def bo_mau(base,older,key):
-    """Bù trận thiếu bằng trận cúp khác có số, giữ tối đa 10 trận."""
+def bo_mau(base,older,key,n=MAU_TRAN):
+    """Bù trận thiếu bằng trận cúp khác có số, giữ tối đa n trận (mục 1: 15 từ 17/12, trước đó 10)."""
     available=iter(q for q in older if q.get(key) is not None)
     filled=[q if q.get(key) is not None else next(available,q) for q in base]
     for candidate in available:
-        if len(filled)>=10:
+        if len(filled)>=n:
             break
         filled.append(candidate)
     return filled
@@ -263,7 +263,8 @@ def giai_quoc_noi(team):
 
 
 def mau10(tid,kick,*,can_the=False,team=None,vdqg=None,chau_a=None,espn_fixtures=None):
-    """Mẫu FT 10 trận và mẫu riêng H1; chỉ lùi vào cúp châu lục có số thật."""
+    """Mẫu FT N trận (mục 1: 15 từ 17/12, trước đó 10) và mẫu riêng H1; chỉ lùi vào cúp châu lục có số thật."""
+    N=mau_tran(vn(kick).date())
     team=FM.doi(tid) if team is None else team
     vdqg=giai_quoc_noi(team) if vdqg is None else vdqg
     eligible=lambda f:f.get('ma_ten_mau') or ten_mau(f['tournament'],vdqg,chau_a=chau_a)
@@ -292,8 +293,8 @@ def mau10(tid,kick,*,can_the=False,team=None,vdqg=None,chau_a=None,espn_fixtures
             print(f"⚠ Mẫu đội {tid}, trận {f['id']}: {exc}",file=sys.stderr)
             return None
     with ThreadPoolExecutor(max_workers=8) as pool:
-        base=[r for r in pool.map(read,fin[:10]) if r]
-        if len(base)<10 and espn_fixtures:
+        base=[r for r in pool.map(read,fin[:N]) if r]
+        if len(base)<N and espn_fixtures:
             try:
                 alternatives=espn_fixtures() or []
             except (RuntimeError,KeyError,ValueError,TypeError):
@@ -302,14 +303,14 @@ def mau10(tid,kick,*,can_the=False,team=None,vdqg=None,chau_a=None,espn_fixtures
             extras=[f for f in alternatives if f['status'].get('finished')
                     and utc(f['status']['utcTime'])<utc(kick) and utc(f['status']['utcTime']) not in existing]
             extras.sort(key=lambda f:utc(f['status']['utcTime']),reverse=True)
-            base=sorted(base+[r for r in pool.map(read,extras[:10]) if r],
-                        key=lambda q:utc(q['identity'][2]),reverse=True)[:10]
+            base=sorted(base+[r for r in pool.map(read,extras[:N]) if r],
+                        key=lambda q:utc(q['identity'][2]),reverse=True)[:N]
         older=[]
-        if len(base)<10 or any(r['h1'] is None or r['_ft_ok'] is None for r in base):
-            cups=[f for f in fin[10:] if eligible(f) in CUP_CHAU_LUC]
+        if len(base)<N or any(r['h1'] is None or r['_ft_ok'] is None for r in base):
+            cups=[f for f in fin[N:] if eligible(f) in CUP_CHAU_LUC]
             older=[dict(r,bu_so_lieu=True) for r in pool.map(read,cups) if r]
-    R=bo_mau(base,older,'_ft_ok')
-    H1=bo_mau(base,older,'h1')
+    R=bo_mau(base,older,'_ft_ok',N)
+    H1=bo_mau(base,older,'h1',N)
     for sample in (R,H1):
         sample.sort(key=lambda q:dt.datetime.strptime(q['date'],'%d/%m/%Y'),reverse=True)
     return R,[FM.duong_dan_tran(q['mid']) for q in R],fx,H1
@@ -534,14 +535,14 @@ def doi_hinh(files,tid,next_path,min_mau=10,*,extra=None,rotation=0.0,personnel=
         return None,r
     return out,r
 def loi_da(files_h,files_a,th,ta,hn,an,min_mau=1):
-    """Mục 28: hồ sơ lối đá & chuyển đổi ra góc từ 10 trận mẫu."""
+    """Mục 28: hồ sơ lối đá & chuyển đổi ra góc từ mẫu mục 1 (15 trận từ 17/12, trước đó 10)."""
     RH=[x for x in (match_row(p,str(th)) for p in files_h) if x]; RA=[x for x in (match_row(p,str(ta)) for p in files_a) if x]
     if not RH or not RA: return dict(fl=[],txt='Lối đá (mục 28): thiếu dữ liệu – trang trận mẫu không có thống kê góc',m={})
     PH,PA=profile_venue(RH,True),profile_venue(RA,False); m=matchup(PH,PA)
     txt=summary(hn,an,PH,PA,m)
     F=flags(PH,PA,m,hn,an) if m else []
     if m is None or min(len(RH),len(RA))<min_mau or (min_mau>1 and any(P[k] is None for P in (PH,PA) for k in ('xf','xa','tbf','tba','poss','wide','head'))):
-        return dict(fl=[],txt=f'Lối đá (mục 28): thiếu dữ liệu – chỉ dùng để tham khảo ({len(RH)}/10 và {len(RA)}/10 trận có góc và thiếu hồ sơ chi tiết) • '+txt,m={})
+        return dict(fl=[],txt=f'Lối đá (mục 28): thiếu dữ liệu – chỉ dùng để tham khảo ({len(RH)}/{len(files_h)} và {len(RA)}/{len(files_a)} trận có góc và thiếu hồ sơ chi tiết) • '+txt,m={})
     return dict(fl=F,txt=txt,m=m)
 def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None,giai=None):
     """Lịch đối đầu FotMob và thống kê 90 phút của từng trận."""

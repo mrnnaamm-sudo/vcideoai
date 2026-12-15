@@ -28,7 +28,7 @@ _H2H = re.compile(r'Mục 31: H2H (?:[\d,]+/\d+ \(\d+%\) • cùng sân (?:[\d,]
                   r'không có trận đủ điều kiện trong 5 năm|thiếu dữ liệu để xác định cửa/mốc tham chiếu)')
 _DEC = r'\d+(?:[,.]\d+)?'
 _XG_PAIR = re.compile(rf'xG ghi–lọt ({_DEC})–({_DEC})(?= • |$)')
-_XG_AV = re.compile(rf' (\d+)/10, xG ghi/lọt ({_DEC})/({_DEC}) – (trộn 50%|dưới 6 trận, chưa trộn)')
+_XG_AV = re.compile(rf' (\d+)/(?:10|15), xG ghi/lọt ({_DEC})/({_DEC}) – (trộn 50%|dưới 6 trận, chưa trộn)')
 _REASON = re.compile(r'(?:chưa đủ|thiếu) dữ liệu\s*[–-]\s*[^|\n•\s]')
 
 def _fotmob(trace, ax):
@@ -167,7 +167,7 @@ def loi_keo(rows,*,tab='J1'):
             for part in xg:
                 num=_XG_AV.search(part)
                 valid.append(bool(_REASON.search(part)) if num is None else
-                             1<=int(num[1])<=10 and ((int(num[1])>=6)==(num[4]=='trộn 50%')))
+                             1<=int(num[1])<=15 and ((int(num[1])>=6)==(num[4]=='trộn 50%')))
             if len(valid)!=2 or not all(valid):
                 err.append(f'{d.get("lab",d["mid"])} AV{r}: mục 22 thiếu số liệu xG hai đội hoặc lý do')
         if d['mk']!='hc': continue
@@ -275,11 +275,13 @@ def loi_phong_do(rows,form):
             data=[r for r in group if r not in end]
             def err(message):
                 errors.append(f'{team}, {d["lab"]}: {message}')
-            if len(end)!=1 or end[0][2]!=f'TB {len(data)} trận' or not 0<len(data)<=10 or group[-1]!=end[0]:
+            from khuon.giai import mau_tran
+            muc_tieu=mau_tran(group[0][0] if group else None)   # mục 1: 15 trận từ 17/12, trước đó 10
+            if len(end)!=1 or end[0][2]!=f'TB {len(data)} trận' or not 0<len(data)<=muc_tieu or group[-1]!=end[0]:
                 err('C01.1/C03.1 thiếu mẫu hoặc dòng TB cuối')
                 continue
-            if len(data)<10 and 'thiếu' not in end[0][25]:
-                err('C01.1 mẫu dưới 10 trận thiếu lý do')
+            if len(data)<muc_tieu and 'thiếu' not in end[0][25]:
+                err(f'C01.1 mẫu dưới {muc_tieu} trận thiếu lý do')
             try:
                 dates=[datetime.strptime(r[2],'%d/%m/%Y') for r in data]
             except (ValueError,TypeError):

@@ -2370,8 +2370,6 @@ CASES += [('35', 'Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→
           ('35', 'Mục 35(b)(f) – khung A5 có khối 7 đọc cột BM (CL BJ), chèn một lần; thiếu khối → C35.1', _ca35_khung_a5)]
 
 
-if __name__=='__main__':
-    n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
 
 # ---- A1 mục 36 (Nam 15/12, ĐANG THỬ 15–28/12): Shadow, nhãn giá, lý do đổi tier – chỉ ghi nhận ----
 def _r36(**k):
@@ -2423,3 +2421,68 @@ def _ca36_ghi_chu_c1():
 CASES+=[('36','Mục 36(a) – SHADOW: công thức A/B, hạ còn C+/C chỉ vì 1–2 bước biên, EV ≥ 2%; bước cứng/thẻ/thiếu nguồn không Shadow; ĐANG THỬ, không R',_ca36_shadow),
         ('36','Mục 36(b)(c) – nhãn giá lúc chốt ổn định/nhiễu/có lô-gíc (chỉ ghi nhận) + lý do đổi tier trong hồ sơ dòng',_ca36_nhan_gia_ly_do),
         ('36','Mục 36 – phần Theo dõi ĐANG THỬ ghi vào note ô C1 (không ghi giá trị), chạy lại không trùng',_ca36_ghi_chu_c1)]
+
+
+# ---- A1 mục 1 (Nam 15/12): mẫu 15 trận cho trận từ 17/12 (trước đó 10) ----
+def _ca01_mau_15():
+    from khuon.giai import mau_tran, mau_tran_kick
+    from khuon.nap import bo_mau
+    base=[dict(h1=1,_ft_ok=1) for _ in range(12)]
+    older=[dict(h1=1,_ft_ok=1,bu_so_lieu=True) for _ in range(5)]
+    return (mau_tran('16/12/2026')==10 and mau_tran('17/12/2026')==15 and mau_tran('2026-12-20')==15
+            and mau_tran_kick('2026-12-16T17:00:00Z')==15 and mau_tran_kick('2026-12-16T16:59:00Z')==10
+            and len(bo_mau(base,older,'h1',15))==15 and len(bo_mau(base,older,'h1',10))==12)
+
+def _ca01_anti_c338_15():
+    """C33.8: trận từ 17/12 cần 15 trận (8–14 phải có lý do); trận trước 17/12 giữ 10 (gói cũ vẫn qua)."""
+    from khuon import anti as AN
+    class K_:
+        def __init__(s): s.loi=[]
+        def them(s,ma,nhan,path,msg): s.loi.append((ma,path,msg))
+    def chay(n,gio,thieu=()):
+        k=K_(); rows=[dict() for _ in range(n)]
+        AN._kiem_phong_do(k,dict(phong_do=dict(nha=rows,khach=rows)),'x',list(thieu),gio)
+        return [x for x in k.loi if x[1] in ('phong_do.nha','phong_do.khach') and 'trận' in x[2]]
+    import datetime as d
+    moi=d.datetime(2026,12,18,12,tzinfo=d.timezone.utc); cu=d.datetime(2026,12,15,12,tzinfo=d.timezone.utc)
+    return bool(chay(10,moi)) and not chay(15,moi) and not chay(10,cu) and bool(chay(12,cu))
+
+CASES+=[('1','Mục 1 (Nam 15/12): mẫu 15 trận VĐQG + cúp châu lục cho trận từ 17/12 (giờ VN), trước đó 10; bù số liệu tối đa đúng số mẫu',_ca01_mau_15),
+        ('1','Mục 1/33 C33.8: gói Anti trận từ 17/12 cần 15 trận phong độ (8–14 phải có lý do), trận trước 17/12 giữ 10',_ca01_anti_c338_15)]
+
+
+# ---- A1 mục 37 (Nam 15/12, CHỈ lượt chốt T−20): kiểm XI kèo góc + R gợi ý ----
+def _ca37a_xi_goc():
+    def ca(q,mk='cor',chot=True):
+        return bet(mk,line=9.5,side=0,chot=chot,xi_chot=[q,None]) if mk!='hc' else bet('hc',chot=chot,xi_chot=[q,None])
+    lech=T(ca(dict(khop=7,vang_tc=[])))                         # < 80% → C
+    vang9=T(ca(dict(khop=9,vang_tc=['Tien Dao'])))              # 82%, vắng 1 tấn công → C
+    vang2=T(ca(dict(khop=10,vang_tc=['A','B'])))                # > 90% nhưng vắng 2 → C
+    x=ca(dict(khop=10,vang_tc=['Tien Dao'])); sau=T(x)          # ngoại lệ: vắng 1, > 90% → không hạ, đánh giá sâu
+    s=st(x,'37(a)')
+    dat=T(ca(dict(khop=9,vang_tc=[])))                          # 82%, đủ tấn công → giữ
+    phan_tich=st(ca(dict(khop=7,vang_tc=['T']),chot=False),'37(a)')
+    ban=T(ca(dict(khop=7,vang_tc=['T']),mk='hc'))
+    return (lech=='C' and vang9=='C' and vang2=='C' and sau!='C' and any('ĐÁNH GIÁ SÂU' in str(z) for z in s)
+            and dat!='C' and phan_tich==[] and ban!='C')
+
+def _ca37b_r_goi_y():
+    def o(mk,t,side=0,pri=None,ev=0.06,**k):
+        return dict(mk=mk,t=t,chot=True,steps=[],pri=pri,s=dict(odds=1.9,side=side,ev=ev),**k)
+    rows=[o('hc','B',pri=1),o('chc','B'),o('chc','B',style_contra=True),o('cor','C+',side=1),o('tot','C')]
+    engine.r_goi_y(rows)
+    r=[x.get('r37',{}).get('r') for x in rows]
+    tran=[o('hc','A',pri=1,ev=0.12),o('tot','A',pri=2,ev=0.11),o('h1','B',side=1)]
+    engine.r_goi_y(tran)
+    rt=[x['r37']['r'] for x in tran]
+    pt=[dict(o('hc','B',pri=1),chot=False)]
+    engine.r_goi_y(pt)
+    return (r==[1.5,0.5,0.0,0.0,None] and rt==[1.8,0.7,0.0] and 'r37' not in pt[0]
+            and rows[0]['r37']['txt'].startswith('R gợi ý 1,5R'))
+
+CASES+=[('37(a)','Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp mô phỏng < 80% hoặc vắng cầu thủ tấn công/chạy cánh → C; ngoại lệ vắng đúng 1 người mà khớp > 90% → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp',_ca37a_xi_goc),
+        ('37','Mục 37(b) – lượt chốt: R gợi ý theo tier, Ưu tiên 1, nhóm ổn định tốt/xấu, 30(c) phản bác; trần 2R/kèo, 2,5R/trận; phân tích trước trận không có',_ca37b_r_goi_y)]
+
+
+if __name__=='__main__':
+    n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

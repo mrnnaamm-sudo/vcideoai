@@ -89,7 +89,7 @@ def kiem(payload, sim, giai, *, engine=None):
                 errors.append(f'{prefix} dòng {r}: mục 15 dưới 8 mẫu FT, cả trận phải C (vẫn ghi giá người dùng)')
             if d['mk']=='h1':
                 counts = [h1_form.get(f'{team} • {d["lab"]}') for team in teams]
-                if not all(m and 0<=int(m[1])<=int(m[2])<=10 for m in counts) or (
+                if not all(m and 0<=int(m[1])<=int(m[2])<=15 for m in counts) or (
                         tuple(int(m[1]) for m in counts)!=tuple(b.get('n_h1') or ())):
                     errors.append(f'{prefix} AU{r}/CO: mục 3/15 cỡ mẫu góc H1 không khớp')
                 elif min(int(m[1]) for m in counts)<8 and (d['t']!='C' or not any(
