@@ -1,16 +1,16 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 15/12/2026 18:07 (giờ VN) • Mã phiên bản quy chuẩn: **73a01e89c637** • Bộ máy ghim: **73a01e89c637**
+Lập lúc 15/12/2026 18:15 (giờ VN) • Mã phiên bản quy chuẩn: **87ea2e9d3a7f** • Bộ máy ghim: **87ea2e9d3a7f**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 73a01e89c637 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 73a01e89c637 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 73a01e89c637 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 73a01e89c637 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 73a01e89c637 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 73a01e89c637 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | 87ea2e9d3a7f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 87ea2e9d3a7f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 87ea2e9d3a7f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 87ea2e9d3a7f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 87ea2e9d3a7f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 87ea2e9d3a7f | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
 ## 2. Ca kiểm ý nghĩa: 269/269 ĐẠT
 
@@ -55,7 +55,7 @@ Lập lúc 15/12/2026 18:07 (giờ VN) • Mã phiên bản quy chuẩn: **73a01
 | 34 | GIẢ ĐỊNH NỔ BÀN SỚM CHO KÈO CHẤP GÓC – KÈO GỠ LIVE; MỞ RỘNG 34(h) KÈO CHẾT SỚM C | d31b2c8430c3 | d31b2c8430c3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '34' • engine.gia_dinh_no_som (trong rank, chỉ lượt chốt, dòng chấp góc; không đổi tier/Ưu tiên/TOP); trinh_bay ns34; cổng C34 noi_dung.loi_34 + chot.py; chot.py in giả định + kèo gỡ live cho tin báo; 34(h): engine.keo_chet_som (mọi kèo A/B lượt chốt, NS34H_GO kèo gỡ theo kịch bản), trinh_bay/chay ns34h, cổng C34.4–C34.6 noi_dung.loi_34h, gon.rut_gon_ay bỏ bằng chứng mẫu 34h, chot.py in KÈO CHẾT SỚM 34h | 2/2 |
 | 35 | KÈO ĐỔI TIER A/B LÚC CHỐT T−20 – ĐÁNH GIÁ TRONG RR NGÀY VÀ RR TUẦN (Nam 13/12, 6 | e84621cbee29 | e84621cbee29 | ✔ | Quy trình theo lịch • rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung | 6/6 |
 | 36 | THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER (Nam duyệt 15/12, | d1e8e282c8dd | d1e8e282c8dd | ✔ | Quy trình theo lịch • rules/thu_36.py (shadow, nhan_gia, ly_do_doi, dong_ghi_chu, bao_cao; ĐANG THỬ 15–28/12, chỉ ghi nhận); khuon/chay.py + khuon/chot.py gắn hồ sơ dòng và in SHADOW 36 / NHÃN GIÁ 36 / LÝ DO ĐỔI TIER 36; ghi chú ô C1 qua cong_chan.ghi_chu_tier_ke_hoach + khuon/ghi_chu_tier (phần Theo dõi ĐANG THỬ); rules/doi_tier.py ly_do_36; khuon/ket_qua.py báo cáo ngày | 3/3 |
-| 37 | KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, | 10fa4ca171ab | 10fa4ca171ab | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '37(a)' • engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37 | 2/2 |
+| 37 | KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, | 3491519490e9 | 3491519490e9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '37(a)' • engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37 | 2/2 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -742,13 +742,13 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 36(b)(c) – nhãn giá lúc chốt ổn định/nhiễu/có lô-gíc (chỉ ghi nhận) + lý do đổi tier trong hồ sơ dòng
 - ✔ ĐẠT — Mục 36 – phần Theo dõi ĐANG THỬ ghi vào note ô C1 (không ghi giá trị), chạy lại không trùng
 
-### Mục 37 — ✔ khớp (mã 10fa4ca171ab)
+### Mục 37 — ✔ khớp (mã 3491519490e9)
 **A1:**
 
-37. KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, CHỈ lượt chốt 20 phút trước giờ đá; phân tích trước trận vẫn đo 1R/kèo, không áp mục này; căn cứ review RR 23/11–14/12). (a) KÈO GÓC (góc FT, góc H1, chấp góc FT): khi đã có XI chính thức đủ 11 người, so với đội hình mô phỏng lúc phân tích (mục 27); đội nào khớp DƯỚI 80% (≤ 8/11) HOẶC vắng cầu thủ tấn công/chạy cánh (vị trí tiền đạo theo FotMob) có trong mô phỏng → mọi kèo góc của trận về tier C, ghi bước '37(a)' kèm tên người vắng; NGOẠI LỆ (Nam 15/12 18:04): chỉ vắng ĐÚNG 1 chủ lực tấn công/cánh mà XI khớp TRÊN 90% (≥ 10/11) → không hạ C ngay, giữ tier và gắn cờ 'ĐÁNH GIÁ SÂU' – lượt chốt phải đánh giá chi tiết (vai trò người vắng, người thay, hướng tấn công cánh, góc của đội khi thiếu người này) rồi mới giữ hoặc hạ, tin báo chốt nêu rõ (3 tuần: chấp góc A/B có XI khớp < 80% thua 5/5; A/B mọi thị trường khớp < 80% −1,84R/14, ≥ 80% +6,16R/7). Chưa có XI chính thức → không áp. (b) R GỢI Ý: lượt chốt ghi cho từng kèo tier A/B/C+ có giá một số R gợi ý (lẻ được) để Nam tham khảo; Nam tự quyết số R vào. Gốc A/B 1R, C+ 0,5R, C không vào; +0,3 tier A; +0,3 Ưu tiên 1 (TOP không cộng); +0,2 chấp bàn hoặc Tài bàn (ổn định tốt 3 tuần); −0,5 chấp góc FT, Xỉu góc FT, Tài góc H1, thẻ (ổn định xấu 3 tuần); −0,5 chấp góc có cờ mục 30(c) phản bác; giữ trong 0–2R/kèo, mỗi trận tối đa 2,5R (cắt từ kèo tier thấp, không Ưu tiên, EV thấp trước). Không đổi tier, Ưu tiên, TOP hay ô Sheet; tin báo chốt nêu từng dòng 'R GỢI Ý 37' và 'KIỂM T−20 37(a)' của chot.py. Mức cộng/trừ xem lại ở mỗi buổi RR tuần; đổi mức phải qua Nam duyệt. (c) BỘ MÁY: rules/engine.py (_grade bước 37(a), r_goi_y trong rank), khuon/gon.xi_chot, lineup.team_report (vị trí cầu thủ), khuon/chay.py lưu xi_chot/r37 vào hồ sơ dòng, khuon/chot.py in tin báo; ca kiểm mục 37.
+37. KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, CHỈ lượt chốt 20 phút trước giờ đá; phân tích trước trận vẫn đo 1R/kèo, không áp mục này; căn cứ review RR 23/11–14/12). (a) KÈO GÓC (góc FT, góc H1, chấp góc FT): khi đã có XI chính thức đủ 11 người, so với đội hình mô phỏng lúc phân tích (mục 27); đội nào khớp DƯỚI 80% (≤ 8/11) VÀ vắng từ 2 chủ lực hàng công trở lên HOẶC vắng chủ lực chạy cánh (chủ lực = trụ cột mục 27(a); hàng công = tiền đạo theo FotMob hoặc thường đá tuyến tấn công; cánh = thường đá tuyến tấn công lệch biên) → mọi kèo góc của trận về tier C ngay, ghi bước '37(a)' kèm tên người vắng; vắng 1 chủ lực hàng công hoặc chủ lực cánh mà XI khớp TỪ 80% trở lên (và các trường hợp lệch còn lại: khớp < 80% chỉ vắng 1 tiền đạo giữa, hoặc khớp < 80% không vắng chủ lực hàng công) → CHƯA về C, giữ tier và gắn cờ 'ĐÁNH GIÁ SÂU' (Nam 15/12 18:13) – lượt chốt phải đánh giá chi tiết (vai trò người vắng, người thay, hướng tấn công cánh, góc của đội khi thiếu người này) rồi mới giữ hoặc hạ, tin báo chốt nêu rõ (3 tuần: chấp góc A/B có XI khớp < 80% thua 5/5; A/B mọi thị trường khớp < 80% −1,84R/14, ≥ 80% +6,16R/7). Chưa có XI chính thức → không áp. (b) R GỢI Ý: lượt chốt ghi cho từng kèo tier A/B/C+ có giá một số R gợi ý (lẻ được) để Nam tham khảo; Nam tự quyết số R vào. Gốc A/B 1R, C+ 0,5R, C không vào; +0,3 tier A; +0,3 Ưu tiên 1 (TOP không cộng); +0,2 chấp bàn hoặc Tài bàn (ổn định tốt 3 tuần); −0,5 chấp góc FT, Xỉu góc FT, Tài góc H1, thẻ (ổn định xấu 3 tuần); −0,5 chấp góc có cờ mục 30(c) phản bác; giữ trong 0–2R/kèo, mỗi trận tối đa 2,5R (cắt từ kèo tier thấp, không Ưu tiên, EV thấp trước). Không đổi tier, Ưu tiên, TOP hay ô Sheet; tin báo chốt nêu từng dòng 'R GỢI Ý 37' và 'KIỂM T−20 37(a)' của chot.py. Mức cộng/trừ xem lại ở mỗi buổi RR tuần; đổi mức phải qua Nam duyệt. (c) BỘ MÁY: rules/engine.py (_grade bước 37(a), r_goi_y trong rank), khuon/gon.xi_chot, lineup.team_report (vị trí cầu thủ), khuon/chay.py lưu xi_chot/r37 vào hồ sơ dòng, khuon/chot.py in tin báo; ca kiểm mục 37.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '37(a)' • engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 37(b) – lượt chốt: R gợi ý theo tier, Ưu tiên 1, nhóm ổn định tốt/xấu, 30(c) phản bác; trần 2R/kèo, 2,5R/trận; phân tích trước trận không có
-- ✔ ĐẠT — Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp mô phỏng < 80% hoặc vắng cầu thủ tấn công/chạy cánh → C; ngoại lệ vắng đúng 1 người mà khớp > 90% → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp
+- ✔ ĐẠT — Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp < 80% và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh → C; vắng 1 chủ lực khi khớp ≥ 80% (hoặc các trường hợp còn lại) → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp
