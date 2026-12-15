@@ -7,6 +7,8 @@ Mã giải: PL, LL, BL, J1, CL, EL (khai báo ở `khuon/giai.py`; giải mới 
 
 Cài bộ đọc HTML cho nguồn dự phòng bằng `python3 -m pip install -r khuon/requirements.txt`.
 
+Tên vai trò chuẩn (A1 mục 36(e), dùng trong tài liệu, tin báo, biên bản): **01** Đầu não (chat chính) • **02** Rà soát • **03** Ghi Sheet bằng script khóa • **Anti** thu dữ liệu • **Codex** chạy bộ máy.
+
 ## Bước 0 – Kiểm A1 = bộ máy (bắt buộc, mục 0i)
 1. Đọc siêu dữ liệu `quy_chuan_a1` 6 tab (get_spreadsheet, fields `sheets.properties.sheetId`, `sheets.developerMetadata`) → `results/a1_meta.json` dạng `{"100": "<mã>", ...}`.
 2. Mọi lệnh dưới đây chạy với `A1_META=results/a1_meta.json`. Lệch → bộ chạy tự DỪNG và báo; báo ngay người dùng, không phân tích.

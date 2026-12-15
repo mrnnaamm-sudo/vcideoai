@@ -172,6 +172,7 @@ def dung_lai(ngay, thu_muc=ROOT / 'results', engine=None, giai=None):
             out.append(dict(tab=k[0], row=chot.get('row'), lab=chot.get('lab'), mk=k[2], time=chot.get('time'),
                             truoc=truoc, chot=anh(chot), odds=chot.get('odds'), o=nhan_o(truoc, anh(chot)),
                             ly_do=ly_do(chot),
+                            ly_do_36=chot.get('ly_do_doi_tier'),   # mục 36 (ĐANG THỬ): lý do chi tiết lưu ở hồ sơ lượt chốt
                             t_dx1=tier_dx1(truoc.get('t'), chot.get('t'), chot.get('notes'), chot.get('ev'))))
     return out, thieu
 
@@ -259,6 +260,7 @@ def bang_ngay(ngay, ds):
                    f"({t['xuống']['thang']} kèo thắng bị bỏ lỡ), RR nếu vào {_r(t['xuống']['rr'])} • A↔B: {t['A↔B']['n']} kèo, "
                    f"RR {_r(t['A↔B']['rr'])} • RR do đổi tier (vốn chốt − vốn trước): {_r(t['tất cả']['rr_doi'])}",
                '', dong_dx1(ds)]
+        md += [f"Lý do đổi tier (mục 36 – ĐANG THỬ) {d['lab']} {TT.get(d['mk'], d['mk'])}: {d['ly_do_36']}" for d in ds if d.get('ly_do_36')]
     rows = [[TIEU_DE, '', '', '', '', '', '', '', ''],
             ['Kèo (tab • trận • thị trường)', 'Tier trước → chốt', 'Odds', 'Kết quả', 'RR 1R', 'RR do đổi tier', '', 'Đánh giá', '']]
     for d in ds:

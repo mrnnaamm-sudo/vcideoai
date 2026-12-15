@@ -298,6 +298,11 @@ def main():
     for note in issues:
         print(note)
     print(md_ab)
+    try:   # mục 36 (ĐANG THỬ 15–28/12): Shadow / bị hạ nhưng vẫn về / nhãn giá – chỉ báo cáo, không ghi Sheet
+        from rules import thu_36
+        print(thu_36.bao_cao(ngay,ngay,folder))
+    except (OSError,ValueError,KeyError) as exc:
+        print(f'Mục 36 (ĐANG THỬ): chưa lập được báo cáo ngày – {exc}',file=sys.stderr)
     for note in thieu_ab:
         print('Mục 35 thiếu hồ sơ:',note)
 

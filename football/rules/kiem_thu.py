@@ -2372,3 +2372,54 @@ CASES += [('35', 'Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
+
+# ---- A1 mục 36 (Nam 15/12, ĐANG THỬ 15–28/12): Shadow, nhãn giá, lý do đổi tier – chỉ ghi nhận ----
+def _r36(**k):
+    o=dict(tab='PL',row=300,mk='tot',lab='A (Nhà) – B (Khách)',time='22:00',side=1,line=2.5,odds=1.95,ev=0.06,t='C+',abn=None,
+           steps=[('6','giá nhà cái',None),('8','tier B',None),('14(8b)','5 trận gần nhất 3/10','C+'),('27','trung tính',None)],notes=[])
+    o.update(k); return o
+
+def _ca36_shadow():
+    from rules import thu_36 as T
+    bien=T.shadow(_r36())
+    hai=T.shadow(_r36(steps=[('8','tier A',None),('28','cờ lối đá PHẢN BÁC: x','B'),('14(8b)','5 trận 3/10','C+')]))
+    ba=T.shadow(_r36(steps=[('8','tier A',None),('28','x','B'),('14(8b)','y','C+'),('20(d)','z','C')],t='C'))
+    cung=T.shadow(_r36(steps=[('8','tier B',None),('14(1)','giá đi ngược','C')],t='C'))
+    gap_nhe=T.shadow(_r36(steps=[('8','tier B',None),('8','lệch thị trường 9.4 điểm > 8 → tối đa C+','C+')]))
+    gap_lon=T.shadow(_r36(steps=[('8','tier B',None),('8','lệch thị trường 12.0 điểm > 8 → tối đa C+','C+')]))
+    ev_thap=T.shadow(_r36(ev=0.01)); the=T.shadow(_r36(mk='card')); ab=T.shadow(_r36(t='B'))
+    nguon=T.shadow(_r36(tier_truoc_nguon='B',steps=[('8','tier B',None)],t='C'))
+    cong_thuc_c=T.shadow(_r36(steps=[('8','tier C',None)],t='C'))
+    return (bien['ap'] and 'ĐANG THỬ' in bien['txt'] and 'không có R' in bien['txt'] and hai['ap'] and not ba['ap']
+            and not cung['ap'] and gap_nhe['ap'] and not gap_lon['ap'] and not ev_thap['ap'] and the is None and ab is None
+            and not nguon['ap'] and cong_thuc_c is None)
+
+def _ca36_nhan_gia_ly_do():
+    from rules import thu_36 as T
+    tr=dict(t='B',side=1,line=2.5,odds=1.95,cua='Xỉu 2,5 bàn')
+    on=T.nhan_gia(_r36(chot=True,odds=1.97),tr)
+    nhieu=T.nhan_gia(_r36(chot=True,odds=2.05),tr)
+    logic=T.nhan_gia(_r36(chot=True,odds=2.05,steps=[('8','tier B',None),('27','đội hình PHẢN BÁC: A phòng ngự 0.85 (≤ 0,90)','C+')]),tr)
+    pha=T.nhan_gia(_r36(chot=False,odds=2.05),tr)
+    ld=T.ly_do_doi(_r36(chot=True,odds=2.05),tr); khong=T.ly_do_doi(_r36(chot=True,t='B'),tr)
+    rows=T.gan([_r36(chot=True,odds=2.05,truoc_chot=tr)])
+    ghi=T.dong_ghi_chu(rows[0])
+    return (on['nhan']=='ổn định' and nhieu['nhan']=='nhiễu' and logic['nhan']=='có lô-gíc' and pha is None
+            and ld.startswith('B → C+:') and '14(8b)' in ld and 'NHIỄU' in ld and khong is None
+            and rows[0]['shadow']['ap'] and rows[0]['ly_do_doi_tier'] and any(x.startswith('• SHADOW') for x in ghi))
+
+def _ca36_ghi_chu_c1():
+    """Mục 36: phần Theo dõi ĐANG THỬ nối vào ghi chú C1 (note, không ghi giá trị); chạy lại không trùng; không đổi tier."""
+    from khuon import ghi_chu_tier as GC
+    cells={'AW300':'C+','AR300':'A (Nhà) – B (Khách)','AY300':'Xỉu 2,5 bàn FT @1,95 • C+ • ½R'}
+    them=['• SHADOW A – B: Tài/Xỉu bàn Xỉu 2,5 bàn – công thức B → C+ (14(8b): 5 trận gần nhất 3/10)']
+    g=GC.ke_hoach(cells,cells,46371,'PL',{300},'16/12/2026',{},them)
+    v=g[0]['value'] if g else ''
+    lai=GC.ke_hoach(cells,cells,46371,'PL',{300},'16/12/2026',{'C1':v},them)
+    khong=GC.ke_hoach(cells,cells,46371,'PL',{300},'16/12/2026',{})
+    return (len(g)==1 and g[0]['cell']=='C1' and g[0]['field']=='note' and v.startswith('Theo dõi ĐANG THỬ')
+            and them[0] in v and lai==[] and khong==[])
+
+CASES+=[('36','Mục 36(a) – SHADOW: công thức A/B, hạ còn C+/C chỉ vì 1–2 bước biên, EV ≥ 2%; bước cứng/thẻ/thiếu nguồn không Shadow; ĐANG THỬ, không R',_ca36_shadow),
+        ('36','Mục 36(b)(c) – nhãn giá lúc chốt ổn định/nhiễu/có lô-gíc (chỉ ghi nhận) + lý do đổi tier trong hồ sơ dòng',_ca36_nhan_gia_ly_do),
+        ('36','Mục 36 – phần Theo dõi ĐANG THỬ ghi vào note ô C1 (không ghi giá trị), chạy lại không trùng',_ca36_ghi_chu_c1)]
