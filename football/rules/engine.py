@@ -285,25 +285,26 @@ def _grade(b):
         if nm in tc['het_dong_luc_doi'] and Lm<=-1 and t!='C':
             t='C'; step('23(c)','chấp từ 1 trái, hết động lực','C'); notes.append(f"Mục 23(c): {nm} hết động lực mà phải chấp {abs(Lm):g} → không theo, tối đa C")
     step('23','xoay tua: '+(', '.join(nm for S_,nm in ((sh,b['hn']),(sa,b['an'])) if S_ and S_['rot']) or 'không'))
-    # mục 37(a) (Nam 15/12, sửa 18:04, CHỈ lượt chốt T−20, kèo góc FT / góc H1 / chấp góc FT): đội nào có XI chính thức
-    # khớp mô phỏng < 80% (≤ 8/11) HOẶC vắng cầu thủ tấn công/chạy cánh (tiền đạo theo vị trí FotMob) có trong mô phỏng
-    # → kèo góc về C. NGOẠI LỆ: chỉ vắng ĐÚNG 1 người tấn công/cánh mà XI khớp > 90% (≥ 10/11) → KHÔNG hạ C ngay,
-    # giữ tier và gắn cờ 'ĐÁNH GIÁ SÂU' để lượt chốt đánh giá chi tiết (vai trò người vắng, người thay, kiểu đá cánh).
+    # mục 37(a) (Nam 15/12 18:13, CHỈ lượt chốt T−20, kèo góc FT / góc H1 / chấp góc FT), xét từng đội có XI chính thức:
+    # • VỀ C NGAY: XI khớp mô phỏng < 80% (≤ 8/11) VÀ (vắng ≥ 2 chủ lực hàng công HOẶC vắng chủ lực chạy cánh).
+    # • ĐÁNH GIÁ SÂU (giữ tier, chưa về C): còn lại mà có vắng chủ lực hàng công/cánh (vd 1 người khi khớp ≥ 80%)
+    #   hoặc XI khớp < 80% – lượt chốt phải đánh giá chi tiết rồi kết luận trong tin báo.
     if mk in('cor','h1','chc') and b.get('chot'):
         xc=b.get('xi_chot') or (None,None)
         hit=[];sau=[]
         for q,nm in zip(xc,(b.get('hn'),b.get('an'))):
             if not q: continue
-            vt=list(q.get('vang_tc') or [])
-            mo=f"{nm} khớp {q['khop']}/11 ({round(q['khop']*100/11)}%)"+(f", vắng tấn công/cánh: {', '.join(vt)}" if vt else '')
-            if len(vt)==1 and q['khop']>XI37_SAU*11: sau.append(mo)
-            elif q['khop']<XI37_KHOP*11 or vt: hit.append(mo)
+            vt=list(q.get('vang_tc') or []); vc=list(q.get('vang_canh') or [])
+            mo=(f"{nm} khớp {q['khop']}/11 ({round(q['khop']*100/11)}%)"+(f", vắng chủ lực hàng công: {', '.join(vt)}" if vt else '')
+                +(f" (cánh: {', '.join(vc)})" if vc else ''))
+            if q['khop']<XI37_KHOP*11 and (len(vt)>=2 or vc): hit.append(mo)
+            elif vt or q['khop']<XI37_KHOP*11: sau.append(mo)
         if hit and t!='C':
             t='C'; step('37(a)','; '.join(hit)+' → C','C')
-            notes.append('Mục 37(a): XI chính thức lệch mô phỏng (< 80%) hoặc vắng cầu thủ tấn công/chạy cánh – '+'; '.join(hit)+' → kèo góc về C')
+            notes.append('Mục 37(a): XI chính thức khớp mô phỏng < 80% và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh – '+'; '.join(hit)+' → kèo góc về C')
         elif hit: step('37(a)','; '.join(hit)+' – đã ở C')
         elif sau:
-            step('37(a)','ĐÁNH GIÁ SÂU – '+'; '.join(sau)+' (vắng 1 người cánh/tấn công, XI > 90%: không hạ C ngay)',state='đánh giá sâu')
+            step('37(a)','ĐÁNH GIÁ SÂU – '+'; '.join(sau)+' (chưa về C)',state='đánh giá sâu')
             notes.append('Mục 37(a) ĐÁNH GIÁ SÂU: '+'; '.join(sau)+' – đánh giá chi tiết vai trò người vắng, người thay, hướng tấn công cánh trước khi giữ tier')
         else: step('37(a)','XI chính thức đạt' if any(xc) else 'chưa có XI chính thức – không áp',
                    state='✓' if any(xc) else 'không áp')
@@ -436,7 +437,6 @@ def _order(c):
 
 
 XI37_KHOP=0.80   # mục 37(a): XI chính thức khớp mô phỏng dưới 80% (≤ 8/11)
-XI37_SAU=0.90    # mục 37(a) ngoại lệ: vắng đúng 1 người tấn công/cánh mà khớp > 90% (≥ 10/11) → đánh giá sâu, không hạ C ngay
 NS34_DUOC=1.5      # mục 34(a): cửa được chấp góc chỉ áp khi mốc +0,5 / +1 / +1,5 (kèo căng)
 NS34_MOC=0.5       # mục 34(b): |mốc chấp bàn chính| ≤ 0,5 (đồng banh, ¼, ½) = hai đội thực lực tương đương
 NS34_CACH=2        # mục 34(c): 'nổ sớm' = đội chấp góc dẫn ≥ 2 bàn (trước khoảng phút 30)

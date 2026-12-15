@@ -7,12 +7,12 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'card':('Thẻ FT','chinh_thuc'),'chc':('Chấp góc FT','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='73a01e89c637'
+A1_VERSION='87ea2e9d3a7f'
 # Mục 1: giải được lấy vào mẫu 15 trận (trận trước 17/12: 10) (VĐQG + C1/EL; ACL với giải châu Á) – KHÔNG cúp quốc nội, giao hữu, Conference League
 from khuon.giai import CUP_CHAU_LUC, VDQG
 MAU_GIAI=(*VDQG.values(),*CUP_CHAU_LUC)
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "c656364a4952", "0": "753041602a85", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "fccbc8fd85cd", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "9029e6c6a65d", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "f1d32c8e8650", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "e84621cbee29", "36": "d1e8e282c8dd", "37": "10fa4ca171ab"}
+MUC_HASH={"đầu": "c656364a4952", "0": "753041602a85", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "fccbc8fd85cd", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "9029e6c6a65d", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "f1d32c8e8650", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "e84621cbee29", "36": "d1e8e282c8dd", "37": "3491519490e9"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={

@@ -25,9 +25,12 @@ def player_table(match_files,tid):
             for p in lst:
                 pid=p['id']; m=mins_of(p,starter)
                 r=P.setdefault(pid,dict(name=p['name'],pos=POS.get(p.get('usualPlayingPositionId'),'MID') if p.get('usualPlayingPositionId') is not None else ('GK' if p.get('positionId')==11 else 'MID'),
-                                       mv=p.get('marketValue') or 0,mins=0,starts=0,rt=[]))
+                                       mv=p.get('marketValue') or 0,mins=0,starts=0,rt=[],tc=0,canh=0))
                 if p.get('positionId')==11: r['pos']='GK'
                 r['mins']+=m; r['starts']+=1 if starter else 0
+                hl=p.get('horizontalLayout') or {}
+                if starter and (hl.get('x') or 0)>=0.6:   # mục 37(a): đá tuyến tấn công (x ≥ 0,6); cánh khi lệch biên |y−0,5| ≥ 0,25
+                    r['tc']+=1; r['canh']+=1 if abs((hl.get('y') if hl.get('y') is not None else 0.5)-0.5)>=0.25 else 0
                 rt=(p.get('performance') or {}).get('rating')
                 if rt and m>=20: r['rt'].append(rt)
                 if p.get('marketValue'): r['mv']=p['marketValue']
@@ -141,7 +144,7 @@ def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None
     agree=len(set(mine)&set(fm_pred)) if len(fm_pred)==11 else None
     key=[P[p]['name'] for p in sorted(P,key=lambda p:-P[p]['I'])[:6]]
     missing=[P[p]['name'] for p in best if p not in mine]
-    return dict(pos={r['name']:r['pos'] for r in P.values()},shape=sh,xi_nguon_names=named,xi_source=extra.get('xi_source'),fm_names=fm_names,official_unknown=bool(official_ids and not fm_pred),best=[P[p]['name'] for p in best],mine=[P[p]['name'] for p in mine],fm_pred_type=ltype,agree=agree,key=key,missing=missing,outs=outs,idx=res,n=len(XIs))
+    return dict(pos={r['name']:r['pos'] for r in P.values()},vai={r['name']:('canh' if r['canh']*2>=max(r['starts'],1) and r['canh'] else 'tc' if r['tc']*2>=max(r['starts'],1) and r['tc'] else '') for r in P.values()},shape=sh,xi_nguon_names=named,xi_source=extra.get('xi_source'),fm_names=fm_names,official_unknown=bool(official_ids and not fm_pred),best=[P[p]['name'] for p in best],mine=[P[p]['name'] for p in mine],fm_pred_type=ltype,agree=agree,key=key,missing=missing,outs=outs,idx=res,n=len(XIs))
 def compare_official(match_files,tid,next_file,mine_names):
     """Khi có đội hình chính thức: so với đội hình giả định, tính lại chỉ số."""
     P,XIs=player_table(match_files,tid); best=pick_xi(P,{},shape(P,XIs))
