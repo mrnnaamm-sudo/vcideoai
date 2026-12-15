@@ -12,7 +12,7 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon.giai import GIAI
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, cong_chan, doi_tier as DT
+from rules import a1_sync, cong_chan, doi_tier as DT, thu_36 as TH36
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -86,6 +86,7 @@ def main():
     for o in EN:
         p=cu.get(DT.khoa(o)) or next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         o['truoc_chot']=DT.tu_chot(p,o)
+    TH36.gan(EN)   # mục 36 (ĐANG THỬ 15–28/12): SHADOW, nhãn giá có lô-gíc/nhiễu, lý do đổi tier → hồ sơ dòng + ghi chú C1
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
     rows={(o['tab'],o['row']) for o in EN}
     def replaced(o):
@@ -114,7 +115,7 @@ def main():
     scope=set(grouped)
     records=[(f'results/engine_{DK}.json',merged),(f'results/sheet_engine_{DK}.json',SO)]
     cong_chan.xuat(out,D,[o for o in merged if o['tab'] in scope],
-                   {ma:SO[ma] for ma in scope},before,P,giai=sorted(scope),ho_so=records,bien_ban=a.bien_ban)
+                   {ma:SO[ma] for ma in scope},before,P,giai=sorted(scope),ho_so=records,bien_ban=a.bien_ban,theo_doi=EN)
     print(f'{len(P)} ô thay đổi → {out}')
     for o in EN:
         p=next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
@@ -137,6 +138,17 @@ def main():
         if g.get('ap'):
             print(f"KÈO CHẾT SỚM 34h {o['tab']}{o['row']} {o['lab'][:38]}: {g['txt']}")
 
+    # mục 36 (ĐANG THỬ 15–28/12, chỉ ghi nhận): tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi'; lý do đổi tier; nhãn giá
+    for o in EN:
+        if (o.get('shadow') or {}).get('ap'):
+            print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")
+    for o in EN:
+        if o.get('ly_do_doi_tier'):
+            print(f"LÝ DO ĐỔI TIER 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['lab'][:38]} {DT.cua(o)}: {o['ly_do_doi_tier']}")
+    for o in EN:
+        g=o.get('nhan_gia') or {}
+        if g.get('nhan') in ('có lô-gíc','nhiễu'):
+            print(f"NHÃN GIÁ 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['lab'][:38]} {DT.cua(o)}: {g['txt']}")
 
 if __name__=='__main__':
     main()

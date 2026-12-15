@@ -1,18 +1,18 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 14/12/2026 08:14 (giờ VN) • Mã phiên bản quy chuẩn: **7a6f53463277** • Bộ máy ghim: **7a6f53463277**
-**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
+Lập lúc 15/12/2026 14:53 (giờ VN) • Mã phiên bản quy chuẩn: **0f3ba2559d0f** • Bộ máy ghim: **0f3ba2559d0f**
+**KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
-## 1. A1 trên từng tab
+## 1. A1 trên từng tab (mô phỏng sau kế hoạch ghi)
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 7a6f53463277 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | — | LỆCH | chưa đọc |
+| Ngoại hạng Anh | — | LỆCH | chưa đọc |
+| La Liga | — | LỆCH | chưa đọc |
+| Bundesliga | — | LỆCH | chưa đọc |
+| Europa League | — | LỆCH | chưa đọc |
+| J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 262/262 ĐẠT
+## 2. Ca kiểm ý nghĩa: 265/265 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -54,6 +54,7 @@ Lập lúc 14/12/2026 08:14 (giờ VN) • Mã phiên bản quy chuẩn: **7a6f5
 | 33 | ĐẦU VÀO TỪ ANTIGRAVITY (Anti) – KHUÔN DỮ LIỆU VÀ LƯỢT T−20 (Nam 11/12, mọi tab, | 9179124c848c | 9179124c848c | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33; 33(g) J1: _kiem_khung_luc_luong (C33.13) + _tin_doi → checked_categories (nap.luc_luong) | 16/16 |
 | 34 | GIẢ ĐỊNH NỔ BÀN SỚM CHO KÈO CHẤP GÓC – KÈO GỠ LIVE; MỞ RỘNG 34(h) KÈO CHẾT SỚM C | eed7aa5261b1 | eed7aa5261b1 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '34' • engine.gia_dinh_no_som (trong rank, chỉ lượt chốt, dòng chấp góc; không đổi tier/Ưu tiên/TOP); trinh_bay ns34; cổng C34 noi_dung.loi_34 + chot.py; chot.py in giả định + kèo gỡ live cho tin báo; 34(h): engine.keo_chet_som (mọi kèo A/B lượt chốt, NS34H_GO kèo gỡ theo kịch bản), trinh_bay/chay ns34h, cổng C34.4–C34.6 noi_dung.loi_34h, gon.rut_gon_ay bỏ bằng chứng mẫu 34h, chot.py in KÈO CHẾT SỚM 34h | 2/2 |
 | 35 | KÈO ĐỔI TIER A/B LÚC CHỐT T−20 – ĐÁNH GIÁ TRONG RR NGÀY VÀ RR TUẦN (Nam 13/12, 6 | e84621cbee29 | e84621cbee29 | ✔ | Quy trình theo lịch • rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung | 6/6 |
+| 36 | THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER (Nam duyệt 15/12, | d1e8e282c8dd | d1e8e282c8dd | ✔ | Quy trình theo lịch • rules/thu_36.py (shadow, nhan_gia, ly_do_doi, dong_ghi_chu, bao_cao; ĐANG THỬ 15–28/12, chỉ ghi nhận); khuon/chay.py + khuon/chot.py gắn hồ sơ dòng và in SHADOW 36 / NHÃN GIÁ 36 / LÝ DO ĐỔI TIER 36; ghi chú ô C1 qua cong_chan.ghi_chu_tier_ke_hoach + khuon/ghi_chu_tier (phần Theo dõi ĐANG THỬ); rules/doi_tier.py ly_do_36; khuon/ket_qua.py báo cáo ngày | 3/3 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -725,3 +726,15 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 35(d) – dưới 10 kèo đã chấm chỉ theo dõi; từ 10 kèo lập đề xuất CHỜ DUYỆT
 - ✔ ĐẠT — Mục 35(d) – ĐX1 chạy song song: chỉ báo tier nếu hạ tối đa 1 bậc, không đổi tier
 - ✔ ĐẠT — Mục 35(b)(f) – khung A5 có khối 7 đọc cột BM (CL BJ), chèn một lần; thiếu khối → C35.1
+
+### Mục 36 — ✔ khớp (mã d1e8e282c8dd)
+**A1:**
+
+36. THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER (Nam duyệt 15/12, 6 tab kèo, chạy song song 15/12–28/12/2026, 29/12 báo Nam kết quả; ý 'nhãn biến số thường / rủi ro gãy kèo' để sau khi có số liệu). CHỈ GHI NHẬN: không đổi tier, Ưu tiên, TOP, ngưỡng, trọng số hay quy tắc (cổng C09.5 giữ nguyên); mọi chữ Nam nhìn thấy (tin báo, ghi chú ô, báo cáo) phải có chữ 'ĐANG THỬ'. Bộ máy: rules/thu_36.py. (a) SHADOW (phân tích trước trận và lượt chốt T−20): kèo có giá thuộc chấp bàn, Tài/Xỉu bàn, góc FT, góc H1, chấp góc (thẻ khóa A/B theo mục 5 nên không xét), tier công thức mục 8 đạt A hoặc B nhưng tier cuối là C+ hoặc C chỉ vì 1–2 bước hạ BIÊN, EV ước tính còn ≥ 2%, không bất thường (mục 16). Bước hạ biên: cờ lối đá 28 / 30(c), xu hướng 5 trận 14(8b), đội khách chấp 20(d), phong độ ngắn 14(8), lệch thị trường 8–10 điểm (mục 8; > 10 điểm là cứng). Hạ vì giá đi ngược 14(1), đội hình 27, tin lực lượng 7, mục 23(c), thiếu nguồn 0(l), mẫu < 8 trận, chờ giá thì không phải Shadow. Kèo Shadow lưu hồ sơ dòng (trường 'shadow'), ghi vào ghi chú ô C1 của tab (phần 'Theo dõi ĐANG THỬ', không gõ vào cột A–Z hay AW–AY), KHÔNG vào danh sách A/B, KHÔNG có R; tin báo phân tích và tin chốt T−20 tách 'Kèo chính (A/B)' và một dòng 'Shadow theo dõi (ĐANG THỬ)' để Nam tự quyết vào tiền lẻ hay quan sát (khuon/chay.py, khuon/chot.py in dòng 'SHADOW 36'). (b) NHÃN BIẾN ĐỘNG GIÁ (CHỈ lượt chốt T−20): so giá cửa chọn với phân tích trước – giá đổi ≥ 0,05, mốc đổi ≥ ¼ hoặc đổi cửa là 'giá động'; giá động kèm tin cấu trúc (đội hình chính thức phản bác/ủng hộ, tin lực lượng chấn thương/treo giò/vắng, trọng tài) = 'có lô-gíc', không kèm tin = 'nhiễu' (có thể là tiền lớn nên chỉ ghi nhận, KHÔNG dùng để chặn hay bù việc hạ bậc); giá không động = 'ổn định'. Lưu hồ sơ dòng (trường 'nhan_gia'), in dòng 'NHÃN GIÁ 36' và ghi chú C1. (c) LÝ DO ĐỔI TIER (CHỈ lượt chốt T−20): mọi kèo có tier lúc chốt khác tier phân tích trước lưu trường 'ly_do_doi_tier' trong hồ sơ ngày: '<tier cũ> → <tier mới>: <công thức mục 8 lúc chốt nếu đổi> ; <từng bước hạ> ; <nhãn giá> ; <đổi cửa/mốc>', in dòng 'LÝ DO ĐỔI TIER 36', ghi chú C1 và bảng đổi tier mục 35 (rules/doi_tier.py). (d) BÁO CÁO: lượt chấm (khuon/ket_qua.py) in báo cáo ngày; cuối đợt chạy 'python3 -B rules/thu_36.py 2026-12-15 2026-12-28': Shadow (thắng–thua, RR nếu vào 1R), kèo bị hạ khỏi A/B lúc chốt nhưng vẫn về theo nhóm lý do, kết quả theo nhãn giá. Kiểm lại hồ sơ 03–16/12 trước khi áp: 39 kèo Shadow/734 dòng, 17 kèo đã chấm 6 thắng – 11 thua, −5,06R nếu vào 1R – vì vậy Shadow KHÔNG có R mặc định. Đề xuất chỉ lập khi mỗi nhóm có ≥ 10 kèo đã chấm và CHỜ NAM DUYỆT (mục 0k(2)). (e) Tên vai trò chuẩn trong tài liệu, tin báo và biên bản: 01 (Đầu não, chat chính), 02 (Rà soát), 03 (Ghi Sheet bằng script khóa), Anti (thu dữ liệu), Codex (chạy bộ máy).
+
+**Bộ máy:** Quy trình theo lịch • rules/thu_36.py (shadow, nhan_gia, ly_do_doi, dong_ghi_chu, bao_cao; ĐANG THỬ 15–28/12, chỉ ghi nhận); khuon/chay.py + khuon/chot.py gắn hồ sơ dòng và in SHADOW 36 / NHÃN GIÁ 36 / LÝ DO ĐỔI TIER 36; ghi chú ô C1 qua cong_chan.ghi_chu_tier_ke_hoach + khuon/ghi_chu_tier (phần Theo dõi ĐANG THỬ); rules/doi_tier.py ly_do_36; khuon/ket_qua.py báo cáo ngày
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 36(a) – SHADOW: công thức A/B, hạ còn C+/C chỉ vì 1–2 bước biên, EV ≥ 2%; bước cứng/thẻ/thiếu nguồn không Shadow; ĐANG THỬ, không R
+- ✔ ĐẠT — Mục 36(b)(c) – nhãn giá lúc chốt ổn định/nhiễu/có lô-gíc (chỉ ghi nhận) + lý do đổi tier trong hồ sơ dòng
+- ✔ ĐẠT — Mục 36 – phần Theo dõi ĐANG THỬ ghi vào note ô C1 (không ghi giá trị), chạy lại không trùng

@@ -12,6 +12,7 @@ from model import evaluate,chc_eval
 from gen3 import best
 from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
+from rules import thu_36 as TH36
 from rules import registry as REG
 from khuon.giai import GIAI
 from khuon import nguon as NG
@@ -346,6 +347,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           **({'ns34h':b['ns34h']} if b.get('ns34h') is not None else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
+TH36.gan(out,lambda o:None)   # mục 36 (ĐANG THỬ 15–28/12): nhãn SHADOW vào hồ sơ dòng – không đổi tier/Ưu tiên/TOP/Sheet AW–AY
 # kế hoạch ghi: AQ:AY, BB:BJ, BK:BL theo từng đoạn dòng liền nhau (không đụng AZ:BA kết quả)
 KH=[]
 for ma,rows in PAY.items():
@@ -388,3 +390,6 @@ for w in WARN: print('⚠',w)
 for b in BETS:
     if b['t'] in('A','B') or b.get('top') or b.get('pri'):
         print(b['tab'],b['row'],b['time'],b['lab'][:40],b['mk'],b['s']['odds'],b['t'],b.get('pri') or '',b.get('top') or '')
+for o in out:   # mục 36: tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi' (ĐANG THỬ, không có R)
+    if (o.get('shadow') or {}).get('ap'):
+        print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")

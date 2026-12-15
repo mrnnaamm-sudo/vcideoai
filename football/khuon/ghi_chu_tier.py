@@ -38,7 +38,7 @@ def _ly_do_ev(ay):
     return [x for x in (ev, nd) if x]
 
 
-DAU_GHI_CHU = ('Thay đổi tier', 'Ghi chú thay đổi tier')
+DAU_GHI_CHU = ('Thay đổi tier', 'Ghi chú thay đổi tier', 'Theo dõi ĐANG THỬ')
 GIOI_HAN_GHI_CHU = 8000
 
 
@@ -46,11 +46,12 @@ def la_ghi_chu_9g(text):
     return str(text or '').lstrip().startswith(DAU_GHI_CHU)
 
 
-def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=None):
+def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=None, them=()):
     """cells_*: {ô: giá trị} của tab; dong: các dòng kèo của lượt; notes_cu: {ô cột A: ghi chú} đọc từ Sheet
     (None = bản đọc cũ không có ghi chú → chỉ ghi phần mới). Ghi chú 9(g) GHIM THEO KHỐI: luôn đặt ở ô tiêu đề
     '2 KÈO / HƯỚNG ƯU TIÊN' hiện tại của ngày; lịch sử cũ (mọi ghi chú 9(g) ở cột A) được NỐI sau phần mới, ô cũ
-    lệch vị trí được xóa ghi chú. Trả danh sách mục ghi chú (có thể rỗng)."""
+    lệch vị trí được xóa ghi chú. them: dòng theo dõi ĐANG THỬ mục 36 (Shadow, lý do đổi tier, nhãn giá) – nối sau
+    phần 9(g) của lượt. Trả danh sách mục ghi chú (có thể rỗng)."""
     cf = GIAI[ma]; col = cf['cot']
     dong_doi = []
     for r in sorted(dong):
@@ -68,7 +69,7 @@ def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=N
         ly_do = LY_DO.findall(str(moi_ay or '')) or _ly_do_ev(moi_ay)
         dong_doi.append(f"• {tran}: {_ten(moi_ay)} – {'; '.join(phan)}" + (f" ({'; '.join(x.strip() for x in ly_do[:2])})" if ly_do else ''))
     cu = {c: v for c, v in (notes_cu or {}).items() if c not in ('A1', 'B1') and la_ghi_chu_9g(v)}
-    if not dong_doi and not cu:
+    if not dong_doi and not cu and not them:
         return []
     so_keo = sum(1 for r in range(150, HET_KEO+1) if equal_cell(cells_sau.get(f"{col['danh_sach']}{r}"), ngay_serial))
     so_top = sum(1 for r in range(150, HET_KEO+1)
@@ -76,6 +77,9 @@ def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=N
                  and '★ TOP' in nhan(cells_sau.get(f"{col['ket_luan']}{r}")))
     o = 'C1'   # mục 9(g): ô cố định, không phụ thuộc ngày chọn ở B1 (khối hiển thị dịch dòng theo ngày)
     moi = f"Thay đổi tier/Ưu tiên/TOP ngày {ngay_txt} (mục 9g):\n" + '\n'.join(dong_doi) if dong_doi else ''
+    if them:
+        from rules.thu_36 import TIEU_DE_C1
+        moi = '\n'.join(filter(None, (moi, f"{TIEU_DE_C1} ngày {ngay_txt}:", *dict.fromkeys(them))))
     # Ghi chú cũ đã chứa đúng phần mới (chạy lại kế hoạch) → không nối trùng.
     phan = [moi] if moi and not any(moi in str(v) for v in cu.values()) else []
     for c in sorted(cu, key=lambda c: (c != o, int(c[1:]))):  # C1 (lịch sử hiện có) trước, rồi cột A theo dòng
