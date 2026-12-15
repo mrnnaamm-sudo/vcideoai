@@ -6,6 +6,7 @@ from gen3 import line_text,f2,pc,sg,lg
 from corner_style import verdict_flags
 from rules import h2h as H2H
 from khuon import gon as GON
+from khuon.giai import mau_tran_kick
 NM={'hc':'Chấp bàn FT','tot':'Tài/Xỉu bàn FT','cor':'Góc FT','h1':'Góc H1','card':'Thẻ FT (vàng + 2×đỏ)','chc':'Chấp góc FT'}
 def chk(steps,status=None):
     def result(m,k,d):
@@ -52,10 +53,10 @@ def au_of(b):
     mk,x,H,A=b['mk'],b['x'],b['H'],b['A']; h_,a_=b['hn'],b['an']
     if mk=='chc':
         f=lambda R:', '.join(('+' if v>0 else '')+str(int(v)) for v in [q['cf']-q['ca'] for q in R if q.get('cf') is not None])
-        return f"Hiệu số góc 10 trận – {h_}: {f(H)}; {a_}: {f(A)}."
+        return f"Hiệu số góc {len(H)}/{len(A)} trận – {h_}: {f(H)}; {a_}: {f(A)}."
     if mk=='hc':
         f=lambda R:', '.join(('+' if v>0 else '')+str(v) for v in [q['gf']-q['ga'] for q in R])
-        return f"Hiệu số 10 trận – {h_}: {f(H)}; {a_}: {f(A)}."
+        return f"Hiệu số {len(H)}/{len(A)} trận – {h_}: {f(H)}; {a_}: {f(A)}."
     key={'tot':None,'cor':'cor','h1':'h1','card':'cards'}[mk]; L=x['line']
     def vals(R): return [(q['gf']+q['ga']) if mk=='tot' else q[key] for q in R if (mk=='tot' or q.get(key) is not None)]
     def d(nm,v): return f"{nm} TB {lg(round(sum(v)/len(v),1))}, Tài {sum(1 for z in v if z>L)}/{len(v)}" if v else f"{nm} không có số liệu"
@@ -90,7 +91,7 @@ def av_of(b):
     if b['mk'] in ('hc','tot') and b.get('xg'):
         parts=[]
         for name,xg in zip((b['hn'],b['an']),b['xg']):
-            parts.append(f"{name} {xg['n']}/10, xG ghi/lọt {f2(xg['xgf'])}/{f2(xg['xga'])} – "+
+            parts.append(f"{name} {xg['n']}/{mau_tran_kick(b.get('kick'))}, xG ghi/lọt {f2(xg['xgf'])}/{f2(xg['xga'])} – "+
                          ('trộn 50%' if xg['n']>=6 else 'dưới 6 trận, chưa trộn') if xg else
                          f'{name} thiếu dữ liệu – chưa có xG mẫu')
         t+=' Mục 22: '+' | '.join(parts)+'.'
@@ -125,7 +126,7 @@ def _bk_text(b,raw,muc=0):
     ll=b.get('luc_luong') or (None,None)
     for r,nm,personnel in zip(raw,(b['hn'],b['an']),ll):
         if not r:
-            out.append(f"{nm}: chưa đủ dữ liệu – "+b.get('ly_do_doi_hinh','chưa có hồ sơ 10 trận mẫu hoặc tình trạng lực lượng'))
+            out.append(f"{nm}: chưa đủ dữ liệu – "+b.get('ly_do_doi_hinh','chưa có hồ sơ trận mẫu mục 1 hoặc tình trạng lực lượng'))
             continue
         ch=r.get('fm_pred_type')=='standard' and not r.get('unconfirmed')
         def idx(part):

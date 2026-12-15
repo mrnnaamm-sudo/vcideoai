@@ -6,6 +6,7 @@ import sys,os,math
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import tier,tier_old
 from corner_style import verdict_flags
+from khuon.giai import mau_tran_kick
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
@@ -87,7 +88,7 @@ def _grade(b):
     if nmin<8:
         step('15',f'chỉ {nmin} trận đủ số liệu','C',state='thiếu dữ liệu'); b['nodata']=nmin
         return dict(t='C',steps=steps,notes=[f"KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH (chỉ {nmin} trận có số liệu góc/thẻ)"])
-    step('15',f"đủ số liệu ({nmin}/10)")
+    step('15',f"đủ số liệu ({nmin}/{mau_tran_kick(b.get('kick'))})")
     # mục 16: kèo bất thường → tối đa C, không Ưu tiên/TOP
     abn=check16(b)
     if abn: step('16','⚠ '+abn,'tối đa C'); b['abn']=abn
@@ -284,6 +285,28 @@ def _grade(b):
         if nm in tc['het_dong_luc_doi'] and Lm<=-1 and t!='C':
             t='C'; step('23(c)','chấp từ 1 trái, hết động lực','C'); notes.append(f"Mục 23(c): {nm} hết động lực mà phải chấp {abs(Lm):g} → không theo, tối đa C")
     step('23','xoay tua: '+(', '.join(nm for S_,nm in ((sh,b['hn']),(sa,b['an'])) if S_ and S_['rot']) or 'không'))
+    # mục 37(a) (Nam 15/12, sửa 18:04, CHỈ lượt chốt T−20, kèo góc FT / góc H1 / chấp góc FT): đội nào có XI chính thức
+    # khớp mô phỏng < 80% (≤ 8/11) HOẶC vắng cầu thủ tấn công/chạy cánh (tiền đạo theo vị trí FotMob) có trong mô phỏng
+    # → kèo góc về C. NGOẠI LỆ: chỉ vắng ĐÚNG 1 người tấn công/cánh mà XI khớp > 90% (≥ 10/11) → KHÔNG hạ C ngay,
+    # giữ tier và gắn cờ 'ĐÁNH GIÁ SÂU' để lượt chốt đánh giá chi tiết (vai trò người vắng, người thay, kiểu đá cánh).
+    if mk in('cor','h1','chc') and b.get('chot'):
+        xc=b.get('xi_chot') or (None,None)
+        hit=[];sau=[]
+        for q,nm in zip(xc,(b.get('hn'),b.get('an'))):
+            if not q: continue
+            vt=list(q.get('vang_tc') or [])
+            mo=f"{nm} khớp {q['khop']}/11 ({round(q['khop']*100/11)}%)"+(f", vắng tấn công/cánh: {', '.join(vt)}" if vt else '')
+            if len(vt)==1 and q['khop']>XI37_SAU*11: sau.append(mo)
+            elif q['khop']<XI37_KHOP*11 or vt: hit.append(mo)
+        if hit and t!='C':
+            t='C'; step('37(a)','; '.join(hit)+' → C','C')
+            notes.append('Mục 37(a): XI chính thức lệch mô phỏng (< 80%) hoặc vắng cầu thủ tấn công/chạy cánh – '+'; '.join(hit)+' → kèo góc về C')
+        elif hit: step('37(a)','; '.join(hit)+' – đã ở C')
+        elif sau:
+            step('37(a)','ĐÁNH GIÁ SÂU – '+'; '.join(sau)+' (vắng 1 người cánh/tấn công, XI > 90%: không hạ C ngay)',state='đánh giá sâu')
+            notes.append('Mục 37(a) ĐÁNH GIÁ SÂU: '+'; '.join(sau)+' – đánh giá chi tiết vai trò người vắng, người thay, hướng tấn công cánh trước khi giữ tier')
+        else: step('37(a)','XI chính thức đạt' if any(xc) else 'chưa có XI chính thức – không áp',
+                   state='✓' if any(xc) else 'không áp')
     # mục 16 (áp sau cùng): tối đa C
     if b.get('abn') and t!='C': t='C'; notes.insert(0,f"⚠ KÈO BẤT THƯỜNG ({b['abn']})")
     # mục 7/27: tin lực lượng – chỉ hạ hoặc ghi chú, không nâng (mục 27e)
@@ -412,6 +435,8 @@ def _order(c):
                 break
 
 
+XI37_KHOP=0.80   # mục 37(a): XI chính thức khớp mô phỏng dưới 80% (≤ 8/11)
+XI37_SAU=0.90    # mục 37(a) ngoại lệ: vắng đúng 1 người tấn công/cánh mà khớp > 90% (≥ 10/11) → đánh giá sâu, không hạ C ngay
 NS34_DUOC=1.5      # mục 34(a): cửa được chấp góc chỉ áp khi mốc +0,5 / +1 / +1,5 (kèo căng)
 NS34_MOC=0.5       # mục 34(b): |mốc chấp bàn chính| ≤ 0,5 (đồng banh, ¼, ½) = hai đội thực lực tương đương
 NS34_CACH=2        # mục 34(c): 'nổ sớm' = đội chấp góc dẫn ≥ 2 bàn (trước khoảng phút 30)
@@ -603,6 +628,42 @@ def keo_chet_som(rows):
         b['steps'].append(('34h','áp – kèo chết sớm, gỡ: '+go+' (không đổi tier)',None))
 
 
+R37_GOC={'A':1.0,'B':1.0,'C+':0.5}   # mục 37(b): mức gốc theo tier (C = không vào)
+R37_CONG={'A':0.3,'pri1':0.3,'nhom_tot':0.2}   # tier A; Ưu tiên 1; chấp bàn hoặc Tài bàn (ổn định tốt 3 tuần)
+R37_TRU={'nhom_xau':0.5,'30c':0.5}   # chấp góc FT, Xỉu góc FT, Tài góc H1, thẻ (ổn định xấu 3 tuần); mục 30(c) phản bác
+R37_TRAN=2.5; R37_TRAN_KEO=2.0   # trần mỗi trận / mỗi kèo
+
+
+def r_goi_y(rows):
+    """Mục 37(b) (Nam 15/12, CHỈ lượt chốt T−20, mọi tab): số R GỢI Ý cho từng kèo tier A/B/C+ để Nam tham khảo
+    (Nam tự quyết số R vào; phân tích trước trận vẫn đo 1R/kèo). Không đổi tier, Ưu tiên, TOP. Ghi b['r37']."""
+    for b in rows:
+        b.pop('r37',None)
+        if not b.get('chot') or 'steps' not in b or b.get('t') not in R37_GOC or not (b.get('s') or {}).get('odds'):
+            continue
+        mk,side=b['mk'],b['s'].get('side')
+        r=R37_GOC[b['t']]; ly=[f"{b['t']} {_vn(r)}R"]
+        if b['t']=='A': r+=R37_CONG['A']; ly.append('tier A +0,3')
+        if b.get('pri')==1: r+=R37_CONG['pri1']; ly.append('Ưu tiên 1 +0,3')
+        if mk=='hc' or (mk=='tot' and side==0):
+            r+=R37_CONG['nhom_tot']; ly.append(('chấp bàn' if mk=='hc' else 'Tài bàn')+' +0,2')
+        if mk in ('chc','card') or (mk=='cor' and side==1) or (mk=='h1' and side==0):
+            r-=R37_TRU['nhom_xau']; ly.append({'chc':'chấp góc','card':'thẻ','cor':'Xỉu góc FT','h1':'Tài góc H1'}[mk]+' −0,5')
+        if mk=='chc' and b.get('style_contra'):
+            r-=R37_TRU['30c']; ly.append('mục 30(c) phản bác −0,5')
+        b['r37']=dict(r=round(min(R37_TRAN_KEO,max(0.0,r)),1),ly=ly)
+    co=sorted((b for b in rows if b.get('r37')),key=lambda o:(ORD[o['t']],-(1 if o.get('pri') else 0),-((o['s'].get('ev')) or 0)))
+    tong=0.0
+    for b in co:
+        con=max(0.0,round(R37_TRAN-tong,1))
+        if b['r37']['r']>con:
+            b['r37']['ly'].append(f'trần {_vn(R37_TRAN)}R/trận → {_vn(con)}R'); b['r37']['r']=con
+        tong+=b['r37']['r']
+    for b in rows:
+        if b.get('r37'):
+            b['r37']['txt']=f"R gợi ý {_vn(b['r37']['r'])}R ("+', '.join(b['r37']['ly'])+')'
+
+
 def rank(matches,slot_of):
     """Mục 9: tối đa 2 Ưu tiên/trận, 2 TOP/khung, thẻ tính riêng."""
     from khuon.nguon import apply
@@ -638,6 +699,7 @@ def rank(matches,slot_of):
         for i,b in enumerate(c[:2]):
             b['top']=f'★ TOP {i+1} khung {sl}'
     for rows in matches.values():
+        r_goi_y(rows)   # mục 37(b): chỉ lượt chốt, sau Ưu tiên/TOP, không đổi tier/nhãn
         for b in rows:
             if 'steps' not in b:
                 continue

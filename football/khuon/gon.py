@@ -172,6 +172,16 @@ def doi_chieu_xi(r, ngan=False, toi_da=None):
     return txt
 
 
+def xi_chot(r):
+    """Mục 37(a) (Nam 15/12, lượt chốt T−20): so XI chính thức với đội hình mô phỏng lúc phân tích.
+    Trả dict(khop=số người trùng /11, vang_tc=[cầu thủ tấn công (tiền đạo/chạy cánh – vị trí Attacker FotMob)
+    có trong mô phỏng mà không có trong XI chính thức]) hoặc None khi chưa có XI chính thức đủ 11 người."""
+    if not r or r.get('fm_pred_type') != 'standard' or len(r.get('fm_names') or ()) != 11:
+        return None
+    off, mine, pos = set(r['fm_names']), list(r.get('mine') or ()), r.get('pos') or {}
+    return dict(khop=len(off & set(mine)), vang_tc=[p for p in mine if p not in off and pos.get(p) == 'FWD'])
+
+
 def key_lech(r):
     """Trụ cột mô phỏng đá chính nhưng chính thức dự bị, hoặc ngược lại."""
     if not r or r.get('fm_pred_type') != 'standard' or len(r.get('fm_names') or ()) != 11:

@@ -34,7 +34,7 @@
 | `luc_luong_kiem.nha` / `.khach` | **Chỉ J1, bắt buộc (A1 33(g), cổng C33.13)**: khung lực lượng sau khi rà toàn bộ trang lực lượng – `nhom` (nhóm đã xác nhận: `injury`, `suspension`, `doubt` – đủ cả 3), `nguon` (≥ 2 trang + ngày tin), `thu_luc` (ISO +07:00). Nhóm đã rà mà không có ai = xác nhận không có trường hợp |
 | `gia` | danh sách giá. Mỗi dòng: `tt` (`hc` chấp bàn, `tot` tài xỉu bàn, `cor` góc FT, `h1` góc H1, `card` thẻ, `chc` chấp góc), `ky` (`FT`/`H1`), `loai_moc` (`chinh` = mốc chính đang hiển thị, `phu` = mốc phụ), `nha_cai`, `moc`, `cua1`, `gia1`, `cua2`, `gia2`, `thoi_diem`, `quy_tac` (tùy chọn). Chấp: cửa 1 là đội nhà, mốc theo đội nhà. Tài xỉu: cửa 1 là Tài. Mỗi thị trường của giải cần **một mốc chính đủ giá hai cửa cùng nhà cái**, kèm thang mốc phụ |
 | `gia_tham_khao` | 1X2, chấp góc H1, chấp thẻ, nhà cái thứ hai… (chỉ đối chiếu) |
-| `phong_do.nha` / `.khach` | **10 trận** VĐQG + C1/EL (J1: ACL), mới nhất trước, không cúp quốc nội, giao hữu, Conference League. Mỗi trận: `thoi_gian`, `giai`, `nhom` (`VĐQG`/`C1`/`EL`/`ACL`), `san` (`Nhà`/`Khách`), `doi_thu`, và các cặp [đội, đối thủ]: `h1`, `ft`, `goc_h1`, `goc_ft`, `vang`, `do`, `xg`, `sut`, `trung_dich`; `ghi_chu_the` |
+| `phong_do.nha` / `.khach` | **15 trận** (trận trước 17/12/2026: 10) VĐQG + C1/EL (J1: ACL), mới nhất trước, không cúp quốc nội, giao hữu, Conference League. Mỗi trận: `thoi_gian`, `giai`, `nhom` (`VĐQG`/`C1`/`EL`/`ACL`), `san` (`Nhà`/`Khách`), `doi_thu`, và các cặp [đội, đối thủ]: `h1`, `ft`, `goc_h1`, `goc_ft`, `vang`, `do`, `xg`, `sut`, `trung_dich`; `ghi_chu_the` |
 | `doi_dau` | `tran` [{`thoi_gian`, `giai`, `san`, `chu_nha`, `h1`, `ft` (chủ nhà–khách), `goc_h1`, `goc_ft`, `vang`, `do`}], `giao_huu_bo` (giao hữu để riêng), `do_phu` |
 | `thieu` | mục còn thiếu hoặc cần cập nhật sát giờ, mỗi mục có `ly_do` |
 | `t20` (chỉ gói t20) | `chup_gia_luc`, `keo_goc` [{`tt`, `moc_goc` (mốc lần phân tích trước), `gia_moc_goc` [cửa 1, cửa 2] ở đúng mốc gốc lúc T−20, `moc_chinh_hien_tai`, `gia_moc_chinh`, `lech`}] cho mọi thị trường của giải |
@@ -71,6 +71,6 @@ Nam chỉ gửi giá khi Anti không tìm được (Nam 11/12). Vì vậy giá A
 | C33.5 | đội hình |
 | C33.6 | lực lượng |
 | C33.7 | giá |
-| C33.8 | phong độ 10 trận |
+| C33.8 | phong độ 15 trận (trước 17/12: 10) |
 | C33.9 | đối đầu |
 | C33.10 | so sánh T−20 |

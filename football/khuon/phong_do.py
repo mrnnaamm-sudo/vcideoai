@@ -89,7 +89,8 @@ def phong_do_team(ser,lab,R,H1,is_home):
     h2_count=sum(row[10]!='' for row in rows)
     notes=[f'Góc H1 {h1_count}/{len(H1)}; H2 {h2_count}/{len(R)}',
            f"xG {avg_pair(p['xg'] for p in data) or 'thiếu – chưa công bố'} ({sum(p['xg'] is not None for p in data)}/{len(R)} trận)"]
-    if len(R)<10:
+    from khuon.giai import mau_tran
+    if len(R)<mau_tran(ser):   # mục 1: 15 trận từ 17/12, trước đó 10
         notes.append(f'thiếu mẫu – chỉ có {len(R)} trận hợp lệ và chưa đủ trận cúp để bù')
     if b:
         notes.append('Mẫu H1 riêng • BÙ SỐ LIỆU: '+', '.join(

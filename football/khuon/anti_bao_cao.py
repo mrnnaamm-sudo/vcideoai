@@ -110,7 +110,7 @@ def tran_md(d, m):
     th = m.get('tong_hop') or {}
     rows = []
     for b, ten in (('nha', m['nha']), ('khach', m['khach'])):
-        for k, nh in (('muoi_tran', '10 trận'), ('chi_vdqg', 'Chỉ VĐQG'), ('cung_san', 'Sân nhà' if b == 'nha' else 'Sân khách')):
+        for k, nh in (('muoi_tran', 'Mẫu mục 1'), ('chi_vdqg', 'Chỉ VĐQG'), ('cung_san', 'Sân nhà' if b == 'nha' else 'Sân khách')):
             rows.append([f'{ten} – {nh}', *_tong((th.get(b) or {}).get(k))])
     L += ['### 8. Tổng hợp phong độ', bang(['Mẫu', 'Số trận', 'T-H-B', 'Bàn (TB)', 'H1', 'xG / xGA TB', 'Sút / trúng đích TB',
                                            'Góc TB đội / đ.thủ / tổng', 'Góc H1 TB', 'Vàng TB đội / đ.thủ / tổng'], rows), '']
@@ -118,7 +118,7 @@ def tran_md(d, m):
         rows = [[i + 1, r['thoi_gian'][:16].replace('T', ' '), r['giai'], r['nhom'], r['san'], r['doi_thu'], r.get('h1'), r.get('ft'),
                  r.get('goc_h1'), r.get('goc_ft'), r.get('vang'), r.get('do'), r.get('xg'), r.get('sut'), r.get('trung_dich'), r.get('ma_tran')]
                 for i, r in enumerate((m.get('phong_do') or {}).get(b) or [])]
-        L += [f'### 9{"a" if b == "nha" else "b"}. Phong độ 10 trận – {ten} (số [đội, đối thủ])',
+        L += [f'### 9{"a" if b == "nha" else "b"}. Phong độ mẫu mục 1 – {ten} (số [đội, đối thủ])',
               bang(['#', 'Ngày giờ VN', 'Giải', 'Nhóm', 'Sân', 'Đối thủ', 'H1', 'FT', 'Góc H1', 'Góc FT', 'Vàng', 'Đỏ', 'xG', 'Sút', 'Trúng đích', 'Mã'], rows), '']
     dd = m.get('doi_dau') or {}
     rows = [[i + 1, r['thoi_gian'][:10], r.get('giai'), r.get('chu_nha'), r.get('khach'), r.get('h1'), r.get('ft'),

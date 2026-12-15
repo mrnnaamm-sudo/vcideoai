@@ -138,6 +138,13 @@ def main():
         if g.get('ap'):
             print(f"KÈO CHẾT SỚM 34h {o['tab']}{o['row']} {o['lab'][:38]}: {g['txt']}")
 
+    # mục 37 (Nam 15/12): KIỂM T−20 – kèo góc về C do XI (37a) + R GỢI Ý từng kèo A/B/C+ (37b; Nam tự quyết số R vào)
+    for o in EN:
+        st=next((k for m,k,_ in (o.get('steps') or []) if m=='37(a)'),None)
+        if st and ('→ C' in str(st) or 'ĐÁNH GIÁ SÂU' in str(st)):
+            print(f"KIỂM T−20 37(a) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)}: {st}")
+    for o in sorted((o for o in EN if o.get('r37')),key=lambda o:(-o['r37']['r'],o['time'])):
+        print(f"R GỢI Ý 37 {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)} • tier {o.get('t')}: {o['r37']['txt']}")
     # mục 36 (ĐANG THỬ 15–28/12, chỉ ghi nhận): tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi'; lý do đổi tier; nhãn giá
     for o in EN:
         if (o.get('shadow') or {}).get('ap'):

@@ -171,13 +171,13 @@ def hien_thi_labels(ma, source, *, ngay, vung_phong_do, vung_trong_tai):
     if 'VĐQG + cúp châu lục' not in title:
         title += '&" • VĐQG + cúp châu lục"'
     if ma=='J1':
-        title = _chuoi('PHONG ĐỘ 10 TRẬN GẦN NHẤT (VĐQG + cúp châu lục) • '
+        title = _chuoi('PHONG ĐỘ 15 TRẬN GẦN NHẤT (VĐQG + cúp châu lục) • '
                        'TB VÀ THÀNH TÍCH ĐÚNG SÂN CUỐI MỖI ĐỘI')
     chot = _chuoi(NGUON_TEXT+' • '+CHOT_TEXT if slots['chot']==slots['nguon'] else CHOT_TEXT)
     branches = {slots['chot']:chot, slots['ten_mau']:title, 'A5':a5,
                 'L5':_l5_hien_thi(source, cf['cot'], vung_phong_do, vung_trong_tai, serial)}
     if ma=='J1':
-        branches.update(A2=_chuoi('Mẫu 10 trận gần nhất (VĐQG + cúp châu lục)'),
+        branches.update(A2=_chuoi('Mẫu 15 trận gần nhất (VĐQG + cúp châu lục)'),
                         A3=_chuoi(nhan_tier), L3=_chuoi(NGUON_TEXT))
         branches['L5'] = branches['L5'].replace('"Ảnh hưởng kèo thẻ"', '"Ghi chú thị trường"')
     return {cell:_nhanh_ngay(source[cell], value, serial) for cell,value in branches.items()}
