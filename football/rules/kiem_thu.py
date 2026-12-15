@@ -2455,16 +2455,17 @@ CASES+=[('1','Mục 1 (Nam 15/12): mẫu 15 trận VĐQG + cúp châu lục cho 
 def _ca37a_xi_goc():
     def ca(q,mk='cor',chot=True):
         return bet(mk,line=9.5,side=0,chot=chot,xi_chot=[q,None]) if mk!='hc' else bet('hc',chot=chot,xi_chot=[q,None])
-    lech=T(ca(dict(khop=7,vang_tc=[])))                         # < 80% → C
-    vang9=T(ca(dict(khop=9,vang_tc=['Tien Dao'])))              # 82%, vắng 1 tấn công → C
-    vang2=T(ca(dict(khop=10,vang_tc=['A','B'])))                # > 90% nhưng vắng 2 → C
-    x=ca(dict(khop=10,vang_tc=['Tien Dao'])); sau=T(x)          # ngoại lệ: vắng 1, > 90% → không hạ, đánh giá sâu
+    hai=T(ca(dict(khop=8,vang_tc=['A','B'],vang_canh=[])))      # < 80%, vắng 2 chủ lực hàng công → C
+    canh=T(ca(dict(khop=8,vang_tc=['W'],vang_canh=['W'])))      # < 80%, vắng chủ lực cánh → C
+    x=ca(dict(khop=9,vang_tc=['W'],vang_canh=['W'])); sau=T(x)  # ≥ 80%, vắng 1 chủ lực cánh → đánh giá sâu, chưa C
     s=st(x,'37(a)')
-    dat=T(ca(dict(khop=9,vang_tc=[])))                          # 82%, đủ tấn công → giữ
-    phan_tich=st(ca(dict(khop=7,vang_tc=['T']),chot=False),'37(a)')
-    ban=T(ca(dict(khop=7,vang_tc=['T']),mk='hc'))
-    return (lech=='C' and vang9=='C' and vang2=='C' and sau!='C' and any('ĐÁNH GIÁ SÂU' in str(z) for z in s)
-            and dat!='C' and phan_tich==[] and ban!='C')
+    mot=T(ca(dict(khop=8,vang_tc=['A'],vang_canh=[])))          # < 80%, vắng 1 tiền đạo giữa → đánh giá sâu
+    hai80=T(ca(dict(khop=9,vang_tc=['A','B'],vang_canh=[])))    # ≥ 80% dù vắng 2 → đánh giá sâu
+    dat=st(ca(dict(khop=10,vang_tc=[],vang_canh=[])),'37(a)')
+    phan_tich=st(ca(dict(khop=7,vang_tc=['T','U'],vang_canh=[]),chot=False),'37(a)')
+    ban=T(ca(dict(khop=7,vang_tc=['T','U'],vang_canh=[]),mk='hc'))
+    return (hai=='C' and canh=='C' and sau!='C' and any('ĐÁNH GIÁ SÂU' in str(z) for z in s) and mot!='C' and hai80!='C'
+            and 'ĐÁNH GIÁ SÂU' not in str(dat) and phan_tich==[] and ban!='C')
 
 def _ca37b_r_goi_y():
     def o(mk,t,side=0,pri=None,ev=0.06,**k):
@@ -2480,7 +2481,7 @@ def _ca37b_r_goi_y():
     return (r==[1.5,0.5,0.0,0.0,None] and rt==[1.8,0.7,0.0] and 'r37' not in pt[0]
             and rows[0]['r37']['txt'].startswith('R gợi ý 1,5R'))
 
-CASES+=[('37(a)','Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp mô phỏng < 80% hoặc vắng cầu thủ tấn công/chạy cánh → C; ngoại lệ vắng đúng 1 người mà khớp > 90% → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp',_ca37a_xi_goc),
+CASES+=[('37(a)','Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp < 80% và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh → C; vắng 1 chủ lực khi khớp ≥ 80% (hoặc các trường hợp còn lại) → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp',_ca37a_xi_goc),
         ('37','Mục 37(b) – lượt chốt: R gợi ý theo tier, Ưu tiên 1, nhóm ổn định tốt/xấu, 30(c) phản bác; trần 2R/kèo, 2,5R/trận; phân tích trước trận không có',_ca37b_r_goi_y)]
 
 

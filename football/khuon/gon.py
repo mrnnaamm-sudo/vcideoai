@@ -173,13 +173,15 @@ def doi_chieu_xi(r, ngan=False, toi_da=None):
 
 
 def xi_chot(r):
-    """Mục 37(a) (Nam 15/12, lượt chốt T−20): so XI chính thức với đội hình mô phỏng lúc phân tích.
-    Trả dict(khop=số người trùng /11, vang_tc=[cầu thủ tấn công (tiền đạo/chạy cánh – vị trí Attacker FotMob)
-    có trong mô phỏng mà không có trong XI chính thức]) hoặc None khi chưa có XI chính thức đủ 11 người."""
+    """Mục 37(a) (Nam 15/12 18:13, lượt chốt T−20): so XI chính thức với đội hình mô phỏng lúc phân tích.
+    Trả dict(khop=số người trùng /11, vang_tc=[chủ lực (trụ cột mục 27a) hàng công vắng: tiền đạo FotMob hoặc
+    thường đá tuyến tấn công], vang_canh=[trong đó người thường đá cánh tấn công]) hoặc None khi chưa có XI chính thức."""
     if not r or r.get('fm_pred_type') != 'standard' or len(r.get('fm_names') or ()) != 11:
         return None
-    off, mine, pos = set(r['fm_names']), list(r.get('mine') or ()), r.get('pos') or {}
-    return dict(khop=len(off & set(mine)), vang_tc=[p for p in mine if p not in off and pos.get(p) == 'FWD'])
+    off, mine, pos, vai = set(r['fm_names']), list(r.get('mine') or ()), r.get('pos') or {}, r.get('vai') or {}
+    cl = set(tru_cot(r) or ())
+    vang = [p for p in mine if p not in off and p in cl and (pos.get(p) == 'FWD' or vai.get(p) in ('tc', 'canh'))]
+    return dict(khop=len(off & set(mine)), vang_tc=vang, vang_canh=[p for p in vang if vai.get(p) == 'canh'])
 
 
 def key_lech(r):
