@@ -276,7 +276,7 @@ def loi_phong_do(rows,form):
             def err(message):
                 errors.append(f'{team}, {d["lab"]}: {message}')
             from khuon.giai import mau_tran
-            muc_tieu=mau_tran(group[0][0] if group else None)   # mục 1: 15 trận từ 17/12, trước đó 10
+            muc_tieu=mau_tran(d.get('ser') or (group[0][0] if group else None))   # mục 1: 15 trận từ 17/12, trước đó 10 – theo ngày đá của dòng kèo (ser)
             if len(end)!=1 or end[0][2]!=f'TB {len(data)} trận' or not 0<len(data)<=muc_tieu or group[-1]!=end[0]:
                 err('C01.1/C03.1 thiếu mẫu hoặc dòng TB cuối')
                 continue
