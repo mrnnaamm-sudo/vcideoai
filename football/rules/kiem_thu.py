@@ -2028,6 +2028,27 @@ def _ca33_khong_goi_khong_chan():
     with tempfile.TemporaryDirectory() as tmp:
         return anti.nap('2026-12-10',thu_muc=tmp,thu_muc_gia=tmp) is None
 
+def _ca01_mau_theo_ngay_dong():
+    """Mục 1 (16/12 J1 17:00): cỡ mẫu 10/15 theo ngày đá của dòng kèo (ser), không theo ô đầu dòng phong độ."""
+    import datetime as dt
+    from rules.noi_dung import loi_phong_do
+    lab='A (Nhà) – B (Khách)'
+    def rows(ngay):
+        return {'150':dict(mk='hc',lab=lab,ser=(ngay-dt.date(1899,12,30)).days)}
+    def form():
+        out=[]
+        for team in ('A','B'):
+            g=f'{team} • {lab}'
+            out+=[['DANH SÁCH KÈO',g,f'{30-i:02d}/11/2026','X','Nhà','J1 League']+['1']*20 for i in range(10)]
+            out.append(['',g,'TB 10 trận']+['']*23)
+        return out
+    loi16=[e for e in loi_phong_do(rows(dt.date(2026,12,16)),form()) if 'mẫu dưới' in e]
+    loi17=[e for e in loi_phong_do(rows(dt.date(2026,12,17)),form()) if 'mẫu dưới' in e]
+    return not loi16 and len(loi17)==2
+
+CASES+=[('1','Mục 1 – cỡ mẫu 10/15 theo ngày đá của dòng kèo, trận 16/12 chỉ cần 10 (16/12)',_ca01_mau_theo_ngay_dong)]
+
+
 def _ca33_loc_giai():
     """12/12: lượt chốt chỉ kiểm gói của giải trong lượt – gói giải khác cùng ngày trượt khuôn không chặn; không lọc thì vẫn chặn."""
     import json as _js, tempfile, shutil
