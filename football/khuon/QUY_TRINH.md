@@ -9,6 +9,8 @@ Cài bộ đọc HTML cho nguồn dự phòng bằng `python3 -m pip install -r 
 
 Tên vai trò chuẩn (A1 mục 36(e), dùng trong tài liệu, tin báo, biên bản): **01** Đầu não (chat chính) • **02** Rà soát • **03** Ghi Sheet bằng script khóa • **Anti** thu dữ liệu • **Codex** chạy bộ máy.
 
+Gọi Codex (A1 mục 32(f), Nam 18/12, MỌI việc dùng Codex ở mọi tab: phân tích, chốt, chấm, RR, backtest, kiểm A1, audit, kế hoạch ghi, lịch): `bash football/tools/codex_chay.sh "<nhiệm vụ>"` = `codex exec -m gpt-6.3-astra -c model_reasoning_effort=high ... </dev/null`; gói ChatGPT hiện có, không API trả phí.
+
 ## Bước 0 – Kiểm A1 = bộ máy (bắt buộc, mục 0i)
 1. Đọc siêu dữ liệu `quy_chuan_a1` 6 tab (get_spreadsheet, fields `sheets.properties.sheetId`, `sheets.developerMetadata`) → `results/a1_meta.json` dạng `{"100": "<mã>", ...}`.
 2. Mọi lệnh dưới đây chạy với `A1_META=results/a1_meta.json`. Lệch → bộ chạy tự DỪNG và báo; báo ngay người dùng, không phân tích.

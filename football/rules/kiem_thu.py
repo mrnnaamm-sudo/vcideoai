@@ -2506,5 +2506,27 @@ CASES+=[('37(a)','Mục 37(a) – lượt chốt: kèo góc, XI chính thức kh
         ('37','Mục 37(b) – lượt chốt: R gợi ý theo tier, Ưu tiên 1, nhóm ổn định tốt/xấu, 30(c) phản bác; trần 2R/kèo, 2,5R/trận; phân tích trước trận không có',_ca37b_r_goi_y)]
 
 
+def _ca32f_codex_mo_hinh():
+    """Mục 32(f) (Nam 18/12): mọi việc giao Codex chạy gpt-6.3-astra, suy luận high; không còn lệnh codex exec trần."""
+    import subprocess, glob
+    from rules import registry
+    from tools.codex_cau_hinh import ap
+    goc=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+    lenh=subprocess.run(['bash',os.path.join(goc,'tools','codex_chay.sh'),'--in-lenh'],capture_output=True,text=True).stdout
+    cfg=ap('model = "gpt-5"\nfoo = 1\n\n[mcp_servers.x]\nmodel = "giu"\n')
+    tep=[os.path.join(goc,'..','CLAUDE.md'),os.path.join(goc,'..','.claude','skills','phan-tich-keo','SKILL.md')]
+    tep+=glob.glob(os.path.join(goc,'khuon','*.md'))+glob.glob(os.path.join(goc,'khuon','*.py'))+glob.glob(os.path.join(goc,'tools','*'))
+    tran=[f'{os.path.basename(f)}: {d[:60]}' for f in tep if os.path.isfile(f)
+          for d in open(f,encoding='utf-8',errors='ignore').read().splitlines()
+          if 'codex exec' in d and 'gpt-6.3-astra' not in d and 'codex_chay.sh' not in d and os.path.basename(f)!='codex_chay.sh']
+    van=open(os.path.join(goc,'rules','quy_chuan.md')).read()
+    return (registry.CODEX_MO_HINH=='gpt-6.3-astra' and registry.CODEX_SUY_LUAN=='high'
+            and 'codex exec -m gpt-6.3-astra -c model_reasoning_effort=high' in lenh and '</dev/null' in lenh
+            and cfg.startswith('model = "gpt-6.3-astra"\nmodel_reasoning_effort = "high"\nfoo = 1') and 'model = "giu"' in cfg
+            and cfg.count('gpt-5')==0 and not tran
+            and "'codex exec -m gpt-6.3-astra -c model_reasoning_effort=high'" in van)
+
+CASES+=[('32','Mục 32(f) (Nam 18/12): mọi việc giao Codex (phân tích, chốt, chấm, RR, backtest, kiểm, kế hoạch ghi, lịch) chạy gpt-6.3-astra suy luận high qua tools/codex_chay.sh; config.toml khóa sẵn; tài liệu không còn codex exec trần',_ca32f_codex_mo_hinh)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
