@@ -2613,6 +2613,10 @@ def _ca38_khung():
                  'Tier C+ (trừ thẻ)', 'Tier C (trừ thẻ)', 'Toàn bộ kèo có odds (trừ thẻ)', 'KÈO THẺ • RR RIÊNG (mục 29)'):
         ok &= f'fT("{nhom}";' in a5 and f'ff("{nhom}, 20p trước trận";' in a5 and a5.index(f'fT("{nhom}";') < a5.index(f'ff("{nhom}, 20p')
     ok &= 'kT;IF(dd*(tPT<>"")' in a5 and 'kT;IF(dd*(uPT<>"")' in a5 and DC.TIEU_DE_TOP in a5
+    # lỗi 18/12: odds khối TOP/Ưu tiên phải là số odds gốc (TEXT(…;"0,0##") làm hiện 0.02); khung lỗi cũ được sửa và bị cổng chặn
+    ok &= 'odn;IF($AT$150:$AT$2199="";"";$AT$150:$AT$2199);' in a5 and '"0,0##"' not in a5
+    loi = a5.replace('odn;IF($AT$150:$AT$2199="";"";$AT$150:$AT$2199);', 'odn;IF($AT$150:$AT$2199="";"";TEXT($AT$150:$AT$2199;"0,0##"));')
+    ok &= bool(DC.loi_doi_chot(loi)) and DC.them_doi_chot(loi, COT, 2199) == a5
     # tên biến LET không trùng địa chỉ ô (bài học pl1 18/12)
     ok &= not __import__('re').search(r'[;(](?:[a-zA-Z]{1,3}\d+);', a5.split('ARRAYFORMULA(LET(', 1)[1])
     from rules.rr_tier import loi_rr_tier
