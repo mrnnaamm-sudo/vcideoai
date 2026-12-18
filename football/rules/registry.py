@@ -7,12 +7,15 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'card':('Thẻ FT','chinh_thuc'),'chc':('Chấp góc FT','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='87ea2e9d3a7f'
+A1_VERSION='26ecb6ea8e60'
+# Mục 32(f) (Nam 18/12): MỌI việc giao Codex, mọi tab, chạy mô hình này ở mức suy luận này (tools/codex_chay.sh, tools/codex_cau_hinh.py).
+CODEX_MO_HINH='gpt-6.3-astra'
+CODEX_SUY_LUAN='high'
 # Mục 1: giải được lấy vào mẫu 15 trận (trận trước 17/12: 10) (VĐQG + C1/EL; ACL với giải châu Á) – KHÔNG cúp quốc nội, giao hữu, Conference League
 from khuon.giai import CUP_CHAU_LUC, VDQG
 MAU_GIAI=(*VDQG.values(),*CUP_CHAU_LUC)
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "c656364a4952", "0": "753041602a85", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "fccbc8fd85cd", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "9029e6c6a65d", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "f1d32c8e8650", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "e84621cbee29", "36": "d1e8e282c8dd", "37": "3491519490e9"}
+MUC_HASH={"đầu": "c656364a4952", "0": "753041602a85", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "fccbc8fd85cd", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "9029e6c6a65d", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "0f7ba6971cef", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "e84621cbee29", "36": "d1e8e282c8dd", "37": "3491519490e9"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={
@@ -48,7 +51,7 @@ REG={
  29:dict(loai='cham',buoc='29',thi_truong=('card',)),
  30:dict(loai='cham',buoc='30(c)',thi_truong=('chc',)),
  31:dict(loai='cham',buoc='31',thi_truong=ALL,noi='rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú'),
- 32:dict(loai='trinh_bay',noi='khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung)'),
+ 32:dict(loai='trinh_bay',noi='32(f) Codex: registry.CODEX_MO_HINH/CODEX_SUY_LUAN, tools/codex_chay.sh, tools/codex_cau_hinh.py (gọi từ khoi_phuc_dang_nhap.sh); khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung)'),
  33:dict(loai='du_lieu',noi='khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33; 33(g) J1: _kiem_khung_luc_luong (C33.13) + _tin_doi → checked_categories (nap.luc_luong)'),
  34:dict(loai='cham',buoc='34',thi_truong=(),noi='engine.gia_dinh_no_som (trong rank, chỉ lượt chốt, dòng chấp góc; không đổi tier/Ưu tiên/TOP); trinh_bay ns34; cổng C34 noi_dung.loi_34 + chot.py; chot.py in giả định + kèo gỡ live cho tin báo; 34(h): engine.keo_chet_som (mọi kèo A/B lượt chốt, NS34H_GO kèo gỡ theo kịch bản), trinh_bay/chay ns34h, cổng C34.4–C34.6 noi_dung.loi_34h, gon.rut_gon_ay bỏ bằng chứng mẫu 34h, chot.py in KÈO CHẾT SỚM 34h'),
  35:dict(loai='quy_trinh',noi='rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung'),

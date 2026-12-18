@@ -34,6 +34,8 @@ d.update({"$schema": "https://antigravity.google/schemas/v1/settings.json", "mod
           "allowNonWorkspaceAccess": True})
 json.dump(d, open(p, "w"), ensure_ascii=False, indent=2)
 PY
+# Codex (A1 mục 32(f), Nam 18/12): khóa mô hình + mức suy luận cho MỌI lượt (giá trị ở rules/registry.py).
+python3 -B "$(dirname "${BASH_SOURCE[0]}")/codex_cau_hinh.py"
 command -v codex >/dev/null && echo "Codex: $(codex login status 2>&1 | tail -1)"
 command -v agy >/dev/null && echo "Anti: $(agy login --status 2>&1 | head -1) • model $(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.gemini/antigravity-cli/settings.json"))).get("model"))')"
 exit 0
