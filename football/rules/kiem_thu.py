@@ -2049,6 +2049,22 @@ def _ca01_mau_theo_ngay_dong():
 CASES+=[('1','Mục 1 – cỡ mẫu 10/15 theo ngày đá của dòng kèo, trận 16/12 chỉ cần 10 (16/12)',_ca01_mau_theo_ngay_dong)]
 
 
+_AY226_BL_1912='Ưu tiên 1 • ★ TOP 1 khung 02:30 • Werder Bremen +4,5 góc FT @1,94 • mẫu 68% / hòa vốn 51% • EV +8,4% (mô hình 59%) • kỳ vọng góc 7,2–3,5 • ⚡ KÈO CHẾT SỚM (mục 34h): đã vào Werder Bremen +4,5 góc; chết sớm khi Bayern München hơn Werder Bremen ≥ 8 góc hết H1 • mẫu chết rõ 2/13: Tài góc 10,5 1/2, Bayern München -2 bàn 0/2 • gỡ: Tài góc live (mẫu mỏng), giá ≥ 1,80, tiền ½ kèo gốc (≤ kèo gốc) • live: Bayern München hơn Werder Bremen ≥ 8 góc hết H1 → vào gỡ; đến HT chưa xảy ra → giữ, không gỡ • Mục 16(c1)(d): thiếu dữ liệu – chưa có giá đối chứng/cặp giá trước và sau • Mục 14(2): cửa dưới gặp đội mạnh hơn 296 Elo – lưu ý (EL 27/11 thua 2/3), không hạ • Mục 27: đội hình ủng hộ (Bayern München tấn công 0.88) – điểm cộng, không nâng • Mục 37(a) ĐÁNH GIÁ SÂU: Bayern München khớp 8/11 (73%); Werder Bremen khớp 10/11 (91%), vắng chủ lực hàng công: Chuki – đánh giá chi tiết vai trò người vắng, người thay, hướng tấn công cánh trước khi giữ tier • Mục 31: H2H 5/8 (62%) • cùng sân 3/4 (75%) • Cờ: KHẮC TINH • Mục 27(f): Bayern München: khớp mô phỏng 8/11 (73%) • ⚠ lệch 2 trụ cột → thận trọng | Werder Bremen: khớp mô phỏng 10/11 (91%) • ⚠ lệch 1 trụ cột → thận trọng • Đã kiểm quy chuẩn: 6 ✓; 15 ✓; 16 thiếu dữ liệu; 8 = B; 30(c) ✓; 14(8) ✓; 14(8b) ✓; 14(2) ✓; 27 ✓; 23 ✓; 37(a) đánh giá sâu; 7 ✓; 31 ✓; 34 không áp; 34h ✓; 9 Ưu tiên 1 • ★ TOP 1 khung 02:30 • đã qua mục 26(e) • [Thử mục 8 (a)(b); tier cách cũ: B].'
+
+def _ca32_ay_rut_them():
+    """C32.2 (19/12 BL Bayern – Bremen AY226 chấp góc, nguyên văn 1.415 ký tự lượt chốt): rút gọn ≤ 1.100 mà vẫn giữ
+    NGUYÊN cụm 'Đã kiểm quy chuẩn' (cổng 0(j), C07/C23/C27/C31 đọc nguyên văn) và 'Mục 31: H2H' (C31 đòi AV/AY khớp),
+    giữ kịch bản/kèo gỡ/cách đi 34h và cờ 37(a)."""
+    from khuon import gon
+    a=_AY226_BL_1912; r=gon.rut_gon_ay(a)
+    kiem=a.partition('Đã kiểm quy chuẩn: ')[2].split(' • [',1)[0].removesuffix('.')
+    return (len(a)>1100 and len(r)<=1100 and kiem in r and 'Mục 31: H2H 5/8 (62%) • cùng sân 3/4 (75%) • Cờ: KHẮC TINH' in r
+            and all(k in r for k in ('⚡ KÈO CHẾT SỚM (mục 34h)','gỡ:','live:','Mục 37(a) ĐÁNH GIÁ SÂU','Chuki'))
+            and gon.rut_gon_ay('ngắn • Đã kiểm quy chuẩn: 6 ✓; 31 ✓.')=='ngắn • Đã kiểm quy chuẩn: 6 ✓; 31 ✓.')
+
+CASES+=[('32','C32.2 – AY quá dài (BL 19/12 AY226 thật): rút ≤ 1.100, giữ nguyên cụm Đã kiểm + H2H mục 31 cho cổng (19/12)',_ca32_ay_rut_them)]
+
+
 def _ca33_loc_giai():
     """12/12: lượt chốt chỉ kiểm gói của giải trong lượt – gói giải khác cùng ngày trượt khuôn không chặn; không lọc thì vẫn chặn."""
     import json as _js, tempfile, shutil

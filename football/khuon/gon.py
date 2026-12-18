@@ -137,10 +137,20 @@ def rut_gon_ay(text, cap=None):
         text = re.sub(r"(⚡ KÈO CHẾT SỚM \(mục 34h\)[^•]*?) • mẫu chết rõ [^•]*?(?= • )", r"\1", text)
     if len(text) > cap:
         text = text.replace(", tiền ½ kèo gốc (≤ kèo gốc) •", ", tiền ½ kèo gốc •")
-    if len(text) > cap:   # 19/12: bỏ dòng thử mục 8 (a)(b) – chỉ để theo dõi, không ảnh hưởng tier, không phải trạng thái kiểm
+    # 19/12 (BL Bayern – Bremen chấp góc 1.286 ký tự). KHÔNG gom/đổi cụm 'Đã kiểm quy chuẩn' (cổng 0(j)/C31/C07/C23/C27
+    # đọc nguyên văn) và KHÔNG bỏ 'Mục 31: H2H' (cổng C31 đòi AV/AY cùng nội dung H2H).
+    if len(text) > cap:   # mục 37(a): chi tiết đánh giá sâu nằm ở tin báo chốt; ô chỉ giữ cờ + người vắng
+        text = text.replace(' – đánh giá chi tiết vai trò người vắng, người thay, hướng tấn công cánh trước khi giữ tier', '')
+    if len(text) > cap:
+        text = text.replace('khớp mô phỏng ', 'khớp ').replace(' → thận trọng', '')
+    if len(text) > cap:   # bỏ dòng thử nghiệm mục 8 (a)(b) – chỉ để theo dõi, không ảnh hưởng tier
         text = re.sub(r" • \[Thử mục 8 \(a\)\(b\); tier cách cũ: [^\]]*\]", '', text)
+    for muc in (r'Mục 16\(c1\)\(d\): [^•]*', r'Mục 23\(a\): [^•]*', r'Mục 27: đội hình ủng hộ [^•]*',
+                r'Mục 14\(2\): cửa dưới [^•]*'):
+        if len(text) <= cap:   # cuối cùng bỏ ghi chú phụ (dữ kiện bổ sung, không xếp tier); bước kiểm vẫn còn ở cụm 'Đã kiểm'
+            break
+        text = re.sub(r' • ' + muc + r'(?= • |\.$)', '', text, count=1)
     return text
-
 
 
 def ho(name):
