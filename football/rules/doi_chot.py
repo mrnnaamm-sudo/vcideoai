@@ -120,7 +120,7 @@ def _chung(c, het):
     """Biến dùng chung của khối TOP / Ưu tiên (trong ARRAYFORMULA(LET(...)))."""
     r = lambda k: _r(c[k], het)
     return (f'dd;{r("ngay")}=ngay;g;IF(ISNUMBER({r("gio")});TEXT({r("gio")};"hh:mm");{r("gio")});tr;{r("tran")};'
-            f'cs;{r("phan_tich")};odn;IF({r("gia")}="";"";TEXT({r("gia")};"0,0##"));ti;IF({r("tier")}="";"";{r("tier")});'
+            f'cs;{r("phan_tich")};odn;IF({r("gia")}="";"";{r("gia")});ti;IF({r("tier")}="";"";{r("tier")});'
             f'ay;{r("ket_luan")};sn;IF({r("truoc_chot")}="";"";{r("truoc_chot")});'
             f'kqs;IF({r("ket_qua")}<>"";{r("ket_qua")};IF({r("gia")}="";"Chờ giá";"Chưa đá"));tts;IF({r("thuc_te")}="";"";{r("thuc_te")});'
             'f;LAMBDA(k;MAP(sn;LAMBDA(x;IFERROR(REGEXEXTRACT(x;"^(?:[^|]*\\|){"&k&"}([^|]*)");""))));'
@@ -185,7 +185,8 @@ def _thay_khoi(f, tieu_de, moi):
 
 def them_doi_chot(formula, c, het):
     """Đổi khung A5 sang mục 38. c = cấu hình cột (GIAI[ma]['cot']); chạy lại không đổi."""
-    f = formula
+    # sửa lỗi 18/12: odds khối TOP/Ưu tiên từng bị TEXT(…;"0,0##") làm hiện "0.02" – giữ số gốc
+    f = re.sub(r'odn;IF\((\$[A-Z]+\$150:\$[A-Z]+\$\d+)="";"";TEXT\(\1;"0,0##"\)\)', r'odn;IF(\1="";"";\1)', formula)
     if DAU_HIEU in f:
         return f
     r = lambda k: _r(c[k], het)
@@ -247,6 +248,8 @@ def loi_doi_chot(formula):
         errs.append('C38.3 A5 bảng RR chưa tách dòng ", 20p trước trận"')
     if 'kT;IF(dd*(tPT<>"")' not in f or 'kT;IF(dd*(uPT<>"")' not in f:
         errs.append('C38.2 A5 khối TOP/Ưu tiên chưa ghi chuyển suất lúc chốt')
+    if '"0,0##"' in f:
+        errs.append('C38.2 A5 odds khối TOP/Ưu tiên bị định dạng TEXT sai (hiện 0.02) – phải giữ số odds gốc')
     return errs
 
 
