@@ -318,7 +318,7 @@ def _chot_phai_co_du_lieu():
 
 
 def _rr_ket_qua():
-    bet0=dict(mk='hc',line=-.75,side=0,odds=2,chot=True,ev=.05)
+    bet0=dict(mk='hc',line=-.75,side=0,odds=2,chot=True,ev=.05,t='B')   # tier B = 1R (mục 17)
     row=ket_qua_keo(bet0,{'ft':(1,0),'ht':None,'stats':{},'source':{}})
     missing=ket_qua_keo(dict(bet0,mk='h1'),{'ft':(1,0),'ht':None,'stats':{},'source':{}})
     return row['res']=='Thắng nửa' and grp([row,missing])['ky_vong']==.05 and missing['res']=='Chờ số liệu'
@@ -2321,7 +2321,7 @@ def _ca35_danh_gia_rr():
           dict(tab='PL', row=302, lab='X – Y', mk='cor', time='22:00', odds=1.8, o='B → C+',
                truoc=dict(t='B', side=0, line=9.5), chot=dict(t='C+', side=0, line=9.5, cua='Tài 9,5 góc FT'))]
     kq = [dict(tab='PL', row=300, res='Thắng'), dict(tab='PL', row=301, res='Thắng'), dict(tab='PL', row=302, res='Thua')]
-    DT.gan_ket_qua(ds, kq)
+    DT.gan_ket_qua(ds, kq, ngay='2026-12-13')   # trước 18/12: vốn cũ A/B 1R, C+ ½R, C 0 (mục 35, 17)
     t = DT.tong(ds)
     md, rows = DT.bang_ngay('2026-12-13', ds)
     return (ds[0]['danh_gia'] == 'Vào đúng – thắng' and ds[1]['danh_gia'] == 'Bỏ lỡ kèo thắng'
@@ -2363,7 +2363,7 @@ def _ca35_dx1_song_song():
           and DT.tier_dx1('B', 'C', ['Mục 14(1): giá đi ngược'], 0.1) == 'C'
           and DT.tier_dx1('B', 'C', [], 0.01) == 'C' and DT.tier_dx1('C', 'B') == 'B')
     d = dict(tab='LL', lab='X – Y', mk='tot', row=1, odds=1.9, truoc=dict(t='B'), chot=dict(t='C'), t_dx1='C+')
-    DT.gan_ket_qua([d], [dict(tab='LL', row=1, res='Thắng')])
+    DT.gan_ket_qua([d], [dict(tab='LL', row=1, res='Thắng')], ngay='2026-12-15')
     return ok and abs(d['rr_dx1'] - (-0.5 * 0.9)) < 1e-9 and abs(d['rr_doi'] + 0.9) < 1e-9 and 'CHƯA ÁP' in DT.dong_dx1([d])
 
 
@@ -2544,6 +2544,59 @@ def _ca27b_ghep_ten_vang():
             and gon.du_bi(raw,ll)==[] and 'treo giò: Alex Negueba' in txt)
 
 CASES+=[('27','Mục 27(b)/32(c) (19/12): cầu thủ vắng viết bí danh trong ngoặc hoặc tên gọi tắt (Oli ~ Oliver) vẫn ghép đúng người trong mẫu, không còn ở XI mô phỏng/“có thể dự bị”, mục 7 ghi đúng trụ cột vắng',_ca27b_ghep_ten_vang)]
+# ---- Mục 17 (Nam 18/12/2026): RR ĐO THEO TIER – A 1,5R • B 1R • C+ 0,5R • C 0,25R; trước 18/12 giữ 1R ----
+def _ca17_rr_tier_von():
+    import datetime as dt
+    from rules import rr_tier as RT
+    from khuon.ket_qua import ket_qua_keo, grp
+    ok = (RT.von('A', '2026-12-18'), RT.von('B', '2026-12-19'), RT.von('C+', '2026-12-18'), RT.von('C', '2026-12-18'),
+          RT.von('', '2026-12-18'), RT.von('A', '2026-12-17')) == (1.5, 1.0, 0.5, 0.25, 0.25, 1.0)
+    ok &= RT.rr('Thắng', 2.0, 'A', '2026-12-18') == 1.5 and RT.rr('Thua', 2.0, 'C', '2026-12-18') == -0.25
+    ok &= abs(RT.rr('Thắng nửa', 1.9, 'C+', '2026-12-18') - 0.225) < 1e-9 and RT.rr('Thua nửa', 1.9, 'A', '2026-12-18') == -0.75
+    ok &= RT.rr('Thắng', 2.0, 'A', '2026-12-17') == 1.0 and RT.rr('Chưa đá', 2.0, 'A') is None
+    kq = {'ft': (1, 0), 'ht': None, 'stats': {}, 'source': {}}
+    base = dict(mk='hc', line=-0.5, side=0, odds=2.0, chot=True, ev=0.10)
+    a = ket_qua_keo(dict(base, t='A'), kq, dt.date(2026, 12, 18))              # thắng: 1,5 × 1 = +1,5R
+    c = ket_qua_keo(dict(base, t='C', side=1), kq, dt.date(2026, 12, 18))      # thua: 0,25 × −1 = −0,25R
+    cu = ket_qua_keo(dict(base, t='A'), kq, dt.date(2026, 12, 17))             # trước 18/12: 1R
+    g = grp([a, c])
+    ok &= a['rr'] == 1.5 and a['rr_1r'] == 1.0 and c['rr'] == -0.25 and cu['rr'] == 1.0
+    # ROI = tổng RR / tổng vốn = 1,25 / 1,75; mục 26: kỳ vọng = Σ vốn × EV
+    ok &= abs(g['roi'] - 100 * 1.25 / 1.75) < 1e-9 and abs(g['ky_vong'] - (1.5 * 0.10 + 0.25 * 0.10)) < 1e-9
+    return bool(ok)
+
+
+def _ca17_rr_tier_khung():
+    import re
+    from khuon import hien_thi as H
+    from rules import rr_tier as RT
+    a5 = H.a5_chuan(H.MAU_A5)
+    cl = H.doi_cot(a5, -3)
+    ok = RT.loi_rr_tier(a5) == [] and RT.them_rr_tier(a5) == a5 and RT.loi_rr_tier(H.MAU_A5) != []
+    ok &= 'pl;plgoc*vn;' in a5 and 'TEXT(s/v;"0.0%")' in a5 and f'>={RT.NGAY_AP_SERIAL};' in a5
+    ok &= '$AW$150:$AW$' in a5.split('vn;IF(', 1)[1][:200] and '$AT$150:$AT$' in cl.split('vn;IF(', 1)[1][:200]
+    # tên biến LET không được trùng địa chỉ ô (pl1 = ô PL1 → #NAME? đã gặp khi thử trên Sheet TEST 18/12)
+    ok &= not re.search(r'[;(]pl1;', a5)
+    return bool(ok)
+
+
+def _ca35_rr_tier():
+    from rules import doi_tier as DT
+    def d(ngay):
+        return dict(ngay=ngay, tab='PL', row=150, lab='X – Y', mk='hc', odds=2.0,
+                    truoc=dict(t='C', side=0, line=-0.5), chot=dict(t='A', side=0, line=-0.5))
+    moi, cu = DT.gan_ket_qua([d('2026-12-18'), d('2026-12-16')], [dict(tab='PL', row=150, res='Thắng')])
+    return (moi['rr'] == 1.5 and abs(moi['rr_doi'] - 1.25) < 1e-9 and cu['rr'] == 1.0 and cu['rr_doi'] == 1.0
+            and moi['rr_1r'] == 1.0)
+
+
+CASES += [
+    ('17', 'Mục 17 RR theo tier (Nam 18/12): A 1,5R • B 1R • C+ 0,5R • C 0,25R, ROI = RR/vốn, trước 18/12 giữ 1R', _ca17_rr_tier_von),
+    ('17', 'C17.9 – khung A5 bảng RR ngày tính RR theo tier (CL lệch cột), chạy lại không đổi, khung cũ bị chặn', _ca17_rr_tier_khung),
+    ('26', 'Mục 26 – kỳ vọng và độ lệch chuẩn theo vốn tier mục 17', _ca17_rr_tier_von),
+    ('35', 'Mục 35 – RR theo vốn tier chốt; RR do đổi tier = (vốn chốt − vốn trước) × RR 1R, vốn mục 17 từ 18/12', _ca35_rr_tier),
+]
+
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

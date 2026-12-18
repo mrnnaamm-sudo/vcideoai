@@ -636,7 +636,7 @@ R37_TRAN=2.5; R37_TRAN_KEO=2.0   # trần mỗi trận / mỗi kèo
 
 def r_goi_y(rows):
     """Mục 37(b) (Nam 15/12, CHỈ lượt chốt T−20, mọi tab): số R GỢI Ý cho từng kèo tier A/B/C+ để Nam tham khảo
-    (Nam tự quyết số R vào; phân tích trước trận vẫn đo 1R/kèo). Không đổi tier, Ưu tiên, TOP. Ghi b['r37']."""
+    (Nam tự quyết số R vào; phân tích trước trận đo RR theo tier mục 17). Không đổi tier, Ưu tiên, TOP. Ghi b['r37']."""
     for b in rows:
         b.pop('r37',None)
         if not b.get('chot') or 'steps' not in b or b.get('t') not in R37_GOC or not (b.get('s') or {}).get('odds'):
