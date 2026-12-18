@@ -9,8 +9,8 @@ Khung A5 (bộ máy dựng, không gõ tay):
   (a) NHẬN ĐỊNH & TIER – cột Tier: kèo đổi tier ghi 'C → B' (màu theo tier mới); TOP/Ưu tiên lấy theo bản chốt
       (kèo mất TOP/Ưu tiên thì ô trống, kèo mới nhận thì hiện nhãn mới).
   (b) ★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2) và (c) 2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN: mỗi suất TOP/Ưu tiên
-      có chuyển ở lượt chốt ghi ngay trong ô 'trước → sau': Trận A → B • cửa → cửa • odds → odds • tier → tier;
-      suất bị bỏ không có kèo thay ghi '… → bỏ TOP/bỏ Ưu tiên'.
+      chuyển sang kèo khác ở lượt chốt ghi ngay trong ô 'trước → sau': Trận A → B • cửa → cửa • odds → odds •
+      tier → tier; không có kèo nào nhận suất → giữ kèo lúc đầu, chỉ cột Tier ghi 'B → C' (Nam sửa 18/12 11:13).
   (d) KẾT QUẢ CÁC TRẬN • RR: theo bản chốt T−20 (như cũ).
   (e) BẢNG RR THEO NHÓM: mỗi nhóm 2 dòng – '<nhóm>' (theo phân tích trước trận) và '<nhóm>, 20p trước trận'
       (theo bản chốt). RR tuần chia cùng cách (khuon/rr_tuan… dùng rules/doi_chot.tach_truoc_chot).
@@ -60,13 +60,17 @@ def _chung(c, het):
             f'kqs;IF({r("ket_qua")}<>"";{r("ket_qua")};IF({r("gia")}="";"Chờ giá";"Chưa đá"));tts;IF({r("thuc_te")}="";"";{r("thuc_te")});'
             'f;LAMBDA(k;MAP(sn;LAMBDA(x;IFERROR(REGEXEXTRACT(x;"^(?:[^|]*\\|){"&k&"}([^|]*)");""))));'
             'tT;IF(sn="";ti;f(0));cT;IF(sn="";cs;f(1));oT;IF(sn="";odn;f(2));'
+            f'kqT;IF(sn="";kqs;IF({r("kq_truoc")}<>"";{r("kq_truoc")};IF((cT=cs)+({r("ket_qua")}="");kqs;"Chờ số liệu")));'
             've;LAMBDA(o;n;IF(TO_TEXT(o)=TO_TEXT(n);n;TO_TEXT(o)&" → "&TO_TEXT(n)));')
 
 
-def _cot(keys, kN, kT, arrN, arrO, bo):
-    """Một cột hiển thị: suất còn người giữ và không đổi → giá trị hiện tại; đổi → 'trước → sau'; bỏ → 'trước → bo'."""
+def _cot(keys, kN, kT, arrN, arrO, khi_bo=None):
+    """Một cột hiển thị của suất TOP/Ưu tiên: không đổi → giá trị hiện tại; chuyển sang kèo khác hoặc đổi cửa/odds/tier
+    → 'trước → sau'; không có kèo nào nhận suất → giữ kèo lúc đầu (giá trị trước chốt; cột Tier ghi 'trước → tier chốt
+    của chính kèo đó')."""
+    bo = khi_bo or f'INDEX({arrO};j)'
     return (f'MAP({keys};LAMBDA(k;LET(i;IFNA(XMATCH(k;{kN});0);j;IFNA(XMATCH(k;{kT});0);'
-            f'n;IF(i;INDEX({arrN};i);{bo});IF(j;ve(INDEX({arrO};j);n);IF(i;n;"")))))')
+            f'IF(i;IF(j;ve(INDEX({arrO};j);INDEX({arrN};i));INDEX({arrN};i));IF(j;{bo};"")))))')
 
 
 def khoi_top(c, het):
@@ -76,12 +80,12 @@ def khoi_top(c, het):
             'kN;IF(dd*(tN<>"");g&"|"&tN;"#");kT;IF(dd*(tPT<>"");g&"|"&tPT;"#");'
             'ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
             'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*")));MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$")));'
-            + _cot('ks', 'kN', 'kT', 'tr', 'tr', '"bỏ TOP"') + ';'
-            + _cot('ks', 'kN', 'kT', 'cs', 'cT', '"—"') + ';'
-            + _cot('ks', 'kN', 'kT', 'odn', 'oT', '"—"') + ';'
-            + _cot('ks', 'kN', 'kT', 'ti', 'tT', '"—"') + ';'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);IF(i;INDEX(kqs;i);"Bỏ TOP lúc chốt T−20"))));'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);IF(i;INDEX(tts;i);"")))))))')
+            + _cot('ks', 'kN', 'kT', 'tr', 'tr') + ';'
+            + _cot('ks', 'kN', 'kT', 'cs', 'cT') + ';'
+            + _cot('ks', 'kN', 'kT', 'odn', 'oT') + ';'
+            + _cot('ks', 'kN', 'kT', 'ti', 'tT', 've(INDEX(tT;j);INDEX(ti;j))') + ';'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(kqs;i);INDEX(kqT;j)))));'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);INDEX(tts;IF(i;i;j))))))))')
     return f'IFERROR({data};HSTACK("Chưa có kèo TOP cho ngày này";"";"";"";"";"";"";""))'
 
 
@@ -89,17 +93,17 @@ def khoi_uu_tien(c, het):
     uu = 'MAP(ay;LAMBDA(x;IFERROR(REGEXEXTRACT(x;"^Ưu tiên [12]");"")))'
     nhan_top = 'MAP(ay;LAMBDA(x;IFERROR(REGEXEXTRACT(x;"(?i)★ TOP [12] KHUNG [0-9:]+");"")))'
     data = ('ARRAYFORMULA(LET(' + _chung(c, het) +
-            f'uN;{uu};uPT;IF(sn="";uN;f(4));nt;{nhan_top};'
+            f'uN;{uu};uPT;IF(sn="";uN;f(4));nt;{nhan_top};ntT;IF(sn="";nt;f(3));'
             'kN;IF(dd*(uN<>"");g&"|"&tr&"|"&uN;"#");kT;IF(dd*(uPT<>"");g&"|"&tr&"|"&uPT;"#");'
             'ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
             'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*\\|([^|]*)")));'
-            + _cot('ks', 'kN', 'kT', 'cs', 'cT', '"—"') + ';'
-            + _cot('ks', 'kN', 'kT', 'odn', 'oT', '"—"') + ';'
-            + _cot('ks', 'kN', 'kT', 'ti', 'tT', '"—"') + ';'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);IF(i;INDEX(kqs;i);"Bỏ Ưu tiên lúc chốt T−20"))));'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);IF(i;INDEX(nt;i);""))));'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);IF(i;INDEX(tts;i);""))));'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);u;REGEXEXTRACT(k;"[^|]*$");IF(i;u;u&" → bỏ")))))))')
+            + _cot('ks', 'kN', 'kT', 'cs', 'cT') + ';'
+            + _cot('ks', 'kN', 'kT', 'odn', 'oT') + ';'
+            + _cot('ks', 'kN', 'kT', 'ti', 'tT', 've(INDEX(tT;j);INDEX(ti;j))') + ';'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(kqs;i);INDEX(kqT;j)))));'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(nt;i);INDEX(ntT;j)))));'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);INDEX(tts;IF(i;i;j)))));'
+            'MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$"))))))')
     return f'IFERROR({data};HSTACK("Không có kèo Ưu tiên";MAKEARRAY(1;7;LAMBDA(r;c;""))))'
 
 
@@ -174,6 +178,6 @@ def loi_doi_chot(formula):
     errs = []
     if DAU_HIEU not in f or NHAN_CHOT not in f:
         errs.append('C38.3 A5 bảng RR chưa tách dòng ", 20p trước trận"')
-    if 'Bỏ TOP lúc chốt T−20' not in f or 'Bỏ Ưu tiên lúc chốt T−20' not in f:
+    if 'kT;IF(dd*(tPT<>"")' not in f or 'kT;IF(dd*(uPT<>"")' not in f:
         errs.append('C38.2 A5 khối TOP/Ưu tiên chưa ghi chuyển suất lúc chốt')
     return errs
