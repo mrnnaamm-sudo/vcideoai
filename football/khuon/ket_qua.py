@@ -12,7 +12,7 @@ from khuon.giai import GIAI
 from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
 from model import settle as asian_settle
-from rules import a1_sync, cong_chan, doi_tier as DT
+from rules import a1_sync, cong_chan, doi_tier as DT, rr_tier as RT
 
 RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
 
@@ -128,9 +128,9 @@ def so_do(mk,r,side):
     return None
 
 
-def ket_qua_keo(b,r):
-    """Một giá chốt; thiếu chỉ tiêu của chính kèo được ghi rõ ở BA."""
-    o=dict(b,b=b,res='Chờ số liệu',rr=None,az='',pe=None)
+def ket_qua_keo(b,r,ngay=None):
+    """Một giá chốt; thiếu chỉ tiêu của chính kèo được ghi rõ ở BA. RR theo tier (mục 17, từ 18/12: A 1,5R • B 1R • C+ 0,5R • C 0,25R)."""
+    o=dict(b,b=b,res='Chờ số liệu',rr=None,rr_1r=None,von=None,az='',pe=None)
     if r and r.get('nguon_cham'):
         needed={k:r['nguon_cham'][k] for k in NG.REQUIRED[b['mk']]['cham']}
         o['nguon_cham']=needed
@@ -166,7 +166,9 @@ def ket_qua_keo(b,r):
     res=settle(delta if b['side']==0 else -delta)
     odds=b['odds']
     o['res']=res
-    o['rr']={'Thắng':odds-1,'Thắng nửa':(odds-1)/2,'Hoàn':0,'Thua nửa':-0.5,'Thua':-1}[res]
+    o['rr_1r']=RT.rr_1r(res,odds)
+    o['von']=RT.von(o.get('t'),ngay)
+    o['rr']=o['rr_1r']*o['von']
     o['pe']=(b['ev']+1)/odds if b.get('ev') is not None else None
     return o
 
@@ -175,14 +177,15 @@ def grp(rows):
     rows=[o for o in rows if o['rr'] is not None]
     if not rows:
         return None
-    n=len(rows); rr=sum(o['rr'] for o in rows)
-    out=dict(n=n,rr=rr,roi=100*rr/n,
+    n=len(rows); rr=sum(o['rr'] for o in rows); von=sum(o.get('von') or 1 for o in rows)
+    out=dict(n=n,rr=rr,von=von,roi=100*rr/von,
              thang=sum(o['res'].startswith('Thắng') for o in rows),
              thua=sum(o['res'].startswith('Thua') for o in rows),hoan=sum(o['res']=='Hoàn' for o in rows))
     if any(o.get('pe') is None or o.get('ev') is None for o in rows):
         return dict(out,ky_vong=None,chenh=None,sd=None,z=None,danh_gia='Thiếu EV hoặc p lúc chốt')
-    ev=sum(o['ev'] for o in rows)
-    variance=sum(o['pe']*(o['odds']-1)**2+(1-o['pe'])-o['ev']**2 for o in rows)
+    # mục 26 theo vốn tier: kỳ vọng = Σ vốn × EV; phương sai = Σ vốn² × phương sai 1R
+    ev=sum((o.get('von') or 1)*o['ev'] for o in rows)
+    variance=sum((o.get('von') or 1)**2*(o['pe']*(o['odds']-1)**2+(1-o['pe'])-o['ev']**2) for o in rows)
     sd=math.sqrt(max(0,variance)); z=(rr-ev)/sd if sd else None
     review=('Chưa xác định z (sd=0)' if z is None else 'Phải truy nguyên (|z| ≥ 1,5)' if abs(z)>=1.5 else 'Dao động bình thường')
     return dict(out,ky_vong=ev,chenh=rr-ev,sd=sd,z=z,danh_gia=review)
@@ -216,7 +219,7 @@ def hieu_chuan(rows):
 
 
 def bang_rr(ngay,groups,calibration,issues):
-    table=[['RÀ SOÁT RR SAU TRẬN '+ngay,'','','','','','','',''],
+    table=[['RÀ SOÁT RR SAU TRẬN '+ngay+' • '+RT.nhan_von(ngay),'','','','','','','',''],
            ['Nhóm','Số kèo','RR thực tế','Kỳ vọng','Chênh lệch','Độ lệch chuẩn','z','Đánh giá','Xử lý']]
     for label,g in groups.items():
         if g:
@@ -261,7 +264,7 @@ def main():
                 cache[key]=dict(ft=None,ht=None,stats={},source={},nguon_cham={
                     k:NG.report(NG.chain(k)) for stages in NG.REQUIRED.values() for k in stages['cham']})
                 print(f"Thiếu kết quả {b['lab']}: {exc}",file=sys.stderr)
-        out.append(ket_qua_keo(b,cache[key]))
+        out.append(ket_qua_keo(b,cache[key],ngay))
     groups=nhom_rr(out)
     issues=[f'{label}: {g["danh_gia"]}, z {g["z"]:+.2f}' for label,g in groups.items()
             if g and g['z'] is not None and abs(g['z'])>=1.5]
