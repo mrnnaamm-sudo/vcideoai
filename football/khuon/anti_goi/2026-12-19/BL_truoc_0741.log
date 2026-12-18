@@ -1,0 +1,8 @@
+
+=== vòng 1 rc=0
+5 trận, 111 mục thiếu (101 mục `doi_dau` từ máy + 10 mục web `trong_tai.mau_12_thang.pen` và `gia_tham_khao.nha_cai_khac`), [BL_truoc_0741.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-19/BL_truoc_0741.json)
+
+
+=== vòng 2 rc=0
+Đã bổ sung đủ 8 lý do thiếu ở `thieu` (`phong_do.khach` của Werder Bremen và Eintracht Frankfurt; `phong_do.nha` và `phong_do.khach` của Augsburg – Paderborn, Elversberg – Hamburger SV, Mainz 05 – 1. FC Köln do mới đá 13 vòng Bundesliga 2026/27 và không dự C1/EL) vào [BL_truoc_0741.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-19/BL_truoc_0741.json) để đáp ứng C33.8 (tổng 119 mục thiếu trên 5 trận; không chạy lệnh shell theo quy tắc, chờ bộ máy kiểm lại cổng C33).
+

@@ -1,0 +1,90 @@
+[
+ {
+  "home_team": "Sevilla",
+  "away_team": "Racing Santander",
+  "commence_time": "2026-12-19T13:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T01:17:18Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Sevilla",
+        "price": 1.901,
+        "point": -1.0
+       },
+       {
+        "name": "Racing Santander",
+        "price": 2.01,
+        "point": 1.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.971,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.917,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Valencia",
+  "away_team": "Espanyol",
+  "commence_time": "2026-12-19T15:15:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T01:17:18Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Valencia",
+        "price": 1.885,
+        "point": -0.25
+       },
+       {
+        "name": "Espanyol",
+        "price": 2.02,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.877,
+        "point": 2.25
+       },
+       {
+        "name": "Under",
+        "price": 2.01,
+        "point": 2.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

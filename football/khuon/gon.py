@@ -67,13 +67,13 @@ def du_bi(raw, ll):
     """Trụ cột có thể bị thay ra: có trong đội hình mạnh nhất nhưng không ở XI dự kiến/giả định, không vắng."""
     if not raw:
         return []
-    vang = {r['name'] for st in ('out',) for r in ((ll or {}).get('players') or {}).get(st, ())}
+    vang = {n for st in ('out',) for r in ((ll or {}).get('players') or {}).get(st, ()) for n in [r['name'], *(r.get('ten_goc') or ())]}
     fm = raw.get('fm_names') or ()
     xi = fm if len(fm) == 11 else ((ll or {}).get('xi') or {}).get('players') or ()
     if not xi:                                           # A1 32(c): chưa có XI dự kiến → không suy 'có thể dự bị' từ mô phỏng
         return []
     import lineup as LU                                  # tên XI nguồn ngoài có thể viết khác (mục 27, 11/12)
-    co = lambda p, ds: p in ds or LU.khop_ten(p, {i: {'name': n} for i, n in enumerate(ds)}) is not None
+    co = lambda p, ds: p in ds or LU.tim_cau_thu(list(ds), {0: {'name': p}}) is not None or LU.khop_ten(p, {i: {'name': n} for i, n in enumerate(ds)}) is not None
     return [p for p in raw.get('best') or () if not co(p, xi) and not co(p, vang)]
 
 
@@ -86,8 +86,13 @@ def luc_luong(nm, ll, raw):
     nhom = {'injury': [], 'suspension': [], 'doubt': []}
     for st in ('out', 'unknown'):
         for rec in by.get(st, ()):
+            ten = rec['name']
+            if qt:                                       # ghép tên vắng (bí danh, tên gọi tắt) với trụ cột trong mẫu (19/12)
+                import lineup as LU
+                i = LU.tim_cau_thu([ten, *(rec.get('ten_goc') or ())], {k: {'name': n} for k, n in enumerate(qt)})
+                ten = qt[i] if i is not None else ten
             for reason in dict.fromkeys(e['reason'] for e in rec.get('evidence', ()) if e['reason'] in nhom):
-                nhom[reason].append(rec['name'])
+                nhom[reason].append(ten)
     thieu = set(ll.get('nhom_thieu') or ())
     parts = []
     so_do = ll.get('so_do') or (raw and '-'.join(str(raw['shape'][g]) for g in ('DEF', 'MID', 'FWD')
