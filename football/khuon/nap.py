@@ -425,6 +425,8 @@ def luc_luong(md,tid,bo_sung=None):
     def add(name,reason,state,refs,*,detail=None,eta=None,updated=None,checked=None):
         label,_,suffix=name.partition(' (')
         record=facts.setdefault(person(name),dict(name=label,evidence=[]))
+        if suffix:  # giữ tên gốc có bí danh trong ngoặc để lineup.bien_the ghép đúng cầu thủ (Kyoto 19/12)
+            record.setdefault('ten_goc',[]).append(name)
         record['evidence'].append(dict(reason=reason,state=state,sources=refs,detail=detail or suffix.removesuffix(')'),
                                        expected_return=eta,updated_utc=updated,checked_utc=checked))
 

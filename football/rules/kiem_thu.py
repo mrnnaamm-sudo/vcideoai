@@ -2528,5 +2528,22 @@ def _ca32f_codex_mo_hinh():
 
 CASES+=[('32','Mục 32(f) (Nam 18/12): mọi việc giao Codex (phân tích, chốt, chấm, RR, backtest, kiểm, kế hoạch ghi, lịch) chạy gpt-6.3-astra suy luận high qua tools/codex_chay.sh; config.toml khóa sẵn; tài liệu không còn codex exec trần',_ca32f_codex_mo_hinh)]
 
+
+def _ca27b_ghep_ten_vang():
+    """Mục 27(b)/32(c) (19/12, Kyoto – Alex Souza (Alex Negueba); Man City – Hull: Oliver/Oli McBurnie): cầu thủ vắng chắc chắn
+    viết bằng bí danh trong ngoặc hoặc tên gọi tắt vẫn ghép đúng người trong mẫu → loại khỏi XI mô phỏng; không ghép nhầm người khác."""
+    import lineup as LU
+    from khuon import gon
+    P={1:{'name':'Oli McBurnie'},2:{'name':'Alex Negueba'},3:{'name':'Oliver Arblaster'},4:{'name':'Kodai Nagata'}}
+    qt=['Kodai Nagata','Alex Negueba']
+    ll=dict(players=dict(out=[dict(name='Alex Souza',ten_goc=['Alex Souza (Alex Negueba)'],evidence=[dict(reason='suspension')])],unknown=[],**{'in':[]}),xi=dict(kind='predicted',players=['Kodai Nagata']))
+    raw=dict(best=qt,key=[],fm_names=[],shape={'DEF':3,'MID':4,'FWD':3})
+    txt=gon.luc_luong('Kyoto',ll,raw)
+    return (LU.tim_cau_thu(['Oliver McBurnie'],P)==1 and LU.tim_cau_thu(['Alex Souza (Alex Negueba)'],P)==2
+            and LU.khop_ten('Oliver Smith',P) is None
+            and gon.du_bi(raw,ll)==[] and 'treo giò: Alex Negueba' in txt)
+
+CASES+=[('27','Mục 27(b)/32(c) (19/12): cầu thủ vắng viết bí danh trong ngoặc hoặc tên gọi tắt (Oli ~ Oliver) vẫn ghép đúng người trong mẫu, không còn ở XI mô phỏng/“có thể dự bị”, mục 7 ghi đúng trụ cột vắng',_ca27b_ghep_ten_vang)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

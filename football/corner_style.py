@@ -16,7 +16,7 @@ def _att(v):
 
 def stats_of(content,period='All'):
     out={}
-    for grp in ((content.get('stats') or {}).get('Periods') or {}).get(period,{}).get('stats',[]) or []:
+    for grp in (((content.get('stats') or {}).get('Periods') or {}).get(period) or {}).get('stats',[]) or []:
         for s in grp.get('stats',[]):
             if s.get('stats') and s['stats'][0] is not None: out.setdefault(s['key'],s['stats'])
     return out

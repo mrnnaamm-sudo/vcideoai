@@ -92,15 +92,46 @@ def _tu(name):
     return {w for w in re.split(r'[^a-z0-9]+',''.join(c for c in text if not unicodedata.combining(c))) if len(w)>=2}
 
 
+def bien_the(name):
+    """Khóa tên gồm cả bí danh trong ngoặc (vd 'Alex Souza (Alex Negueba)' → hai khóa), để cầu thủ vắng
+    được ghép đúng với tên trong mẫu FotMob (sự cố Kyoto 19/12)."""
+    name=str(name or '')
+    keys={_name(name.split(' (',1)[0])}
+    keys|={_name(x) for x in re.findall(r'\(([^()]{3,40})\)',name)}
+    return {k for k in keys if k}
+
+
+def _tu_khop(a,b):
+    """Hai từ tên coi là một: trùng, hoặc tên gọi tắt là tiền tố tên đầy đủ (vd 'oli' ~ 'oliver', từ ngắn ≥ 3 ký tự)."""
+    return a==b or min(len(a),len(b))>=3 and (a.startswith(b) or b.startswith(a))
+
+
 def khop_ten(name,P):
     """Ghép tên XI dự kiến (nguồn ngoài) với cầu thủ trong mẫu: trùng khóa trước; không trùng thì tập từ của một bên
-    chứa trọn bên kia (vd 'Henry Heroki Mochizuki' ~ 'Henry Mochizuki', 'Juanpe Jiménez' ~ 'Juanpe') và chỉ một ứng viên."""
+    chứa trọn bên kia (vd 'Henry Heroki Mochizuki' ~ 'Henry Mochizuki', 'Juanpe Jiménez' ~ 'Juanpe'), rồi mới tới tên
+    gọi tắt là tiền tố (vd 'Oli McBurnie' ~ 'Oliver McBurnie', 19/12); cần một từ dài ≥ 4 trùng hẳn và chỉ một ứng viên."""
     by_name={_name(p['name']):pid for pid,p in P.items()}
     if _name(name) in by_name: return by_name[_name(name)]
     w=_tu(name)
     if not w: return None
     c=[pid for pid,p in P.items() if (v:=_tu(p['name'])) and (v<=w or w<=v) and max(map(len,v&w),default=0)>=4]
+    if c: return c[0] if len(c)==1 else None
+    def gan(v):
+        nho,lon=(w,v) if len(w)<=len(v) else (v,w)
+        return max(map(len,v&w),default=0)>=4 and all(any(_tu_khop(a,b) for b in lon) for a in nho)
+    c=[pid for pid,p in P.items() if (v:=_tu(p['name'])) and gan(v)]
     return c[0] if len(c)==1 else None
+
+
+def tim_cau_thu(names,P):
+    """pid trong mẫu của một cầu thủ theo mọi cách viết (tên, bí danh trong ngoặc, tên gốc): trùng khóa trước, rồi khop_ten."""
+    keys=set().union(*(bien_the(n) for n in names)) if names else set()
+    for pid,r in P.items():
+        if _name(r['name']) in keys: return pid
+    for n in names:
+        for v in [str(n).split(' (',1)[0],*re.findall(r'\(([^()]{3,40})\)',str(n))]:
+            if (pid:=khop_ten(v,P)) is not None: return pid
+    return None
 
 
 def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None):
@@ -115,16 +146,14 @@ def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None
         fm_pred=list(dict.fromkeys(fm_pred))
         ltype=extra['xi_kind']
     for category,probability in (('injury',0.0),('suspension',0.0),('doubt',0.5)):
-        names={_name(name.split(' (',1)[0]) for name in extra.get(category,())}
-        for pid,r in P.items():
-            if _name(r['name']) in names and pid not in av:
+        for name in extra.get(category,()):
+            if (pid:=tim_cau_thu([name],P)) is not None and pid not in av:
                 av[pid]=probability
     if personnel is not None:
-        probability={_name(p['name']):weight for state,weight in (('out',0.0),('in',1.0),('unknown',0.5))
-                     for p in personnel[state]}
-        for pid,r in P.items():
-            if _name(r['name']) in probability:
-                av[pid]=probability[_name(r['name'])]
+        for state,weight in (('out',0.0),('in',1.0),('unknown',0.5)):
+            for p in personnel[state]:
+                if (pid:=tim_cau_thu([p['name'],*(p.get('ten_goc') or [])],P)) is not None:
+                    av[pid]=weight
     if rotation:
         top=sorted(P,key=lambda p:-P[p]['I'])[:6]
         for p in top: av[p]=min(av.get(p,1.0),1-rotation)

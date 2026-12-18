@@ -1,0 +1,222 @@
+[
+ {
+  "home_team": "Augsburg",
+  "away_team": "Paderborn",
+  "commence_time": "2026-12-19T14:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T00:41:43Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Augsburg",
+        "price": 1.787,
+        "point": -0.75
+       },
+       {
+        "name": "Paderborn",
+        "price": 2.15,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.962,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 1.926,
+        "point": 3.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Bayer Leverkusen",
+  "away_team": "Eintracht Frankfurt",
+  "commence_time": "2026-12-19T14:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T00:41:43Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Bayer Leverkusen",
+        "price": 1.935,
+        "point": -1.25
+       },
+       {
+        "name": "Eintracht Frankfurt",
+        "price": 1.971,
+        "point": 1.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.962,
+        "point": 4.0
+       },
+       {
+        "name": "Under",
+        "price": 1.926,
+        "point": 4.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Bayern München",
+  "away_team": "Werder Bremen",
+  "commence_time": "2026-12-18T19:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T00:41:43Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Bayern München",
+        "price": 1.917,
+        "point": -1.5
+       },
+       {
+        "name": "Werder Bremen",
+        "price": 1.99,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.909,
+        "point": 3.75
+       },
+       {
+        "name": "Under",
+        "price": 1.98,
+        "point": 3.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Elversberg",
+  "away_team": "Hamburger SV",
+  "commence_time": "2026-12-19T14:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T00:41:43Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Elversberg",
+        "price": 1.787,
+        "point": -0.5
+       },
+       {
+        "name": "Hamburger SV",
+        "price": 2.15,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.833,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 2.07,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Mainz 05",
+  "away_team": "1. FC Köln",
+  "commence_time": "2026-12-19T14:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T00:41:43Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Mainz 05",
+        "price": 2.0,
+        "point": -0.5
+       },
+       {
+        "name": "1. FC Köln",
+        "price": 1.909,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.952,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.935,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

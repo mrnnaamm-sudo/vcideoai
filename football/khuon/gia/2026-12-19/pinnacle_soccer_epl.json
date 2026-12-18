@@ -1,0 +1,178 @@
+[
+ {
+  "home_team": "AFC Bournemouth",
+  "away_team": "Coventry City",
+  "commence_time": "2026-12-19T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T01:10:06Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "AFC Bournemouth",
+        "price": 1.847,
+        "point": -1.25
+       },
+       {
+        "name": "Coventry City",
+        "price": 2.07,
+        "point": 1.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.901,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.98,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Brentford",
+  "away_team": "Newcastle United",
+  "commence_time": "2026-12-19T12:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T01:10:06Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Brentford",
+        "price": 1.98,
+        "point": -0.5
+       },
+       {
+        "name": "Newcastle United",
+        "price": 1.926,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.01,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.885,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Leeds United",
+  "away_team": "Fulham",
+  "commence_time": "2026-12-19T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T01:10:06Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Leeds United",
+        "price": 1.84,
+        "point": -0.5
+       },
+       {
+        "name": "Fulham",
+        "price": 2.08,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.05,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.847,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Manchester City",
+  "away_team": "Hull City",
+  "commence_time": "2026-12-19T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-18T01:10:06Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Manchester City",
+        "price": 2.15,
+        "point": -2.0
+       },
+       {
+        "name": "Hull City",
+        "price": 1.769,
+        "point": 2.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.06,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 1.826,
+        "point": 3.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
