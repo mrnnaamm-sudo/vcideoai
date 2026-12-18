@@ -1,18 +1,18 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 18/12/2026 08:58 (giờ VN) • Mã phiên bản quy chuẩn: **3cd80f434cb7** • Bộ máy ghim: **3cd80f434cb7**
+Lập lúc 18/12/2026 18:31 (giờ VN) • Mã phiên bản quy chuẩn: **bc2aa2acad00** • Bộ máy ghim: **bc2aa2acad00**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 3cd80f434cb7 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 3cd80f434cb7 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 3cd80f434cb7 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 3cd80f434cb7 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 3cd80f434cb7 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 3cd80f434cb7 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | bc2aa2acad00 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | bc2aa2acad00 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | bc2aa2acad00 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | bc2aa2acad00 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | bc2aa2acad00 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | bc2aa2acad00 | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
-## 2. Ca kiểm ý nghĩa: 275/275 ĐẠT
+## 2. Ca kiểm ý nghĩa: 281/281 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -45,7 +45,7 @@ Lập lúc 18/12/2026 08:58 (giờ VN) • Mã phiên bản quy chuẩn: **3cd80
 | 24 | TÍNH CHẤT TRẬN CHO KÈO THẺ (nhân vào kỳ vọng thẻ) | 0a40c7974de7 | 0a40c7974de7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '24' • áp cho: Thẻ | 4/4 |
 | 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 1/1 |
 | 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 96d2f1448608 | 96d2f1448608 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm; khuon/ket_qua.grp: kỳ vọng/độ lệch chuẩn theo vốn tier mục 17 (rules/rr_tier.py) | 5/5 |
-| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 6fd52a95bdce | 6fd52a95bdce | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 21/21 |
+| 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 6fd52a95bdce | 6fd52a95bdce | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 22/22 |
 | 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | 7d5ed5190a55 | 7d5ed5190a55 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | a60bcf2a03f4 | a60bcf2a03f4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 6/6 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | de7c8ebe8ae9 | de7c8ebe8ae9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
@@ -56,6 +56,7 @@ Lập lúc 18/12/2026 08:58 (giờ VN) • Mã phiên bản quy chuẩn: **3cd80
 | 35 | KÈO ĐỔI TIER A/B LÚC CHỐT T−20 – ĐÁNH GIÁ TRONG RR NGÀY VÀ RR TUẦN (Nam 13/12, 6 | 0b6e2e49e543 | 0b6e2e49e543 | ✔ | Quy trình theo lịch • rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung | 7/7 |
 | 36 | THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER (Nam duyệt 15/12, | d1e8e282c8dd | d1e8e282c8dd | ✔ | Quy trình theo lịch • rules/thu_36.py (shadow, nhan_gia, ly_do_doi, dong_ghi_chu, bao_cao; ĐANG THỬ 15–28/12, chỉ ghi nhận); khuon/chay.py + khuon/chot.py gắn hồ sơ dòng và in SHADOW 36 / NHÃN GIÁ 36 / LÝ DO ĐỔI TIER 36; ghi chú ô C1 qua cong_chan.ghi_chu_tier_ke_hoach + khuon/ghi_chu_tier (phần Theo dõi ĐANG THỬ); rules/doi_tier.py ly_do_36; khuon/ket_qua.py báo cáo ngày | 3/3 |
 | 37 | KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, | d83bb63d1d18 | d83bb63d1d18 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '37(a)' • engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37 | 2/2 |
+| 38 | HIỂN THỊ THAY ĐỔI LÚC CHỐT T−20 VÀ RR HAI DÒNG MỖI NHÓM (Nam 18/12/2026, "/#", m | 30a190b1cf90 | 30a190b1cf90 | ✔ | Khuôn ghi sheet • rules/doi_chot.py: them_doi_chot (khung A5 qua khuon/hien_thi.a5_chuan / ke_hoach_j1: cột Tier cũ → mới, khối TOP/Ưu tiên trước → sau, RR 2 dòng/nhóm), ke_hoach_bn (ô BN/CL BK qua khuon/chot.py), keo_truoc_chot + ghep_nhom (khuon/ket_qua.py: ô BO/CL BL, RR ngày/tuần 2 dòng), ke_hoach_mau_tier (màu tier); cổng C38 trong hien_thi.loi_khung | 5/5 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -587,6 +588,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — 14.4 – XI chưa công bố hợp lệ khi phân tích, chốt bắt buộc hai đội
 - ✔ ĐẠT — 16.3 – J.League: 11 starter mỗi đội, đúng trận, bỏ XI thiếu người
 - ✔ ĐẠT — Mục 27(c)(d) – XI dự kiến nguồn ngoài ghép tên viết khác (tên đệm/họ), không ghép khi mơ hồ (11/12)
+- ✔ ĐẠT — Mục 27(b)/32(c) (19/12): cầu thủ vắng viết bí danh trong ngoặc hoặc tên gọi tắt (Oli ~ Oliver) vẫn ghép đúng người trong mẫu, không còn ở XI mô phỏng/“có thể dự bị”, mục 7 ghi đúng trụ cột vắng
 - ✔ ĐẠT — Tin lực lượng phản bác (hạ) → hạ 1 bậc
 - ✔ ĐẠT — Thiếu khối lực lượng bị báo lỗi
 - ✔ ĐẠT — C07.1: Án Yuta Arai đi vào lực lượng Tokyo Verdy đúng ngày
@@ -758,3 +760,17 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 37(b) – lượt chốt: R gợi ý theo tier, Ưu tiên 1, nhóm ổn định tốt/xấu, 30(c) phản bác; trần 2R/kèo, 2,5R/trận; phân tích trước trận không có
 - ✔ ĐẠT — Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp < 80% và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh → C; vắng 1 chủ lực khi khớp ≥ 80% (hoặc các trường hợp còn lại) → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp
+
+### Mục 38 — ✔ khớp (mã 30a190b1cf90)
+**A1:**
+
+38. HIỂN THỊ THAY ĐỔI LÚC CHỐT T−20 VÀ RR HAI DÒNG MỖI NHÓM (Nam 18/12/2026, "/#", mọi tab kèo, mọi ngày từ nay; Nam duyệt bản thử J1 16/12 trên Sheet TEST). Lượt chốt T−20 đổi tier, cửa/mốc, odds, TOP khung giờ hoặc Ưu tiên thì khung A5 phải cho Nam thấy ngay cái cũ và cái mới. (a) ẢNH TRƯỚC CHỐT: lượt chốt (khuon/chot.py) ghi ô cột BN (Champions League: BK) của từng dòng kèo có thay đổi dạng '<tier>|<cửa như cột AS>|<odds>|<nhãn TOP>|<Ưu tiên n>' lấy từ bản đọc Sheet trước chốt; dòng không đổi để trống; chốt lại thì giữ ảnh lần chốt đầu. Lượt chấm (khuon/ket_qua.py) chấm thêm kèo lúc phân tích trước trận (cửa, mốc, odds, tier, Ưu tiên, TOP trước chốt); lượt chốt đổi cửa/mốc thì ghi kết quả cửa trước chốt vào ô cột BO (Champions League: BL). (b) NHẬN ĐỊNH & TIER: cột Tier của kèo đổi tier ghi '<tier cũ> → <tier mới>' (ví dụ 'C → B') và tô màu theo tier mới; cột TOP khung giờ và Ưu tiên theo bản chốt – kèo mất TOP/Ưu tiên thì để trống, kèo khác nhận thì hiện ở kèo đó. (c) ★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2) và 2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN: mỗi suất TOP/Ưu tiên chuyển sang kèo khác ở lượt chốt ghi ngay trong ô 'trước → sau': Trận 'A → B', Cửa / hướng '+0,5 FT → -0,5 góc FT', Odds '1,9 → 1,8', Tier 'B → B'; ô không đổi ghi như cũ; kết quả và thực tế theo kèo đang giữ suất. Không có kèo nào nhận suất thì giữ nguyên kèo lúc đầu (trận, cửa, odds lúc phân tích), chỉ cột Tier ghi '<tier cũ> → <tier chốt của chính kèo đó>' (ví dụ 'B → C'), kết quả theo cửa lúc phân tích. (d) KẾT QUẢ CÁC TRẬN • RR: theo bản chốt T−20. (e) BẢNG RR THEO NHÓM và RR TUẦN: mỗi nhóm hai dòng liền nhau – '<nhóm>' tính theo phân tích trước trận (tier, cửa, odds, TOP, Ưu tiên trước chốt; vốn theo tier trước chốt mục 17) và '<nhóm>, 20p trước trận' tính theo bản chốt T−20 – cho ★ TOP khung giờ (trừ thẻ), 2 kèo ưu tiên/trận (trừ thẻ), Tier A, Tier B, Tier C+, Tier C (trừ thẻ), toàn bộ kèo có odds (trừ thẻ) và KÈO THẺ • RR RIÊNG (mục 29); RR ngày của khuon/ket_qua.py (RÀ SOÁT RR SAU TRẬN) và bảng RR tuần cũng tách hai dòng mỗi nhóm (rules/doi_chot.ghep_nhom, hồ sơ ket_qua_<dd-mm>.json nhom_hien). Khối 7 mục 35 giữ nguyên. (f) CHỈ HIỂN THỊ VÀ ĐO: không đổi cách xếp tier, Ưu tiên, TOP hay ngưỡng (cổng C09.5 giữ nguyên). Bộ máy: rules/doi_chot.py (khung A5 qua khuon/hien_thi, ô BN qua khuon/chot.py, ô BO và nhóm RR qua khuon/ket_qua.py, màu tier). (g) CỔNG C38 (khuon/hien_thi.loi_khung): khung A5 chưa có cột Tier 'cũ → mới' hoặc khối TOP/Ưu tiên chưa đọc ảnh trước chốt (C38.2), bảng RR chưa tách dòng ', 20p trước trận' (C38.3), quy tắc màu tier còn so khớp tuyệt đối (C38.4) → dừng lượt.
+
+**Bộ máy:** Khuôn ghi sheet • rules/doi_chot.py: them_doi_chot (khung A5 qua khuon/hien_thi.a5_chuan / ke_hoach_j1: cột Tier cũ → mới, khối TOP/Ưu tiên trước → sau, RR 2 dòng/nhóm), ke_hoach_bn (ô BN/CL BK qua khuon/chot.py), keo_truoc_chot + ghep_nhom (khuon/ket_qua.py: ô BO/CL BL, RR ngày/tuần 2 dòng), ke_hoach_mau_tier (màu tier); cổng C38 trong hien_thi.loi_khung
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 38 – khung A5: Tier "cũ → mới", khối TOP/Ưu tiên đọc ảnh trước chốt, RR 2 dòng/nhóm (8 nhóm), CL lệch cột, chạy lại không đổi
+- ✔ ĐẠT — C38.3 – khung A5 chưa tách dòng ", 20p trước trận" bị cổng chặn
+- ✔ ĐẠT — Mục 38(a) – lượt chốt ghi ô BN ảnh trước chốt khi đổi tier/cửa/odds/TOP/Ưu tiên; không đổi để trống; chốt lại giữ ảnh đầu; ô chưa đọc báo thiếu
+- ✔ ĐẠT — Mục 38(a)(e) – lượt chấm chấm kèo lúc phân tích (cửa/odds/tier trước chốt), RR ngày 2 dòng/nhóm theo vốn tier từng bản
+- ✔ ĐẠT — C38.4 – màu tier tô theo tier sau mũi tên
