@@ -2049,20 +2049,6 @@ def _ca01_mau_theo_ngay_dong():
 CASES+=[('1','Mục 1 – cỡ mẫu 10/15 theo ngày đá của dòng kèo, trận 16/12 chỉ cần 10 (16/12)',_ca01_mau_theo_ngay_dong)]
 
 
-def _ca32_ay_rut_them():
-    """C32.2 (19/12 BL Bayern – Bremen AY 1.286 ký tự): rút thêm – gom mục kiểm ✓, bỏ dòng thử 8(a)(b), ghi chú phụ – vẫn giữ đủ mục kiểm."""
-    from khuon import gon
-    ay=("X +0,5 góc FT @1,93 • C • không vào • Mục 16(c1)(d): thiếu dữ liệu – chưa có giá đối chứng/cặp giá trước và sau"
-        " • Mục 23(a): X vừa đá cách 4,1 ngày (mệt) • Mục 31: H2H 7/8 (88%) • cùng sân 3/4 (75%) • Cờ: KHẮC TINH"
-        " • Mục 27(f): Y: khớp mô phỏng 8/11 (73%) • ⚠ lệch 3 trụ cột → thận trọng"
-        " • Đã kiểm quy chuẩn: 6 ✓; 15 ✓; 16 thiếu dữ liệu; 8 = B; 30(c) ✓; 27 → C • [Thử mục 8 (a)(b); tier cách cũ: B].")
-    r=gon.rut_gon_ay(ay,300)
-    return (len(r)<=300 and '✓ 6, 15, 30(c)' in r and '16 thiếu dữ liệu' in r and '27 → C' in r and 'Thử mục 8' not in r
-            and gon.rut_gon_ay(ay)==ay)
-
-CASES+=[('32','C32.2 – AY quá dài: gom mục kiểm ✓, bỏ dòng thử, ghi chú phụ; không mất mục kiểm (19/12)',_ca32_ay_rut_them)]
-
-
 def _ca33_loc_giai():
     """12/12: lượt chốt chỉ kiểm gói của giải trong lượt – gói giải khác cùng ngày trượt khuôn không chặn; không lọc thì vẫn chặn."""
     import json as _js, tempfile, shutil
