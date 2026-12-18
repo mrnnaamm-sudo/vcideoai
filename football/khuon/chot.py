@@ -12,7 +12,7 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon.giai import GIAI
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, cong_chan, doi_tier as DT, thu_36 as TH36
+from rules import a1_sync, cong_chan, doi_tier as DT, thu_36 as TH36, doi_chot as DC
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -106,6 +106,11 @@ def main():
                 print(f"[mục 35] bản đọc thiếu cột {cf['cot']['doi_tier']} ({cf['tab']}) – ô {o_bm} '{v}' sẽ bù ở lượt chấm",file=sys.stderr)
             continue
         blocks.append(dict(cell=dia_chi(cf['tab'],o_bm),value=v))
+    # mục 38 (Nam 18/12): ảnh trước chốt (tier|cửa|odds|TOP|Ưu tiên) → ô BN (CL BK) cho khung A5 hiển thị 'trước → sau'
+    bn,thieu_bn=DC.ke_hoach_bn(da_doc,blocks,sorted({(o['tab'],o['row']) for o in EN}),GIAI)
+    for o in thieu_bn:
+        print(f"[mục 38] bản đọc thiếu ô {o} – không ghi được ảnh trước chốt",file=sys.stderr)
+    blocks+=bn
     P=cong_chan.chi_o_doi(before,blocks)
     loi=cong_chan.loi_ngoai_pham_vi(before,P,EN)   # C09.5: chốt chỉ đổi tier/Ưu tiên/TOP các trận đang chốt
     if loi:
@@ -121,6 +126,8 @@ def main():
         p=next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         f=lambda b:f"{b.get('mk')} {b.get('line')}/{b.get('side')} @{b.get('odds')} {b.get('t')} {b.get('pri') or ''} {b.get('top') or ''}".strip()
         print(('ĐỔI ' if f(p)!=f(o) else '    ')+f"{o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {f(p)} → {f(o)}")
+    for b in bn:   # mục 38: dòng có thay đổi lúc chốt (khung A5 hiện 'trước → sau')
+        print(f"ĐỔI LÚC CHỐT 38 {b['cell']}: trước chốt {b['value']}")
     for o in EN:   # mục 35: kèo đổi tier A/B so với phân tích trước – tin báo Nam liệt kê từng dòng
         if DT.o_bm(o):
             # ĐX1 chạy song song 14–28/12 (Nam 14/12): ghi rõ tier nếu áp trần hạ 1 bậc – CHƯA ÁP, không đổi tier/Sheet

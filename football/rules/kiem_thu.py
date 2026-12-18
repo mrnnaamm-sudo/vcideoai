@@ -2598,5 +2598,91 @@ CASES += [
 ]
 
 
+
+# ---- Mục 38 (Nam 18/12/2026, "/#"): hiển thị đổi tier/TOP/Ưu tiên lúc chốt T−20 + RR 2 dòng/nhóm ----
+def _ca38_khung():
+    from khuon import hien_thi as H
+    from khuon.giai import COT
+    from rules import doi_chot as DC
+    a5 = H.a5_chuan(H.MAU_A5)
+    cl = H.doi_cot(a5, -3)
+    ok = DC.loi_doi_chot(a5) == [] and DC.them_doi_chot(a5, COT, 2199) == a5 and a5.count('(') == a5.count(')')
+    ok &= 'MAP($AW$150:$AW$2199;$BN$150:$BN$2199;LAMBDA(t;s;' in a5            # (b) cột Tier 'cũ → mới'
+    ok &= '$BK$150:$BK$2199' in cl and '$BL$150:$BL$2199' in cl and '$BN$150' not in cl   # CL lệch 3 cột
+    for nhom in ('★ TOP khung giờ (trừ thẻ)', '2 kèo ưu tiên/trận (trừ thẻ)', 'Tier A (trừ thẻ)', 'Tier B (trừ thẻ)',
+                 'Tier C+ (trừ thẻ)', 'Tier C (trừ thẻ)', 'Toàn bộ kèo có odds (trừ thẻ)', 'KÈO THẺ • RR RIÊNG (mục 29)'):
+        ok &= f'fT("{nhom}";' in a5 and f'ff("{nhom}, 20p trước trận";' in a5 and a5.index(f'fT("{nhom}";') < a5.index(f'ff("{nhom}, 20p')
+    ok &= 'kT;IF(dd*(tPT<>"")' in a5 and 'kT;IF(dd*(uPT<>"")' in a5 and DC.TIEU_DE_TOP in a5
+    # tên biến LET không trùng địa chỉ ô (bài học pl1 18/12)
+    ok &= not __import__('re').search(r'[;(](?:[a-zA-Z]{1,3}\d+);', a5.split('ARRAYFORMULA(LET(', 1)[1])
+    from rules.rr_tier import loi_rr_tier
+    ok &= loi_rr_tier(a5) == []
+    return bool(ok)
+
+
+def _ca38_khung_cu_bi_chan():
+    import re
+    from khuon import hien_thi as H
+    from rules import doi_chot as DC
+    from rules.rr_tier import them_rr_tier
+    cu = them_rr_tier(H.them_khoi_35(re.sub(r'LET\(ngay;\d{5};', 'LET(ngay;$B$1;', H.MAU_A5, count=1)))
+    return bool(DC.loi_doi_chot(cu)) and any('C38.3' in e for e in DC.loi_doi_chot(cu))
+
+
+def _ca38_anh_truoc_chot():
+    from khuon.giai import GIAI
+    from rules import doi_chot as DC
+    tab = GIAI['J1']['tab']
+    truoc = {'AS305': 'Machida Zelvia 0 FT', 'AT305': 2.1, 'AW305': 'B', 'AY305': 'Ưu tiên 1 • ★ TOP 1 khung 17:00 • …', 'BN305': '',
+             'AS306': 'Tài 2,25 bàn FT', 'AT306': 1.926, 'AW306': 'C', 'AY306': 'x', 'BN306': '',
+             'AS307': 'Tài 9,5 góc FT', 'AT307': 1.9, 'AW307': 'C', 'AY307': 'x', 'BN307': 'B|Tài 9,5 góc FT|2|★ TOP 2 khung 17:00|'}
+    blocks = [dict(cell=f"'{tab}'!AS305", value='Kashima Antlers +0,25 FT'), dict(cell=f"'{tab}'!AT305", value=1.885),
+              dict(cell=f"'{tab}'!AW305", value='C'), dict(cell=f"'{tab}'!AY305", value='KHÔNG VÀO Ưu tiên/TOP'),
+              dict(cell=f"'{tab}'!AW307", value='C')]
+    out, thieu = DC.ke_hoach_bn({tab: truoc}, blocks, [('J1', 305), ('J1', 306), ('J1', 307), ('J1', 308)], GIAI)
+    a = DC.doc_anh(out[0]['value']) if out else {}
+    return (len(out) == 1 and out[0]['cell'] == f"'{tab}'!BN305"
+            and out[0]['value'] == 'B|Machida Zelvia 0 FT|2,1|★ TOP 1 khung 17:00|Ưu tiên 1'
+            and a['t'] == 'B' and a['uu'] == 'Ưu tiên 1' and thieu == [f'{tab}!BN308'])   # 306 không đổi, 307 giữ ảnh cũ
+
+
+def _ca38_rr_hai_dong():
+    import datetime as dt
+    from khuon.ket_qua import ket_qua_keo, nhom_rr
+    from rules import doi_chot as DC
+    kq = {'ft': (1, 1), 'ht': None, 'stats': {}, 'source': {}}
+    b = dict(mk='hc', line=0.25, side=0, odds=1.885, chot=True, ev=0.03, t='C', pri=None, top=None, row=305, tab='J1',
+             truoc_chot=dict(t='B', side=1, line=0.0, odds=2.1, pri=1, top='★ TOP 1 khung 17:00'))
+    tr = DC.keo_truoc_chot(b)
+    sau, truoc = ket_qua_keo(b, kq, dt.date(2026, 12, 18)), ket_qua_keo(tr, kq, dt.date(2026, 12, 18))
+    g = DC.ghep_nhom(nhom_rr([truoc]), nhom_rr([sau]))
+    ok = DC.doi_cua(b) and not DC.doi_cua(dict(b, truoc_chot=dict(b['truoc_chot'], side=0, line=0.25)))
+    ok &= truoc['res'] == 'Hoàn' and sau['res'] == 'Thắng nửa' and tr['pri'] == 1 and DC.keo_truoc_chot(dict(b, chot=False)) is not tr
+    ok &= list(g)[:2] == ['Toàn bộ (trừ thẻ)', 'Toàn bộ (trừ thẻ), 20p trước trận'] and g['Ưu tiên']['n'] == 1 and g['Ưu tiên, 20p trước trận'] is None
+    ok &= g['Tier B']['n'] == 1 and g['Tier C, 20p trước trận']['n'] == 1 and abs(g['Tier C, 20p trước trận']['rr'] - 0.25 * 0.885 / 2) < 1e-9
+    return bool(ok)
+
+
+def _ca38_mau_tier():
+    from rules import doi_chot as DC
+    rule = lambda v: {'ranges': [{'sheetId': 207}], 'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': v}]}, 'format': {}}}
+    sheets = [{'properties': {'sheetId': 207}, 'conditionalFormats': [rule('=AND($D5="B";$A5<>"Trận")'), rule('=$H5="Ưu tiên 1"'),
+                                                                     rule('=AND($D5="C+";$A5<>"Trận")')]}]
+    req = DC.ke_hoach_mau_tier(sheets, {207})
+    moi = [r['updateConditionalFormatRule']['rule']['booleanRule']['condition']['values'][0]['userEnteredValue'] for r in req]
+    sau = [{'properties': {'sheetId': 207}, 'conditionalFormats': [rule(moi[0]), rule('=$H5="Ưu tiên 1"'), rule(moi[1])]}]
+    return (len(req) == 2 and moi[0] == '=AND(REGEXMATCH(TO_TEXT($D5);"(^|→ )B$");$A5<>"Trận")' and 'C\\+$' in moi[1]
+            and len(DC.loi_mau_tier(sheets, {207})) == 2 and DC.loi_mau_tier(sau, {207}) == []
+            and sheets[0]['conditionalFormats'][0]['booleanRule']['condition']['values'][0]['userEnteredValue'].startswith('=AND($D5'))
+
+
+CASES += [
+    ('38', 'Mục 38 – khung A5: Tier "cũ → mới", khối TOP/Ưu tiên đọc ảnh trước chốt, RR 2 dòng/nhóm (8 nhóm), CL lệch cột, chạy lại không đổi', _ca38_khung),
+    ('38', 'C38.3 – khung A5 chưa tách dòng ", 20p trước trận" bị cổng chặn', _ca38_khung_cu_bi_chan),
+    ('38', 'Mục 38(a) – lượt chốt ghi ô BN ảnh trước chốt khi đổi tier/cửa/odds/TOP/Ưu tiên; không đổi để trống; chốt lại giữ ảnh đầu; ô chưa đọc báo thiếu', _ca38_anh_truoc_chot),
+    ('38', 'Mục 38(a)(e) – lượt chấm chấm kèo lúc phân tích (cửa/odds/tier trước chốt), RR ngày 2 dòng/nhóm theo vốn tier từng bản', _ca38_rr_hai_dong),
+    ('38', 'C38.4 – màu tier tô theo tier sau mũi tên', _ca38_mau_tier),
+]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

@@ -46,6 +46,71 @@ def o_truoc_chot(truoc, sau):
     return anh_o(truoc.get('t'), truoc.get('cua'), truoc.get('odds'), truoc.get('top'), truoc.get('uu'))
 
 
+RX_TOP = re.compile(r'(?i)★ TOP [12] KHUNG [0-9:]+')
+RX_UU = re.compile(r'^Ưu tiên [12]')
+
+
+def trang_thai_o(cells, col, row):
+    """Trạng thái hiển thị của một dòng từ các ô AS/AT/AW/AY (CL lệch cột) – dùng cho ảnh trước/sau chốt."""
+    g = lambda k: cells.get(f"{col[k]}{row}")
+    ay = str(g('ket_luan') or '')
+    m, u = RX_TOP.search(ay), RX_UU.search(ay)
+    try:
+        odds = float(str(g('gia')).replace(',', '.')) if g('gia') not in (None, '') else None
+    except ValueError:
+        odds = None
+    return dict(t=str(g('tier') or ''), cua=str(g('phan_tich') or ''), odds=odds,
+                top=m[0] if m else '', uu=u[0] if u else '')
+
+
+def ke_hoach_bn(before_cells, blocks, ds, giai):
+    """Lượt chốt: ô BN (CL BK) của từng dòng được chốt = ảnh trước chốt khi lượt chốt đổi tier/cửa/odds/TOP/Ưu tiên.
+    Ô BN đã có ảnh (chốt lại) → giữ ảnh lần chốt đầu; ô chưa đọc → bỏ qua (in cảnh báo ở chot.py).
+    before_cells: {tab: {ô: giá trị}} (cong_chan.ban_doc); blocks: kế hoạch ghi của lượt chốt; ds: [(mã, dòng)]."""
+    from khuon.ke_hoach import dia_chi, o_gia_tri
+    sau = {t: dict(c) for t, c in before_cells.items()}
+    for t, c, v in o_gia_tri(blocks):
+        sau.setdefault(t, {})[c] = v
+    out, thieu = [], []
+    for ma, row in ds:
+        cf = giai[ma]
+        col, tab = cf['cot'], cf['tab']
+        o = f"{col['truoc_chot']}{row}"
+        cu = before_cells.get(tab, {})
+        if o not in cu:
+            thieu.append(f'{tab}!{o}')
+            continue
+        if str(cu.get(o) or '').strip():
+            continue
+        v = o_truoc_chot(trang_thai_o(cu, col, row), trang_thai_o(sau.get(tab, {}), col, row))
+        if v:
+            out.append(dict(cell=dia_chi(tab, o), value=v))
+    return out, thieu
+
+
+def keo_truoc_chot(b):
+    """Kèo lúc phân tích trước trận của dòng hồ sơ b (truoc_chot của lượt chốt); không chốt → chính b."""
+    tr = b.get('truoc_chot')
+    if not b.get('chot') or not tr:
+        return b
+    return dict(b, t=tr.get('t'), side=tr.get('side'), line=tr.get('line'), odds=tr.get('odds'),
+                pri=tr.get('pri'), top=tr.get('top'))
+
+
+def doi_cua(b):
+    tr = b.get('truoc_chot') or {}
+    return bool(b.get('chot') and tr) and (tr.get('side'), tr.get('line')) != (b.get('side'), b.get('line'))
+
+
+def ghep_nhom(truoc, sau):
+    """(e) RR ngày/tuần: mỗi nhóm 2 dòng – '<nhóm>' theo phân tích trước trận, '<nhóm>, 20p trước trận' theo bản chốt."""
+    out = {}
+    for k in list(dict.fromkeys([*truoc, *sau])):
+        out[k] = truoc.get(k)
+        out[k + NHAN_CHOT] = sau.get(k)
+    return out
+
+
 # ---------------- khung A5 ----------------
 def _r(c, het):
     return f'${c}$150:${c}${het}'
@@ -78,15 +143,16 @@ def khoi_top(c, het):
     data = ('ARRAYFORMULA(LET(' + _chung(c, het) +
             f'tN;{top};tPT;IF(sn="";tN;MAP(f(3);LAMBDA(x;IFERROR(UPPER(REGEXEXTRACT(x;"(?i)TOP [12]"));""))));'
             'kN;IF(dd*(tN<>"");g&"|"&tN;"#");kT;IF(dd*(tPT<>"");g&"|"&tPT;"#");'
-            'ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
+            'IF(SUM(--(kN<>"#"))+SUM(--(kT<>"#"))=0;HSTACK("Chưa có kèo TOP cho ngày này";"";"";"";"";"";"";"");'
+            'LET(ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
             'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*")));MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$")));'
             + _cot('ks', 'kN', 'kT', 'tr', 'tr') + ';'
             + _cot('ks', 'kN', 'kT', 'cs', 'cT') + ';'
             + _cot('ks', 'kN', 'kT', 'odn', 'oT') + ';'
             + _cot('ks', 'kN', 'kT', 'ti', 'tT', 've(INDEX(tT;j);INDEX(ti;j))') + ';'
             'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(kqs;i);INDEX(kqT;j)))));'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);INDEX(tts;IF(i;i;j))))))))')
-    return f'IFERROR({data};HSTACK("Chưa có kèo TOP cho ngày này";"";"";"";"";"";"";""))'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);INDEX(tts;IF(i;i;j))))))))))')
+    return data
 
 
 def khoi_uu_tien(c, het):
@@ -95,7 +161,8 @@ def khoi_uu_tien(c, het):
     data = ('ARRAYFORMULA(LET(' + _chung(c, het) +
             f'uN;{uu};uPT;IF(sn="";uN;f(4));nt;{nhan_top};ntT;IF(sn="";nt;f(3));'
             'kN;IF(dd*(uN<>"");g&"|"&tr&"|"&uN;"#");kT;IF(dd*(uPT<>"");g&"|"&tr&"|"&uPT;"#");'
-            'ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
+            'IF(SUM(--(kN<>"#"))+SUM(--(kT<>"#"))=0;HSTACK("Không có kèo Ưu tiên";"";"";"";"";"";"";"");'
+            'LET(ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
             'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*\\|([^|]*)")));'
             + _cot('ks', 'kN', 'kT', 'cs', 'cT') + ';'
             + _cot('ks', 'kN', 'kT', 'odn', 'oT') + ';'
@@ -103,8 +170,8 @@ def khoi_uu_tien(c, het):
             'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(kqs;i);INDEX(kqT;j)))));'
             'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(nt;i);INDEX(ntT;j)))));'
             'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);INDEX(tts;IF(i;i;j)))));'
-            'MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$"))))))')
-    return f'IFERROR({data};HSTACK("Không có kèo Ưu tiên";MAKEARRAY(1;7;LAMBDA(r;c;""))))'
+            'MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$"))))))))')
+    return data
 
 
 def _thay_khoi(f, tieu_de, moi):
@@ -181,3 +248,37 @@ def loi_doi_chot(formula):
     if 'kT;IF(dd*(tPT<>"")' not in f or 'kT;IF(dd*(uPT<>"")' not in f:
         errs.append('C38.2 A5 khối TOP/Ưu tiên chưa ghi chuyển suất lúc chốt')
     return errs
+
+
+# ---------------- màu tier (định dạng có điều kiện cột D khung A5) ----------------
+RX_MAU_CU = re.compile(r'=AND\(\$D5="(A|B|C\+?)";\$A5<>"Trận"\)')
+
+
+def dk_mau_tier(t):
+    """Ô Tier 'C → B' tô màu theo tier sau mũi tên (tier mới)."""
+    return f'=AND(REGEXMATCH(TO_TEXT($D5);"(^|→ ){re.escape(t)}$");$A5<>"Trận")'
+
+
+def ke_hoach_mau_tier(sheets, sheet_ids):
+    """requests updateConditionalFormatRule: đổi quy tắc màu tier '=AND($D5="B";…)' sang so tier sau mũi tên.
+    sheets: spreadsheets.get(fields=sheets(properties(sheetId),conditionalFormats))['sheets']."""
+    req = []
+    for sh in sheets:
+        sid = sh['properties']['sheetId']
+        if sid not in sheet_ids:
+            continue
+        for i, rule in enumerate(sh.get('conditionalFormats', [])):
+            cond = (rule.get('booleanRule') or {}).get('condition') or {}
+            v = (cond.get('values') or [{}])[0].get('userEnteredValue', '')
+            m = RX_MAU_CU.fullmatch(v)
+            if m:
+                moi = __import__('copy').deepcopy(rule)
+                moi['booleanRule']['condition']['values'][0]['userEnteredValue'] = dk_mau_tier(m[1])
+                req.append({'updateConditionalFormatRule': {'index': i, 'sheetId': sid, 'rule': moi}})
+    return req
+
+
+def loi_mau_tier(sheets, sheet_ids):
+    """Cổng C38.4: còn quy tắc màu tier so khớp tuyệt đối (ô 'C → B' sẽ không được tô màu)."""
+    return [f'C38.4 sheet {r["updateConditionalFormatRule"]["sheetId"]}: quy tắc màu tier #{r["updateConditionalFormatRule"]["index"]} '
+            'chưa tô theo tier sau mũi tên' for r in ke_hoach_mau_tier(sheets, sheet_ids)]

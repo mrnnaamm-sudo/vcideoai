@@ -21,7 +21,7 @@ GIAI={
 # Vị trí các trường logic trong nguồn dữ liệu và công thức dùng chung.
 COT = dict(ngay='AQ', tran='AR', gio='BC', phan_tich='AS', gia='AT', mau_keo='AU', can_cu='AV', nguon='AX', tier='AW',
            ket_luan='AY', thuc_te='AZ', ket_qua='BA', danh_sach='BB', thi_truong='BE',
-           het_danh_sach='BJ', xi='BK', loi_da='BL', doi_tier='BM', khoi='BP', nhom='BQ',
+           het_danh_sach='BJ', xi='BK', loi_da='BL', doi_tier='BM', truoc_chot='BN', kq_truoc='BO', khoi='BP', nhom='BQ',
            het_trong_tai='BZ', het_phong_do='CO')
 CL_COT = {k:addr(coord(c+'1')[0]-3,1)[:-1] for k,c in COT.items()}
 CHOT_TEXT = 'Chốt giá và đội hình 20 phút trước giờ đá'
