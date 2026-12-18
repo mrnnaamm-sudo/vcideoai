@@ -12,7 +12,7 @@ from khuon.giai import GIAI
 from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
 from model import settle as asian_settle
-from rules import a1_sync, cong_chan, doi_tier as DT, rr_tier as RT
+from rules import a1_sync, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
 
 RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
 
@@ -265,7 +265,11 @@ def main():
                     k:NG.report(NG.chain(k)) for stages in NG.REQUIRED.values() for k in stages['cham']})
                 print(f"Thiếu kết quả {b['lab']}: {exc}",file=sys.stderr)
         out.append(ket_qua_keo(b,cache[key],ngay))
+    # mục 38 (Nam 18/12): kèo lúc phân tích trước trận (trước chốt T−20) chấm riêng → RR 2 dòng/nhóm + ô BO (CL BL)
+    out_truoc=[ket_qua_keo(DC.keo_truoc_chot(b),cache[b['mid']],ngay) if b is not DC.keo_truoc_chot(b) else o
+               for b,o in zip(rows,out)]
     groups=nhom_rr(out)
+    groups_hien=DC.ghep_nhom(nhom_rr(out_truoc),groups)
     issues=[f'{label}: {g["danh_gia"]}, z {g["z"]:+.2f}' for label,g in groups.items()
             if g and g['z'] is not None and abs(g['z'])>=1.5]
     advice=groups.get('Ưu tiên') or {}
@@ -274,7 +278,7 @@ def main():
         issues.extend(f"{o['lab']} {o['mk']}: truy nguyên {o['res']} theo mục 26(e)" for o in out
                       if o.get('pri') and o['res'].startswith('Thua'))
     calibration=hieu_chuan(out)
-    out_rr=bang_rr(a.ngay,groups,calibration,issues)
+    out_rr=bang_rr(a.ngay,groups_hien,calibration,issues)
     # mục 35: dưới bảng RR ngày – kèo đổi tier A/B giữa phân tích trước trận và lượt chốt T−20 (thắng/thua, vào/bỏ)
     doi_ab,thieu_ab=DT.dung_lai(a.ngay,folder,engine=rows,giai=leagues)
     DT.gan_ket_qua(doi_ab,out,DT.ket_qua_sheet(before))
@@ -287,12 +291,17 @@ def main():
         az,ba=cf['cot']['thuc_te'],cf['cot']['ket_qua']
         plans.append(dict(range=dia_chi(cf['tab'],f'{az}{r}:{ba}{r}'),
                           values=[[o['az'],o['res'] if o['res']!='Không có giá' else '']]))
+    for b,ot in zip(rows,out_truoc):   # mục 38: kết quả cửa lúc phân tích khi lượt chốt đổi cửa/mốc
+        if DC.doi_cua(b):
+            cf=GIAI[b['tab']]
+            plans.append(dict(cell=dia_chi(cf['tab'],f"{cf['cot']['kq_truoc']}{b['row']}"),
+                              value=ot['res'] if ot['res']!='Không có giá' else ''))
     plans.extend(DT.ke_hoach_bm(doi_ab,before))   # bù ô cột đổi tier còn thiếu (ngày trước khi chot.py tự ghi)
     if a.rr_row is not None:
         plans.append(dict(range=f"'Tổng kết RR tuần'!N{a.rr_row}:V{a.rr_row+len(out_rr)-1}",values=out_rr))
     rr=(a.rr_row,out_rr) if a.rr_row is not None else None
     path=folder/f'ke_hoach_ghi_ket_qua_{d}.json'
-    report=dict(ngay=a.ngay,keo=out,nhom=groups,ung_vien_bai_hoc=issues,
+    report=dict(ngay=a.ngay,keo=out,nhom=groups,keo_truoc_chot=out_truoc,nhom_hien=groups_hien,ung_vien_bai_hoc=issues,
                 hieu_chuan=calibration,rr_sheet=out_rr,
                 doi_tier_ab=dict(keo=doi_ab,tong=DT.tong(doi_ab),bang=md_ab,thieu=thieu_ab))
     count=cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,

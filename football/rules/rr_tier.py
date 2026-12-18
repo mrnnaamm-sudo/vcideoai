@@ -68,6 +68,7 @@ PL_CU = ('pl;IF(REGEXMATCH(kq;"^Thắng nửa");(od-1)/2;IF(REGEXMATCH(kq;"^Th�
 FF_CU = ('n;w+l+h;s;SUM(m*dd*(od>1)*pl);HSTACK(lbl;w;l;h;p;n;rr(s;n);IF(n=0;"";TEXT(s/n;"0.0%")))));')
 FF_MOI = ('n;w+l+h;s;SUM(m*dd*(od>1)*pl);v;SUM(m*dd*(od>1)*chot*vn);'
           'HSTACK(lbl;w;l;h;p;n;rr(s;n);IF(v=0;"";TEXT(s/v;"0.0%")))));')
+FF_MOI_38 = 'v;SUM(m*dd*(xO>1)*xC*xV);HSTACK(lbl;w;l;h;p;n;rr(s;n);IF(v=0;"";TEXT(s/v;"0.0%"))'
 DAU_HIEU = 'vn;IF('
 CT_35_CU = '"RR 1R";"Đánh giá"'
 CT_35_MOI = '"RR theo tier";"Đánh giá"'
@@ -102,6 +103,7 @@ def loi_rr_tier(formula):
     if 'BẢNG RR THEO NHÓM' not in f or 'ff;LAMBDA(' not in f:   # chỉ khung thật có bảng RR tính bằng ff
         return []
     errs = []
-    if DAU_HIEU not in f or 'pl;plgoc*vn;' not in f or FF_MOI not in f:
+    ff_ok = FF_MOI in f or FF_MOI_38 in f   # mục 38: ff tách thành gg(…;xK;xO;xP;xV;xC) dùng chung 2 dòng/nhóm
+    if DAU_HIEU not in f or 'pl;plgoc*vn;' not in f or not ff_ok:
         errs.append('C17.9 A5 bảng RR chưa tính theo tier (A 1,5R • B 1R • C+ 0,5R • C 0,25R)')
     return errs

@@ -18,6 +18,7 @@ import ghi_sheet_sa as G
 from khuon import hien_thi as H
 from khuon.giai import GIAI
 from khuon.ke_hoach import addr, coord, dia_chi
+from rules import doi_chot as DC
 
 
 def doc_khung(tok, ma):
@@ -52,10 +53,13 @@ def main():
         if lai:
             loi.append(f'{ma}: chạy lại vẫn đổi {sorted(lai)}')
         plan += [dict(cell=dia_chi(cf['tab'], c), value=v) for c, v in sorted(khung.items(), key=lambda x: coord(x[0])[::-1])]
+        mau = DC.ke_hoach_mau_tier(sheets, {cf['sheet']})   # mục 38: màu tier theo tier sau mũi tên ('C → B')
+        if mau:
+            plan.append(dict(tab=cf['tab'], requests=mau))
         fmt = H.format_thieu(ma, sheets)
         if fmt:
             plan.append(dict(tab=cf['tab'], requests=fmt))
-        tom[ma] = dict(o_khung=len(khung), quy_tac_dinh_dang=len(fmt))
+        tom[ma] = dict(o_khung=len(khung), quy_tac_dinh_dang=len(fmt), mau_tier=len(mau))
     print(json.dumps(tom, ensure_ascii=False))
     if loi:
         print('KIỂM TĨNH LỖI – không xuất kế hoạch:'); [print(' -', e) for e in loi]
