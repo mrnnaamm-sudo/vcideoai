@@ -3,7 +3,7 @@
 Bộ máy duy nhất cho:
   • lượt chốt (khuon/chot.py): lưu ảnh tier phân tích trước (`truoc_chot`) vào hồ sơ dòng và ghi ô cột BM
     (CL: BJ) 'C → B' khi đổi tier có A/B; khung A5 khối 7 đọc cột này (khuon/mau_a5_khung.txt);
-  • RR ngày (khuon/ket_qua.py): mục 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20' dưới bảng RR – thắng/thua, RR 1R,
+  • RR ngày (khuon/ket_qua.py): mục 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20' dưới bảng RR – thắng/thua, RR theo tier,
     đánh giá vào/bỏ;
   • RR tuần: rà toàn bộ thay đổi trong tuần, RR do đổi tier, kèo thắng bị bỏ lỡ, độ ổn định → đề xuất CHỜ DUYỆT.
 Chỉ ghi/đánh giá kết quả: không đổi tier, Ưu tiên, TOP, ngưỡng hay quy tắc (mục 35(e), 0k(2)).
@@ -23,7 +23,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 AB = ('A', 'B')
-VON = {'A': 1.0, 'B': 1.0, 'C+': 0.5, 'C': 0.0}   # quy ước vào kèo: A/B 1R, C+ ½R, C không vào (mục 8, 18b)
+VON = {'A': 1.0, 'B': 1.0, 'C+': 0.5, 'C': 0.0}   # vốn cũ (trước 18/12): A/B 1R, C+ ½R, C không vào (mục 8, 18b)
+from rules import rr_tier as RT   # từ 18/12 (mục 17): A 1,5R • B 1R • C+ 0,5R • C 0,25R
+
+
+def von_doi(t, ngay=None):
+    """Vốn dùng cho 'RR do đổi tier': trước 18/12 bảng VON cũ, từ 18/12 vốn theo tier mục 17."""
+    d = RT._ngay(ngay)
+    if d is not None and d < RT.NGAY_AP:
+        return VON.get(t, 0)
+    return RT.von(t)
 XONG = ('Thắng', 'Thua', 'Hoàn')
 TIEU_DE = 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20 (mục 35)'
 TT = {'hc': 'Chấp bàn', 'tot': 'Tài/Xỉu bàn', 'cor': 'Góc FT', 'h1': 'Góc H1', 'chc': 'Chấp góc FT', 'card': 'Thẻ'}
@@ -169,7 +178,7 @@ def dung_lai(ngay, thu_muc=ROOT / 'results', engine=None, giai=None):
             thieu.append(f"{k[0]} {chot.get('lab')} {k[2]}: thiếu bản phân tích trước chốt")
             continue
         if la_doi_ab(truoc.get('t'), chot.get('t')):
-            out.append(dict(tab=k[0], row=chot.get('row'), lab=chot.get('lab'), mk=k[2], time=chot.get('time'),
+            out.append(dict(ngay=ngay.isoformat(), tab=k[0], row=chot.get('row'), lab=chot.get('lab'), mk=k[2], time=chot.get('time'),
                             truoc=truoc, chot=anh(chot), odds=chot.get('odds'), o=nhan_o(truoc, anh(chot)),
                             ly_do=ly_do(chot),
                             ly_do_36=chot.get('ly_do_doi_tier'),   # mục 36 (ĐANG THỬ): lý do chi tiết lưu ở hồ sơ lượt chốt
@@ -206,7 +215,7 @@ def ket_qua_sheet(before):
     return out
 
 
-def gan_ket_qua(ds, ket_qua=None, sheet=None):
+def gan_ket_qua(ds, ket_qua=None, sheet=None, ngay=None):
     """Gắn kết quả/RR cho từng kèo đổi tier: ưu tiên hồ sơ chấm (ket_qua_<dd-mm>.json), sau đó cột BA trên Sheet."""
     kq = {(o['tab'], o['row']): o for o in (ket_qua or [])}
     for d in ds:
@@ -217,13 +226,16 @@ def gan_ket_qua(ds, ket_qua=None, sheet=None):
             res, o2, _ = sheet[(d['tab'], d['row'])]
             odds = odds or o2
         d['res'] = res if res not in (None, '', 'Không có giá') else 'Chưa đá'
-        d['rr'] = rr_1r(d['res'], odds)
+        d['rr_1r'] = rr_1r(d['res'], odds)
+        ngay_d = d.get('ngay') or ngay
+        # mục 17 (từ 18/12): RR theo vốn tier chốt; trước 18/12 1R
+        d['rr'] = None if d['rr_1r'] is None else d['rr_1r'] * RT.von(d['chot']['t'], ngay_d)
         d['danh_gia'] = danh_gia(d['truoc']['t'], d['chot']['t'], d['res'])
         d['chieu'] = chieu(d['truoc']['t'], d['chot']['t'])
         # RR do đổi tier = (vốn theo tier chốt − vốn theo tier phân tích trước) × RR 1R (cùng cửa chốt)
-        d['rr_doi'] = None if d['rr'] is None else (VON.get(d['chot']['t'], 0) - VON.get(d['truoc']['t'], 0)) * d['rr']
+        d['rr_doi'] = None if d['rr'] is None else (von_doi(d['chot']['t'], ngay_d) - von_doi(d['truoc']['t'], ngay_d)) * d['rr_1r']
         t1 = d.get('t_dx1') or d['chot']['t']
-        d['rr_dx1'] = None if d['rr'] is None else (VON.get(t1, 0) - VON.get(d['truoc']['t'], 0)) * d['rr']
+        d['rr_dx1'] = None if d['rr'] is None else (von_doi(t1, ngay_d) - von_doi(d['truoc']['t'], ngay_d)) * d['rr_1r']
         d['doi_cua'] = (d['truoc'].get('side'), d['truoc'].get('line')) != (d['chot'].get('side'), d['chot'].get('line'))
     return ds
 
@@ -250,7 +262,7 @@ def bang_ngay(ngay, ds):
     if not ds:
         md.append('Không có kèo đổi tier A/B giữa phân tích trước trận và lượt chốt.')
     else:
-        md += ['| Tab | Trận | Kèo lúc chốt | Odds | Tier trước → chốt | Kết quả | RR 1R | Đánh giá |',
+        md += ['| Tab | Trận | Kèo lúc chốt | Odds | Tier trước → chốt | Kết quả | RR theo tier | Đánh giá |',
                '|---|---|---|---:|---|---|---:|---|']
         for d in sorted(ds, key=lambda x: (x['tab'], str(x.get('time')), x['row'] or 0)):
             md.append(f"| {d['tab']} | {d['lab']} | {TT.get(d['mk'], d['mk'])} {d['chot']['cua']} | {_so(d['odds']) if d['odds'] else ''} | "
@@ -262,7 +274,7 @@ def bang_ngay(ngay, ds):
                '', dong_dx1(ds)]
         md += [f"Lý do đổi tier (mục 36 – ĐANG THỬ) {d['lab']} {TT.get(d['mk'], d['mk'])}: {d['ly_do_36']}" for d in ds if d.get('ly_do_36')]
     rows = [[TIEU_DE, '', '', '', '', '', '', '', ''],
-            ['Kèo (tab • trận • thị trường)', 'Tier trước → chốt', 'Odds', 'Kết quả', 'RR 1R', 'RR do đổi tier', '', 'Đánh giá', '']]
+            ['Kèo (tab • trận • thị trường)', 'Tier trước → chốt', 'Odds', 'Kết quả', 'RR theo tier', 'RR do đổi tier', '', 'Đánh giá', '']]
     for d in ds:
         rows.append([f"{d['tab']} • {d['lab']} • {TT.get(d['mk'], d['mk'])}", d['o'], d['odds'] or '', d['res'],
                      d['rr'] if d['rr'] is not None else '', d['rr_doi'] if d['rr_doi'] is not None else '', '',
@@ -309,7 +321,7 @@ def ra_soat_tuan(tu, den, theo_ngay):
         g = tong(v)
         md.append(f"| {ngay:%d/%m} | {len(v)} | {g['lên']['thang']}–{g['lên']['thua']}, {_r(g['lên']['rr'])} | "
                   f"{g['xuống']['thang']}, {_r(g['xuống']['rr'])} | {_r(g['tất cả']['rr_doi'])} |")
-    md += ['', '| Nhóm | Số kèo | Đã chấm | Thắng–Thua | RR 1R | RR do đổi tier |', '|---|---:|---:|---|---:|---:|']
+    md += ['', '| Nhóm | Số kèo | Đã chấm | Thắng–Thua | RR theo tier | RR do đổi tier |', '|---|---:|---:|---|---:|---:|']
     for k in ('lên', 'xuống', 'A↔B', 'tất cả'):
         g = t[k]
         md.append(f"| {k} | {g['n']} | {g['xong']} | {g['thang']}–{g['thua']} | {_r(g['rr'])} | {_r(g['rr_doi'])} |")

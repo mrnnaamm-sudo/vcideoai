@@ -14,6 +14,7 @@ from khuon.dinh_danh import HET_KEO
 import re
 
 from khuon.ke_hoach import _doi_so, addr, coord
+from rules.rr_tier import loi_rr_tier, them_rr_tier
 
 NGAY = 'IF(ISNUMBER($B$1);$B$1;IFERROR(DATEVALUE($B$1);0))'
 MAU_NGAY_CU = re.compile(r'IF\(ISNUMBER\(\$B\$1\);\$B\$1;IFERROR\(DATEVALUE\(\$B\$1\);0\)\)=(\d{5})$')
@@ -108,7 +109,7 @@ def ke_hoach_j1(source):
         cur = out.get(cell, str(source.get(cell, '')))
         moi = re.sub(r'(\$[A-Z]+\$150:\$[A-Z]+\$)399\b', r'\g<1>' + str(HET_KEO), cur)
         if cell == 'A5' and moi:
-            moi = them_khoi_35(moi, HET_KEO)   # mục 35: khối 7 dưới bảng RR (khung J1 riêng)
+            moi = them_rr_tier(them_khoi_35(moi, HET_KEO))   # mục 35 khối 7 + mục 17 RR theo tier (khung J1 riêng)
         if moi != cur:
             out[cell] = moi
     return out
@@ -177,7 +178,7 @@ def them_khoi_35(formula, het=399):
 def a5_chuan(a5_mau):
     """Khung A5 (mục 17 + khối 7 mục 35) dùng ngày trong B1: lấy từ nhánh đã kiểm của mẫu, bỏ mọi ngày cứng."""
     out = re.sub(r'LET\(ngay;\d{5};', 'LET(ngay;$B$1;', a5_mau, count=1)
-    out = them_khoi_35(out)
+    out = them_rr_tier(them_khoi_35(out))   # mục 17 (Nam 18/12): RR theo tier
     out = re.sub(r'(\$[A-Z]+\$150:\$[A-Z]+\$)399\b', r'\g<1>' + str(HET_KEO), out)   # nới vùng kèo 04/12
     if re.search(r'(?<![\d$])4636\d(?!\d)', out):
         raise ValueError('Mẫu A5 còn ngày cứng')
@@ -251,6 +252,7 @@ def loi_khung(ma, formulas, ngay_serials):
                 errs.append(f'C3.2/C4.2 {ma} L5 chưa đọc đủ dải {dai}')
         if TIEU_DE_35 not in str(formulas.get('A5', '')):
             errs.append(f'C35.1 {ma} A5 thiếu khối "{TIEU_DE_35}" dưới bảng RR')
+        errs += [f'{e} ({ma})' for e in loi_rr_tier(formulas.get('A5', ''))]
         return errs
     o_can = ('A2', 'A3', 'I1', 'I4', 'J4', 'A5', 'I5') + (('J2', 'L3', 'J5') if ma == 'CL' else ('I2', 'J2', 'I3', 'K5', 'L5'))
     for cell in o_can:
@@ -263,6 +265,8 @@ def loi_khung(ma, formulas, ngay_serials):
             errs.append(f'C17.8 {ma} {cell} khung chuẩn còn gắn ngày cứng')
         if cell == 'A5' and TIEU_DE_35 not in val:
             errs.append(f'C35.1 {ma} A5 thiếu khối "{TIEU_DE_35}" dưới bảng RR')
+        if cell == 'A5':
+            errs += [f'{e} ({ma})' for e in loi_rr_tier(val)]
     for s in ngay_serials:
         if s < moc:
             errs.append(f'C17.8 {ma} ngày {s} nhỏ hơn mốc khung chuẩn {moc}')
