@@ -5,7 +5,10 @@ RR một kèo = vốn × kết quả 1R (thắng odds−1; thắng nửa (odds�
 ROI nhóm = tổng RR / tổng vốn đã chốt.
 Áp cho kèo có ngày đá (giờ VN) từ 18/12/2026; kèo trước ngày đó giữ 1R/kèo (không chấm lại lịch sử).
 Dùng chung cho RR ngày (khuon/ket_qua.py, khung A5 khuon/hien_thi.them_rr_tier), RR tuần và mục 35 (rules/doi_tier.py).
-R GỢI Ý mục 37 (tiền thật Nam tham khảo) là việc khác, không dùng bảng này.
+R GỢI Ý mục 37 (Nam 19/12, "/#"): kèo có dòng 'R GỢI Ý 37' ở lượt chốt T−20 thì vốn của kèo = đúng số R gợi ý đó
+(kể cả 0R); kèo không có R gợi ý tính theo bảng tier trên. Áp cho RR theo bản chốt (RR ngày dòng ', 20p trước trận',
+RR tuần, khuon/ket_qua.py), kèo đá từ 19/12. Dòng phân tích trước trận và mục 35 giữ vốn theo tier.
+Trên Sheet: lượt chốt ghi 'R gợi ý <x>R' trong kết luận AY (CL AV); khung A5 đọc số đó làm vốn (them_r37, cổng C17.10).
 """
 import datetime as dt
 import re
@@ -14,6 +17,8 @@ VON_TIER = {'A': 1.5, 'B': 1.0, 'C+': 0.5, 'C': 0.25}
 VON_MAC_DINH = 0.25
 NGAY_AP = dt.date(2026, 12, 18)
 NGAY_AP_SERIAL = (NGAY_AP - dt.date(1899, 12, 30)).days   # 46374: số ngày Google Sheets
+NGAY_R37 = dt.date(2026, 12, 19)   # vốn = R gợi ý mục 37 cho kèo đá từ ngày này (Nam 19/12)
+NHAN_R37 = 'R gợi ý '              # cụm trong kết luận AY: 'R gợi ý 1,2R'
 XONG = ('Thắng', 'Thua', 'Hoàn')
 
 
@@ -27,12 +32,23 @@ def _ngay(x):
     return dt.date.fromisoformat(str(x)[:10])
 
 
-def von(tier, ngay=None):
-    """Vốn (R) của một kèo theo tier; ngày đá trước NGAY_AP → 1R. ngay=None coi như đã áp."""
+def von(tier, ngay=None, r37=None):
+    """Vốn (R) của một kèo: R gợi ý mục 37 của lượt chốt (từ 19/12) nếu có; không thì theo tier;
+    ngày đá trước NGAY_AP → 1R. ngay=None coi như đã áp."""
     d = _ngay(ngay)
     if d is not None and d < NGAY_AP:
         return 1.0
+    if r37 is not None and (d is None or d >= NGAY_R37):
+        return float(r37)
     return VON_TIER.get(str(tier or '').strip(), VON_MAC_DINH)
+
+
+def r_goi_y(b):
+    """Số R gợi ý mục 37 của dòng hồ sơ ĐÃ CHỐT (None nếu không có hoặc không phải bản chốt)."""
+    if not b.get('chot'):
+        return None
+    r = (b.get('r37') or {}).get('r')
+    return None if r is None else float(r)
 
 
 def rr_1r(res, odds):
@@ -95,6 +111,45 @@ def them_rr_tier(formula):
     out = formula.replace(PL_CU, vn + 'plgoc;' + PL_CU[3:] + 'pl;plgoc*vn;')
     out = out.replace(FF_CU, FF_MOI).replace(TIEU_DE_NHOM_CU, TIEU_DE_NHOM).replace(CT_35_CU, CT_35_MOI)
     return out
+
+
+def _vn(x):
+    return f'{float(x):g}'.replace('.', ',')
+
+
+def o_r37(r):
+    """Cụm ghi vào kết luận AY ở lượt chốt: 'R gợi ý 1,2R'."""
+    return f'{NHAN_R37}{_vn(r)}R'
+
+
+DAU_HIEU_R37 = 'IFERROR(REGEXEXTRACT('
+RX_VN = re.compile(r'(?<![A-Za-z])vn;IF\(IFERROR\(1\*(\$[A-Z]+\$150:\$[A-Z]+\$\d+);0\)>=' + str(NGAY_AP_SERIAL)
+                   + r';(IF\(\$[A-Z]+\$150:\$[A-Z]+\$\d+="A";1,5;IF\([^;]*="B";1;IF\([^;]*="C\+";0,5;0,25\)\)\));1\);')
+
+
+def them_r37(formula, ay):
+    """Bảng RR theo bản chốt: vốn = số 'R gợi ý xR' trong kết luận AY (mục 37, Nam 19/12), không có thì theo tier.
+    ay = dải cột kết luận ('$AY$150:$AY$2199'). Chạy lại không đổi; khung chưa có vn theo tier → giữ nguyên."""
+    f = str(formula)
+    m = RX_VN.search(f)
+    if not m or DAU_HIEU_R37 + ay in m[0]:
+        return f
+    if len(RX_VN.findall(f)) != 1:
+        raise ValueError('C17.10 A5: không thấy đúng 1 định nghĩa vốn vn của bảng RR')
+    r = (f'IFERROR(REGEXEXTRACT({ay};"{NHAN_R37}([0-9]+)")+IFERROR(REGEXEXTRACT({ay};"{NHAN_R37}[0-9]+,([0-9])")/10;0);'
+         f'{m[2]})')
+    moi = f'vn;IF(IFERROR(1*{m[1]};0)>={NGAY_AP_SERIAL};{r};1);'
+    return f[:m.start()] + moi + f[m.end():]
+
+
+def loi_r37(formula):
+    """Cổng C17.10: bảng RR theo bản chốt phải lấy vốn = R gợi ý mục 37 khi kết luận có 'R gợi ý'."""
+    f = str(formula)
+    if 'BẢNG RR THEO NHÓM' not in f or 'ff;LAMBDA(' not in f:
+        return []
+    if f'"{NHAN_R37}([0-9]+)")' not in f:
+        return ['C17.10 A5 bảng RR (20p trước trận) chưa lấy vốn = R gợi ý mục 37 (Nam 19/12)']
+    return []
 
 
 def loi_rr_tier(formula):

@@ -167,7 +167,7 @@ def ket_qua_keo(b,r,ngay=None):
     odds=b['odds']
     o['res']=res
     o['rr_1r']=RT.rr_1r(res,odds)
-    o['von']=RT.von(o.get('t'),ngay)
+    o['von']=RT.von(o.get('t'),ngay,RT.r_goi_y(b))   # Nam 19/12: kèo có R gợi ý mục 37 lúc chốt → vốn = R gợi ý
     o['rr']=o['rr_1r']*o['von']
     o['pe']=(b['ev']+1)/odds if b.get('ev') is not None else None
     return o
@@ -177,15 +177,16 @@ def grp(rows):
     rows=[o for o in rows if o['rr'] is not None]
     if not rows:
         return None
-    n=len(rows); rr=sum(o['rr'] for o in rows); von=sum(o.get('von') or 1 for o in rows)
-    out=dict(n=n,rr=rr,von=von,roi=100*rr/von,
+    vo=lambda o:1 if o.get('von') is None else o['von']   # R gợi ý 0R → vốn 0 (không phải 1)
+    n=len(rows); rr=sum(o['rr'] for o in rows); von=sum(vo(o) for o in rows)
+    out=dict(n=n,rr=rr,von=von,roi=100*rr/von if von else 0.0,
              thang=sum(o['res'].startswith('Thắng') for o in rows),
              thua=sum(o['res'].startswith('Thua') for o in rows),hoan=sum(o['res']=='Hoàn' for o in rows))
     if any(o.get('pe') is None or o.get('ev') is None for o in rows):
         return dict(out,ky_vong=None,chenh=None,sd=None,z=None,danh_gia='Thiếu EV hoặc p lúc chốt')
     # mục 26 theo vốn tier: kỳ vọng = Σ vốn × EV; phương sai = Σ vốn² × phương sai 1R
-    ev=sum((o.get('von') or 1)*o['ev'] for o in rows)
-    variance=sum((o.get('von') or 1)**2*(o['pe']*(o['odds']-1)**2+(1-o['pe'])-o['ev']**2) for o in rows)
+    ev=sum(vo(o)*o['ev'] for o in rows)
+    variance=sum(vo(o)**2*(o['pe']*(o['odds']-1)**2+(1-o['pe'])-o['ev']**2) for o in rows)
     sd=math.sqrt(max(0,variance)); z=(rr-ev)/sd if sd else None
     review=('Chưa xác định z (sd=0)' if z is None else 'Phải truy nguyên (|z| ≥ 1,5)' if abs(z)>=1.5 else 'Dao động bình thường')
     return dict(out,ky_vong=ev,chenh=rr-ev,sd=sd,z=z,danh_gia=review)

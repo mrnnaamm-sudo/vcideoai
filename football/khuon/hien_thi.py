@@ -14,7 +14,7 @@ from khuon.dinh_danh import HET_KEO
 import re
 
 from khuon.ke_hoach import _doi_so, addr, coord
-from rules.rr_tier import loi_rr_tier, them_rr_tier
+from rules.rr_tier import loi_r37, loi_rr_tier, them_rr_tier
 from rules.doi_chot import loi_doi_chot, them_doi_chot
 
 NGAY = 'IF(ISNUMBER($B$1);$B$1;IFERROR(DATEVALUE($B$1);0))'
@@ -258,6 +258,7 @@ def loi_khung(ma, formulas, ngay_serials):
             errs.append(f'C35.1 {ma} A5 thiếu khối "{TIEU_DE_35}" dưới bảng RR')
         errs += [f'{e} ({ma})' for e in loi_rr_tier(formulas.get('A5', ''))]
         errs += [f'{e} ({ma})' for e in loi_doi_chot(formulas.get('A5', ''))]
+        errs += [f'{e} ({ma})' for e in loi_r37(formulas.get('A5', ''))]
         return errs
     o_can = ('A2', 'A3', 'I1', 'I4', 'J4', 'A5', 'I5') + (('J2', 'L3', 'J5') if ma == 'CL' else ('I2', 'J2', 'I3', 'K5', 'L5'))
     for cell in o_can:
@@ -273,6 +274,7 @@ def loi_khung(ma, formulas, ngay_serials):
         if cell == 'A5':
             errs += [f'{e} ({ma})' for e in loi_rr_tier(val)]
             errs += [f'{e} ({ma})' for e in loi_doi_chot(val)]
+            errs += [f'{e} ({ma})' for e in loi_r37(val)]
     for s in ngay_serials:
         if s < moc:
             errs.append(f'C17.8 {ma} ngày {s} nhỏ hơn mốc khung chuẩn {moc}')

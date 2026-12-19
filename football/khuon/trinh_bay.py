@@ -154,6 +154,7 @@ def doi_chieu_xi(r, ngan=False):
 
 
 def payload(MATCH,ser,src_txt):
+    from rules import rr_tier as RT
     PAY={}
     for mid,bs in MATCH.items():
         hasB=any(o['t'] in('A','B') and o['mk']!='card' and not o.get('abn') for o in bs)
@@ -177,6 +178,8 @@ def payload(MATCH,ser,src_txt):
                 core=base+(' • tier B dự phòng (trận đã đủ 2 ưu tiên)' if b.get('dp') else '')
             elif t=='C+': pre.append('C+ • ½R'); core=base+f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)"
             else: core=base+' • '+reason_c(b)+' • C • không vào'
+            if b.get('r37'):   # mục 37(b) + Nam 19/12: R gợi ý lượt chốt = vốn tính RR (khung A5 đọc cụm này)
+                pre.append(RT.o_r37(b['r37']['r']))
             if b.get('lineup_review'):
                 notes.append('Mục 27(f): '+b['lineup_review'])
             if b['mk']=='hc': notes.insert(0,f"Mục 25: Elo gốc {round(b['elo'][0])}–{round(b['elo'][1])}")
