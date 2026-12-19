@@ -837,7 +837,11 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
             NG.FM:lambda:tuple(x['players'] for x in fm_xi)
                      if all(x and x['kind']=='standard' for x in fm_xi) else None,
             NG.ESPN:lambda:ES.xi(espn_match()[0],hn,an),
-            NG.JLEAGUE:lambda:jl_xi()[0] if jl_xi() else None},pending=pending,league=ma)
+            NG.JLEAGUE:lambda:jl_xi()[0] if jl_xi() else None,
+            # mục 33(d) (19/12 Kyoto – Okayama): XI chính thức 11+11 trong gói Anti t20 khi FotMob chỉ có XI trận trước
+            NG.ANTI:lambda:tuple(t['official']['players'] for t in tins)
+                     if all(len((t.get('official') or {}).get('players') or [])==11 for t in tins) else None},
+            pending=pending,league=ma)
         fields=muc_mau(H,A,HH,AH)
         fields['xi']=xi_trace
         if xi_trace['nguon']==NG.ESPN:
@@ -846,6 +850,8 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
             xi_trace['url']=md['_fotmob']['url']
         elif xi_trace['nguon']==NG.JLEAGUE:
             xi_trace.update(url=jl_xi()[1],thoi_diem_nguon=jl_xi()[2].isoformat() if jl_xi()[2] else None)
+        elif xi_trace['nguon']==NG.ANTI:
+            xi_trace['url']=tins[0]['official'].get('source') or NG.ANTI
         _,fields['squad']=NG.resolve('squad',{
             NG.FM:lambda:complete(fm_ll),
             NG.SNAP:lambda:complete(personnel()),
