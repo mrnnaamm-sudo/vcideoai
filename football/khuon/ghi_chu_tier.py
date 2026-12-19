@@ -39,14 +39,27 @@ def _ly_do_ev(ay):
 
 
 DAU_GHI_CHU = ('Thay đổi tier', 'Ghi chú thay đổi tier', 'Theo dõi ĐANG THỬ')
-GIOI_HAN_GHI_CHU = 8000
+GIOI_HAN_GHI_CHU = 20000   # 19/12: nâng từ 8.000 (J1 chạm trần); phần vượt được lưu nguyên văn ở LUU_GHI_CHU, không mất lịch sử
+from pathlib import Path as _Path
+LUU_GHI_CHU = _Path(__file__).resolve().parents[1] / 'results' / 'ghi_chu_9g_luu'
+
+
+def luu_phan_cu(ma, text, thu_muc=None):
+    """Mục 9(g) giữ lịch sử: phần ghi chú bị đẩy khỏi ô C1 được nối vào results/ghi_chu_9g_luu/<giải>.txt (không trùng)."""
+    d = _Path(thu_muc) if thu_muc else LUU_GHI_CHU
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f'{ma}.txt'
+    cu = p.read_text(encoding='utf-8') if p.exists() else ''
+    if text.strip() and text.strip() not in cu:
+        p.write_text(text.strip() + ('\n\n' + cu if cu else '\n'), encoding='utf-8')
+    return p
 
 
 def la_ghi_chu_9g(text):
     return str(text or '').lstrip().startswith(DAU_GHI_CHU)
 
 
-def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=None, them=()):
+def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=None, them=(), thu_muc_luu=None):
     """cells_*: {ô: giá trị} của tab; dong: các dòng kèo của lượt; notes_cu: {ô cột A: ghi chú} đọc từ Sheet
     (None = bản đọc cũ không có ghi chú → chỉ ghi phần mới). Ghi chú 9(g) GHIM THEO KHỐI: luôn đặt ở ô tiêu đề
     '2 KÈO / HƯỚNG ƯU TIÊN' hiện tại của ngày; lịch sử cũ (mọi ghi chú 9(g) ở cột A) được NỐI sau phần mới, ô cũ
@@ -86,7 +99,10 @@ def ke_hoach(cells_truoc, cells_sau, ngay_serial, ma, dong, ngay_txt, notes_cu=N
         if not any(cu[c].strip() in x for x in phan):
             phan.append(cu[c].strip())
     gia_tri = '\n\n'.join(phan)
-    if len(gia_tri) > GIOI_HAN_GHI_CHU:
-        gia_tri = gia_tri[:GIOI_HAN_GHI_CHU - 1] + '…'
+    if len(gia_tri) > GIOI_HAN_GHI_CHU:   # phần cũ nhất (cuối ô) lưu nguyên văn vào hồ sơ trước khi cắt
+        duoi = '\n\n… lịch sử cũ hơn lưu ở hồ sơ ghi_chu_9g_luu'
+        giu = GIOI_HAN_GHI_CHU - len(duoi)
+        luu_phan_cu(ma, gia_tri[giu:], thu_muc_luu)
+        gia_tri = gia_tri[:giu] + duoi
     out = [] if gia_tri == str(cu.get(o, '')).strip() else [dict(tab=cf['tab'], cell=o, field='note', value=gia_tri)]
     return out + [dict(tab=cf['tab'], cell=c, field='note', value='') for c in sorted(cu) if c != o]
