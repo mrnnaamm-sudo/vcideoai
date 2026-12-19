@@ -79,6 +79,7 @@ SOURCE_SINCE = {(SPORTSMOLE,'J1'): '2026-12-05T04:16:00+00:00'}
 MOC_GIA_NGUOI_DUNG = '2026-12-08T00:00:00+00:00'
 # Nam 11/12 (mục 6, 33): Anti tìm giá nhiều nguồn cho cả 6 kèo; Nam chỉ gửi giá khi Anti không tìm được.
 MOC_GIA_ANTI = '2026-12-11T00:00:00+00:00'
+MOC_XI_ANTI = '2026-12-19T03:40:00+00:00'   # 19/12: XI chính thức gói Anti vào chuỗi 'xi' (hồ sơ trước mốc giữ chuỗi cũ)
 
 
 def _tu(luc, moc):
@@ -99,6 +100,8 @@ def chain(field,market=None,*,league=None,luc=None):
             cu=False
         return SOURCES['price'] if cu else (USER,*SOURCES['price'],*anti)
     sources=SOURCES[field]
+    if field=='xi' and not _tu(luc,MOC_XI_ANTI):
+        sources=tuple(x for x in sources if x!=ANTI)
     if not league:
         return sources
     def co(name):
