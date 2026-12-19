@@ -180,6 +180,7 @@ def dung_lai(ngay, thu_muc=ROOT / 'results', engine=None, giai=None):
         if la_doi_ab(truoc.get('t'), chot.get('t')):
             out.append(dict(ngay=ngay.isoformat(), tab=k[0], row=chot.get('row'), lab=chot.get('lab'), mk=k[2], time=chot.get('time'),
                             truoc=truoc, chot=anh(chot), odds=chot.get('odds'), o=nhan_o(truoc, anh(chot)),
+                            r37=RT.r_goi_y(chot),   # Nam 19/12: vốn = R gợi ý mục 37 của lượt chốt (nếu có)
                             ly_do=ly_do(chot),
                             ly_do_36=chot.get('ly_do_doi_tier'),   # mục 36 (ĐANG THỬ): lý do chi tiết lưu ở hồ sơ lượt chốt
                             t_dx1=tier_dx1(truoc.get('t'), chot.get('t'), chot.get('notes'), chot.get('ev'))))
@@ -228,8 +229,8 @@ def gan_ket_qua(ds, ket_qua=None, sheet=None, ngay=None):
         d['res'] = res if res not in (None, '', 'Không có giá') else 'Chưa đá'
         d['rr_1r'] = rr_1r(d['res'], odds)
         ngay_d = d.get('ngay') or ngay
-        # mục 17 (từ 18/12): RR theo vốn tier chốt; trước 18/12 1R
-        d['rr'] = None if d['rr_1r'] is None else d['rr_1r'] * RT.von(d['chot']['t'], ngay_d)
+        # mục 17 (từ 18/12): RR theo vốn tier chốt; từ 19/12 kèo có R gợi ý mục 37 → vốn = R gợi ý; trước 18/12 1R
+        d['rr'] = None if d['rr_1r'] is None else d['rr_1r'] * RT.von(d['chot']['t'], ngay_d, d.get('r37'))
         d['danh_gia'] = danh_gia(d['truoc']['t'], d['chot']['t'], d['res'])
         d['chieu'] = chieu(d['truoc']['t'], d['chot']['t'])
         # RR do đổi tier = (vốn theo tier chốt − vốn theo tier phân tích trước) × RR 1R (cùng cửa chốt)

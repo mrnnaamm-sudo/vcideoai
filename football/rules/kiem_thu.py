@@ -2708,12 +2708,59 @@ def _ca38_mau_tier():
             and sheets[0]['conditionalFormats'][0]['booleanRule']['condition']['values'][0]['userEnteredValue'].startswith('=AND($D5'))
 
 
+def _ca38_bo_suat_ha_tier():
+    """Nam 19/12 ("/#"): suất TOP/Ưu tiên mất ở lượt chốt chỉ giữ kèo lúc đầu khi kèo đó còn A/B; B → C bị xóa."""
+    from khuon import hien_thi as H
+    from khuon.giai import COT
+    from rules import doi_chot as DC
+    a5 = H.a5_chuan(H.MAU_A5)
+    ok = a5.count(DC.KG) == 2 and a5.count('VSTACK(kN;kG);VSTACK(kN;kG)<>"#"') == 2 and 'VSTACK(kN;kT)' not in a5
+    ok &= a5.count('SUM(--(kG<>"#"))=0;') == 2 and 'REGEXMATCH(TO_TEXT(ti);"^(A|B)$")' in a5
+    cu = a5.replace(DC.KG, '')
+    for a, b in DC._KG_CU[1:]:
+        cu = cu.replace(b, a)
+    ok &= any('C38.5' in e for e in DC.loi_doi_chot(cu)) and DC.them_doi_chot(cu, COT, 2199) == a5 and DC.loi_doi_chot(a5) == []
+    return bool(ok)
+
+
+def _ca17_r37_von():
+    """Nam 19/12 ("/#"): kèo có R gợi ý mục 37 ở lượt chốt → vốn RR = đúng số R gợi ý (kể cả 0R); không có → theo tier;
+    dòng phân tích trước trận giữ vốn tier; khung A5 đọc 'R gợi ý xR' trong AY."""
+    import datetime as dt
+    from khuon import hien_thi as H
+    from khuon.ket_qua import ket_qua_keo, grp
+    from rules import doi_chot as DC, rr_tier as RT
+    kq = {'ft': (1, 0), 'ht': None, 'stats': {}, 'source': {}}
+    base = dict(mk='hc', line=-0.5, side=0, odds=2.0, chot=True, ev=0.10, t='B', r37=dict(r=1.2, ly=[]))
+    a = ket_qua_keo(base, kq, dt.date(2026, 12, 19))                               # 1,2 × 1 = +1,2R
+    z = ket_qua_keo(dict(base, r37=dict(r=0.0, ly=[])), kq, dt.date(2026, 12, 19))  # R gợi ý 0R → vốn 0
+    c = ket_qua_keo(dict(base, t='C', r37=None), kq, dt.date(2026, 12, 19))        # không có R gợi ý → C 0,25R
+    cu = ket_qua_keo(base, kq, dt.date(2026, 12, 18))                              # trước 19/12: theo tier B 1R
+    tr = ket_qua_keo(DC.keo_truoc_chot(dict(base, truoc_chot=dict(t='A', side=0, line=-0.5, odds=2.0))), kq, dt.date(2026, 12, 19))
+    ok = abs(a['rr'] - 1.2) < 1e-9 and z['rr'] == 0 and z['von'] == 0 and c['rr'] == 0.25 and cu['rr'] == 1.0
+    ok &= RT.r_goi_y(dict(base, chot=False)) is None and tr['von'] == 1.5 and abs(grp([a, z])['von'] - 1.2) < 1e-9
+    ok &= RT.o_r37(1.2) == 'R gợi ý 1,2R' and RT.o_r37(1.0) == 'R gợi ý 1R' and RT.von('B', '2026-12-19', 0.8) == 0.8
+    a5 = H.a5_chuan(H.MAU_A5)
+    ok &= RT.loi_r37(a5) == [] and 'REGEXEXTRACT($AY$150:$AY$2199;"R gợi ý ([0-9]+)")' in a5
+    ok &= 'REGEXEXTRACT($AV$150:$AV$2199;"R gợi ý ([0-9]+)")' in H.doi_cot(a5, -3)   # CL lệch 3 cột
+    i = a5.index('vn;IF(IFERROR(1*')
+    j = a5.index(';1);', i) + 4
+    tier_cu = 'vn;IF(IFERROR(1*$AQ$150:$AQ$2199;0)>=46374;IF($AW$150:$AW$2199="A";1,5;IF($AW$150:$AW$2199="B";1;IF($AW$150:$AW$2199="C+";0,5;0,25)));1);'
+    cu5 = a5[:i] + tier_cu + a5[j:]
+    ok &= bool(RT.loi_r37(cu5)) and RT.them_r37(cu5, '$AY$150:$AY$2199') == a5 and RT.them_r37(a5, '$AY$150:$AY$2199') == a5
+    ok &= a5.count('(') == a5.count(')') and 'vnT;IF(IFERROR(1*$AQ$150:$AQ$2199;0)>=46374;IF(tiT="A";1,5;' in a5   # dòng trước chốt theo tier
+    return bool(ok)
+
+
 CASES += [
     ('38', 'Mục 38 – khung A5: Tier "cũ → mới", khối TOP/Ưu tiên đọc ảnh trước chốt, RR 2 dòng/nhóm (8 nhóm), CL lệch cột, chạy lại không đổi', _ca38_khung),
     ('38', 'C38.3 – khung A5 chưa tách dòng ", 20p trước trận" bị cổng chặn', _ca38_khung_cu_bi_chan),
     ('38', 'Mục 38(a) – lượt chốt ghi ô BN ảnh trước chốt khi đổi tier/cửa/odds/TOP/Ưu tiên; không đổi để trống; chốt lại giữ ảnh đầu; ô chưa đọc báo thiếu', _ca38_anh_truoc_chot),
     ('38', 'Mục 38(a)(e) – lượt chấm chấm kèo lúc phân tích (cửa/odds/tier trước chốt), RR ngày 2 dòng/nhóm theo vốn tier từng bản', _ca38_rr_hai_dong),
     ('38', 'C38.4 – màu tier tô theo tier sau mũi tên', _ca38_mau_tier),
+    ('38', 'C38.5 (Nam 19/12) – khối TOP/Ưu tiên xóa suất của kèo hạ khỏi A/B lúc chốt (B → C), giữ kèo còn A/B; khung cũ tự sửa, cổng chặn', _ca38_bo_suat_ha_tier),
+    ('17', 'C17.10 (Nam 19/12) – kèo có R gợi ý mục 37 lúc chốt: vốn RR = số R gợi ý (0R → 0); không có → theo tier; trước chốt giữ tier; khung A5 đọc AY', _ca17_r37_von),
+    ('37', 'Mục 37(b) (Nam 19/12) – R gợi ý là vốn tính RR ngày/tuần của kèo; ghi trong kết luận AY lúc chốt', _ca17_r37_von),
 ]
 
 if __name__=='__main__':
