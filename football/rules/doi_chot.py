@@ -330,36 +330,40 @@ def dk_mau_tier_top(t):
             f'COUNTIF($A$5:$A5;"{TIEU_DE_UT[:14]}*")=0)')
 
 
+def _dk(rule):
+    return (((rule.get('booleanRule') or {}).get('condition') or {}).get('values') or [{}])[0].get('userEnteredValue', '')
+
+
 def ke_hoach_mau_tier_top(sheets, sheet_ids):
-    """requests addConditionalFormatRule: màu tier cho cột Tier (F) của khối ★ TOP, cùng màu quy tắc tier cột D."""
+    """requests: màu tier cho cột Tier (F) của khối ★ TOP, cùng màu quy tắc tier cột D, đặt ĐẦU danh sách (index 0)
+    để thắng luật tô nền sọc dòng chẵn (bài học 03 ghi 19/12). Luật đã có mà đứng sau luật sọc → xóa rồi thêm lại ở đầu."""
     req = []
     for sh in sheets:
         sid = sh['properties']['sheetId']
         if sid not in sheet_ids:
             continue
         rules = sh.get('conditionalFormats', [])
-        co = {((r.get('booleanRule') or {}).get('condition') or {}).get('values', [{}])[0].get('userEnteredValue', '') for r in rules}
-        n = len(rules)
-        for rule in rules:
-            cond = (rule.get('booleanRule') or {}).get('condition') or {}
-            v = (cond.get('values') or [{}])[0].get('userEnteredValue', '')
-            m = RX_MAU_D.fullmatch(v)
-            if not m or any(x.get('startColumnIndex') != 3 for x in rule.get('ranges', [])):
+        soc = next((i for i, r in enumerate(rules) if 'ISEVEN(MATCH(' in _dk(r)), len(rules))
+        xoa, them = [], []
+        for t_rule in rules:
+            m = RX_MAU_D.fullmatch(_dk(t_rule))
+            if not m or any(x.get('startColumnIndex') != 3 for x in t_rule.get('ranges', [])):
                 continue
             moi_dk = dk_mau_tier_top(m[1])
-            if moi_dk in co:
+            co = [i for i, r in enumerate(rules) if _dk(r) == moi_dk]
+            if co and all(i < soc for i in co):
                 continue
-            co.add(moi_dk)
-            moi = {'ranges': [{'sheetId': sid, 'startRowIndex': 4, 'endRowIndex': 800, 'startColumnIndex': 5, 'endColumnIndex': 6}],
-                   'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': moi_dk}]},
-                                   'format': rule['booleanRule'].get('format', {})}}
-            req.append({'addConditionalFormatRule': {'index': n, 'rule': moi}})
-            n += 1
+            xoa += co
+            them.append({'ranges': [{'sheetId': sid, 'startRowIndex': 4, 'endRowIndex': 800, 'startColumnIndex': 5, 'endColumnIndex': 6}],
+                         'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': moi_dk}]},
+                                         'format': t_rule['booleanRule'].get('format', {})}})
+        req += [{'deleteConditionalFormatRule': {'sheetId': sid, 'index': i}} for i in sorted(set(xoa), reverse=True)]
+        req += [{'addConditionalFormatRule': {'index': 0, 'rule': r}} for r in them]
     return req
 
 
 def loi_mau_tier_top(sheets, sheet_ids):
     """Cổng C38.6: cột Tier khối ★ TOP chưa tô màu theo tier mới."""
     return [f'C38.6 sheet {r["addConditionalFormatRule"]["rule"]["ranges"][0]["sheetId"]}: cột Tier khối ★ TOP chưa có màu '
-            + r['addConditionalFormatRule']['rule']['booleanRule']['condition']['values'][0]['userEnteredValue']
-            for r in ke_hoach_mau_tier_top(sheets, sheet_ids)]
+            '(hoặc đứng sau luật nền sọc) ' + r['addConditionalFormatRule']['rule']['booleanRule']['condition']['values'][0]['userEnteredValue']
+            for r in ke_hoach_mau_tier_top(sheets, sheet_ids) if 'addConditionalFormatRule' in r]

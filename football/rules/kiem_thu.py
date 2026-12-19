@@ -2725,15 +2725,20 @@ def _ca38_bo_suat_ha_tier():
     for cu in (cu18, sang19):
         ok &= any('C38.5' in e for e in DC.loi_doi_chot(cu)) and DC.them_doi_chot(cu, COT, 2199) == a5
     ok &= DC.loi_doi_chot(a5) == []
-    # màu tier cột F khối ★ TOP (Nam 19/12 09:19): thêm theo quy tắc cột D, chạy lại không thêm
+    # màu tier cột F khối ★ TOP (Nam 19/12 09:19): thêm ở đầu danh sách (trước luật nền sọc); luật đứng sau sọc → xóa, thêm lại
     rule = lambda v, c=3: {'ranges': [{'sheetId': 207, 'startColumnIndex': c}], 'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': v}]}, 'format': {'k': v[-12:]}}}
     d = [rule('=AND(REGEXMATCH(TO_TEXT($D5);"(^|→ )' + t + '$");$A5<>"Trận")') for t in ('A', 'B', 'C')]
-    sheets = [{'properties': {'sheetId': 207}, 'conditionalFormats': d + [rule(d[0]['booleanRule']['condition']['values'][0]['userEnteredValue'], 0)]}]
+    soc = rule('=AND($A5<>"";ISEVEN(MATCH($A5;UNIQUE($A$5:$A$400);0)))', 0)
+    sheets = [{'properties': {'sheetId': 207}, 'conditionalFormats': d + [soc]}]
     req = DC.ke_hoach_mau_tier_top(sheets, {207})
-    sau = [{'properties': {'sheetId': 207}, 'conditionalFormats': sheets[0]['conditionalFormats'] + [r['addConditionalFormatRule']['rule'] for r in req]}]
-    ok &= len(req) == 3 and req[1]['addConditionalFormatRule']['rule']['ranges'][0]['startColumnIndex'] == 5
-    ok &= 'TO_TEXT($F5);"(^|→ )B$"' in req[1]['addConditionalFormatRule']['rule']['booleanRule']['condition']['values'][0]['userEnteredValue']
-    ok &= len(DC.loi_mau_tier_top(sheets, {207})) == 3 and DC.loi_mau_tier_top(sau, {207}) == []
+    moi = [r['addConditionalFormatRule']['rule'] for r in req]
+    dung = [{'properties': {'sheetId': 207}, 'conditionalFormats': moi[::-1] + d + [soc]}]
+    sai = [{'properties': {'sheetId': 207}, 'conditionalFormats': d + [soc] + moi}]
+    rs = DC.ke_hoach_mau_tier_top(sai, {207})
+    ok &= len(req) == 3 and all(r['addConditionalFormatRule']['index'] == 0 for r in req) and moi[1]['ranges'][0]['startColumnIndex'] == 5
+    ok &= 'TO_TEXT($F5);"(^|→ )B$"' in moi[1]['booleanRule']['condition']['values'][0]['userEnteredValue']
+    ok &= DC.ke_hoach_mau_tier_top(dung, {207}) == [] and DC.loi_mau_tier_top(dung, {207}) == [] and len(DC.loi_mau_tier_top(sheets, {207})) == 3
+    ok &= [r['deleteConditionalFormatRule']['index'] for r in rs[:3]] == [6, 5, 4] and len(rs) == 6 and len(DC.loi_mau_tier_top(sai, {207})) == 3
     return bool(ok)
 
 
