@@ -2709,17 +2709,31 @@ def _ca38_mau_tier():
 
 
 def _ca38_bo_suat_ha_tier():
-    """Nam 19/12 ("/#"): suất TOP/Ưu tiên mất ở lượt chốt chỉ giữ kèo lúc đầu khi kèo đó còn A/B; B → C bị xóa."""
+    """Nam 19/12 09:18 ("/#"): kèo hạ khỏi A/B lúc chốt vẫn giữ dòng ở khối TOP/2 kèo ưu tiên (Tier 'B → C'), chỉ để
+    trống nhãn TOP/Ưu tiên; kèo còn A/B giữ nhãn. Khung cũ 18/12 và bản 19/12 sáng (xóa dòng) đều tự sửa, cổng chặn."""
     from khuon import hien_thi as H
     from khuon.giai import COT
     from rules import doi_chot as DC
     a5 = H.a5_chuan(H.MAU_A5)
-    ok = a5.count(DC.KG) == 2 and a5.count('VSTACK(kN;kG);VSTACK(kN;kG)<>"#"') == 2 and 'VSTACK(kN;kT)' not in a5
-    ok &= a5.count('SUM(--(kG<>"#"))=0;') == 2 and 'REGEXMATCH(TO_TEXT(ti);"^(A|B)$")' in a5
-    cu = a5.replace(DC.KG, '')
-    for a, b in DC._KG_CU[1:]:
-        cu = cu.replace(b, a)
-    ok &= any('C38.5' in e for e in DC.loi_doi_chot(cu)) and DC.them_doi_chot(cu, COT, 2199) == a5 and DC.loi_doi_chot(a5) == []
+    ok = a5.count(DC.KG) == 2 and a5.count(DC.NHAN_SUAT) == 2 and a5.count(DC.TOP_UT) == 1 and DC.NHAN_CU not in a5
+    ok &= a5.count('VSTACK(kN;kT);VSTACK(kN;kT)<>"#"') == 2 and 'VSTACK(kN;kG)' not in a5 and a5.count('(') == a5.count(')')
+    cu18 = a5.replace(DC.KG, '').replace(DC.NHAN_SUAT, DC.NHAN_CU).replace(DC.TOP_UT, DC.TOP_UT_CU)
+    sang19 = cu18
+    for k in DC._KT:
+        sang19 = sang19.replace(k, k + DC.KG)
+    sang19 = sang19.replace('SUM(--(kT<>"#"))=0;', 'SUM(--(kG<>"#"))=0;').replace('VSTACK(kN;kT);VSTACK(kN;kT)<>"#"', 'VSTACK(kN;kG);VSTACK(kN;kG)<>"#"')
+    for cu in (cu18, sang19):
+        ok &= any('C38.5' in e for e in DC.loi_doi_chot(cu)) and DC.them_doi_chot(cu, COT, 2199) == a5
+    ok &= DC.loi_doi_chot(a5) == []
+    # màu tier cột F khối ★ TOP (Nam 19/12 09:19): thêm theo quy tắc cột D, chạy lại không thêm
+    rule = lambda v, c=3: {'ranges': [{'sheetId': 207, 'startColumnIndex': c}], 'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': v}]}, 'format': {'k': v[-12:]}}}
+    d = [rule('=AND(REGEXMATCH(TO_TEXT($D5);"(^|→ )' + t + '$");$A5<>"Trận")') for t in ('A', 'B', 'C')]
+    sheets = [{'properties': {'sheetId': 207}, 'conditionalFormats': d + [rule(d[0]['booleanRule']['condition']['values'][0]['userEnteredValue'], 0)]}]
+    req = DC.ke_hoach_mau_tier_top(sheets, {207})
+    sau = [{'properties': {'sheetId': 207}, 'conditionalFormats': sheets[0]['conditionalFormats'] + [r['addConditionalFormatRule']['rule'] for r in req]}]
+    ok &= len(req) == 3 and req[1]['addConditionalFormatRule']['rule']['ranges'][0]['startColumnIndex'] == 5
+    ok &= 'TO_TEXT($F5);"(^|→ )B$"' in req[1]['addConditionalFormatRule']['rule']['booleanRule']['condition']['values'][0]['userEnteredValue']
+    ok &= len(DC.loi_mau_tier_top(sheets, {207})) == 3 and DC.loi_mau_tier_top(sau, {207}) == []
     return bool(ok)
 
 
@@ -2758,7 +2772,7 @@ CASES += [
     ('38', 'Mục 38(a) – lượt chốt ghi ô BN ảnh trước chốt khi đổi tier/cửa/odds/TOP/Ưu tiên; không đổi để trống; chốt lại giữ ảnh đầu; ô chưa đọc báo thiếu', _ca38_anh_truoc_chot),
     ('38', 'Mục 38(a)(e) – lượt chấm chấm kèo lúc phân tích (cửa/odds/tier trước chốt), RR ngày 2 dòng/nhóm theo vốn tier từng bản', _ca38_rr_hai_dong),
     ('38', 'C38.4 – màu tier tô theo tier sau mũi tên', _ca38_mau_tier),
-    ('38', 'C38.5 (Nam 19/12) – khối TOP/Ưu tiên xóa suất của kèo hạ khỏi A/B lúc chốt (B → C), giữ kèo còn A/B; khung cũ tự sửa, cổng chặn', _ca38_bo_suat_ha_tier),
+    ('38', 'C38.5 (Nam 19/12) – khối TOP/Ưu tiên giữ dòng kèo hạ khỏi A/B lúc chốt (Tier B → C) nhưng để trống nhãn TOP/Ưu tiên; khung cũ tự sửa, cổng chặn', _ca38_bo_suat_ha_tier),
     ('17', 'C17.10 (Nam 19/12) – kèo có R gợi ý mục 37 lúc chốt: vốn RR = số R gợi ý (0R → 0); không có → theo tier; trước chốt giữ tier; khung A5 đọc AY', _ca17_r37_von),
     ('37', 'Mục 37(b) (Nam 19/12) – R gợi ý là vốn tính RR ngày/tuần của kèo; ghi trong kết luận AY lúc chốt', _ca17_r37_von),
 ]

@@ -10,8 +10,8 @@ Khung A5 (bộ máy dựng, không gõ tay):
       (kèo mất TOP/Ưu tiên thì ô trống, kèo mới nhận thì hiện nhãn mới).
   (b) ★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2) và (c) 2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN: mỗi suất TOP/Ưu tiên
       chuyển sang kèo khác ở lượt chốt ghi ngay trong ô 'trước → sau': Trận A → B • cửa → cửa • odds → odds •
-      tier → tier; không có kèo nào nhận suất → giữ kèo lúc đầu chỉ khi kèo đó còn A/B lúc chốt (cột Tier 'A → B'),
-      kèo hạ khỏi A/B (B → C) thì XÓA khỏi hai khối (Nam 19/12, "/#"; thay bản 18/12 11:13).
+      tier → tier; không có kèo nào nhận suất → giữ dòng kèo lúc đầu, cột Tier 'B → C'; kèo hạ khỏi A/B thì ô TOP
+      (và ô TOP khung giờ, Ưu tiên ở khối 2 kèo ưu tiên) để TRỐNG (Nam 19/12 09:18, "/#").
   (d) KẾT QUẢ CÁC TRẬN • RR: theo bản chốt T−20 (như cũ).
   (e) BẢNG RR THEO NHÓM: mỗi nhóm 2 dòng – '<nhóm>' (theo phân tích trước trận) và '<nhóm>, 20p trước trận'
       (theo bản chốt). RR tuần chia cùng cách (khuon/rr_tuan… dùng rules/doi_chot.tach_truoc_chot).
@@ -47,27 +47,32 @@ def o_truoc_chot(truoc, sau):
     return anh_o(truoc.get('t'), truoc.get('cua'), truoc.get('odds'), truoc.get('top'), truoc.get('uu'))
 
 
-# Nam 19/12 ("/#"): suất TOP/Ưu tiên không có kèo nhận ở lượt chốt chỉ giữ kèo lúc đầu khi kèo đó còn tier A/B lúc chốt;
-# kèo bị hạ xuống C+/C (B → C) thì XÓA khỏi khối TOP và khối 2 kèo ưu tiên (để đó làm gì).
+# Nam 19/12 ("/#", sửa 09:18): suất TOP/Ưu tiên không có kèo nhận ở lượt chốt vẫn GIỮ dòng kèo lúc đầu (trận, cửa, odds,
+# Tier 'B → C', kết quả); kèo đó bị hạ khỏi A/B thì để TRỐNG ô TOP (khối TOP) và ô TOP khung giờ + Ưu tiên (khối 2 kèo ưu tiên).
+# Chỉ kèo A/B lúc chốt (kể cả C lên B trở lên) mới mang nhãn TOP 1/2, Ưu tiên. kG = khóa suất cũ của kèo còn A/B.
 KG = 'kG;IF(REGEXMATCH(TO_TEXT(ti);"^(A|B)$");kT;"#");'
-_KG_CU = (('kT;IF(dd*(tPT<>"");g&"|"&tPT;"#");', 'kT;IF(dd*(uPT<>"");g&"|"&tr&"|"&uPT;"#");'),
-          ('SUM(--(kT<>"#"))=0;', 'SUM(--(kG<>"#"))=0;'),
-          ('VSTACK(kN;kT);VSTACK(kN;kT)<>"#"', 'VSTACK(kN;kG);VSTACK(kN;kG)<>"#"'))
+NHAN_CU = 'MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$")))'
+NHAN_SUAT = 'MAP(ks;LAMBDA(k;IF(IFNA(XMATCH(k;kN);0)+IFNA(XMATCH(k;kG);0);REGEXEXTRACT(k;"[^|]*$");"")))'
+TOP_UT_CU = 'IF(i;INDEX(nt;i);INDEX(ntT;j))'
+TOP_UT = 'IF(i;INDEX(nt;i);IF(IFNA(XMATCH(k;kG);0);INDEX(ntT;j);""))'
+_KT = ('kT;IF(dd*(tPT<>"");g&"|"&tPT;"#");', 'kT;IF(dd*(uPT<>"");g&"|"&tr&"|"&uPT;"#");')
 
 
 def bo_suat_ha_tier(f):
-    """Khung mục 38 cũ (suất mất giữ kèo lúc đầu dù kèo đã về C) → chỉ giữ khi kèo còn A/B. Chạy lại không đổi."""
-    if DAU_HIEU not in f or KG in f:
+    """Khung mục 38 cũ (18/12: nhãn TOP/Ưu tiên giữ cho kèo đã về C; bản 19/12 sáng: xóa hẳn dòng) → giữ dòng, trống
+    nhãn khi kèo hạ khỏi A/B. Chạy lại không đổi."""
+    if DAU_HIEU not in f or (f.count(NHAN_SUAT) == 2 and TOP_UT in f):
         return f
-    for k in _KG_CU[0]:
-        if f.count(k) != 1:
-            raise ValueError('C38.5 A5: không thấy đúng 1 khóa suất trước chốt kT của khối TOP/Ưu tiên')
-        f = f.replace(k, k + KG)
-    for a, b in _KG_CU[1:]:
-        if f.count(a) != 2:
-            raise ValueError('C38.5 A5: không thấy đủ 2 khối TOP/Ưu tiên để bỏ suất của kèo hạ khỏi A/B')
-        f = f.replace(a, b)
-    return f
+    f = f.replace('SUM(--(kG<>"#"))=0;', 'SUM(--(kT<>"#"))=0;').replace(
+        'VSTACK(kN;kG);VSTACK(kN;kG)<>"#"', 'VSTACK(kN;kT);VSTACK(kN;kT)<>"#"')
+    if KG not in f:
+        for k in _KT:
+            if f.count(k) != 1:
+                raise ValueError('C38.5 A5: không thấy đúng 1 khóa suất trước chốt kT của khối TOP/Ưu tiên')
+            f = f.replace(k, k + KG)
+    if f.count(NHAN_CU) != 2 or f.count(TOP_UT_CU) != 1:
+        raise ValueError('C38.5 A5: không thấy đủ cột nhãn TOP/Ưu tiên của hai khối để để trống nhãn kèo hạ khỏi A/B')
+    return f.replace(NHAN_CU, NHAN_SUAT).replace(TOP_UT_CU, TOP_UT)
 
 
 RX_TOP = re.compile(r'(?i)★ TOP [12] KHUNG [0-9:]+')
@@ -155,7 +160,7 @@ def _chung(c, het):
 
 def _cot(keys, kN, kT, arrN, arrO, khi_bo=None):
     """Một cột hiển thị của suất TOP/Ưu tiên: không đổi → giá trị hiện tại; chuyển sang kèo khác hoặc đổi cửa/odds/tier
-    → 'trước → sau'; không có kèo nào nhận suất → giữ kèo lúc đầu nếu kèo đó còn A/B lúc chốt (khóa kG; kèo hạ C+/C bị xóa)
+    → 'trước → sau'; không có kèo nào nhận suất → giữ dòng kèo lúc đầu (nhãn TOP/Ưu tiên trống nếu kèo hạ khỏi A/B)
     (giá trị trước chốt; cột Tier ghi 'trước → tier chốt
     của chính kèo đó')."""
     bo = khi_bo or f'INDEX({arrO};j)'
@@ -168,9 +173,9 @@ def khoi_top(c, het):
     data = ('ARRAYFORMULA(LET(' + _chung(c, het) +
             f'tN;{top};tPT;IF(sn="";tN;MAP(f(3);LAMBDA(x;IFERROR(UPPER(REGEXEXTRACT(x;"(?i)TOP [12]"));""))));'
             'kN;IF(dd*(tN<>"");g&"|"&tN;"#");kT;IF(dd*(tPT<>"");g&"|"&tPT;"#");' + KG +
-            'IF(SUM(--(kN<>"#"))+SUM(--(kG<>"#"))=0;HSTACK("Chưa có kèo TOP cho ngày này";"";"";"";"";"";"";"");'
-            'LET(ks;SORT(UNIQUE(FILTER(VSTACK(kN;kG);VSTACK(kN;kG)<>"#")));'
-            'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*")));MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$")));'
+            'IF(SUM(--(kN<>"#"))+SUM(--(kT<>"#"))=0;HSTACK("Chưa có kèo TOP cho ngày này";"";"";"";"";"";"";"");'
+            'LET(ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
+            'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*")));' + NHAN_SUAT + ';'
             + _cot('ks', 'kN', 'kT', 'tr', 'tr') + ';'
             + _cot('ks', 'kN', 'kT', 'cs', 'cT') + ';'
             + _cot('ks', 'kN', 'kT', 'odn', 'oT') + ';'
@@ -186,16 +191,16 @@ def khoi_uu_tien(c, het):
     data = ('ARRAYFORMULA(LET(' + _chung(c, het) +
             f'uN;{uu};uPT;IF(sn="";uN;f(4));nt;{nhan_top};ntT;IF(sn="";nt;f(3));'
             'kN;IF(dd*(uN<>"");g&"|"&tr&"|"&uN;"#");kT;IF(dd*(uPT<>"");g&"|"&tr&"|"&uPT;"#");' + KG +
-            'IF(SUM(--(kN<>"#"))+SUM(--(kG<>"#"))=0;HSTACK("Không có kèo Ưu tiên";"";"";"";"";"";"";"");'
-            'LET(ks;SORT(UNIQUE(FILTER(VSTACK(kN;kG);VSTACK(kN;kG)<>"#")));'
+            'IF(SUM(--(kN<>"#"))+SUM(--(kT<>"#"))=0;HSTACK("Không có kèo Ưu tiên";"";"";"";"";"";"";"");'
+            'LET(ks;SORT(UNIQUE(FILTER(VSTACK(kN;kT);VSTACK(kN;kT)<>"#")));'
             'HSTACK(MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"^[^|]*\\|([^|]*)")));'
             + _cot('ks', 'kN', 'kT', 'cs', 'cT') + ';'
             + _cot('ks', 'kN', 'kT', 'odn', 'oT') + ';'
             + _cot('ks', 'kN', 'kT', 'ti', 'tT', 've(INDEX(tT;j);INDEX(ti;j))') + ';'
             'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(kqs;i);INDEX(kqT;j)))));'
-            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);IF(i;INDEX(nt;i);INDEX(ntT;j)))));'
+            'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);' + TOP_UT + ')));'
             'MAP(ks;LAMBDA(k;LET(i;IFNA(XMATCH(k;kN);0);j;IFNA(XMATCH(k;kT);0);INDEX(tts;IF(i;i;j)))));'
-            'MAP(ks;LAMBDA(k;REGEXEXTRACT(k;"[^|]*$"))))))))')
+            + NHAN_SUAT + ')))))')
     return data
 
 
@@ -274,8 +279,8 @@ def loi_doi_chot(formula):
         errs.append('C38.3 A5 bảng RR chưa tách dòng ", 20p trước trận"')
     if 'kT;IF(dd*(tPT<>"")' not in f or 'kT;IF(dd*(uPT<>"")' not in f:
         errs.append('C38.2 A5 khối TOP/Ưu tiên chưa ghi chuyển suất lúc chốt')
-    if KG not in f or f.count('VSTACK(kN;kG)<>"#"') != 2:
-        errs.append('C38.5 A5 khối TOP/Ưu tiên còn giữ suất của kèo đã hạ khỏi A/B lúc chốt (B → C phải xóa, Nam 19/12)')
+    if KG not in f or f.count(NHAN_SUAT) != 2 or TOP_UT not in f or 'VSTACK(kN;kG)' in f:
+        errs.append('C38.5 A5 khối TOP/Ưu tiên: kèo hạ khỏi A/B lúc chốt phải giữ dòng, để trống nhãn TOP/Ưu tiên (Nam 19/12)')
     if '"0,0##"' in f:
         errs.append('C38.2 A5 odds khối TOP/Ưu tiên bị định dạng TEXT sai (hiện 0.02) – phải giữ số odds gốc')
     return errs
@@ -313,3 +318,48 @@ def loi_mau_tier(sheets, sheet_ids):
     """Cổng C38.4: còn quy tắc màu tier so khớp tuyệt đối (ô 'C → B' sẽ không được tô màu)."""
     return [f'C38.4 sheet {r["updateConditionalFormatRule"]["sheetId"]}: quy tắc màu tier #{r["updateConditionalFormatRule"]["index"]} '
             'chưa tô theo tier sau mũi tên' for r in ke_hoach_mau_tier(sheets, sheet_ids)]
+
+
+# Nam 19/12 09:19: ô Tier ở khối ★ TOP (cột F) cũng tô màu theo tier mới ('B → C' tô màu C); khối 2 kèo ưu tiên dùng cột D
+# nên đã theo quy tắc màu tier cột D.
+RX_MAU_D = re.compile(r'=AND\(REGEXMATCH\(TO_TEXT\(\$D5\);"\(\^\|→ \)(A|B|C\\\+|C)\$"\);\$A5<>"Trận"\)')
+
+
+def dk_mau_tier_top(t):
+    return (f'=AND(REGEXMATCH(TO_TEXT($F5);"(^|→ ){t}$");COUNTIF($A$5:$A5;"{TIEU_DE_TOP[:28]}*")>0;'
+            f'COUNTIF($A$5:$A5;"{TIEU_DE_UT[:14]}*")=0)')
+
+
+def ke_hoach_mau_tier_top(sheets, sheet_ids):
+    """requests addConditionalFormatRule: màu tier cho cột Tier (F) của khối ★ TOP, cùng màu quy tắc tier cột D."""
+    req = []
+    for sh in sheets:
+        sid = sh['properties']['sheetId']
+        if sid not in sheet_ids:
+            continue
+        rules = sh.get('conditionalFormats', [])
+        co = {((r.get('booleanRule') or {}).get('condition') or {}).get('values', [{}])[0].get('userEnteredValue', '') for r in rules}
+        n = len(rules)
+        for rule in rules:
+            cond = (rule.get('booleanRule') or {}).get('condition') or {}
+            v = (cond.get('values') or [{}])[0].get('userEnteredValue', '')
+            m = RX_MAU_D.fullmatch(v)
+            if not m or any(x.get('startColumnIndex') != 3 for x in rule.get('ranges', [])):
+                continue
+            moi_dk = dk_mau_tier_top(m[1])
+            if moi_dk in co:
+                continue
+            co.add(moi_dk)
+            moi = {'ranges': [{'sheetId': sid, 'startRowIndex': 4, 'endRowIndex': 800, 'startColumnIndex': 5, 'endColumnIndex': 6}],
+                   'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': moi_dk}]},
+                                   'format': rule['booleanRule'].get('format', {})}}
+            req.append({'addConditionalFormatRule': {'index': n, 'rule': moi}})
+            n += 1
+    return req
+
+
+def loi_mau_tier_top(sheets, sheet_ids):
+    """Cổng C38.6: cột Tier khối ★ TOP chưa tô màu theo tier mới."""
+    return [f'C38.6 sheet {r["addConditionalFormatRule"]["rule"]["ranges"][0]["sheetId"]}: cột Tier khối ★ TOP chưa có màu '
+            + r['addConditionalFormatRule']['rule']['booleanRule']['condition']['values'][0]['userEnteredValue']
+            for r in ke_hoach_mau_tier_top(sheets, sheet_ids)]
