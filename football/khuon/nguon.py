@@ -30,7 +30,7 @@ SOURCES = {
     'form':(FM, ESPN), 'ref':(FM, JLEAGUE), 'ref_cards':(FM, PITCHLAB),
     'price':(PIN, ARC), 'squad':(FM, SNAP, JLEAGUE, TRANSFER), 'corners':(FM, ESPN),
     'corners_h1':(FM, ESPN), 'xg':(FM,), 'table':(FM, ESPN, SPORTSMOLE), 'rest':(FM, ESPN),
-    'pred':(FM, SNAP, JLEAGUE, SPORTSMOLE), 'xi':(FM, ESPN, JLEAGUE), 'cards':(FM, ESPN), 'h2h':(FM, ESPN),
+    'pred':(FM, SNAP, JLEAGUE, SPORTSMOLE), 'xi':(FM, ESPN, JLEAGUE, ANTI), 'cards':(FM, ESPN), 'h2h':(FM, ESPN),
     'score':(FM, ESPN), 'score_corners':(FM, ESPN), 'score_h1':(FM, ESPN),
     'score_cards':(FM, ESPN),
 }

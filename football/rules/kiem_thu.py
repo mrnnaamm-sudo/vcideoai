@@ -1135,7 +1135,7 @@ def _ca16_thu_tu():
     expect={
         'squad':(ng.FM,ng.SNAP,ng.JLEAGUE,ng.TRANSFER),
         'pred':(ng.FM,ng.SNAP,ng.JLEAGUE,ng.SPORTSMOLE),
-        'xi':(ng.FM,ng.ESPN,ng.JLEAGUE), 'ref':(ng.FM,ng.JLEAGUE),
+        'xi':(ng.FM,ng.ESPN,ng.JLEAGUE,ng.ANTI), 'ref':(ng.FM,ng.JLEAGUE),
         'ref_cards':(ng.FM,ng.PITCHLAB), 'table':(ng.FM,ng.ESPN,ng.SPORTSMOLE),
         'xg':(ng.FM,), 'price':(ng.USER,ng.PIN,ng.ARC,ng.ANTI),
     }
@@ -1148,7 +1148,7 @@ def _ca16_thu_tu():
         source,trace=ng.resolve(field,readers,market='hc')
         if ng.chain(field,'hc')!=chain or attempts!=list(chain) or source!=chain[-1] or trace['da_thu']!=attempts:
             return False
-    return (ng.chain('price','cor')==(ng.USER,ng.ANTI) and ng.chain('price','cor',luc='2026-12-09T10:00:00+00:00')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN)
+    return (ng.chain('price','cor')==(ng.USER,ng.ANTI) and ng.chain('price','cor',luc='2026-12-09T10:00:00+00:00')==(ng.USER,) and ng.chain('xi',league='PL')==(ng.FM,ng.ESPN,ng.ANTI)
             and ng.chain('price','tot',luc='2026-12-06T10:00:00+00:00')==(ng.PIN,ng.ARC)   # hồ sơ trước 08/12 giữ chuỗi cũ
             and ng.chain('pred',league='LL')==(ng.FM,ng.SNAP,ng.SPORTSMOLE)
             and ng.chain('ref_cards',league='J1')==(ng.FM,ng.PITCHLAB)
