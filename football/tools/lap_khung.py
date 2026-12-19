@@ -54,6 +54,7 @@ def main():
             loi.append(f'{ma}: chạy lại vẫn đổi {sorted(lai)}')
         plan += [dict(cell=dia_chi(cf['tab'], c), value=v) for c, v in sorted(khung.items(), key=lambda x: coord(x[0])[::-1])]
         mau = DC.ke_hoach_mau_tier(sheets, {cf['sheet']})   # mục 38: màu tier theo tier sau mũi tên ('C → B')
+        mau += DC.ke_hoach_mau_tier_top(sheets, {cf['sheet']})   # Nam 19/12: cột Tier khối ★ TOP tô màu tier mới
         if mau:
             plan.append(dict(tab=cf['tab'], requests=mau))
         fmt = H.format_thieu(ma, sheets)
