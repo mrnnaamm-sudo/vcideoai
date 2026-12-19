@@ -2065,6 +2065,18 @@ def _ca32_ay_rut_them():
 CASES+=[('32','C32.2 – AY quá dài (BL 19/12 AY226 thật): rút ≤ 1.100, giữ nguyên cụm Đã kiểm + H2H mục 31 cho cổng (19/12)',_ca32_ay_rut_them)]
 
 
+def _ca09_luu_ghi_chu():
+    """Mục 9(g) giữ lịch sử (19/12 J1 C1 chạm trần): phần vượt trần được lưu nguyên văn vào hồ sơ, không mất."""
+    import tempfile
+    from khuon import ghi_chu_tier as GC
+    with tempfile.TemporaryDirectory() as tmp:
+        GC.luu_phan_cu('J1','cũ 1',tmp); p=GC.luu_phan_cu('J1','cũ 2',tmp); GC.luu_phan_cu('J1','cũ 2',tmp)
+        t=p.read_text(encoding='utf-8')
+    return GC.GIOI_HAN_GHI_CHU>=20000 and t.startswith('cũ 2') and 'cũ 1' in t and t.count('cũ 2')==1
+
+CASES+=[('9','Mục 9(g) – ghi chú C1 vượt trần: phần cũ lưu nguyên văn vào hồ sơ ghi_chu_9g_luu (19/12)',_ca09_luu_ghi_chu)]
+
+
 def _ca33_loc_giai():
     """12/12: lượt chốt chỉ kiểm gói của giải trong lượt – gói giải khác cùng ngày trượt khuôn không chặn; không lọc thì vẫn chặn."""
     import json as _js, tempfile, shutil
