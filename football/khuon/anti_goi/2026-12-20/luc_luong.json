@@ -1,0 +1,1109 @@
+{
+ "LL": {
+  "2026-12-20": {
+   "Barcelona": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Lamine Yamal",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương gân kheo",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Frenkie de Jong",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương bắp chân",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Andreas Christensen",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Khó chịu cơ bắp",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Roony Bardghji",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương gối (dây chằng chéo trước)",
+      "expected_return": "cuối 02/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Hamza Abdelkarim",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương đùi",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Pedri",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương háng/cơ khép; Đã tập lại cùng đội, có thể ngồi dự bị; FotMob không đưa vào danh sách vắng; Sports Mole/SI ghi đã tập lại nhưng khó đá chính, Forbes liệt kê khả năng vắng đến đầu 2027",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Xavi Espart",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương cổ chân; Đã tập lại cùng đội, có thể dự bị; Không có trong mục vắng của FotMob; nguồn CLB ghi đang bình phục để góp mặt ở ghế dự bị",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Giữ ngôi đầu LaLiga và nới rộng cách biệt 8đ trước kỳ nghỉ đông (chủ nhà thắng 8/9 trận)",
+    "pred": "4-2-3-1 • Joan García, Jules Koundé, Pau Cubarsí, Eric García, Gerard Martín, Rodri, Dani Olmo, Karim Adeyemi, Fermín López, Anthony Gordon, Raphinha",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Real Sociedad": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Álvaro Odriozola",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương đầu gối; FotMob ghi Back in training; FotMob ghi đã tập lại nhưng Sports Mole và Oddslot vẫn loại khỏi trận gặp Barcelona",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Ander Barrenetxea",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương gân kheo nặng",
+      "expected_return": "nghỉ hết mùa",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Bám đuổi nhóm dự cúp châu Âu (25đ, kém suất trên 1đ)",
+    "pred": "4-2-3-1 • Alex Remiro, Héctor Fort, Jon Martín, Mamadou Sarr, Aihen Muñoz, Jon Gorrotxategi, Carlos Soler, Takefusa Kubo, Luka Sučić, Gonçalo Guedes, Mikel Oyarzabal",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Celta Vigo": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Álvaro Núñez",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Phẫu thuật viêm ruột thừa đầu tháng 12",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Sebastián Cáceres",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Căng cơ gân kheo phải độ 1 trước trận EL gặp Marseille",
+      "expected_return": "cuối 12/2026 – đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Aleix Febas",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Thẻ đỏ gián tiếp (2 thẻ vàng phút bù giờ) trận gặp Espanyol ngày 14/12; án LaLiga (vòng 17 gặp Atlético Madrid)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Iago Aspas",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Rách gân kheo phải khi tập luyện đầu tháng 12",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Đua trụ hạng (chỉ hơn nhóm xuống hạng 1đ; cần điểm sân nhà trước kỳ nghỉ đông)",
+    "pred": "3-4-2-1 • Ionuț Radu, Javi Rodríguez, Yoel Lago, Marcos Alonso, Javi Rueda, Hugo Burcio, Ilaix Moriba, Javi Galán, Pablo Durán, Hugo Álvarez, Ferrán Jutglà",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Atlético Madrid": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Ademola Lookman",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Bong gân đầu gối nặng từ tháng 11; Mới trở lại tập riêng với bóng ngày 18/12; FotMob ghi Back in training; OneFootball vẫn liệt kê vắng trận Celta",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Álex Baena",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương cơ đùi trái từ trận UCL gặp PSV",
+      "expected_return": "cuối 12/2026 – đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Morten Hjulmand",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương cơ đùi trái ở trận Copa del Rey gặp Arosa SC ngày 16–17/12",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Alexander Sørloth",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Rách cơ chân phải từ cuối tháng 11; Đang hồi phục, FotMob ghi Back in training; FotMob ghi Back in training; OneFootball ghi vẫn vắng mặt",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Julián Álvarez",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Đau/chấn thương bàn chân-gót chân từ trận Elche và PSV; FotMob ghi Doubtful; OneFootball ghi bỏ lỡ trận Celta Vigo",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Cristian Romero",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Khả năng vắng vì lý do cá nhân theo OneFootball; FotMob và Sports Mole vẫn xếp đá chính nhưng OneFootball liệt kê vắng mặt",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Củng cố top 3/suất UCL và bám đuổi Real Madrid (thắng 7/9 trận sân khách)",
+    "pred": "4-3-3 • Jan Oblak, Marcos Llorente, Cristian Romero, Dávid Hancko, Alejandro Grimaldo, Johnny Cardoso, Koke, Pablo Barrios, Giuliano Simeone, Jonathan David, Kang-In Lee",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Osasuna": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Asier Bonel",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương cơ/háng dài hạn; FotMob ghi Doubtful; WhoScored liệt kê chấn thương dài hạn/nghi ngờ",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Aitor Fernández",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương bắp chân phải (cơ bụng chân trong) từ tháng 11; Chưa trở lại tập cùng đội",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Cạnh tranh trụ hạng và bứt khỏi nửa dưới (19đ, +6đ trên nhóm xuống hạng; thắng 4/8 trận sân nhà El Sadar)",
+    "pred": "4-2-3-1 • Sergio Herrera, Valentin Rosier, Flavien Boyomo, Alejandro Catena, Diego Rico, Jon Moncayola, Lucas Torró, Rubén García, Aimar Oroz, Raúl Moro, Ante Budimir",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Villarreal": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Renato Veiga",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Duỗi quá mức khớp gối phải từ cuối tháng 11; Nghỉ phòng ngừa suốt tháng 12",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Alassane Diatta",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương gân kheo trái nặng, phẫu thuật ngày 05/11/2026; FotMob ghi Doubtful nhưng tin y tế CLB sau phẫu thuật dự kiến hồi phục khoảng 5 tháng",
+      "expected_return": "khoảng 04/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Nathan Saliba",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương dây chằng cổ chân trái, phẫu thuật ngày 25/11/2026",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Tajon Buchanan",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương gân kheo phải (cơ nhị đầu đùi) ở trận UCL gặp Sabah; MyLineups vẫn xếp vào XI dự kiến nhưng FotMob và báo cáo chấn thương xác nhận nghỉ đến đầu 01/2027",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Đua top dự cúp châu Âu (24đ, chỉ kém nhóm dự cúp châu Âu 2đ)",
+    "pred": "4-2-3-1 • Luíz Júnior, Alex Freeman, Santiago Mouriño, Logan Costa, Carlos Romero, Pape Gueye, Carlos Maciá, Nicolas Pépé, Alberto Moleiro, Tani Oluwaseyi, Georges Mikautadze",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Rayo Vallecano": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Augusto Batalla",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Luiz Felipe",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương nặng",
+      "expected_return": "nghỉ hết mùa",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Pedro Díaz",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Thẻ đỏ gián tiếp (2 thẻ vàng) ở trận gặp Villarreal ngày 12/12; án LaLiga (vòng 17 gặp Málaga)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Florian Lejeune",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương cơ đùi sau bên trái (gân kheo) từ trận gặp Villarreal ngày 12/12; Tập nhẹ giữa tuần nhưng nghỉ 2–3 tuần; Không có trong mục vắng của FotMob và Sports Mole vẫn xếp đá chính; RotoWire xác nhận vắng trận Málaga, dự kiến trở lại đầu–giữa 01/2027",
+      "expected_return": "01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Unai López",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Hết án treo giò 1 trận ở vòng trước",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Cạnh tranh trụ hạng và cắt mạch 2 trận thua liên tiếp ở LaLiga (hơn nhóm xuống hạng 5đ)",
+    "pred": "4-2-3-1 • Emil Audero, Andrei Rațiu, Mujaid Sadick, Pathé Ciss, Adrià Pedrosa, Gnangoro Bouare, Unai López, Jorge de Frutos, Isi Palazón, Álvaro García, Sergio Camello",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   },
+   "Málaga": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:51+07:00"
+    ],
+    "players": [
+     {
+      "name": "Carlos Puga",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Tích lũy đủ thẻ vàng; Sports Mole vẫn xếp đá chính nhưng FotMob và Forebet xác nhận bị treo giò; án LaLiga (vòng 17 gặp Rayo Vallecano)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "José Salinas",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương vùng mặt; FotMob ghi Doubtful; Forebet liệt kê nghi ngờ ra sân",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Rafita",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Aarón Ochoa",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương; FotMob ghi Doubtful; Forebet liệt kê vắng/chấn thương",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Carlos Dotor",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Dani Lorenzo",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương; Sports Mole vẫn xếp đá chính nhưng FotMob và Sports Mole team news ghi vắng đến cuối 12/2026",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Julen Lobete",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Chấn thương nặng",
+      "expected_return": "nghỉ hết mùa",
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     },
+     {
+      "name": "Diego Murillo",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:51+07:00",
+      "detail": "Đau cơ tứ đầu đùi phải; Không có trong mục vắng của FotMob nhưng Forebet và Sports Mole liệt kê vắng mặt",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:51+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Tìm chiến thắng đầu tiên tại LaLiga mùa 2026/27 dưới thời tân HLV Paco López để nuôi hy vọng trụ hạng",
+    "pred": "4-4-2 • Alfonso Herrero, Álex Pastor, Fernando Calero, Ángel Recio, Óscar González, David Larrubia, Jens-Lys Cajuste, Pablo Martínez, Juan Cruz, Chupe, Adrián Niño",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:51+07:00"
+   }
+  }
+ },
+ "PL": {
+  "2026-12-20": {
+   "Arsenal": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Bukayo Saka",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cơ tứ đầu đùi từ tháng 10; HLV Mikel Arteta cho biết sắp trở lại tập luyện nhưng chưa kịp trận Man Utd",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Martín Zubimendi",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hồi phục chấn thương, sẵn sàng trở lại đội hình",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Giữ vững ngôi đầu bảng (tạo cách biệt 6đ trước #2 Man City) và bảo toàn thành tích bất bại sân nhà",
+    "pred": "4-2-3-1 • David Raya, Jurriën Timber, William Saliba, Gabriel, Riccardo Calafiori, Declan Rice, Bruno Guimarães, Noni Madueke, Martin Ødegaard, Christos Tzolis, Kai Havertz",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Manchester United": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Leny Yoro",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân kheo",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Lisandro Martínez",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Vắng từ đầu tháng 12, đánh giá thể lực từng ngày; HLV Mauricio Pochettino xác nhận theo dõi sát trước giờ đá; FotMob để vắng Doubtful; Sports Mole xếp đá chính thay Heaven",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Matthijs de Ligt",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đau nhẹ, đánh giá thể lực từng ngày",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Carlos Baleba",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân kheo",
+      "expected_return": "giữa 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Manuel Ugarte",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương đầu gối",
+      "expected_return": "đầu 04/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Benjamin Šeško",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cẳng chân",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Matheus Cunha",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đau nhẹ trước trận, đánh giá thể lực từng ngày; FotMob để Doubtful; Sports Mole xếp đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Ayden Heaven",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Bị thay sớm ở trận Crystal Palace sau pha va chạm với Maguire; FotMob xếp đá chính; Evening Standard & Sports Mole nhận định khó đá chính trước Arsenal",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Kobbie Mainoo",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đã khỏi ốm, cạnh tranh suất đá chính tuyến giữa",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Đua trụ hạng khẩn cấp (đang đứng #19, chưa thắng trận sân khách nào mùa này)",
+    "pred": "4-2-3-1 • Senne Lammens, Diogo Dalot, Harry Maguire, Ayden Heaven, Luke Shaw, Youri Tielemans, Andrey Santos, Mason Mount, Bruno Fernandes, Patrick Dorgu, Bryan Mbeumo",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Brighton & Hove Albion": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Lewis Dunk",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Tái phát chấn thương háng trong quá trình hồi phục",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Malick Junior Yalcouyé",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương đầu gối",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Evan Ferguson",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cổ chân",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Kaoru Mitoma",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương đùi / gân kheo; Sắp trở lại tập luyện nhưng trận Ipswich đến hơi sớm",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Zadok Yohanna",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương đùi",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Pascal Struijk",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đau nhẹ vùng đùi sau trận Everton; FotMob để vắng Doubtful (không nằm trong XI); Starting11 & Goal vẫn xếp đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Stefanos Tzimas",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đang trở lại sau chấn thương dây chằng chéo; Chờ kiểm tra thể lực muộn",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Chema Andrés",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hết án treo giò 1 trận (đã nghỉ trận Everton); Squawka vẫn liệt kê treo giò; PremierLeague.com và Sports Mole xác nhận hết án và trở lại đá chính; án Premier League (đã chấp hành xong)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Giữ vững top 3/suất Champions League và áp sát ngôi nhì bảng (chỉ kém Man City 1đ)",
+    "pred": "4-2-3-1 • Bart Verbruggen, Ferdi Kadıoğlu, Luka Vušković, Michael Svoboda, Olivier Boscagli, Chema Andrés, Pascal Groß, Diego Gómez, Jack Hinshelwood, Maxim De Cuyper, Charalampos Kostoulas",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Ipswich Town": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Darnell Furlong",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương đầu gối; Sắp trở lại tập luyện",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Exequiel Palacios",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân kheo gặp ở trận Coventry",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Đua trụ hạng trực tiếp, tìm điểm thoát nhóm xuống hạng (kém #17 Sunderland 1đ)",
+    "pred": "3-4-2-1 • Christian Walton, Dara O'Shea, Issa Diop, Jacob Greaves, Abdoul Ouattara, Florentino, Azor Matusiwa, Leif Davis, Abdul Fatawu, Julio Enciso, Zian Flemming",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Liverpool": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Wataru Endo",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cơ",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Giovanni Leoni",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương đầu gối",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Conor Bradley",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hồi phục hậu phẫu đầu gối dài hạn; Đang tập phục hồi dài hạn; FotMob ghi 'Back in training' nhưng Liverpool.com và This Is Anfield xác nhận nghỉ dài hạn sau phẫu thuật đầu gối",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Virgil van Dijk",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Sưng đầu gối; Có tiến triển nhưng HLV Andoni Iraola thừa nhận 'khó' kịp đá trận Spurs",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Ryan Gravenberch",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gót chân dai dẳng; Chạy và chạm bóng được nhưng còn đau khi đi giày thi đấu",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Hugo Ekitiké",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân Achilles",
+      "expected_return": "giữa 02/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Giữ vị trí top 4 dự Champions League (hơn #5 Brentford 1đ) và bám đuổi nhóm đầu; đã vào bán kết EFL Cup",
+    "pred": "4-2-3-1 • Alisson Becker, Dominik Szoboszlai, Ronald Araujo, Jérémy Jacquet, Miloš Kerkez, Trey Nyoni, Alexis Mac Allister, Cody Gakpo, Florian Wirtz, Bradley Barcola, Alexander Isak",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Tottenham Hotspur": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Tosin Adarabioyo",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương bắp chân ở trận Hull City",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Xavi Simons",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương dây chằng chéo trước (ACL); Đang phục hồi tích cực",
+      "expected_return": "giữa 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Mykhaylo Mudryk",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cổ chân",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Sávio",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cơ",
+      "expected_return": "cuối 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Wilson Odobert",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương dây chằng chéo trước (ACL)",
+      "expected_return": "giữa 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Lucá Williams-Barnett",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Quá tải, cân nhắc cho nghỉ giữ sức sau chuỗi đá chính; FotMob liệt kê vắng do chấn thương (Late Dec 2026); Evening Standard & Football.London ghi chỉ được nghỉ phòng ngừa quá tải",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Jan Paul van Hecke",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đã khỏi ốm (virus) sau khi vắng trận Hull City; HLV Roberto De Zerbi xác nhận sẵn sàng ra sân",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Sandro Tonali",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Bình phục va chạm nhẹ; HLV Roberto De Zerbi xác nhận sẵn sàng ra sân",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Cải thiện vị trí giữa bảng và thu hẹp khoảng cách 5đ với nhóm dự cúp châu Âu sau chuỗi phong độ bất ổn",
+    "pred": "4-2-3-1 • Antonín Kinský, Pedro Porro, Jan Paul van Hecke, Micky van de Ven, Destiny Udogie, Sandro Tonali, Rodrigo Bentancur, Mohammed Kudus, James Maddison, Mathys Tel, Dominic Solanke",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Nottingham Forest": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Murillo",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Tích lũy đủ 5 thẻ vàng (nhận thẻ vàng thứ 5 ở trận gặp Sunderland); án Premier League (treo giò 1 trận gặp Everton)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Nicolò Savona",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hồi phục chấn thương đầu gối dài hạn; Đang tích lũy thể lực thi đấu",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "James McAtee",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương cơ; Đã tập nhẹ trên sân cỏ nhưng chưa đủ điều kiện thi đấu",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Nicolás Domínguez",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân kheo / cơ",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Chris Wood",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân kheo (nghỉ 2-3 tuần)",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Igor Jesus",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hồi phục sau khi bị ốm; Squawka vẫn liệt kê nghi ngờ do ốm; Nottingham Post & Dave.sport xác nhận đã trở lại",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Liam Delap",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hết án treo giò 1 trận; án Premier League (đã chấp hành xong)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Tích lũy điểm trên sân nhà để nới rộng khoảng cách 3đ với nhóm xuống hạng",
+    "pred": "3-4-2-1 • Matz Sels, Jair Cunha, Nikola Milenković, Ousmane Diomande, Daniel Muñoz, Ryan Yates, Xaver Schlager, Neco Williams, Dan Ndoye, Morgan Gibbs-White, Liam Delap",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Everton": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Christian Nørgaard",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân Achilles / bắp chân sau phẫu thuật",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Hayden Hackney",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Va chạm nhẹ trước vòng 16; FotMob để vắng Doubtful; Statz.ai vẫn xếp đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "James Tarkowski",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Trở lại sau án treo giò thẻ đỏ; án Premier League (đã chấp hành xong)",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Duy trì khoảng cách an toàn (+6đ) với nhóm xuống hạng và nối dài hưng phấn sau trận thắng 4-0 ở EFL Cup",
+    "pred": "4-2-3-1 • Jordan Pickford, Jake O'Brien, James Tarkowski, Jarrad Branthwaite, Vitaliy Mykolenko, Harrison Armstrong, James Garner, Merlin Röhl, Kiernan Dewsbury-Hall, Jack Grealish, Thierno Barry",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Sunderland": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Wilson Isidor",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương gân kheo nhẹ gặp ở trận Nottingham Forest (vắng EFL Cup); HLV Régis Le Bris thận trọng đánh giá sát giờ",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Noah Sadiki",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Bị đá vào bắp chân; HLV Le Bris lạc quan khả năng trở lại danh sách thi đấu",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Daniel Ballard",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Hồi phục chấn thương gân kheo / cơ; Dự kiến trở lại tập cùng đội một trước cuối tuần",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Alan Browne",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "giữa 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Enzo Le Fée",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Khó chịu cơ nhẹ và vừa đón con mới sinh; Chờ kiểm tra thể lực muộn",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Granit Xhaka",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Tái phát trong quá trình hồi phục chấn thương cơ (sang Đức kiểm tra chuyên gia)",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Chemsdine Talbi",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương (vắng trận EFL Cup giữa tuần)",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Romaine Mundle",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Chris Rigg",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Rời sân giữa hiệp trận EFL Cup gặp Crystal Palace vì khó chịu thể lực",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Brian Brobbey",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đang lấy lại thể lực sung mãn sau chấn thương gần đây; Cạnh tranh suất đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Habib Diarra",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Đang lấy lại thể lực sau chấn thương gần đây; Cạnh tranh suất đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Trận cầu 6 điểm trụ hạng: bảo vệ vị trí an toàn #17 và đòi nợ trận thua Crystal Palace 0-1 ở EFL Cup giữa tuần",
+    "pred": "3-4-2-1 • Robin Roefs, Nordi Mukiele, Kevin Danso, Luke O'Nien, Thomas Meunier, Habib Diarra, Jules Ahoka, Reinildo, Trai Hume, Nilson Angulo, Brian Brobbey",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   },
+   "Crystal Palace": {
+    "sources": [
+     "Antigravity truoc 2026-12-19T16:29:49+07:00"
+    ],
+    "players": [
+     {
+      "name": "Chadi Riad",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương dài hạn",
+      "expected_return": "cuối 06/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Honest Ahanor",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương mới gặp ở trận EFL Cup gặp Sunderland giữa tuần",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Cheick Oumar Doucouré",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Quinten Timber",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương mới gặp ở trận EFL Cup gặp Sunderland giữa tuần",
+      "expected_return": "đầu 01/2027",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Tyrick Mitchell",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương chưa kịp bình phục; FotMob để Doubtful và Sports Mole xếp đá chính; HLV Thomas Frank xác nhận trận Sunderland vẫn hơi sớm để trở lại",
+      "expected_return": null,
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     },
+     {
+      "name": "Ismaïla Sarr",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-19T16:29:49+07:00",
+      "detail": "Chấn thương háng gần 2 tháng; Mới chạy nhẹ, chưa tập cùng đội",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-19T16:29:49+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Thoát đáy bảng và thu hẹp khoảng cách 2đ với chính #17 Sunderland trong cuộc đua trụ hạng",
+    "pred": "3-4-2-1 • Dean Henderson, Chris Richards, Axel Disasi, Jaydee Canvot, Óscar Mingueza, Adam Wharton, Daichi Kamada, Ben Chilwell, Darío Osorio, Yéremi Pino, Jean-Philippe Mateta",
+    "pred_source": "Antigravity truoc 2026-12-19T16:29:49+07:00"
+   }
+  }
+ },
+ "kiem_luc_utc": "2026-12-19T09:29:49+00:00"
+}
