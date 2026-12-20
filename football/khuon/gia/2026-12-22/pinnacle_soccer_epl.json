@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Chelsea",
+  "away_team": "Aston Villa",
+  "commence_time": "2026-12-21T20:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-20T16:22:30Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Chelsea",
+        "price": 2.11,
+        "point": -0.5
+       },
+       {
+        "name": "Aston Villa",
+        "price": 1.82,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.855,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 2.04,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
