@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Schalke 04",
+  "away_team": "Borussia Mönchengladbach",
+  "commence_time": "2026-12-20T18:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-20T16:17:49Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Schalke 04",
+        "price": 2.13,
+        "point": -0.25
+       },
+       {
+        "name": "Borussia Mönchengladbach",
+        "price": 1.813,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.06,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.855,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

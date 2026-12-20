@@ -1,0 +1,2814 @@
+{
+ "BL": {
+  "Schalke 04 – Borussia Mönchengladbach": {
+   "goi": "BL_truoc_2317.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-20T23:18:25+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.05,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.781
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.488,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.54
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.694,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 2.15
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 2.66,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.469
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "card",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 thẻ",
+     "gia1": 3.13,
+     "cua2": "Xỉu 5,5 thẻ",
+     "gia2": 1.339
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Schalke 04 -0,5 góc",
+     "gia1": 1.813,
+     "cua2": "Borussia Mönchengladbach +0,5 góc",
+     "gia2": 1.98
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Schalke 04 -1,5 góc",
+     "gia1": 2.15,
+     "cua2": "Borussia Mönchengladbach +1,5 góc",
+     "gia2": 1.649
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Schalke 04 -1 góc",
+     "gia1": 1.98,
+     "cua2": "Borussia Mönchengladbach +1 góc",
+     "gia2": 1.8
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "chc",
+     "moc": 0.0,
+     "cua1": "Schalke 04 0 góc",
+     "gia1": 1.61,
+     "cua2": "Borussia Mönchengladbach 0 góc",
+     "gia2": 2.24
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "chc",
+     "moc": 0.5,
+     "cua1": "Schalke 04 +0,5 góc",
+     "gia1": 1.49,
+     "cua2": "Borussia Mönchengladbach -0,5 góc",
+     "gia2": 2.48
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.893,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.943
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.515,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.47
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.658,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.21
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.13,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.704
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.38,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.556
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.943,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.833
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.641,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.17
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.3,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.571
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Schalke 04 -0,25",
+     "gia1": 2.13,
+     "cua2": "Borussia Mönchengladbach +0,25",
+     "gia2": 1.813
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Schalke 04 -1,25",
+     "gia1": 4.28,
+     "cua2": "Borussia Mönchengladbach +1,25",
+     "gia2": 1.255
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Schalke 04 -1",
+     "gia1": 3.83,
+     "cua2": "Borussia Mönchengladbach +1",
+     "gia2": 1.299
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Schalke 04 -0,75",
+     "gia1": 2.92,
+     "cua2": "Borussia Mönchengladbach +0,75",
+     "gia2": 1.461
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Schalke 04 -0,5",
+     "gia1": 2.45,
+     "cua2": "Borussia Mönchengladbach +0,5",
+     "gia2": 1.625
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Schalke 04 0",
+     "gia1": 1.8,
+     "cua2": "Borussia Mönchengladbach 0",
+     "gia2": 2.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Schalke 04 +0,25",
+     "gia1": 1.592,
+     "cua2": "Borussia Mönchengladbach -0,25",
+     "gia2": 2.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Schalke 04 +0,5",
+     "gia1": 1.463,
+     "cua2": "Borussia Mönchengladbach -0,5",
+     "gia2": 2.88
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Schalke 04 +0,75",
+     "gia1": 1.334,
+     "cua2": "Borussia Mönchengladbach -0,75",
+     "gia2": 3.55
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.06,
+     "cua2": "Xỉu 3",
+     "gia2": 1.855
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.285,
+     "cua2": "Xỉu 2",
+     "gia2": 3.88
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.469,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.81
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.658,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.33
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.813,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.09
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.33,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.667
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.59,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.549
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 3.04,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.415
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:49+07:00",
+     "tt": "tot",
+     "moc": 4.0,
+     "cua1": "Tài 4",
+     "gia1": 3.87,
+     "cua2": "Xỉu 4",
+     "gia2": 1.285
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2 (tham khảo mặt bằng thị trường)",
+     "nha_cai": "1xBet / Wincomparator / Oddschecker",
+     "gia": {
+      "Schalke 04": "2.20-2.40",
+      "Hòa": "3.75-3.79",
+      "Borussia Mönchengladbach": "2.98-3.00"
+     },
+     "thoi_diem": "2026-12-20T23:25:00+07:00"
+    },
+    {
+     "thi_truong": "Tài/Xỉu 2,5 bàn (tham khảo thị trường)",
+     "nha_cai": "Wincomparator / Easyodds / 1xBet",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.61,
+     "cua2": "Xỉu 2,5",
+     "gia2": "1.84-1.95",
+     "thoi_diem": "2026-12-20T23:25:00+07:00"
+    }
+   ],
+   "gia_goi_truoc": [],
+   "t20": null,
+   "trong_tai": {
+    "ten": "Benjamin Brand",
+    "quoc_tich": "Đức",
+    "mau_12_thang": {
+     "tran": 28,
+     "vang_tb": 3.96,
+     "tb_giai": 3.76,
+     "do": 1,
+     "pen": null,
+     "loi_tb": 20.68
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Bundesliga 2026/27",
+      "tran": 4,
+      "vang_tb": 4.25,
+      "do": 0,
+      "pen": 1,
+      "loi_tb": 22.25
+     },
+     {
+      "pham_vi": "Bundesliga 2025/26",
+      "tran": 15,
+      "vang_tb": 3.53,
+      "do": 1
+     },
+     {
+      "pham_vi": "2. Bundesliga 2025/26",
+      "tran": 3,
+      "vang_tb": 4.0,
+      "do": 1
+     },
+     {
+      "pham_vi": "DFB-Pokal 2025/26",
+      "tran": 1,
+      "vang_tb": 6.0,
+      "do": 0
+     }
+    ],
+    "su_nghiep": "214 trận: 4,04 vàng/trận (865 vàng), 21 đỏ trực tiếp + 20 hai vàng (0,10 đỏ/trận), 69 pen (0,32 pen/trận)",
+    "to_var": "Trợ lý T. Stein, M. Achmüller; VAR R. Hartmann; AVAR J. Zorn; TT4 S. Storks",
+    "ghi_chu": "Trọng tài FIFA từ 01/01/2026; bắt trận cuối lượt đi trước kỳ nghỉ đông Bundesliga"
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-21T00:30:00+07:00",
+    "nha": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (enetpulse)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Loris Karius",
+        "Mertcan Ayhan",
+        "Nikola Katić",
+        "Hasan Kuruçay",
+        "Vitalie Becker",
+        "Soufian El-Faouzi",
+        "Dejan Ljubičić",
+        "Robin Gosens",
+        "Kenan Karaman",
+        "Hee-Chan Hwang",
+        "Moussa Sylla"
+       ],
+       "khac_biet": "Trùng khớp với dự kiến của Bundesliga.com, Tipico, RotoWire và Bulinews; Sky Đức lưu ý dấu hỏi thể lực nhẹ ở cặp cánh Gosens/Becker"
+      },
+      {
+       "nguon": "Bundesliga.com / Tipico / Bulinews (20/12)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Loris Karius",
+        "Mertcan Ayhan",
+        "Nikola Katić",
+        "Hasan Kuruçay",
+        "Vitalie Becker",
+        "Soufian El-Faouzi",
+        "Dejan Ljubičić",
+        "Robin Gosens",
+        "Hee-Chan Hwang",
+        "Kenan Karaman",
+        "Moussa Sylla"
+       ],
+       "khac_biet": "Cùng 11 người và sơ đồ 3-4-2-1 như FotMob; một số trang như Soccerway xếp biến thể 4-2-3-1 với Adil Aouchiche cạnh tranh suất hộ công"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "3-4-2-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (enetpulse)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Daniel Batz",
+        "Kevin Diks",
+        "Ko Itakura",
+        "Fabio Chiarodia",
+        "Joseph Scally",
+        "Zento Uno",
+        "Florian Neuhaus",
+        "Jens Castrop",
+        "Franck Honorat",
+        "Wael Mohya",
+        "Tim Kleindienst"
+       ],
+       "khac_biet": "Khác Tipico/Goal/Bulinews ở 2 vị trí: FotMob xếp Itakura đá trung vệ và Kleindienst đá cắm thay vì Sander và Machino"
+      },
+      {
+       "nguon": "Tipico / Bulinews / Goal (20/12)",
+       "so_do": "3-4-2-1",
+       "xi": [
+        "Daniel Batz",
+        "Kevin Diks",
+        "Philipp Sander",
+        "Fabio Chiarodia",
+        "Joseph Scally",
+        "Zento Uno",
+        "Florian Neuhaus",
+        "Jens Castrop",
+        "Franck Honorat",
+        "Wael Mohya",
+        "Shuto Machino"
+       ],
+       "khac_biet": "Philipp Sander (nếu kịp khỏi ốm) thay Ko Itakura ở hàng thủ 3 người; Shuto Machino đá chính thay Tim Kleindienst (mới bình phục chấn thương đầu gối, có thể dự bị/đá 60-70 phút)"
+      }
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-02-05 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-08-13 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-03-21 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-11-29 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-01-18 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-08-17 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-02-03 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-09-15 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-04-28 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-12-10 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-03-17 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-03-10 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-03-05 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-10-02 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-03-19 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-10-29 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2015-10-29 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2015-10-29 Schalke 04–Borussia Mönchengladbach: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-10-25 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-02-07 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-09-13 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-04-27 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-12-07 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-05-04 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-05-04 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-12-01 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-12-01 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-02-12 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-12-22 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-12-22 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-08-28 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-02-20 Borussia Mönchengladbach–Schalke 04: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-02-20 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-02-20 Borussia Mönchengladbach–Schalke 04: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-02-20 Borussia Mönchengladbach–Schalke 04: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-09-25 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2010-09-25 Schalke 04–Borussia Mönchengladbach: FotMob không có goc_ft"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có số quả phạt đền (pen) chính xác cho đúng 28 trận mẫu 12 tháng của Benjamin Brand ở nguồn công khai (sự nghiệp: 69 pen/214 trận = 0,32 pen/trận; Bundesliga 2026/27: 1 pen/4 trận)"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức công bố khoảng 00:30 21/12 (1 giờ trước giờ bóng lăn) – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "doi_hinh.trieu_tap",
+     "ly_do": "Hai CLB Bundesliga chưa công bố danh sách triệu tập chính thức trên web công khai"
+    },
+    {
+     "muc": "gia_tham_khao.nha_cai_khac",
+     "ly_do": "Pinnacle đã đủ cả 6 kèo chính + kèo thêm; tìm kiếm web công khai không trích xuất được bảng kèo 2 cửa thập phân đầy đủ của nhà cái thứ hai (bet365/1xBet) cho chấp bàn, góc và thẻ"
+    },
+    {
+     "muc": "phong_do.nha",
+     "ly_do": "Phần máy FotMob trả 13 trận Bundesliga 2026/27 từ đầu mùa (từ 30/08/2026 đến hết vòng 13; Schalke 04 mùa trước đá 2. Bundesliga — hạng dưới không tính vào mẫu VĐQG — và không dự cúp châu Âu)"
+    },
+    {
+     "muc": "phong_do.khach",
+     "ly_do": "Phần máy FotMob trả 13 trận Bundesliga 2026/27 từ đầu mùa (từ 29/08/2026 đến hết vòng 13; Borussia Mönchengladbach không dự cúp châu Âu 2026/27)"
+    }
+   ]
+  }
+ },
+ "LL": {
+  "Deportivo Alavés – Elche": {
+   "goi": "LL_truoc_2317.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-20T23:18:41+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 1.885,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.935
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.352,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 3.06
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 1.621,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 2.27
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 thẻ",
+     "gia1": 2.22,
+     "cua2": "Xỉu 5,5 thẻ",
+     "gia2": 1.649
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 6.0,
+     "cua1": "Tài 6 thẻ",
+     "gia1": 2.89,
+     "cua2": "Xỉu 6 thẻ",
+     "gia2": 1.389
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Deportivo Alavés -1,5 góc",
+     "gia1": 1.98,
+     "cua2": "Elche +1,5 góc",
+     "gia2": 1.833
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Deportivo Alavés -2,5 góc",
+     "gia1": 2.43,
+     "cua2": "Elche +2,5 góc",
+     "gia2": 1.524
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Deportivo Alavés -2 góc",
+     "gia1": 2.21,
+     "cua2": "Elche +2 góc",
+     "gia2": 1.641
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Deportivo Alavés -1 góc",
+     "gia1": 1.758,
+     "cua2": "Elche +1 góc",
+     "gia2": 2.04
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Deportivo Alavés -0,5 góc",
+     "gia1": 1.606,
+     "cua2": "Elche +0,5 góc",
+     "gia2": 2.25
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.971,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.877
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.568,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.38
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.725,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.23,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.658
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.48,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.526
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.98,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.794
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.68,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.11
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.36,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.541
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Deportivo Alavés -0,75",
+     "gia1": 2.11,
+     "cua2": "Elche +0,75",
+     "gia2": 1.833
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -1.75,
+     "cua1": "Deportivo Alavés -1,75",
+     "gia1": 4.19,
+     "cua2": "Elche +1,75",
+     "gia2": 1.262
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -1.5,
+     "cua1": "Deportivo Alavés -1,5",
+     "gia1": 3.31,
+     "cua2": "Elche +1,5",
+     "gia2": 1.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Deportivo Alavés -1,25",
+     "gia1": 2.94,
+     "cua2": "Elche +1,25",
+     "gia2": 1.455
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Deportivo Alavés -1",
+     "gia1": 2.55,
+     "cua2": "Elche +1",
+     "gia2": 1.575
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Deportivo Alavés -0,5",
+     "gia1": 1.847,
+     "cua2": "Elche +0,5",
+     "gia2": 2.06
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Deportivo Alavés -0,25",
+     "gia1": 1.599,
+     "cua2": "Elche +0,25",
+     "gia2": 2.49
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Deportivo Alavés 0",
+     "gia1": 1.351,
+     "cua2": "Elche 0",
+     "gia2": 3.43
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Deportivo Alavés +0,25",
+     "gia1": 1.277,
+     "cua2": "Elche -0,25",
+     "gia2": 4.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.935,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.971
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.289,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.84
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.35,
+     "cua2": "Xỉu 1,75",
+     "gia2": 3.39
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.446,
+     "cua2": "Xỉu 2",
+     "gia2": 2.94
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.685,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.29
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.17,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.758
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.59,
+     "cua2": "Xỉu 3",
+     "gia2": 1.549
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.91,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.444
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 3.24,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.375
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "FanDuel",
+     "thoi_diem": "2026-12-20T23:25:00+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.909,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.909
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bet365",
+     "gia": {
+      "Deportivo Alavés": 1.8,
+      "Hòa": 3.6,
+      "Elche": 4.5
+     },
+     "thoi_diem": "2026-12-20T23:25:00+07:00"
+    }
+   ],
+   "gia_goi_truoc": [],
+   "t20": null,
+   "trong_tai": {
+    "ten": "José María Sánchez Martínez",
+    "quoc_tich": "Tây Ban Nha",
+    "mau_12_thang": {
+     "tran": 34,
+     "vang_tb": 4.88,
+     "tb_giai": 4.43,
+     "do": 2,
+     "pen": null,
+     "loi_tb": 26.64
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "LaLiga 2026/27",
+      "tran": 9,
+      "vang_tb": 5.67,
+      "do": 1,
+      "pen": 1,
+      "loi_tb": 27.0
+     }
+    ],
+    "to_var": "Trợ lý Raúl Cabañero, Juan José López; TT4 Ignacio De Santisteban; VAR Valentín Pizarro; AVAR David Gálvez",
+    "ghi_chu": "Thiên hướng rút thẻ cao (LaLiga 2026/27 TB 5,67 vàng/trận, 27,0 lỗi/trận), tỷ lệ thổi phạt đền thấp (1 pen/9 trận mùa này)."
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-20T23:30:00+07:00",
+    "nha": {
+     "so_do": "5-3-2",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "5-3-2",
+       "xi": [
+        "Adrián Rodríguez",
+        "Nahuel Tenaglia",
+        "Ville Koski",
+        "Nicolás Valentini",
+        "Ángel Pérez",
+        "Abderrahman Rebbach",
+        "Pablo Ibáñez",
+        "Antonio Blanco",
+        "Denis Suárez",
+        "Toni Martínez",
+        "Mariano Díaz"
+       ],
+       "khac_biet": "Khác Statz.ai/Bolavip (3-4-1-2): xếp Nicolás Valentini đá trung vệ lệch thay vì Jonny Otto; FutbolFantasy cân nhắc Yusi ở cánh."
+      },
+      {
+       "nguon": "Statz.ai / Bolavip 20/12",
+       "so_do": "3-4-1-2",
+       "xi": [
+        "Adrián Rodríguez",
+        "Nahuel Tenaglia",
+        "Ville Koski",
+        "Jonny Otto",
+        "Ángel Pérez",
+        "Pablo Ibáñez",
+        "Antonio Blanco",
+        "Abderrahman Rebbach",
+        "Denis Suárez",
+        "Mariano Díaz",
+        "Toni Martínez"
+       ],
+       "khac_biet": "Jonny Otto thay Nicolás Valentini ở bộ ba trung vệ; Mariano Díaz đá cặp Toni Martínez nếu Lucas Boyé không kịp bình phục."
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Matías Dituro",
+        "Buba Sangaré",
+        "Víctor Chust",
+        "Pedro Bigas",
+        "Roy Revivo",
+        "Gonzalo Villar",
+        "Marc Aguado",
+        "Tete Morente",
+        "Martim Neto",
+        "Germán Valera",
+        "Fer Niño"
+       ],
+       "khac_biet": "Đồng thuận 11/11 cái tên với Bolavip (khác sơ đồ 4-2-3-1 vs 4-3-3); OnceProbable cân nhắc Javi Morcillo cạnh tranh với Marc Aguado."
+      },
+      {
+       "nguon": "Bolavip 20/12",
+       "so_do": "4-3-3",
+       "xi": [
+        "Matías Dituro",
+        "Buba Sangaré",
+        "Víctor Chust",
+        "Pedro Bigas",
+        "Roy Revivo",
+        "Gonzalo Villar",
+        "Martim Neto",
+        "Marc Aguado",
+        "Tete Morente",
+        "Fer Niño",
+        "Germán Valera"
+       ],
+       "khac_biet": "Xếp sơ đồ 4-3-3 thay vì 4-2-3-1; OnceProbable nêu thêm phương án Javi Morcillo ở tuyến giữa."
+      }
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-02-05 Elche–Deportivo Alavés: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-10-27 Deportivo Alavés–Elche: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-10-18 Deportivo Alavés–Elche: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2016-04-24 Deportivo Alavés–Elche: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-04-24 Deportivo Alavés–Elche: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2016-04-24 Deportivo Alavés–Elche: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-11-22 Elche–Deportivo Alavés: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2015-11-22 Elche–Deportivo Alavés: FotMob không có goc_ft"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "Không lấy được xác suất thắng-hòa-thua ClubElo cho cặp đấu này từ nguồn công khai"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có tổng phạt đền chính xác cho đúng cửa sổ 34 trận 12 tháng của FotMob (LaLiga 2026/27: 1 pen/9 trận; 2025/26–2026/27 ~0,20–0,23 pen/trận)"
+    },
+    {
+     "muc": "doi_hinh.nha.trieu_tap",
+     "ly_do": "Deportivo Alavés chưa công bố danh sách triệu tập chính thức trên nguồn công khai"
+    },
+    {
+     "muc": "doi_hinh.khach.trieu_tap",
+     "ly_do": "Elche chưa công bố danh sách triệu tập chính thức trên nguồn công khai"
+    },
+    {
+     "muc": "gia_tham_khao.nha_cai_khac",
+     "ly_do": "Đã thử bet365, OddsPortal, Oddspedia, BetExplorer, ActionNetwork: có 1X2 bet365 và Tài/Xỉu bàn FanDuel, chưa lấy được bảng kèo hai cửa đầy đủ của nhà cái thứ hai cho chấp bàn/góc/thẻ"
+    }
+   ]
+  },
+  "Deportivo A Coruña – Real Madrid": {
+   "goi": "LL_truoc_2317.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-20T23:18:41+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.847,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 1.98
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 2.5,
+     "cua1": "Tài 2,5 thẻ",
+     "gia1": 1.308,
+     "cua2": "Xỉu 2,5 thẻ",
+     "gia2": 3.32
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 3.0,
+     "cua1": "Tài 3 thẻ",
+     "gia1": 1.455,
+     "cua2": "Xỉu 3 thẻ",
+     "gia2": 2.71
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 2.33,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 1.595
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.8,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.41
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": 3.5,
+     "cua1": "Deportivo A Coruña +3,5 góc",
+     "gia1": 1.885,
+     "cua2": "Real Madrid -3,5 góc",
+     "gia2": 1.935
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": 2.5,
+     "cua1": "Deportivo A Coruña +2,5 góc",
+     "gia1": 2.2,
+     "cua2": "Real Madrid -2,5 góc",
+     "gia2": 1.633
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": 3.0,
+     "cua1": "Deportivo A Coruña +3 góc",
+     "gia1": 2.04,
+     "cua2": "Real Madrid -3 góc",
+     "gia2": 1.758
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": 4.0,
+     "cua1": "Deportivo A Coruña +4 góc",
+     "gia1": 1.68,
+     "cua2": "Real Madrid -4 góc",
+     "gia2": 2.15
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": 4.5,
+     "cua1": "Deportivo A Coruña +4,5 góc",
+     "gia1": 1.549,
+     "cua2": "Real Madrid -4,5 góc",
+     "gia2": 2.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 1.893,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.952
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.538,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.45
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 1.671,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 2.2
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 11.0,
+     "cua1": "Tài 11 góc",
+     "gia1": 2.1,
+     "cua2": "Xỉu 11 góc",
+     "gia2": 1.746
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 11.5,
+     "cua1": "Tài 11,5 góc",
+     "gia1": 2.31,
+     "cua2": "Xỉu 11,5 góc",
+     "gia2": 1.602
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 1.926,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.855
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.662,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 2.14
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 góc H1",
+     "gia1": 2.22,
+     "cua2": "Xỉu 5,5 góc H1",
+     "gia2": 1.61
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 2.0,
+     "cua1": "Deportivo A Coruña +2",
+     "gia1": 2.04,
+     "cua2": "Real Madrid -2",
+     "gia2": 1.877
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Deportivo A Coruña +1",
+     "gia1": 4.16,
+     "cua2": "Real Madrid -1",
+     "gia2": 1.258
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 1.25,
+     "cua1": "Deportivo A Coruña +1,25",
+     "gia1": 3.1,
+     "cua2": "Real Madrid -1,25",
+     "gia2": 1.402
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 1.5,
+     "cua1": "Deportivo A Coruña +1,5",
+     "gia1": 2.57,
+     "cua2": "Real Madrid -1,5",
+     "gia2": 1.556
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 1.75,
+     "cua1": "Deportivo A Coruña +1,75",
+     "gia1": 2.3,
+     "cua2": "Real Madrid -1,75",
+     "gia2": 1.676
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 2.25,
+     "cua1": "Deportivo A Coruña +2,25",
+     "gia1": 1.787,
+     "cua2": "Real Madrid -2,25",
+     "gia2": 2.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 2.5,
+     "cua1": "Deportivo A Coruña +2,5",
+     "gia1": 1.637,
+     "cua2": "Real Madrid -2,5",
+     "gia2": 2.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 2.75,
+     "cua1": "Deportivo A Coruña +2,75",
+     "gia1": 1.485,
+     "cua2": "Real Madrid -2,75",
+     "gia2": 2.75
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 3.0,
+     "cua1": "Deportivo A Coruña +3",
+     "gia1": 1.341,
+     "cua2": "Real Madrid -3",
+     "gia2": 3.44
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 1.893,
+     "cua2": "Xỉu 3,5",
+     "gia2": 2.0
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.332,
+     "cua2": "Xỉu 2,5",
+     "gia2": 3.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.394,
+     "cua2": "Xỉu 2,75",
+     "gia2": 3.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 1.483,
+     "cua2": "Xỉu 3",
+     "gia2": 2.71
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 1.68,
+     "cua2": "Xỉu 3,25",
+     "gia2": 2.25
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 2.09,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.787
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 4.0,
+     "cua1": "Tài 4",
+     "gia1": 2.43,
+     "cua2": "Xỉu 4",
+     "gia2": 1.581
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 4.25,
+     "cua1": "Tài 4,25",
+     "gia1": 2.71,
+     "cua2": "Xỉu 4,25",
+     "gia2": 1.474
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 2.99,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.4
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bet365",
+     "gia": {
+      "Deportivo A Coruña": 11.0,
+      "Hòa": 7.0,
+      "Real Madrid": 1.222
+     },
+     "thoi_diem": "2026-12-20T23:25:00+07:00"
+    }
+   ],
+   "gia_goi_truoc": [],
+   "t20": null,
+   "trong_tai": {
+    "ten": "Javier Alberola Rojas",
+    "quoc_tich": "Tây Ban Nha",
+    "mau_12_thang": {
+     "tran": 41,
+     "vang_tb": 4.05,
+     "tb_giai": 4.43,
+     "do": 10,
+     "pen": null,
+     "loi_tb": 27.8
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "LaLiga 2026/27",
+      "tran": 9,
+      "vang_tb": 4.78,
+      "do": 1,
+      "pen": 1,
+      "loi_tb": 30.56
+     }
+    ],
+    "to_var": "Trợ lý Alfredo Rodríguez, Jorge Bueno; TT4 Daniel Clemente; VAR Rubén Ávalos; AVAR Iván Caparrós",
+    "ghi_chu": "Thổi phạt rất nhiều ở LaLiga 2026/27 (30,56 lỗi/trận), thẻ vàng trung bình (4,78/trận), phạt đền mùa này thấp (1 pen/9 trận)."
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-21T02:00:00+07:00",
+    "nha": {
+     "so_do": "4-4-2",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-4-2",
+       "xi": [
+        "Leo Román",
+        "Adrià Altimira",
+        "Ximo Navarro",
+        "Miguel Loureiro",
+        "Giacomo Quagliata",
+        "Mario Soriano",
+        "Lorenzo Amatucci",
+        "Marc Casadó",
+        "David Mella",
+        "Pierre-Emerick Aubameyang",
+        "Bil Nsongo"
+       ],
+       "khac_biet": "Khác Bolavip (3-4-1-2): xếp Ximo Navarro và Pierre-Emerick Aubameyang đá chính thay vì Lucas Noubi và Luismi Cruz."
+      },
+      {
+       "nguon": "Bolavip 20/12",
+       "so_do": "3-4-1-2",
+       "xi": [
+        "Leo Román",
+        "Adrià Altimira",
+        "Lucas Noubi",
+        "Miguel Loureiro",
+        "David Mella",
+        "Lorenzo Amatucci",
+        "Mario Soriano",
+        "Marc Casadó",
+        "Giacomo Quagliata",
+        "Bil Nsongo",
+        "Luismi Cruz"
+       ],
+       "khac_biet": "Lucas Noubi thay Ximo Navarro ở hàng thủ 3 trung vệ; Luismi Cruz đá thay Aubameyang do Aubameyang có dấu hiệu quá tải nhẹ (Europa Press vẫn xếp Aubameyang đá chính)."
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Thibaut Courtois",
+        "Federico Valverde",
+        "Ibrahima Konaté",
+        "Antonio Rüdiger",
+        "Marc Cucurella",
+        "Eduardo Camavinga",
+        "Aurélien Tchouaméni",
+        "Arda Güler",
+        "Jude Bellingham",
+        "Yan Diomande",
+        "Kylian Mbappé"
+       ],
+       "khac_biet": "Đồng thuận 11/11 cái tên với Bolavip và AS; MyLineups lưu ý khả năng xoay tua với Vinícius Júnior hoặc Bernardo Silva."
+      },
+      {
+       "nguon": "Bolavip / AS 20/12",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Thibaut Courtois",
+        "Federico Valverde",
+        "Ibrahima Konaté",
+        "Antonio Rüdiger",
+        "Marc Cucurella",
+        "Eduardo Camavinga",
+        "Aurélien Tchouaméni",
+        "Jude Bellingham",
+        "Arda Güler",
+        "Yan Diomande",
+        "Kylian Mbappé"
+       ],
+       "khac_biet": "Giống hệt 11 cái tên với FotMob; một số nguồn cân nhắc Vinícius Júnior hoặc Bernardo Silva."
+      }
+     ],
+     "trieu_tap": [
+      "Courtois",
+      "Lunin",
+      "Mestre",
+      "Militão",
+      "Trent",
+      "Konaté",
+      "Cucurella",
+      "Á. Carreras",
+      "Rüdiger",
+      "Mendy",
+      "Dumfries",
+      "Bellingham",
+      "Camavinga",
+      "Valverde",
+      "Tchouaméni",
+      "Arda Güler",
+      "Bernardo",
+      "Thiago",
+      "Vini Jr.",
+      "Endrick",
+      "Mbappé",
+      "C. Espí",
+      "Brahim",
+      "Yan Diomande"
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-01-21 Real Madrid–Deportivo A Coruña: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-08-21 Deportivo A Coruña–Real Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-04-27 Deportivo A Coruña–Real Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-12-11 Real Madrid–Deportivo A Coruña: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-05-14 Deportivo A Coruña–Real Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-01-10 Real Madrid–Deportivo A Coruña: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-02-15 Real Madrid–Deportivo A Coruña: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-09-20 Deportivo A Coruña–Real Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-02-24 Deportivo A Coruña–Real Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-02-24 Deportivo A Coruña–Real Madrid: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-10-01 Real Madrid–Deportivo A Coruña: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-10-01 Real Madrid–Deportivo A Coruña: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-02-27 Deportivo A Coruña–Real Madrid: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-02-27 Deportivo A Coruña–Real Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-02-27 Deportivo A Coruña–Real Madrid: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-02-27 Deportivo A Coruña–Real Madrid: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-10-04 Real Madrid–Deportivo A Coruña: FotMob không có goc_h1"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "Không lấy được xác suất thắng-hòa-thua ClubElo cho cặp đấu này từ nguồn công khai"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có tổng phạt đền chính xác cho đúng cửa sổ 41 trận 12 tháng của FotMob (sự nghiệp ~0,43 pen/trận; LaLiga 2026/27: 1 pen/9 trận)"
+    },
+    {
+     "muc": "doi_hinh.nha.trieu_tap",
+     "ly_do": "Deportivo A Coruña chưa công bố danh sách triệu tập chính thức trên nguồn công khai"
+    },
+    {
+     "muc": "gia_tham_khao.nha_cai_khac",
+     "ly_do": "Đã thử bet365, Oddspedia, OddsPortal, Flashscore, ActionNetwork: có 1X2 bet365, chưa lấy được bảng kèo hai cửa đầy đủ của nhà cái thứ hai cho chấp bàn/tài xỉu/góc/thẻ"
+    }
+   ]
+  },
+  "Getafe – Levante": {
+   "goi": "LL_truoc_2317.json",
+   "giai_doan": "truoc",
+   "thu_luc": "2026-12-20T23:18:41+07:00",
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 1.775,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 2.07
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.292,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 3.42
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 1.532,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 2.47
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 thẻ",
+     "gia1": 2.13,
+     "cua2": "Xỉu 5,5 thẻ",
+     "gia2": 1.704
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "card",
+     "moc": 6.0,
+     "cua1": "Tài 6 thẻ",
+     "gia1": 2.69,
+     "cua2": "Xỉu 6 thẻ",
+     "gia2": 1.441
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Getafe -1,5 góc",
+     "gia1": 1.98,
+     "cua2": "Levante +1,5 góc",
+     "gia2": 1.826
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Getafe -2,5 góc",
+     "gia1": 2.46,
+     "cua2": "Levante +2,5 góc",
+     "gia2": 1.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Getafe -2 góc",
+     "gia1": 2.23,
+     "cua2": "Levante +2 góc",
+     "gia2": 1.629
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Getafe -1 góc",
+     "gia1": 1.775,
+     "cua2": "Levante +1 góc",
+     "gia2": 2.02
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Getafe -0,5 góc",
+     "gia1": 1.621,
+     "cua2": "Levante +0,5 góc",
+     "gia2": 2.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.99,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.847
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.595,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.32
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.758,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.28,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.633
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.53,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.505
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.769,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.01
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 góc H1",
+     "gia1": 1.549,
+     "cua2": "Xỉu 3,5 góc H1",
+     "gia2": 2.34
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 2.08,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.704
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Getafe -0,25",
+     "gia1": 2.0,
+     "cua2": "Levante +0,25",
+     "gia2": 1.926
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Getafe -1,25",
+     "gia1": 4.3,
+     "cua2": "Levante +1,25",
+     "gia2": 1.253
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Getafe -1",
+     "gia1": 3.79,
+     "cua2": "Levante +1",
+     "gia2": 1.303
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Getafe -0,75",
+     "gia1": 2.82,
+     "cua2": "Levante +0,75",
+     "gia2": 1.488
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Getafe -0,5",
+     "gia1": 2.35,
+     "cua2": "Levante +0,5",
+     "gia2": 1.671
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Getafe 0",
+     "gia1": 1.629,
+     "cua2": "Levante 0",
+     "gia2": 2.43
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Getafe +0,25",
+     "gia1": 1.452,
+     "cua2": "Levante -0,25",
+     "gia2": 2.95
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Getafe +0,5",
+     "gia1": 1.348,
+     "cua2": "Levante -0,5",
+     "gia2": 3.45
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Getafe +0,75",
+     "gia1": 1.238,
+     "cua2": "Levante -0,75",
+     "gia2": 4.49
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.84,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 1.25,
+     "cua1": "Tài 1,25",
+     "gia1": 1.218,
+     "cua2": "Xỉu 1,25",
+     "gia2": 4.65
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.336,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.48
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.42,
+     "cua2": "Xỉu 1,75",
+     "gia2": 3.05
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.549,
+     "cua2": "Xỉu 2",
+     "gia2": 2.6
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.11,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.8
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.43,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.613
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.99,
+     "cua2": "Xỉu 3",
+     "gia2": 1.426
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-20T23:17:29+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 3.36,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.355
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bet365",
+     "gia": {
+      "Getafe": 2.35,
+      "Hòa": 3.1,
+      "Levante": 3.3
+     },
+     "thoi_diem": "2026-12-20T23:25:00+07:00"
+    }
+   ],
+   "gia_goi_truoc": [],
+   "t20": null,
+   "trong_tai": {
+    "ten": "José Luis Munuera Montero",
+    "quoc_tich": "Tây Ban Nha",
+    "mau_12_thang": {
+     "tran": 40,
+     "vang_tb": 3.98,
+     "tb_giai": 4.43,
+     "do": 7,
+     "pen": null,
+     "loi_tb": 25.45
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "LaLiga 2026/27",
+      "tran": 9,
+      "vang_tb": 3.0,
+      "do": 1,
+      "pen": 6,
+      "loi_tb": 22.11
+     }
+    ],
+    "to_var": "Trợ lý Adrián Díaz, Antonio Ramón Martínez; TT4 Gerard Brull; VAR Alejandro Muñiz; AVAR Miguel Sesma",
+    "ghi_chu": "Rút thẻ thấp ở LaLiga 2026/27 (3,00 vàng/trận, 22,11 lỗi/trận) nhưng tỷ lệ thổi phạt đền rất cao mùa này (6 pen/9 trận)."
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-20T23:30:00+07:00",
+    "nha": {
+     "so_do": "4-3-3",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-3-3",
+       "xi": [
+        "David Soria",
+        "Andrés García",
+        "Sebastián Boselli",
+        "Zaid Abner Romero",
+        "Johan Mojica",
+        "Francho Serrano",
+        "Nemanja Gudelj",
+        "Mario Martín",
+        "Iván Azón",
+        "Enes Ünal",
+        "Martín Satriano"
+       ],
+       "khac_biet": "Xếp sơ đồ 4-3-3 với 4 hậu vệ, khác BeSoccer/Bolavip (5-3-2, cùng 11 cái tên nhưng kéo Gudelj xuống hàng thủ) và MyLineups (nêu Duarte, Alderete, Arambarri, Milla)."
+      },
+      {
+       "nguon": "BeSoccer / Bolavip 20/12",
+       "so_do": "5-3-2",
+       "xi": [
+        "David Soria",
+        "Andrés García",
+        "Sebastián Boselli",
+        "Nemanja Gudelj",
+        "Zaid Abner Romero",
+        "Johan Mojica",
+        "Francho Serrano",
+        "Mario Martín",
+        "Iván Azón",
+        "Martín Satriano",
+        "Enes Ünal"
+       ],
+       "khac_biet": "Cùng 11 cầu thủ với FotMob nhưng bố trí 5 hậu vệ với Gudelj đá trung vệ; MyLineups nêu phương án nhân sự cũ hơn."
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Mathew Ryan",
+        "Nacho Pérez",
+        "Adrián De La Fuente",
+        "Aïssa Mandi",
+        "Marc Santos",
+        "Hugo Sotelo",
+        "Jon Olasagasti",
+        "Roger Brugué",
+        "Enzo Bardeli",
+        "Iván Romero",
+        "Petar Ratkov"
+       ],
+       "khac_biet": "Khác Statz.ai (4-4-2): xếp Hugo Sotelo đá chính thay vì Axel Tape; đồng thuận 11/11 cái tên với BeSoccer/Bolavip."
+      },
+      {
+       "nguon": "Statz.ai 20/12",
+       "so_do": "4-4-2",
+       "xi": [
+        "Mathew Ryan",
+        "Nacho Pérez",
+        "Adrián De La Fuente",
+        "Aïssa Mandi",
+        "Marc Santos",
+        "Roger Brugué",
+        "Jon Olasagasti",
+        "Axel Tape",
+        "Enzo Bardeli",
+        "Iván Romero",
+        "Petar Ratkov"
+       ],
+       "khac_biet": "Axel Tape đá chính thay Hugo Sotelo; BeSoccer/Bolavip chọn đúng 11 cái tên như FotMob theo sơ đồ 4-3-3."
+      }
+     ],
+     "trieu_tap": [
+      "P. Cuñat",
+      "Ryan",
+      "Á. Primo",
+      "Mandi",
+      "Ndukwe",
+      "Dela",
+      "Cabello",
+      "Víctor G.",
+      "Nacho Pérez",
+      "M. Santos",
+      "Hugo Sotelo",
+      "Olasagasti",
+      "Tape",
+      "Bardeli",
+      "Thiago",
+      "Pablo Rosón",
+      "Calatrava",
+      "R. Brugué",
+      "I. Romero",
+      "Ratkov",
+      "Musuayi",
+      "Etta Eyong",
+      "P. Cortés"
+     ]
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-01-04 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-02-05 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-10-16 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-05-16 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-12-05 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-07-20 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-12-02 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-02-02 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-10-06 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-03-11 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-10-21 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-04-08 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-10-31 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-02-20 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-09-27 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-04-26 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-12-09 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-04-19 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-11-30 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-03-10 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-03-10 Levante–Getafe: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-10-21 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-10-21 Getafe–Levante: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-01-29 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-01-29 Levante–Getafe: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-08-28 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-08-28 Getafe–Levante: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-01-30 Levante–Getafe: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-01-30 Levante–Getafe: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-01-30 Levante–Getafe: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-01-30 Levante–Getafe: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-09-12 Getafe–Levante: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2010-09-12 Getafe–Levante: FotMob không có goc_ft"
+    },
+    {
+     "muc": "elo.ce",
+     "ly_do": "Không lấy được xác suất thắng-hòa-thua ClubElo cho cặp đấu này từ nguồn công khai"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có tổng phạt đền chính xác cho đúng cửa sổ 40 trận 12 tháng của FotMob (tham khảo StatsBet ~0,37 pen/trận; LaLiga 2026/27: 6 pen/9 trận)"
+    },
+    {
+     "muc": "doi_hinh.nha.trieu_tap",
+     "ly_do": "Getafe chưa công bố danh sách triệu tập chính thức trên nguồn công khai"
+    },
+    {
+     "muc": "gia_tham_khao.nha_cai_khac",
+     "ly_do": "Đã thử bet365, Oddschecker, OddsPortal, Flashscore, SportsGambler: có 1X2 bet365, chưa lấy được bảng kèo hai cửa đầy đủ của nhà cái thứ hai cho chấp bàn/tài xỉu/góc/thẻ"
+    }
+   ]
+  }
+ }
+}
