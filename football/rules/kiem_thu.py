@@ -2901,5 +2901,15 @@ def _ca_mr_tuong_thich():
     return ok
 CASES+=[('39','Tương thích (Nam 21/12) – mẫu cũ không có chỉ số theo hiệp, mẫu mới, mẫu trộn/ESPN None: v1 giữ nguyên kết quả, v2 không lỗi, thiếu số thì lùi về công thức cũ',_ca_mr_tuong_thich)]
 
+def _ca39_ax_pinnacle():
+    from khuon import gon
+    from rules import keo_mo_rong as MR
+    src='Pinnacle 2026-12-21T14:53:35+07:00 • Pinnacle Arcadia guest'
+    ok=gon.MO_RONG==MR.MA
+    ok&=all(gon.ax(dict(mk=mk,s={'odds':1.9},price_src=src))=='Giá lúc 14:53 21/12' for mk in MR.MA)
+    ok&=gon.ax(dict(mk='btts',s={'odds':1.9},price_src='người dùng'))=='Giá người dùng gửi'
+    return ok and gon.ax(dict(mk='cor',s={'odds':1.9},price_src=src))=='Giá người dùng gửi'   # góc/thẻ: giá Pinnacle đi qua gói Anti
+CASES+=[('39','Mục 39(e) – cột AX kèo mở rộng giá Pinnacle máy ghi "Giá lúc <giờ VN>", không ghi nhầm "Giá người dùng gửi" (lỗi PL 22/12 AX650–654)',_ca39_ax_pinnacle)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
