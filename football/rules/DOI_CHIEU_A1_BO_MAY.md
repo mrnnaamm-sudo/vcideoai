@@ -1,16 +1,16 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 21/12/2026 15:10 (giờ VN) • Mã phiên bản quy chuẩn: **7b5d446db30f** • Bộ máy ghim: **7b5d446db30f**
-**KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
+Lập lúc 21/12/2026 15:11 (giờ VN) • Mã phiên bản quy chuẩn: **7b5d446db30f** • Bộ máy ghim: **7b5d446db30f**
+**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | — | LỆCH | chưa đọc |
-| Ngoại hạng Anh | — | LỆCH | chưa đọc |
-| La Liga | — | LỆCH | chưa đọc |
-| Bundesliga | — | LỆCH | chưa đọc |
-| Europa League | — | LỆCH | chưa đọc |
-| J1 League | — | LỆCH | chưa đọc |
+| Champions League | 7b5d446db30f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 7b5d446db30f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 7b5d446db30f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 7b5d446db30f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 7b5d446db30f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 7b5d446db30f | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
 ## 2. Ca kiểm ý nghĩa: 299/299 ĐẠT
 
