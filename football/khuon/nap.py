@@ -174,6 +174,47 @@ def thong_ke_mau(md,giai):
     return values,sources
 
 
+def chi_so_them(d,i,j):
+    """Nâng cấp kèo mở rộng (Nam 21/12, bước 1): chỉ số FotMob theo hiệp cho từng đội (i = đội mẫu, j = đối thủ).
+    Thiếu số → None (không bao giờ thay bằng 0). Dùng cho BTTS (npxG), H1 (xG/sút trúng/góc H1) và góc đội (tạt, cánh)."""
+    c=d['content']; S=stats_of(c); S1=stats_of(c,'FirstHalf')
+    out={}
+    def cap(key,src,tag):
+        v=src.get(key)
+        a,b=(_num(v[i]),_num(v[j])) if v and len(v)==2 else (None,None)
+        out[tag+'f']=a; out[tag+'a']=b
+    for key,tag in (('corners','c1'),('expected_goals','xg1'),('expected_goals_non_penalty','npxg1'),
+                    ('ShotsOnTarget','sot1'),('big_chance','bc1'),('touches_opp_box','tb1')):
+        cap(key,S1,tag)
+    for key,tag in (('expected_goals_non_penalty','npxg'),('expected_goals_set_play','xgsp'),('ShotsOnTarget','sot'),
+                    ('big_chance','bc'),('touches_opp_box','tb')):
+        cap(key,S,tag)
+    cr=S.get('accurate_crosses')
+    from corner_style import _att
+    out['crf'],out['cra']=((_att(cr[i])[1],_att(cr[j])[1]) if cr else (None,None))   # số quả tạt thử
+    z=c.get('attackingZones') or {}
+    side=lambda k:((z.get(k) or {}).get('total') or {})
+    zi,zj=side('home' if i==0 else 'away'),side('away' if i==0 else 'home')
+    out['wide']=(zi['left']+zi['right'])/100 if {'left','right'}<=zi.keys() else None
+    out['wide_a']=(zj['left']+zj['right'])/100 if {'left','right'}<=zj.keys() else None
+    shots=(c.get('shotmap') or {}).get('shots')
+    if shots is None:
+        out['penf']=out['pena']=None
+    else:
+        ids=[str(d['general'][k]['id']) for k in ('homeTeam','awayTeam')]
+        pen=lambda t:sum(1 for s in shots if str(s.get('teamId'))==t and s.get('situation')=='Penalty')
+        out['penf'],out['pena']=pen(ids[i]),pen(ids[j])
+    ev=((c.get('matchFacts') or {}).get('events') or {}).get('events')
+    if ev is None:
+        out['phut_f']=out['phut_a']=None
+    else:
+        goals=[e for e in ev if e.get('type')=='Goal' and isinstance(e.get('time'),int)]
+        mine=lambda e:bool(e.get('isHome'))==(i==0)
+        out['phut_f']=[e['time'] for e in goals if mine(e)]
+        out['phut_a']=[e['time'] for e in goals if not mine(e)]
+    return out
+
+
 def ban_ghi(mid,tid,tour_name,*,expected=None):
     """Một trận mẫu từ FotMob, kèm nguồn từng nhóm thống kê."""
     d=FM.tran(mid,True,expected=expected)
@@ -207,7 +248,8 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
         cards=diem_the(d,yc0,rc0) if yc0 and rc0 else None,
         xgf=xg[i] if xg else None,xga=xg[j] if xg else None,
         fouls=(_pair(stats_of(d['content']).get('fouls')) or (None,None))[i],
-        nguon=d['_fotmob']['source'],nguon_ft=src['cf_ca'],nguon_h1=src['h1'],nguon_so_lieu=src)
+        nguon=d['_fotmob']['source'],nguon_ft=src['cf_ca'],nguon_h1=src['h1'],nguon_so_lieu=src,
+        **chi_so_them(d,i,j))
 
 
 def ban_ghi_espn(f,tid,tour,es):
