@@ -1,0 +1,13 @@
+
+Lệch Anti↔máy: C39.2 Chelsea–Aston Villa btts: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.5 1.478/2.76); C39.2 Chelsea–Aston Villa tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.758/2.01); C39.2 Chelsea–Aston Villa tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 2.12/1.676); C39.2 Chelsea–Aston Villa hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 2.1/1.787); C39.2 Chelsea–Aston Villa tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 1.877/1.962)
+=== vòng 1 rc=0
+Đã hoàn thiện phần dữ liệu web theo khuôn `anti-1` cho trận Chelsea – Aston Villa (Premier League 2026/27, vòng 16) trong tệp [PL_truoc_1444.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-22/PL_truoc_1444.json), giữ nguyên toàn bộ phần máy (`gia`, `keo_them`, `pinnacle_mo`, `phong_do`, `doi_dau`, `tong_hop`, `bxh_may`, `lich_may`, `xi_fotmob`, `may_luc`):
+
+- **Định danh & Elo (ClubElo):** Bổ sung vòng đấu, sức chứa sân Stamford Bridge (41.841 chỗ), hạng ClubElo (`hang_nha`: 15, `hang_khach`: 11) và xác suất `ce` (41,9% / 29,1% / 29,0%).
+- **Trọng tài & VAR:** John Brooks (Anh), trợ lý Adam Nunn & Akil Howson, TT4 Elliot Bell, VAR Paul Howard, AVAR Gary Beswick; bổ sung mẫu PL 2026/27 (9 trận, 5,56 vàng/trận, 4 đỏ, 3 pen, 22,11 lỗi/trận) và PL 2025/26 (13 trận, 4,15 vàng/trận, 2 đỏ, 2 pen). Tổng pen 12 tháng đủ 30 trận không công khai nên để `null` và ghi vào `thieu`.
+- **BXH & Lịch:** Hoàn thiện BXH giải đang đá, VĐQG, mục tiêu và chép `san` từ `bxh_may`; lịch trận trước/trận kế (cả hai đội đã bị loại khỏi Carabao Cup; Chelsea không dự cúp châu Âu, Aston Villa đá UCL lượt kế 19/01/2027).
+- **Đội hình & Lực lượng:** 2 nguồn XI dự kiến cho mỗi đội (`FotMob (xi_fotmob)` và `Sports Mole / Evening Standard` / `Statz.ai`), làm rõ mâu thuẫn `João Pedro`, `Jamie Gittens`, `Alejandro Garnacho` (không đủ điều kiện gặp CLB chủ quản Chelsea) và các ca chấn thương/hồi phục.
+- **Kèo mở rộng A1 mục 39:** Đã tìm kiếm trên các trang công khai (Oddschecker, OddsPortal, Oddspedia, WinComparator, Betfair, FanDuel, Covers, Sportsgambler, Squawka, Sky Bet, Forebet, Tips.gg) nhưng không thu được cặp giá thập phân đủ 2 cửa chính xác cùng nhà cái khác Pinnacle cho 5 mã (`btts`, `tt_goc_nha`, `tt_goc_khach`, `hc_h1`, `tot_h1`) nên đã ghi vào `thieu` kèm danh sách trang đã thử (đã có đủ giá Pinnacle máy).
+
+1 trận, 24 mục thiếu, football/khuon/anti_goi/2026-12-22/PL_truoc_1444.json
+
