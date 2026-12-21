@@ -345,6 +345,10 @@ def _grade(b):
     if mk=='cor' and s['side']==1 and t!='C' and ap40(b):
         t='C'; step('40','Xỉu góc FT tối đa C (review RR 4 tuần: Xỉu góc FT 124 kèo −13,2R)','C')
         notes.append('Mục 40(a): Xỉu góc FT tối đa C (không vào)')
+    # mục 41(c) (Nam 21/12): chấp bàn H1 lên B/A cần EV ≥ 8% (backtest giá thật 12–21/12: EV ≥ 5% 25 kèo −3,7R; EV ≥ 8% 15 kèo −1,1R)
+    if mk=='hc_h1' and t in ('A','B') and (s.get('ev') or 0)<0.08 and ap40(b):
+        t='C+'; step('41','Chấp bàn H1: EV dưới 8% → tối đa C+','C+')
+        notes.append('Mục 41(c): chấp bàn H1 cần EV ≥ 8% mới lên B')
     return dict(t=t,steps=steps,notes=notes)
 
 def grade(b):

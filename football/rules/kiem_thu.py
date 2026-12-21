@@ -2911,5 +2911,29 @@ def _ca39_ax_pinnacle():
     return ok and gon.ax(dict(mk='cor',s={'odds':1.9},price_src=src))=='Giá người dùng gửi'   # góc/thẻ: giá Pinnacle đi qua gói Anti
 CASES+=[('39','Mục 39(e) – cột AX kèo mở rộng giá Pinnacle máy ghi "Giá lúc <giờ VN>", không ghi nhầm "Giá người dùng gửi" (lỗi PL 22/12 AX650–654)',_ca39_ax_pinnacle)]
 
+# ---- A1 mục 41 (Nam 21/12 15:00): nâng cấp kèo mở rộng theo backtest 252 trận ----
+def _ca41_mo_hinh():
+    import copy as _c
+    from model import evaluate, mo_rong_eval, W41
+    H=[_mr_q(2,1,True,cf=7,ca=3,g1=(1,0)) for _ in range(15)]; A=[_mr_q(1,1,False,cf=4,ca=6,g1=(0,1)) for _ in range(15)]
+    od={'btts':(0.5,1.60,2.40),'tgn':(5.5,1.90,1.90),'tgk':(4.5,1.90,1.90),'hc_h1':(-0.25,2.00,1.85),'tot_h1':(1.25,1.95,1.90)}
+    kv={'lh':1.6,'la':1.1}; e=mo_rong_eval(_c.deepcopy(H),_c.deepcopy(A),od,kv)
+    kv1={'lh':1.6,'la':1.1}; e1=mo_rong_eval(_c.deepcopy(H),_c.deepcopy(A),od,kv1,ban='v1')
+    s=e['btts']['sides'][0]; ok=W41==(0.6,0.2,0.2) and abs(s['pe']-(0.6*s['pm']+0.2*s['psa']+0.2*s['pf']))<1e-9
+    k=e['tgk']['sides'][0]; ok&=abs(k['pe']-(0.6*k['pm']+0.2*k['psa']+0.2*k['pf']))<1e-9
+    ok&=e['tgn']==e1['tgn'] and e['tot_h1']==e1['tot_h1'] and e['hc_h1']==e1['hc_h1']   # góc nhà, H1 giữ nguyên
+    ok&=e['tgk']!=e1['tgk'] and e['btts']!=e1['btts']
+    return ok
+def _ca41_chap_h1():
+    def mk(ev,kick):
+        a=bet('hc_h1',line=-0.25,ev=ev,evm=0.03,kick=kick)
+        a.update(H=[_mr_q(2,1,True) for _ in range(10)],A=[_mr_q(1,2,False) for _ in range(10)],kv={'lh':1.5,'la':1.2,'btts':0.55,'lh1':0.6,'la1':0.5,'tgn':6,'tgk':4})
+        return G(a)
+    co=lambda g:any(n.startswith('Mục 41(c)') for n in g['notes'])
+    g,g8,gc=mk(0.06,K40),mk(0.09,K40),mk(0.06,K40_CU)
+    return g['t']=='C+' and co(g) and g8['t'] in ('A','B') and not co(g8) and gc['t']=='B' and not co(gc)
+CASES+=[('41','Mục 41(a)(b) – BTTS và góc đội khách trọng số 60/20/20, góc khách không co về mốc; góc đội nhà, chấp/Tài Xỉu H1 giữ mô hình cũ',_ca41_mo_hinh),
+        ('41','Mục 41(c) – chấp bàn H1 EV < 8% không lên B (tối đa C+), trận trước 22/12 giữ quy tắc cũ',_ca41_chap_h1)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

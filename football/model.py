@@ -270,12 +270,15 @@ def kv_v2(H,A,kv):
         disp=max(1.0,min(1.8,(sum((x-m)**2 for x in v)/(len(v)-1))/m)) if v and len(v)>=6 and m else 1.3
         kv[mk]=base; kv[mk+'_disp']=disp
     return kv
-def mo_rong_eval(H,A,od,kv,ban='v1'):
+W41=(0.6,0.2,0.2)   # mục 41: BTTS và góc đội khách – trọng số mô hình/mẫu/thị trường
+def mo_rong_eval(H,A,od,kv,ban='41'):
     """Mục 39: od = {mã: (mốc, giá cửa 1, giá cửa 2)}; kv = kỳ vọng của evaluate (lh, la). Ghi thêm kv btts/lh1/la1/tgn/tgk.
     BTTS: Poisson độc lập lh, la (bản trận FT của evaluate) → P(cả hai ≥ 1); mẫu = tỷ lệ BTTS hai đội.
     H1: lh, la × tỷ lệ bàn H1/FT của hai mẫu (keo_mo_rong.ty_le_h1) → ma trận tỷ số H1; mẫu = tỷ số H1 từng trận.
     Góc đội: như chấp góc mục 30 (kỳ vọng góc đội = (góc được hưởng + góc đối thủ để hưởng)/2, NB phương sai 1,3×)
-    và như góc FT mục 8 (co 50% về mốc thị trường, trọng số 10/30/60)."""
+    và như góc FT mục 8 (co 50% về mốc thị trường, trọng số 10/30/60).
+    Mục 41 (ban='41', mặc định): BTTS trọng số 60/20/20; góc đội KHÁCH không co về mốc, trọng số 60/20/20.
+    ban='v1' = bản trước mục 41 (chỉ để backtest/đối chiếu hồ sơ cũ); ban='v2' = bản thử nghiệm backtest 21/12."""
     from rules import keo_mo_rong as MR
     lh,la=kv['lh'],kv['la']
     kv['btts']=(1-math.exp(-lh))*(1-math.exp(-la))
@@ -305,12 +308,14 @@ def mo_rong_eval(H,A,od,kv,ban='v1'):
             vals=[MR.gia_tri(mk,q,True) for q in H]+[MR.gia_tri(mk,q,False) for q in A]
             vals=[z for z in vals if z is not None]
             so=[settle(z-line) for z in vals]; ps1,n=rate(so); ps2,_=rate([-x for x in so])
-            if mk=='btts': pmf=[1-kv['btts'],kv['btts']]; w=(0.4,0.3,0.3)
+            if mk=='btts': pmf=[1-kv['btts'],kv['btts']]; w=W41 if ban=='41' else (0.4,0.3,0.3)
             elif mk=='tot_h1':
                 pmf=[0]*16
                 for i,row in enumerate(M1):
                     for j,p in enumerate(row): pmf[i+j]+=p
                 w=(0.4,0.3,0.3)
+            elif mk=='tgk' and ban=='41':
+                lam=kv[mk]; pmf=nb_pmf(lam,lam*1.3); w=W41
             else:
                 lam=(kv[mk]+line)/2; pmf=nb_pmf(lam,lam*kv.get(mk+'_disp',1.3)); w=(0.1,0.3,0.6)
             ev1=tot_ev(pmf,line,o1,True) if o1 else None; ev2=tot_ev(pmf,line,o2,False) if o2 else None

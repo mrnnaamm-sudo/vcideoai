@@ -1,18 +1,18 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 21/12/2026 09:26 (giờ VN) • Mã phiên bản quy chuẩn: **be9c014db252** • Bộ máy ghim: **be9c014db252**
-**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
+Lập lúc 21/12/2026 15:10 (giờ VN) • Mã phiên bản quy chuẩn: **7b5d446db30f** • Bộ máy ghim: **7b5d446db30f**
+**KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | be9c014db252 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | be9c014db252 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | be9c014db252 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | be9c014db252 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | be9c014db252 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | be9c014db252 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | — | LỆCH | chưa đọc |
+| Ngoại hạng Anh | — | LỆCH | chưa đọc |
+| La Liga | — | LỆCH | chưa đọc |
+| Bundesliga | — | LỆCH | chưa đọc |
+| Europa League | — | LỆCH | chưa đọc |
+| J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 295/295 ĐẠT
+## 2. Ca kiểm ý nghĩa: 299/299 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -57,8 +57,9 @@ Lập lúc 21/12/2026 09:26 (giờ VN) • Mã phiên bản quy chuẩn: **be9c0
 | 36 | THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER (Nam duyệt 15/12, | d1e8e282c8dd | d1e8e282c8dd | ✔ | Quy trình theo lịch • rules/thu_36.py (shadow, nhan_gia, ly_do_doi, dong_ghi_chu, bao_cao; ĐANG THỬ 15–28/12, chỉ ghi nhận); khuon/chay.py + khuon/chot.py gắn hồ sơ dòng và in SHADOW 36 / NHÃN GIÁ 36 / LÝ DO ĐỔI TIER 36; ghi chú ô C1 qua cong_chan.ghi_chu_tier_ke_hoach + khuon/ghi_chu_tier (phần Theo dõi ĐANG THỬ); rules/doi_tier.py ly_do_36; khuon/ket_qua.py báo cáo ngày | 3/3 |
 | 37 | KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, | e8976193bf8e | e8976193bf8e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '37(a)' • engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37 | 3/3 |
 | 38 | HIỂN THỊ THAY ĐỔI LÚC CHỐT T−20 VÀ RR HAI DÒNG MỖI NHÓM (Nam 18/12/2026, "/#", m | 0f2e61297e79 | 0f2e61297e79 | ✔ | Khuôn ghi sheet • rules/doi_chot.py: them_doi_chot (khung A5 qua khuon/hien_thi.a5_chuan / ke_hoach_j1: cột Tier cũ → mới, khối TOP/Ưu tiên trước → sau, RR 2 dòng/nhóm), ke_hoach_bn (ô BN/CL BK qua khuon/chot.py), keo_truoc_chot + ghep_nhom (khuon/ket_qua.py: ô BO/CL BL, RR ngày/tuần 2 dòng), ke_hoach_mau_tier (màu tier); bo_suat_ha_tier + khóa kG (Nam 19/12: giữ dòng, trống nhãn TOP/Ưu tiên của kèo hạ khỏi A/B, C38.5), ke_hoach_mau_tier_top (màu tier cột F khối TOP, C38.6); cổng C38 trong hien_thi.loi_khung | 6/6 |
-| 39 | KÈO MỞ RỘNG – BTTS, GÓC TỔNG TỪNG ĐỘI, CHẤP BÀN H1, TÀI/XỈU BÀN H1 (Nam 21/12/20 | eb7352d58033 | eb7352d58033 | ✔ | Mô hình xác suất (model.py) • rules/keo_mo_rong.py (mã, số đo từng trận, xu hướng 14(8b), mục 15, chấm sau trận, H2H, chữ cửa) + model.mo_rong_eval (BTTS Poisson, H1 = FT × tỷ lệ bàn H1, góc đội NB co về mốc 10/30/60); khuon/anti_may.pinnacle_giai (BTTS trận đặc biệt, góc đội team_total, chấp/Tài Xỉu H1) + khuon/chay.gia_may; nap.py g1f/g1a; khối 5 dòng riêng trong vùng kèo chính (chay.py dong_keo); ket_qua.so_do; h2h.gia_tri; cổng C39 (noi_dung.loi_39, anti.py C39.2 đối chiếu Anti↔máy) | 5/5 |
+| 39 | KÈO MỞ RỘNG – BTTS, GÓC TỔNG TỪNG ĐỘI, CHẤP BÀN H1, TÀI/XỈU BÀN H1 (Nam 21/12/20 | eb7352d58033 | eb7352d58033 | ✔ | Mô hình xác suất (model.py) • rules/keo_mo_rong.py (mã, số đo từng trận, xu hướng 14(8b), mục 15, chấm sau trận, H2H, chữ cửa) + model.mo_rong_eval (BTTS Poisson, H1 = FT × tỷ lệ bàn H1, góc đội NB co về mốc 10/30/60); khuon/anti_may.pinnacle_giai (BTTS trận đặc biệt, góc đội team_total, chấp/Tài Xỉu H1) + khuon/chay.gia_may; nap.py g1f/g1a; khối 5 dòng riêng trong vùng kèo chính (chay.py dong_keo); ket_qua.so_do; h2h.gia_tri; cổng C39 (noi_dung.loi_39, anti.py C39.2 đối chiếu Anti↔máy) | 7/7 |
 | 40 | ĐIỀU CHỈNH THEO REVIEW RR 4 TUẦN 23/11–21/12 (Nam duyệt 21/12/2026 09 | 742105737ac5 | 742105737ac5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '40' • engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40 | 4/4 |
+| 41 | NÂNG CẤP KÈO MỞ RỘNG THEO BACKTEST (Nam duyệt 21/12/2026 15 | 1ed387f05788 | 1ed387f05788 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '41' • model.mo_rong_eval ban='41' (BTTS, góc đội khách 60/20/20 không co) + engine bước 41 (chấp bàn H1 EV ≥ 8% mới lên B) + nap.chi_so_them; ca kiểm 41 | 2/2 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -795,6 +796,8 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 39(d)(f) – chấm sau trận BTTS/H1/góc đội đúng số đo; H2H theo góc nhìn đội nhà hiện tại
 - ✔ ĐẠT — Mục 39(e) – giá Pinnacle máy gồm BTTS trận đặc biệt + kèo H1; đối chiếu chéo Anti ↔ Pinnacle C39.2 (lệch > 0,15, thiếu một bên); gia_chinh đọc keo_them
 - ✔ ĐẠT — Mục 39(a)/0(h)(2) – nhãn 5 thị trường trên Sheet nhận đúng mã, khối 5 kèo ở cuối danh sách mọi giải, mục bắt buộc kèo cũ không đổi
+- ✔ ĐẠT — Tương thích (Nam 21/12) – mẫu cũ không có chỉ số theo hiệp, mẫu mới, mẫu trộn/ESPN None: v1 giữ nguyên kết quả, v2 không lỗi, thiếu số thì lùi về công thức cũ
+- ✔ ĐẠT — Mục 39(e) – cột AX kèo mở rộng giá Pinnacle máy ghi "Giá lúc <giờ VN>", không ghi nhầm "Giá người dùng gửi" (lỗi PL 22/12 AX650–654)
 
 ### Mục 40 — ✔ khớp (mã 742105737ac5)
 **A1:**
@@ -808,3 +811,14 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 40(b) – Xỉu thẻ đạt lọc T1 (C+) trận từ 22/12 → C; trận trước 22/12 giữ C+
 - ✔ ĐẠT — Mục 40(c) – kèo thiếu giá trận từ 22/12: tier C, ghi BỎ kèo (không vào, không hỏi giá)
 - ✔ ĐẠT — Mục 40(d) – bỏ nhãn TOP trận từ 22/12: vẫn xếp Ưu tiên 1/2, không gán ★ TOP; trận trước 22/12 giữ TOP
+
+### Mục 41 — ✔ khớp (mã 1ed387f05788)
+**A1:**
+
+41. NÂNG CẤP KÈO MỞ RỘNG THEO BACKTEST (Nam duyệt 21/12/2026 15:00–15:09, mọi tab kèo, trận đá từ 22/12/2026 giờ VN; căn cứ backtest 252 trận 23/11–21/12 sáu giải + giá thật Pinnacle 78 trận 12–21/12, thư mục danh_gia_a1_4tuan/backtest_5keo). Sửa mục 39(b) như sau, phần còn lại của mục 39 giữ nguyên. (a) BTTS: mô hình giữ Poisson độc lập; trọng số mục 8 đổi 40/30/30 → 60/20/20 (mô hình/mẫu/thị trường) – Brier toàn tập giảm có ý nghĩa. (b) GÓC ĐỘI KHÁCH (tgk): KHÔNG co kỳ vọng về mốc nhà cái, nhị thức âm phương sai 1,3 × trung bình, trọng số 60/20/20 – giá thật T−20 +9,1R/37 kèo, Brier giảm. Góc đội nhà (tgn) GIỮ co 50% và 10/30/60 (bản mới −3,7R/37 kèo). (c) CHẤP BÀN H1: giữ mô hình và trọng số 40/30/30 (32 cấu hình – λ H1 trực tiếp từ xG/bàn H1, tỷ lệ H1 riêng, Dixon–Coles – không cải thiện RR); kèo chỉ lên B/A khi EV ≥ 8%, dưới 8% tối đa C+ (EV ≥ 5%: 25 kèo −3,7R; EV ≥ 8%: 15 kèo −1,1R). (d) TÀI/XỈU BÀN H1: giữ tỷ lệ bàn H1 chung (tỷ lệ riêng từng đội Brier tốt hơn nhưng giá thật +8,9R so với +10,4R) – theo dõi, backtest lại 04/01/2027 cùng góc đội nhà. (e) DỮ LIỆU: mẫu mỗi trận có thêm chỉ số FotMob theo hiệp (góc H1 từng đội, xG/npxG H1 và FT, xG bóng chết, sút trúng, cơ hội lớn, chạm vòng cấm, số quả tạt, tỷ lệ tấn công cánh, phút ghi/thủng bàn, phạt đền); thiếu số → để trống, không thay bằng 0; mẫu cũ/ESPN thiếu trường vẫn chấm đúng như trước. (f) BỘ MÁY: model.mo_rong_eval (ban='41' mặc định, W41; 'v1' bản trước mục 41 chỉ để đối chiếu), rules/engine.py bước '41', khuon/nap.chi_so_them; ca kiểm 41 + ca tương thích 39 trong rules/kiem_thu.py.
+
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '41' • model.mo_rong_eval ban='41' (BTTS, góc đội khách 60/20/20 không co) + engine bước 41 (chấp bàn H1 EV ≥ 8% mới lên B) + nap.chi_so_them; ca kiểm 41
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 41(a)(b) – BTTS và góc đội khách trọng số 60/20/20, góc khách không co về mốc; góc đội nhà, chấp/Tài Xỉu H1 giữ mô hình cũ
+- ✔ ĐẠT — Mục 41(c) – chấp bàn H1 EV < 8% không lên B (tối đa C+), trận trước 22/12 giữ quy tắc cũ
