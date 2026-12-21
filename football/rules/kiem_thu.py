@@ -2935,5 +2935,18 @@ def _ca41_chap_h1():
 CASES+=[('41','Mục 41(a)(b) – BTTS và góc đội khách trọng số 60/20/20, góc khách không co về mốc; góc đội nhà, chấp/Tài Xỉu H1 giữ mô hình cũ',_ca41_mo_hinh),
         ('41','Mục 41(c) – chấp bàn H1 EV < 8% không lên B (tối đa C+), trận trước 22/12 giữ quy tắc cũ',_ca41_chap_h1)]
 
+def _ca41_cong_lech():
+    import datetime as _d
+    from rules import kiem_lech_tt as KL
+    def o(mk,w):
+        pm,ps,pf,od=0.55,0.6,0.5,2.0; psa=(ps+pf)/2; ev=od*(w[0]*pm+w[1]*psa+w[2]*pf)-1
+        return dict(mk=mk,odds=od,pf=pf,ps=ps,psa=psa,evm=pm*od-1,ev=ev,time='03:00',tab='PL',row=650,lab='x',side=0,
+                    sides=[dict(odds=2.0),dict(odds=2.0)],steps=[],notes=[],t='C')
+    d=_d.date(2026,12,22)
+    e41,_,_=KL.kiem([o('btts',(0.6,0.2,0.2)),o('tgk',(0.6,0.2,0.2)),o('btts',(0.4,0.3,0.3)),o('tgk',(0.1,0.3,0.6))],d)
+    esai,_,_=KL.kiem([o('tgn',(0.6,0.2,0.2))],d)
+    return not e41 and len(esai)==1
+CASES+=[('41','Mục 41 – cổng kiểm EV mục 8 nhận trọng số 60/20/20 cho BTTS/góc đội khách (và trọng số cũ cho hồ sơ trước), góc đội nhà vẫn 10/30/60',_ca41_cong_lech)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
