@@ -1,18 +1,18 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 21/12/2026 09:08 (giờ VN) • Mã phiên bản quy chuẩn: **7ec8096d3e60** • Bộ máy ghim: **7ec8096d3e60**
-**KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
+Lập lúc 21/12/2026 09:24 (giờ VN) • Mã phiên bản quy chuẩn: **be9c014db252** • Bộ máy ghim: **be9c014db252**
+**KẾT LUẬN: LỆCH – DỪNG PHÂN TÍCH**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 7ec8096d3e60 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 7ec8096d3e60 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 7ec8096d3e60 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 7ec8096d3e60 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 7ec8096d3e60 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 7ec8096d3e60 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | — | LỆCH | chưa đọc |
+| Ngoại hạng Anh | — | LỆCH | chưa đọc |
+| La Liga | — | LỆCH | chưa đọc |
+| Bundesliga | — | LỆCH | chưa đọc |
+| Europa League | — | LỆCH | chưa đọc |
+| J1 League | — | LỆCH | chưa đọc |
 
-## 2. Ca kiểm ý nghĩa: 291/291 ĐẠT
+## 2. Ca kiểm ý nghĩa: 295/295 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -58,6 +58,7 @@ Lập lúc 21/12/2026 09:08 (giờ VN) • Mã phiên bản quy chuẩn: **7ec80
 | 37 | KIỂM T−20 – KÈO GÓC THEO XI CHÍNH THỨC VÀ R GỢI Ý (Nam 15/12/2026, mọi tab kèo, | e8976193bf8e | e8976193bf8e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '37(a)' • engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37 | 3/3 |
 | 38 | HIỂN THỊ THAY ĐỔI LÚC CHỐT T−20 VÀ RR HAI DÒNG MỖI NHÓM (Nam 18/12/2026, "/#", m | 0f2e61297e79 | 0f2e61297e79 | ✔ | Khuôn ghi sheet • rules/doi_chot.py: them_doi_chot (khung A5 qua khuon/hien_thi.a5_chuan / ke_hoach_j1: cột Tier cũ → mới, khối TOP/Ưu tiên trước → sau, RR 2 dòng/nhóm), ke_hoach_bn (ô BN/CL BK qua khuon/chot.py), keo_truoc_chot + ghep_nhom (khuon/ket_qua.py: ô BO/CL BL, RR ngày/tuần 2 dòng), ke_hoach_mau_tier (màu tier); bo_suat_ha_tier + khóa kG (Nam 19/12: giữ dòng, trống nhãn TOP/Ưu tiên của kèo hạ khỏi A/B, C38.5), ke_hoach_mau_tier_top (màu tier cột F khối TOP, C38.6); cổng C38 trong hien_thi.loi_khung | 6/6 |
 | 39 | KÈO MỞ RỘNG – BTTS, GÓC TỔNG TỪNG ĐỘI, CHẤP BÀN H1, TÀI/XỈU BÀN H1 (Nam 21/12/20 | eb7352d58033 | eb7352d58033 | ✔ | Mô hình xác suất (model.py) • rules/keo_mo_rong.py (mã, số đo từng trận, xu hướng 14(8b), mục 15, chấm sau trận, H2H, chữ cửa) + model.mo_rong_eval (BTTS Poisson, H1 = FT × tỷ lệ bàn H1, góc đội NB co về mốc 10/30/60); khuon/anti_may.pinnacle_giai (BTTS trận đặc biệt, góc đội team_total, chấp/Tài Xỉu H1) + khuon/chay.gia_may; nap.py g1f/g1a; khối 5 dòng riêng trong vùng kèo chính (chay.py dong_keo); ket_qua.so_do; h2h.gia_tri; cổng C39 (noi_dung.loi_39, anti.py C39.2 đối chiếu Anti↔máy) | 5/5 |
+| 40 | ĐIỀU CHỈNH THEO REVIEW RR 4 TUẦN 23/11–21/12 (Nam duyệt 21/12/2026 09 | 742105737ac5 | 742105737ac5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '40' • engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40 | 4/4 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -794,3 +795,16 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 39(d)(f) – chấm sau trận BTTS/H1/góc đội đúng số đo; H2H theo góc nhìn đội nhà hiện tại
 - ✔ ĐẠT — Mục 39(e) – giá Pinnacle máy gồm BTTS trận đặc biệt + kèo H1; đối chiếu chéo Anti ↔ Pinnacle C39.2 (lệch > 0,15, thiếu một bên); gia_chinh đọc keo_them
 - ✔ ĐẠT — Mục 39(a)/0(h)(2) – nhãn 5 thị trường trên Sheet nhận đúng mã, khối 5 kèo ở cuối danh sách mọi giải, mục bắt buộc kèo cũ không đổi
+
+### Mục 40 — ✔ khớp (mã 742105737ac5)
+**A1:**
+
+40. ĐIỀU CHỈNH THEO REVIEW RR 4 TUẦN 23/11–21/12 (Nam duyệt 21/12/2026 09:15, mọi tab kèo, áp cho trận đá từ 22/12/2026 giờ VN; trận trước đó giữ quy tắc cũ; căn cứ báo cáo danh_gia_a1_4tuan). (a) XỈU GÓC FT TỐI ĐA C (không vào): 4 tuần Xỉu góc FT 124 kèo −13,2R (âm 3/4 tuần); áp sau cùng trong lượt chấm, không bước nào nâng lại; Tài góc FT giữ nguyên; kèo góc đội mục 39 chưa áp. (b) XỈU THẺ TỐI ĐA C (không vào): Xỉu thẻ 61 kèo −13,6R, âm cả trước và sau lọc T1; Tài thẻ giữ lọc T1 + khóa A/B T3 mục 5. (c) KÈO THIẾU GIÁ – BỎ: kèo vẫn thiếu giá sau khi đã tìm hết chuỗi nguồn (giá Nam gửi → Pinnacle máy → gói Anti) thì BỎ kèo: để trống cửa/mốc/giá, tier C, ghi 'Mục 40(c): thiếu giá … BỎ kèo', không vào, không tính RR, KHÔNG gom hỏi Nam (đặc biệt kèo thẻ); thay quy định hỏi Nam một lần ở mục 6/39(e) và QUY_TRINH bước 3. Nam tự gửi giá thì vẫn phân tích lại ngay theo mục 6. (d) BỎ NHÃN TOP: không còn '★ TOP 1/2 khung hh:mm'; Ưu tiên 1/2 mỗi trận (mục 9) giữ nguyên; tin báo chốt vẫn xếp thứ tự ưu tiên chung mọi kèo B trở lên của khung (hướng dẫn Project mục 12). Lý do: 4 tuần TOP 47 kèo +0,6R (ROI +1,3%) không hơn A/B thường (ROI +15%). Các chỗ khác trong A1 nhắc TOP (mục 9, 10, 13, 17, 23(b), 26, 38) chỉ còn áp cho trận trước 22/12; khối ★ TOP ở khung A5 và nhóm RR '★ TOP khung giờ' không còn kèo mới (hiện 'Chưa có kèo TOP') cho tới khi bộ máy dựng khung mới gỡ khối. Mục 23(b) cửa xoay tua chỉ còn ghi chú. (e) BỘ MÁY: rules/engine.py (ap40, NGAY_40, bước '40' trong grade, rank không gán TOP); ca kiểm 40 trong rules/kiem_thu.py.
+
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '40' • engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 40(a) – Xỉu góc FT trận từ 22/12 tối đa C (trận trước 22/12 giữ tier cũ); Tài góc FT không đổi
+- ✔ ĐẠT — Mục 40(b) – Xỉu thẻ đạt lọc T1 (C+) trận từ 22/12 → C; trận trước 22/12 giữ C+
+- ✔ ĐẠT — Mục 40(c) – kèo thiếu giá trận từ 22/12: tier C, ghi BỎ kèo (không vào, không hỏi giá)
+- ✔ ĐẠT — Mục 40(d) – bỏ nhãn TOP trận từ 22/12: vẫn xếp Ưu tiên 1/2, không gán ★ TOP; trận trước 22/12 giữ TOP
