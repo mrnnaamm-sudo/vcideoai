@@ -215,7 +215,62 @@ def _sides(o1,o2,ps1,ps2,pm1,pm2,pw1,pw2,n,w=(0.4,0.3,0.3)):
             psa=ps; pe=0.55*pw+0.45*ps; ev=None; evm=None
         sides.append(dict(side=s,odds=o,ps=ps,psa=psa,pm=pw,pf=pf,pe=pe,ev=ev,evm=evm,edge=(ps-1/o) if o else None,gap=(pe-pf) if (o and pf) else None,n=n))
     return sides
-def mo_rong_eval(H,A,od,kv):
+# Bản nâng cấp kèo mở rộng (Nam 21/12 "Làm ngay cả 4 bước"): CHỈ dùng khi gọi ban='v2' (backtest); bộ máy vẫn chạy v1
+# cho tới khi Nam duyệt số liệu backtest và A1 ghi nhận.
+DC_RHO=-0.10        # Dixon–Coles: chỉnh xác suất tỷ số thấp (0-0, 1-0, 0-1, 1-1)
+TY_LE_H1_GOC=0.45   # tỷ lệ xG H1/FT gốc để co
+def dc_matrix(lh,la,rho=DC_RHO,n=11):
+    M=score_matrix(lh,la,n)
+    tau={(0,0):1-lh*la*rho,(0,1):1+lh*rho,(1,0):1+la*rho,(1,1):1-rho}
+    for (i,j),t in tau.items(): M[i][j]*=max(0.0,t)
+    z=sum(map(sum,M)); return [[p/z for p in r] for r in M]
+def _tong(R,k):
+    v=[q[k] for q in R if q.get(k) is not None]; return (sum(v),len(v))
+def _ty_le_hiep(R,k1,k):
+    """Tỷ lệ k1/k (vd xG H1/xG FT) trên các trận có đủ cả hai số."""
+    rs=[q for q in R if q.get(k1) is not None and q.get(k) is not None]
+    a=sum(q[k1] for q in rs); b=sum(q[k] for q in rs)
+    return (a/b if b>0 else None),len(rs)
+def ty_le_h1_doi(R,cong):
+    """Tỷ lệ H1/FT riêng một đội (cong=True: phía tấn công xg1f/xgf; False: phía thủng xg1a/xga), co về 0,45 theo n/(n+10)."""
+    r,n=_ty_le_hiep(R,'xg1f' if cong else 'xg1a','xgf' if cong else 'xga')
+    if r is None:
+        r,n=_ty_le_hiep(R,'g1f' if cong else 'g1a','gf' if cong else 'ga')
+    if r is None: return TY_LE_H1_GOC
+    w=n/(n+10); return max(0.30,min(0.60,w*r+(1-w)*TY_LE_H1_GOC))
+def kv_v2(H,A,kv):
+    """BTTS: λ trộn npxG (+0,09 bàn phạt đền/trận) khi ≥ 6 trận có npxG, ma trận Dixon–Coles.
+    H1: tỷ lệ xG H1 riêng từng đội (tấn công của đội × phòng ngự đối thủ), ma trận Dixon–Coles.
+    Góc đội: trộn (góc hưởng + góc đối thủ để hưởng)/2 với kiểu tạt (góc/quả tạt × quả tạt đối thủ để lọt);
+    phương sai lấy từ chính mẫu (kẹp 1,0–1,8×)."""
+    lh,la=kv['lh'],kv['la']
+    def npx(R,k,home):
+        n=sum(1 for q in R if q.get(k) is not None)
+        return vblend(R,k,home) if n>=6 else None
+    nh,nda=npx(H,'npxgf',True),npx(A,'npxga',False); na,ndh=npx(A,'npxgf',False),npx(H,'npxga',True)
+    lhb=0.5*lh+0.5*((nh+nda)/2+0.09) if None not in (nh,nda) else lh
+    lab=0.5*la+0.5*((na+ndh)/2+0.09) if None not in (na,ndh) else la
+    Mb=dc_matrix(lhb,lab); kv['btts']=1-sum(Mb[0])-sum(r[0] for r in Mb)+Mb[0][0]
+    kv['lh_btts'],kv['la_btts']=lhb,lab
+    rh=(ty_le_h1_doi(H,True)+ty_le_h1_doi(A,False))/2; ra=(ty_le_h1_doi(A,True)+ty_le_h1_doi(H,False))/2
+    kv['ty_le_h1']=(rh,ra); kv['lh1']=max(0.05,lh*rh); kv['la1']=max(0.05,la*ra)
+    kv['M1']=dc_matrix(kv['lh1'],kv['la1'],n=8)
+    for mk,(R,O,nha) in (('tgn',(H,A,True)),('tgk',(A,H,False))):
+        cf,ca=vblend(R,'cf',nha),vblend(O,'ca',not nha)
+        if None in (cf,ca): continue
+        base=(cf+ca)/2
+        rs=[q for q in R if q.get('cf') is not None and q.get('crf')]
+        os_=[q for q in O if q.get('cra')]
+        if len(rs)>=6 and len(os_)>=6:
+            cpc=sum(q['cf'] for q in rs)/sum(q['crf'] for q in rs)
+            style=cpc*sum(q['cra'] for q in os_)/len(os_)
+            base=0.5*base+0.5*style
+        v=[q['cf'] for q in R if q.get('cf') is not None]
+        m=sum(v)/len(v) if v else None
+        disp=max(1.0,min(1.8,(sum((x-m)**2 for x in v)/(len(v)-1))/m)) if v and len(v)>=6 and m else 1.3
+        kv[mk]=base; kv[mk+'_disp']=disp
+    return kv
+def mo_rong_eval(H,A,od,kv,ban='v1'):
     """Mục 39: od = {mã: (mốc, giá cửa 1, giá cửa 2)}; kv = kỳ vọng của evaluate (lh, la). Ghi thêm kv btts/lh1/la1/tgn/tgk.
     BTTS: Poisson độc lập lh, la (bản trận FT của evaluate) → P(cả hai ≥ 1); mẫu = tỷ lệ BTTS hai đội.
     H1: lh, la × tỷ lệ bàn H1/FT của hai mẫu (keo_mo_rong.ty_le_h1) → ma trận tỷ số H1; mẫu = tỷ số H1 từng trận.
@@ -224,11 +279,14 @@ def mo_rong_eval(H,A,od,kv):
     from rules import keo_mo_rong as MR
     lh,la=kv['lh'],kv['la']
     kv['btts']=(1-math.exp(-lh))*(1-math.exp(-la))
-    r1=MR.ty_le_h1(H,A); kv['ty_le_h1']=r1; kv['lh1']=max(0.05,lh*r1); kv['la1']=max(0.05,la*r1)
-    cf_h,ca_h,cf_a,ca_a=vblend(H,'cf',True),vblend(H,'ca',True),vblend(A,'cf',False),vblend(A,'ca',False)
-    if None not in (cf_h,ca_a): kv['tgn']=(cf_h+ca_a)/2
-    if None not in (cf_a,ca_h): kv['tgk']=(cf_a+ca_h)/2
-    M1=score_matrix(kv['lh1'],kv['la1'],8)
+    if ban=='v2':
+        kv_v2(H,A,kv); M1=kv.pop('M1')
+    else:
+        r1=MR.ty_le_h1(H,A); kv['ty_le_h1']=r1; kv['lh1']=max(0.05,lh*r1); kv['la1']=max(0.05,la*r1)
+        cf_h,ca_h,cf_a,ca_a=vblend(H,'cf',True),vblend(H,'ca',True),vblend(A,'cf',False),vblend(A,'ca',False)
+        if None not in (cf_h,ca_a): kv['tgn']=(cf_h+ca_a)/2
+        if None not in (cf_a,ca_h): kv['tgk']=(cf_a+ca_h)/2
+        M1=score_matrix(kv['lh1'],kv['la1'],8)
     out={}
     for mk,v in od.items():
         if mk not in MR.MA or v is None: continue
@@ -254,7 +312,7 @@ def mo_rong_eval(H,A,od,kv):
                     for j,p in enumerate(row): pmf[i+j]+=p
                 w=(0.4,0.3,0.3)
             else:
-                lam=(kv[mk]+line)/2; pmf=nb_pmf(lam,lam*1.3); w=(0.1,0.3,0.6)
+                lam=(kv[mk]+line)/2; pmf=nb_pmf(lam,lam*kv.get(mk+'_disp',1.3)); w=(0.1,0.3,0.6)
             ev1=tot_ev(pmf,line,o1,True) if o1 else None; ev2=tot_ev(pmf,line,o2,False) if o2 else None
             pw1=tot_ev(pmf,line,2.0,True)/2+0.5; pw2=tot_ev(pmf,line,2.0,False)/2+0.5
         pm1=None if o1 is None else (ev1+1)/o1; pm2=None if o2 is None else (ev2+1)/o2
