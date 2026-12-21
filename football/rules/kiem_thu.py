@@ -2948,5 +2948,23 @@ def _ca41_cong_lech():
     return not e41 and len(esai)==1
 CASES+=[('41','Mục 41 – cổng kiểm EV mục 8 nhận trọng số 60/20/20 cho BTTS/góc đội khách (và trọng số cũ cho hồ sơ trước), góc đội nhà vẫn 10/30/60',_ca41_cong_lech)]
 
+# ---- A1 mục 42 (Nam 21/12 15:18): thử song song La Liga + chấp góc, chỉ tính từ hồ sơ, không đổi tier ----
+def _ca42_thu():
+    from rules import thu_42 as T
+    chc=dict(mk='chc',odds=1.9,t='C+',line=-1.5,side=1,steps=[['8','tier B',None],['8','lệch thị trường 11,0 điểm > 8 → tối đa C+','C+']])
+    ok=T.bien_the_a(chc)=='B'
+    chc2=dict(chc,steps=chc['steps']+[['30(c)','phản bác','C']],t='C'); ok&=T.bien_the_a(chc2)=='C+'
+    ok&=T.bien_the_a(dict(chc,steps=[['8','tier C',None]],t='C'))=='C'
+    ll=dict(tab='LL',mk='hc',odds=2.0,pm=0.62,pf=0.48,ps=0.6,psa=0.54,ev=0.4*0.62*2+0.3*0.54*2+0.3*0.48*2-1,t='C+',
+            steps=[['8','tier B',None],['8','lệch thị trường 9,0 điểm > 8 → tối đa C+','C+']])
+    b25=T.bien_the_b(ll,0.25); b50=T.bien_the_b(ll,0.5)
+    ok&=b25['ev']<ll['ev'] and b50['ev']<b25['ev'] and b50['gap']<b25['gap']
+    ok&=T.bien_the_b(dict(ll,tab='PL'),0.25) is None and T.bien_the_b(dict(ll,mk='cor'),0.25) is None
+    lam=T.ky_vong_thi_truong(4.5,1.9,1.9); ok&=4.0<lam<5.5
+    rows=[dict(mk='tgn',line=6.5,sides=[dict(side=0,odds=1.9),dict(side=1,odds=1.9)]),dict(mk='tgk',line=3.5,sides=[dict(side=0,odds=1.9),dict(side=1,odds=1.9)])]
+    c=T.bien_the_c(dict(chc,line=-1.5,side=0),rows); ok&=c['chieu']=='đồng chiều' and T.bien_the_c(dict(chc,line=-1.5,side=1),rows)['chieu']=='ngược chiều'
+    return ok
+CASES+=[('42','Mục 42 – thử song song (ĐANG THỬ): (a) chấp góc bỏ riêng lọc lệch giữ bước hạ khác; (b) La Liga co mô hình 25/50% chỉ hc/tot/h1/chc; (c) chấp góc đối chiếu chiều với thị trường góc từng đội',_ca42_thu)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
