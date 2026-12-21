@@ -28,3 +28,8 @@ Chỉ đưa vào A1 khi có đủ dữ liệu (nhiều trận, RR rõ). Bài đ�
 | Mục 35 hạ khỏi A/B | Theo dõi ĐX1 song song | Mục 6, báo Nam 28/12 |
 | Kiểm (9) công cụ lịch sử | Kiểm theo phiên bản trọng số | ĐÃ ÁP: rules/kiem_lech_tt.py dùng góc FT 10/30/60 chỉ từ 11/12 15:57 (PR 86), trước đó 40/30/30 → 09–14/12 0 cảnh báo |
 Mục thẻ (thẻ toàn bộ, thẻ vào T1): CHƯA duyệt, giữ chờ.
+
+## 8. Siết chấp góc FT khi XI khớp < 80% (A1 mục 37(a)) – THEO DÕI 23/12/2026–04/01/2027 (Nam 22/12 06:21)
+- Quy tắc đang áp dụng bình thường từ trận 23/12: lượt chốt T−20 có đội XI khớp mô phỏng < 80% → chấp góc FT về C, không xét vắng ai. Trong thời gian theo dõi không siết thêm, không nới.
+- Đo trên hồ sơ chốt (`xi_chot`, `steps`) + `ket_qua_*.json`: chấp góc FT có đội < 80% lấy TIER NẾU KHÔNG SIẾT (tier ngay trước bước '37(a)'), thắng–thua, RR 1R của kèo bị hạ khỏi A/B; so với nhóm từ 80%. Tách riêng: góc FT, góc H1 (vẫn theo điều kiện vắng chủ lực), kèo bàn, kèo mở rộng.
+- 05/01/2027 báo Nam. Dưới 80% vẫn thua nhiều → giữ luật vĩnh viễn, không xem xét thêm; không còn thua nhiều → trình số liệu để Nam quyết. Mốc nền 05–21/12: A/B < 80% thua 9/9, từ 80% trở lên 3–1.
