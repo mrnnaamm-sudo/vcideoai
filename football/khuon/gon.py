@@ -2,7 +2,9 @@
 Sheet chỉ ghi dữ liệu chính – không tên nguồn, link, tên trang, mã HTTP, 'đã thử'. Hồ sơ nguồn đầy đủ lưu trong
 engine/sheet_engine (khóa nguon_chi_tiet, fotmob, nguon_muc, price_src) để cổng chặn kiểm. Đội hình: sơ đồ + tên
 trụ cột vắng/nghi ngờ/có thể dự bị, không liệt kê cả 11 người. Mỗi ô có giới hạn độ dài (GIOI_HAN)."""
+import difflib
 import re
+import unicodedata
 from datetime import datetime, timedelta, timezone
 
 # Giới hạn ký tự mỗi ô (C32.2). AV dòng chấp bàn chứa thêm H2H + mục 7 + mục 23 nên rộng hơn.
@@ -13,6 +15,7 @@ _NGUON = re.compile(r'https?://|www\.|\.com\b|\.jp\b|\(đã thử|\bAPI \d{3}\b|
                     r'|\bJ\.League\b|nguồn bổ sung|\(nguồn ')
 _VN = timezone(timedelta(hours=7))
 TRU_COT_TOI_DA = 4
+_CHU_LA = str.maketrans({'ø': 'o', 'ł': 'l', 'đ': 'd', 'ı': 'i', 'ß': 'ss', 'æ': 'ae'})   # chữ NFKD không tách được
 
 
 def loi_nguon(text):
@@ -194,13 +197,52 @@ def doi_chieu_xi(r, ngan=False, toi_da=None):
     return txt
 
 
+def _tu_ten(name):
+    text = unicodedata.normalize('NFKD', str(name).casefold().translate(_CHU_LA))
+    return re.findall(r'[a-z0-9]+', ''.join(c for c in text if not unicodedata.combining(c)))
+
+
+def _cung_nguoi(a, b):
+    """Hai cách viết tên của một cầu thủ trong cùng đội: trùng họ (từ cuối ≥ 4 ký tự, vd Joe/Joseph Scally), tên này
+    chứa trọn tên kia, tên gọi tắt là tiền tố (Chupe ~ Chupete) hoặc sai chính tả nhỏ (Ishihara ~ Ishikara)."""
+    x, y = _tu_ten(a), _tu_ten(b)
+    if not x or not y:
+        return False
+    if set(x) <= set(y) or set(y) <= set(x) or x[-1] == y[-1] and len(x[-1]) >= 4:
+        return True
+    if len(x) == len(y) == 1 and min(len(x[0]), len(y[0])) >= 4 and (x[0].startswith(y[0]) or y[0].startswith(x[0])):
+        return True
+    return difflib.SequenceMatcher(None, ' '.join(x), ' '.join(y)).ratio() >= 0.85
+
+
+def _ghep_xi_thieu(fm, ten, mine):
+    """Tên trong đội hình mô phỏng ứng với những người đá chính chưa ghép được vào mẫu (ghép 1–1, tên trùng hẳn trước)."""
+    def bo(ds, con):
+        for hop in (lambda a, b: _tu_ten(a) == _tu_ten(b), _cung_nguoi):
+            for a in list(ds):
+                b = next((q for q in con if hop(a, q)), None)
+                if b is not None:
+                    ds.remove(a)
+                    con.remove(b)
+                    yield b
+    la = list(ten)
+    list(bo(la, list(fm)))
+    return set(bo(la, [p for p in mine if p not in fm]))
+
+
 def xi_chot(r):
     """Mục 37(a) (Nam 15/12 18:13, lượt chốt T−20): so XI chính thức với đội hình mô phỏng lúc phân tích.
     Trả dict(khop=số người trùng /11, vang_tc=[chủ lực (trụ cột mục 27a) hàng công vắng: tiền đạo FotMob hoặc
-    thường đá tuyến tấn công], vang_canh=[trong đó người thường đá cánh tấn công]) hoặc None khi chưa có XI chính thức."""
-    if not r or r.get('fm_pred_type') != 'standard' or len(r.get('fm_names') or ()) != 11:
+    thường đá tuyến tấn công], vang_canh=[trong đó người thường đá cánh tấn công]) hoặc None khi chưa có XI chính thức
+    đủ 11 người hoặc không có đội hình mô phỏng. Người đá chính không ghép được vào mẫu (tên viết khác, cầu thủ mới)
+    được đối chiếu tên với đội hình mô phỏng; không trùng ai thì tính là lệch, không bỏ trống % khớp (Nam 22/12)."""
+    if not r or r.get('fm_pred_type') != 'standard' or not r.get('mine'):
         return None
-    off, mine, pos, vai = set(r['fm_names']), list(r.get('mine') or ()), r.get('pos') or {}, r.get('vai') or {}
+    fm, ten = list(r.get('fm_names') or ()), list(r.get('xi_nguon_names') or ())
+    if len(fm) != 11 and len(set(ten)) != 11:
+        return None
+    mine, pos, vai = list(r['mine']), r.get('pos') or {}, r.get('vai') or {}
+    off = set(fm) if len(fm) == 11 else set(fm) | _ghep_xi_thieu(fm, ten, mine)
     cl = set(tru_cot(r) or ())
     vang = [p for p in mine if p not in off and p in cl and (pos.get(p) == 'FWD' or vai.get(p) in ('tc', 'canh'))]
     return dict(khop=len(off & set(mine)), vang_tc=vang, vang_canh=[p for p in vang if vai.get(p) == 'canh'])

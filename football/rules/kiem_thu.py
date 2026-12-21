@@ -2530,6 +2530,33 @@ def _ca37b_r_goi_y():
     return (r==[1.5,0.5,0.0,0.0,None] and rt==[1.8,0.7,0.0] and 'r37' not in pt[0]
             and rows[0]['r37']['txt'].startswith('R gợi ý 1,5R'))
 
+def _ca37a_siet_chap_goc():
+    """Nam 22/12: chấp góc FT, trận từ 23/12 – một đội khớp < 80% → C dù không vắng chủ lực; góc FT/H1, kèo bàn, trận cũ, lượt phân tích không đổi."""
+    moi,cu='2026-12-22T17:30:00.000Z','2026-12-22T16:30:00.000Z'   # 00:30 23/12 và 23:30 22/12 giờ VN
+    q8=dict(khop=8,vang_tc=[],vang_canh=[]); q9=dict(khop=9,vang_tc=[],vang_canh=[])
+    def ca(mk,xi,kick=moi,chot=True): return bet(mk,line=-0.5 if mk in('chc','hc') else 9.5,chot=chot,xi_chot=xi,kick=kick)
+    nen=T(ca('chc',[q9,q9])); g=G(ca('chc',[q9,q8]))
+    return (nen in ('A','B') and T(ca('chc',[q8,q9]))=='C' and g['t']=='C' and any('không' not in n and '→ chấp góc về C' in n for n in g['notes'])
+            and T(ca('chc',[q8,None]))=='C' and T(ca('chc',[None,None]))==nen and T(ca('chc',[q8,q8],kick=cu))==nen
+            and T(ca('chc',[q8,q8],chot=False))==nen and all(T(ca(m,[q8,q8]))==T(ca(m,[q9,q9]))!='C' for m in ('cor','h1','hc')))
+
+def _ca37a_khop_ten_thieu():
+    """22/12 (Athletic – Betis: máy ra None dù có XI chính thức): người đá chính không ghép được vào mẫu vẫn ra % khớp."""
+    from khuon import gon
+    mine=['Álvaro Vallés','Natan','Fran García','Marc Bartra','Ángel Ortiz','Isco','Marc Roca','Nelson Deossa','Abdessamad Ezzalzouli','Juan Hernández','Troy Parrott']
+    fm=['Álvaro Vallés','Natan','Marc Bartra','Júnior Firpo','Héctor Bellerín','Isco','Marc Roca','Nelson Deossa','Abdessamad Ezzalzouli','Aitor Ruibal']
+    ten=['Álvaro Valles','Natan','Marc Bartra','Junior Firpo','Héctor Bellerín','Isco','Marc Roca','Nelson Deossa','Cucho Hernández','Abde Ezzalzouli','Aitor Ruibal']
+    r=dict(fm_pred_type='standard',fm_names=fm,xi_nguon_names=ten,mine=mine,best=mine,key=[],pos={'Juan Hernández':'FWD','Troy Parrott':'FWD'},vai={})
+    b=gon.xi_chot(r); la=gon.xi_chot(dict(r,xi_nguon_names=[*ten[:8],'Người Mới',*ten[9:]]))
+    c=gon._cung_nguoi
+    return (b==dict(khop=8,vang_tc=['Troy Parrott'],vang_canh=[]) and la['khop']==7
+            and gon.xi_chot(dict(r,xi_nguon_names=ten[:10])) is None and gon.xi_chot(dict(r,mine=[])) is None
+            and gon.xi_chot(dict(r,fm_pred_type='predicted')) is None
+            and c('Joe Scally','Joseph Scally') and c('Hirokazu Ishikara','Hirokazu Ishihara') and c('Chupete','Chupe')
+            and not c('Léo Pereira','Léo Ceará') and not c('Jacob Ramsey','Jacob Murphy'))
+
+CASES+=[('37(a)','Mục 37(a) (Nam 22/12) – chấp góc FT trận từ 23/12: một đội XI khớp < 80% → C, không xét vắng ai; góc FT/H1, kèo bàn, trận trước đó và lượt phân tích không đổi',_ca37a_siet_chap_goc),
+        ('37(a)','Mục 37(a) (Nam 22/12) – % khớp XI vẫn tính được khi có người đá chính viết tên khác hoặc không có trong mẫu (Betis 22/12)',_ca37a_khop_ten_thieu)]
 CASES+=[('37(a)','Mục 37(a) – lượt chốt: kèo góc, XI chính thức khớp < 80% và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh → C; vắng 1 chủ lực khi khớp ≥ 80% (hoặc các trường hợp còn lại) → không hạ, đánh giá sâu; phân tích trước trận và kèo bàn không áp',_ca37a_xi_goc),
         ('37','Mục 37(b) – lượt chốt: R gợi ý theo tier, Ưu tiên 1, nhóm ổn định tốt/xấu, 30(c) phản bác; trần 2R/kèo, 2,5R/trận; phân tích trước trận không có',_ca37b_r_goi_y)]
 
