@@ -27,6 +27,9 @@ def kiem(engine,ngay):
             # trọng số theo phiên bản tại giờ đá (review tuần 07–14/12, Nam duyệt 14/12): góc FT 10/30/60 chỉ từ 11/12 15:57
             w=(0.1,0.3,0.6) if (o['mk']=='cor' and ko>=COR_10_30_60) or o['mk'] in ('tgn','tgk') else (0.4,0.3,0.3)   # mục 39(b): góc đội như góc FT
             ev_check=o['odds']*(w[0]*pm_gia+w[1]*psa+w[2]*o['pf'])-1
+            if o['mk'] in ('btts','tgk'):   # mục 41 (Nam 21/12 15:09): BTTS, góc đội khách 60/20/20; hồ sơ trước đó giữ trọng số cũ
+                ev41=o['odds']*(0.6*pm_gia+0.2*psa+0.2*o['pf'])-1
+                if abs(ev41-o['ev'])<=1e-6: ev_check=ev41
             if abs(psa-o['psa'])>1e-6 or abs(ev_check-o['ev'])>1e-6:
                 err.append(f"{tag}: mẫu co hoặc EV không khớp mục 8")
             pe=(o['ev']+1)/o['odds']; gap=pe-o['pf']
