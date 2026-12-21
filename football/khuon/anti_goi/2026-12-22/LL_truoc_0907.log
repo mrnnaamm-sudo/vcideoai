@@ -1,0 +1,13 @@
+
+Lệch Anti↔máy: C39.2 Athletic Club–Real Betis btts: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.5 1.613/2.39); C39.2 Athletic Club–Real Betis tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.662/2.13); C39.2 Athletic Club–Real Betis tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 2.16/1.649); C39.2 Athletic Club–Real Betis hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 1.99/1.885); C39.2 Athletic Club–Real Betis tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 2.08/1.781)
+=== vòng 1 rc=0
+Đã hoàn thiện dữ liệu phần web cho trận **Athletic Club – Real Betis** (vòng 17 LaLiga, `2026-12-22T03:00:00+07:00`) trong [LL_truoc_0907.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-22/LL_truoc_0907.json), giữ nguyên toàn bộ phần máy (`gia`, `keo_them` Pinnacle, `pinnacle_mo`, `phong_do`, `doi_dau`, `tong_hop`, `bxh_may`, `lich_may`, `xi_fotmob`, `elo.nha/khach`, số trọng tài 12 tháng):
+
+- **Định danh & Elo**: Bổ sung vòng đấu, sức chứa sân San Mamés (`53.331 chỗ`), hạng ClubElo (`hang_nha: 49`, `hang_khach: 28`) và xác suất ClubElo (`ce: 35.3% / 31.5% / 33.2%`).
+- **Trọng tài**: `Jesús Gil Manzano` (Tây Ban Nha), mẫu LaLiga 2026/27, sự nghiệp và tổ VAR (`David Gálvez Rascón` / AVAR `Miguel Sesma Espinosa`); thiếu tổng penalty 12 tháng đã ghi ở `thieu`.
+- **BXH & Lịch**: Chép `bxh.<đội>.san` từ `bxh_may`, bổ sung `giai_dang_da`, `vdqg` (khoảng cách tới #1 Barcelona 51đ), `muc_tieu`; cập nhật `lich` có tính Copa del Rey vòng 1/16 vừa đá (Athletic thắng Granada 6-0 ngày 17/12, nghỉ `4.04` ngày; Betis thắng Zamora 3-0 ngày 15/12, nghỉ `6.08` ngày) và ghi chú lịch vòng 1/8 Copa del Rey đầu tháng 01/2027.
+- **Đội hình & Lực lượng**: 3 nguồn XI dự kiến cho Athletic Club (`FotMob`, `BeSoccer/ElDesmarque/AS`, `RotoWire`), 2 nguồn XI dự kiến + danh sách triệu tập 22 cầu thủ chính thức của Real Betis (`realbetisbalompie.es`); đối chiếu chấn thương và hồi phục (`Dani Vivian`, `Yuri Berchiche`, `Maroan Sannadi`, `Natan`, `Pablo Fornals`…).
+- **Giá đối chiếu & Kèo mở rộng A1 mục 39**: Ghi nhận giá tham khảo một cửa công khai (`1xBet`, `William Hill`, `bet365`), đồng thời ghi rõ ở `thieu` cho `gia_doi_chieu` và 5 mục `keo_them.<tt>` (`btts`, `tt_goc_nha`, `tt_goc_khach`, `hc_h1`, `tot_h1`) do chưa lấy được đủ 2 nhà cái khác Pinnacle có bảng giá thập phân 2 cửa từ các trang công khai đã thử.
+
+1 trận, 36 mục thiếu, football/khuon/anti_goi/2026-12-22/LL_truoc_0907.json
+

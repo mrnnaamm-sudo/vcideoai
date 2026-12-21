@@ -1,0 +1,13 @@
+
+Lệch Anti↔máy: C39.2 Chelsea–Aston Villa btts: BetMGM (Sportsgambler) 1.481/2.5 lệch Pinnacle 1.483/2.74 > 0,15; C39.2 Chelsea–Aston Villa tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.735/2.03); C39.2 Chelsea–Aston Villa tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 2.08/1.699); C39.2 Chelsea–Aston Villa hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 2.16/1.752); C39.2 Chelsea–Aston Villa tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 1.917/1.917)
+=== vòng 1 rc=0
+Đã hoàn thiện phần dữ liệu web theo khuôn `anti-1` cho trận **Chelsea – Aston Villa** (PL, ngày 2026-12-22 giờ VN) trong [PL_truoc_0907.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-22/PL_truoc_0907.json), giữ nguyên toàn bộ phần máy (`ma_fotmob`, `xi_fotmob`, `bxh_may`, `lich_may`, `phong_do`, `doi_dau`, `tong_hop`, `pinnacle_mo`, các dòng Pinnacle trong `gia`/`keo_them`, `may_luc`):
+
+- **Định danh & Elo**: Bổ sung vòng đấu, sức chứa Stamford Bridge (`40.022 chỗ`), thứ hạng ClubElo (`hang_nha`: 15, `hang_khach`: 11) và khoảng xác suất ClubElo (`ce`).
+- **Trọng tài**: Bổ sung quốc tịch (`Anh`), tổ VAR (VAR James Bell, AVAR Mat Wilkes, TT4 Simon Hooper, trợ lý Neil Davies & Nick Greenhalgh), mẫu Premier League 2026/27 (9 trận, 4,89 vàng/trận, 4 đỏ, 3 pen, 22,11 lỗi/trận) và ghi `thieu` cho `trong_tai.mau_12_thang.pen`.
+- **BXH & Lịch**: Bổ sung `bxh` (gồm `san` chép nguyên từ `bxh_may`) và `lich` tính cả cúp (cả hai đội đã bị loại Carabao Cup, chưa đá FA Cup vòng 3 cho tới tháng 01/2027, Aston Villa nghỉ UCL tới tháng 01/2027).
+- **Đội hình & Lực lượng**: Đội hình dự kiến từ 2–3 nguồn (`FotMob`, `Sports Mole / NewsBreak`, `LiveScore`, `Statz.ai`) kèm khác biệt giữa các nguồn; lực lượng từng cầu thủ đối chiếu với `xi_fotmob.vang` (lưu ý `João Pedro` tập lại nhưng vẫn nghi ngờ/dự kiến dự bị, `Emegha` chấn thương mới, `Caicedo`/`Ruggeri` sẵn sàng, và cảnh báo thẻ vàng thứ 5 của `Colwill`, `Pedro Neto`, `João Gomes`).
+- **Giá & Kèo mở rộng (A1 mục 39)**: Bổ sung giá đối chiếu khác Pinnacle cho `hc` (SoccerBets), `tot` (Wincomparator), `cor` (Squawka), `gia_tham_khao` 1X2 (Bet365, Unibet, William Hill, Betway) và `keo_them.btts` ở 2 nguồn khác Pinnacle (FanDuel, BetMGM/Sportsgambler); các kèo mở rộng chưa đủ hai cửa công khai trên web (`tt_goc_nha`, `tt_goc_khach`, `hc_h1`, `tot_h1`) đã ghi vào `thieu` kèm các trang đã tìm.
+
+1 trận, 23 mục thiếu, football/khuon/anti_goi/2026-12-22/PL_truoc_0907.json
+
