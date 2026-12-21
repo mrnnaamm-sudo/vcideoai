@@ -45,10 +45,13 @@ _COMMON = ('form','price','squad','table','rest','pred')
 _MARKET_DATA = {
     'hc':('xg',), 'tot':('xg',), 'cor':('corners',),
     'h1':('corners_h1',), 'chc':('corners',), 'card':('ref','ref_cards','cards'),
+    # mục 39 (Nam 21/12): kèo mở rộng
+    'btts':('xg',), 'hc_h1':('xg',), 'tot_h1':('xg',), 'tgn':('corners',), 'tgk':('corners',),
 }
 _SETTLE = {
     'hc':'score','tot':'score','cor':'score_corners','h1':'score_h1',
     'chc':'score_corners','card':'score_cards',
+    'btts':'score','hc_h1':'score','tot_h1':'score','tgn':'score_corners','tgk':'score_corners',
 }
 REQUIRED = {
     mk:{
@@ -89,8 +92,13 @@ def _tu(luc, moc):
         return True
 
 
+MO_RONG = ('btts','tgn','tgk','hc_h1','tot_h1')   # mục 39: giá người dùng → Pinnacle Arcadia (máy) → Anti
+
+
 def chain(field,market=None,*,league=None,luc=None):
     anti=(ANTI,) if _tu(luc,MOC_GIA_ANTI) else ()
+    if field=='price' and market in MO_RONG:
+        return (USER,ARC,ANTI)
     if field=='price' and market not in ('hc','tot'):
         return (USER,*anti)
     if field=='price':

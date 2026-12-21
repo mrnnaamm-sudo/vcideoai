@@ -17,7 +17,8 @@ for m,y,f in kiem_thu.CASES:
 nca=len(kiem_thu.CASES); ndat=sum(ok for L in res.values() for _,ok in L)
 LOAI={'cham':'Bộ máy chấm (engine.grade)','mo_hinh':'Mô hình xác suất (model.py)','du_lieu':'Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit)',
       'xep':'Xếp Ưu tiên/TOP (engine.rank)','trinh_bay':'Khuôn ghi sheet','quy_trinh':'Quy trình theo lịch'}
-TT={'hc':'Chấp bàn','tot':'Tài/Xỉu bàn','cor':'Góc FT','h1':'Góc H1','card':'Thẻ','chc':'Chấp góc'}
+from rules import keo_mo_rong as MR
+TT={'hc':'Chấp bàn','tot':'Tài/Xỉu bàn','cor':'Góc FT','h1':'Góc H1','card':'Thẻ','chc':'Chấp góc',**MR.TEN}
 def cases_for(m):
     r=registry.REG.get(int(m)) if m.isdigit() else None
     keys=[m]

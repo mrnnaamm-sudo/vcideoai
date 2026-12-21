@@ -6,6 +6,7 @@ from khuon import nguon as NG
 from khuon.giai import COT, GIAI, NHAN_TRONG_TAI
 from khuon import gon as GON
 from khuon.dinh_danh import HET_KEO
+from rules import keo_mo_rong as MR
 
 
 def GON_loi(d):
@@ -195,7 +196,7 @@ def loi_keo(rows,*,tab='J1'):
     tops=Counter()
     for mid,group in by_match.items():
         markets=[d['mk'] for _,d in sorted(group,key=lambda x:int(x[0]))]
-        if mid.startswith('J1') and markets!=['hc','tot','cor','h1','chc']:
+        if mid.startswith('J1') and [m for m in markets if m not in MR.MA]!=['hc','tot','cor','h1','chc']:
             err.append(f'{mid}: C29.3/C30.3 sai 5 dòng thị trường J1')
         picks=[d for _,d in group if d.get('pri')]
         if len(picks)>2:

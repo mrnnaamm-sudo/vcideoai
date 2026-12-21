@@ -201,3 +201,62 @@ def chc_eval(H,A,line,o1,o2,kv):
         else: evm=None; ev=None; pe=0.55*pw+0.45*ps; psa=ps
         sides.append(dict(side=s,odds=o,ps=ps,psa=psa,pm=pw,pf=pf,pe=pe,ev=ev,evm=evm,edge=(ps-1/o) if o else None,gap=(pe-pf) if (o and pf) else None,n=n))
     return dict(line=line,sides=sides)
+
+# ---------- mục 39: kèo mở rộng (BTTS, góc đội, chấp/Tài Xỉu bàn H1) ----------
+def _sides(o1,o2,ps1,ps2,pm1,pm2,pw1,pw2,n,w=(0.4,0.3,0.3)):
+    sides=[]
+    for s,(o,oo,ps,pm,pw) in enumerate(((o1,o2,ps1,pm1,pw1),(o2,o1,ps2,pm2,pw2))):
+        pf=(1/o)/(1/o+1/oo) if (o and oo) else None
+        if o:
+            psa=(ps+pf)/2 if pf else ps
+            pe=w[0]*pm+w[1]*psa+w[2]*pf if pf else 0.55*pm+0.45*psa
+            ev=pe*o-1; evm=pm*o-1
+        else:
+            psa=ps; pe=0.55*pw+0.45*ps; ev=None; evm=None
+        sides.append(dict(side=s,odds=o,ps=ps,psa=psa,pm=pw,pf=pf,pe=pe,ev=ev,evm=evm,edge=(ps-1/o) if o else None,gap=(pe-pf) if (o and pf) else None,n=n))
+    return sides
+def mo_rong_eval(H,A,od,kv):
+    """Mục 39: od = {mã: (mốc, giá cửa 1, giá cửa 2)}; kv = kỳ vọng của evaluate (lh, la). Ghi thêm kv btts/lh1/la1/tgn/tgk.
+    BTTS: Poisson độc lập lh, la (bản trận FT của evaluate) → P(cả hai ≥ 1); mẫu = tỷ lệ BTTS hai đội.
+    H1: lh, la × tỷ lệ bàn H1/FT của hai mẫu (keo_mo_rong.ty_le_h1) → ma trận tỷ số H1; mẫu = tỷ số H1 từng trận.
+    Góc đội: như chấp góc mục 30 (kỳ vọng góc đội = (góc được hưởng + góc đối thủ để hưởng)/2, NB phương sai 1,3×)
+    và như góc FT mục 8 (co 50% về mốc thị trường, trọng số 10/30/60)."""
+    from rules import keo_mo_rong as MR
+    lh,la=kv['lh'],kv['la']
+    kv['btts']=(1-math.exp(-lh))*(1-math.exp(-la))
+    r1=MR.ty_le_h1(H,A); kv['ty_le_h1']=r1; kv['lh1']=max(0.05,lh*r1); kv['la1']=max(0.05,la*r1)
+    cf_h,ca_h,cf_a,ca_a=vblend(H,'cf',True),vblend(H,'ca',True),vblend(A,'cf',False),vblend(A,'ca',False)
+    if None not in (cf_h,ca_a): kv['tgn']=(cf_h+ca_a)/2
+    if None not in (cf_a,ca_h): kv['tgk']=(cf_a+ca_h)/2
+    M1=score_matrix(kv['lh1'],kv['la1'],8)
+    out={}
+    for mk,v in od.items():
+        if mk not in MR.MA or v is None: continue
+        line,o1,o2=v
+        if line is None: continue
+        if mk in MR.GOC and mk not in kv: continue
+        if mk=='hc_h1':
+            sh=[settle(z) for z in (MR.ket_qua_mau(mk,line,0,q,True) for q in H) if z is not None]
+            sh+=[settle(z) for z in (MR.ket_qua_mau(mk,line,0,q,False) for q in A) if z is not None]
+            ps1,n=rate(sh); ps2,_=rate([-x for x in sh])
+            f=lambda o,side:ah_ev(M1,line,o,side)
+            ev1=f(o1,'h') if o1 else None; ev2=f(o2,'a') if o2 else None
+            pw1=f(2.0,'h')/2+0.5; pw2=f(2.0,'a')/2+0.5
+            w=(0.4,0.3,0.3)
+        else:
+            vals=[MR.gia_tri(mk,q,True) for q in H]+[MR.gia_tri(mk,q,False) for q in A]
+            vals=[z for z in vals if z is not None]
+            so=[settle(z-line) for z in vals]; ps1,n=rate(so); ps2,_=rate([-x for x in so])
+            if mk=='btts': pmf=[1-kv['btts'],kv['btts']]; w=(0.4,0.3,0.3)
+            elif mk=='tot_h1':
+                pmf=[0]*16
+                for i,row in enumerate(M1):
+                    for j,p in enumerate(row): pmf[i+j]+=p
+                w=(0.4,0.3,0.3)
+            else:
+                lam=(kv[mk]+line)/2; pmf=nb_pmf(lam,lam*1.3); w=(0.1,0.3,0.6)
+            ev1=tot_ev(pmf,line,o1,True) if o1 else None; ev2=tot_ev(pmf,line,o2,False) if o2 else None
+            pw1=tot_ev(pmf,line,2.0,True)/2+0.5; pw2=tot_ev(pmf,line,2.0,False)/2+0.5
+        pm1=None if o1 is None else (ev1+1)/o1; pm2=None if o2 is None else (ev2+1)/o2
+        out[mk]=dict(line=line,sides=_sides(o1,o2,ps1,ps2,pm1,pm2,pw1,pw2,n,w))
+    return out

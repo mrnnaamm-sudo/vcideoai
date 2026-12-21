@@ -11,6 +11,7 @@ from khuon import fotmob as FM, nap, nguon as NG, nap_espn as ES
 from khuon.giai import GIAI
 from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
+from rules import keo_mo_rong as MR
 from model import settle as asian_settle
 from rules import a1_sync, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
 
@@ -125,6 +126,8 @@ def so_do(mk,r,side):
     if mk=='card':
         y,red=stats.get('yellow_cards'),stats.get('red_cards')
         return sum(y)+2*sum(red) if y is not None and red is not None else None
+    if MR.la_mo_rong(mk):   # mục 39: BTTS (0/1, mốc 0,5), chấp/Tài Xỉu bàn H1, góc từng đội
+        return MR.so_do_ket_qua(mk,r['ft'],r.get('ht'),cor)
     return None
 
 
@@ -162,7 +165,7 @@ def ket_qua_keo(b,r,ngay=None):
     if v is None or L is None:
         o['az']+=' | Thiếu chỉ tiêu của kèo – '+'; '.join(r['source'].values())
         return o
-    delta=v+L if b['mk'] in ('hc','chc') else v-L
+    delta=v+L if b['mk'] in ('hc','chc','hc_h1') else v-L
     res=settle(delta if b['side']==0 else -delta)
     odds=b['odds']
     o['res']=res
@@ -198,7 +201,8 @@ def nhom_rr(out):
             'Không ưu tiên':[o for o in nc if not o.get('pri')],'TOP':[o for o in nc if o.get('top')]}
     for t in ('A','B','C+','C'):
         groups['Tier '+t]=[o for o in nc if o['t']==t]
-    for mk,nm in (('hc','Chấp bàn'),('tot','Tài/Xỉu bàn'),('cor','Góc FT'),('h1','Góc H1'),('chc','Chấp góc FT'),('card','Thẻ (RR riêng)')):
+    for mk,nm in (('hc','Chấp bàn'),('tot','Tài/Xỉu bàn'),('cor','Góc FT'),('h1','Góc H1'),('chc','Chấp góc FT'),
+                  *((m,MR.TEN[m]) for m in MR.MA),('card','Thẻ (RR riêng)')):
         groups[nm]=[o for o in out if o['mk']==mk]
     # mục 5(T1) Nam 11/12: RR thẻ chính thức = kèo thẻ đã VÀO (C+ trở lên); dòng 'Thẻ (RR riêng)' là toàn bộ để tham khảo
     groups['Thẻ vào (C+, mục 5 T1)']=[o for o in out if o['mk']=='card' and o['t'] in('A','B','C+')]

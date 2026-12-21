@@ -31,7 +31,8 @@ EV_MIN = 0.02                                               # EV ước tính c�
 SO_BIEN = 2                                                 # tối đa 2 bước hạ biên
 GIA_DONG = 0.05                                             # giá cửa chọn đổi ≥ 0,05 hoặc mốc đổi ≥ ¼ = giá có động
 TIN_CAU_TRUC = ('chấn thương', 'treo giò', 'vắng', 'nghi ngờ', 'trọng tài', 'đội hình chính thức', 'trụ cột', 'XI chính thức')
-TT = {'hc': 'Chấp bàn', 'tot': 'Tài/Xỉu bàn', 'cor': 'Góc FT', 'h1': 'Góc H1', 'chc': 'Chấp góc FT', 'card': 'Thẻ'}
+from rules import keo_mo_rong as MR
+TT = {'hc': 'Chấp bàn', 'tot': 'Tài/Xỉu bàn', 'cor': 'Góc FT', 'h1': 'Góc H1', 'chc': 'Chấp góc FT', 'card': 'Thẻ', **MR.TEN}
 
 
 def _steps(o):

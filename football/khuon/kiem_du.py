@@ -45,8 +45,10 @@ def kiem(payload, sim, giai, *, engine=None):
         ft_goc=Counter(r[1] for r in form if len(r)==26 and not str(r[2]).startswith('TB ')
                        and r[11] not in ('',None))
         co_the={o['mid'] for o in engine or () if o.get('mk')=='card' and o.get('odds')}
+        ser_tran={}
         for r,d in rows.items():
             matches[d['mid']].append(d['mk'])
+            ser_tran[d['mid']]=(d.get('odl') or [None])[0]
             b = indexed.get((ma,str(r)))
             if b is None:
                 continue
@@ -96,7 +98,9 @@ def kiem(payload, sim, giai, *, engine=None):
                         k in str(d['asy'][6]) for k in ('chờ số liệu góc H1','KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH'))):
                     errors.append(f'{prefix} AY{r}: mục 15 góc H1 dưới 8 mẫu phải chờ số liệu')
         for mid, markets in matches.items():
-            if sorted(markets)!=sorted(GIAI[ma]['tt']):
+            from rules import keo_mo_rong as MR
+            cu=[m for m in GIAI[ma]['tt'] if not MR.la_mo_rong(m)]   # mục 39: trận trước 21/12 không có khối kèo mở rộng
+            if sorted(markets)!=sorted(GIAI[ma]['tt']) and not (sorted(markets)==sorted(cu) and int(ser_tran.get(mid) or MR.TU_NGAY)<MR.TU_NGAY):
                 errors.append(f'{ma} {mid} AQ:BL: mục 17/31 thiếu hoặc trùng thị trường của trận')
         errors.extend(f'{ma} {e}' for e in loi_keo(rows,tab=ma))
         errors.extend(f'{ma} {cot["khoi"]}:{cot["het_phong_do"]} {e}' for e in loi_phong_do(rows,form))

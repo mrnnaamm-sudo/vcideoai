@@ -25,11 +25,11 @@ VN = dt.timezone(dt.timedelta(hours=7))
 B = 'https://guest.api.arcadia.pinnacle.com/0.1'
 LID = {'J1': 2157, 'PL': 1980, 'LL': 2196, 'BL': 1842, 'CL': 2627, 'EL': 2630}
 THEM = ('hc_h1', 'tot_h1', 'chc_h1', 'card_hc', 'ml', 'ml_h1', 'card_ml',
-        'tt_ban_nha', 'tt_ban_khach', 'tt_goc_nha', 'tt_goc_khach', 'tt_the_nha', 'tt_the_khach')
+        'tt_ban_nha', 'tt_ban_khach', 'tt_goc_nha', 'tt_goc_khach', 'tt_the_nha', 'tt_the_khach', 'btts')
 TEN_THEM = {'hc_h1': 'Chấp bàn H1', 'tot_h1': 'Tài/Xỉu bàn H1', 'chc_h1': 'Chấp góc H1', 'card_hc': 'Chấp thẻ FT',
             'ml': '1X2 FT', 'ml_h1': '1X2 H1', 'card_ml': '1X2 thẻ FT', 'tt_ban_nha': 'Tổng bàn đội nhà',
             'tt_ban_khach': 'Tổng bàn đội khách', 'tt_goc_nha': 'Tổng góc đội nhà', 'tt_goc_khach': 'Tổng góc đội khách',
-            'tt_the_nha': 'Tổng thẻ đội nhà', 'tt_the_khach': 'Tổng thẻ đội khách'}
+            'tt_the_nha': 'Tổng thẻ đội nhà', 'tt_the_khach': 'Tổng thẻ đội khách', 'btts': 'BTTS FT (hai đội ghi bàn)'}
 # (đơn vị trận con, loại kèo, kỳ) → mã thị trường. Trận cha có units 'Regular'.
 MAP = {('Regular', 'spread', 0): 'hc', ('Regular', 'total', 0): 'tot', ('Corners', 'total', 0): 'cor',
        ('Corners', 'total', 1): 'h1', ('Corners', 'spread', 0): 'chc', ('Bookings', 'total', 0): 'card',
@@ -109,6 +109,23 @@ def pinnacle_giai(giai, *, matchups=None, markets=None, now=None):
         (t['gia'] if tt in ('hc', 'tot', 'cor', 'h1', 'chc', 'card') else t['keo_them']).append(row)
         if loai == 'chinh' and tt not in t['pinnacle_mo']:
             t['pinnacle_mo'].append(tt)
+    # A1 mục 39 (Nam 21/12): BTTS – trận đặc biệt 'Both Teams To Score?' gắn với trận cha (Có = Tài 0,5 trên biến 0/1)
+    dac_biet = {m['id']: m for m in M if m.get('type') == 'special' and (m.get('parent') or {}).get('id') in out
+                and (m.get('special') or {}).get('description') == 'Both Teams To Score?'}
+    for k in K:
+        m = dac_biet.get(k.get('matchupId'))
+        if not m or k.get('status', 'open') != 'open' or k.get('type') != 'moneyline':
+            continue
+        ten = {x['id']: x.get('name') for x in m.get('participants', [])}
+        gia = {ten.get(x.get('participantId')): x.get('price') for x in k.get('prices', [])}
+        if gia.get('Yes') is None or gia.get('No') is None:
+            continue
+        t = out[m['parent']['id']]
+        row = dict(ky='FT', loai_moc='chinh', nha_cai='Pinnacle', thoi_diem=now, tt='btts', moc=0.5,
+                   cua1='BTTS Có', gia1=dec(gia['Yes']), cua2='BTTS Không', gia2=dec(gia['No']))
+        if row['gia1'] > 1 and row['gia2'] > 1 and not any(g['tt'] == 'btts' for g in t['keo_them']):
+            t['keo_them'].append(row)
+            t['pinnacle_mo'].append('btts')
     for t in out.values():
         for f in ('gia', 'keo_them'):
             t[f].sort(key=lambda g: (g['tt'], g['loai_moc'] != 'chinh', g['moc']))

@@ -7,7 +7,8 @@ from corner_style import verdict_flags
 from rules import h2h as H2H
 from khuon import gon as GON
 from khuon.giai import mau_tran_kick
-NM={'hc':'Chấp bàn FT','tot':'Tài/Xỉu bàn FT','cor':'Góc FT','h1':'Góc H1','card':'Thẻ FT (vàng + 2×đỏ)','chc':'Chấp góc FT'}
+from rules import keo_mo_rong as MR
+NM={'hc':'Chấp bàn FT','tot':'Tài/Xỉu bàn FT','cor':'Góc FT','h1':'Góc H1','card':'Thẻ FT (vàng + 2×đỏ)','chc':'Chấp góc FT',**MR.TEN}
 def chk(steps,status=None):
     def result(m,k,d):
         if status and m in status and status[m]!='✓':
@@ -57,11 +58,28 @@ def au_of(b):
     if mk=='hc':
         f=lambda R:', '.join(('+' if v>0 else '')+str(v) for v in [q['gf']-q['ga'] for q in R])
         return f"Hiệu số {len(H)}/{len(A)} trận – {h_}: {f(H)}; {a_}: {f(A)}."
+    if MR.la_mo_rong(mk): return au_mo_rong(b)
     key={'tot':None,'cor':'cor','h1':'h1','card':'cards'}[mk]; L=x['line']
     def vals(R): return [(q['gf']+q['ga']) if mk=='tot' else q[key] for q in R if (mk=='tot' or q.get(key) is not None)]
     def d(nm,v): return f"{nm} TB {lg(round(sum(v)/len(v),1))}, Tài {sum(1 for z in v if z>L)}/{len(v)}" if v else f"{nm} không có số liệu"
     moc='mốc' if b['s']['odds'] else 'mốc tham chiếu mô hình'
     return f"Mẫu VĐQG + cúp châu lục ({len(H)}–{len(A)} trận; {moc} {lg(L)}): {d(h_,vals(H))}; {d(a_,vals(A))}."
+def au_mo_rong(b):
+    """Mục 39: mẫu của kèo mở rộng (AU) – tỷ lệ/TB từng đội trên mẫu 15 trận."""
+    mk,x,H,A=b['mk'],b['x'],b['H'],b['A']; h_,a_=b['hn'],b['an']; L=x['line']
+    if mk=='hc_h1':
+        f=lambda R:', '.join(('+' if v>0 else '')+str(v) for v in [q['g1f']-q['g1a'] for q in R if q.get('g1f') is not None])
+        return f"Hiệu số H1 {MR.so_mau(mk,H,A)[0]}/{MR.so_mau(mk,H,A)[1]} trận – {h_}: {f(H)}; {a_}: {f(A)}."
+    vh=[v for v in (MR.gia_tri(mk,q,True) for q in H) if v is not None]
+    va=[v for v in (MR.gia_tri(mk,q,False) for q in A) if v is not None]
+    moc='mốc' if b['s']['odds'] else 'mốc tham chiếu mô hình'
+    if mk=='btts':
+        d=lambda nm,v:f"{nm} BTTS {sum(v)}/{len(v)}" if v else f"{nm} không có số liệu"
+        return f"Mẫu VĐQG + cúp châu lục ({len(H)}–{len(A)} trận): {d(h_,vh)}; {d(a_,va)}."
+    nhan={'tgn':(f'góc {h_} được hưởng',f'góc {a_} để đối thủ hưởng'),'tgk':(f'góc {h_} để đối thủ hưởng',f'góc {a_} được hưởng'),
+          'tot_h1':(f'{h_} bàn H1',f'{a_} bàn H1')}[mk]
+    d=lambda nm,v:f"{nm} TB {lg(round(sum(v)/len(v),1))}, Tài {sum(1 for z in v if z>L)}/{len(v)}" if v else f"{nm} không có số liệu"
+    return f"Mẫu VĐQG + cúp châu lục ({len(vh)}–{len(va)} trận; {moc} {lg(L)}): {d(nhan[0],vh)}; {d(nhan[1],va)}."
 def truoc_tran(b,muc=0):
     """muc 0 đầy đủ; muc ≥ 1 rút gọn chữ mục tiêu (C32.2 – ô AV chấp bàn không vượt GIOI_HAN['AV_hc'])."""
     teams=b.get('luc_luong') or (None,None)
@@ -186,7 +204,7 @@ def payload(MATCH,ser,src_txt):
             ay=' • '.join(pre+[core]+notes)+chk(b['steps'],b.get('kiem'))+(f" • [Thử mục 8 (a)(b); tier cách cũ: {b['t_old']}]" if b.get('t_old') and b['mk']!='card' else '')+'.'
             ay=GON.rut_gon_ay(ay)   # mục 32 C32.2: rút cụm dài khi vượt giới hạn
             fh,fa=full_names(b['lab']); x=b['x']
-            c1,c2=(fh,fa) if b['mk'] in('hc','chc') else ('Tài','Xỉu')
+            c1,c2=MR.hai_cua(b['mk'],fh,fa) if MR.la_mo_rong(b['mk']) else (fh,fa) if b['mk'] in('hc','chc') else ('Tài','Xỉu')
             o1,o2=x['sides'][0]['odds'],x['sides'][1]['odds']
             thi_truong=[moc_hien_thi(x['line']),c1,o1 or '',c2,o2 or ''] if o1 or o2 else ['']*5
             odl=[ser,b['time'],f"{b['time']} • {b['lab']}",NM[b['mk']],*thi_truong]

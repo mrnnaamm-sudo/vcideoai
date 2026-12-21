@@ -5,6 +5,7 @@ Mỗi trận: dict(date='YYYY-MM-DD', comp, home_id, away_id, home, away, hg, ag
 import datetime as dt,os,sys
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import settle,rate
+from rules import keo_mo_rong as MR
 TOI_DA=10; NAM=5; MONG=3; CO_TOI_THIEU=4
 GIAO_HUU=('friendl','giao hữu','club friendlies')
 def chinh_thuc(comp): return not any(k in (comp or '').lower() for k in GIAO_HUU)
@@ -34,10 +35,15 @@ def gia_tri(mk,q,th):
     if mk=='cor': return sum(q['cor']) if q.get('cor') else None
     if mk=='h1': return q.get('cor_h1')
     if mk=='card': return q.get('cards')
+    if MR.la_mo_rong(mk):   # mục 39: BTTS / góc đội / chấp và Tài Xỉu bàn H1
+        if not tinh_duoc(q) or (q.get('ket_thuc')=='Pen' and not q.get('score90') and mk=='btts' and a!=b): return None
+        h1=q.get('h1'); h1=(tuple(h1) if nha_san else (h1[1],h1[0])) if h1 else None
+        cor=q.get('cor'); cor=(tuple(cor) if nha_san else (cor[1],cor[0])) if cor else None
+        return MR.gia_tri_h2h(mk,a,b,h1,cor)
     return (q.get('markets') or {}).get(mk)
 def ket_qua(mk,line,side,v):
     """Như chấm kèo (mục 13) và cách tính mẫu mục 8(a): thắng/thua nửa, hoàn."""
-    if mk in('hc','chc'): x=(v+line) if side==0 else (-v-line)
+    if mk in('hc','chc','hc_h1'): x=(v+line) if side==0 else (-v-line)
     else: x=(v-line) if side==0 else (line-v)
     return settle(x)
 def ty_le(mk,line,side,ds,th):
@@ -108,9 +114,9 @@ def ghi_keo(mk,line,side,ds,th):
     a,b=ty_le(mk,line,side,ds,th)
     f=lambda r:f"{r[0]:g}/{r[1]} ({r[2]*100:.0f}%)".replace('.',',') if r else '–'
     if a is None:
-        reason='chưa có số liệu góc/thẻ từng trận' if mk in ('cor','h1','card','chc') else (
+        reason='chưa có số liệu góc/thẻ từng trận' if mk in ('cor','h1','card','chc','tgn','tgk') else ('chưa có tỷ số H1 từng trận' if mk in ('hc_h1','tot_h1') else (
             'chưa có số liệu thị trường từng trận' if any(not q.get('cu') and tinh_duoc(q) for q in ds)
-            else 'không có trận đủ điều kiện trong 5 năm')
+            else 'không có trận đủ điều kiện trong 5 năm'))
         return 'Mục 31: H2H '+reason
     return f"Mục 31: H2H {f(a)} • cùng sân {f(b)}"
 
@@ -122,7 +128,7 @@ def ghi_buoc(b):
     line,side=b.get('h2h_moc',(b['x']['line'],s['side']))
     kq=ghi_keo(b['mk'],line,side,hh['ds'],hh['th'])
     if line is not None and side is not None and not s['odds']:
-        if b['mk'] in ('hc','chc'):
+        if b['mk'] in ('hc','chc','hc_h1'):
             team=b['hn'] if side==0 else b['an']
             ref=f"{team} {line if side==0 else -line:+g}"
         else:

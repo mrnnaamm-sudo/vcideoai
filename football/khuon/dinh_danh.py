@@ -27,6 +27,9 @@ MARKETS = {
     'cor':('góc ft','tài/xỉu góc ft','tài xỉu góc ft','tài/xỉu góc'),
     'h1':('góc h1','tài/xỉu góc h1','tài xỉu góc h1'), 'card':('thẻ','thẻ ft','tài/xỉu thẻ'),
     'chc':('chấp góc','chấp góc ft'),
+    # mục 39 (Nam 21/12): kèo mở rộng
+    'btts':('btts','btts ft','hai đội ghi bàn'), 'tgn':('góc đội nhà ft','góc đội nhà'), 'tgk':('góc đội khách ft','góc đội khách'),
+    'hc_h1':('chấp bàn h1','chấp h1'), 'tot_h1':('tài/xỉu bàn h1','tài xỉu bàn h1','tài/xỉu h1'),
 }
 
 
