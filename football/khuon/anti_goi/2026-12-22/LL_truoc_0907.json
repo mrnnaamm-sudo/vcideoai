@@ -1,0 +1,3885 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "truoc",
+ "giai": "LL",
+ "ngay": "2026-12-22",
+ "thu_luc": "2026-12-21T09:08:30+07:00",
+ "ghi_chu": "Phần máy dựng sẵn (anti_may); Anti bổ sung phần web.",
+ "tran": [
+  {
+   "nha": "Athletic Club",
+   "khach": "Real Betis",
+   "gio_da": "2026-12-22T03:00:00+07:00",
+   "ma_fotmob": "5868172",
+   "vong": "LaLiga 2026/27 – Vòng 17",
+   "san": "Estadio de San Mamés (Bilbao, Tây Ban Nha – 53.331 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Unai Simón",
+      "Jesús Areso",
+      "Aitor Paredes",
+      "Aymeric Laporte",
+      "Yuri Berchiche",
+      "Beñat Gerenabarrena",
+      "Iñigo Ruiz de Galarreta",
+      "Alex Berenguer",
+      "Oihan Sancet",
+      "Nico Williams",
+      "Iñaki Williams"
+     ],
+     "vang": [
+      {
+       "ten": "Unai Eguiluz",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Yeray Álvarez",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Gorka Guruzeta",
+       "loai": "injury",
+       "tro_lai": "Out for season"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Álvaro Vallés",
+      "Ángel Ortiz",
+      "Marc Bartra",
+      "Natan",
+      "Fran García",
+      "Nelson Deossa",
+      "Marc Roca",
+      "Aitor Ruibal",
+      "Isco",
+      "Abdessamad Ezzalzouli",
+      "Juan Hernández"
+     ],
+     "vang": [
+      {
+       "ten": "Pablo Fornals",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Valentín Gómez",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Dani Ceballos",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Giovani Lo Celso",
+       "loai": "injury",
+       "tro_lai": "Early February 2027"
+      },
+      {
+       "ten": "Antony",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1790,
+    "khach": 1833,
+    "hang_nha": 49,
+    "hang_khach": 28,
+    "ce": {
+     "nha": 35.3,
+     "hoa": 31.5,
+     "khach": 33.2
+    }
+   },
+   "trong_tai": {
+    "ten": "Jesús Gil Manzano",
+    "quoc_tich": "Tây Ban Nha",
+    "mau_12_thang": {
+     "tran": 37,
+     "vang_tb": 4.62,
+     "tb_giai": 4.43,
+     "do": 7,
+     "pen": null,
+     "loi_tb": 25.08
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "LaLiga 2026/27",
+      "tran": 7,
+      "vang_tb": 5.14,
+      "do": 1,
+      "pen": 1,
+      "loi_tb": 25.7
+     }
+    ],
+    "su_nghiep": "~490 trận: TB ~0,37 pen/trận (~180 pen sự nghiệp)",
+    "to_var": "Trợ lý Guadalupe Porras Ayuso, Javier Martínez Nicolás; TT4 Pol Arenas; VAR David Gálvez Rascón; AVAR Miguel Sesma Espinosa",
+    "ghi_chu": "Các trận đáng chú ý gần đây: UCL Man Utd 3–2 AS Roma (03/11/2026, 1 pen đá lại), Copa del Rey Cartagena 4–3 Elche (01/12/2026, 3 pen, 2 đỏ)"
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#8 LaLiga – 16 trận 6T-6H-4B, 26-17 (+9), 24đ",
+     "vdqg": "#8 LaLiga – 16 trận, 24đ, kém #1 Barcelona 27đ (51đ/18tr), kém #6 Villarreal 3đ (đá ít hơn 1 trận), kém #7 Real Sociedad 1đ (đá ít hơn 2 trận)",
+     "muc_tieu": "Bám nhóm dự cúp châu Âu (top 6/7 LaLiga – đang kém #7 Real Sociedad 1đ nhưng đá ít hơn 2 trận, kém #6 Villarreal 3đ và đá ít hơn 1 trận); giữ vững nửa trên BXH trước kỳ nghỉ Đông",
+     "san": "#13 (8tr: 3T-3H-2B, 12-7, 12đ)"
+    },
+    "khach": {
+     "giai_dang_da": "#4 LaLiga – 16 trận 9T-4H-3B, 28-23 (+5), 31đ",
+     "vdqg": "#4 LaLiga – 16 trận, 31đ, kém #1 Barcelona 20đ (51đ/18tr), kém #3 Atlético Madrid 7đ (đá ít hơn 2 trận), hơn #5 Sevilla 2đ (đá ít hơn 1 trận)",
+     "muc_tieu": "Bảo vệ vị trí top 4 (suất dự Champions League mùa sau, hiện hơn #5 Sevilla 2đ và còn 1 trận chưa đá); kết thúc năm 2026 trong nhóm dẫn đầu",
+     "san": "#4 (8tr: 4T-3H-1B, 15-13, 15đ)"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-18T02:00:00+07:00",
+      "doi_thu": "Granada CF",
+      "giai": "Copa del Rey (Vòng 1/16)",
+      "san": "Khách",
+      "ty_so": "6-0"
+     },
+     "ngay_nghi": 4.04,
+     "tran_ke": {
+      "thoi_gian": "2027-01-04T00:30:00+07:00",
+      "doi_thu": "Racing Santander",
+      "giai": "LaLiga",
+      "san": "Khách",
+      "cach_ngay": 12.9,
+      "ghi_chu": "Sau đó đá vòng 1/8 Copa del Rey gặp Deportivo La Coruña trên sân nhà (dự kiến 05–07/01/2027)"
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-16T01:00:00+07:00",
+      "doi_thu": "Zamora CF",
+      "giai": "Copa del Rey (Vòng 1/16)",
+      "san": "Khách",
+      "ty_so": "3-0"
+     },
+     "ngay_nghi": 6.08,
+     "tran_ke": {
+      "thoi_gian": "2027-01-05T03:00:00+07:00",
+      "doi_thu": "Deportivo Alavés",
+      "giai": "LaLiga",
+      "san": "Nhà",
+      "cach_ngay": 14.0,
+      "ghi_chu": "Sau đó làm khách CD Castellón ở vòng 1/8 Copa del Rey (dự kiến 07/01/2027)"
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-22T01:45:00+07:00",
+    "nha": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Unai Simón",
+        "Jesús Areso",
+        "Aitor Paredes",
+        "Aymeric Laporte",
+        "Yuri Berchiche",
+        "Beñat Gerenabarrena",
+        "Iñigo Ruiz de Galarreta",
+        "Alex Berenguer",
+        "Oihan Sancet",
+        "Nico Williams",
+        "Iñaki Williams"
+       ],
+       "khac_biet": "Khác BeSoccer/ElDesmarque/AS: Beñat Gerenabarrena đá chính thay Beñat Prados; trùng RotoWire"
+      },
+      {
+       "nguon": "BeSoccer / ElDesmarque / AS (21/12)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Unai Simón",
+        "Jesús Areso",
+        "Aitor Paredes",
+        "Aymeric Laporte",
+        "Yuri Berchiche",
+        "Beñat Prados",
+        "Iñigo Ruiz de Galarreta",
+        "Álex Berenguer",
+        "Oihan Sancet",
+        "Nico Williams",
+        "Iñaki Williams"
+       ],
+       "khac_biet": "Beñat Prados thay Beñat Gerenabarrena so với FotMob/RotoWire"
+      },
+      {
+       "nguon": "RotoWire (21/12)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Unai Simón",
+        "Jesús Areso",
+        "Aitor Paredes",
+        "Aymeric Laporte",
+        "Yuri Berchiche",
+        "Beñat Gerenabarrena",
+        "Iñigo Ruiz de Galarreta",
+        "Álex Berenguer",
+        "Oihan Sancet",
+        "Nico Williams",
+        "Iñaki Williams"
+       ],
+       "khac_biet": "Trùng hoàn toàn XI với FotMob (xi_fotmob); khác BeSoccer/ElDesmarque ở vị trí Beñat Gerenabarrena vs Beñat Prados"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Álvaro Vallés",
+        "Ángel Ortiz",
+        "Marc Bartra",
+        "Natan",
+        "Fran García",
+        "Nelson Deossa",
+        "Marc Roca",
+        "Aitor Ruibal",
+        "Isco",
+        "Abdessamad Ezzalzouli",
+        "Juan Hernández"
+       ],
+       "khac_biet": "Khác Mundo Deportivo/BeSoccer/RotoWire: xếp Aitor Ruibal đá cánh phải thay Rodrigo Riquelme"
+      },
+      {
+       "nguon": "Mundo Deportivo / BeSoccer / RotoWire (21/12)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Álvaro Valles",
+        "Ángel Ortiz",
+        "Marc Bartra",
+        "Natan",
+        "Fran García",
+        "Marc Roca",
+        "Nelson Deossa",
+        "Rodrigo Riquelme",
+        "Isco Alarcón",
+        "Abdessamad Ezzalzouli",
+        "Cucho Hernández"
+       ],
+       "khac_biet": "Rodrigo Riquelme thay Aitor Ruibal so với FotMob; AS/ElDesmarque cân nhắc Héctor Bellerín cạnh tranh vị trí hậu vệ phải với Ángel Ortiz"
+      }
+     ],
+     "trieu_tap": [
+      "Álvaro Valles",
+      "Diego Conde",
+      "Manu González",
+      "Héctor Bellerín",
+      "Ángel Ortiz",
+      "Fran García",
+      "Junior Firpo",
+      "Marc Bartra",
+      "Diego Llorente",
+      "Natan",
+      "Facundo Bernal",
+      "Marc Roca",
+      "Álvaro Fidalgo",
+      "Nelson Deossa",
+      "Isco Alarcón",
+      "Iker Losada",
+      "Aitor Ruibal",
+      "Ez Abde",
+      "Rodrigo Riquelme",
+      "Morante",
+      "Cucho Hernández",
+      "Troy Parrott"
+     ],
+     "trieu_tap_nguon": "realbetisbalompie.es (22 cầu thủ)"
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Unai Eguiluz",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương dây chằng chéo (ACL) / đầu gối",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Yeray Álvarez",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương bắp chân",
+      "du_kien_tro_lai": "Đầu 01/2027"
+     },
+     {
+      "ten": "Gorka Guruzeta",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Đứt dây chằng chéo trước (ACL)",
+      "du_kien_tro_lai": "Nghỉ hết mùa"
+     },
+     {
+      "ten": "Dani Vivian",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục chấn thương cơ dép (bắp chân)",
+      "tap_lai": "Đã bình phục, có tên trên ghế dự bị trận Deportivo 13/12 và sẵn sàng đối đầu Betis",
+      "mau_thuan": "Oddschecker còn liệt kê vắng mặt, nhưng Fox Sports/Starting11/Dongqiudi xác nhận đã trở lại"
+     },
+     {
+      "ten": "Yuri Berchiche",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Rút ra nghỉ giữa trận Copa del Rey gặp Granada 17/12 để phòng ngừa quá tải",
+      "tap_lai": "Hoàn thành các buổi tập liên tiếp và được HLV Edin Terzić xác nhận đủ thể lực ra sân"
+     },
+     {
+      "ten": "Maroan Sannadi",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục căng cơ gân kheo",
+      "tap_lai": "Đã vào sân từ ghế dự bị trận Deportivo và ghi bàn ở trận thắng Granada 6-0 ngày 17/12",
+      "mau_thuan": "Oddschecker/TuFutbolero còn ghi vắng hoặc nghi ngờ, nhưng đã thi đấu bình thường"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Pablo Fornals",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ",
+      "du_kien_tro_lai": "Đầu 01/2027",
+      "mau_thuan": "Sports Mole vẫn xếp đá chính dự kiến, nhưng không có tên trong danh sách 22 cầu thủ triệu tập chính thức của Real Betis"
+     },
+     {
+      "ten": "Valentín Gómez",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương lưng",
+      "du_kien_tro_lai": "Đầu 01/2027"
+     },
+     {
+      "ten": "Dani Ceballos",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ",
+      "du_kien_tro_lai": "Đầu 01/2027"
+     },
+     {
+      "ten": "Giovani Lo Celso",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương đầu gối",
+      "du_kien_tro_lai": "Đầu 02/2027"
+     },
+     {
+      "ten": "Antony",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương gân kheo / bầm cơ",
+      "du_kien_tro_lai": "Đầu 01/2027"
+     },
+     {
+      "ten": "Natan",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Vượt qua vấn đề thể lực nhẹ",
+      "tap_lai": "Có tên trong danh sách 22 cầu thủ triệu tập chính thức của Real Betis (realbetisbalompie.es)"
+     }
+    ]
+   },
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2 (một phần)",
+     "nha_cai": "1xBet / Betsson (Wincomparator)",
+     "gia": {
+      "Athletic Club": 2.02,
+      "Hòa": 3.88,
+      "Real Betis": 3.85
+     },
+     "ghi_chu": "1xBet: Athletic 2.02, Hòa 3.88; Betsson: Real Betis 3.85",
+     "thoi_diem": "2026-12-21T09:15:00+07:00"
+    },
+    {
+     "thi_truong": "1X2 (cửa chủ nhà)",
+     "nha_cai": "William Hill (Squawka)",
+     "gia": {
+      "Athletic Club": 2.05
+     },
+     "thoi_diem": "2026-12-21T09:15:00+07:00"
+    },
+    {
+     "thi_truong": "BTTS Có (một cửa)",
+     "nha_cai": "bet365 (Squawka)",
+     "gia": {
+      "BTTS Có": 1.615
+     },
+     "ghi_chu": "8/13 (~1.615); thiếu cửa BTTS Không cùng nhà cái trên nguồn công khai",
+     "thoi_diem": "2026-12-21T09:15:00+07:00"
+    }
+   ],
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#8 (16tr: 6T-6H-4B, 26-17, 24đ)",
+      "san_nha": "#13 (8tr: 3T-3H-2B, 12-7, 12đ)",
+      "san_khach": "#8 (8tr: 3T-3H-2B, 14-10, 12đ)"
+     },
+     "muc_tieu_may": "Bám nhóm dự cúp châu Âu (top 6/7 LaLiga – đang kém #7 Real Sociedad 1đ nhưng đá ít hơn 2 trận, kém #6 Villarreal 3đ và đá ít hơn 1 trận); giữ vững nửa trên BXH trước kỳ nghỉ Đông",
+     "hang_may": "#8 (24 điểm) (LaLiga)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#4 (16tr: 9T-4H-3B, 28-23, 31đ)",
+      "san_nha": "#5 (8tr: 5T-1H-2B, 13-10, 16đ)",
+      "san_khach": "#4 (8tr: 4T-3H-1B, 15-13, 15đ)"
+     },
+     "muc_tieu_may": "Bảo vệ vị trí top 4 (suất dự Champions League mùa sau, hiện hơn #5 Sevilla 2đ và còn 1 trận chưa đá); kết thúc năm 2026 trong nhóm dẫn đầu",
+     "hang_may": "#4 (31 điểm) (LaLiga)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 8.2,
+     "tran_ke": "LaLiga gặp Racing Santander ngày 04/01 (sau 13 ngày)",
+     "tran_ke_utc": "2027-01-03T17:30:00.000Z"
+    },
+    {
+     "nghi": 9.0,
+     "tran_ke": "LaLiga gặp Deportivo Alavés ngày 05/01 (sau 14 ngày)",
+     "tran_ke_utc": "2027-01-04T20:00:00.000Z"
+    }
+   ],
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-13T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Deportivo A Coruña",
+      "ma_tran": "FM-5868163",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.48,
+       0.62
+      ],
+      "sut": [
+       25,
+       4
+      ],
+      "trung_dich": [
+       4,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-10T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Rayo Vallecano",
+      "ma_tran": "FM-5868088",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       5,
+       0
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       7,
+       3
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.83,
+       0.84
+      ],
+      "sut": [
+       9,
+       15
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-06T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Real Madrid",
+      "ma_tran": "FM-5868152",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       8,
+       4
+      ],
+      "vang": [
+       6,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.01,
+       0.76
+      ],
+      "sut": [
+       18,
+       9
+      ],
+      "trung_dich": [
+       5,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Málaga",
+      "ma_tran": "FM-5868147",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       4,
+       1
+      ],
+      "ft": [
+       4,
+       3
+      ],
+      "goc_h1": [
+       4,
+       2
+      ],
+      "goc_ft": [
+       5,
+       9
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.41,
+       1.92
+      ],
+      "sut": [
+       15,
+       18
+      ],
+      "trung_dich": [
+       8,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-21T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Espanyol",
+      "ma_tran": "FM-5868132",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       9,
+       2
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.45,
+       0.53
+      ],
+      "sut": [
+       17,
+       6
+      ],
+      "trung_dich": [
+       6,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T00:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Osasuna",
+      "ma_tran": "FM-5868126",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       4,
+       6
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.28,
+       0.65
+      ],
+      "sut": [
+       16,
+       17
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-02T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Real Sociedad",
+      "ma_tran": "FM-5868111",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       4,
+       3
+      ],
+      "goc_ft": [
+       5,
+       8
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.08,
+       1.15
+      ],
+      "sut": [
+       13,
+       14
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Getafe",
+      "ma_tran": "FM-5868102",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       0.72,
+       0.43
+      ],
+      "sut": [
+       11,
+       7
+      ],
+      "trung_dich": [
+       4,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-22T01:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Levante",
+      "ma_tran": "FM-5868067",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       6,
+       1
+      ],
+      "goc_ft": [
+       9,
+       3
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       2.04,
+       1.82
+      ],
+      "sut": [
+       21,
+       12
+      ],
+      "trung_dich": [
+       4,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-18T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Valencia",
+      "ma_tran": "FM-5868099",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.59,
+       1.41
+      ],
+      "sut": [
+       9,
+       16
+      ],
+      "trung_dich": [
+       2,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T21:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Deportivo Alavés",
+      "ma_tran": "FM-5868071",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       5,
+       1
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.62,
+       0.05
+      ],
+      "sut": [
+       24,
+       2
+      ],
+      "trung_dich": [
+       6,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-12T23:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Elche",
+      "ma_tran": "FM-5868051",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       4,
+       0
+      ],
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.61,
+       0.84
+      ],
+      "sut": [
+       18,
+       3
+      ],
+      "trung_dich": [
+       2,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-05T21:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Atlético Madrid",
+      "ma_tran": "FM-5868042",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       3,
+       8
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.41,
+       1.02
+      ],
+      "sut": [
+       11,
+       15
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-31T02:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Celta Vigo",
+      "ma_tran": "FM-5868032",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       7,
+       4
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.78,
+       0.75
+      ],
+      "sut": [
+       17,
+       8
+      ],
+      "trung_dich": [
+       7,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-28T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Barcelona",
+      "ma_tran": "FM-5868016",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       3,
+       7
+      ],
+      "goc_ft": [
+       5,
+       12
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.25,
+       4.23
+      ],
+      "sut": [
+       5,
+       22
+      ],
+      "trung_dich": [
+       0,
+       10
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-13T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Racing Santander",
+      "ma_tran": "FM-5868162",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       3,
+       0
+      ],
+      "goc_ft": [
+       7,
+       2
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.94,
+       1.52
+      ],
+      "sut": [
+       23,
+       8
+      ],
+      "trung_dich": [
+       6,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-10T00:45+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "Como",
+      "ma_tran": "FM-6106301",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       6,
+       5
+      ],
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.36,
+       0.82
+      ],
+      "sut": [
+       10,
+       14
+      ],
+      "trung_dich": [
+       0,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-07T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Atlético Madrid",
+      "ma_tran": "FM-5868153",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       6,
+       5
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       3,
+       8
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.84,
+       3.35
+      ],
+      "sut": [
+       13,
+       15
+      ],
+      "trung_dich": [
+       9,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Rayo Vallecano",
+      "ma_tran": "FM-5868141",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       3,
+       0
+      ],
+      "goc_ft": [
+       9,
+       2
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.71,
+       0.99
+      ],
+      "sut": [
+       14,
+       13
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-25T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Khách",
+      "doi_thu": "Slovan Bratislava",
+      "ma_tran": "FM-6106394",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       4,
+       1
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.56,
+       0.65
+      ],
+      "sut": [
+       18,
+       12
+      ],
+      "trung_dich": [
+       6,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T00:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Sevilla",
+      "ma_tran": "FM-5868140",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       2,
+       7
+      ],
+      "vang": [
+       4,
+       7
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.62,
+       2.32
+      ],
+      "sut": [
+       6,
+       25
+      ],
+      "trung_dich": [
+       3,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Elche",
+      "ma_tran": "FM-5868123",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       3,
+       5
+      ],
+      "goc_ft": [
+       8,
+       9
+      ],
+      "vang": [
+       0,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.78,
+       0.84
+      ],
+      "sut": [
+       18,
+       13
+      ],
+      "trung_dich": [
+       9,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-05T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Khách",
+      "doi_thu": "Borussia Dortmund",
+      "ma_tran": "FM-6106271",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       5,
+       2
+      ],
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.75,
+       2.5
+      ],
+      "sut": [
+       11,
+       15
+      ],
+      "trung_dich": [
+       4,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-01T00:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Málaga",
+      "ma_tran": "FM-5868112",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       6,
+       0
+      ],
+      "goc_ft": [
+       10,
+       3
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.8,
+       1.16
+      ],
+      "sut": [
+       24,
+       10
+      ],
+      "trung_dich": [
+       6,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Celta Vigo",
+      "ma_tran": "FM-5868104",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.15,
+       0.76
+      ],
+      "sut": [
+       15,
+       12
+      ],
+      "trung_dich": [
+       2,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-22T02:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "Feyenoord",
+      "ma_tran": "FM-6106300",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.14,
+       0.78
+      ],
+      "sut": [
+       23,
+       12
+      ],
+      "trung_dich": [
+       10,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-17T23:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Barcelona",
+      "ma_tran": "FM-5868091",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       5
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.24,
+       3.1
+      ],
+      "sut": [
+       6,
+       18
+      ],
+      "trung_dich": [
+       5,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-15T02:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "FC Porto",
+      "ma_tran": "FM-6106299",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       4,
+       0
+      ],
+      "goc_ft": [
+       5,
+       1
+      ],
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.68,
+       0.97
+      ],
+      "sut": [
+       17,
+       11
+      ],
+      "trung_dich": [
+       7,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-11T23:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Osasuna",
+      "ma_tran": "FM-5868082",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       5,
+       2
+      ],
+      "goc_h1": [
+       6,
+       1
+      ],
+      "goc_ft": [
+       8,
+       4
+      ],
+      "vang": [
+       2,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.89,
+       1.94
+      ],
+      "sut": [
+       20,
+       11
+      ],
+      "trung_dich": [
+       7,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-20T23:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Deportivo A Coruña",
+      "ma_tran": "FM-5868074",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       3,
+       0
+      ],
+      "goc_ft": [
+       5,
+       11
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.8,
+       2.09
+      ],
+      "sut": [
+       11,
+       24
+      ],
+      "trung_dich": [
+       4,
+       7
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2026-03-23T00:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-4837390",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       6,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio de San Mamés"
+     },
+     {
+      "thoi_gian": "2025-09-01T00:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-4837135",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       4,
+       10
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Estadio La Cartuja de Sevilla"
+     },
+     {
+      "thoi_gian": "2025-02-03T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-4506972",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2024-11-04T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-4506865",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2024-02-25T22:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-4205602",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       5,
+       3
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2023-08-28T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-4205363",
+      "ft": [
+       4,
+       2
+      ],
+      "h1": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       5,
+       3
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2023-05-05T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-3918259",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       13,
+       2
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2022-12-30T01:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-3918083",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       2,
+       6
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2022-03-13T22:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-3629366",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       4,
+       5
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2021-12-19T22:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-3629264",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2021-04-22T01:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-3424341",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       4
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2021-02-05T03:00+07:00",
+      "giai": "Copa del Rey",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-3524200",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       2,
+       6
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2020-11-24T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-3424129",
+      "ft": [
+       4,
+       0
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       3
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2020-06-20T22:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-3093554",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       11,
+       5
+      ],
+      "vang": [
+       4,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2019-12-08T20:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-3093415",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       3,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       3
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2019-01-28T00:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-2844783",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       4
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "San Mamés Barria"
+     },
+     {
+      "thoi_gian": "2018-09-24T01:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-2844497",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       1
+      ],
+      "vang": [
+       2,
+       5
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2018-05-05T21:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-2580894",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mames Barria"
+     },
+     {
+      "thoi_gian": "2017-12-23T01:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-2580704",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       9
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarin"
+     },
+     {
+      "thoi_gian": "2017-04-28T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-2300850",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       11,
+       1
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mames Barria"
+     },
+     {
+      "thoi_gian": "2016-12-12T02:45+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-2300660",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarin"
+     },
+     {
+      "thoi_gian": "2016-03-14T00:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-2030446",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mames Barria"
+     },
+     {
+      "thoi_gian": "2015-11-02T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-2030180",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       9
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2014-02-23T23:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-1506053",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       5
+      ],
+      "vang": [
+       6,
+       1
+      ],
+      "do": [
+       2,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2014-01-16T01:30+07:00",
+      "giai": "Copa del Rey",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-1614327",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "San Mames Barria"
+     },
+     {
+      "thoi_gian": "2014-01-09T02:00+07:00",
+      "giai": "Copa del Rey",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-1614319",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2013-09-27T01:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-1505863",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       4
+      ],
+      "vang": [
+       1,
+       7
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio San Mamés"
+     },
+     {
+      "thoi_gian": "2013-01-22T03:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-1259968",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       5,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Benito Villamarín"
+     },
+     {
+      "thoi_gian": "2012-08-20T00:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-1259321",
+      "ft": [
+       3,
+       5
+      ],
+      "h1": [
+       0,
+       3
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio San Mamés"
+     },
+     {
+      "thoi_gian": "2012-02-12T04:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Real Betis",
+      "khach": "Athletic Club",
+      "ma_tran": "FM-1051862",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       11,
+       10
+      ],
+      "vang": [
+       5,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2011-09-19T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Athletic Club",
+      "khach": "Real Betis",
+      "ma_tran": "FM-1051687",
+      "ft": [
+       2,
+       3
+      ],
+      "h1": [
+       1,
+       3
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       10,
+       1
+      ],
+      "vang": [
+       5,
+       6
+      ],
+      "do": [
+       1,
+       1
+      ]
+     }
+    ],
+    "do_phu": "31 trận chính thức (FotMob), 27/31 có góc FT, 8/31 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.08,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.746
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.418,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.74
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.641,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 2.22
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 2.51,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 thẻ",
+     "gia1": 2.83,
+     "cua2": "Xỉu 5,5 thẻ",
+     "gia2": 1.394
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Athletic Club -2 góc",
+     "gia1": 1.952,
+     "cua2": "Real Betis +2 góc",
+     "gia2": 1.847
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc",
+     "moc": -3.0,
+     "cua1": "Athletic Club -3 góc",
+     "gia1": 2.46,
+     "cua2": "Real Betis +3 góc",
+     "gia2": 1.498
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Athletic Club -2,5 góc",
+     "gia1": 2.15,
+     "cua2": "Real Betis +2,5 góc",
+     "gia2": 1.667
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Athletic Club -1,5 góc",
+     "gia1": 1.752,
+     "cua2": "Real Betis +1,5 góc",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Athletic Club -1 góc",
+     "gia1": 1.578,
+     "cua2": "Real Betis +1 góc",
+     "gia2": 2.28
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 1.99,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.833
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.602,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.28
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 1.763,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 2.05
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "cor",
+     "moc": 11.0,
+     "cua1": "Tài 11 góc",
+     "gia1": 2.27,
+     "cua2": "Xỉu 11 góc",
+     "gia2": 1.625
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "cor",
+     "moc": 11.5,
+     "cua1": "Tài 11,5 góc",
+     "gia1": 2.51,
+     "cua2": "Xỉu 11,5 góc",
+     "gia2": 1.5
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.746,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 2.02
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.488,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.46
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.01,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.741
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Athletic Club -0,5",
+     "gia1": 1.917,
+     "cua2": "Real Betis +0,5",
+     "gia2": 1.99
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": -1.5,
+     "cua1": "Athletic Club -1,5",
+     "gia1": 3.45,
+     "cua2": "Real Betis +1,5",
+     "gia2": 1.34
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Athletic Club -1,25",
+     "gia1": 3.06,
+     "cua2": "Real Betis +1,25",
+     "gia2": 1.41
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Athletic Club -1",
+     "gia1": 2.68,
+     "cua2": "Real Betis +1",
+     "gia2": 1.518
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Athletic Club -0,75",
+     "gia1": 2.19,
+     "cua2": "Real Betis +0,75",
+     "gia2": 1.746
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Athletic Club -0,25",
+     "gia1": 1.68,
+     "cua2": "Real Betis +0,25",
+     "gia2": 2.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Athletic Club 0",
+     "gia1": 1.446,
+     "cua2": "Real Betis 0",
+     "gia2": 2.93
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Athletic Club +0,25",
+     "gia1": 1.352,
+     "cua2": "Real Betis -0,25",
+     "gia2": 3.37
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Athletic Club +0,5",
+     "gia1": 1.292,
+     "cua2": "Real Betis -0,5",
+     "gia2": 3.82
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.862,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.251,
+     "cua2": "Xỉu 1,75",
+     "gia2": 4.14
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.304,
+     "cua2": "Xỉu 2",
+     "gia2": 3.65
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.495,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.72
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.685,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.27
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.14,
+     "cua2": "Xỉu 3",
+     "gia2": 1.763
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.44,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.599
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.72,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.485
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 3.25,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.364
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.613,
+     "cua2": "BTTS Không",
+     "gia2": 2.39
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Athletic Club 0 thẻ",
+     "gia1": 1.758,
+     "cua2": "Real Betis 0 thẻ",
+     "gia2": 1.98
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card_hc",
+     "moc": -0.5,
+     "cua1": "Athletic Club -0,5 thẻ",
+     "gia1": 2.24,
+     "cua2": "Real Betis +0,5 thẻ",
+     "gia2": 1.568
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card_hc",
+     "moc": 0.5,
+     "cua1": "Athletic Club +0,5 thẻ",
+     "gia1": 1.459,
+     "cua2": "Real Betis -0,5 thẻ",
+     "gia2": 2.52
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Athletic Club",
+     "gia1": 2.26,
+     "cua2": "Real Betis",
+     "gia2": 2.54,
+     "hoa": 3.96
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc_h1",
+     "moc": -1.0,
+     "cua1": "Athletic Club -1 góc H1",
+     "gia1": 1.99,
+     "cua2": "Real Betis +1 góc H1",
+     "gia2": 1.775
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc_h1",
+     "moc": -1.5,
+     "cua1": "Athletic Club -1,5 góc H1",
+     "gia1": 2.31,
+     "cua2": "Real Betis +1,5 góc H1",
+     "gia2": 1.552
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "chc_h1",
+     "moc": -0.5,
+     "cua1": "Athletic Club -0,5 góc H1",
+     "gia1": 1.694,
+     "cua2": "Real Betis +0,5 góc H1",
+     "gia2": 2.07
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Athletic Club -0,25 H1",
+     "gia1": 1.99,
+     "cua2": "Real Betis +0,25 H1",
+     "gia2": 1.885
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc_h1",
+     "moc": -0.75,
+     "cua1": "Athletic Club -0,75 H1",
+     "gia1": 3.19,
+     "cua2": "Real Betis +0,75 H1",
+     "gia2": 1.376
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc_h1",
+     "moc": -0.5,
+     "cua1": "Athletic Club -0,5 H1",
+     "gia1": 2.45,
+     "cua2": "Real Betis +0,5 H1",
+     "gia2": 1.585
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Athletic Club 0 H1",
+     "gia1": 1.5,
+     "cua2": "Real Betis 0 H1",
+     "gia2": 2.69
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Athletic Club +0,25 H1",
+     "gia1": 1.324,
+     "cua2": "Real Betis -0,25 H1",
+     "gia2": 3.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Athletic Club",
+     "gia1": 1.917,
+     "cua2": "Real Betis",
+     "gia2": 3.87,
+     "hoa": 3.98
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Athletic Club",
+     "gia1": 2.46,
+     "cua2": "Real Betis",
+     "gia2": 4.36,
+     "hoa": 2.47
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 2.08,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.781
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.412,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 2.93
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.625,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 2.32
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 2.51,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.541
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tot_h1",
+     "moc": 1.75,
+     "cua1": "Tài 1,75 H1",
+     "gia1": 3.17,
+     "cua2": "Xỉu 1,75 H1",
+     "gia2": 1.361
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.84,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.448
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.356,
+     "cua2": "Xỉu 0,5",
+     "gia2": 3.18
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.794,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.06
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 3.54,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 2.16,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.649
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 1.662,
+     "cua2": "Xỉu 5,5",
+     "gia2": 2.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_the_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.23,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.595
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-21T09:07:52+07:00",
+     "tt": "tt_the_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.19,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.617
+    }
+   ],
+   "pinnacle_mo": [
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card",
+    "chc_h1",
+    "h1",
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "btts"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "6-6-3",
+      "ban": "25-14",
+      "ban_tb": [
+       1.67,
+       0.93
+      ],
+      "h1": "12-6",
+      "xg_tb": [
+       1.7,
+       1.13
+      ],
+      "sut_tb": 15.27,
+      "trung_dich_tb": 4.33,
+      "goc_tb": [
+       6.0,
+       4.6,
+       10.6
+      ],
+      "goc_h1_tb": 5.13,
+      "vang_tb": [
+       2.2,
+       1.87,
+       4.07
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "6-6-3",
+      "ban": "25-14",
+      "ban_tb": [
+       1.67,
+       0.93
+      ],
+      "h1": "12-6",
+      "xg_tb": [
+       1.7,
+       1.13
+      ],
+      "sut_tb": 15.27,
+      "trung_dich_tb": 4.33,
+      "goc_tb": [
+       6.0,
+       4.6,
+       10.6
+      ],
+      "goc_h1_tb": 5.13,
+      "vang_tb": [
+       2.2,
+       1.87,
+       4.07
+      ]
+     },
+     "cung_san": {
+      "so_tran": 7,
+      "t_h_b": "3-3-1",
+      "ban": "11-4",
+      "ban_tb": [
+       1.57,
+       0.57
+      ],
+      "h1": "4-1",
+      "xg_tb": [
+       1.56,
+       0.68
+      ],
+      "sut_tb": 16.0,
+      "trung_dich_tb": 4.29,
+      "goc_tb": [
+       5.57,
+       4.0,
+       9.57
+      ],
+      "goc_h1_tb": 4.29,
+      "vang_tb": [
+       2.43,
+       2.0,
+       4.43
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "7-5-3",
+      "ban": "27-21",
+      "ban_tb": [
+       1.8,
+       1.4
+      ],
+      "h1": "8-5",
+      "xg_tb": [
+       1.48,
+       1.59
+      ],
+      "sut_tb": 15.27,
+      "trung_dich_tb": 5.53,
+      "goc_tb": [
+       5.47,
+       4.47,
+       9.93
+      ],
+      "goc_h1_tb": 3.87,
+      "vang_tb": [
+       2.2,
+       2.6,
+       4.8
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 10,
+      "t_h_b": "4-4-2",
+      "ban": "20-17",
+      "ban_tb": [
+       2.0,
+       1.7
+      ],
+      "h1": "7-5",
+      "xg_tb": [
+       1.58,
+       1.81
+      ],
+      "sut_tb": 15.0,
+      "trung_dich_tb": 5.6,
+      "goc_tb": [
+       5.8,
+       5.4,
+       11.2
+      ],
+      "goc_h1_tb": 4.5,
+      "vang_tb": [
+       1.9,
+       2.6,
+       4.5
+      ]
+     },
+     "cung_san": {
+      "so_tran": 7,
+      "t_h_b": "3-3-1",
+      "ban": "13-9",
+      "ban_tb": [
+       1.86,
+       1.29
+      ],
+      "h1": "3-2",
+      "xg_tb": [
+       1.21,
+       1.79
+      ],
+      "sut_tb": 13.14,
+      "trung_dich_tb": 5.29,
+      "goc_tb": [
+       4.43,
+       5.86,
+       10.29
+      ],
+      "goc_h1_tb": 3.86,
+      "vang_tb": [
+       1.86,
+       2.71,
+       4.57
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 31,
+      "doi_nha_t_h_b": "15-7-9",
+      "cung_chu_nha": 15,
+      "ban_tb": 2.84,
+      "goc_ft_tb": 11.07,
+      "co_goc_ft": 27,
+      "goc_h1_tb": 4.75,
+      "co_goc_h1": 8,
+      "the_quy_doi_tb": 5.58,
+      "co_the": 31
+     },
+     "nam_nam": {
+      "so_tran": 9,
+      "doi_nha_t_h_b": "3-3-3",
+      "cung_chu_nha": 4,
+      "ban_tb": 2.67,
+      "goc_ft_tb": 10.33,
+      "co_goc_ft": 9,
+      "goc_h1_tb": 4.75,
+      "co_goc_h1": 8,
+      "the_quy_doi_tb": 5.56,
+      "co_the": 9
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-03-13 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-12-19 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-04-22 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-02-05 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-11-24 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-06-20 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-12-08 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-01-28 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-09-24 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-05-05 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-12-23 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-04-28 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-12-12 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-03-14 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-11-02 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-02-23 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-01-16 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2014-01-16 Athletic Club–Real Betis: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-01-09 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2014-01-09 Real Betis–Athletic Club: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-09-27 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-01-22 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-01-22 Real Betis–Athletic Club: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-08-20 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-08-20 Athletic Club–Real Betis: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-02-12 Real Betis–Athletic Club: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-09-19 Athletic Club–Real Betis: FotMob không có goc_h1"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Nguồn máy và web công khai chưa tổng hợp đủ tổng số penalty trong 37 trận 12 tháng của Jesús Gil Manzano (LaLiga 2026/27: 1 pen; UCL/Copa gần đây có thêm nhưng thiếu tổng 12 tháng)"
+    },
+    {
+     "muc": "doi_hinh.nha.trieu_tap",
+     "ly_do": "Athletic Club chưa công bố danh sách triệu tập chính thức trên athletic-club.eus"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "XI chính thức dự kiến công bố ~01:45 22/12/2026 (+07:00) – cập nhật ở lượt T−20"
+    },
+    {
+     "muc": "gia_doi_chieu",
+     "ly_do": "Đã có đủ 6 kèo Pinnacle máy (gia); chưa lấy được dòng mốc chính đủ 2 cửa thập phân từ nhà cái khác Pinnacle do bảng kèo trên oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, bet365.com, 1xbet.com chỉ hiển thị động hoặc thiếu 1 cửa"
+    },
+    {
+     "muc": "keo_them.btts",
+     "ly_do": "Đã có Pinnacle máy trong keo_them; chưa lấy được đủ 2 nhà cái khác Pinnacle có đầy đủ giá thập phân cả 2 cửa Có/Không (chỉ thấy bet365 BTTS Có 8/13 ~1.615 trên squawka.com; đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, actionnetwork.com, sportsgambler.com, 1xbet.com)"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Đã có Pinnacle máy trong keo_them; chưa tìm thấy bảng giá thập phân 2 cửa của ≥2 nhà cái khác Pinnacle trên web công khai (đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, bet365.com, unibet.com, 1xbet.com)"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Đã có Pinnacle máy trong keo_them; chưa tìm thấy bảng giá thập phân 2 cửa của ≥2 nhà cái khác Pinnacle trên web công khai (đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, bet365.com, unibet.com, 1xbet.com)"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Đã có Pinnacle máy trong keo_them; chưa tìm thấy bảng giá thập phân 2 cửa của ≥2 nhà cái khác Pinnacle trên web công khai (đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, actionnetwork.com, sportsgambler.com, bet365.com)"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Đã có Pinnacle máy trong keo_them; chưa tìm thấy bảng giá thập phân 2 cửa của ≥2 nhà cái khác Pinnacle trên web công khai (đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, actionnetwork.com, sportsgambler.com, bet365.com)"
+    }
+   ],
+   "may_luc": "2026-12-21T09:07:52+07:00",
+   "doi_chieu_39": [
+    "C39.2 Athletic Club–Real Betis btts: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.5 1.613/2.39)",
+    "C39.2 Athletic Club–Real Betis tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.662/2.13)",
+    "C39.2 Athletic Club–Real Betis tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 2.16/1.649)",
+    "C39.2 Athletic Club–Real Betis hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 1.99/1.885)",
+    "C39.2 Athletic Club–Real Betis tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 2.08/1.781)"
+   ]
+  }
+ ]
+}
