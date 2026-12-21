@@ -11,6 +11,22 @@ from rules import keo_mo_rong as MR
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
+NGAY_40='2026-12-22'   # mục 40 (Nam 21/12, review RR 4 tuần): áp cho trận đá từ 22/12 giờ VN
+
+
+def ap40(b):
+    """Mục 40: trận đá từ 22/12/2026 (giờ VN). Không có giờ đá → không áp (hồ sơ cũ/ca kiểm cũ)."""
+    import datetime as _d
+    k=b.get('kick')
+    if not k:
+        return False
+    try:
+        t=_d.datetime.fromisoformat(str(k).replace('Z','+00:00'))
+    except ValueError:
+        return True
+    if t.tzinfo is not None:
+        t=t.astimezone(_d.timezone(_d.timedelta(hours=7)))
+    return t.date().isoformat()>=NGAY_40
 
 def pts5(R): return sum(3 if q['gf']>q['ga'] else (1 if q['gf']==q['ga'] else 0) for q in R[:5])
 def goals5(R): return sum(q['gf'] for q in R[:5])
@@ -81,6 +97,8 @@ def _grade(b):
         step('6','giá quy đổi từ 1X2 – không phải giá nhà cái → coi như chờ giá','C')
         return dict(t='C',steps=steps,notes=['Mục 6: giá quy đổi từ 1X2, không phải giá nhà cái → chờ giá thật mới chấm'])
     step('6','giá nhà cái' if s['odds'] else 'chưa có giá',state='✓' if s['odds'] else 'thiếu dữ liệu')
+    if not s['odds'] and ap40(b):
+        notes.append('Mục 40(c): thiếu giá sau khi đã tìm hết nguồn → BỎ kèo (không vào, không tính RR, không hỏi giá)')
     H,A=b['H'],b['A']
     # mục 15: không đủ số liệu góc/thẻ (< 8 trận) → cả trận C
     nmin=min(b.get('n_ft') or so_mau_15(b['league'],H,A))
@@ -145,6 +163,9 @@ def _grade(b):
             if n['how']=='C' and t!='C': t='C'; step(n['muc'],n['why'],'C'); notes.append(n['why'])
             elif n['how']=='down' and t!='C': t=DOWN[t]; step(n['muc'],n['why'],t); notes.append(n['why'])
             elif n['how']=='note': notes.append(n['why'])
+        if (not pick_tai) and t!='C' and ap40(b):
+            t='C'; step('40','Xỉu thẻ tối đa C (review RR 4 tuần: Xỉu thẻ 61 kèo −13,6R)','C')
+            notes.append('Mục 40(b): Xỉu thẻ tối đa C (không vào)')
         if b.get('abn') and t!='C': t='C'; notes.insert(0,f"⚠ KÈO BẤT THƯỜNG ({b['abn']})"); uu=False
         if t!='B':
             uu=False
@@ -281,7 +302,7 @@ def _grade(b):
         if S_['tired']: notes.append(f"Mục 23(a): {nm} vừa đá {S_['prev']} cách {S_['rest']:.1f} ngày (mệt)")
         if S_['rot']:
             backs=(mk in('hc','chc','hc_h1') and s['side']==side_)
-            if backs: b['noTOP']=True; notes.append(f"Mục 23(b): {nm} đá {S_['next']} → NGUY CƠ XOAY TUA, không chọn cửa {nm} làm TOP")
+            if backs: b['noTOP']=True; notes.append(f"Mục 23(b): {nm} đá {S_['next']} → NGUY CƠ XOAY TUA"+('' if ap40(b) else f", không chọn cửa {nm} làm TOP"))
             elif mk in('hc','chc','hc_h1'): notes.append(f"Mục 23(b): {nm} đá {S_['next']} → nguy cơ xoay tua, điểm cộng cho cửa đối thủ")
     tc=b.get('tinh_chat') or {}
     if mk=='hc' and tc.get('het_dong_luc_doi'):
@@ -320,6 +341,10 @@ def _grade(b):
         elif n['how']=='down' and t!='C': t=DOWN[t]; step(n['muc'],n['why'],t); notes.append(n['why'])
         else:
             notes.append(n['why']); step(n['muc'],'ghi chú (không nâng tier)')
+    # mục 40(a) (Nam 21/12): Xỉu góc FT tối đa C – áp sau cùng, không bước nào nâng lại
+    if mk=='cor' and s['side']==1 and t!='C' and ap40(b):
+        t='C'; step('40','Xỉu góc FT tối đa C (review RR 4 tuần: Xỉu góc FT 124 kèo −13,2R)','C')
+        notes.append('Mục 40(a): Xỉu góc FT tối đa C (không vào)')
     return dict(t=t,steps=steps,notes=notes)
 
 def grade(b):
@@ -689,7 +714,7 @@ def rank(matches,slot_of):
                 b['dp']=True
                 continue
             b['pri']=i+1
-            if b['s']['odds'] and not b.get('noTOP'):
+            if b['s']['odds'] and not b.get('noTOP') and not ap40(b):   # mục 40(d): bỏ nhãn TOP từ 22/12
                 slots.setdefault(slot_of[mid],[]).append(b)
         picks=eligible[:2]
         hc=next((b for b in picks if b['mk']=='hc'),None)

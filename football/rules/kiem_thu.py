@@ -2859,5 +2859,20 @@ CASES+=[('39','Mục 39(b) – mô hình kèo mở rộng: BTTS Poisson, góc đ
         ('39','Mục 39(e) – giá Pinnacle máy gồm BTTS trận đặc biệt + kèo H1; đối chiếu chéo Anti ↔ Pinnacle C39.2 (lệch > 0,15, thiếu một bên); gia_chinh đọc keo_them',_ca39_gia_may_doi_chieu),
         ('39','Mục 39(a)/0(h)(2) – nhãn 5 thị trường trên Sheet nhận đúng mã, khối 5 kèo ở cuối danh sách mọi giải, mục bắt buộc kèo cũ không đổi',_ca39_khoi_dong_nhan)]
 
+K40='2026-12-22T12:00:00Z'; K40_CU='2026-12-20T12:00:00Z'
+def _ca40_top():
+    a=dict(bet(ev=0.10,kick=K40),t='B'); c=dict(bet('cor',line=9.5,ev=0.09,kick=K40),t='B')
+    engine.rank({'m1':[a],'m2':[c]},{'m1':'20:00','m2':'20:00'})
+    a0=dict(bet(ev=0.10,kick=K40_CU),t='B')
+    engine.rank({'m1':[a0]},{'m1':'20:00'})
+    return a.get('pri')==1 and c.get('pri')==1 and not a.get('top') and not c.get('top') and a0.get('top')=='★ TOP 1 khung 20:00'
+CASES+=[('40','Mục 40(a) – Xỉu góc FT trận từ 22/12 tối đa C (trận trước 22/12 giữ tier cũ); Tài góc FT không đổi',
+         lambda: T(bet('cor',line=9.5,side=1,kick=K40))=='C' and T(bet('cor',line=9.5,side=1,kick=K40_CU))=='A' and T(bet('cor',line=9.5,kick=K40))==T(bet('cor',line=9.5))),
+        ('40','Mục 40(b) – Xỉu thẻ đạt lọc T1 (C+) trận từ 22/12 → C; trận trước 22/12 giữ C+',
+         lambda: T(card(side=1,kvc=3.6,refd=-0.6,kick=K40))=='C' and T(card(side=1,kvc=3.6,refd=-0.6,kick=K40_CU))=='C+'),
+        ('40','Mục 40(c) – kèo thiếu giá trận từ 22/12: tier C, ghi BỎ kèo (không vào, không hỏi giá)',
+         lambda: (lambda g:g['t']=='C' and any(n.startswith('Mục 40(c)') for n in g['notes']))(G(bet(odds=None,ps=0.7,pm=0.6,ev=None,evm=None,kick=K40)))),
+        ('40','Mục 40(d) – bỏ nhãn TOP trận từ 22/12: vẫn xếp Ưu tiên 1/2, không gán ★ TOP; trận trước 22/12 giữ TOP',_ca40_top)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

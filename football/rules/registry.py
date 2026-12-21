@@ -10,7 +10,7 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'hc_h1':('Chấp bàn H1','chinh_thuc'),'tot_h1':('Tài/Xỉu bàn H1','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='7ec8096d3e60'
+A1_VERSION='be9c014db252'
 # Mục 32(f) (Nam 18/12): MỌI việc giao Codex, mọi tab, chạy mô hình này ở mức suy luận này (tools/codex_chay.sh, tools/codex_cau_hinh.py).
 CODEX_MO_HINH='gpt-6.3-astra'
 CODEX_SUY_LUAN='high'
@@ -18,7 +18,7 @@ CODEX_SUY_LUAN='high'
 from khuon.giai import CUP_CHAU_LUC, VDQG
 MAU_GIAI=(*VDQG.values(),*CUP_CHAU_LUC)
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "c656364a4952", "0": "6bfe2a07cb11", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "e639fe9b451c", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "0f7ba6971cef", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "0b6e2e49e543", "36": "d1e8e282c8dd", "37": "e8976193bf8e", "38": "0f2e61297e79", "39": "eb7352d58033"}
+MUC_HASH={"đầu": "c656364a4952", "0": "6bfe2a07cb11", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "e639fe9b451c", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "0f7ba6971cef", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "0b6e2e49e543", "36": "d1e8e282c8dd", "37": "e8976193bf8e", "38": "0f2e61297e79", "39": "eb7352d58033", "40": "742105737ac5"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={
@@ -62,6 +62,7 @@ REG={
  38:dict(loai='trinh_bay',noi='rules/doi_chot.py: them_doi_chot (khung A5 qua khuon/hien_thi.a5_chuan / ke_hoach_j1: cột Tier cũ → mới, khối TOP/Ưu tiên trước → sau, RR 2 dòng/nhóm), ke_hoach_bn (ô BN/CL BK qua khuon/chot.py), keo_truoc_chot + ghep_nhom (khuon/ket_qua.py: ô BO/CL BL, RR ngày/tuần 2 dòng), ke_hoach_mau_tier (màu tier); bo_suat_ha_tier + khóa kG (Nam 19/12: giữ dòng, trống nhãn TOP/Ưu tiên của kèo hạ khỏi A/B, C38.5), ke_hoach_mau_tier_top (màu tier cột F khối TOP, C38.6); cổng C38 trong hien_thi.loi_khung'),
  39:dict(loai='mo_hinh',noi='rules/keo_mo_rong.py (mã, số đo từng trận, xu hướng 14(8b), mục 15, chấm sau trận, H2H, chữ cửa) + model.mo_rong_eval (BTTS Poisson, H1 = FT × tỷ lệ bàn H1, góc đội NB co về mốc 10/30/60); khuon/anti_may.pinnacle_giai (BTTS trận đặc biệt, góc đội team_total, chấp/Tài Xỉu H1) + khuon/chay.gia_may; nap.py g1f/g1a; khối 5 dòng riêng trong vùng kèo chính (chay.py dong_keo); ket_qua.so_do; h2h.gia_tri; cổng C39 (noi_dung.loi_39, anti.py C39.2 đối chiếu Anti↔máy)'),
  37:dict(loai='cham',buoc='37(a)',thi_truong=(),noi='engine._grade bước 37(a) (chỉ lượt chốt, kèo góc, XI chính thức < 80% + vắng tấn công → C); engine.r_goi_y trong rank (37b, chỉ ghi chú R gợi ý); khuon/gon.xi_chot; lineup.team_report pos; khuon/chay.py hồ sơ xi_chot/r37; khuon/chot.py in KIỂM T−20 37(a) + R GỢI Ý 37'),
+ 40:dict(loai='cham',buoc='40',thi_truong=(),noi='engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40'),
 }
 # Mục 0(h): PHẦN CHUNG mọi loại kèo (kể cả kèo mới) bắt buộc dùng: mẫu 15 trận (mục 1, khâu dữ liệu), giá (6), công thức tier (8),
 # đủ số liệu (15), bất thường (16), xu hướng 5 trận (14(8b)), lịch (23), đội hình (27), đối đầu (31, chỉ ghi chú) và xếp Ưu tiên/TOP (9).
