@@ -11,11 +11,19 @@ from rules import keo_mo_rong as MR
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
+NGAY_37_CHC='2026-12-23'   # mục 37(a) (Nam 22/12): chấp góc FT, XI khớp < 80% → C, không xét vắng ai
 NGAY_40='2026-12-22'   # mục 40 (Nam 21/12, review RR 4 tuần): áp cho trận đá từ 22/12 giờ VN
 
 
 def ap40(b):
     """Mục 40: trận đá từ 22/12/2026 (giờ VN). Không có giờ đá → không áp (hồ sơ cũ/ca kiểm cũ)."""
+    return _tu_ngay(b,NGAY_40)
+
+def ap37_chc(b):
+    """Mục 37(a), chấp góc FT: trận đá từ 23/12/2026 (giờ VN)."""
+    return _tu_ngay(b,NGAY_37_CHC)
+
+def _tu_ngay(b,ngay):
     import datetime as _d
     k=b.get('kick')
     if not k:
@@ -26,7 +34,7 @@ def ap40(b):
         return True
     if t.tzinfo is not None:
         t=t.astimezone(_d.timezone(_d.timedelta(hours=7)))
-    return t.date().isoformat()>=NGAY_40
+    return t.date().isoformat()>=ngay
 
 def pts5(R): return sum(3 if q['gf']>q['ga'] else (1 if q['gf']==q['ga'] else 0) for q in R[:5])
 def goals5(R): return sum(q['gf'] for q in R[:5])
@@ -314,19 +322,20 @@ def _grade(b):
     # • VỀ C NGAY: XI khớp mô phỏng < 80% (≤ 8/11) VÀ (vắng ≥ 2 chủ lực hàng công HOẶC vắng chủ lực chạy cánh).
     # • ĐÁNH GIÁ SÂU (giữ tier, chưa về C): còn lại mà có vắng chủ lực hàng công/cánh (vd 1 người khi khớp ≥ 80%)
     #   hoặc XI khớp < 80% – lượt chốt phải đánh giá chi tiết rồi kết luận trong tin báo.
+    # • CHẤP GÓC FT (Nam 22/12, trận đá từ 23/12): một đội khớp < 80% là VỀ C NGAY, không xét vắng ai.
     if mk in('cor','h1','chc') and b.get('chot'):
         xc=b.get('xi_chot') or (None,None)
-        hit=[];sau=[]
+        hit=[];sau=[];siet=mk=='chc' and ap37_chc(b)
         for q,nm in zip(xc,(b.get('hn'),b.get('an'))):
             if not q: continue
             vt=list(q.get('vang_tc') or []); vc=list(q.get('vang_canh') or [])
             mo=(f"{nm} khớp {q['khop']}/11 ({round(q['khop']*100/11)}%)"+(f", vắng chủ lực hàng công: {', '.join(vt)}" if vt else '')
                 +(f" (cánh: {', '.join(vc)})" if vc else ''))
-            if q['khop']<XI37_KHOP*11 and (len(vt)>=2 or vc): hit.append(mo)
+            if q['khop']<XI37_KHOP*11 and (siet or len(vt)>=2 or vc): hit.append(mo)
             elif vt or q['khop']<XI37_KHOP*11: sau.append(mo)
         if hit and t!='C':
             t='C'; step('37(a)','; '.join(hit)+' → C','C')
-            notes.append('Mục 37(a): XI chính thức khớp mô phỏng < 80% và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh – '+'; '.join(hit)+' → kèo góc về C')
+            notes.append('Mục 37(a): XI chính thức khớp mô phỏng < 80%'+('' if siet else ' và vắng ≥ 2 chủ lực hàng công hoặc chủ lực cánh')+' – '+'; '.join(hit)+(' → chấp góc về C' if siet else ' → kèo góc về C'))
         elif hit: step('37(a)','; '.join(hit)+' – đã ở C')
         elif sau:
             step('37(a)','ĐÁNH GIÁ SÂU – '+'; '.join(sau)+' (chưa về C)',state='đánh giá sâu')
