@@ -2874,5 +2874,32 @@ CASES+=[('40','Mục 40(a) – Xỉu góc FT trận từ 22/12 tối đa C (tr�
          lambda: (lambda g:g['t']=='C' and any(n.startswith('Mục 40(c)') for n in g['notes']))(G(bet(odds=None,ps=0.7,pm=0.6,ev=None,evm=None,kick=K40)))),
         ('40','Mục 40(d) – bỏ nhãn TOP trận từ 22/12: vẫn xếp Ưu tiên 1/2, không gán ★ TOP; trận trước 22/12 giữ TOP',_ca40_top)]
 
+# ---- Tương thích dữ liệu cũ/mới (Nam 21/12 14:34): chỉ số FotMob theo hiệp thêm vào mẫu, bản v2 chưa áp ----
+MOI=('c1f','c1a','xg1f','xg1a','npxg1f','npxg1a','sot1f','sot1a','bc1f','bc1a','tb1f','tb1a','npxgf','npxga',
+     'xgspf','xgspa','sotf','sota','bcf','bca','tbf','tba','crf','cra','wide','wide_a','penf','pena','phut_f','phut_a')
+def _ca_mr_tuong_thich():
+    import copy as _c
+    from model import evaluate, mo_rong_eval
+    od={'btts':(0.5,1.80,2.00),'tgn':(5.5,1.90,1.90),'tgk':(4.5,1.90,1.90),'hc_h1':(0.0,2.00,1.85),'tot_h1':(1.0,1.95,1.90)}
+    def mau(home,moi):
+        q=_mr_q(2,1,home,cf=6,ca=4,g1=(1,0)); q.update(xgf=1.6,xga=1.0)
+        if moi: q.update(c1f=3,c1a=2,xg1f=0.7,xg1a=0.4,npxg1f=0.7,npxg1a=0.4,sot1f=2,sot1a=1,bc1f=1,bc1a=0,tb1f=12,tb1a=8,
+                         npxgf=1.5,npxga=0.9,xgspf=0.3,xgspa=0.2,sotf=5,sota=3,bcf=2,bca=1,tbf=25,tba=15,crf=16,cra=14,
+                         wide=0.7,wide_a=0.68,penf=0,pena=0,phut_f=[30,70],phut_a=[80])
+        return q
+    cu=[mau(True,False) for _ in range(15)],[mau(False,False) for _ in range(15)]
+    moi=[mau(True,True) for _ in range(15)],[mau(False,True) for _ in range(15)]
+    tron=(cu[0][:7]+moi[0][7:]),(moi[1][:5]+[dict(q,**{k:None for k in MOI}) for q in moi[1][5:]])   # trộn cũ/mới/None (ESPN)
+    out={}
+    for ten,(H,A) in (('cu',cu),('moi',moi),('tron',tron)):
+        for ban in ('v1','v2'):
+            kv,_=evaluate(_c.deepcopy(H),_c.deepcopy(A),{}); ev=mo_rong_eval(_c.deepcopy(H),_c.deepcopy(A),od,kv,ban=ban)
+            if set(ev)!=set(od) or not all(0<s['pe']<1 for x in ev.values() for s in x['sides']): return False
+            out[ten,ban]=(kv['btts'],kv['lh1'],kv['tgn'],ev['tgn']['sides'][0]['ev'])
+    ok=out['cu','v1']==out['moi','v1']==out['tron','v1']     # bản đang áp (v1) không đổi khi mẫu có thêm trường
+    ok&=out['cu','v2'][2]==out['cu','v1'][2]                 # v2 thiếu tạt → góc đội về công thức cũ, không lỗi
+    return ok
+CASES+=[('39','Tương thích (Nam 21/12) – mẫu cũ không có chỉ số theo hiệp, mẫu mới, mẫu trộn/ESPN None: v1 giữ nguyên kết quả, v2 không lỗi, thiếu số thì lùi về công thức cũ',_ca_mr_tuong_thich)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
