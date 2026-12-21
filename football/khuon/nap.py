@@ -191,12 +191,19 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
     if c1 is not None and cor and c1>sum(cor):
         c1=None
         src['h1']='góc H1 thiếu – mâu thuẫn với tổng góc FT'
+    try:
+        ht=ty_so_ky(d,45)
+    except (KeyError,TypeError,ValueError):
+        ht=None
+    if ht and (ht[0]>score[0] or ht[1]>score[1]):
+        ht=None
     return dict(mid=str(mid),lg=tour_name,acl=tour_name.startswith('ACL'),
         identity=[g['homeTeam']['id'],g['awayTeam']['id'],d['header']['status']['utcTime']],
         date=vn(d['header']['status']['utcTime']).strftime('%d/%m/%Y'),
         opp=g['awayTeam' if home else 'homeTeam']['name'],home=home,gf=score[i],ga=score[j],
         cf=cor[i] if cor else None,ca=cor[j] if cor else None,cor=sum(cor) if cor else None,
         h1=c1,yc=(yc[i],yc[j]) if yc else None,rc=(rc[i],rc[j]) if rc else None,
+        g1f=ht[i] if ht else None,g1a=ht[j] if ht else None,   # mục 39: tỷ số H1 (kèo chấp / Tài Xỉu bàn H1)
         cards=diem_the(d,yc0,rc0) if yc0 and rc0 else None,
         xgf=xg[i] if xg else None,xga=xg[j] if xg else None,
         fouls=(_pair(stats_of(d['content']).get('fouls')) or (None,None))[i],
@@ -213,10 +220,12 @@ def ban_ghi_espn(f,tid,tour,es):
     if ft is None:
         raise ValueError('ESPN thiếu tỷ số FT')
     source=f"ESPN: {es['url']}"
+    ht=_pair(es.get('h1')) if es.get('h1') is not None else None
     return dict(mid=str(f['id']),lg=tour,acl=tour.startswith('ACL'),identity=identity,
         date=vn(kick).strftime('%d/%m/%Y'),opp=f['opponent']['name'],home=i==0,gf=int(ft[i]),ga=int(ft[j]),
         cf=cor[i] if cor else None,ca=cor[j] if cor else None,cor=sum(cor) if cor else None,
         h1=es['goc_h1'],yc=(yc[i],yc[j]) if yc else None,rc=(rc[i],rc[j]) if rc else None,
+        g1f=ht[i] if ht else None,g1a=ht[j] if ht else None,   # mục 39
         cards=sum(yc)+2*sum(rc) if yc and rc else None,xgf=None,xga=None,fouls=es['pham_loi'][i],
         nguon=source,nguon_ft=source if cor else 'thiếu góc FT',nguon_h1=source if es['goc_h1'] is not None else 'thiếu góc H1',
         nguon_so_lieu={k:source if value is not None else f'{label} thiếu – {source}' for k,label,value in (
@@ -940,7 +949,7 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
         h2h_fm_tra_loi=(md.get('_fotmob') or {}).get('source')!=NG.ESPN and 'h2h' in (md.get('content') or {})
         h2h_traces={}
         for mk in cf['tt']:
-            stat={'cor':'cor','chc':'cor','h1':'cor_h1','card':'cards'}.get(mk)
+            stat={'cor':'cor','chc':'cor','h1':'cor_h1','card':'cards','tgn':'cor','tgk':'cor','hc_h1':'h1','tot_h1':'h1'}.get(mk)   # mục 39
             has=lambda rows:any(not q.get('cu') and H2H.gia_tri(mk,q,th) is not None for q in rows)
             clean=[q for q in h2h if stat not in q.get('nguon_bo_sung',{}) and not isinstance(q.get('nguon'),str)]
             def espn_h2h():

@@ -125,7 +125,7 @@ def kiem_goi(doc, ten='gói'):
     if not isinstance(tran, list) or not tran:
         K.them('C33.0', '-', 'tran', 'cần danh sách trận (ít nhất 1)')
         return K.loi
-    tt = [m for m in GIAI[ma]['tt']] if ma in GIAI else list(THI_TRUONG)
+    tt = [m for m in GIAI[ma]['tt'] if m in THI_TRUONG] if ma in GIAI else list(THI_TRUONG)   # mục 39: kèo mở rộng nằm ở keo_them, kiểm riêng C39.2
     bo = set(doc.get('bo_thi_truong') or [])          # vd EL 11/12 Nam bỏ kèo thẻ
     if not bo <= set(THI_TRUONG):
         K.them('C33.0', '-', 'bo_thi_truong', f'chỉ gồm mã {THI_TRUONG}')
@@ -664,7 +664,8 @@ def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True, giai=None):
         for b in ('nha', 'khach'):
             tin.setdefault(ma, {}).setdefault(ngay, {})[m[b]] = _tin_doi(m, b, d)
         tham_chieu.setdefault(ma, {})[lab] = dict(goi=path.name, giai_doan=d['giai_doan'], thu_luc=d['thu_luc'],
-                                                 gia=m['gia'], gia_tham_khao=m.get('gia_tham_khao') or [],
+                                                 gia=m['gia'], keo_them=m.get('keo_them') or [],
+                                                 gia_tham_khao=m.get('gia_tham_khao') or [],
                                                  gia_goi_truoc=[dict(goi=n, thu_luc=t, gia=g) for _, n, t, g in
                                                                 sorted(cu.get((ma, doi_key(m['nha']), doi_key(m['khach'])), []),
                                                                        key=lambda x: x[0], reverse=True)],
@@ -682,13 +683,45 @@ def nap(ngay, *, thu_muc=None, thu_muc_gia=None, ghi=True, giai=None):
     return dict(goi=[p.name for p, _ in docs], tran=len(best), gia_pinnacle=gia_ghi, tin=tin)
 
 
+MR_GOI = {'btts': 'btts', 'tgn': 'tt_goc_nha', 'tgk': 'tt_goc_khach', 'hc_h1': 'hc_h1', 'tot_h1': 'tot_h1'}   # mục 39
+
+
+def doi_chieu_39(m):
+    """Cổng C39.2 (mục 39(e), Nam 21/12): đối chiếu chéo giá 5 kèo mở rộng Anti tìm trên web với Pinnacle lấy bằng máy (mốc chính).
+    Trả danh sách dòng cảnh báo (không chặn; giá phân tích vẫn là Pinnacle máy)."""
+    out = []
+    lab = f"{m.get('nha')}–{m.get('khach')}"
+    rows = [g for g in m.get('keo_them') or [] if isinstance(g, dict)]
+    for mk, tt in MR_GOI.items():
+        pin = next((g for g in rows if g.get('tt') == tt and g.get('loai_moc') == 'chinh'
+                    and str(g.get('nha_cai', '')).lower().startswith('pinnacle')), None)
+        web = [g for g in rows if g.get('tt') == tt and not str(g.get('nha_cai', '')).lower().startswith('pinnacle')
+               and all(_so(g.get(k)) for k in ('moc', 'gia1', 'gia2'))]
+        if not pin and not web:
+            out.append(f'C39.2 {lab} {mk}: cả Pinnacle máy và Anti đều chưa có giá')
+        elif not pin:
+            out.append(f'C39.2 {lab} {mk}: Pinnacle chưa mở – dùng giá Anti ({web[0].get("nha_cai")})')
+        elif not web:
+            out.append(f'C39.2 {lab} {mk}: Anti chưa tìm được giá web để đối chiếu (Pinnacle {pin["moc"]:g} {pin["gia1"]}/{pin["gia2"]})')
+        else:
+            cung = [g for g in web if abs(float(g['moc']) - float(pin['moc'])) < 1e-9]
+            if not cung:
+                out.append(f'C39.2 {lab} {mk}: mốc web {sorted({float(g["moc"]) for g in web})} khác mốc Pinnacle {pin["moc"]:g}')
+            for g in cung:
+                d = max(abs(float(g['gia1']) - pin['gia1']), abs(float(g['gia2']) - pin['gia2']))
+                if d > 0.15:
+                    out.append(f'C39.2 {lab} {mk}: {g.get("nha_cai")} {g["gia1"]}/{g["gia2"]} lệch Pinnacle {pin["gia1"]}/{pin["gia2"]} > 0,15')
+    return out
+
+
 def gia_chinh(tc, ma, hn, an, market):
     """Mục 6/33 (Nam 11/12): giá phân tích từ gói Anti – mốc chính đủ hai cửa cùng nhà cái, Pinnacle trước.
     tc = nội dung gia/<ngày>/anti_tham_chieu.json. Trả ((mốc, giá cửa 1, giá cửa 2), thời điểm, nhà cái) hoặc None."""
-    ky = 'H1' if market == 'h1' else 'FT'
+    ky = 'H1' if market in ('h1', 'hc_h1', 'tot_h1') else 'FT'
+    ma_goi = MR_GOI.get(market, market)          # mục 39: kèo mở rộng nằm ở keo_them (mã máy)
 
     def chon(gia):
-        rows = [g for g in gia or [] if isinstance(g, dict) and g.get('tt') == market
+        rows = [g for g in gia or [] if isinstance(g, dict) and g.get('tt') == ma_goi
                 and g.get('loai_moc') == 'chinh' and g.get('ky', ky) == ky]
         rows.sort(key=lambda g: not str(g.get('nha_cai', '')).lower().startswith('pinnacle'))
         for g in rows:
@@ -700,7 +733,7 @@ def gia_chinh(tc, ma, hn, an, market):
         h, _, w = k.partition(' – ')
         if (doi_key(h), doi_key(w)) != (doi_key(hn), doi_key(an)):
             continue
-        q = chon(v.get('gia'))
+        q = chon(v.get('gia')) or (chon(v.get('keo_them')) if market in MR_GOI else None)
         if q:
             return q
         for cu in v.get('gia_goi_truoc') or []:   # 33(d) t20 trước truoc: gói mới thiếu kèo → giá gói trước gần nhất
@@ -831,7 +864,13 @@ PROMPT_ANTI = (
     "lich (trận trước, ngày nghỉ, trận kế), trọng tài (quốc tịch, pen, mẫu theo giải, tổ VAR), doi_hinh (XI dự kiến từ ít nhất 2 nguồn, nguồn thứ nhất là xi_fotmob, "
     "khác biệt giữa nguồn), lich.tran_ke là trận kế TÍNH CẢ CÚP (xoay tua), luc_luong (từng cầu thủ: lý do, trạng thái, tập lại, mâu thuẫn nguồn – nhất là khi khác xi_fotmob.vang, án treo giò ở giải nào), "
     "{khung}"
-    "giá nhà cái KHÁC Pinnacle để đối chiếu (mỗi nhà cái một dòng mốc chính), và 'thieu' cho phần thật sự không tìm được. "
+    "giá nhà cái KHÁC Pinnacle để đối chiếu (mỗi nhà cái một dòng mốc chính), "
+    "KÈO MỞ RỘNG A1 mục 39 (Nam 21/12, mọi trận): BTTS FT (Có/Không), tổng góc FT riêng đội nhà, tổng góc FT riêng đội khách, chấp bàn châu Á H1, "
+    "Tài/Xỉu bàn H1 – VẪN tự tìm giá trên web ở ít nhất 2 nhà cái khác Pinnacle (oddschecker, oddsportal, các nhà cái công khai…), mỗi nhà cái một dòng "
+    "trong keo_them với tt lần lượt 'btts' (moc 0.5, cua1 'BTTS Có', cua2 'BTTS Không'), 'tt_goc_nha', 'tt_goc_khach' (cua1 Tài, cua2 Xỉu), 'hc_h1' "
+    "(moc theo đội nhà), 'tot_h1'; ky 'FT' hoặc 'H1', loai_moc 'chinh', nha_cai, gia1, gia2 (thập phân), thoi_diem, nguon; bộ máy đối chiếu chéo với Pinnacle "
+    "(cổng C39.2) – không tìm được thì ghi 'thieu' muc 'keo_them.<tt>' kèm các trang đã thử, "
+    "và 'thieu' cho phần thật sự không tìm được. "
     "Không bịa số. "
     "{t20}"
     "Chỉ dùng tìm kiếm web và công cụ sửa tệp; KHÔNG chạy lệnh shell (bộ máy tự chạy cổng C33 và gửi lại lỗi nếu có). "
@@ -878,6 +917,9 @@ def chay_anti(giai, ngay, gd, tran=None, phut=25, agy='agy'):
             try:
                 g = doc(out)
                 lech = anti_may.ap_may(g, khung)              # số máy là chuẩn; giữ phần web của Anti
+                for m39 in g.get('tran') or []:               # mục 39(e): đối chiếu chéo Anti ↔ Pinnacle máy (C39.2)
+                    m39['doi_chieu_39'] = doi_chieu_39(m39)
+                    lech += m39['doi_chieu_39']
                 g['thu_luc'] = thu
                 out.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding='utf-8')
                 if lech:

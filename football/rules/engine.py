@@ -7,6 +7,7 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import tier,tier_old
 from corner_style import verdict_flags
 from khuon.giai import mau_tran_kick
+from rules import keo_mo_rong as MR
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
@@ -85,6 +86,8 @@ def _grade(b):
     nmin=min(b.get('n_ft') or so_mau_15(b['league'],H,A))
     if mk=='h1':
         nmin=min(nmin,*(sum(q.get('h1') is not None for q in R) for R in (H,A)))
+    if mk in MR.GOC+MR.H1:   # mục 39(c): kèo góc đội cần góc, kèo H1 cần tỷ số H1 từng trận
+        nmin=min(nmin,*MR.so_mau(mk,H,A))
     if nmin<8:
         step('15',f'chỉ {nmin} trận đủ số liệu','C',state='thiếu dữ liệu'); b['nodata']=nmin
         return dict(t='C',steps=steps,notes=[f"KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH (chỉ {nmin} trận có số liệu góc/thẻ)"])
@@ -185,7 +188,7 @@ def _grade(b):
             step('30(c)','phản bác' if contra else ('ủng hộ' if sup else 'trung tính'))
             if sup: notes.append('Mục 30(c): cờ lối đá ủng hộ (điểm cộng, không nâng)')
     # mục 14(8): phong độ ngắn hạn của đội được chọn
-    if mk in('hc','chc'):
+    if mk in('hc','chc','hc_h1'):
         RB,RO=(H,A) if s['side']==0 else (A,H)
         pb,gb,po=pts5(RB),goals5(RB),pts5(RO)
         if pb<=2 and gb<=2 and po>=4 and ORD[t]<ORD['C+']:
@@ -195,6 +198,7 @@ def _grade(b):
     # mục 14(8b): xu hướng 5 trận gần nhất của chính kèo – áp cho MỌI kèo trừ thẻ (kể cả kèo mới, mục 0h)
     if mk!='card':
         if mk in RR_CHUNG: w,l=trend5(mk,x,s,H,A)
+        elif MR.la_mo_rong(mk): w,l=MR.trend5(mk,x,s,H,A)   # mục 39: hàm kết quả từng trận chung
         elif b.get('trend_fn'):            # kèo mới: bộ nạp dữ liệu phải cung cấp hàm kết quả từng trận (dương = cửa chọn thắng)
             vv=[z for z in (b['trend_fn'](q,True) for q in H[:5])]+[z for z in (b['trend_fn'](q,False) for q in A[:5])]
             vv=[z for z in vv if z is not None]; w,l=sum(z>0 for z in vv),sum(z<0 for z in vv)
@@ -230,9 +234,9 @@ def _grade(b):
         lo=lambda L,p:bool(L and L[p][0]<=(0.95 if L.get('than_trong') else 0.90) and not L[p][1])   # 27(f): lệch trụ cột → 0,95
         warn=[nm for L,nm in ((LH,b['hn']),(LA,b['an'])) if L and (L['att'][1] or L['def'][1])]
         con=[];sup=[]
-        if mk in('hc','chc'):
+        if mk in('hc','chc','hc_h1'):
             Lm,Lo,nm,no=(LH,LA,b['hn'],b['an']) if s['side']==0 else (LA,LH,b['an'],b['hn'])
-            if mk=='hc':
+            if mk in('hc','hc_h1'):
                 if lo(Lm,'att'): con.append(f"{nm} tấn công {Lm['att'][0]:.2f}")
                 if lo(Lm,'def'): con.append(f"{nm} phòng ngự {Lm['def'][0]:.2f}")
                 if lo(Lo,'att') or lo(Lo,'def'): sup.append(f"{no} yếu hơn mẫu")
@@ -242,10 +246,10 @@ def _grade(b):
         elif s['side']==0:   # Tài
             for L,nm in ((LH,b['hn']),(LA,b['an'])):
                 if lo(L,'att'): con.append(f"{nm} tấn công {L['att'][0]:.2f}")
-                if mk=='tot' and lo(L,'def'): sup.append(f"{nm} phòng ngự {L['def'][0]:.2f}")
+                if mk in('tot','tot_h1','btts') and lo(L,'def'): sup.append(f"{nm} phòng ngự {L['def'][0]:.2f}")
         else:                # Xỉu
             for L,nm in ((LH,b['hn']),(LA,b['an'])):
-                if mk=='tot' and lo(L,'def'): con.append(f"{nm} phòng ngự {L['def'][0]:.2f}")
+                if mk in('tot','tot_h1','btts') and lo(L,'def'): con.append(f"{nm} phòng ngự {L['def'][0]:.2f}")
                 if lo(L,'att'): sup.append(f"{nm} tấn công {L['att'][0]:.2f}")
         b['lineup_contra']=bool(con)
         official=b.get('lineup_official')
@@ -276,9 +280,9 @@ def _grade(b):
         if not S_: continue
         if S_['tired']: notes.append(f"Mục 23(a): {nm} vừa đá {S_['prev']} cách {S_['rest']:.1f} ngày (mệt)")
         if S_['rot']:
-            backs=(mk in('hc','chc') and s['side']==side_)
+            backs=(mk in('hc','chc','hc_h1') and s['side']==side_)
             if backs: b['noTOP']=True; notes.append(f"Mục 23(b): {nm} đá {S_['next']} → NGUY CƠ XOAY TUA, không chọn cửa {nm} làm TOP")
-            elif mk in('hc','chc'): notes.append(f"Mục 23(b): {nm} đá {S_['next']} → nguy cơ xoay tua, điểm cộng cho cửa đối thủ")
+            elif mk in('hc','chc','hc_h1'): notes.append(f"Mục 23(b): {nm} đá {S_['next']} → nguy cơ xoay tua, điểm cộng cho cửa đối thủ")
     tc=b.get('tinh_chat') or {}
     if mk=='hc' and tc.get('het_dong_luc_doi'):
         Lm=x['line'] if s['side']==0 else -x['line']; nm=b['hn'] if s['side']==0 else b['an']
@@ -374,7 +378,7 @@ def gia_nguoc(b):
     side=s.get('side')
     if l1 is not None and l2 is not None and l1!=l2:
         d=l2-l1
-        if b['mk'] in ('hc','chc'): back=(d>=0.25) if side==0 else (-d>=0.25)
+        if b['mk'] in ('hc','chc','hc_h1'): back=(d>=0.25) if side==0 else (-d>=0.25)
         else: back=(d<=-0.25) if side==0 else (d>=0.25)
         if back: return f'mốc đi ngược cửa chọn so với lần phân tích ({l1:g} → {l2:g})'
     elif o1 and o2 and o2-o1>=0.05-1e-9:

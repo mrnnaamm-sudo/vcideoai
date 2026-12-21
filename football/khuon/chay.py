@@ -8,7 +8,8 @@ import json,os,sys,math,argparse,datetime as dt
 sys.dont_write_bytecode=True
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0,ROOT)
 from rules import a1_sync, cong_chan
-from model import evaluate,chc_eval
+from model import evaluate,chc_eval,mo_rong_eval
+from rules import keo_mo_rong as MR
 from gen3 import best
 from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
@@ -134,6 +135,24 @@ def anti_odds(ma,hn,an,market):
         p=GD/'anti_tham_chieu.json'
         ANTI_TC=json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
     return ANTI.gia_chinh(ANTI_TC,ma,hn,an,market)
+MAY_P={}
+def gia_may(ma,hn,an,kick,market):
+    """Mục 39(e): giá kèo mở rộng Pinnacle Arcadia lấy bằng máy (một lần gọi toàn giải), dòng mốc chính."""
+    from khuon import anti_may
+    if ma not in MAY_P:
+        try:
+            MAY_P[ma]=anti_may.pinnacle_giai(ma)
+        except (RuntimeError,OSError,ValueError,KeyError) as exc:
+            WARN.append(f'{ma}: Pinnacle Arcadia (kèo mở rộng) lỗi: {exc}'); MAY_P[ma]={}
+    t=anti_may.tim_pinnacle(MAY_P[ma],hn,an,kick) if MAY_P[ma] else None
+    if not t:
+        return None
+    for g in t['keo_them']:
+        if MR.TU_MAY.get(g['tt'])==market and g.get('loai_moc')=='chinh':
+            od=MR.lay_gia_may(g)
+            if od and MR.hop_le(od):
+                return od,g.get('thoi_diem'),'Pinnacle'
+    return None
 def user_odds(ma,hn,an):
     for k,v in UO.get(ma,{}).items():
         h,_,w=k.partition(' – ')
@@ -159,7 +178,8 @@ for ma in a.giai.split(','):
         return path,status
 
     for r in MATCH_DATA[ma]:
-        markets=[m for m in tt if m!='chc' or ma=='J1']
+        markets=[m for m in tt if (m!='chc' or ma=='J1') and not MR.la_mo_rong(m)]
+        mo_rong=[m for m in tt if MR.la_mo_rong(m)]   # mục 39(d): khối dòng riêng 5 kèo mở rộng trong vùng kèo chính
         identity={mk:khoa_keo(NGAY,r['mid'],mk,r['th'],r['ta']) for mk in tt}
         row_history={mk:KNOWN[key] for mk,key in identity.items() if key in KNOWN}
         current=CELLS[cf['tab']]
@@ -168,6 +188,9 @@ for ma in a.giai.split(','):
                           CAP.setdefault(ma,set()),known=row_history)
             if 'chc' not in rmap:
                 rmap.update(dong_keo(current,cf['cot'],SER,r['lab'],['chc'],cf['vung_chc'],
+                                     CAP[ma],known=row_history))
+            if mo_rong:
+                rmap.update(dong_keo(current,cf['cot'],SER,r['lab'],mo_rong,cf['vung_chinh'],
                                      CAP[ma],known=row_history))
         except ValueError as exc:
             cong_chan.bao_loi([f'{ma}: {exc}'],a.bien_ban)
@@ -188,6 +211,27 @@ for ma in a.giai.split(','):
         prices={}; price_traces={}; od={}
         U=user_odds(ma,hn,an)
         for market in tt:
+            if MR.la_mo_rong(market):
+                # Mục 39(e): giá người dùng → Pinnacle Arcadia lấy bằng máy (khuon/anti_may) → gói Anti (đối chiếu chéo C39.2).
+                value=U.get(market)
+                def may_price(market=market):
+                    q=gia_may(ma,hn,an,r['kick'],market)
+                    if q:
+                        prices[market]={market:q[0],'stamp':q[1],'source':NG.ARC}
+                        return q[0]
+                    return None
+                def anti_mr(market=market):
+                    q=anti_odds(ma,hn,an,market)
+                    if q:
+                        prices[market]={market:q[0],'stamp':q[1],'source':f'Anti {q[2]}'}
+                        return q[0]
+                    return None
+                selected,price_traces[market]=NG.resolve('price',{
+                    NG.USER:lambda value=value:tuple(value) if MR.hop_le(value) else None,
+                    NG.ARC:may_price,NG.ANTI:anti_mr},market=market)
+                if selected:
+                    od[market]=tuple(selected)
+                continue
             if market in ('hc','tot'):
                 value=U.get(market)
                 def user_price(value=value,market=market):
@@ -242,13 +286,22 @@ for ma in a.giai.split(','):
             if k not in od: od[k]=(math.floor(kv0[k])+0.5,None,None)
         chc=od.pop('chc',None)
         if 'card' not in tt: od.pop('card',None)
-        kv,ev=evaluate(r['H'],r['A'],od,ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
+        kv,ev=evaluate(r['H'],r['A'],{k:v for k,v in od.items() if not MR.la_mo_rong(k)},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
         if 'h1' in tt and min(n_h1)>=8:
             kv_h1,_=evaluate(H1,A1,{},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
             od['h1']=h1_od or (math.floor(kv_h1['h1'])+0.5,None,None)
             _,ev_h1=evaluate(H1,A1,{'h1':od['h1']},ref,(eh,ea),r.get('coef',(None,None)),r['xg'],char)
             kv['h1']=kv_h1['h1']; ev.update(ev_h1)
         ev['chc']=chc_eval(r['H'],r['A'],*(chc if chc else (None,None,None)),kv)
+        if any(MR.la_mo_rong(m) for m in tt):
+            # Mục 39: mốc tham chiếu khi chờ giá – BTTS 0,5; góc đội ⌊kỳ vọng⌋+0,5; chấp H1 theo hiệu số H1 mô hình; Tài/Xỉu H1 ⌊kỳ vọng⌋+0,5.
+            kv_mr=dict(kv); mo_rong_eval(r['H'],r['A'],{},kv_mr)
+            ref_mr={'btts':MR.MOC_BTTS,'hc_h1':-round((kv_mr['lh1']-kv_mr['la1'])*4)/4 if abs(kv_mr['lh1']-kv_mr['la1'])>=0.125 else 0.0,
+                    'tot_h1':math.floor(kv_mr['lh1']+kv_mr['la1'])+0.5}
+            for g in MR.GOC:
+                if g in kv_mr: ref_mr[g]=math.floor(kv_mr[g])+0.5
+            od_mr={m:od.get(m) or (ref_mr.get(m),None,None) for m in tt if MR.la_mo_rong(m)}
+            ev.update(mo_rong_eval(r['H'],r['A'],od_mr,kv))
         MATCH[mid]=[]; SLOT[mid]=f"{r['gio']}"
         xi=[q['mine'] if q else None for q in r['lineup_raw']]
         comparison=PREV.get(mid) or [None,None]
@@ -289,13 +342,14 @@ for ma in a.giai.split(','):
                 h2h_moc=(ref_line,pick['side'])
             BETS.append(dict(league=ma,tab=ma,row=rmap[mk],mid=mid,mk=mk,x=x,s=s,H=H,A=A,n_h1=n_h1 if mk=='h1' else None,
                 nguon_h1=(' • '.join(dict.fromkeys(q['nguon_h1'] for q in H+A if q.get('nguon_h1'))) or None) if mk=='h1' else None,
-                nguon_ft=next((q['nguon_ft'] for q in H+A if q.get('nguon_ft')),None) if mk in ('cor','h1','chc') else None,
+                nguon_ft=next((q['nguon_ft'] for q in H+A if q.get('nguon_ft')),None) if mk in ('cor','h1','chc','tgn','tgk') else None,
                 h2h_nguon=r.get('h2h_nguon'),
                 names=([shown_h],[shown_a]),flags=r['cs']['fl'],cs=r['cs'],kv=kv,
                 price_src=((f"Anti {P2.get('stamp') or 'thiếu giờ chụp'} • {P2['source'][5:]}")
                            if P2 and str(P2.get('source','')).startswith('Anti ') else
                            ('Pinnacle '+(P2.get('stamp') or ('thiếu giờ chụp, ngày '+NGAY))+' • '+P2['source'])
-                           if mk in('hc','tot') and P2 and P2.get('source')!=NG.USER else 'người dùng') if s['odds'] else None,
+                           if mk in('hc','tot') and P2 and P2.get('source')!=NG.USER else
+                           ('Pinnacle '+(P2.get('stamp') or 'thiếu giờ chụp')+' • '+NG.ARC) if P2 and P2.get('source')==NG.ARC else 'người dùng') if s['odds'] else None,
                 move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') and P2 and P2.get('source') not in (NG.USER,None)
                      and not str(P2.get('source')).startswith('Anti ') else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
                 card=dict(ref=ref,kv_card=kv.get('card'),char=char,elo=(eh,ea),big=(eh>=1800 and ea>=1800) or derby or decisive,pl=(ma=='PL')),

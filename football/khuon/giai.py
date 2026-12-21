@@ -6,17 +6,17 @@ from khuon.dinh_danh import HET_KEO
 
 GIAI={
  'PL':dict(ten='Ngoại hạng Anh',fotmob=47,sheet=200,tab='Ngoại hạng Anh',odds='soccer_epl',mau='English Premier League',elo='clubelo',
-           tt=('hc','tot','cor','h1','card','chc'),tra_ve=5),
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'LL':dict(ten='La Liga',fotmob=87,sheet=201,tab='La Liga',odds='soccer_spain_la_liga',mau='Spanish LALIGA',elo='clubelo',
-           tt=('hc','tot','cor','h1','card','chc'),tra_ve=5),
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'BL':dict(ten='Bundesliga',fotmob=54,sheet=202,tab='Bundesliga',odds='soccer_germany_bundesliga',mau='German Bundesliga',elo='clubelo',
-           tt=('hc','tot','cor','h1','card','chc'),tra_ve=5),
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'J1':dict(ten='J1 League',fotmob=223,sheet=207,tab='J1 League',odds='soccer_japan_j_league',mau='J1 League',elo='bxh',
-           tt=('hc','tot','cor','h1','chc'),tra_ve=5),
+           tt=('hc','tot','cor','h1','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'CL':dict(ten='Champions League',fotmob=42,sheet=100,tab='Champions League',odds='soccer_uefa_champs_league',mau='UEFA Champions League',elo='clubelo',
-           tt=('hc','tot','cor','h1','card','chc'),tra_ve=5),
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'EL':dict(ten='Europa League',fotmob=73,sheet=203,tab='Europa League',odds='soccer_uefa_europa_league',mau='UEFA Europa League',elo='clubelo',
-           tt=('hc','tot','cor','h1','card','chc'),tra_ve=5),
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
 }
 # Vị trí các trường logic trong nguồn dữ liệu và công thức dùng chung.
 COT = dict(ngay='AQ', tran='AR', gio='BC', phan_tich='AS', gia='AT', mau_keo='AU', can_cu='AV', nguon='AX', tier='AW',

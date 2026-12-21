@@ -35,7 +35,8 @@ def von_doi(t, ngay=None):
     return RT.von(t)
 XONG = ('Thắng', 'Thua', 'Hoàn')
 TIEU_DE = 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20 (mục 35)'
-TT = {'hc': 'Chấp bàn', 'tot': 'Tài/Xỉu bàn', 'cor': 'Góc FT', 'h1': 'Góc H1', 'chc': 'Chấp góc FT', 'card': 'Thẻ'}
+from rules import keo_mo_rong as MR
+TT = {'hc': 'Chấp bàn', 'tot': 'Tài/Xỉu bàn', 'cor': 'Góc FT', 'h1': 'Góc H1', 'chc': 'Chấp góc FT', 'card': 'Thẻ', **MR.TEN}
 
 
 def la_doi_ab(truoc, chot):
@@ -69,6 +70,10 @@ def cua(b):
     line, side, mk = b.get('line'), b.get('side'), b.get('mk')
     if line is None or side is None:
         return 'chờ giá'
+    if MR.la_mo_rong(mk):   # mục 39
+        ten = str(b.get('lab') or ' – ').replace(' (Nhà)', '').replace(' (Khách)', '').split(' – ')
+        ten = ten if len(ten) == 2 else ['', '']
+        return MR.cua(mk, line, side, ten[0], ten[1], _so)
     if mk in ('hc', 'chc'):
         ten = str(b.get('lab') or ' – ').replace(' (Nhà)', '').replace(' (Khách)', '').split(' – ')
         l = line if side == 0 else -line

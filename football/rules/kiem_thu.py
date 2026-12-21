@@ -2782,5 +2782,82 @@ CASES += [
     ('37', 'Mục 37(b) (Nam 19/12) – R gợi ý là vốn tính RR ngày/tuần của kèo; ghi trong kết luận AY lúc chốt', _ca17_r37_von),
 ]
 
+
+# ---- A1 mục 39 (Nam 21/12, "/#"): kèo mở rộng BTTS, góc đội, chấp/Tài Xỉu bàn H1 ----
+def _mr_q(gf,ga,home,cf=6,ca=4,g1=(1,0)):
+    return dict(_q(gf,ga,home,cf=cf,ca=ca,cor=cf+ca),g1f=g1[0],g1a=g1[1])
+def _ca39_mo_hinh():
+    import math
+    from model import mo_rong_eval
+    from rules import keo_mo_rong as MR
+    H=[_mr_q(2,1,True,cf=7,ca=3,g1=(1,0)) for _ in range(15)]; A=[_mr_q(1,1,False,cf=4,ca=6,g1=(0,1)) for _ in range(15)]
+    kv={'lh':1.6,'la':1.1}
+    ev=mo_rong_eval(H,A,{'btts':(0.5,1.60,2.40),'tgn':(5.5,1.90,1.90),'tgk':(4.5,1.90,1.90),'hc_h1':(-0.25,2.00,1.85),'tot_h1':(1.25,1.95,1.90)},kv)
+    p=(1-math.exp(-1.6))*(1-math.exp(-1.1))
+    ok=abs(kv['btts']-p)<1e-9 and set(ev)==set(MR.MA)
+    ok&=ev['btts']['sides'][0]['ps']==1.0                             # mọi trận mẫu đều BTTS
+    ok&=kv['tgn']==(7+6)/2 and kv['tgk']==(4+3)/2                     # góc đội = (được hưởng + đối thủ để hưởng)/2
+    ok&=abs(kv['ty_le_h1']-0.4)<1e-9 and abs(kv['lh1']-1.6*0.4)<1e-9  # H1 = FT × tỷ lệ bàn H1/FT của mẫu (2/5)
+    ok&=ev['tgn']['sides'][0]['ps']==1.0 and ev['tgk']['sides'][0]['ps']==0.0   # 7 > 5,5 mọi trận; 3 < 4,5
+    ok&=ev['hc_h1']['sides'][0]['ps']==1.0                            # nhà dẫn 1–0 H1, khách thua 0–1 H1
+    # ít mẫu H1 → tỷ lệ mặc định 0,44
+    kv2={'lh':1.6,'la':1.1}; mo_rong_eval([dict(q,g1f=None) for q in H],[dict(q,g1f=None) for q in A[:8]]+A[8:],{},kv2)
+    return ok and kv2['ty_le_h1']==MR.TY_LE_H1
+def _ca39_cham():
+    from rules import keo_mo_rong as MR
+    H=[_mr_q(2,1,True,g1=(1,1)) for _ in range(10)]; A=[_mr_q(1,2,False,g1=(0,0)) for _ in range(10)]
+    def b(mk,line,side=0):
+        x=bet(mk,line=line,side=side,ev=0.06,evm=0.03); x.update(H=copy.deepcopy(H),A=copy.deepcopy(A),kv={'lh':1.5,'la':1.2,'btts':0.55,'lh1':0.6,'la1':0.5,'tgn':6,'tgk':4})
+        return x
+    g=G(b('btts',0.5)); keys=[m for m,_,_ in g['steps']]
+    ok=g['t']=='B' and all(m in keys for m in ('6','15','16','8','14(8b)','23','27'))
+    w,l=MR.trend5('btts',dict(line=0.5),dict(side=0),H,A); ok&=(w,l)==(10,0)
+    x=b('tot_h1',1.25); x['H']=[dict(q,g1f=None,g1a=None) for q in x['H']][:7]+x['H'][7:]
+    g2=G(x); ok&=g2['t']=='C' and any(m=='15' and d=='C' for m,_,d in g2['steps'])   # dưới 8 trận có tỷ số H1 → C
+    ok&=any(m=='14(8)' for m,_,_ in G(b('hc_h1',-0.25))['steps'])                       # chấp H1 áp 14(8)
+    ok&=registry.need('hc_h1')[-1]!='' and set(registry.COMMON)<=set(registry.need('btts'))
+    return ok
+def _ca39_ket_qua_h2h():
+    from rules import keo_mo_rong as MR, h2h
+    from khuon.ket_qua import so_do
+    r=dict(ft=(2,1),ht=(0,1),stats={'cf_ca':(7,3)})
+    ok=[so_do(m,r,0) for m in MR.MA]==[1,7,3,-1,1]
+    ok&=so_do('btts',dict(ft=(2,0),ht=(1,0),stats={}),0)==0
+    q=dict(date='2025-01-01',kick='2025-01-01T15:00:00Z',home_id=2,away_id=1,hg=1,ag=3,ket_thuc='FT',h1=(1,0),cor=(5,8))
+    # đội nhà hiện tại = id 1 (đá sân khách ở trận cũ): bàn 3–1, H1 0–1, góc 8–5
+    ok&=h2h.gia_tri('btts',q,1)==1 and h2h.gia_tri('hc_h1',q,1)==-1 and h2h.gia_tri('tot_h1',q,1)==1
+    ok&=h2h.gia_tri('tgn',q,1)==8 and h2h.gia_tri('tgk',q,1)==5
+    ok&=h2h.ket_qua('hc_h1',0.25,0,-1)==-1
+    return ok
+def _ca39_gia_may_doi_chieu():
+    from khuon import anti_may, anti
+    M=[dict(id=10,type='matchup',participants=[dict(alignment='home',name='Nha'),dict(alignment='away',name='Khach')],startTime='2026-12-21T20:00:00Z'),
+       dict(id=11,type='special',parent=dict(id=10),special=dict(description='Both Teams To Score?'),participants=[dict(id=111,name='Yes'),dict(id=112,name='No')])]
+    K=[dict(matchupId=11,type='moneyline',period=0,prices=[dict(participantId=111,price=-200),dict(participantId=112,price=170)]),
+       dict(matchupId=10,type='total',period=1,prices=[dict(designation='over',points=1.25,price=-105),dict(designation='under',points=1.25,price=-105)])]
+    P=anti_may.pinnacle_giai('PL',matchups=M,markets=K,now='2026-12-21T08:00:00+07:00')
+    kt=P[10]['keo_them']; bt=next(g for g in kt if g['tt']=='btts')
+    ok=bt['gia1']==1.5 and bt['gia2']==2.7 and bt['moc']==0.5 and any(g['tt']=='tot_h1' for g in kt)
+    m=dict(nha='Nha',khach='Khach',keo_them=kt+[dict(tt='btts',loai_moc='chinh',nha_cai='Bet365',moc=0.5,gia1=1.30,gia2=3.2)])
+    w=anti.doi_chieu_39(m)
+    ok&=any('btts' in x and 'lệch Pinnacle' in x for x in w) and any('tgn' in x and 'đều chưa có' in x for x in w)
+    ok&=any('tot_h1' in x and 'Anti chưa tìm được' in x for x in w)
+    tc={'PL':{'Nha – Khach':dict(gia=[],keo_them=kt)}}
+    return ok and anti.gia_chinh(tc,'PL','Nha','Khach','tot_h1')[0]==(1.25,1.952,1.952)
+def _ca39_khoi_dong_nhan():
+    from khuon.dinh_danh import thi_truong
+    from khuon.giai import GIAI
+    from rules import keo_mo_rong as MR
+    ok=[thi_truong(MR.TEN[m]) for m in MR.MA]==list(MR.MA)
+    ok&=all(tuple(GIAI[g]['tt'][-5:])==MR.MA for g in GIAI)
+    import json
+    khoa=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'khoa_thi_truong.json')))
+    return ok and all(registry.need(mk)==lst for mk,lst in khoa.items())   # không đổi mục bắt buộc kèo cũ
+CASES+=[('39','Mục 39(b) – mô hình kèo mở rộng: BTTS Poisson, góc đội (được hưởng + đối thủ để hưởng)/2, H1 = FT × tỷ lệ bàn H1 của mẫu (0,44 khi < 8 trận), mẫu theo từng trận',_ca39_mo_hinh),
+        ('39','Mục 39(c) – kèo mở rộng chấm bằng phần chung (6, 15, 16, 8, 14(8b), 23, 27…); dưới 8 trận có tỷ số H1 → C; chấp H1 áp 14(8)',_ca39_cham),
+        ('39','Mục 39(d)(f) – chấm sau trận BTTS/H1/góc đội đúng số đo; H2H theo góc nhìn đội nhà hiện tại',_ca39_ket_qua_h2h),
+        ('39','Mục 39(e) – giá Pinnacle máy gồm BTTS trận đặc biệt + kèo H1; đối chiếu chéo Anti ↔ Pinnacle C39.2 (lệch > 0,15, thiếu một bên); gia_chinh đọc keo_them',_ca39_gia_may_doi_chieu),
+        ('39','Mục 39(a)/0(h)(2) – nhãn 5 thị trường trên Sheet nhận đúng mã, khối 5 kèo ở cuối danh sách mọi giải, mục bắt buộc kèo cũ không đổi',_ca39_khoi_dong_nhan)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
