@@ -7,7 +7,7 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-21T02:07:52Z",
+    "last_update": "2026-12-21T08:25:11Z",
     "markets": [
      {
       "key": "spreads",
@@ -29,12 +29,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.862,
+        "price": 1.826,
         "point": 2.75
        },
        {
         "name": "Under",
-        "price": 2.03,
+        "price": 2.08,
         "point": 2.75
        }
       ]
