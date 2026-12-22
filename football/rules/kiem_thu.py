@@ -3375,11 +3375,13 @@ def _ca45_khung():
     nhom=re.findall(r'(?:fT|ff|ruR)\("([^"]+)";',f)
     i=nhom.index(K.UT+', 20p trước trận'); j=nhom.index(K.TB+', 20p trước trận')
     thieu=f.replace('HSTACK("KÈO RUNG";','HSTACK("X";')
+    hong=f.replace('=0;HSTACK("Chưa có kèo rung','=1;HSTACK("Chưa có kèo rung')   # khung lỗi ở ngày trống → cổng chặn, dựng lại thì hết
     mau=[{'properties':{'sheetId':9},'conditionalFormats':[{'booleanRule':{'condition':{'values':[{'userEnteredValue':'=REGEXMATCH(TO_TEXT($A5);"^(★ KÈO|KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM)")'}]}}}]}]
     r=K.ke_hoach_mau_tieu_de(mau,{9}); mau[0]['conditionalFormats'][0]=r[0]['updateConditionalFormatRule']['rule']
     return (not K.loi_khung_rung(f) and K.them_khoi_rung(f,COT,GIAI['PL']['vung_rung'])==f and bo.count('(')==bo.count(')') and len(f)<30000
             and nhom[i+1]==K.UT+K.RUNG and nhom[j+1:j+3]==[K.UT+K.CONG,K.TB+K.CONG] and len(re.findall(r'(?:fT|ff)\("',cu))==len(re.findall(r'(?:fT|ff)\("',f))==18
             and '$AQ$2200:$AQ$2699=ngay' in f and '$AN$2200:$AN$2699=ngay' in cl and not K.loi_khung_rung(cl)
+            and hong!=f and K.loi_khung_rung(hong) and K.them_khoi_rung(hong,COT,GIAI['PL']['vung_rung'])==f
             and K.loi_khung_rung(thieu) and K.loi_khung_rung(f.replace('Tier A (trừ thẻ) kèo rung','x'))
             and '|KÈO RUNG$)")' in str(r) and not K.ke_hoach_mau_tieu_de(mau,{9})
             and all(v[0]>2199 and v[1]<min(a for a,_ in cf['vung_phong_do']) for cf in GIAI.values() for v in [cf['vung_rung']]))
