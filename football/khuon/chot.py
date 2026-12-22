@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon.giai import GIAI
+from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
 from rules import a1_sync, cong_chan, doi_tier as DT, thu_36 as TH36, doi_chot as DC
@@ -165,6 +166,8 @@ def main():
         g=o.get('nhan_gia') or {}
         if g.get('nhan') in ('có lô-gíc','nhiễu'):
             print(f"NHÃN GIÁ 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['lab'][:38]} {DT.cua(o)}: {g['txt']}")
+    # Nam 22/12: ảnh giá sát giờ chỉ để đo (rules/do_luong.py); tự bắt lỗi, không ảnh hưởng kế hoạch đã xuất
+    chup_gia.main(['--ngay',a.ngay,'--giai',','.join(sorted(grouped))])
 
 if __name__=='__main__':
     main()

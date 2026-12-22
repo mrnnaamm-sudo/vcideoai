@@ -38,3 +38,19 @@ Mục thẻ (thẻ toàn bộ, thẻ vào T1): CHƯA duyệt, giữ chờ.
 - Cầu dao đang áp thật cho La Liga. Đo: kèo có trường `truoc_cau_dao` trong hồ sơ (tier A/B trước khi khóa) thắng–thua, RR 1R nếu vẫn vào; trạng thái từng thị trường: `python3 -B rules/cau_dao.py`.
 - Chạy thử V2/G2/Elo từ 150 (`rules/thu_43.py`): không chỉnh tham số trong thời gian thử. 04/01/2027 báo tiến độ, chưa kết luận; cần khoảng 125 trận.
 - Mốc nền 23/11–22/12: mọi kèo La Liga trừ thẻ −18,73R/180 kèo, A/B −9,42R.
+
+## 10. Đợt đo trước khi khóa quy chuẩn (Nam 22/12/2026) – KHÔNG đổi quy tắc nào
+Đo trên 23/11–22/12, 5 giải ngoài La Liga; báo cáo đủ: /mnt/project-files/nang_cap_6_giai_22-12/ (KET_QUA_A.md, KET_QUA_B.md).
+- Máy so với giá Pinnacle bỏ biên: máy đoán 54,2%, thực tế 54,5%; sai số Brier thấp hơn giá 0,0036, khoảng 95% từ −0,0085 đến +0,0012. Chưa chứng minh được máy hơn giá.
+- Giá lúc phân tích so với T−20: trung bình −4,0% (A/B −3,5%), xấp xỉ biên nhà cái. Chưa có dấu hiệu bắt được giá tốt sớm.
+
+| Phương án đã đo | Kết quả | Quyết định |
+|---|---|---|
+| K1 cầm chấp góc đội yếu hơn từ 50 Elo → tối đa C+ | Sau mục 37(a), 40 chỉ còn 4 kèo đổi, đều thua | Ghi nhận |
+| K2 Xỉu góc H1 khi Elo lệch trên 150; K5 ĐX1; K6 mục 37(a) chỉ hạ 1 bậc cho góc FT/H1 (6/6 thắng) | Mẫu quá nhỏ | Ghi nhận |
+| K3 chấp bàn C+ → C; K4 trần tier Europa League | Không có lợi rõ | Không áp |
+| K7 thêm Elo vào hiệu góc | RR theo tier +0,83R, khoảng 95% từ −4,98 đến +6,47R | Ghi nhận |
+| K8 thêm Elo vào hiệu bàn | RR theo tier −7,40R, A/B giảm cả 4 tuần | Không áp |
+| V2/G2 (mục 43(d)) cho PL, BL, J1 | PL kèo bàn hơn giá, chưa chứng minh hơn máy hiện tại | Đo lại khi có thêm trận |
+
+Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội lệch trên 150 Elo (góc 1,2 trước 23/11, 2,2 sau 23/11); K7 chữa được một phần nhưng chưa thành lời khi tính theo giá. Mã đo lại: B_mo_hinh/ma/.
