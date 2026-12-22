@@ -447,9 +447,9 @@ def _kiem_phong_do(K, m, nhan, thieu, gio):
                 if not (isinstance(r.get(f), str) and r[f].strip()):
                     K.them('C33.8', nhan, f'{path}.{f}', 'thiếu')
             if re.search(r'coach|hlv|not on pitch|không trên sân|ban huấn luyện', str(r.get('ghi_chu_the') or ''), re.I) \
-                    and r.get('vang_gom_ngoai_san') is not True:
-                K.them('C33.8', nhan, path + '.vang_gom_ngoai_san',
-                       'trận có thẻ HLV/ban huấn luyện/không trên sân: cộng vào vang/do của đội đó và ghi vang_gom_ngoai_san=true (mục 12)')
+                    and r.get('da_bo_the_ngoai_san') is not True:
+                K.them('C33.8', nhan, path + '.da_bo_the_ngoai_san',
+                       'trận có thẻ HLV/ban huấn luyện/không trên sân: KHÔNG cộng vào vang/do và ghi da_bo_the_ngoai_san=true (mục 12)')
             for f in ('h1', 'ft', 'goc_h1', 'goc_ft', 'vang', 'do', 'xg', 'sut', 'trung_dich'):
                 if not _cap(r.get(f)) and not _co_ly_do(thieu, f'phong_do.{b}.{f}'):
                     K.them('C33.8', nhan, f'{path}.{f}', '[đội, đối thủ] hai số – thiếu thì null + lý do ở thieu')

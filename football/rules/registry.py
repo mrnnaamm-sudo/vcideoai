@@ -10,7 +10,7 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'hc_h1':('Chấp bàn H1','chinh_thuc'),'tot_h1':('Tài/Xỉu bàn H1','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='3f9de9220806'
+A1_VERSION='1e61137f9c58'
 # Mục 32(f) (Nam 18/12): MỌI việc giao Codex, mọi tab, chạy mô hình này ở mức suy luận này (tools/codex_chay.sh, tools/codex_cau_hinh.py).
 CODEX_MO_HINH='gpt-6.3-astra'
 CODEX_SUY_LUAN='high'
@@ -18,7 +18,7 @@ CODEX_SUY_LUAN='high'
 from khuon.giai import CUP_CHAU_LUC, VDQG
 MAU_GIAI=(*VDQG.values(),*CUP_CHAU_LUC)
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "c656364a4952", "0": "6bfe2a07cb11", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "7b35a9ea7714", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "e639fe9b451c", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "0f7ba6971cef", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "0b6e2e49e543", "36": "d1e8e282c8dd", "37": "bd14602d3187", "38": "0f2e61297e79", "39": "eb7352d58033", "40": "742105737ac5", "41": "1ed387f05788", "42": "7e85db501583"}
+MUC_HASH={"đầu": "c656364a4952", "0": "6bfe2a07cb11", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "75efdfd4c60d", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "e639fe9b451c", "18": "da8ba0477da9", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "de7c8ebe8ae9", "31": "64bbca7a18a4", "32": "0f7ba6971cef", "33": "9f245dad81eb", "34": "d31b2c8430c3", "35": "0b6e2e49e543", "36": "d1e8e282c8dd", "37": "bd14602d3187", "38": "0f2e61297e79", "39": "eb7352d58033", "40": "742105737ac5", "41": "1ed387f05788", "42": "7e85db501583", "43": "dbecacbfff0b"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={
@@ -34,7 +34,7 @@ REG={
  9:dict(loai='cham',buoc='9',thi_truong=ALL,noi='engine.rank sau H2H'),
  10:dict(loai='trinh_bay',noi='định dạng có điều kiện của tab'),
  11:dict(loai='du_lieu',noi='tái dùng tệp đã tải (g/, d28/fm, j1/fm)'),
- 12:dict(loai='mo_hinh',noi='model / recs: thẻ = vàng + 2×đỏ'),
+ 12:dict(loai='mo_hinh',noi='khuon/nap.the_su_kien, diem_the (luật Pinnacle: vàng + 2×đỏ theo sự kiện, bỏ HLV/dự bị/hiệp phụ; mẫu phong độ, đối đầu, anti_may, ket_qua dùng chung); cổng C33.8'),
  13:dict(loai='quy_trinh',noi='lịch chấm kết quả sau trận (chỉ 06:07, cách gọn mục 6)'),
  14:dict(loai='cham',buoc=('14(8)','14(8b)','14(2)','14(1)'),thi_truong={'hc':('14(8)','14(8b)','14(2)','14(1)'),'tot':('14(8b)','14(1)'),'cor':('14(8b)',),'h1':('14(8b)',),'chc':('14(8)','14(8b)','14(2)')}),
  15:dict(loai='cham',buoc='15',thi_truong=ALL),
@@ -65,6 +65,7 @@ REG={
  40:dict(loai='cham',buoc='40',thi_truong=(),noi='engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40'),
  41:dict(loai='cham',buoc='41',thi_truong=(),noi='model.mo_rong_eval ban=\'41\' (BTTS, góc đội khách 60/20/20 không co) + engine bước 41 (chấp bàn H1 EV ≥ 8% mới lên B) + nap.chi_so_them; ca kiểm 41'),
  42:dict(loai='quy_trinh',noi='rules/thu_42.py (ĐANG THỬ 22/12–03/01: chấp góc bỏ lọc lệch, La Liga co mô hình 25/50%, chấp góc đối chiếu góc từng đội; chỉ tính từ hồ sơ, không đổi tier); ca kiểm 42'),
+ 43:dict(loai='cham',buoc='43',thi_truong=(),noi='rules/cau_dao.py (trang_thai, cap_nhat; sổ results/cau_dao_LL.json do khuon/ket_qua.py nối) + engine bước 43 (chỉ La Liga, trận từ 23/12: 30 kèo gần nhất máy kém giá → tối đa C+); rules/thu_43.py (ĐANG THỬ: V2, G2, Elo từ 150, chỉ tính từ hồ sơ); ca kiểm 43'),
 }
 # Mục 0(h): PHẦN CHUNG mọi loại kèo (kể cả kèo mới) bắt buộc dùng: mẫu 15 trận (mục 1, khâu dữ liệu), giá (6), công thức tier (8),
 # đủ số liệu (15), bất thường (16), xu hướng 5 trận (14(8b)), lịch (23), đội hình (27), đối đầu (31, chỉ ghi chú) và xếp Ưu tiên/TOP (9).

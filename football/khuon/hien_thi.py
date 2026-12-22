@@ -196,7 +196,7 @@ def khung_chuan(ma, source, a5_mau):
     cot = cf['cot']
     so_tt = len(cf['tt'])
     a2 = (f'Giờ Việt Nam • Mẫu 15 trận gần nhất (VĐQG + cúp châu lục) • {so_tt} thị trường/trận • '
-          'Odds trống = chờ giá • Thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2')
+          'Odds trống = chờ giá • Thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 3, không tính HLV/dự bị')
     out = {'A2': _chuoi(a2), 'A3': _chuoi(NHAN_TIER), 'I1': _chuoi('CĂN CỨ & DỰ ĐOÁN')}
     can_cu = _khoi_cot(cot, NHAN_CAN_CU, cot['can_cu'])
     ket_luan = _khoi_cot(cot, NHAN_KET_LUAN, cot['ket_luan'])

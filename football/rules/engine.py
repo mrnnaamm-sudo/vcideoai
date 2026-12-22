@@ -7,6 +7,7 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import tier,tier_old
 from corner_style import verdict_flags
 from khuon.giai import mau_tran_kick
+from rules import cau_dao as CD
 from rules import keo_mo_rong as MR
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
@@ -23,18 +24,22 @@ def ap37_chc(b):
     """Mục 37(a), chấp góc FT: trận đá từ 23/12/2026 (giờ VN)."""
     return _tu_ngay(b,NGAY_37_CHC)
 
-def _tu_ngay(b,ngay):
+def _ngay_vn(b):
+    """Ngày đá giờ VN 'YYYY-MM-DD'; không có giờ đá → None; giờ đá không đọc được → '9999'."""
     import datetime as _d
     k=b.get('kick')
     if not k:
-        return False
+        return None
     try:
         t=_d.datetime.fromisoformat(str(k).replace('Z','+00:00'))
     except ValueError:
-        return True
+        return '9999'
     if t.tzinfo is not None:
         t=t.astimezone(_d.timezone(_d.timedelta(hours=7)))
-    return t.date().isoformat()>=ngay
+    return t.date().isoformat()
+
+def _tu_ngay(b,ngay):
+    return (_ngay_vn(b) or '')>=ngay
 
 def pts5(R): return sum(3 if q['gf']>q['ga'] else (1 if q['gf']==q['ga'] else 0) for q in R[:5])
 def goals5(R): return sum(q['gf'] for q in R[:5])
@@ -358,6 +363,14 @@ def _grade(b):
     if mk=='hc_h1' and t in ('A','B') and (s.get('ev') or 0)<0.08 and ap40(b):
         t='C+'; step('41','Chấp bàn H1: EV dưới 8% → tối đa C+','C+')
         notes.append('Mục 41(c): chấp bàn H1 cần EV ≥ 8% mới lên B')
+    # mục 43 (Nam 22/12): cầu dao La Liga – thị trường mà 30 kèo gần nhất máy kém giá thì tối đa C+; áp sau cùng
+    if b.get('tab') in CD.GIAI and mk in CD.THI_TRUONG and t in ('A','B') and _tu_ngay(b,CD.NGAY_AP):
+        st=CD.trang_thai(b['tab'],mk,_ngay_vn(b)); vi=CD.ly_do(b['tab'],mk,st)
+        if st['khoa']:
+            b['truoc_cau_dao']=t
+            t='C+'; step('43','cầu dao khóa A/B – '+vi+' → tối đa C+','C+')
+            notes.append('Mục 43: cầu dao La Liga khóa A/B – '+vi+' → tối đa C+')
+        else: step('43','cầu dao mở – '+vi)
     return dict(t=t,steps=steps,notes=notes)
 
 def grade(b):

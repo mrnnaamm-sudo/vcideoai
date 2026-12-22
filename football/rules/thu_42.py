@@ -48,11 +48,12 @@ def _la_buoc_lech(m, k, d):
 def so_bac_ha_khac(o):
     """Số bậc tier cuối thấp hơn tier công thức do các bước KHÔNG phải lọc lệch thị trường."""
     goc = tier_cong_thuc(o)
-    if goc not in THANG or o.get('t') not in THANG:
+    cuoi = o.get('truoc_cau_dao') or o.get('t')      # mục 43: cầu dao không phải bước hạ của riêng kèo
+    if goc not in THANG or cuoi not in THANG:
         return 0
     lech = any(_la_buoc_lech(*s) for s in _steps(o))
     sau_lech = 'C+' if (lech and goc in AB) else goc
-    return max(0, THANG.index(sau_lech) - THANG.index(o['t']))
+    return max(0, THANG.index(sau_lech) - THANG.index(cuoi))
 
 
 def _ha(t, n):
@@ -154,7 +155,8 @@ def nap_ho_so(tu, den):
     for ngay in sorted(p.name for p in (ROOT / 'results' / 'ho_so').glob('20??-??-??')):
         if not (tu <= ngay <= den):
             continue
-        for f in sorted(glob.glob(str(ROOT / 'results' / 'ho_so' / ngay / '*' / '*' / 'engine.json'))):
+        for f in sorted(glob.glob(str(ROOT / 'results' / 'ho_so' / ngay / '*' / '*' / 'engine.json')),
+                        key=lambda p: Path(p).parent.name.split('-')[1]):      # tên thư mục <mã A1>-<giờ UTC>-<mã>: xếp theo giờ
             try:
                 rows = json.load(open(f))
             except (OSError, ValueError):
