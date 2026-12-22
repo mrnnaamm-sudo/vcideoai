@@ -3246,5 +3246,101 @@ def _ca_arcadia_thu_lai():
     finally: P._mot_lan,P.time.sleep=cu
 CASES+=[('6','Giá Pinnacle: lỗi 401/5xx/mạng nhất thời thì thử lại tối đa 3 lần, không mất giá cả giải',_ca_arcadia_thu_lai)]
 
+# ---- Mục 45 (Nam 22/12): kèo rung giờ nghỉ, thay 34(h) từ trận 23/12 ----
+def _keo45(mk,line,a,b,side=0,t='C'):
+    return dict(mk=mk,line=line,side=side,odds=(a,b)[side],sides=[dict(side=0,odds=a),dict(side=1,odds=b)],t=t,tab='PL',
+                lab='Nha (Nhà) – Khach (Khách)',kick='2026-12-26T15:00:00Z',identity=['x','1',mk,'10','20'])
+def _tran45(t='C'):
+    return {b['mk']:b for b in (_keo45('hc',0,1.95,1.95,t=t),_keo45('tot',2.5,1.95,1.95,1,t),_keo45('cor',10,1.95,1.95),
+                                _keo45('chc',0,1.95,1.95),_keo45('card',4.5,1.95,1.95))}
+def _ca45_ky_vong():
+    """Giá cân hai bên → hai đội bằng nhau; bị dẫn thì nhiều góc hơn, đội dẫn ít đi; hơn người thì tăng; thiếu số thì bỏ phần chỉnh."""
+    from rules import keo_rung as R
+    tt=R.truoc_tran(_tran45()); h=dict(ban=[0,0],goc=[2,3],sut=[5,5],do=[0,0],the=1)
+    a=R.hiep_2(tt,h); b=R.hiep_2(tt,dict(h,ban=[0,1])); c=R.hiep_2(tt,dict(h,do=[0,1])); d=R.hiep_2(tt,dict(h,goc=None,the=None,sut=None))
+    return (abs(tt['g'][0]-tt['g'][1])<.01 and 2.4<sum(tt['g'])<2.8 and 9.5<sum(tt['c'])<10.8 and b['c'][0]>a['c'][0]*1.1 and b['c'][1]<a['c'][1]*.85
+            and c['g'][0]>a['g'][0]*1.3 and c['g'][1]<a['g'][1]*.8 and d['c'] is None and d['k'] is None and R.phan_phoi('cor',d,dict(h,goc=None)) is None
+            and R.hiep_2(R.truoc_tran({}),h) is None)
+def _ca45_chon():
+    """EV ≥ 5%, giá 1,80–2,60, máy không cao hơn giá quá 15 điểm, mỗi nhóm một kèo, giá tối thiểu còn lời; không phụ thuộc tier trước trận."""
+    from rules import keo_rung as R
+    h=dict(ban=[0,1],goc=[3,2],sut=[8,3],do=[0,0],the=1); h2=R.hiep_2(R.truoc_tran(_tran45()),h); ten=['Nha','Khach']
+    def gia(mk,line,side,lech):      # giá sao cho máy cao hơn xác suất của giá đúng `lech`
+        p=R.xac_suat(R.phan_phoi(mk,h2,h),line,2,side,mk in R.TINH_LAI)-lech
+        o=[0,0]; o[side]=.975/p; o[1-side]=.975/(1-p); return [line,*o]
+    tot,cor,chc=(R.phan_phoi(m,h2,h) for m in ('tot','cor','chc'))
+    g={'tot':gia('tot',2.5,0,.09),'cor':gia('cor',9.5,0,.10),'chc':gia('chc',-.5,0,.12)}
+    v=[x for x in R.cham(g,h2,h,ten) if x['vao']]
+    xa=R.cham({'cor':gia('cor',9.5,0,.17)},h2,h,ten); it=R.cham({'cor':gia('cor',9.5,0,.03)},h2,h,ten)
+    return (len(v)==2 and {R.NHOM[x['mk']] for x in v}=={'ban','goc'} and all(x['ev']>=.05 and 1.8<=x['san']<x['odds'] and abs(x['san']*x['p']-1.02)<1e-9 or x['san']==1.8 for x in v)
+            and not any(x['vao'] for x in xa+it) and any('lệch giá' in (x['ly_do'] or '') for x in xa) and tot and cor and chc
+            and all(1.8<=x['san']<x['tran']<=2.6 for x in R.cho_gia(h2,h,ten)))
+def _ca45_cham():
+    """Chấp live tính từ hiệp 2, Tài/Xỉu tính cả trận; kèo gốc cộng cả hiệp 1; RR sổ riêng 1R."""
+    from rules import keo_rung as R
+    h=dict(ban=[0,2],goc=[5,1],the=2); ft=dict(ban=[1,2],goc=[7,5],the=6)
+    k=lambda mk,line,side:R.ket_qua(dict(mk=mk,line=line,side=side),h,ft)
+    h2=R.hiep_2(R.truoc_tran(_tran45()),dict(h,sut=[5,5],do=[0,0])); goc=_keo45('hc',0,1.9,1.9)
+    so={'1':dict(keo=[dict(mk='hc',line=-.5,side=0,odds=2.0,vao=True,kq=1,pm=.6,pf=.5,p=.55),dict(mk='cor',line=9,side=0,odds=1.9,vao=False,kq=-1,pm=.4,pf=.5,p=.45)])}
+    bc='\n'.join(R.bao_cao([so]))
+    return (k('hc',-.5,0)==1 and k('chc',-.5,0)==-1 and k('chc',-1.75,1)==1 and k('tot',2.75,0)==.5 and k('cor',12,1)==0 and k('tgn',6.5,0)==1
+            and k('btts',.5,0)==1 and k('card',5.5,1)==-1 and R.ket_qua(dict(mk='cor',line=9,side=0),h,dict(ban=[1,2])) is None
+            and R.keo_goc(goc,h2,h)[1]<.15 and '+1R' in bc and '1/50' in bc and abs(R.rr(.5,1.9)-.45)<1e-9)
+def _ca45_nguon():
+    """Chỉ đọc bảng LIVE đang mở, kỳ cả trận, mốc cân giá nhất; giá cũ hơn giờ nghỉ bị bỏ; nhận đúng trạng thái nghỉ."""
+    from khuon import rung as G
+    M=[dict(id=1,type='matchup',isLive=False,units='Regular'),dict(id=2,type='matchup',isLive=True,units='Regular'),dict(id=3,type='matchup',isLive=True,units='Corners'),
+       dict(id=4,type='special',parentId=2,special=dict(description='Both Teams To Score?'),participants=[dict(id=41,name='Yes'),dict(id=42,name='No')])]
+    b=G.bang_live(M); p=lambda a,x,y:[dict(designation=a[0],points=x[0],price=y[0]),dict(designation=a[1],points=x[1],price=y[1])]
+    OU,HA=('over','under'),('home','away')
+    K=[dict(matchupId=1,period=0,type='total',status='open',prices=p(OU,(9,9),(100,100))),
+       dict(matchupId=2,period=0,type='total',status='open',prices=p(OU,(2.5,2.5),(150,-200))),
+       dict(matchupId=2,period=0,type='total',status='open',isAlternate=True,prices=p(OU,(2.25,2.25),(-105,-110))),
+       dict(matchupId=2,period=1,type='spread',status='open',prices=p(HA,(0,0),(100,-120))),
+       dict(matchupId=3,period=0,type='spread',status='open',prices=p(HA,(-1,1),(-110,-110))),
+       dict(matchupId=3,period=0,type='team_total',side='away',status='open',prices=p(OU,(4.5,4.5),(-110,-110))),
+       dict(matchupId=3,period=0,type='total',status='closed',prices=p(OU,(9,9),(-110,-110))),
+       dict(matchupId=4,period=0,type='moneyline',prices=[dict(participantId=42,price=-150),dict(participantId=41,price=120)])]
+    g=G.doc_gia(K,b)
+    cu=G._arcadia
+    try:
+        G._arcadia=lambda d:(K,100 if 'related' in d else 50)
+        moi,luc=G.gia_live(dict(cha=1,lid=9,bang=b),60); khong=G.gia_live(dict(cha=1,lid=9,bang=b),101)
+    finally: G._arcadia=cu
+    def doc(ten,ky,trang='in'):
+        st=lambda c:[dict(name=n,displayValue=v) for n,v in dict(wonCorners=c,totalShots='6',shotsOnTarget='2',yellowCards='1',redCards='0').items()]
+        return dict(header=dict(competitions=[dict(status=dict(period=ky,displayClock="45'",type=dict(name=ten,state=trang,completed=False,description='')),
+                    competitors=[dict(homeAway='home',score='1',team=dict(displayName='A')),dict(homeAway='away',score='0',team=dict(displayName='B'))])]),
+                    boxscore=dict(teams=[dict(team=dict(displayName='B'),statistics=st('2')),dict(team=dict(displayName='A'),statistics=st('4'))]))
+    s=G.so_lieu_espn(doc('STATUS_HALFTIME',1))
+    return (set(g)=={'tot','chc','tgk','btts'} and g['tot'][0]==2.25 and g['btts']==[.5,2.2,1.667] and set(moi)==set(g) and luc==100 and khong==({},None)
+            and s['tt']=='NGHỈ' and s['ban']==[1,0] and s['goc']==[4,2] and s['the']==2
+            and G.so_lieu_espn(doc('STATUS_FIRST_HALF',1))['tt']=='H1' and G.so_lieu_espn(doc('STATUS_SECOND_HALF',2))['tt']=='H2')
+def _ca45_tin():
+    """Trận toàn tier C vẫn xét; không có giá mới thì không có 'VÀO ĐƯỢC'; kèo A/B trước trận được báo tình trạng."""
+    from khuon import rung as G
+    h=dict(ban=[0,1],goc=[3,2],sut=[8,3],trung=[3,2],do=[0,0],vang=[1,0],the=1)
+    t=lambda tier:dict(tab='PL',nha='Nha',khach='Khach',kick='x',keo=_tran45(tier))
+    c=G.tinh(t('C'),h,{'tot':[2.5,2.3,1.65]}); b=G.tinh(t('B'),h,{})
+    tc,tb='\n'.join(G.tin(c)),'\n'.join(G.tin(b))
+    return (c['trang_thai']=='ĐỦ GIÁ' and c['keo'] and not c['goc'] and b['trang_thai']=='CHỜ GIÁ' and not b['keo'] and len(b['goc'])==2
+            and 'KHÔNG đề xuất vào' in tb and 'VÀO ĐƯỢC' not in tb and 'Kèo trước trận Nha 0' in tb and 'Nha 0–1 Khach' in tc)
+def _ca45_ngung34h():
+    """34(h) ngừng cho trận từ 23/12: engine không ghi, cổng chặn nếu còn ghi; trận trước đó như cũ."""
+    from rules.noi_dung import loi_34h
+    def x(kick):
+        b=bet('tot',line=2.5,side=1,chot=True); b.update(t='B',steps=[],notes=[],kick=kick); b['s']['odds']=1.9
+        engine.keo_chet_som([b]); return any(z[0]=='34h' for z in b['steps'])
+    d=lambda ay,steps=():dict(mk='tot',chot=True,t='B',steps=list(steps),odl=[46379],asy=['x',1.9,'','','B','',ay])
+    return (x('2026-12-22T16:59:00Z') and not x('2026-12-22T17:00:00Z') and not loi_34h(d('')) and loi_34h(d('⚡ KÈO CHẾT SỚM (mục 34h)'))
+            and loi_34h(d('',[('34h','áp',None)])))
+CASES+=[('45','Mục 45(b)(c) – kỳ vọng hiệp 2 từ giá trước trận và hiệp 1; thiếu số thì không tự điền',_ca45_ky_vong),
+        ('45','Mục 45(e)(f) – EV ≥ 5%, giá 1,80–2,60, lệch ≤ 15 điểm, mỗi nhóm một kèo, giá tối thiểu; khoảng giá khi chờ giá',_ca45_chon),
+        ('45','Mục 45(d)(i) – chấp live tính từ hiệp 2, Tài/Xỉu cả trận, sổ riêng 1R',_ca45_cham),
+        ('45','Mục 45(b)(d) – chỉ bảng live đang mở, giá chụp sau hết hiệp 1, nhận đúng giờ nghỉ',_ca45_nguon),
+        ('45','Mục 45(a)(f)(g) – trận toàn tier C vẫn xét, không giá mới thì không đề xuất, báo tình trạng kèo trước trận',_ca45_tin),
+        ('45','Mục 45(g) – ngừng 34(h) từ trận 23/12, cổng chặn nếu còn ghi',_ca45_ngung34h)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

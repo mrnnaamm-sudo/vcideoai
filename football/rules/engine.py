@@ -14,12 +14,17 @@ DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
 NGAY_37_CHC='2026-12-23'   # mục 37(a) (Nam 22/12): chấp góc FT, XI khớp < 80% → C, không xét vắng ai
+NGAY_45='2026-12-23'   # mục 45 (Nam 22/12): kèo rung giờ nghỉ thay 34(h) cho trận đá từ 23/12 giờ VN
 NGAY_40='2026-12-22'   # mục 40 (Nam 21/12, review RR 4 tuần): áp cho trận đá từ 22/12 giờ VN
 
 
 def ap40(b):
     """Mục 40: trận đá từ 22/12/2026 (giờ VN). Không có giờ đá → không áp (hồ sơ cũ/ca kiểm cũ)."""
     return _tu_ngay(b,NGAY_40)
+
+def ap34h(b):
+    """Mục 34(h) chỉ còn áp cho trận đá trước 23/12/2026 (giờ VN); từ đó thay bằng kèo rung mục 45."""
+    return not _tu_ngay(b,NGAY_45)
 
 def ap37_chc(b):
     """Mục 37(a), chấp góc FT: trận đá từ 23/12/2026 (giờ VN)."""
@@ -660,6 +665,8 @@ def keo_chet_som(rows):
         b.pop('ns34h',None)
         b['steps'][:]=[z for z in b['steps'] if z[0]!='34h']; b['notes'][:]=[n for n in b['notes'] if not n.startswith('⚡ KÈO CHẾT SỚM')]
         x,s=b['x'],b['s']
+        if not ap34h(b):
+            continue
         if x.get('line') is None or s.get('side') is None:
             b['steps'].append(('34h','không áp – chưa có mốc',None)); continue
         if b['mk']=='chc' and (b.get('ns34') or {}).get('ap'):

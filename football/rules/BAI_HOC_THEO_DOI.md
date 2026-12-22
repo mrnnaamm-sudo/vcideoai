@@ -60,3 +60,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Từ 12/12 (đã co về mốc): Xỉu góc 43 kèo, 22 thắng, 19 thua, +0,93R, không kèo nào lên A/B. Khóa C hiện gần như không cắt mất kèo A/B nào.
 - Đo lại 01/02/2027 trên trận từ 22/12, gồm bản góc G2 (mã: /mnt/project-files/nang_cap_6_giai_22-12/B_mo_hinh/ma/). Chỉ trình Nam mở khóa khi đủ cả hai: (1) dự báo góc của máy hoặc G2 sai ít hơn giá trên trận mới, khoảng 95% không qua 0; (2) ít nhất 50 kèo Xỉu góc có giá, RR 1R dương. Thiếu một điều kiện thì giữ khóa. Không tự mở.
 - Đo cùng ngày 01/02/2027: TÀI THẺ (mục 5 khóa A/B, tối đa C+). Tính lại theo cách đếm thẻ mới (mục 12), 61 kèo Tài thẻ có hồ sơ: 35 thắng, 21 thua, 5 hoàn, +8,81R; riêng 34 kèo từ 12/12 +10,46R; 14 kèo đạt lọc C+: 8 thắng, 3 thua, 3 hoàn, +3,76R. Đủ 30 kèo Tài thẻ C+ mà RR 1R vẫn dương thì trình Nam cho lên B. Xỉu thẻ cùng cách đo: 32 kèo −7,66R, giữ khóa.
+
+## 12. Kèo rung giờ nghỉ (A1 mục 45, Nam 22/12/2026) – THEO DÕI từ 23/12/2026
+- Hệ số học trên 1.940 trận (PL, BL, LL, J1, C1, EL, mùa 2025/26–2026/27), so với cách chỉ chia đều kỳ vọng trước trận. Mức giảm sai số log mỗi trận: bàn 0,013 ± 0,004; góc 0,094 ± 0,013; thẻ 0,007 ± 0,003. Nghĩa là đoán góc hiệp 2 tốt lên rõ, bàn và thẻ chỉ tốt lên ít.
+- Chưa so được với giá live vì không có kho giá live cũ, nên CHƯA biết lời hay lỗ. Sổ `results/rung/` ghi mọi cửa đã tính để so sau.
+- Đủ 50 kèo VÀO ĐƯỢC đã chấm: `python3 -B khuon/rung.py bao_cao`, báo Nam. Sai số máy không thấp hơn giá live thì nói thẳng là không có lợi thế. Không tự đổi ngưỡng.

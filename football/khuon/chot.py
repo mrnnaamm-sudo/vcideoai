@@ -142,7 +142,7 @@ def main():
         g=o.get('ns34') or {}
         if g.get('ap'):
             print(f"GIẢ ĐỊNH 34 {o['tab']}{o['row']} {o['lab'][:38]}: {g['txt']}")
-    # mục 34(h): kèo chết sớm mọi kèo A/B – tin báo Nam nêu kịch bản + kèo gỡ đi rung
+    # mục 34(h): kèo chết sớm (chỉ trận trước 23/12; từ đó kèo rung mục 45, khuon/rung.py)
     for o in EN:
         g=o.get('ns34h') or {}
         if g.get('ap'):

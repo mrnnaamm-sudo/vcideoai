@@ -83,6 +83,7 @@ def loi_34(d,anchor):
     return err
 
 
+NS34H_DEN=46379  # từ 23/12/2026 mục 34(h) ngừng, thay bằng kèo rung giờ nghỉ (mục 45)
 NS34H_TU=46371   # mục 34(h) bắt buộc ở mọi dòng kèo lượt chốt từ ngày 15/12/2026 (số ngày Sheet)
 
 
@@ -93,6 +94,8 @@ def loi_34h(d):
     if d.get('mk') not in NS34H_TT:
         return []
     g=d.get('ns34h'); keys=[k for k,_,_ in d.get('steps') or []]; ay=d['asy'][6] or ''
+    if (d.get('odl') or [0])[0]>=NS34H_DEN:
+        return ['C34.6 mục 34(h) đã ngừng từ 23/12/2026 (mục 45), không ghi kèo chết sớm'] if g is not None or '34h' in keys or 'KÈO CHẾT SỚM' in ay else []
     if g is None and '34h' not in keys:
         return ['C34.4 lượt chốt thiếu bước kèo chết sớm (mục 34h)'] if (d.get('odl') or [0])[0]>=NS34H_TU else []
     if '34h' not in keys:

@@ -14,6 +14,7 @@ Skill này chỉ dẫn đường. Quy chuẩn phân tích nằm ở MỘT chỗ:
 |---|---|
 | Phân tích trận chưa đá; Nam gửi giá mới | `football/khuon/QUY_TRINH.md` Bước 0 → 3 |
 | Chốt T−20 | `football/khuon/DIEU_PHOI_CODEX.md` mục 2 |
+| Kèo rung giờ nghỉ | `football/khuon/DIEU_PHOI_CODEX.md` mục 2b |
 | Chấm kết quả, RR ngày | `football/khuon/DIEU_PHOI_CODEX.md` mục 3, `QUY_TRINH.md` Bước 4 |
 | RR tuần (chỉ khi Nam bảo) | `football/khuon/DIEU_PHOI_CODEX.md` mục 4, 4a |
 | Đo xác suất máy và giá vào | từ `football/`: `python3 -B rules/do_luong.py <từ ngày> <đến ngày>` |
