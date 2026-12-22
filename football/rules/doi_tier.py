@@ -1,4 +1,4 @@
-"""A1 mục 35 (Nam 13/12, 6 tab kèo): KÈO ĐỔI TIER A/B GIỮA PHÂN TÍCH TRƯỚC TRẬN VÀ LƯỢT CHỐT T−20.
+"""A1 mục 35 (Nam 13/12, mọi tab kèo): KÈO ĐỔI TIER A/B GIỮA PHÂN TÍCH TRƯỚC TRẬN VÀ LƯỢT CHỐT T−20.
 
 Bộ máy duy nhất cho:
   • lượt chốt (khuon/chot.py): lưu ảnh tier phân tích trước (`truoc_chot`) vào hồ sơ dòng và ghi ô cột BM

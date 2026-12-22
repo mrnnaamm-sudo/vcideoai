@@ -16,5 +16,5 @@ Mọi thay đổi (bài học mới, quy chuẩn mới, tab mới) phải sửa 
 - `kiem_thu.py`: 91 ca kiểm ý nghĩa ("theo A1 thì kèo thế này phải ra kết quả gì"), có ca biên cho từng ngưỡng.
 - `quet_nguong.py`: đổi từng con số trong bộ máy, kiểm ca nào bắt được (hiện 117/120; 3 số còn lại là định dạng hiển thị / điều kiện không thể xảy ra).
 - `doi_chieu.py` → `DOI_CHIEU_A1_BO_MAY.md/.html`: bảng đối chiếu gửi người dùng sau mỗi lần sửa đổi/bổ sung/bài học.
-Quy trình sửa: sửa quy_chuan.md + engine/model + ca kiểm của mục đó → `python3 rules/a1_sync.py --ma-muc` ghim mã vào registry → ghi A1 lên 6 tab + siêu dữ liệu → đọc ngược → `doi_chieu.py`.
-Trước mỗi lần phân tích: đọc siêu dữ liệu 'quy_chuan_a1' 6 tab → results/a1_meta.json → `A1_META=results/a1_meta.json python3 rules/run_day.py`.
+Quy trình sửa: sửa quy_chuan.md + engine/model + ca kiểm của mục đó → `python3 rules/a1_sync.py --ma-muc` ghim mã vào registry → ghi A1 lên 8 tab + siêu dữ liệu → đọc ngược → `doi_chieu.py`.
+Trước mỗi lần phân tích: đọc siêu dữ liệu 'quy_chuan_a1' 8 tab → results/a1_meta.json → `A1_META=results/a1_meta.json python3 rules/run_day.py`.

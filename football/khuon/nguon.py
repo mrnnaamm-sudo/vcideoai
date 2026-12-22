@@ -1,4 +1,4 @@
-"""Chuỗi nguồn và điều kiện dữ liệu theo thị trường/giai đoạn, dùng cho sáu tab."""
+"""Chuỗi nguồn và điều kiện dữ liệu theo thị trường/giai đoạn, dùng cho mọi tab kèo."""
 from datetime import datetime, timezone
 
 from khuon.dinh_danh import utc
@@ -35,7 +35,7 @@ SOURCES = {
     'score_cards':(FM, ESPN),
 }
 SOURCE_LEAGUES = {
-    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL','J1'},
+    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL','J1','SA','PT'},
     PITCHLAB: {'J1'},
 }
 

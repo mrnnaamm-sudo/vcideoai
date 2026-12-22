@@ -1,4 +1,4 @@
-"""A1 mục 36 (Nam duyệt 15/12, 6 tab kèo): THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER.
+"""A1 mục 36 (Nam duyệt 15/12, mọi tab kèo): THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER.
 
 Chạy song song 15/12–28/12/2026: chỉ gắn nhãn, ghi hồ sơ/ghi chú ô C1 và báo; KHÔNG đổi tier, Ưu tiên, TOP, ngưỡng,
 trọng số hay quy tắc (cổng C09.5 giữ nguyên). Mọi chữ Nam nhìn thấy đều có 'ĐANG THỬ'.

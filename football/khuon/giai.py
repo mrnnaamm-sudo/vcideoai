@@ -11,6 +11,10 @@ GIAI={
            tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'BL':dict(ten='Bundesliga',fotmob=54,sheet=202,tab='Bundesliga',odds='soccer_germany_bundesliga',mau='German Bundesliga',elo='clubelo',
            tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
+ 'SA':dict(ten='Serie A',fotmob=55,sheet=208,tab='Serie A',odds='soccer_italy_serie_a',mau='Italian Serie A',elo='clubelo',
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
+ 'PT':dict(ten='Liga Portugal',fotmob=61,sheet=209,tab='Liga Portugal',odds='soccer_portugal_primeira_liga',mau='Portuguese Primeira Liga',elo='clubelo',
+           tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'J1':dict(ten='J1 League',fotmob=223,sheet=207,tab='J1 League',odds='soccer_japan_j_league',mau='J1 League',elo='bxh',
            tt=('hc','tot','cor','h1','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'CL':dict(ten='Champions League',fotmob=42,sheet=100,tab='Champions League',odds='soccer_uefa_champs_league',mau='UEFA Champions League',elo='clubelo',
@@ -85,6 +89,9 @@ for ma, cf in GIAI.items():
         'PL':(46361,((2800,3199),(3500,4999)),((3200,3400),)),
         'LL':(46361,((2800,3199),(3500,4999)),((3200,3400),)),
         'BL':(46361,((2800,3199),(3500,4999)),((3200,3400),)),
+        # Tab mở 23/12/2026 (Nam 22/12): dựng từ khuôn Bundesliga, không có ngày cũ
+        'SA':(46379,((2800,3199),(3500,4999)),((3200,3400),)),
+        'PT':(46379,((2800,3199),(3500,4999)),((3200,3400),)),
         'EL':(46354,((3700,4099),(4400,4999)),((4100,4300),)),
         'CL':(46353,((3000,3399),(3700,4999)),((3400,3600),)),
         # J1 giữ khung J1 riêng (ISNUMBER($B$1)); L5 đọc các dải dưới đây (mở rộng 04/12 vì dải cũ sắp đầy).
@@ -93,7 +100,7 @@ for ma, cf in GIAI.items():
 # FotMob top flights. Các ID ngoài danh mục chỉ được lấy qua primaryLeague đã xác minh.
 VDQG = {
     47:'English Premier League',87:'Spanish LALIGA',54:'German Bundesliga',
-    55:'Italian Serie A',53:'French Ligue 1',223:'J1 League',
+    55:'Italian Serie A',61:'Portuguese Primeira Liga',53:'French Ligue 1',223:'J1 League',
     262:'Azerbaijan Premier League',71:'Turkish Süper Lig',118:'Armenian Premier League',
 }
 CUP_CHAU_LUC=('UEFA Champions League','UEFA Europa League','ACL','ACL Elite','ACL Two')

@@ -275,7 +275,7 @@ def bo_mau(base,older,key,n=MAU_TRAN):
 
 def giai_quoc_noi(team):
     """Primary league hiện hành của đội, loại giải không cùng quốc gia/hạng dưới."""
-    details=team['details']
+    details=team.get('details') or {}   # FM.doi lỗi → đội rỗng, không làm sập cả lượt
     lid=details.get('primaryLeagueId')
     if lid in VDQG:
         return {lid:VDQG[lid]}
@@ -650,7 +650,8 @@ def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None,giai=None):
         if giai and q['ket_thuc']=='FT' and any(q.get(k) is None for k in ('cor','cor_h1','cards')):
             tournament=q.get('comp') or ''
             domestic={'J. League':'J1 League','Premier League':'English Premier League',
-                      'LaLiga':'Spanish LALIGA','Bundesliga':'German Bundesliga'}
+                      'LaLiga':'Spanish LALIGA','Bundesliga':'German Bundesliga',
+                      'Serie A':'Italian Serie A','Liga Portugal':'Portuguese Primeira Liga'}
             eligible=domestic.get(tournament) or (tournament if tournament in ES.GIAI_ESPN else None)
             if eligible:
                 try:

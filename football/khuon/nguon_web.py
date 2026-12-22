@@ -18,7 +18,8 @@ JST = ZoneInfo('Asia/Tokyo')
 LONDON = ZoneInfo('Europe/London')
 SM_LEAGUES = {'PL': ('premier-league', 'Premier League'),
               'LL': ('la-liga', 'La Liga'), 'BL': ('bundesliga', 'Bundesliga'),
-              'J1': ('j1-league', 'J1 League')}
+              'J1': ('j1-league', 'J1 League'),
+              'SA': ('serie-a', 'Serie A'), 'PT': ('primeira-liga', 'Primeira Liga')}
 # Tên rút gọn Sports Mole dùng ở trang lịch (A1 mục 0(l) dòng 23, 27 áp mọi giải; J1 thêm 05/12).
 SM_CLUBS = {'sv elversberg': 'elversberg', 'vfb stuttgart': 'stuttgart',
             'schalke 04': 'schalke', 'borussia dortmund': 'dortmund',

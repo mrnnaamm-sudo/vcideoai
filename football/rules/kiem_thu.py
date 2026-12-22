@@ -427,7 +427,7 @@ def _rr_ready():
 
 
 CASES += [
- ('0','C00.1/C00.3: kế hoạch có đúng ghi chú và metadata A1 cho sáu tab',_a1_six_tabs),
+ ('0','C00.1/C00.3: kế hoạch có đúng ghi chú và metadata A1 cho mọi tab kèo (8 tab)',_a1_six_tabs),
  ('6','C06.1/C17.6: thiếu T−20, thiếu tên khối RR hoặc sai thứ tự hiển thị bị báo lỗi',
     lambda: any('L3' in e for e in loi_hien_thi({'L3':'cập nhật 1 giờ'})) and
     any('A5' in e and 'BẢNG RR' in e for e in loi_hien_thi({'A5':'Nhóm (1R/kèo)'}))),
@@ -3365,6 +3365,56 @@ CASES+=[('45','Mục 45(b)(c) – kỳ vọng hiệp 2 từ giá trước trận
         ('45','Mục 45(b)(d) – chỉ bảng live đang mở, giá chụp sau hết hiệp 1, nhận đúng giờ nghỉ',_ca45_nguon),
         ('45','Mục 45(a)(f)(g) – trận toàn tier C vẫn xét, không giá mới thì không đề xuất, báo tình trạng kèo trước trận',_ca45_tin),
         ('45','Mục 45(g) – ngừng 34(h) từ trận 23/12, cổng chặn nếu còn ghi',_ca45_ngung34h)]
+
+
+
+# ---------- 8 TAB KÈO (Nam 22/12): Serie A và Liga Portugal dùng nguyên bộ chung ----------
+def _ca0_doi_rong():
+    """FotMob lỗi khi lấy trang đội → đội rỗng, lượt vẫn chạy (lỗi gặp khi thử Liga Portugal 22/12/2026)."""
+    from khuon import nap
+    return nap.giai_quoc_noi({'fixtures':{'allFixtures':{'fixtures':[]}}})=={}
+
+def _ca0_tam_tab():
+    """Mục 0(e)(g)(i): danh sách tab A1 = danh sách giải của bộ máy; giải mới đủ mọi nguồn, không quy tắc riêng."""
+    from khuon.giai import GIAI, VDQG
+    from khuon import anti_may, espn, pinnacle_web, nap_espn, nguon_web
+    from rules import la_liga_44 as L44, cau_dao, a1_sync
+    ok={cf['sheet']:cf['tab'] for cf in GIAI.values()}==a1_sync.TABS and len(a1_sync.TABS)==8
+    ok&=all(cf['tab'] in a1_sync.text() for cf in GIAI.values())
+    ok&=all(set(b)==set(GIAI) for b in (anti_may.LID,pinnacle_web.LID,espn.SLUG)) and anti_may.LID==pinnacle_web.LID
+    for ma in ('SA','PT'):
+        cf,chuan=GIAI[ma],GIAI['BL']
+        ok&=all(cf[k]==chuan[k] for k in ('tt','cot','vung_chinh','vung_chc','vung_phong_do','vung_trong_tai','elo','hien_thi'))
+        ok&=VDQG[cf['fotmob']]==cf['mau'] and nap_espn.GIAI_ESPN[cf['mau']]==espn.SLUG[ma] and ma in nguon_web.SM_LEAGUES
+        ok&=ma not in L44.GIAI and ma not in cau_dao.GIAI
+        bl,moi=(G(bet(league=m,tab=m)) for m in ('BL',ma))
+        ok&=bl['t']==moi['t'] and bl.get('steps')==moi.get('steps') and bl.get('notes')==moi.get('notes')
+    return ok
+
+
+def _ca0_khung_tab_moi():
+    """Mục 17: khung hiển thị dựng trên tab trống cho SA/PT giống hệt Bundesliga (chỉ khác mốc ngày)."""
+    from khuon import hien_thi as H
+    from khuon.giai import GIAI
+    ra={ma:H.ke_hoach_khung(ma,{},H.MAU_A5) for ma in ('BL','SA','PT')}
+    chuan={c:v.replace(str(GIAI['BL']['hien_thi_moc']),str(GIAI['SA']['hien_thi_moc'])) for c,v in ra['BL'].items()}
+    return ra['SA']==chuan==ra['PT'] and not H.loi_khung('SA',ra['SA'],[46379,46400]) and not H.loi_khung('PT',ra['PT'],[46379])
+
+
+def _ca6_ten_sa_pt():
+    """Tên đội Pinnacle/ESPN/Sports Mole khớp FotMob; đủ ClubElo cho các đội có cách viết khác."""
+    from khuon.dinh_danh import doi_key
+    from khuon.nap import elo_club
+    cap=[('AS Roma','Roma'),('Atalanta BC','Atalanta'),('Internazionale','Inter'),('AC Milan','Milan'),('Casa Pia','Casa Pia AC'),
+         ('Academico de Viseu','Académico Viseu'),('Nacional da Madeira','Nacional'),('C.D. Nacional','Nacional'),('Sporting Lisbon','Sporting CP'),
+         ('Estrela','Estrela da Amadora'),('Vitoria Guimaraes','Vitória de Guimarães'),('FC Famalicao','Famalicão'),('FC Porto','Porto')]
+    return all(doi_key(a)==doi_key(b) for a,b in cap) and all(elo_club(b) for _,b in cap)
+
+
+CASES+=[('0','Mục 0(e)(g)(i) – 8 tab: A1, bộ máy và mọi nguồn cùng một danh sách; Serie A, Liga Portugal chấm y hệt giải khác',_ca0_tam_tab),
+        ('17','Mục 17 – khung hiển thị Serie A, Liga Portugal dựng trên tab trống giống hệt Bundesliga',_ca0_khung_tab_moi),
+        ('6','Mục 6, 25 – tên đội Serie A, Liga Portugal khớp giữa các nguồn và có ClubElo',_ca6_ten_sa_pt),
+        ('0','FotMob lỗi khi lấy trang đội → coi như thiếu nguồn, lượt không sập (22/12)',_ca0_doi_rong)]
 
 
 if __name__=='__main__':

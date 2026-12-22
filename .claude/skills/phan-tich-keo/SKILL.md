@@ -1,6 +1,6 @@
 ---
 name: phan-tich-keo
-description: Phân tích kèo bóng đá theo quy trình chuẩn của dự án (mọi giải PL, LL, BL, J1, C1, EL; mọi ngày) – lên kế hoạch, chạy bộ máy quy chuẩn chung, ghi sheet, bước kiểm, báo kèo; sau trận chấm kết quả, tính RR, đo bộ máy. Dùng khi người dùng nói "phân tích kèo", "chốt kèo", "chấm kết quả", "tính RR", "rút bài học", "đo bộ máy" cho trận/ngày/giải bất kỳ, và khi lịch chốt T−20 hoặc lịch chấm chạy.
+description: Phân tích kèo bóng đá theo quy trình chuẩn của dự án (mọi giải PL, LL, BL, Serie A, Liga Portugal, J1, C1, EL; mọi ngày) – lên kế hoạch, chạy bộ máy quy chuẩn chung, ghi sheet, bước kiểm, báo kèo; sau trận chấm kết quả, tính RR, đo bộ máy. Dùng khi người dùng nói "phân tích kèo", "chốt kèo", "chấm kết quả", "tính RR", "rút bài học", "đo bộ máy" cho trận/ngày/giải bất kỳ, và khi lịch chốt T−20 hoặc lịch chấm chạy.
 ---
 Skill này chỉ dẫn đường. Quy chuẩn phân tích nằm ở MỘT chỗ: A1 = `football/rules/quy_chuan.md` = bộ máy. Không chép ngưỡng, trọng số hay luật tier vào đây; thấy khác nhau thì A1 đúng.
 

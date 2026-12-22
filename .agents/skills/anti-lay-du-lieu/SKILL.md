@@ -5,7 +5,7 @@ description: Chỉ dành cho Antigravity. Thu gói dữ liệu trước trận (
 
 # Thu gói trước trận
 
-Đầu vào: mã giải (CL, EL, PL, LL, BL, J1), ngày dd/mm/yyyy theo giờ VN, có thể kèm danh sách trận.
+Đầu vào: mã giải (CL, EL, PL, LL, BL, SA, PT, J1; SA = Serie A, PT = Liga Portugal), ngày dd/mm/yyyy theo giờ VN, có thể kèm danh sách trận.
 
 1. Đọc `GEMINI.md`, `football/khuon/anti_mau/KHUON.md`, `football/khuon/anti_mau/truoc_mau.json`.
 2. Lấy danh sách trận của giải trong ngày theo giờ VN (FotMob là nguồn chính). Nam gửi danh sách thì làm đúng danh sách đó.
