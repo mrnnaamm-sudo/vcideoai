@@ -1,13 +1,14 @@
 """A1 mục 45 (Nam 22/12/2026, "/#", mọi tab kèo): KÈO RUNG GIỜ NGHỈ – tính kèo cho phần còn lại của trận khi hết hiệp 1.
 
 Xét MỌI trận đã phân tích, không phụ thuộc kết quả T−20: trận toàn tier C, trận có kèo A/B, trận có kèo đã chết sớm.
-Tách hẳn khỏi kèo trước trận: không đổi tier, Ưu tiên, R gợi ý, RR ngày/tuần. Sổ riêng results/rung/<ngày>.json.
+Tách hẳn khỏi kèo trước trận: không đổi tier, Ưu tiên, R gợi ý, RR ngày/tuần của kèo trước trận. Sổ riêng results/rung/<ngày>.json.
 
 Cách tính:
   1. Kỳ vọng trước trận (bàn, góc, thẻ) suy từ giá trước trận đã lưu trong hồ sơ; thiếu giá thì dùng kỳ vọng của mô hình (kv).
   2. Kỳ vọng hiệp 2 = kỳ vọng trước trận × tỷ lệ hiệp 2 × chỉnh theo hiệp 1 (tỉ số, thẻ đỏ, cú sút, góc, thẻ). Hệ số HE_SO học trên
      1.940 trận 6 giải mùa 2025/26–2026/27 (Poisson, co ridge). Kiểm ngoài mẫu: góc tốt lên rõ, bàn và thẻ chỉ tốt lên ít.
   3. Xác suất dùng = trung bình của máy và giá live bỏ biên; EV = xác suất × giá − 1.
+  4. Tier riêng của kèo rung theo EV (cùng mức EV mục 8): A ≥ 10%, B ≥ 5%, C+ ≥ 2%, còn lại C. Chỉ A/B được đề xuất vào.
 CHƯA CÓ SỐ LIỆU CHỨNG MINH LỜI so với giá live: mọi tin phải giữ câu CANH_BAO."""
 import json
 import math
@@ -17,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import ev_margin, nb_pmf, pois, settle                       # noqa: E402
+from rules.rr_tier import von                                           # noqa: E402
 
 CANH_BAO = 'Kèo rung chưa có số liệu chứng minh lời'
 HE_SO = {
@@ -28,8 +30,9 @@ SUT_H1 = (1.5268, .7473)       # cú sút H1 kỳ vọng của một đội = ex
 GOC_H1, THE_H1 = .4697, .3273  # phần góc, thẻ rơi vào H1
 PT_GOC_DOI, PT_GOC_TONG, PT_THE = 1.31, 1.17, 1.25   # phương sai / trung bình
 
-EV_VAO = .05          # EV tối thiểu để đề xuất vào
-EV_SAN = .02          # giá tối thiểu còn chấp nhận = (1 + EV_SAN) / xác suất dùng
+EV_A = .10            # tier A
+EV_VAO = .05          # tier B: EV tối thiểu để đề xuất vào
+EV_SAN = .02          # tier C+; giá tối thiểu còn chấp nhận = (1 + EV_SAN) / xác suất dùng
 GIA_MIN, GIA_MAX = 1.80, 2.60   # 1,80 như mục 34(h)
 LECH_MAX = .15        # máy cao hơn giá quá 15 điểm % → nghi thiếu tin, bỏ
 TOI_DA = 2            # kèo tối đa mỗi trận, mỗi nhóm một kèo
@@ -181,6 +184,13 @@ def phan_phoi(mk, h2, h1, *, ca_tran=False):
 
 
 # ---------- chọn kèo ----------
+def tier(ev, odds, lech):
+    """Tier kèo rung (mục 45(e)): theo EV, cùng mức mục 8; giá ngoài khoảng hoặc máy lệch giá quá LECH_MAX → C."""
+    if not GIA_MIN <= odds <= GIA_MAX or lech > LECH_MAX:
+        return 'C'
+    return 'A' if ev >= EV_A else 'B' if ev >= EV_VAO else 'C+' if ev >= EV_SAN else 'C'
+
+
 def cua(mk, line, side, ten):
     if mk in ('hc', 'chc'):
         moc = line if side == 0 else -line
@@ -206,7 +216,7 @@ def cham(gia, h2, h1, ten):
             ev = p * o - 1
             ly = ('giá ngoài 1,80–2,60' if not GIA_MIN <= o <= GIA_MAX else
                   'máy lệch giá quá nhiều' if pm - pf > LECH_MAX else 'không đủ lời' if ev < EV_VAO else None)
-            ra.append(dict(mk=mk, line=line, side=side, odds=o, pm=pm, pf=pf, p=p, ev=ev, san=max(GIA_MIN, (1 + EV_SAN) / p),
+            ra.append(dict(mk=mk, line=line, side=side, odds=o, pm=pm, pf=pf, p=p, ev=ev, t=tier(ev, o, pm - pf), san=max(GIA_MIN, (1 + EV_SAN) / p),
                            cua=cua(mk, line, side, ten), ly_do=ly, vao=False))
     ra.sort(key=lambda x: -x['ev'])
     nhom = set()
@@ -231,12 +241,12 @@ def cho_gia(h2, h1, ten):
         moc = [x / 2 for x in range(-15, 60)] if not chap else [x / 2 for x in range(-12, 13)]
         line = min(moc, key=lambda x: abs(_ev(d, x, 2.0, 0, chap)))
         for side in (0, 1):
-            f = lambda o: (xac_suat(d, line, o, side, chap) * o + BIEN) / 2 - 1 - EV_VAO   # noqa: E731,B023
-            san = max(GIA_MIN, _do(f, 1.01, 15))
+            tu = lambda ev: max(GIA_MIN, _do(lambda o: (xac_suat(d, line, o, side, chap) * o + BIEN) / 2 - 1 - ev, 1.01, 15))   # noqa: E731,B023
+            san, san_a = tu(EV_VAO), tu(EV_A)
             # máy lệch giá quá LECH_MAX thì bỏ: giá cao hơn mức này là dấu hiệu thiếu tin
             tran = min(GIA_MAX, _do(lambda o: xac_suat(d, line, o, side, chap) - BIEN / o - LECH_MAX, 1.01, 15))   # noqa: B023
             if san < tran:
-                ra.append(dict(mk=mk, line=line, side=side, san=san, tran=tran, cua=cua(mk, line, side, ten)))
+                ra.append(dict(mk=mk, line=line, side=side, san=san, san_a=san_a if san_a < tran else None, tran=tran, cua=cua(mk, line, side, ten)))
     return ra
 
 
@@ -278,20 +288,29 @@ def rr(kq, odds):
     return None if kq is None else kq * (odds - 1) if kq > 0 else float(kq)
 
 
+def _dong_rr(ten, keo):
+    if not keo:
+        return None
+    v = sum(von(x['t']) for x in keo)
+    r = sum(von(x['t']) * rr(x['kq'], x['odds']) for x in keo)
+    return (f"{ten}: {len(keo)} kèo, thắng {sum(x['kq'] > 0 for x in keo)} – thua {sum(x['kq'] < 0 for x in keo)}, "
+            f"{so(round(r, 2), True)}R trên vốn {so(v)}R")
+
+
 def bao_cao(so_ngay):
-    """so_ngay: nội dung các tệp sổ. Kèo đề xuất vào tính 1R/kèo; mọi cửa đã tính dùng để so sai số máy với giá live."""
+    """so_ngay: nội dung các tệp sổ. Kèo đề xuất vào tính vốn theo tier (mục 17); mọi cửa đã tính dùng để so sai số máy với giá live."""
     tran = [t for s in so_ngay for t in s.values()]
     moi = [x for t in tran for x in t.get('keo') or () if x.get('kq') is not None]
     vao = [x for x in moi if x['vao']]
     dong = [f"KÈO RUNG (mục 45, sổ riêng, không cộng vào RR ngày/tuần): {len(tran)} trận đã xem, {len(vao)} kèo đề xuất đã chấm"]
     if vao:
-        r = [rr(x['kq'], x['odds']) for x in vao]
-        dong.append(f"Thắng {sum(x['kq'] > 0 for x in vao)} – thua {sum(x['kq'] < 0 for x in vao)}, "
-                    f"{so(round(sum(r), 2), True)}R (1R mỗi kèo)")
-        for n, ten in (('ban', 'bàn'), ('goc', 'góc'), ('the', 'thẻ')):
-            g = [(x, v) for x, v in zip(vao, r) if NHOM[x['mk']] == n]
-            if g:
-                dong.append(f"  • {ten}: {len(g)} kèo, {so(round(sum(v for _, v in g), 2), True)}R")
+        dong.append(_dong_rr('Tổng', vao))
+        for t in 'AB':
+            dong.append(_dong_rr(f'  • Tier {t}', [x for x in vao if x['t'] == t]))
+        for n, ten in (('ban', 'Bàn'), ('goc', 'Góc'), ('the', 'Thẻ')):
+            dong.append(_dong_rr(f'  • {ten}', [x for x in vao if NHOM[x['mk']] == n]))
+    dong.append(_dong_rr('Tier C+ (không vào, chỉ theo dõi)', [x for x in moi if x['t'] == 'C+']))
+    dong = [d for d in dong if d]
     # mỗi mốc một cửa để không đếm đôi; bỏ kèo hòa/nửa
     do = [x for x in moi if x['side'] == 0 and abs(x['kq']) == 1]
     if do:

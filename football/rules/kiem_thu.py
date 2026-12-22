@@ -3274,18 +3274,32 @@ def _ca45_chon():
     xa=R.cham({'cor':gia('cor',9.5,0,.17)},h2,h,ten); it=R.cham({'cor':gia('cor',9.5,0,.03)},h2,h,ten)
     return (len(v)==2 and {R.NHOM[x['mk']] for x in v}=={'ban','goc'} and all(x['ev']>=.05 and 1.8<=x['san']<x['odds'] and abs(x['san']*x['p']-1.02)<1e-9 or x['san']==1.8 for x in v)
             and not any(x['vao'] for x in xa+it) and any('lệch giá' in (x['ly_do'] or '') for x in xa) and tot and cor and chc
-            and all(1.8<=x['san']<x['tran']<=2.6 for x in R.cho_gia(h2,h,ten)))
+            and all(1.8<=x['san']<x['tran']<=2.6 and (x['san_a'] is None or x['san']<=x['san_a']<x['tran']) for x in R.cho_gia(h2,h,ten)))
+def _ca45_tier():
+    """Tier kèo rung theo EV; giá ngoài khoảng/máy lệch giá quá 15 điểm → C; chỉ A/B được vào; tier có trong tin; giá chờ đúng tier khi thế ngược lại."""
+    from khuon import rung as G; from rules import keo_rung as R
+    T=R.tier; h=dict(ban=[0,1],goc=[3,2],sut=[8,3],trung=[3,2],do=[0,0],vang=[1,0],the=1); ten=['Nha','Khach']
+    h2=R.hiep_2(R.truoc_tran(_tran45()),h); x=[k for o in (1.85,1.95,2.05,2.15,2.25,2.35,2.45) for k in R.cham({'tot':[2.5,o,1/(.975**-1*1.0256-1/o)]},h2,h,ten)]
+    t=G.tinh(dict(tab='PL',nha='Nha',khach='Khach',kick='x',keo=_tran45()),h,{}); a=[k for k in t['cho_gia'] if k['san_a']]
+    def lai(k,o):                    # chấm lại đúng cửa ở giá o, giá kia sao cho tổng xác suất bỏ biên = BIEN/o
+        kia=1/((1/o)/(R.BIEN/o)-1/o); g=[k['line'],o,kia] if k['side']==0 else [k['line'],kia,o]
+        return next(z for z in R.cham({k['mk']:g},h2,h,ten) if z['side']==k['side'])['t']
+    v=dict(t,trang_thai='ĐỦ GIÁ',cho_gia=[],gia=dict(tot=1),keo=[dict(cua='Tài 2,5',odds=2.1,san=1.9,pm=.6,pf=.47,ev=.12,t='A',mk='tot',side=0,vao=True,ly_do=None)])
+    return ([T(.10,2,.1),T(.05,2,.1),T(.02,2,.1),T(.019,2,.1),T(.3,1.79,.1),T(.3,2.61,.1),T(.3,2,.151)]==['A','B','C+','C','C','C','C']
+            and all(z['t'] in 'AB' for z in x if z['vao']) and any(z['vao'] for z in x) and not any(z['t'] in ('A','B') and z['ly_do'] for z in x)
+            and a and all(lai(k,k['san_a']+.01)=='A' and (k['san_a']-k['san']<.03 or lai(k,k['san']+.01)=='B') for k in a)
+            and 'VÀO ĐƯỢC, TIER A: Tài 2,5' in '\n'.join(G.tin(v)) and 'tier A từ' in '\n'.join(G.tin(t)))
 def _ca45_cham():
-    """Chấp live tính từ hiệp 2, Tài/Xỉu tính cả trận; kèo gốc cộng cả hiệp 1; RR sổ riêng 1R."""
+    """Chấp live tính từ hiệp 2, Tài/Xỉu tính cả trận; kèo gốc cộng cả hiệp 1; RR sổ riêng, vốn theo tier."""
     from rules import keo_rung as R
     h=dict(ban=[0,2],goc=[5,1],the=2); ft=dict(ban=[1,2],goc=[7,5],the=6)
     k=lambda mk,line,side:R.ket_qua(dict(mk=mk,line=line,side=side),h,ft)
     h2=R.hiep_2(R.truoc_tran(_tran45()),dict(h,sut=[5,5],do=[0,0])); goc=_keo45('hc',0,1.9,1.9)
-    so={'1':dict(keo=[dict(mk='hc',line=-.5,side=0,odds=2.0,vao=True,kq=1,pm=.6,pf=.5,p=.55),dict(mk='cor',line=9,side=0,odds=1.9,vao=False,kq=-1,pm=.4,pf=.5,p=.45)])}
+    so={'1':dict(keo=[dict(mk='hc',line=-.5,side=0,odds=2.0,vao=True,t='A',kq=1,pm=.6,pf=.5,p=.55),dict(mk='cor',line=9,side=0,odds=1.9,vao=False,t='C+',kq=-1,pm=.4,pf=.5,p=.45)])}
     bc='\n'.join(R.bao_cao([so]))
     return (k('hc',-.5,0)==1 and k('chc',-.5,0)==-1 and k('chc',-1.75,1)==1 and k('tot',2.75,0)==.5 and k('cor',12,1)==0 and k('tgn',6.5,0)==1
             and k('btts',.5,0)==1 and k('card',5.5,1)==-1 and R.ket_qua(dict(mk='cor',line=9,side=0),h,dict(ban=[1,2])) is None
-            and R.keo_goc(goc,h2,h)[1]<.15 and '+1R' in bc and '1/50' in bc and abs(R.rr(.5,1.9)-.45)<1e-9)
+            and R.keo_goc(goc,h2,h)[1]<.15 and '+1,5R trên vốn 1,5R' in bc and 'Tier A: 1 kèo' in bc and 'Tier C+ (không vào, chỉ theo dõi): 1 kèo, thắng 0 – thua 1, -0,5R' in bc and '1/50' in bc and abs(R.rr(.5,1.9)-.45)<1e-9)
 def _ca45_nguon():
     """Chỉ đọc bảng LIVE đang mở, kỳ cả trận, mốc cân giá nhất; giá cũ hơn giờ nghỉ bị bỏ; nhận đúng trạng thái nghỉ."""
     from khuon import rung as G
@@ -3336,7 +3350,8 @@ def _ca45_ngung34h():
             and loi_34h(d('',[('34h','áp',None)])))
 CASES+=[('45','Mục 45(b)(c) – kỳ vọng hiệp 2 từ giá trước trận và hiệp 1; thiếu số thì không tự điền',_ca45_ky_vong),
         ('45','Mục 45(e)(f) – EV ≥ 5%, giá 1,80–2,60, lệch ≤ 15 điểm, mỗi nhóm một kèo, giá tối thiểu; khoảng giá khi chờ giá',_ca45_chon),
-        ('45','Mục 45(d)(i) – chấp live tính từ hiệp 2, Tài/Xỉu cả trận, sổ riêng 1R',_ca45_cham),
+        ('45','Mục 45(e)(f)(h) – mỗi kèo rung có tier A/B/C+/C theo EV, chỉ A/B được vào, tier hiện trong tin',_ca45_tier),
+        ('45','Mục 45(d)(i) – chấp live tính từ hiệp 2, Tài/Xỉu cả trận, sổ riêng vốn theo tier',_ca45_cham),
         ('45','Mục 45(b)(d) – chỉ bảng live đang mở, giá chụp sau hết hiệp 1, nhận đúng giờ nghỉ',_ca45_nguon),
         ('45','Mục 45(a)(f)(g) – trận toàn tier C vẫn xét, không giá mới thì không đề xuất, báo tình trạng kèo trước trận',_ca45_tin),
         ('45','Mục 45(g) – ngừng 34(h) từ trận 23/12, cổng chặn nếu còn ghi',_ca45_ngung34h)]
