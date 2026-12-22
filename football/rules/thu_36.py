@@ -139,6 +139,8 @@ def ly_do_doi(o, truoc):
     phan = [_ngan(m, k) for m, k, _ in buoc_ha(o)]
     if goc and goc != truoc.get('t'):
         phan.insert(0, f"8: công thức lúc chốt {goc} (EV {(o.get('ev') or 0) * 100:+.1f}%)")
+    if o.get('b44'):
+        phan.insert(0, f"44: EV 6 tiêu chí lúc chốt {(o.get('ev') or 0) * 100:+.1f}%")
     g = o.get('nhan_gia') or nhan_gia(o, truoc)
     if g and g['nhan'] != 'ổn định':
         phan.append(g['txt'])

@@ -9,6 +9,7 @@ from corner_style import verdict_flags
 from khuon.giai import mau_tran_kick
 from rules import cau_dao as CD
 from rules import keo_mo_rong as MR
+from rules import la_liga_44 as L44
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
@@ -184,17 +185,26 @@ def _grade(b):
             uu=False
             notes[:]=[n for n in notes if not n.startswith('Thẻ ưu tiên')]
         return dict(t=t,steps=steps,notes=notes,card_pri=uu)
-    t=tier(s,mk)
-    to=tier_old(s,mk) if s['odds'] else 'C'; b['t_old']='C' if to=='B?' else to      # mục 8: tier cách cũ để so sánh ở tổng kết tuần
+    m44=x.get('b44')   # mục 44 (Nam 22/12, chỉ La Liga): tier theo 6 tiêu chí; các bước 8, 28, 30(c), 14(8), 14(8b), 20(d) chỉ ghi chú
+    if m44:
+        t=L44.tier(s['ev']); b['t_old']=None
+        step('8','không áp – La Liga chấm theo mục 44',state='không áp')
+        step('44',f"tier {t} – {L44.mo_ta(mk,s['side'],m44)}, EV {s['ev']*100:+.1f}%")
+        if m44['thieu'] and t!='C':
+            t='C'; step('44','thiếu số liệu đội: '+m44['thieu'],'C',state='thiếu dữ liệu')
+            notes.append('Mục 44: thiếu số liệu đội ('+m44['thieu']+') → C, không vào')
+    else:
+        t=tier(s,mk)
+        to=tier_old(s,mk) if s['odds'] else 'C'; b['t_old']='C' if to=='B?' else to      # mục 8: tier cách cũ để so sánh ở tổng kết tuần
     if t=='B?':
         t='C'; step('8','đủ "B chờ giá" (mẫu ≥ 65%, mô hình ≥ 58%) – chấm lại khi có giá','C')
-    else: step('8',f"tier {t}")
+    elif not m44: step('8',f"tier {t}")
     # mục 8: lệch thị trường (ước tính − công bằng) > 8 điểm → tối đa C+ (rà soát 28/11: nhóm lệch > 8 điểm 12 kèo ROI −23,8%)
-    if t in('A','B') and s.get('gap') is not None and s['gap']>0.08:
+    if not m44 and t in('A','B') and s.get('gap') is not None and s['gap']>0.08:
         t='C+'; step('8',f"lệch thị trường {s['gap']*100:.1f} điểm > 8 → tối đa C+",t)
         notes.append(f"Mục 8: ước tính lệch thị trường {s['gap']*100:.1f} điểm (> 8) → tối đa C+, không Ưu tiên/TOP")
-    # mục 8: C+ cần mẫu ≥ 8 trận
-    if t=='C+' and s.get('n',10)<8:
+    # mục 8: C+ cần mẫu ≥ 8 trận (La Liga mục 44: đủ mẫu do mục 15 kiểm)
+    if not m44 and t=='C+' and s.get('n',10)<8:
         t='C'; step('8',f"mẫu chỉ {s.get('n')} trận (< 8) → C+ không đạt",t)
     # mục 28: cờ lối đá cho góc FT/H1
     style=(b.get('cs') or {}).get('m')
@@ -202,7 +212,9 @@ def _grade(b):
         step('30(c)' if mk=='chc' else '28','thiếu dữ liệu – xem BL',state='thiếu dữ liệu')
     elif mk in('cor','h1'):
         v,why=verdict_flags('Tài' if s['side']==0 else 'Xỉu',b.get('flags') or [])
-        if v=='phản bác' and t in('A','B','C+'):
+        if v=='phản bác' and m44:
+            step('28','cờ lối đá phản bác – chỉ ghi chú (mục 44): '+'; '.join(why)); notes.append('Mục 28: lối đá phản bác (chỉ ghi chú)')
+        elif v=='phản bác' and t in('A','B','C+'):
             b['style_contra']=True
             t=DOWN[t]; step('28','cờ lối đá PHẢN BÁC: '+'; '.join(why),t); notes.append('Mục 28: cờ lối đá PHẢN BÁC ('+'; '.join(why)+') → hạ 1 bậc')
         else:
@@ -215,7 +227,9 @@ def _grade(b):
         contra=[f for f in (b.get('flags') or []) if hit(f,opp)]; sup=[f for f in (b.get('flags') or []) if hit(f,mine)]
         backed_line=x['line'] if s['side']==0 else -x['line']
         contra=contra if backed_line>0 else []
-        if contra and t in('A','B','C+'):
+        if contra and m44:
+            step('30(c)','cờ phản bác – chỉ ghi chú (mục 44): '+'; '.join(contra)); notes.append('Mục 30(c): lối đá phản bác (chỉ ghi chú)')
+        elif contra and t in('A','B','C+'):
             b['style_contra']=True
             t=DOWN[t]; step('30(c)','cờ phản bác: '+'; '.join(contra),t); notes.append('Mục 30(c): '+'; '.join(contra)+' → hạ 1 bậc')
         else:
@@ -225,7 +239,8 @@ def _grade(b):
     if mk in('hc','chc','hc_h1'):
         RB,RO=(H,A) if s['side']==0 else (A,H)
         pb,gb,po=pts5(RB),goals5(RB),pts5(RO)
-        if pb<=2 and gb<=2 and po>=4 and ORD[t]<ORD['C+']:
+        if m44: step('14(8)',f"đội chọn {pb}đ/{gb} bàn, đối thủ {po}đ – chỉ ghi chú (mục 44)")
+        elif pb<=2 and gb<=2 and po>=4 and ORD[t]<ORD['C+']:
             t='C+'; step('14(8)',f"đội chọn {pb}đ/{gb} bàn 5 trận, đối thủ {po}đ → tối đa C+",t)
             notes.append(f"Mục 14(8): đội được chọn chỉ {pb} điểm, ghi {gb} bàn trong 5 trận gần nhất (đối thủ {po} điểm) → tối đa C+, bỏ Ưu tiên/TOP")
         else: step('14(8)',f"đội chọn {pb}đ/{gb} bàn, đối thủ {po}đ – đạt")
@@ -237,7 +252,8 @@ def _grade(b):
             vv=[z for z in (b['trend_fn'](q,True) for q in H[:5])]+[z for z in (b['trend_fn'](q,False) for q in A[:5])]
             vv=[z for z in vv if z is not None]; w,l=sum(z>0 for z in vv),sum(z<0 for z in vv)
         else: raise ValueError(f"mục 0(h): kèo mới '{mk}' thiếu hàm xu hướng cho mục 14(8b) – chưa được chấm")
-        if w+l and w/(w+l)<=0.40 and t in('A','B'):
+        if m44 and w+l: step('14(8b)',f"5 trận gần nhất {w}/{w+l} – chỉ ghi chú (mục 44)")
+        elif w+l and w/(w+l)<=0.40 and t in('A','B'):
             t=DOWN[t]; step('14(8b)',f"5 trận gần nhất {w}/{w+l}",t)
             notes.append(f"Mục 14(8b): 5 trận gần nhất của hai đội chỉ đạt {w}/{w+l} ({w/(w+l):.0%}) ở kèo này → hạ 1 bậc")
         else: step('14(8b)',f"5 trận gần nhất {w}/{w+l} – đạt" if w+l else 'không đủ số liệu',
@@ -253,7 +269,8 @@ def _grade(b):
         Lh=x['line']
         if Lh>=1 and s['side']==1:
             aw=[q for q in A if not q['home']]; ok=sum(1 for q in aw if q['gf']-q['ga']>=Lh)
-            if aw and ok/len(aw)<0.5 and t in('A','B','C+'):
+            if m44: step('20(d)',f"khách chấp: {ok}/{len(aw)} – chỉ ghi chú (mục 44)")
+            elif aw and ok/len(aw)<0.5 and t in('A','B','C+'):
                 t=DOWN[t]; step('20(d)',f"khách chấp {Lh:g}: thắng cách biệt ≥ mốc {ok}/{len(aw)} trận sân khách",t)
                 notes.append(f"Mục 20(d): đội khách chấp {Lh:g} trái nhưng chỉ thắng cách biệt ≥ mốc {ok}/{len(aw)} trận sân khách → hạ 1 bậc")
             else: step('20(d)',f"khách chấp: {ok}/{len(aw)} – đạt")
@@ -308,6 +325,10 @@ def _grade(b):
             t='C'; step('14(1)','giá đi ngược: '+mv['txt'],'C'); notes.append('Mục 14(1): '+mv['txt']+' → giá đi ngược cửa chọn, hạ thẳng C')
         else: step('14(1)',(mv['txt']+' – không đi ngược') if mv else 'mới 1 lần giá – kiểm lại lúc chốt',
                    state='✓' if mv else 'thiếu dữ liệu')
+    # mục 44 (d): chấp bàn La Liga giữ A/B khi 5 tiêu chí ngoài giá cùng cao hơn giá và (cầm đội được chấp) mốc từ +1
+    if m44 and mk=='hc' and t in('A','B') and (ly:=L44.siet_chap_ban(s['side'],x['line'],m44['tc'])):
+        t='C+'; step('44','chấp bàn: '+ly+' → tối đa C+','C+')
+        notes.append('Mục 44: chấp bàn '+ly+' → tối đa C+')
     # mục 23: lịch thi đấu – xoay tua (không làm TOP), mệt (ghi chú)
     sh,sa=b.get('sched') or (None,None)
     for S_,nm,side_ in ((sh,b['hn'],0),(sa,b['an'],1)):
@@ -364,7 +385,7 @@ def _grade(b):
         t='C+'; step('41','Chấp bàn H1: EV dưới 8% → tối đa C+','C+')
         notes.append('Mục 41(c): chấp bàn H1 cần EV ≥ 8% mới lên B')
     # mục 43 (Nam 22/12): cầu dao La Liga – thị trường mà 30 kèo gần nhất máy kém giá thì tối đa C+; áp sau cùng
-    if b.get('tab') in CD.GIAI and mk in CD.THI_TRUONG and t in ('A','B') and _tu_ngay(b,CD.NGAY_AP):
+    if not m44 and b.get('tab') in CD.GIAI and mk in CD.THI_TRUONG and t in ('A','B') and _tu_ngay(b,CD.NGAY_AP):   # mục 44: bộ mới thay cầu dao
         st=CD.trang_thai(b['tab'],mk,_ngay_vn(b)); vi=CD.ly_do(b['tab'],mk,st)
         if st['khoa']:
             b['truoc_cau_dao']=t
@@ -459,6 +480,8 @@ def kiem_uu_tien(b):
     if b['mk'] in ('hc','tot') and (not b.get('move') or b['move']['back']):
         return 'mục 26(e): thiếu cặp giá nhà cái 2 lần chụp hoặc giá đi ngược'   # C32.1: không ghi tên nguồn lên Sheet
     s=b['s']
+    if (b.get('x') or {}).get('b44'):   # mục 44: tier đã theo EV 6 tiêu chí, không đòi riêng mẫu co và mô hình
+        return None if s['odds'] and (s['ev'] or 0)>=0.05 else 'mục 26(e): EV chưa đạt'
     if not s['odds'] or (s['ev'] or 0)<0.05 or (s['evm'] or 0)<=0 or s['psa']<1/s['odds']:
         return 'mục 26(e): mẫu co, mô hình hoặc EV chưa đạt'
     return None

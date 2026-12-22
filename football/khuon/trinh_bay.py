@@ -8,6 +8,7 @@ from rules import h2h as H2H
 from khuon import gon as GON
 from khuon.giai import mau_tran_kick
 from rules import keo_mo_rong as MR
+from rules import la_liga_44 as L44
 NM={'hc':'Chấp bàn FT','tot':'Tài/Xỉu bàn FT','cor':'Góc FT','h1':'Góc H1','card':'Thẻ FT (vàng + 2×đỏ)','chc':'Chấp góc FT',**MR.TEN}
 def chk(steps,status=None):
     def result(m,k,d):
@@ -32,6 +33,9 @@ def cua_chc(b):
     return f"{tn} {('+' if l>0 else '')+lg(l) if l!=0 else '0'} góc FT"
 def base_of(b):
     x,s,kv=b['x'],b['s'],b['kv']
+    if x.get('b44'):   # mục 44 (La Liga): 6 tiêu chí thay 'mẫu/mô hình'
+        c,base=base_of(dict(b,x={k:v for k,v in x.items() if k!='b44'}))
+        return c,vn_num(L44.chu_ay(c,b,base.rsplit(' • ',1)[1]))
     if b['mk']=='chc':
         c=cua_chc(b); kvs=f"kỳ vọng góc {lg(round(kv['ch'],1))}–{lg(round(kv['ca_'],1))}"
         return c,(f"{c} @{f2(s['odds'])} • mẫu {pc(s['ps'])} / hòa vốn {pc(1/s['odds'])} • EV {sg(s['ev'])} (mô hình {pc((s['evm']+1)/s['odds'])}) • {kvs}" if s['odds'] else f"{c} (chờ giá) • mẫu {pc(s['ps'])} • mô hình {pc(s['pm'])} • {kvs}")
@@ -41,6 +45,7 @@ def reason_c(b):
     ha=[f"hạ theo mục {m}" for m,k,d in b.get('steps',[]) if d in('C+','C') and m not in('15',)]
     if ha and s['odds'] is not None and (s['ev'] or 0)>=0.02: return '; '.join(dict.fromkeys(ha))
     if s['odds'] is None: return 'chờ giá (mục 6: không tự đoán giá)'
+    if b['x'].get('b44'): return 'thiếu số liệu đội (mục 44)' if b['x']['b44']['thieu'] else 'EV dưới 2% (mục 44)'
     if s['evm'] is not None and s['evm']<=0: return 'mô hình ngược chiều'
     if s['pf'] and s['ps']<=s['pf']: return 'mẫu không nghiêng hơn thị trường'
     if (s['ev'] or 0)<0.02:
@@ -106,6 +111,7 @@ def truoc_tran(b,muc=0):
 def av_of(b):
     s=b['s']
     t=f"Gộp {pc(s['ps'])} (mẫu) / mô hình {pc(s['pm'] if not s['odds'] else (s['evm']+1)/s['odds'])}"+(f" so với hòa vốn {pc(1/s['odds'])}; thị trường (bỏ biên) {pc(s['pf'])}" if s['odds'] and s['pf'] else '')+'.'
+    if b['x'].get('b44'): t=L44.chu_av(b)
     if b['mk'] in ('hc','tot') and b.get('xg'):
         parts=[]
         for name,xg in zip((b['hn'],b['an']),b['xg']):
@@ -194,7 +200,7 @@ def payload(MATCH,ser,src_txt):
                 if b.get('pri'): pre.append(f"Ưu tiên {b['pri']}")
                 if b.get('top'): pre.append(b['top'])
                 core=base+(' • tier B dự phòng (trận đã đủ 2 ưu tiên)' if b.get('dp') else '')
-            elif t=='C+': pre.append('C+ • ½R'); core=base+f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)"
+            elif t=='C+': pre.append('C+ • ½R'); core=base+(' • '+('; '.join(dict.fromkeys(f"hạ theo mục {m}" for m,k,d in b['steps'] if d=='C+')) or 'EV từ 2% đến dưới 5% (mục 44)') if b['x'].get('b44') else f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)")
             else: core=base+' • '+reason_c(b)+' • C • không vào'
             if b.get('r37'):   # mục 37(b) + Nam 19/12: R gợi ý lượt chốt = vốn tính RR (khung A5 đọc cụm này)
                 pre.append(RT.o_r37(b['r37']['r']))

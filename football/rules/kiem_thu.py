@@ -3052,5 +3052,126 @@ CASES+=[('43','Mục 43(a) – cầu dao: 30 kèo gần nhất đá trước ng�
         ('43','Mục 43(b) – lượt chấm nối sổ cầu dao đúng dòng, chạy lại không nhân đôi',_ca43_so),
         ('43','Mục 43(d) – chạy thử V2/G2 (ĐANG THỬ): dự báo khóa đúng bản đã backtest 22/12',_ca43_thu)]
 
+# ---- mục 44: bộ quy chuẩn riêng La Liga (Nam 22/12/2026 14:53)
+TC44=dict(gia=.50,mau=.56,xg=.58,suc=.62,dh=.60,pd5=.64)             # TB 58,33% → @2,00 EV +16,7% (A)
+def bet44(mk='hc',line=-0.5,side=0,odds=2.0,tc=None,thieu=None,tab='LL',kick='2027-01-02T13:00:00Z',**kw):
+    """Kèo La Liga chấm theo 6 tiêu chí; tc = xác suất của cửa `side`; hai cửa cùng giá nên giá bỏ biên = 50%."""
+    from rules import la_liga_44 as L
+    b=bet(mk,line,side,o2=odds,odds=odds,tab=tab,kick=kick,**kw)
+    tc=dict(zip(L.THU_TU['ban' if mk in L.BAN else 'goc'],(tc or TC44).values()))
+    x=L.cham_x(mk,b['x'],{k:v if v is None or side==0 else 1-v for k,v in tc.items()},thieu)
+    return dict(b,x=x,s=x['sides'][side])
+def _ts44(ev): return dict.fromkeys(TC44,None)|dict(gia=.50,mau=(1+ev)/2*2-.50)       # hai tiêu chí, TB = (1+ev)/2 tại giá 2,00
+
+def _ca44_tier():
+    """TB 6 tiêu chí chia đều; A ≥ 10%, B ≥ 5%, C+ ≥ 2%; thiếu tiêu chí → chia đều phần còn lại; không dùng ngưỡng mẫu mục 8."""
+    from rules import la_liga_44 as L
+    s=bet44()['s']; g=lambda ev:G(bet44('tot',2.5,tc=_ts44(ev)))['t']
+    return (abs(s['pe']-sum(TC44.values())/6)<1e-9 and abs(s['ev']-(2*s['pe']-1))<1e-9
+            and abs(L.gop(dict(TC44,dh=None,pd5=None))-(.50+.56+.58+.62)/4)<1e-9
+            and [g(e) for e in (.101,.099,.051,.049,.021,.019,-.05)]==['A','B','B','C+','C+','C','C']
+            and G(bet44('tot',2.5,ps=.40,psa=.45,pm=.45,evm=-.1))['t']=='A' and L.gop(dict.fromkeys(TC44))is None)
+
+def _ca44_pham_vi():
+    """Chỉ La Liga, 5 kèo chính, trận từ 23/12/2026 giờ VN; tắt công tắc thì trở lại bộ cũ; bộ cũ chấm y như trước khi không có b44."""
+    from unittest.mock import patch
+    from rules import la_liga_44 as L
+    k='2026-12-22T17:00:00Z'                                           # 00:00 ngày 23/12 giờ VN
+    dung=all(L.ap('LL',m,k) for m in ('hc','tot','cor','h1','chc'))
+    sai=any(L.ap(t,'hc',k) for t in ('PL','BL','J1','CL','EL')) or any(L.ap('LL',m,k) for m in ('card','btts','tgn','tgk','hc_h1','tot_h1'))
+    with patch.object(L,'BO_MOI',False): tat=L.ap('LL','hc',k) or L.chan_han('2027-06-01')
+    cu=G(bet(tab='PL',kick=k))
+    return dung and not sai and not L.ap('LL','hc','2026-12-22T16:59:00Z') and not tat and not [z for z in cu['steps'] if z[0]=='44']
+
+def _ca44_chap_ban():
+    """Chấp bàn giữ A/B khi đủ cả 5 tiêu chí ngoài giá cao hơn giá và cầm đội được chấp từ +1; đội chấp mốc nào cũng được."""
+    t=lambda line,side=0,**tc:G(bet44('hc',line,side,tc=dict(TC44,**tc)))['t']
+    duoc=[t(l) for l in (0,.25,.5,.75,1,1.5)]; khach=[t(-l,1) for l in (0,.75,1)]; manh=[t(-.25),t(-1.5),t(.5,1)]
+    kem=[t(1,suc=.49),t(1,suc=None),t(-1,mau=.50)]                   # thấp hơn, thiếu số, bằng giá
+    khac=G(bet44('tot',2.5,tc=dict(TC44,suc=.49)))['t']                # Tài/Xỉu không siết
+    b=[z for z in G(bet44('hc',.5))['steps'] if z[0]=='44' and z[2]=='C+']
+    return (duoc==['C+']*4+['A','A'] and khach==['C+','C+','A'] and manh==['A']*3 and kem==['C+']*3 and khac=='A' and len(b)==1)
+
+def _ca44_buoc():
+    """Bước cũ 8, 14(8), 14(8b), 20(d), 28, 30(c), 43 không hạ; 27, 14(1), 40(a), thiếu số trận đội vẫn hạ."""
+    from unittest.mock import patch
+    from rules import cau_dao as C
+    ha=lambda b:[z for z in G(b)['steps'] if z[2]]
+    co=lambda b,m:any(z[0]==m for z in G(b)['steps'])
+    kem=[_q(0,3,True) for _ in range(10)]; hay=[_q(3,0,False) for _ in range(10)]
+    with patch.object(C,'trang_thai',side_effect=AssertionError('bước 43 không được gọi')):
+        a=bet44('hc',-1,H=kem,A=hay,gap=.3); h=G(a)
+        giu=(h['t']=='A' and not ha(a) and co(a,'14(8)') and co(a,'14(8b)') and not co(a,'43')
+             and T(bet44('hc',1,1,H=hay,A=[_q(1,1,False) for _ in range(10)]))=='A')
+        l=dict(att=(.80,False),**{'def':(1.0,False)}); d=dict(att=(1.0,False),**{'def':(1.0,False)})
+        ha27=T(bet44('hc',-1,lineup=(l,d)))=='B'
+        ha14=T(bet44('hc',-1,move=dict(back=True,txt='giá tăng')))=='C'
+        xiu=T(bet44('cor',10,1))=='C' and T(bet44('cor',10,0))=='A'
+        th=G(bet44('tot',2.5,thieu='Đội X chưa có số trận 21/12'))
+    return giu and ha27 and ha14 and xiu and th['t']=='C' and any('thiếu số liệu đội' in n for n in th['notes'])
+
+def _dong44(b,**kw):
+    r=G(b); s=b['s']
+    return dict(dict(tab='LL',mid='LL1',mk=b['mk'],kick=b['kick'],lab='A – B (Nhà)',side=s['side'],line=b['x']['line'],odds=s['odds'],ev=s['ev'],pm=b['x']['b44']['tc']['xg'] if s['side']==0 else 1-b['x']['b44']['tc']['xg'],
+                sides=[dict(side=z['side'],odds=z['odds']) for z in b['x']['sides']],b44=b['x']['b44'],t=r['t'],steps=r['steps']),**kw)
+def _ca44_cong():
+    """Cổng tính lại từ hồ sơ: hồ sơ đúng 0 lỗi; sửa tier, EV, giá, chọn cửa kém, thiếu b44, áp nhầm giải đều bị bắt."""
+    from rules import la_liga_44 as L
+    o=_dong44(bet44('hc',1)); dung=[o,_dong44(bet44('hc',.5)),_dong44(bet44('cor',10,1)),_dong44(bet44('tot',2.5,thieu='x')),_dong44(bet44('chc',-1.5,1))]
+    xau=[dict(o,t='B'),dict(o,ev=o['ev']+.01),dict(o,sides=[dict(side=0,odds=2.0),dict(side=1,odds=1.8)]),dict(o,b44=None),dict(o,tab='PL'),
+         dict(_dong44(bet44('hc',.5)),t='B'),dict(_dong44(bet44('tot',2.5,thieu='x')),t='C+'),
+         _dong44(bet44('tot',2.5,tc={k:1-v for k,v in TC44.items()})),dict(o,steps=o['steps']+[['28','x','B']])]
+    return not any(L.loi_ho_so(z) for z in dung) and all(L.loi_ho_so(z) for z in xau) and L.loi_ho_so(dict(tab='PL',mk='hc',odds=2.0,kick=o['kick']))==[]
+
+def _ca44_song_song():
+    """Bộ cũ chấm song song: cửa ngược thì đảo kết quả, sổ cầu dao nhận bản cũ; sổ RR nối không nhân đôi, chấm lại thay dòng."""
+    import tempfile
+    from rules import la_liga_44 as L
+    cu=dict(side=1,odds=1.9,ps=.5,psa=.5,pm=.5,pf=.5,ev=-.05,evm=-.05,line=1,t='C+',steps=[],notes=[])
+    o=_dong44(bet44('hc',1),cu44=cu,res='Thắng nửa',rr=.75,von=1.5,chot=True); dc=L.dong_cu([o])[0]; nc=L.nhu_cu(o)
+    with tempfile.TemporaryDirectory() as tmp:
+        n=[L.ghi_rr([o,dict(o,tab='PL',b44=None,mid='P')],tmp),L.ghi_rr([o],tmp),L.ghi_rr([dict(o,res='Thua',rr=-1.5)],tmp)]; r=L._doc_rr(tmp)
+    return (dc['res']=='Thua nửa' and dc['odds']==1.9 and dc['side']==1 and nc['dao44'] and nc['t']=='C+' and n==[1,0,1] and len(r)==1
+            and (r[0]['ngay'],r[0]['gio'],r[0]['rr'],r[0]['cu']['res'])==('2027-01-02','20:00',-1.5,'Thắng') and 'doi_manh' not in r[0])
+
+def _ca44_han():
+    """Hết vòng 12/01/2027: RR kèo B trở lên không dương hoặc chưa có kèo → chặn chờ Nam; dương hoặc Nam cho chạy tiếp → không chặn."""
+    import json, tempfile
+    from unittest.mock import patch
+    from rules import la_liga_44 as L
+    def chay(ds,ngay='2027-01-16'):
+        with tempfile.TemporaryDirectory() as tmp:
+            L.tep_rr(tmp).write_text(json.dumps(ds)); return L.chan_han(ngay,tmp)
+    r=lambda rr,t='B',ngay='2027-01-10':dict(ngay=ngay,gio='20:00',mid=f'{rr}{t}{ngay}',mk='hc',t=t,rr=rr,odds=2.0,res='Thắng')
+    with patch.object(L,'QUYET_DINH','tiep'): tiep=chay([r(-1)])
+    return (all([chay([]),chay([r(-1)]),chay([r(1),r(-1)]),chay([r(-1),r(5,'C+')]),chay([r(-1),r(5,ngay='2027-01-16')])])
+            and 'báo Nam' in chay([r(-1)]) and not chay([r(-1)],'2027-01-12') and not chay([r(1.2),r(-1)]) and not tiep)
+
+def _ca44_so():
+    """Sổ nền khóa đúng bản đã thử; xác suất kèo châu Á cộng đủ; thiếu trận mới nhất của đội → báo thiếu; ghép tên đội hình."""
+    import shutil, tempfile
+    from rules import la_liga_44 as L
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(L.tep_nen(),L.tep_nen(tmp)); st=L.trang_thai(tmp); q=lambda ngay:[dict(lg='LaLiga',identity=(1,2,ngay))]
+        moi=st['doi'][L.DOI[8634]]['tran'],st['doi'][L.DOI[8633]]['tran']
+        du=L.chuan_bi((8634,8633),'2027-01-10T20:00:00Z',(q(moi[0]),q(moi[1])),hc=(-.5,1.9,2.0),tot=(2.75,1.9,1.98),thu_muc=tmp)
+        thieu=L.chuan_bi((8634,8633),'2027-01-10T20:00:00Z',(q('2027-01-05T20:00:00Z'),q(moi[1])),thu_muc=tmp)
+    doi=[c['ten'] for c in st['cau_thu'].values() if c.get('doi')==L.DOI[8634] and c.get('ten')][:11]
+    _,n=L.ghep_xi(st,L.DOI[8634],doi)
+    x=dict(line=-.5,sides=[dict(side=0,odds=1.9,ps=.5,pm=.5),dict(side=1,odds=2.0,ps=.5,pm=.5)])
+    tc=L.tieu_chi('hc',x,du['kv'],du['phan_tan'])
+    p=[L.p_ban(1.6,1.1,'hc',m) for m in (-1,-.5,0,.5,1)]
+    return (st['n']==3150 and not du['thieu'] and all(v is not None and 0<v<1 for v in tc.values()) and thieu['kv'] is None and '06/01' in thieu['thieu']
+            and n==11 and p==sorted(p) and abs(L.p_ban(1.3,1.3,'hc',0)-.5)<1e-9)
+
+CASES+=[('44','Mục 44(a)(b)(c) – La Liga: 6 tiêu chí chia đều, thiếu thì chia đều phần còn lại, ngưỡng A 10% / B 5% / C+ 2%',_ca44_tier),
+        ('44','Mục 44 – phạm vi: chỉ La Liga, 5 kèo chính, trận từ 23/12; một công tắc đưa về bộ cũ',_ca44_pham_vi),
+        ('44','Mục 44(d) – chấp bàn: đủ 5 tiêu chí cao hơn giá; cầm đội được chấp phải từ +1; đội chấp không giới hạn mốc',_ca44_chap_ban),
+        ('44','Mục 44(e) – bước cũ 8, 14(8), 14(8b), 20(d), 28, 30(c), 43 không hạ; 27, 14(1), 40(a), thiếu số liệu đội vẫn hạ',_ca44_buoc),
+        ('44','Mục 44 – cổng tính lại tier, EV, cửa, giá từ hồ sơ; hồ sơ sửa tay bị chặn',_ca44_cong),
+        ('44','Mục 44(h) – bộ cũ chấm song song nuôi sổ cầu dao; sổ RR nối đúng, không nhân đôi',_ca44_song_song),
+        ('44','Mục 44(g) – hết 2 tuần có giải mà chưa ổn thì chặn lượt La Liga chờ Nam',_ca44_han),
+        ('44','Mục 44(a)(b) – sổ số liệu nền, thiếu trận mới nhất thì báo thiếu, ghép tên đội hình',_ca44_so)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

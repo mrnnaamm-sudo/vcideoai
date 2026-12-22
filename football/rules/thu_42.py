@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from rules import la_liga_44 as L44                                     # noqa: E402
 
 DANG_THU = 'ĐANG THỬ'
 AB = ('A', 'B')
@@ -162,7 +163,7 @@ def nap_ho_so(tu, den):
             except (OSError, ValueError):
                 continue
             for o in rows:
-                out[(ngay, str(o.get('mid')), o.get('mk'))] = dict(o, _ngay=ngay)
+                out[(ngay, str(o.get('mid')), o.get('mk'))] = dict(L44.nhu_cu(o), _ngay=ngay)   # mục 44: La Liga nhìn theo bộ cũ
     return out
 
 
@@ -189,6 +190,7 @@ def bao_cao(tu, den, mau_kq):
 
     def cong(ten, vao, o):
         res = kq.get((str(o.get('mid')), o.get('mk')))
+        res = L44.NGUOC.get(res) if o.get('dao44') else res
         r = _rr(res, o['odds']) if res else None
         g = nhom.setdefault(ten, dict(keo=0, thang=0, thua=0, rr=0.0, chua=0))
         if not vao:
