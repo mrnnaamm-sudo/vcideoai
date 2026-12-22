@@ -36,10 +36,10 @@ def khoi_rung(cot, dai):
     trong = '"";' * 6 + '""'
     return (f'HSTACK("{TIEU_DE}";{trong});'
             'HSTACK("Trận";"Cửa / hướng";"Odds";"Tier";"Kết quả";"Hết hiệp 1";"Thực tế";"Ưu tiên");'
-            f'ARRAYFORMULA(IFNA(CHOOSECOLS(SORT(FILTER(HSTACK({r("tran")};{r("phan_tich")};{r("gia")};{r("tier")};'
+            f'IF(COUNTIF({r("ngay")};ngay)=0;HSTACK("Chưa có kèo rung cho ngày này";{trong});ARRAYFORMULA(CHOOSECOLS(SORT(FILTER(HSTACK({r("tran")};{r("phan_tich")};{r("gia")};{r("tier")};'
             f'IF({r("ket_qua")}="";"Chờ kết quả";{r("ket_qua")});{r("mau_keo")};IF({r("thuc_te")}="";"";{r("thuc_te")});'
             f'IFERROR(REGEXEXTRACT({r("ket_luan")};"^Ưu tiên [12]");"");{r("gio")}&"|"&{r("tran")}&"|"&{r("ket_luan")});'
-            f'{r("ngay")}=ngay);9;TRUE);1;2;3;4;5;6;7;8);HSTACK("Chưa có kèo rung cho ngày này";{trong})));{TRONG};')
+            f'{r("ngay")}=ngay);9;TRUE);1;2;3;4;5;6;7;8)));{TRONG};')
 
 
 def _bien(cot, dai):
@@ -89,8 +89,9 @@ def _trong_chuoi(f, tu, j):
 
 def them_khoi_rung(formula, cot, dai):
     """Chèn kèo rung vào khung A5 đã có mục 38; chạy lại không đổi."""
-    if DAU_HIEU in formula:
-        return formula
+    if DAU_HIEU in formula:   # đã có: dựng lại riêng khối KÈO RUNG (bản 22/12 22:57 báo #VALUE! ở ngày chưa có kèo rung)
+        i, j = formula.index(f'HSTACK("{TIEU_DE}";'), formula.index(_NEO_KQ)
+        return formula[:i] + khoi_rung(cot, dai) + formula[j:]
     f = formula
     for neo in (_NEO_KQ, _NEO_BANG, _NEO_HAM):
         if f.count(neo) != 1:
@@ -120,6 +121,8 @@ def loi_khung_rung(formula):
     a, b, c = f.find('HSTACK("2 KÈO / HƯỚNG ƯU TIÊN'), f.find(f'HSTACK("{TIEU_DE}";'), f.find(_NEO_KQ)
     if not 0 <= a < b < c:
         return ['C45.5 A5 thiếu khối KÈO RUNG ngay dưới 2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN']
+    if '=0;HSTACK("Chưa có kèo rung cho ngày này"' not in f[b:c]:
+        return ['C45.5 A5 khối KÈO RUNG báo lỗi ở ngày chưa có kèo rung']
     thieu = [n for n in (UT + RUNG, 'Tier A (trừ thẻ)' + RUNG, 'Tier B (trừ thẻ)' + RUNG, UT + CONG, TB + CONG)
              if f.count(f'ruR("{n}";') != 1]
     return [f'C45.5 A5 BẢNG RR THEO NHÓM thiếu dòng {", ".join(thieu)}'] if thieu else []
