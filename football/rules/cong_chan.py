@@ -16,7 +16,7 @@ from khuon.dinh_danh import HET_KEO, doi_key, nhan_tran, thi_truong
 from khuon.ke_hoach import (
     addr, coord, dia_chi, equal_cell, grid, ke_hoach_o, o_gia_tri, requests_ke_hoach, simulate, tach_o,
 )
-from rules import a1_sync, audit, kiem_lech_tt
+from rules import a1_sync, audit, kiem_lech_tt, la_liga_44 as L44
 
 def doc(path):
     try:
@@ -383,6 +383,8 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
                 errors.extend(f"{b['tab']} dòng {b['row']}: mục 0(l) thiếu hồ sơ chuỗi nguồn"
                               for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
+            if ket_qua is None and any(b.get('tab') in L44.GIAI for b in engine) and (ly:=L44.chan_han(ngay)):   # mục 44(g)
+                errors.append(ly)
             if ket_qua is None and ngay>=dt.date(2026,12,8):   # C06.5: đủ giá người dùng trên bộ máy và Sheet
                 errors.extend(loi_gia_nguoi_dung(ngay,engine,giai,sim.get('keo')))
             errors.extend(kiem_du.kiem(payload,sim,giai,engine=engine))

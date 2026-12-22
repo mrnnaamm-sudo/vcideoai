@@ -13,7 +13,7 @@ from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
 from rules import keo_mo_rong as MR
 from model import settle as asian_settle
-from rules import a1_sync, cau_dao as CD, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
+from rules import a1_sync, cau_dao as CD, la_liga_44 as L44, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
 
 RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
 
@@ -312,7 +312,9 @@ def main():
     count=cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
                    giai=leagues,ket_qua=out,rr=rr,bien_ban=a.bien_ban,ho_so=[(folder/f'ket_qua_{d}.json',report)])
     print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {count} ô')
-    if (n:=CD.cap_nhat(out,folder)):   # mục 43: sổ cầu dao La Liga (commit cùng hồ sơ ngày)
+    if (n:=L44.ghi_rr(out,folder)):   # mục 44: sổ RR bộ La Liga mới (commit cùng hồ sơ ngày)
+        print(f'Mục 44: sổ RR La Liga thêm/đổi {n} kèo')
+    if (n:=CD.cap_nhat(L44.dong_cu(out),folder)):   # mục 43: sổ cầu dao La Liga, nuôi bằng bản bộ cũ (commit cùng hồ sơ ngày)
         print(f'Mục 43: sổ cầu dao thêm/đổi {n} kèo')
     for note in issues:
         print(note)

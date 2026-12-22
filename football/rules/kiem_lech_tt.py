@@ -5,7 +5,9 @@ không Ưu tiên/TOP; tier A cần lệch ≤ 8 điểm.
 python3 -B rules/kiem_lech_tt.py [results/engine_*.json ...] [--kq kq.json]
   kq.json (tùy chọn) = {"<tab>:<dòng>": "Thắng|Thua|Hoàn|Thắng nửa|Thua nửa"} để tính RR từng nhóm.
 Chỉ đọc, không sửa gì. Lỗi chấm → in 'SAI' kèm kèo; không lỗi → 'ĐÚNG'."""
-import json,sys,glob,re,datetime as dt
+import json,os,sys,glob,re,datetime as dt
+sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from rules import la_liga_44 as L44
 AP=dt.datetime(2026,11,28,10,40)          # thời điểm áp quy tắc (giờ VN)
 NG=0.08
 COR_10_30_60=dt.datetime(2026,12,11,15,57)   # mục 8 góc FT 10/30/60 áp từ PR 86 (aefaad1, 11/12 15:57 VN); trước đó 40/30/30
@@ -14,6 +16,8 @@ def rr(r,o):
 def kiem(engine,ngay):
     err=[];rows=[];truoc=0
     for o in engine:
+            err.extend(f"{o['tab']}{o['row']} {o['lab']} • {o['mk']}: {z}" for z in L44.loi_ho_so(o))
+            if o.get('b44'): o=dict(L44.nhu_cu(o),pri=None,top=None)   # mục 44: phần dưới kiểm bản bộ cũ lưu song song
             if o['mk']=='card' or not o.get('odds') or not o.get('pf'): continue
             hh,mm=map(int,o['time'].split(':')); ko=dt.datetime.combine(ngay,dt.time(hh,mm))
             tag=f"{o['tab']}{o['row']} {o['lab']} • {o['mk']} @{o['odds']}"

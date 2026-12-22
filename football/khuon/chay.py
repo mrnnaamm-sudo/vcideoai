@@ -14,6 +14,7 @@ from gen3 import best
 from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
+from rules import la_liga_44 as L44
 from rules import registry as REG
 from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
@@ -41,6 +42,13 @@ NGAY=a.ngay; D=dt.date.fromisoformat(NGAY); DK=a.ma_tep or D.strftime('%d-%m'); 
 GD=a.thu_muc_gia or Path(f'khuon/gia/{NGAY}')
 if D<dt.date(2026,12,4):
     cong_chan.bao_loi(['Ngày trước 04/12/2026: dùng hồ sơ lịch sử đã lưu'])
+# Mục 44: bộ quy chuẩn riêng La Liga – hết hạn chạy thử mà chưa ổn thì dừng chờ Nam; nạp số liệu các trận vừa đá xong.
+_LL44=[m for m in a.giai.split(',') if L44.ap(m,'hc',NGAY+'T12:00:00+07:00')]
+if _LL44:
+    if (ly:=L44.chan_han(NGAY)):
+        cong_chan.bao_loi([ly+' (giải khác: chạy lại không kèm LL)'],a.bien_ban)
+    _n44,_canh44=L44.nap_moi()
+    print(f'[mục 44] sổ La Liga thêm {_n44} trận'+(' • CẢNH BÁO: '+'; '.join(_canh44) if _canh44 else ''),file=sys.stderr)
 # Mục 33(d): gói Antigravity của ngày (nếu có) – cổng C33 kiểm khuôn rồi chuyển vào chỗ bộ máy đọc; không có gói → như cũ.
 from khuon import anti as ANTI
 try:
@@ -314,6 +322,9 @@ for ma in a.giai.split(','):
         h2h_th=r.get('h2h_th',r['th'])
         hh=H2H.tom_tat(r['h2h'],h2h_th,r.get('h2h_ta',r['ta']),shown_h,shown_a,p5,od['tot'][0])
         h2h=dict(ds=r['h2h'],th=h2h_th,co=hh['co'],txt=hh['txt'])
+        b44=None
+        if L44.ap(ma,'hc',r['kick']):   # mục 44: số liệu đội/đội hình của trận cho 6 tiêu chí
+            b44=L44.chuan_bi((r['th'],r['ta']),r['kick'],(r['H'],r['A']),[q if q and len(set(q))==11 else None for q in (r['xi_chinh_thuc'] or (None,None))],od.get('hc'),od.get('tot'))
         for mk in tt:
             if mk=='h1' and min(n_h1)<8 and h1_od and all(n_h1):
                 # Mục 15 (Nam 08/12): có giá người dùng thì vẫn ghi cửa/mốc/giá trên mẫu hiện có; mục 15 xếp C.
@@ -326,6 +337,11 @@ for ma in a.giai.split(','):
                 x=ev[mk]; s=best(x)
             else:
                 continue
+            cu44=None
+            if b44 and mk in L44.THI_TRUONG and s['odds']:   # mục 44: chọn cửa và EV theo 6 tiêu chí; giữ bản bộ cũ để so sánh
+                cu44=(x,s)
+                x=L44.cham_x(mk,x,L44.tieu_chi(mk,x,b44['kv'],b44['phan_tan']),b44['thieu'])
+                s=best(x)
             P2=prices.get(mk)
             odds_trace=dict((P2 or {}).get('http') or source_log,selected=(P2 or {}).get('source'))
             price_trace=dict(price_traces[mk], thoi_diem_nguon=(P2 or {}).get('stamp'))
@@ -352,6 +368,8 @@ for ma in a.giai.split(','):
                            ('Pinnacle '+(P2.get('stamp') or 'thiếu giờ chụp')+' • '+NG.ARC) if P2 and P2.get('source')==NG.ARC else 'người dùng') if s['odds'] else None,
                 move=moved(P1,P2,mk,s['side']) if mk in('hc','tot') and P2 and P2.get('source') not in (NG.USER,None)
                      and not str(P2.get('source')).startswith('Anti ') else None,elo=(eh,ea),sched=r['sched'],lineup=lineup,
+                cu44=cu44 and dict(x=cu44[0],s=cu44[1],move=moved(P1,P2,mk,cu44[1]['side']) if mk in('hc','tot') and P2 and P2.get('source') not in (NG.USER,None)
+                     and not str(P2.get('source')).startswith('Anti ') else None),
                 card=dict(ref=ref,kv_card=kv.get('card'),char=char,elo=(eh,ea),big=(eh>=1800 and ea>=1800) or derby or decisive,pl=(ma=='PL')),
                 time=r['gio'],lab=r['lab'],hn=shown_h,an=shown_a,od=od,bk=bk,h2h=h2h,h2h_moc=h2h_moc,luc_luong=r.get('luc_luong'),nguon_tran=' • '.join(filter(None,(r.get('nguon_tran'),odds_text))),tinh_chat=dict(tcm,derby=derby,quyet_dinh=decisive,nhieu_loi=many_fouls,het_dong_luc=no_motivation),
                 fotmob=r['fotmob'],xg=r['xg'],chot=a.chot,gia_truoc=PREV_GIA.get((mid,mk)) if a.chot else None,identity=identity[mk],kick=r['kick'],
@@ -370,6 +388,8 @@ for b in BETS:
         b['kiem']={'15':'thiếu dữ liệu'}
         b.update(ghi_kiem_du_lieu(b,dict(t='C',steps=[('15',note,'C')],notes=[note])))
     else:
+        if b['cu44']:
+            b['cu44']=L44.ho_so_cu(cu:=dict(b,**b['cu44'],kiem={}),grade(cu),NG.apply)
         b.update(grade(b))
         if b.get('nodata') is not None:
             b['notes'][0]='KHÔNG ĐỦ SỐ LIỆU PHÂN TÍCH ('+ ', '.join(
@@ -403,6 +423,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           **({'ns34h':b['ns34h']} if b.get('ns34h') is not None else {}),
           **({'r37':b['r37']} if b.get('r37') else {}),
           **({'truoc_cau_dao':b['truoc_cau_dao']} if b.get('truoc_cau_dao') else {}),
+          **({'b44':b['x']['b44'],'cu44':b['cu44']} if b['x'].get('b44') else {}),   # mục 44: 6 tiêu chí + kết quả bộ cũ
           **({'xi_chot':b['xi_chot']} if b.get('xi_chot') else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
