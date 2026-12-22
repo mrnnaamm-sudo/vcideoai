@@ -42,10 +42,10 @@ def base_of(b):
     return line_text(b['mk'],x,s,b['hn'],b['an'],kv)
 def reason_c(b):
     s=b['s']
+    if b['x'].get('b44'): return L44.ly_do(b)
     ha=[f"hạ theo mục {m}" for m,k,d in b.get('steps',[]) if d in('C+','C') and m not in('15',)]
     if ha and s['odds'] is not None and (s['ev'] or 0)>=0.02: return '; '.join(dict.fromkeys(ha))
     if s['odds'] is None: return 'chờ giá (mục 6: không tự đoán giá)'
-    if b['x'].get('b44'): return 'thiếu số liệu đội (mục 44)' if b['x']['b44']['thieu'] else 'EV dưới 2% (mục 44)'
     if s['evm'] is not None and s['evm']<=0: return 'mô hình ngược chiều'
     if s['pf'] and s['ps']<=s['pf']: return 'mẫu không nghiêng hơn thị trường'
     if (s['ev'] or 0)<0.02:
@@ -133,6 +133,7 @@ def av_of(b):
             tt=t+'\n'+truoc_tran(b,muc)
             if len(tt)<=cap: break
         t=tt
+        if len(t)>cap and b['x'].get('b44'): t=t.replace(L44.chu_av(b),L44.chu_av(b,ngan=True),1)
     return t
 def bk_text(b,raw):
     """Mục 27(d) + 32: cột BK gọn – sơ đồ, chỉ số, độ khớp XI; không liệt kê cả 11 người.
@@ -200,7 +201,7 @@ def payload(MATCH,ser,src_txt):
                 if b.get('pri'): pre.append(f"Ưu tiên {b['pri']}")
                 if b.get('top'): pre.append(b['top'])
                 core=base+(' • tier B dự phòng (trận đã đủ 2 ưu tiên)' if b.get('dp') else '')
-            elif t=='C+': pre.append('C+ • ½R'); core=base+(' • '+('; '.join(dict.fromkeys(f"hạ theo mục {m}" for m,k,d in b['steps'] if d=='C+')) or 'EV từ 2% đến dưới 5% (mục 44)') if b['x'].get('b44') else f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)")
+            elif t=='C+': pre.append('C+ • ½R'); core=base+(' • '+L44.ly_do(b) if b['x'].get('b44') else f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)")
             else: core=base+' • '+reason_c(b)+' • C • không vào'
             if b.get('r37'):   # mục 37(b) + Nam 19/12: R gợi ý lượt chốt = vốn tính RR (khung A5 đọc cụm này)
                 pre.append(RT.o_r37(b['r37']['r']))

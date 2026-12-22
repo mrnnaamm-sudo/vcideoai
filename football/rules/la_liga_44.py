@@ -24,6 +24,7 @@ import json
 import math
 import re
 import sys
+import time
 import unicodedata
 import urllib.request
 from collections import Counter
@@ -507,24 +508,75 @@ def loi_ho_so(o):
     return loi
 
 
+def chu_ev(ev):
+    """EV một số lẻ; khi làm tròn khiến con số nhảy qua ngưỡng tier (1,96% thành 2,0%) thì ghi hai số lẻ để khỏi đọc nhầm."""
+    return f"{ev * 100:+.{1 if tier(round(ev, 3)) == tier(ev) else 2}f}%"
+
+
 def chu_ay(c, b, ky_vong_txt):
     """Đầu ô AY của kèo chấm theo mục 44."""
     s, m = b['s'], b['x']['b44']
     n = sum(v is not None for v in m['tc'].values())
-    return f"{c} @{s['odds']:.2f} • {n} tiêu chí {_pt(s['pe'])} / hòa vốn {_pt(1 / s['odds'])} • EV {s['ev'] * 100:+.1f}% • {ky_vong_txt}"
+    return f"{c} @{s['odds']:.2f} • {n} tiêu chí {_pt(s['pe'])} / hòa vốn {_pt(1 / s['odds'])} • EV {chu_ev(s['ev'])} • {ky_vong_txt}"
 
 
-def chu_av(b):
+def ly_do(b):
+    """Lý do kèo mục 44 nằm ở C+/C, đúng thứ tự đã xét: EV chưa tới mức, rồi từng bước hạ, rồi thiếu nguồn bắt buộc."""
+    m, muc_ev = b['x']['b44'], tier(b['s']['ev'])
+    if muc_ev == 'C':
+        return 'EV dưới 2% (mục 44)'
+    ly = ['thiếu số liệu đội (mục 44)'] if m['thieu'] else []
+    for muc in dict.fromkeys(z[0] for z in b.get('steps', ()) if z[2] in ('C+', 'C')):
+        if muc == '44':
+            if not m['thieu']:
+                ly.append('chấp bàn chưa đủ điều kiện (mục 44)')
+        else:
+            ly.append('không đủ mẫu (mục 15)' if muc == '15' else f'hạ theo mục {muc}')
+    if muc_ev == 'C+':
+        ly.insert(0, 'EV từ 2% đến dưới 5% (mục 44)')
+    if b['t'] == 'C' and b.get('tier_truoc_nguon', 'C') != 'C':
+        ly.append('chưa đủ nguồn bắt buộc (mục 0(l))')
+    if b.get('abn'):
+        ly.append('kèo bất thường (mục 16)')
+    return '; '.join(ly) or 'xem các mục đã kiểm'
+
+
+def loi_chu(o, ay):
+    """Lỗi câu chữ kết luận của kèo mục 44 so với hồ sơ: lý do theo EV phải đúng mức EV, kèo C/C+ phải có lý do cụ thể."""
+    if not o.get('b44') or not ay:
+        return []
+    ev, loi = tier(o['ev']), []
+    if ('EV dưới 2%' in ay) != (ev == 'C'):
+        loi.append(f"mục 44: câu 'EV dưới 2%' không khớp EV {o['ev'] * 100:+.1f}%")
+    if o['t'] in ('C', 'C+') and ('EV từ 2% đến dưới 5%' in ay) != (ev == 'C+'):
+        loi.append(f"mục 44: câu 'EV từ 2% đến dưới 5%' không khớp EV {o['ev'] * 100:+.1f}%")
+    if 'xem các mục đã kiểm' in ay:
+        loi.append('mục 44: kèo hạ tier mà không nêu được lý do')
+    if f"EV {chu_ev(o['ev'])}".replace('.', ',') not in ay:
+        loi.append('mục 44: EV trên Sheet khác hồ sơ')
+    return loi
+
+
+TEN_NGAN = dict(gia='giá', mau='phong độ', xg='xG', suc='sức đội', dh='đội hình', pd5='5 trận', sut='sút', tran='thế trận')
+
+
+def chu_av(b, ngan=False):
+    """Câu 6 tiêu chí ở ô AV; ngan=True khi ô chấp bàn vượt giới hạn độ dài (C32.2) – vẫn đủ số của từng tiêu chí."""
     s = b['s']
+    if ngan:
+        m, q = b['x']['b44'], lambda p: p if s['side'] == 0 else 1 - p
+        return (f"Mục 44: TB {_pt(q(m['p0']))} / hòa vốn {_pt(1 / s['odds'])} ("
+                + ', '.join(f"{TEN_NGAN[k]} {'thiếu' if p is None else round(q(p) * 100)}" for k, p in m['tc'].items()) + ').')
     return f"Mục 44: {mo_ta(b['mk'], s['side'], b['x']['b44'])} so với hòa vốn {_pt(1 / s['odds'])}."
 
 
 # ---------------------------------------------------------------- lấy trận mới
 def _tai(url):
     loi = None
-    for _ in range(4):
+    for lan in range(4):
+        time.sleep(2 * lan)                                   # nguồn chập chờn: nghỉ 2, 4, 6 giây rồi thử lại
         try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers={'Accept-Encoding': 'gzip', 'User-Agent': 'python'}), timeout=25)
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={'Accept-Encoding': 'gzip', 'User-Agent': 'python'}), timeout=12)
             b = r.read()
             return json.loads(gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b)
         except (OSError, ValueError) as exc:

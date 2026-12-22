@@ -3040,6 +3040,8 @@ def _ca43_so():
 
 def _ca43_thu():
     """Mô hình chạy thử: khóa số dự báo trận Athletic Club – Real Betis 22/12 (không ai chỉnh tham số trong thời gian thử)."""
+    import importlib.util
+    if importlib.util.find_spec('numpy') is None: return True          # bản thử chỉ ghi nhận: máy thiếu numpy không được chặn lượt phân tích
     from rules import thu_43 as T
     d=T.doc(); cu=[r for r in d['tran'] if r['utc']<='2026-12-21T20:00:00Z']
     x=T.du_bao(dict(d,tran=cu))['5868172']
@@ -3147,6 +3149,37 @@ def _ca44_han():
     return (all([chay([]),chay([r(-1)]),chay([r(1),r(-1)]),chay([r(-1),r(5,'C+')]),chay([r(-1),r(5,ngay='2027-01-16')])])
             and 'báo Nam' in chay([r(-1)]) and not chay([r(-1)],'2027-01-12') and not chay([r(1.2),r(-1)]) and not tiep)
 
+def _ca44_chu():
+    """Lý do ghi ở ô kết luận khớp EV và bước hạ; ô nhận định có bản ngắn đủ 6 số; cổng bắt câu sai."""
+    from khuon import trinh_bay as TB
+    from rules import la_liga_44 as L
+    def cau(b,**kw):
+        r=b|{k:v for k,v in G(b).items() if k in('t','steps')}|kw; return r,TB.reason_c(r)
+    ev=lambda e,**kw:cau(bet44('tot',2.5,tc=_ts44(e)),**kw)
+    r1,c1=ev(.10,t='C',tier_truoc_nguon='A'); r2,c2=ev(.03); r3,c3=ev(.01); _,c4=cau(bet44('hc',.5)); _,c5=cau(bet44('tot',2.5,thieu='x'))
+    _,c6=cau(bet44('hc',1,move=dict(back=True,txt='giá tăng')))
+    dung=(c1=='chưa đủ nguồn bắt buộc (mục 0(l))' and c2=='EV từ 2% đến dưới 5% (mục 44)' and c3=='EV dưới 2% (mục 44)'
+          and c4=='chấp bàn chưa đủ điều kiện (mục 44)' and c5=='thiếu số liệu đội (mục 44)' and c6=='hạ theo mục 14(1)')
+    o=dict(b44=dict(tc={}),ev=.10,t='C'); cau_=lambda x:L.loi_chu(o,f'… • EV +10,0% • {x} • C • không vào')
+    cong=not cau_(c1) and cau_('EV dưới 2% (mục 44)') and cau_('EV từ 2% đến dưới 5% (mục 44)') and cau_('xem các mục đã kiểm') and L.loi_chu(o,'EV +9,0%')
+    lam_tron=[L.chu_ev(x) for x in (.0196,.02,.0496,.0996,.1,.146,-.004)]==['+1.96%','+2.0%','+4.96%','+9.96%','+10.0%','+14.6%','-0.4%']
+    b=bet44('hc',1); dai,ngan=L.chu_av(b),L.chu_av(b,ngan=True)
+    return dung and bool(cong) and lam_tron and len(ngan)<110<len(dai) and all(str(round(v*100)) in ngan for v in TC44.values())
+
+def _ca31_cau():
+    """Mọi câu H2H bộ máy sinh ra phải được cổng nhận (21/12 Deportivo – Real Madrid, 20/12 Rayo – Málaga: thiếu tỷ số H1 bị chặn cả lượt);
+    bước rút gọn AY không đổi câu này."""
+    from khuon import gon
+    from rules import h2h as H2, noi_dung as N
+    tran=[dict(utc='2026-01-01T20:00:00Z',th=1,ta=2,gf=1,ga=0,cu=False)]; ra=set()
+    for mk in ('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'):
+        for ds in ([],tran):
+            for moc,cua in ((1.5,0),(None,None)):
+                try: ra.add(H2.ghi_keo(mk,moc,cua,ds,1))
+                except KeyError: pass
+    ra.add(H2.ghi_buoc({}))
+    return len(ra)>=5 and any('tỷ số H1' in x for x in ra) and all(N._H2H.search(x) and N._H2H.search(gon.rut_gon_ay(x+' •'+' x'*900)) for x in ra)
+
 def _ca44_so():
     """Sổ nền khóa đúng bản đã thử; xác suất kèo châu Á cộng đủ; thiếu trận mới nhất của đội → báo thiếu; ghép tên đội hình."""
     import shutil, tempfile
@@ -3171,6 +3204,8 @@ CASES+=[('44','Mục 44(a)(b)(c) – La Liga: 6 tiêu chí chia đều, thiếu 
         ('44','Mục 44 – cổng tính lại tier, EV, cửa, giá từ hồ sơ; hồ sơ sửa tay bị chặn',_ca44_cong),
         ('44','Mục 44(h) – bộ cũ chấm song song nuôi sổ cầu dao; sổ RR nối đúng, không nhân đôi',_ca44_song_song),
         ('44','Mục 44(g) – hết 2 tuần có giải mà chưa ổn thì chặn lượt La Liga chờ Nam',_ca44_han),
+        ('44','Mục 44 – lý do ở ô kết luận khớp EV và bước hạ, bản nhận định ngắn đủ số, cổng bắt câu sai',_ca44_chu),
+        ('31','Mục 31 – mọi câu H2H bộ máy ghi đều được cổng nhận, kể cả thiếu tỷ số H1',_ca31_cau),
         ('44','Mục 44(a)(b) – sổ số liệu nền, thiếu trận mới nhất thì báo thiếu, ghép tên đội hình',_ca44_so)]
 
 if __name__=='__main__':

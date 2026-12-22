@@ -1,18 +1,18 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 22/12/2026 09:55 (giờ VN) • Mã phiên bản quy chuẩn: **1e61137f9c58** • Bộ máy ghim: **1e61137f9c58**
+Lập lúc 22/12/2026 15:34 (giờ VN) • Mã phiên bản quy chuẩn: **2d639b291d5f** • Bộ máy ghim: **2d639b291d5f**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | 2d639b291d5f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 2d639b291d5f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 2d639b291d5f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 2d639b291d5f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 2d639b291d5f | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 2d639b291d5f | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
-## 2. Ca kiểm ý nghĩa: 308/308 ĐẠT
+## 2. Ca kiểm ý nghĩa: 318/318 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -49,7 +49,7 @@ Lập lúc 22/12/2026 09:55 (giờ VN) • Mã phiên bản quy chuẩn: **1e611
 | 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | 7d5ed5190a55 | 7d5ed5190a55 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
 | 29 | KÈO THẺ – RR RIÊNG & ƯU TIÊN THEO TÍNH CHẤT TRẬN (áp dụng từ 28/11, theo người d | a60bcf2a03f4 | a60bcf2a03f4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '29' • áp cho: Thẻ | 6/6 |
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | de7c8ebe8ae9 | de7c8ebe8ae9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
-| 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ – là dữ kiện bổ sung giúp phân | 64bbca7a18a4 | 64bbca7a18a4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 22/22 |
+| 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ – là dữ kiện bổ sung giúp phân | 64bbca7a18a4 | 64bbca7a18a4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 23/23 |
 | 32 | TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23 | 0f7ba6971cef | 0f7ba6971cef | ✔ | Khuôn ghi sheet • 32(f) Codex: registry.CODEX_MO_HINH/CODEX_SUY_LUAN, tools/codex_chay.sh, tools/codex_cau_hinh.py (gọi từ khoi_phuc_dang_nhap.sh); khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung) | 10/10 |
 | 33 | ĐẦU VÀO TỪ ANTIGRAVITY (Anti) – KHUÔN DỮ LIỆU VÀ LƯỢT T−20 (Nam 11/12, mọi tab, | 9f245dad81eb | 9f245dad81eb | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33; 33(g) J1: _kiem_khung_luc_luong (C33.13) + _tin_doi → checked_categories (nap.luc_luong) | 16/16 |
 | 34 | GIẢ ĐỊNH NỔ BÀN SỚM CHO KÈO CHẤP GÓC – KÈO GỠ LIVE; MỞ RỘNG 34(h) KÈO CHẾT SỚM C | d31b2c8430c3 | d31b2c8430c3 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '34' • engine.gia_dinh_no_som (trong rank, chỉ lượt chốt, dòng chấp góc; không đổi tier/Ưu tiên/TOP); trinh_bay ns34; cổng C34 noi_dung.loi_34 + chot.py; chot.py in giả định + kèo gỡ live cho tin báo; 34(h): engine.keo_chet_som (mọi kèo A/B lượt chốt, NS34H_GO kèo gỡ theo kịch bản), trinh_bay/chay ns34h, cổng C34.4–C34.6 noi_dung.loi_34h, gon.rut_gon_ay bỏ bằng chứng mẫu 34h, chot.py in KÈO CHẾT SỚM 34h | 2/2 |
@@ -61,7 +61,8 @@ Lập lúc 22/12/2026 09:55 (giờ VN) • Mã phiên bản quy chuẩn: **1e611
 | 40 | ĐIỀU CHỈNH THEO REVIEW RR 4 TUẦN 23/11–21/12 (Nam duyệt 21/12/2026 09 | 742105737ac5 | 742105737ac5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '40' • engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40 | 4/4 |
 | 41 | NÂNG CẤP KÈO MỞ RỘNG THEO BACKTEST (Nam duyệt 21/12/2026 15 | 1ed387f05788 | 1ed387f05788 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '41' • model.mo_rong_eval ban='41' (BTTS, góc đội khách 60/20/20 không co) + engine bước 41 (chấp bàn H1 EV ≥ 8% mới lên B) + nap.chi_so_them; ca kiểm 41 | 3/3 |
 | 42 | THỬ SONG SONG LA LIGA VÀ CHẤP GÓC FT (Nam duyệt 21/12/2026 15 | 7e85db501583 | 7e85db501583 | ✔ | Quy trình theo lịch • rules/thu_42.py (ĐANG THỬ 22/12–03/01: chấp góc bỏ lọc lệch, La Liga co mô hình 25/50%, chấp góc đối chiếu góc từng đội; chỉ tính từ hồ sơ, không đổi tier); ca kiểm 42 | 1/1 |
-| 43 | CẦU DAO TIER A/B LA LIGA VÀ CHẠY THỬ MÔ HÌNH MỚI (Nam duyệt 22/12/2026 09 | dbecacbfff0b | dbecacbfff0b | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '43' • rules/cau_dao.py (trang_thai, cap_nhat; sổ results/cau_dao_LL.json do khuon/ket_qua.py nối) + engine bước 43 (chỉ La Liga, trận từ 23/12: 30 kèo gần nhất máy kém giá → tối đa C+); rules/thu_43.py (ĐANG THỬ: V2, G2, Elo từ 150, chỉ tính từ hồ sơ); ca kiểm 43 | 4/4 |
+| 43 | CẦU DAO TIER A/B LA LIGA VÀ CHẠY THỬ MÔ HÌNH MỚI (Nam duyệt 22/12/2026 09 | 25ca34b629ad | 25ca34b629ad | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '43' • rules/cau_dao.py (trang_thai, cap_nhat; sổ results/cau_dao_LL.json do khuon/ket_qua.py nối) + engine bước 43 (chỉ La Liga, trận từ 23/12: 30 kèo gần nhất máy kém giá → tối đa C+); rules/thu_43.py (ĐANG THỬ: V2, G2, Elo từ 150, chỉ tính từ hồ sơ); ca kiểm 43 | 4/4 |
+| 44 | BỘ QUY CHUẨN RIÊNG LA LIGA – 6 TIÊU CHÍ CHIA ĐỀU (Nam duyệt 22/12/2026 14 | 6b5638541128 | 6b5638541128 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '44' • rules/la_liga_44.py (6 tiêu chí, tier, siết chấp bàn, nạp trận mới, cu44, chan_han, bao_cao) + khuon/chay.py (chuan_bi, tieu_chi, cham_x, ho_so_cu) + engine bước 44 + khuon/trinh_bay.py (AV/AY) + kiem_lech_tt.loi_ho_so + khuon/ket_qua.py (ghi_rr, dong_cu); chỉ La Liga, trận từ 23/12; ca kiểm 44 | 9/9 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -675,6 +676,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — C31.1: Trận cùng ngày đã kết thúc trước giờ xét được giữ, tập rỗng ghi H2H MỎNG
 - ✔ ĐẠT — 13.6 – Đọc ID nhiều kiểu URL, AET/Pen và lý do thiếu 90 phút
 - ✔ ĐẠT — Mục 31(a) – không có trận đối đầu đủ điều kiện 5 năm là đủ nguồn, không áp 0(l) (08/12)
+- ✔ ĐẠT — Mục 31 – mọi câu H2H bộ máy ghi đều được cổng nhận, kể cả thiếu tỷ số H1
 
 ### Mục 32 — ✔ khớp (mã 0f7ba6971cef)
 **A1:**
@@ -839,10 +841,10 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 42 – thử song song (ĐANG THỬ): (a) chấp góc bỏ riêng lọc lệch giữ bước hạ khác; (b) La Liga co mô hình 25/50% chỉ hc/tot/h1/chc; (c) chấp góc đối chiếu chiều với thị trường góc từng đội
 
-### Mục 43 — ✔ khớp (mã dbecacbfff0b)
+### Mục 43 — ✔ khớp (mã 25ca34b629ad)
 **A1:**
 
-43. CẦU DAO TIER A/B LA LIGA VÀ CHẠY THỬ MÔ HÌNH MỚI (Nam duyệt 22/12/2026 09:39, CHỈ La Liga, trận đá từ 23/12/2026 giờ VN; tab khác không đổi; căn cứ rà soát La Liga 22/12). Mục đích: giảm lỗ trước, không hứa tăng lãi. (a) CẦU DAO: với từng thị trường chấp bàn, Tài/Xỉu bàn, góc FT, góc H1, chấp góc FT, lấy 30 kèo La Liga gần nhất của chính thị trường đó đã chấm, đá trước ngày của trận đang chấm (mọi tier có giá, bỏ kèo hoàn), so sai số Brier của xác suất ước tính (EV + 1)/odds với sai số của giá nhà cái bỏ biên, cùng cửa đã chọn. Máy kém giá (sai số lớn hơn) hoặc chưa đủ 30 kèo → KHÓA: kèo tier A/B của thị trường đó về tối đa C+, ghi bước '43' kèm số đo; máy không kém giá → tự mở, tier giữ nguyên. Áp sau cùng, sau mục 40 và 41; không bước nào nâng lại; tier C+ và C không đổi. Áp cả phân tích trước trận và lượt chốt T−20. (b) SỔ: results/cau_dao_LL.json, lượt chấm (khuon/ket_qua.py) tự nối kèo vừa chấm; phải commit cùng hồ sơ ngày. Kèo thẻ (mục 5) và kèo mở rộng (mục 39) không thuộc cầu dao. (c) Trạng thái ngày 22/12/2026: khóa chấp bàn, góc FT, góc H1, chấp góc FT; mở Tài/Xỉu bàn. Kiểm lại cả mùa trên kèo bàn: La Liga 36 kèo A/B −10,17R còn 11 kèo −3,09R. Chưa áp giải khác vì ở Bundesliga cầu dao sẽ khóa nhầm kèo đang lãi. (d) CHẠY THỬ (ĐANG THỬ): chỉ ghi nhận, KHÔNG đổi tier, Ưu tiên, R, Sheet. V2 (bàn theo đối thủ, có sút, npxG, tự hiệu chuẩn), G2 (góc theo đối thủ, sân nhà, Elo) và đối chứng Elo từ 150; tham số khóa ngày 22/12/2026, không chỉnh trong thời gian thử. 04/01/2027 báo Nam tiến độ; chỉ kết luận khi có khoảng 125 trận La Liga mới, muốn áp phải Nam duyệt. Bộ máy: rules/cau_dao.py, rules/engine.py (bước 43), rules/thu_43.py; ca kiểm 43.
+43. CẦU DAO TIER A/B LA LIGA VÀ CHẠY THỬ MÔ HÌNH MỚI (Nam duyệt 22/12/2026 09:39, CHỈ La Liga, trận đá từ 23/12/2026 giờ VN; tab khác không đổi; căn cứ rà soát La Liga 22/12). TỪ MỤC 44 (Nam duyệt 22/12/2026 14:53): phần (a) KHÔNG còn hạ tier ở La Liga; sổ (b) và chạy thử (d) vẫn chạy bằng kết quả bộ cũ chấm song song, phần (a) chỉ có hiệu lực lại khi Nam bảo quay về bộ cũ. Mục đích: giảm lỗ trước, không hứa tăng lãi. (a) CẦU DAO: với từng thị trường chấp bàn, Tài/Xỉu bàn, góc FT, góc H1, chấp góc FT, lấy 30 kèo La Liga gần nhất của chính thị trường đó đã chấm, đá trước ngày của trận đang chấm (mọi tier có giá, bỏ kèo hoàn), so sai số Brier của xác suất ước tính (EV + 1)/odds với sai số của giá nhà cái bỏ biên, cùng cửa đã chọn. Máy kém giá (sai số lớn hơn) hoặc chưa đủ 30 kèo → KHÓA: kèo tier A/B của thị trường đó về tối đa C+, ghi bước '43' kèm số đo; máy không kém giá → tự mở, tier giữ nguyên. Áp sau cùng, sau mục 40 và 41; không bước nào nâng lại; tier C+ và C không đổi. Áp cả phân tích trước trận và lượt chốt T−20. (b) SỔ: results/cau_dao_LL.json, lượt chấm (khuon/ket_qua.py) tự nối kèo vừa chấm; phải commit cùng hồ sơ ngày. Kèo thẻ (mục 5) và kèo mở rộng (mục 39) không thuộc cầu dao. (c) Trạng thái ngày 22/12/2026: khóa chấp bàn, góc FT, góc H1, chấp góc FT; mở Tài/Xỉu bàn. Kiểm lại cả mùa trên kèo bàn: La Liga 36 kèo A/B −10,17R còn 11 kèo −3,09R. Chưa áp giải khác vì ở Bundesliga cầu dao sẽ khóa nhầm kèo đang lãi. (d) CHẠY THỬ (ĐANG THỬ): chỉ ghi nhận, KHÔNG đổi tier, Ưu tiên, R, Sheet. V2 (bàn theo đối thủ, có sút, npxG, tự hiệu chuẩn), G2 (góc theo đối thủ, sân nhà, Elo) và đối chứng Elo từ 150; tham số khóa ngày 22/12/2026, không chỉnh trong thời gian thử. 04/01/2027 báo Nam tiến độ; chỉ kết luận khi có khoảng 125 trận La Liga mới, muốn áp phải Nam duyệt. Bộ máy: rules/cau_dao.py, rules/engine.py (bước 43), rules/thu_43.py; ca kiểm 43.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '43' • rules/cau_dao.py (trang_thai, cap_nhat; sổ results/cau_dao_LL.json do khuon/ket_qua.py nối) + engine bước 43 (chỉ La Liga, trận từ 23/12: 30 kèo gần nhất máy kém giá → tối đa C+); rules/thu_43.py (ĐANG THỬ: V2, G2, Elo từ 150, chỉ tính từ hồ sơ); ca kiểm 43
 
@@ -851,3 +853,21 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 43(a) – bước 43 chỉ hạ A/B La Liga về C+ từ trận 23/12; giải khác, trận trước đó, thị trường mở giữ nguyên
 - ✔ ĐẠT — Mục 43(b) – lượt chấm nối sổ cầu dao đúng dòng, chạy lại không nhân đôi
 - ✔ ĐẠT — Mục 43(d) – chạy thử V2/G2 (ĐANG THỬ): dự báo khóa đúng bản đã backtest 22/12
+
+### Mục 44 — ✔ khớp (mã 6b5638541128)
+**A1:**
+
+44. BỘ QUY CHUẨN RIÊNG LA LIGA – 6 TIÊU CHÍ CHIA ĐỀU (Nam duyệt 22/12/2026 14:53, ÁP CHÍNH THỨC, CHỈ La Liga, trận đá từ 23/12/2026 giờ VN, trận đầu tiên 02/01/2027; các tab khác giữ nguyên cách phân tích, mục này ghi ở A1 mọi tab chỉ để quy chuẩn đồng bộ). Áp cho 5 kèo chính: chấp bàn, Tài/Xỉu bàn, góc FT, góc H1, chấp góc FT. Kèo thẻ (mục 5) và kèo mở rộng (mục 39–41) của La Liga giữ như cũ. (a) SÁU TIÊU CHÍ, mỗi tiêu chí góp đều 1/6, mỗi tiêu chí cho một xác suất của cửa. Kèo bàn: giá hai cửa bỏ biên; phong độ 15 trận (tỷ lệ mẫu ăn đúng mốc, mục 1 và 8(a), không co); xG và Elo (xác suất mô hình mục 19, 22); sức công và sức thủ của đội cập nhật sau từng trận La Liga từ mùa 2018/19; đội hình (sức 11 người đá chính, hàng công so đội hình quen, độ quen nhau, hàng thủ đối thủ); 5 trận La Liga gần nhất (mức tạo và để lọt cơ hội). Kèo góc: giá góc bỏ biên; góc 15 trận; trung bình góc (mô hình mục 19, 30); sức phạt góc của đội (góc H1 thêm góc hiệp 1); cú sút; thế trận suy từ giá chấp bàn và Tài/Xỉu bàn của chính trận. (b) Thiếu một tiêu chí → chia đều cho các tiêu chí còn lại, không tự điền số. Riêng khi sổ số liệu chưa có trận La Liga gần nhất của một trong hai đội → 'thiếu số liệu đội', kèo tối đa C. (c) TIER: xác suất gộp = trung bình các tiêu chí; EV = xác suất gộp × giá − 1 tính cho cả hai cửa, chọn cửa EV cao hơn; A khi EV ≥ 10%, B từ 5%, C+ từ 2%, còn lại C. (d) CHẤP BÀN chỉ giữ A/B khi đủ cả hai, thiếu một thì tối đa C+: (1) cả 5 tiêu chí ngoài giá cùng cho cửa đã chọn cao hơn xác suất của giá (thiếu số của một tiêu chí cũng là chưa đủ); (2) cầm đội được chấp thì mốc phải từ +1 bàn trở lên (đồng banh, +0,25, +0,5, +0,75 không đạt); cầm đội chấp không giới hạn mốc nhưng ghi riêng để theo dõi. (e) BƯỚC HẠ CÒN GIỮ: đội hình phản bác (27), giá đi ngược (14(1)), 37(a), Xỉu góc FT tối đa C (40(a)), thiếu giá thì bỏ (40(c)), bất thường (16), thiếu nguồn bắt buộc (0(l)), lực lượng (7), hết động lực (23(c)), đủ mẫu (15). KHÔNG áp cho 5 kèo này của La Liga: trọng số và điều kiện mẫu của mục 8, trần C+ khi lệch thị trường > 8 điểm, bước hạ 14(8), 14(8b), 20(d), 28, 30(c) (vẫn ghi chú để đọc), cầu dao 43(a). Ưu tiên 1/2 (mục 9), 26(e), R gợi ý (37(b)), kèo gỡ (34) như mọi tab; 26(e) không đòi riêng mẫu co và mô hình. (f) HAI MỐC: phân tích trước trận, chưa có đội hình chính thức thì tiêu chí đội hình dùng mức thường của đội; chốt T−20 dùng giá mới và đội hình chính thức, tính lại đủ 6 tiêu chí. (g) HẠN 2 TUẦN CÓ GIẢI: chỉ đếm tuần có vòng La Liga, tuần nghỉ không tính: vòng 02–05/01 và vòng 09–12/01/2027. Chấm xong trận 03:00 ngày 12/01/2027 thì báo Nam ngay. ỔN = tổng RR các kèo B trở lên (vốn như báo cáo RR) dương. Chưa ổn hoặc chưa có kèo nào được chấm mà Nam chưa quyết → cổng chặn mọi lượt phân tích và chốt La Liga; KHÔNG tự chạy tiếp, KHÔNG tự đổi quy tắc, không tự quay lại bộ cũ. (h) ĐƯỜNG LUI: mỗi kèo vẫn chấm song song bằng bộ cũ (mục 8, các bước hạ, 43(a)), lưu 'cu44' trong hồ sơ để so sánh và nuôi sổ cầu dao; Nam bảo quay lại thì chỉ đổi một công tắc qua PR. (i) SỐ ĐÃ THỬ trên 35 trận 23/11–22/12 (kèo B trở lên, 1R/kèo): T−20 17 kèo 9–8 +0,6R so bộ cũ 9 kèo 2–7 −5,1R; bản cuối 35 trận 31 kèo −2,6R so bộ cũ 20 kèo −9,1R; bộ này được chỉnh sau khi biết kết quả nên thực tế có thể kém hơn. (k) BỘ MÁY: rules/la_liga_44.py, sổ results/la_liga_44_nen.json (nền, không sửa tay), la_liga_44_tran.json (trận mới, tự nối trước mỗi lượt), la_liga_44_rr.json (RR, lượt chấm tự nối, PHẢI commit cùng hồ sơ ngày); rules/engine.py bước '44'; cổng kiểm lại từng kèo ở rules/kiem_lech_tt.py; báo cáo: python3 -B rules/la_liga_44.py bao_cao; ca kiểm 44.
+
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '44' • rules/la_liga_44.py (6 tiêu chí, tier, siết chấp bàn, nạp trận mới, cu44, chan_han, bao_cao) + khuon/chay.py (chuan_bi, tieu_chi, cham_x, ho_so_cu) + engine bước 44 + khuon/trinh_bay.py (AV/AY) + kiem_lech_tt.loi_ho_so + khuon/ket_qua.py (ghi_rr, dong_cu); chỉ La Liga, trận từ 23/12; ca kiểm 44
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 44(a)(b)(c) – La Liga: 6 tiêu chí chia đều, thiếu thì chia đều phần còn lại, ngưỡng A 10% / B 5% / C+ 2%
+- ✔ ĐẠT — Mục 44 – phạm vi: chỉ La Liga, 5 kèo chính, trận từ 23/12; một công tắc đưa về bộ cũ
+- ✔ ĐẠT — Mục 44(d) – chấp bàn: đủ 5 tiêu chí cao hơn giá; cầm đội được chấp phải từ +1; đội chấp không giới hạn mốc
+- ✔ ĐẠT — Mục 44(e) – bước cũ 8, 14(8), 14(8b), 20(d), 28, 30(c), 43 không hạ; 27, 14(1), 40(a), thiếu số liệu đội vẫn hạ
+- ✔ ĐẠT — Mục 44 – cổng tính lại tier, EV, cửa, giá từ hồ sơ; hồ sơ sửa tay bị chặn
+- ✔ ĐẠT — Mục 44(h) – bộ cũ chấm song song nuôi sổ cầu dao; sổ RR nối đúng, không nhân đôi
+- ✔ ĐẠT — Mục 44(g) – hết 2 tuần có giải mà chưa ổn thì chặn lượt La Liga chờ Nam
+- ✔ ĐẠT — Mục 44 – lý do ở ô kết luận khớp EV và bước hạ, bản nhận định ngắn đủ số, cổng bắt câu sai
+- ✔ ĐẠT — Mục 44(a)(b) – sổ số liệu nền, thiếu trận mới nhất thì báo thiếu, ghép tên đội hình
