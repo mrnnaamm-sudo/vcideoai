@@ -54,3 +54,8 @@ Mục thẻ (thẻ toàn bộ, thẻ vào T1): CHƯA duyệt, giữ chờ.
 | V2/G2 (mục 43(d)) cho PL, BL, J1 | PL kèo bàn hơn giá, chưa chứng minh hơn máy hiện tại | Đo lại khi có thêm trận |
 
 Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội lệch trên 150 Elo (góc 1,2 trước 23/11, 2,2 sau 23/11); K7 chữa được một phần nhưng chưa thành lời khi tính theo giá. Mã đo lại: B_mo_hinh/ma/.
+
+## 11. Xỉu góc FT (A1 mục 40(a), tối đa C) – khi nào mở khóa (Nam hỏi 22/12/2026)
+- Nguyên nhân thua: máy gần như chưa đoán được tổng góc. Trên 615 trận 5 giải ngoài La Liga, tương quan dự báo và thực tế 0,09; máy báo dưới 8,5 góc (trung bình 8,1) thì thực tế 9,4. Cả 9 kèo Xỉu góc A/B (2 thắng, 7 thua) đều trước 12/12, khi công thức chưa co dự báo về mốc nhà cái.
+- Từ 12/12 (đã co về mốc): Xỉu góc 43 kèo, 22 thắng, 19 thua, +0,93R, không kèo nào lên A/B. Khóa C hiện gần như không cắt mất kèo A/B nào.
+- Đo lại 01/02/2027 trên trận từ 22/12, gồm bản góc G2 (mã: /mnt/project-files/nang_cap_6_giai_22-12/B_mo_hinh/ma/). Chỉ trình Nam mở khóa khi đủ cả hai: (1) dự báo góc của máy hoặc G2 sai ít hơn giá trên trận mới, khoảng 95% không qua 0; (2) ít nhất 50 kèo Xỉu góc có giá, RR 1R dương. Thiếu một điều kiện thì giữ khóa. Không tự mở.
