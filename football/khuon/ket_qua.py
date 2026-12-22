@@ -1,6 +1,7 @@
 """Chấm kết quả bằng hồ sơ giá chốt, xuất các ô kết quả theo cấu hình tab và rà RR mục 26."""
 import argparse
 import datetime as dt
+import json
 import math
 import os
 import sys
@@ -13,7 +14,7 @@ from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
 from rules import keo_mo_rong as MR
 from model import settle as asian_settle
-from rules import a1_sync, cau_dao as CD, la_liga_44 as L44, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
+from rules import a1_sync, cau_dao as CD, la_liga_44 as L44, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC, khung_rung as KG
 
 RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
 
@@ -131,6 +132,17 @@ def so_do(mk,r,side):
     return None
 
 
+def chu_thuc_te(r):
+    """Ô 'Thực tế' của một trận đã đá, dùng chung cho kèo trước trận và kèo rung (khung A5 đọc đúng mẫu chữ này)."""
+    def pair(p):
+        return '–'.join(str(int(n)) for n in p) if p is not None else 'chờ số liệu'
+    s=r['stats']; cor=s.get('cf_ca')
+    cor_text=f'{pair(cor)} = {int(sum(cor))}' if cor is not None else 'chờ số liệu'
+    y,red=s.get('yellow_cards'),s.get('red_cards')
+    quy_doi=tuple(a+2*c for a,c in zip(y,red)) if y is not None and red is not None else None
+    return f"H1 {pair(r['ht'])} | FT {pair(r['ft'])} | Góc H1 {s['h1'] if s.get('h1') is not None else 'chờ số liệu'} | Góc FT {cor_text} | Vàng {pair(y)} | Đỏ {pair(red)} | Quy đổi {pair(quy_doi)}"
+
+
 def ket_qua_keo(b,r,ngay=None):
     """Một giá chốt; thiếu chỉ tiêu của chính kèo được ghi rõ ở BA. RR theo tier (mục 17, từ 18/12: A 1,5R • B 1R • C+ 0,5R • C 0,25R)."""
     o=dict(b,b=b,res='Chờ số liệu',rr=None,rr_1r=None,von=None,az='',pe=None)
@@ -148,13 +160,7 @@ def ket_qua_keo(b,r,ngay=None):
     if not r:
         o['az']='Chờ số liệu – nguồn chưa xác nhận kết quả'
         return o
-    def pair(p):
-        return '–'.join(str(int(n)) for n in p) if p is not None else 'chờ số liệu'
-    s=r['stats']; cor=s.get('cf_ca')
-    cor_text=f'{pair(cor)} = {int(sum(cor))}' if cor is not None else 'chờ số liệu'
-    y,red=s.get('yellow_cards'),s.get('red_cards')
-    quy_doi=tuple(a+2*c for a,c in zip(y,red)) if y is not None and red is not None else None
-    o['az']=f"H1 {pair(r['ht'])} | FT {pair(r['ft'])} | Góc H1 {s['h1'] if s.get('h1') is not None else 'chờ số liệu'} | Góc FT {cor_text} | Vàng {pair(y)} | Đỏ {pair(red)} | Quy đổi {pair(quy_doi)}"
+    o['az']=chu_thuc_te(r)
     if not b.get('odds'):
         o['res']='Không có giá'
         return o
@@ -193,6 +199,13 @@ def grp(rows):
     sd=math.sqrt(max(0,variance)); z=(rr-ev)/sd if sd else None
     review=('Chưa xác định z (sd=0)' if z is None else 'Phải truy nguyên (|z| ≥ 1,5)' if abs(z)>=1.5 else 'Dao động bình thường')
     return dict(out,ky_vong=ev,chenh=rr-ev,sd=sd,z=z,danh_gia=review)
+
+
+def dong_rr(g):
+    """Một dòng RR gọn của nhóm."""
+    if not g:
+        return 'chờ số liệu'
+    return f"{g['n']} kèo, thắng {g['thang']} – thua {g['thua']}, {g['rr']:+.2f}R trên vốn {g['von']:g}R (ROI {g['roi']:+.1f}%)"
 
 
 def nhom_rr(out):
@@ -275,6 +288,13 @@ def main():
                for b,o in zip(rows,out)]
     groups=nhom_rr(out)
     groups_hien=DC.ghep_nhom(nhom_rr(out_truoc),groups)
+    # mục 45(j) (Nam 22/12): kèo rung vào RR ngày – dòng riêng và hai dòng cộng, các nhóm trước trận giữ nguyên
+    so_rung=folder/'rung'/f'{a.ngay}.json'
+    rung=KG.keo_vao(json.loads(so_rung.read_text(encoding='utf-8')),leagues) if so_rung.exists() else []
+    if any(o['rr'] is None for o in rung):
+        print('Mục 45: còn kèo rung chưa chấm – chạy khuon/rung.py cham --ngay trước rồi chạy lại lượt chấm',file=sys.stderr)
+    groups_rung={k:grp(v) for k,v in KG.nhom_rung(rung,out).items()}
+    groups_hien.update(groups_rung)
     issues=[f'{label}: {g["danh_gia"]}, z {g["z"]:+.2f}' for label,g in groups.items()
             if g and g['z'] is not None and abs(g['z'])>=1.5]
     advice=groups.get('Ưu tiên') or {}
@@ -306,12 +326,14 @@ def main():
         plans.append(dict(range=f"'Tổng kết RR tuần'!N{a.rr_row}:V{a.rr_row+len(out_rr)-1}",values=out_rr))
     rr=(a.rr_row,out_rr) if a.rr_row is not None else None
     path=folder/f'ke_hoach_ghi_ket_qua_{d}.json'
-    report=dict(ngay=a.ngay,keo=out,nhom=groups,keo_truoc_chot=out_truoc,nhom_hien=groups_hien,ung_vien_bai_hoc=issues,
+    report=dict(ngay=a.ngay,keo=out,nhom=groups,keo_truoc_chot=out_truoc,nhom_hien=groups_hien,keo_rung=rung,ung_vien_bai_hoc=issues,
                 hieu_chuan=calibration,rr_sheet=out_rr,
                 doi_tier_ab=dict(keo=doi_ab,tong=DT.tong(doi_ab),bang=md_ab,thieu=thieu_ab))
     count=cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
                    giai=leagues,ket_qua=out,rr=rr,bien_ban=a.bien_ban,ho_so=[(folder/f'ket_qua_{d}.json',report)])
     print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {count} ô')
+    for label,g in groups_rung.items():
+        print(f"RR {label}: {dong_rr(g)}")
     if (n:=L44.ghi_rr(out,folder)):   # mục 44: sổ RR bộ La Liga mới (commit cùng hồ sơ ngày)
         print(f'Mục 44: sổ RR La Liga thêm/đổi {n} kèo')
     if (n:=CD.cap_nhat(L44.dong_cu(out),folder)):   # mục 43: sổ cầu dao La Liga, nuôi bằng bản bộ cũ (commit cùng hồ sơ ngày)
