@@ -30,6 +30,7 @@ from rules.cong_chan import ghi                                        # noqa: E
 
 VN = dt.timezone(dt.timedelta(hours=7))
 CHO_GIA = 9 * 60        # giây chờ giá mới kể từ lúc thấy hết hiệp 1; quá thì báo mức giá phải đạt
+CHO_GOC = 6 * 60        # đã có giá bàn mới mà bảng góc live còn giá cũ: chờ thêm tới mốc này rồi mới chốt
 NHIP = 30               # giây giữa hai lần hỏi
 XONG = ('ĐỦ GIÁ', 'CHỜ GIÁ', 'QUÁ GIỜ', 'THIẾU SỐ LIỆU')
 
@@ -226,6 +227,8 @@ def tin(t):
         if not any(x['vao'] for x in t['keo']):
             x = t['keo'][0] if t['keo'] else None
             ra.append('BỎ, không kèo nào đủ lời' + (f": tốt nhất {x['cua']} @{_gia(x['odds'])}, EV {KR.so(round(100 * x['ev'], 1), True)}% ({x['ly_do']})" if x else ''))
+    if t.get('thieu_goc') and t['gia']:
+        ra.append('Chưa có giá góc live mới nên chưa xét kèo góc')
     for g in t['goc']:
         ra.append(f"Kèo trước trận {g['cua']} ({g['t']}): {g['tt']}" + (f", còn khoảng {KR.phan_tram(g['p'])}" if g['p'] is not None else ''))
     return ra
@@ -262,7 +265,9 @@ def canh(ngay, chon, phut, engine=None, slug=None, lid=None):
                     t['pin']['bang'] = bang_live(_arcadia(f"matchups/{t['pin']['cha']}/related")[0] or ())
                 gia, luc = gia_live(t['pin'], nghi) if t['pin'] else ({}, None)
                 r = dict(tinh(t, h1, gia), nghi=nghi, luc_gia=luc, luc_tinh=time.time())
-                if not gia and r['trang_thai'] == 'CHỜ GIÁ' and time.time() < nghi + CHO_GIA:
+                r['thieu_goc'] = bool(t['pin'] and 'Corners' in t['pin']['bang']['live'].values() and not {'cor', 'chc'} & gia.keys())
+                cho = CHO_GIA if not gia else CHO_GOC if r['thieu_goc'] else 0
+                if r['trang_thai'] != 'THIẾU SỐ LIỆU' and time.time() < nghi + cho:
                     luu(ngay, i, dict(r, trang_thai='ĐANG CHỜ GIÁ'))   # nhớ giờ nghỉ khi lệnh được gọi lại
                     continue
             luu(ngay, i, r)
