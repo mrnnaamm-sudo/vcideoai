@@ -1,18 +1,18 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 22/12/2026 06:12 (giờ VN) • Mã phiên bản quy chuẩn: **3f9de9220806** • Bộ máy ghim: **3f9de9220806**
+Lập lúc 22/12/2026 09:55 (giờ VN) • Mã phiên bản quy chuẩn: **1e61137f9c58** • Bộ máy ghim: **1e61137f9c58**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 3f9de9220806 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 3f9de9220806 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 3f9de9220806 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 3f9de9220806 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 3f9de9220806 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 3f9de9220806 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | 1e61137f9c58 | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
-## 2. Ca kiểm ý nghĩa: 303/303 ĐẠT
+## 2. Ca kiểm ý nghĩa: 308/308 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -30,7 +30,7 @@ Lập lúc 22/12/2026 06:12 (giờ VN) • Mã phiên bản quy chuẩn: **3f9de
 | 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | d16aee37363f | d16aee37363f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 15/15 |
 | 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 1/1 |
 | 11 | Tái sử dụng dữ liệu đã có trong file trước, chỉ tra web phần mới/thiếu. | 1ce05d97aac1 | 1ce05d97aac1 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • tái dùng tệp đã tải (g/, d28/fm, j1/fm) | 1/1 |
-| 12 | Cách đếm thẻ | 7b35a9ea7714 | 7b35a9ea7714 | ✔ | Mô hình xác suất (model.py) • model / recs: thẻ = vàng + 2×đỏ | 5/5 |
+| 12 | Cách đếm thẻ – THEO LUẬT PINNACLE (Nam 22/12/2026, mọi tab kèo, thay bản 11/12) | 75efdfd4c60d | 75efdfd4c60d | ✔ | Mô hình xác suất (model.py) • khuon/nap.the_su_kien, diem_the (luật Pinnacle: vàng + 2×đỏ theo sự kiện, bỏ HLV/dự bị/hiệp phụ; mẫu phong độ, đối đầu, anti_may, ket_qua dùng chung); cổng C33.8 | 5/5 |
 | 13 | Sau trận | 805ae2ed46cc | 805ae2ed46cc | ✔ | Quy trình theo lịch • lịch chấm kết quả sau trận (chỉ 06:07, cách gọn mục 6) | 3/3 |
 | 14 | Bài học đã rút (C1 25–26/11) | 3e48f530da2a | 3e48f530da2a | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '14(8), 14(8b), 14(2), 14(1)' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 15/15 |
 | 15 | TRẬN KHÔNG ĐỦ SỐ LIỆU | f1764f438a5d | f1764f438a5d | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '15' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 5/5 |
@@ -43,7 +43,7 @@ Lập lúc 22/12/2026 06:12 (giờ VN) • Mã phiên bản quy chuẩn: **3f9de
 | 22 | xG (khi tra được) | e7a687db3807 | e7a687db3807 | ✔ | Mô hình xác suất (model.py) • model.evaluate tham số xg | 2/2 |
 | 23 | ĐỘNG LỰC & LỊCH THI ĐẤU (ghi ở AV dòng chấp bàn của mọi trận, kể cả khi không gắn cờ) | d85f36f1aafc | d85f36f1aafc | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '23' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc • nap.lich / nguon_web.sports_table; AV đủ nghỉ, trận kế, BXH và cờ (a)(b)(c) | 7/7 |
 | 24 | TÍNH CHẤT TRẬN CHO KÈO THẺ (nhân vào kỳ vọng thẻ) | 0a40c7974de7 | 0a40c7974de7 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '24' • áp cho: Thẻ | 4/4 |
-| 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 1/1 |
+| 25 | RANKING SỨC MẠNH & ĐỊNH NGHĨA ĐỘI LỚN | 06f00223529f | 06f00223529f | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • ClubElo / Elo ước tính; dùng ở 14(2), 16, 23, 29 | 2/2 |
 | 26 | RÀ SOÁT RR SAU MỖI TRẬN/MỖI LƯỢT CHẤM (bắt buộc) | 96d2f1448608 | 96d2f1448608 | ✔ | Quy trình theo lịch • review/ sau mỗi lượt chấm; khuon/ket_qua.grp: kỳ vọng/độ lệch chuẩn theo vốn tier mục 17 (rules/rr_tier.py) | 5/5 |
 | 27 | ĐỘI HÌNH GIẢ ĐỊNH MẠNH NHẤT (tiêu chí phụ, áp dụng từ 28/11). (a) Vài giờ trước | 6fd52a95bdce | 6fd52a95bdce | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.doi_hinh / nguon_web.py (J.League, Sports Mole) / nguon_web.py (J.League, Sports Mole); BK và bằng chứng XI | 22/22 |
 | 28 | LỐI ĐÁ & TỶ LỆ CHUYỂN ĐỔI RA GÓC (tiêu chí bắt buộc cho kèo góc FT và góc H1, áp | 7d5ed5190a55 | 7d5ed5190a55 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '28' • áp cho: Góc FT, Góc H1 | 3/3 |
@@ -61,6 +61,7 @@ Lập lúc 22/12/2026 06:12 (giờ VN) • Mã phiên bản quy chuẩn: **3f9de
 | 40 | ĐIỀU CHỈNH THEO REVIEW RR 4 TUẦN 23/11–21/12 (Nam duyệt 21/12/2026 09 | 742105737ac5 | 742105737ac5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '40' • engine.ap40 + grade bước 40 (Xỉu góc FT, Xỉu thẻ tối đa C; thiếu giá → BỎ) + rank không gán TOP từ 22/12; ca kiểm 40 | 4/4 |
 | 41 | NÂNG CẤP KÈO MỞ RỘNG THEO BACKTEST (Nam duyệt 21/12/2026 15 | 1ed387f05788 | 1ed387f05788 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '41' • model.mo_rong_eval ban='41' (BTTS, góc đội khách 60/20/20 không co) + engine bước 41 (chấp bàn H1 EV ≥ 8% mới lên B) + nap.chi_so_them; ca kiểm 41 | 3/3 |
 | 42 | THỬ SONG SONG LA LIGA VÀ CHẤP GÓC FT (Nam duyệt 21/12/2026 15 | 7e85db501583 | 7e85db501583 | ✔ | Quy trình theo lịch • rules/thu_42.py (ĐANG THỬ 22/12–03/01: chấp góc bỏ lọc lệch, La Liga co mô hình 25/50%, chấp góc đối chiếu góc từng đội; chỉ tính từ hồ sơ, không đổi tier); ca kiểm 42 | 1/1 |
+| 43 | CẦU DAO TIER A/B LA LIGA VÀ CHẠY THỬ MÔ HÌNH MỚI (Nam duyệt 22/12/2026 09 | dbecacbfff0b | dbecacbfff0b | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '43' • rules/cau_dao.py (trang_thai, cap_nhat; sổ results/cau_dao_LL.json do khuon/ket_qua.py nối) + engine bước 43 (chỉ La Liga, trận từ 23/12: 30 kèo gần nhất máy kém giá → tối đa C+); rules/thu_43.py (ĐANG THỬ: V2, G2, Elo từ 150, chỉ tính từ hồ sơ); ca kiểm 43 | 4/4 |
 
 ## 4. Chi tiết từng mục (văn bản A1 nguyên văn + bộ máy)
 
@@ -332,19 +333,19 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 11 – tệp FotMob còn hạn được dùng lại, không tra web lại
 
-### Mục 12 — ✔ khớp (mã 7b35a9ea7714)
+### Mục 12 — ✔ khớp (mã 75efdfd4c60d)
 **A1:**
 
-12. Cách đếm thẻ: vàng = 1; đỏ trực tiếp = 2; 1 vàng rồi đỏ trực tiếp = 3; 2 vàng → đỏ = 2. Thẻ cho HLV/ban huấn luyện (FotMob ghi 'Coach') và cho cầu thủ không có mặt trên sân ('Not on pitch') VẪN TÍNH cho đội đó như thẻ cầu thủ (Nam 11/12: thẻ của đội nào, bất kỳ ai nhận – cầu thủ, dự bị, HLV, ban huấn luyện – đều tính cho đội đó; thẻ vàng HLV = 1 thẻ vàng), ở cả mẫu phong độ lẫn chấm kết quả. Quy tắc nhà cái khác (vd Pinnacle tính 2 vàng → đỏ = 3) chỉ ghi lưu ý, bộ máy vẫn đếm theo mục này.
+12. Cách đếm thẻ – THEO LUẬT PINNACLE (Nam 22/12/2026, mọi tab kèo, thay bản 11/12): vàng = 1; đỏ trực tiếp = 2; 1 vàng rồi đỏ trực tiếp = 3; 2 vàng → đỏ = 3 (vàng đầu 1 + đỏ 2, thẻ vàng thứ hai không cộng riêng); mỗi cầu thủ tối đa 3. CHỈ tính thẻ của cầu thủ đang thi đấu trên sân, trong 90 phút và bù giờ; KHÔNG tính thẻ của HLV, ban huấn luyện (FotMob ghi 'Coach'), cầu thủ dự bị trên ghế và cầu thủ đã được thay ra ('Not on pitch'), KHÔNG tính thẻ ở hiệp phụ. Áp như nhau cho mẫu phong độ, đối đầu, gói Anti và chấm kết quả. Đếm theo danh sách sự kiện thẻ FotMob, có sự kiện thì không bù theo thống kê tổng (thống kê tổng gồm cả thẻ HLV, dự bị); trận không có sự kiện mới dùng vàng + 2 × đỏ của thống kê tổng. Áp cho mọi trận chấm từ 22/12/2026; kết quả thẻ đã chấm trước đó giữ nguyên, chỉ chấm lại khi sổ ghi sai số thẻ. Giới hạn: thẻ rút sau tiếng còi hết giờ Pinnacle không tính nhưng nguồn không tách được. Nguồn luật: Pinnacle, Betting Rules, Soccer Market Rules, Bookings.
 
-**Bộ máy:** Mô hình xác suất (model.py) • model / recs: thẻ = vàng + 2×đỏ
+**Bộ máy:** Mô hình xác suất (model.py) • khuon/nap.the_su_kien, diem_the (luật Pinnacle: vàng + 2×đỏ theo sự kiện, bỏ HLV/dự bị/hiệp phụ; mẫu phong độ, đối đầu, anti_may, ket_qua dùng chung); cổng C33.8
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 12 – chấm kết quả quy đổi thẻ vàng thứ hai như mẫu, bù đỏ thống kê tổng có mà sự kiện thiếu (09/12)
-- ✔ ĐẠT — Mục 12 – đếm thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2 (theo sự kiện)
+- ✔ ĐẠT — Mục 12 – đếm thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 3, không tính hiệp phụ (theo sự kiện, luật Pinnacle)
 - ✔ ĐẠT — Mục 12 – lượt chấm đếm thẻ theo sự kiện: vàng thứ hai không vào cột đỏ (11/12)
-- ✔ ĐẠT — Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, không trên sân) tính cho đội đó (Nam 11/12)
-- ✔ ĐẠT — Mục 12 – lượt chấm: thẻ HLV / không trên sân tính cho đội đó (Nam 11/12)
+- ✔ ĐẠT — Mục 12 – thẻ HLV, dự bị, cầu thủ đã thay ra không tính cho đội (luật Pinnacle, Nam 22/12)
+- ✔ ĐẠT — Mục 12 – lượt chấm: thẻ HLV / không trên sân không tính (luật Pinnacle, Nam 22/12)
 
 ### Mục 13 — ✔ khớp (mã 805ae2ed46cc)
 **A1:**
@@ -560,6 +561,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 25 – Elo ước tính = 1500 + 110 × hiệu số/trận khi không có ClubElo
+- ✔ ĐẠT — Mục 25 – Málaga/Mallorca và Paris Saint-Germain/Paris FC lấy đúng Elo của từng đội
 
 ### Mục 26 — ✔ khớp (mã 96d2f1448608)
 **A1:**
@@ -715,7 +717,7 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — C33.11 – Pinnacle mở kèo mà gói ghi thiếu giá → chặn; phần máy bù → đạt (HSV–S04 11/12)
 - ✔ ĐẠT — C33.12 – tổng hợp phong độ/đối đầu do máy tính, sửa tay → chặn
 - ✔ ĐẠT — Mục 33 – tom-tat ưu tiên mốc chính Pinnacle hơn nguồn dự phòng
-- ✔ ĐẠT — C33.8 – gói Anti phải cộng thẻ HLV/không trên sân vào vang/do của đội (mục 12)
+- ✔ ĐẠT — C33.8 – gói Anti phải bỏ thẻ HLV/không trên sân khỏi vang/do (mục 12)
 - ✔ ĐẠT — Mục 33(g) – J1 bắt buộc khung lực lượng đủ 3 nhóm (C33.13); nhóm đã rà không có ai = xác nhận không có (Nam 12/12)
 
 ### Mục 34 — ✔ khớp (mã d31b2c8430c3)
@@ -836,3 +838,16 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — Mục 42 – thử song song (ĐANG THỬ): (a) chấp góc bỏ riêng lọc lệch giữ bước hạ khác; (b) La Liga co mô hình 25/50% chỉ hc/tot/h1/chc; (c) chấp góc đối chiếu chiều với thị trường góc từng đội
+
+### Mục 43 — ✔ khớp (mã dbecacbfff0b)
+**A1:**
+
+43. CẦU DAO TIER A/B LA LIGA VÀ CHẠY THỬ MÔ HÌNH MỚI (Nam duyệt 22/12/2026 09:39, CHỈ La Liga, trận đá từ 23/12/2026 giờ VN; tab khác không đổi; căn cứ rà soát La Liga 22/12). Mục đích: giảm lỗ trước, không hứa tăng lãi. (a) CẦU DAO: với từng thị trường chấp bàn, Tài/Xỉu bàn, góc FT, góc H1, chấp góc FT, lấy 30 kèo La Liga gần nhất của chính thị trường đó đã chấm, đá trước ngày của trận đang chấm (mọi tier có giá, bỏ kèo hoàn), so sai số Brier của xác suất ước tính (EV + 1)/odds với sai số của giá nhà cái bỏ biên, cùng cửa đã chọn. Máy kém giá (sai số lớn hơn) hoặc chưa đủ 30 kèo → KHÓA: kèo tier A/B của thị trường đó về tối đa C+, ghi bước '43' kèm số đo; máy không kém giá → tự mở, tier giữ nguyên. Áp sau cùng, sau mục 40 và 41; không bước nào nâng lại; tier C+ và C không đổi. Áp cả phân tích trước trận và lượt chốt T−20. (b) SỔ: results/cau_dao_LL.json, lượt chấm (khuon/ket_qua.py) tự nối kèo vừa chấm; phải commit cùng hồ sơ ngày. Kèo thẻ (mục 5) và kèo mở rộng (mục 39) không thuộc cầu dao. (c) Trạng thái ngày 22/12/2026: khóa chấp bàn, góc FT, góc H1, chấp góc FT; mở Tài/Xỉu bàn. Kiểm lại cả mùa trên kèo bàn: La Liga 36 kèo A/B −10,17R còn 11 kèo −3,09R. Chưa áp giải khác vì ở Bundesliga cầu dao sẽ khóa nhầm kèo đang lãi. (d) CHẠY THỬ (ĐANG THỬ): chỉ ghi nhận, KHÔNG đổi tier, Ưu tiên, R, Sheet. V2 (bàn theo đối thủ, có sút, npxG, tự hiệu chuẩn), G2 (góc theo đối thủ, sân nhà, Elo) và đối chứng Elo từ 150; tham số khóa ngày 22/12/2026, không chỉnh trong thời gian thử. 04/01/2027 báo Nam tiến độ; chỉ kết luận khi có khoảng 125 trận La Liga mới, muốn áp phải Nam duyệt. Bộ máy: rules/cau_dao.py, rules/engine.py (bước 43), rules/thu_43.py; ca kiểm 43.
+
+**Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '43' • rules/cau_dao.py (trang_thai, cap_nhat; sổ results/cau_dao_LL.json do khuon/ket_qua.py nối) + engine bước 43 (chỉ La Liga, trận từ 23/12: 30 kèo gần nhất máy kém giá → tối đa C+); rules/thu_43.py (ĐANG THỬ: V2, G2, Elo từ 150, chỉ tính từ hồ sơ); ca kiểm 43
+
+**Ca kiểm ý nghĩa (theo A1 thì phải ra):**
+- ✔ ĐẠT — Mục 43(a) – cầu dao: 30 kèo gần nhất đá trước ngày xét, máy kém giá hoặc chưa đủ thì khóa, không kém thì tự mở
+- ✔ ĐẠT — Mục 43(a) – bước 43 chỉ hạ A/B La Liga về C+ từ trận 23/12; giải khác, trận trước đó, thị trường mở giữ nguyên
+- ✔ ĐẠT — Mục 43(b) – lượt chấm nối sổ cầu dao đúng dòng, chạy lại không nhân đôi
+- ✔ ĐẠT — Mục 43(d) – chạy thử V2/G2 (ĐANG THỬ): dự báo khóa đúng bản đã backtest 22/12
