@@ -6,6 +6,7 @@ python3 khuon/pinnacle_web.py <mã giải> <tệp ra> [<tệp Odds API tham chi�
 mã giải: J1=2157, PL=1980, LL=2196, BL=1842 (tra thêm: /0.1/sports/29/leagues)."""
 import json
 import sys
+import time
 import datetime as dt
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -19,7 +20,7 @@ LID={'J1':2157,'PL':1980,'LL':2196,'BL':1842,'CL':2627,'EL':2630}
 B='https://guest.api.arcadia.pinnacle.com/0.1'
 
 
-def get(url):
+def _mot_lan(url):
     try:
         req=Request(url,headers={'User-Agent':'Mozilla/5.0'})
         with urlopen(req,timeout=15) as response:
@@ -29,6 +30,16 @@ def get(url):
     except (OSError,URLError) as exc:
         error=str(exc)
         return 403 if 'Tunnel connection failed: 403' in error else error,None
+
+
+def get(url):
+    """Arcadia thỉnh thoảng trả 401/429/5xx hoặc rớt mạng một lần (22/12: một lần 401 làm mất giá kèo mở rộng cả giải) → thử tối đa 3 lần."""
+    for cho in (1,3,None):
+        code,body=_mot_lan(url)
+        thu_lai=isinstance(code,str) or code in (401,429) or code>=500
+        if cho is None or not url.startswith(B) or not thu_lai:
+            return code,body
+        time.sleep(cho)
 
 
 def dec(a):

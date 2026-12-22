@@ -3229,5 +3229,22 @@ def _ca_anh_gia():
             and DL.clv_sat_gio(o,dict(side=1,line=-1.0,odds=2.3),anh) is None)
 CASES+=[('6','Ảnh giá sát giờ: bỏ trận đang đá và ngày khác, đo đúng ảnh cuối trước giờ đá, đúng mốc kể cả mốc phụ',_ca_anh_gia)]
 
+def _ca_arcadia_thu_lai():
+    """Một lần 401 của Pinnacle không được làm mất giá cả giải; lỗi kéo dài và nguồn khác thì không thử vô ích."""
+    from khuon import pinnacle_web as P
+    cu=P._mot_lan,P.time.sleep
+    def goi(url,tra):
+        L=iter(tra); dem=[0]
+        def gia(u): dem[0]+=1; return next(L)
+        P._mot_lan=gia; return P.get(url),dem[0]
+    try:
+        P.time.sleep=lambda s:None
+        ok,loi=(200,b'[]'),(401,None)
+        return (goi(P.B+'/x',[loi,ok])==(ok,2) and goi(P.B+'/x',[('timeout',None),(503,None),ok])==(ok,3)
+                and goi(P.B+'/x',[loi]*3)==(loi,3) and goi(P.B+'/x',[(403,None)])==((403,None),1)
+                and goi('https://api.the-odds-api.com/v4/sports/',[loi])==(loi,1))
+    finally: P._mot_lan,P.time.sleep=cu
+CASES+=[('6','Giá Pinnacle: lỗi 401/5xx/mạng nhất thời thì thử lại tối đa 3 lần, không mất giá cả giải',_ca_arcadia_thu_lai)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
