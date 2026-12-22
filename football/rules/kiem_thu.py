@@ -3208,5 +3208,26 @@ CASES+=[('44','Mục 44(a)(b)(c) – La Liga: 6 tiêu chí chia đều, thiếu 
         ('31','Mục 31 – mọi câu H2H bộ máy ghi đều được cổng nhận, kể cả thiếu tỷ số H1',_ca31_cau),
         ('44','Mục 44(a)(b) – sổ số liệu nền, thiếu trận mới nhất thì báo thiếu, ghép tên đội hình',_ca44_so)]
 
+# ---- Ảnh giá sát giờ đá (Nam 22/12): chỉ để đo, không đè ảnh cũ, không lấy giá đang đá ----
+def _ca_anh_gia():
+    import datetime as dt
+    from khuon import chup_gia
+    from rules import do_luong as DL
+    g=lambda tt,moc,g1,g2,loai: dict(tt=tt,moc=moc,gia1=g1,gia2=g2,loai_moc=loai)
+    t=lambda nha,khach,start: dict(nha=nha,khach=khach,start=start,gia=[g('hc',-0.5,1.9,2.0,'chinh'),g('hc',-0.25,1.7,2.2,'phu')],
+                                   keo_them=[g('tt_goc_khach',4.5,2.0,1.8,'chinh')])
+    luc=dt.datetime(2026,12,26,14,50,tzinfo=dt.timezone.utc)
+    tran=chup_gia.anh('PL','2026-12-26',luc,{1:t('Fulham','Brighton','2026-12-26T15:00:00Z'),
+                                            2:t('Aston Villa','Leeds United','2026-12-26T12:30:00Z'),    # đang đá → bỏ
+                                            3:t('Arsenal','Everton','2026-12-27T15:00:00Z')})            # ngày khác → bỏ
+    A=lambda gio,ds: dict(giai='PL',luc_utc=f'2026-12-26T{gio}:00Z',tran=ds)
+    cu=[dict(tran[0],gia={'hc':[[-0.5,1.5,2.6,True]]})]
+    o=dict(tab='PL',mk='hc',kick='2026-12-26T15:00:00Z',lab='Fulham (Nhà) – Brighton & Hove Albion (Khách)')
+    anh=[A('15:20',cu),A('14:50',tran),A('10:00',cu)]                  # ảnh sau giờ đá và ảnh cũ hơn không được dùng
+    x=DL.clv_sat_gio(o,dict(side=1,line=-0.25,odds=2.3),anh)
+    return (len(tran)==1 and tran[0]['gia']['tgk']==[[4.5,2.0,1.8,True]] and abs(x-(2.3*(1/2.2)/(1/1.7+1/2.2)-1))<1e-9
+            and DL.clv_sat_gio(o,dict(side=1,line=-1.0,odds=2.3),anh) is None)
+CASES+=[('6','Ảnh giá sát giờ: bỏ trận đang đá và ngày khác, đo đúng ảnh cuối trước giờ đá, đúng mốc kể cả mốc phụ',_ca_anh_gia)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
