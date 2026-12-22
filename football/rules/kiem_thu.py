@@ -2993,5 +2993,12 @@ def _ca42_thu():
     return ok
 CASES+=[('42','Mục 42 – thử song song (ĐANG THỬ): (a) chấp góc bỏ riêng lọc lệch giữ bước hạ khác; (b) La Liga co mô hình 25/50% chỉ hc/tot/h1/chc; (c) chấp góc đối chiếu chiều với thị trường góc từng đội',_ca42_thu)]
 
+# ---- Mục 25: tên đội phải khớp đúng dòng ClubElo của chính đội đó (22/12: Málaga từng trỏ Mallorca, PSG từng khớp Paris FC) ----
+def _ca25_ten_elo():
+    from khuon import nap
+    dung={'Málaga':'Malaga','Mallorca':'Mallorca','Paris Saint-Germain':'Paris SG','Paris FC':'Paris FC'}
+    return all(nap._elo_key(t)==k and nap.elo_club(t)==(nap.ELO_ALL[k][1],'ClubElo') for t,k in dung.items())
+CASES+=[('25','Mục 25 – Málaga/Mallorca và Paris Saint-Germain/Paris FC lấy đúng Elo của từng đội',_ca25_ten_elo)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
