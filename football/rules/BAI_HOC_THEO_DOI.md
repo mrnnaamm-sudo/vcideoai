@@ -65,3 +65,4 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Hệ số học trên 1.940 trận (PL, BL, LL, J1, C1, EL, mùa 2025/26–2026/27), so với cách chỉ chia đều kỳ vọng trước trận. Mức giảm sai số log mỗi trận: bàn 0,013 ± 0,004; góc 0,094 ± 0,013; thẻ 0,007 ± 0,003. Nghĩa là đoán góc hiệp 2 tốt lên rõ, bàn và thẻ chỉ tốt lên ít.
 - Chưa so được với giá live vì không có kho giá live cũ, nên CHƯA biết lời hay lỗ. Sổ `results/rung/` ghi mọi cửa đã tính để so sau.
 - Đủ 50 kèo VÀO ĐƯỢC đã chấm: `python3 -B khuon/rung.py bao_cao`, báo Nam. Sai số máy không thấp hơn giá live thì nói thẳng là không có lợi thế. Không tự đổi ngưỡng.
+- Tier kèo rung (Nam 22/12 19:27) chia theo EV như mục 8: A ≥ 10%, B ≥ 5%, C+ ≥ 2%. CHƯA có số đo cho thấy tier A ăn hơn tier B; báo cáo 50 kèo phải tách RR theo tier và nói rõ điều này.

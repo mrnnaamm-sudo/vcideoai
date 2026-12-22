@@ -218,15 +218,15 @@ def tin(t):
     ra.append(f"Góc {cap(h.get('goc'))} • sút {cap(h.get('sut'))}, trúng {cap(h.get('trung'))}{xg} • thẻ vàng {cap(h.get('vang'))}"
               + (f" • THẺ ĐỎ {cap(h['do'])}" if sum(h.get('do') or [0]) else ''))
     if t['trang_thai'] == 'CHỜ GIÁ':
-        ra.append('Chưa có giá live mới, KHÔNG đề xuất vào. Chỉ đáng xét nếu nhà cái trả trong khoảng:')
-        ra += [f"  • {x['cua']}: {_gia(x['san'])}–{_gia(x['tran'])}" for x in t['cho_gia']] or ['  • không có cửa nào']
+        ra.append('Chưa có giá live mới, KHÔNG đề xuất vào. Tier tùy giá nhà cái đang trả:')
+        ra += [f"  • {x['cua']}: tier B từ {_gia(x['san'])}" + (f", tier A từ {_gia(x['san_a'])}" if x['san_a'] else '') + f", quá {_gia(x['tran'])} thì bỏ" for x in t['cho_gia']] or ['  • không có cửa nào']
     else:
         for x in (x for x in t['keo'] if x['vao']):
-            ra.append(f"VÀO ĐƯỢC: {x['cua']} @{_gia(x['odds'])}, dưới {_gia(x['san'])} thì bỏ • máy {KR.phan_tram(x['pm'])}, "
+            ra.append(f"VÀO ĐƯỢC, TIER {x['t']}: {x['cua']} @{_gia(x['odds'])}, dưới {_gia(x['san'])} thì bỏ • máy {KR.phan_tram(x['pm'])}, "
                       f"giá {KR.phan_tram(x['pf'])}, EV {KR.so(round(100 * x['ev'], 1), True)}%{_quan_he(x, t['goc'])}")
         if not any(x['vao'] for x in t['keo']):
             x = t['keo'][0] if t['keo'] else None
-            ra.append('BỎ, không kèo nào đủ lời' + (f": tốt nhất {x['cua']} @{_gia(x['odds'])}, EV {KR.so(round(100 * x['ev'], 1), True)}% ({x['ly_do']})" if x else ''))
+            ra.append('BỎ, không kèo nào đủ lời' + (f": tốt nhất {x['cua']} @{_gia(x['odds'])}, EV {KR.so(round(100 * x['ev'], 1), True)}%, tier {x['t']} ({x['ly_do']})" if x else ''))
     if t.get('thieu_goc') and t['gia']:
         ra.append('Chưa có giá góc live mới nên chưa xét kèo góc')
     for g in t['goc']:
@@ -304,7 +304,7 @@ def cham(ngay):
             x['kq'] = KR.ket_qua(x, t['h1'], ft)
             if x['vao']:
                 ten = {1: 'thắng', .5: 'thắng nửa', 0: 'hòa', -.5: 'thua nửa', -1: 'thua', None: 'chờ số liệu'}[x['kq']]
-                print(f"{t['nha']} – {t['khach']}: {x['cua']} @{_gia(x['odds'])} → {ten}")
+                print(f"{t['nha']} – {t['khach']}: {x['cua']} (tier {x['t']}) @{_gia(x['odds'])} → {ten}")
     if S:
         ghi(tep_so(ngay), S)
     print('\n'.join(KR.bao_cao([S])) if S else f'Không có kèo rung ngày {ngay}')
