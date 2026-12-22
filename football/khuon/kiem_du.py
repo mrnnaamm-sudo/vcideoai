@@ -99,8 +99,8 @@ def kiem(payload, sim, giai, *, engine=None):
                     errors.append(f'{prefix} AY{r}: mục 15 góc H1 dưới 8 mẫu phải chờ số liệu')
         for mid, markets in matches.items():
             from rules import keo_mo_rong as MR
-            cu=[m for m in GIAI[ma]['tt'] if not MR.la_mo_rong(m)]   # mục 39: trận trước 21/12 không có khối kèo mở rộng
-            if sorted(markets)!=sorted(GIAI[ma]['tt']) and not (sorted(markets)==sorted(cu) and int(ser_tran.get(mid) or MR.TU_NGAY)<MR.TU_NGAY):
+            cu=[m for m in GIAI[ma]['tt'] if not MR.la_mo_rong(m)]   # mục 39: trận trước 21/12, và trận 21/12 đã phân tích trước khi có mục 39, không có khối kèo mở rộng
+            if sorted(markets)!=sorted(GIAI[ma]['tt']) and not (sorted(markets)==sorted(cu) and int(ser_tran.get(mid) or MR.TU_NGAY+1)<=MR.TU_NGAY):
                 errors.append(f'{ma} {mid} AQ:BL: mục 17/31 thiếu hoặc trùng thị trường của trận')
         errors.extend(f'{ma} {e}' for e in loi_keo(rows,tab=ma))
         errors.extend(f'{ma} {cot["khoi"]}:{cot["het_phong_do"]} {e}' for e in loi_phong_do(rows,form))
