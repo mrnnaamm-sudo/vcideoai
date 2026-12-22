@@ -1,6 +1,6 @@
 # Hướng dẫn kết nối Antigravity (Anti) vào quy trình phân tích kèo
 
-Cập nhật 11/12/2026. Áp cho cả 6 tab: CL, EL, PL, LL, BL, J1.
+Cập nhật 11/12/2026. Áp cho cả 8 tab: CL, EL, PL, LL, BL, SA, PT, J1.
 
 Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows của Nam không cần bật, không cần mở Antigravity. Anti dùng gói Google của Nam (đăng nhập Google), không dùng API trả phí.
 
@@ -12,7 +12,7 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 ## Nam giao trận X ngày Y: ai làm gì
 
 ### Lúc phân tích (Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>")
-1. **Claude** đọc hướng dẫn Project, CLAUDE.md, kiểm A1 6 tab đồng bộ.
+1. **Claude** đọc hướng dẫn Project, CLAUDE.md, kiểm A1 8 tab đồng bộ.
 2. **Anti** (Claude gọi `python3 -B khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc [--tran 'Đội nhà']`): tìm web nhiều nguồn, ghi gói khuôn `anti-1` đủ chi tiết như mẫu (Elo, trọng tài, BXH, lịch, XI dự kiến, lực lượng, giá 6 kèo nhiều nhà cái, phong độ 15 trận (trận trước 17/12: 10), đối đầu). Bộ máy kiểm cổng C33, còn lỗi thì đưa lại cho Anti sửa (tối đa 3 vòng). ĐẠT thì gói được chép sang thư mục chung `/mnt/project-files/anti_goi/<ngày>/`.
 3. **Codex** chạy bộ máy (`chay.py`, tự nạp gói Anti): giá Anti là giá phân tích khi Nam chưa gửi; lực lượng, XI, mục tiêu từ gói. Codex chạy cổng chặn `rules/cong_chan.py` đến khi ĐẠT 0 lỗi và lập kế hoạch ghi.
 4. **Claude** kiểm kế hoạch đúng quy chuẩn = A1 = bộ máy. Kèo thiếu giá thì gom hỏi Nam một lần.

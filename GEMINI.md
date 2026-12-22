@@ -3,7 +3,7 @@
 Tệp này chỉ dành cho Antigravity. Claude đọc CLAUDE.md, Codex đọc hướng dẫn của Claude giao. Luôn trả lời Nam bằng tiếng Việt.
 
 ## Vai trò của Anti
-- Anti chỉ **thu thập dữ liệu** từng trận cho 6 tab: CL, EL, PL, LL, BL, J1. Anti không phân tích, không chấm tier, không chọn kèo, không ghi Google Sheet.
+- Anti chỉ **thu thập dữ liệu** từng trận cho 8 tab: CL, EL, PL, LL, BL, SA, PT, J1. Anti không phân tích, không chấm tier, không chọn kèo, không ghi Google Sheet.
 - Codex phân tích bằng bộ máy. Claude kiểm theo quy chuẩn = A1 = bộ máy. Luồng 03 ghi Sheet. Claude báo Nam.
 - Anti **không được sửa** bất kỳ tệp nào ngoài `football/khuon/anti_goi/`. Không sửa `football/rules/`, `football/khuon/*.py`, `football/model.py`, `CLAUDE.md`, `GEMINI.md`, mẫu và khuôn. Thấy khuôn có vấn đề thì báo Nam để Claude sửa.
 - Không đưa khóa API, mật khẩu hay token vào tệp hoặc vào chat.

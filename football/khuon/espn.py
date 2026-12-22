@@ -4,11 +4,11 @@ Có: tỉ số H1/FT, góc FT, góc H1 (đếm dòng 'Corner, …' trong bình l
      phạm lỗi, cầm bóng, sút, đội hình ra sân + sơ đồ, lịch/kết quả đội (mọi giải) để dựng mẫu 10 trận, đối đầu nhiều mùa (doi_dau).
 Không có: tên trọng tài (ESPN không trả) → ghi 'Chưa công bố' theo QUY_TRINH, hoặc người dùng/nguồn khác bổ sung.
 Ngày của scoreboard theo giờ Mỹ (ET): trận 00:45 giờ VN ngày D nằm ở dates=D−1.
-CLI: python3 -B khuon/espn.py <PL|LL|BL|J1|CL|EL> <YYYYMMDD>   → in thống kê mọi trận ngày đó."""
+CLI: python3 -B khuon/espn.py <PL|LL|BL|SA|PT|J1|CL|EL> <YYYYMMDD>   → in thống kê mọi trận ngày đó."""
 import json,os,re,subprocess,sys,time
 from tempfile import NamedTemporaryFile
 D=os.environ.get('KHUON_ESPN_CACHE') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data','espn'); os.makedirs(D,exist_ok=True)
-SLUG={'PL':'eng.1','LL':'esp.1','BL':'ger.1','J1':'jpn.1','CL':'uefa.champions','EL':'uefa.europa'}
+SLUG={'PL':'eng.1','LL':'esp.1','BL':'ger.1','J1':'jpn.1','CL':'uefa.champions','EL':'uefa.europa','SA':'ita.1','PT':'por.1'}
 B='https://site.api.espn.com/apis/site/v2/sports/soccer'
 def _get(url,path,max_age):
     if os.path.exists(path) and (max_age is None or time.time()-os.path.getmtime(path)<max_age):

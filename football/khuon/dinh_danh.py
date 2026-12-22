@@ -17,6 +17,12 @@ ALIASES = {
     'deportivo alaves':'alaves', 'deportivo la coruna':'deportivo a coruna', 'athletic bilbao':'athletic club',
     'bayern munich':'bayern munchen', 'fc bayern munchen':'bayern munchen', '1 koln':'koln', 'cologne':'koln', 'sc paderborn 07':'paderborn', 'sc paderborn':'paderborn', '1 union berlin':'union berlin', 'hamburg sv':'hamburger sv', 'mainz':'mainz 05', '1 fsv mainz 05':'mainz 05', 'sc freiburg':'freiburg', 'tsg hoffenheim':'hoffenheim', 'tsg 1899 hoffenheim':'hoffenheim', 'sv elversberg':'elversberg', 'deportivo':'deportivo a coruna', 'vfb stuttgart':'stuttgart',
     'lask linz':'lask', 'psv eindhoven':'psv', 'internazionale':'inter', 'inter milan':'inter', 'ac milan':'milan',
+    # Serie A, Liga Portugal (Nam 22/12): Pinnacle, ESPN, Sports Mole ↔ FotMob
+    'as roma':'roma', 'atalanta bc':'atalanta', 'ssc napoli':'napoli',
+    'casa pia ac':'casa pia', 'academico de viseu':'academico viseu', 'viseu':'academico viseu',
+    'nacional da madeira':'nacional', 'c d nacional':'nacional', 'cd nacional':'nacional', 'sporting lisbon':'sporting cp',
+    'estrela':'estrela da amadora', 'estrela amadora':'estrela da amadora', 'estoril praia':'estoril',
+    'guimaraes':'vitoria de guimaraes', 'vitoria guimaraes':'vitoria de guimaraes',
     'union st gilloise':'union saint gilloise', 'royale union saint gilloise':'union saint gilloise',
     'nk celje':'celje', 'olympiakos':'olympiacos', 'olympiacos piraeus':'olympiacos',
 }

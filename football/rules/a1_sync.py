@@ -8,7 +8,8 @@
 CLI: python3 rules/a1_sync.py [a1_meta.json] [a1_notes.json]   |   python3 rules/a1_sync.py --ke-hoach <tệp.json>   |   python3 rules/a1_sync.py --ma-muc  (in mã từng mục để ghim khi sửa CÙNG LÚC A1 + bộ máy)"""
 import hashlib,json,os,re,sys
 D=os.path.dirname(os.path.abspath(__file__))
-TABS={100:'Champions League',200:'Ngoại hạng Anh',201:'La Liga',202:'Bundesliga',203:'Europa League',207:'J1 League'}
+TABS={100:'Champions League',200:'Ngoại hạng Anh',201:'La Liga',202:'Bundesliga',203:'Europa League',207:'J1 League',
+      208:'Serie A',209:'Liga Portugal'}
 def text(): return open(os.path.join(D,'quy_chuan.md')).read()
 def version(t=None): return hashlib.sha256((t or text()).encode()).hexdigest()[:12]
 def sections(t=None):
@@ -36,7 +37,7 @@ def ke_hoach_ghi():
     return updates
 
 class Lech(SystemExit): pass
-HUONG_DAN=("THIẾU MÃ A1 ĐỌC TỪ SHEET (mục 0i) – chưa được phân tích. Trước khi chạy: đọc siêu dữ liệu 'quy_chuan_a1' của 6 tab "
+HUONG_DAN=("THIẾU MÃ A1 ĐỌC TỪ SHEET (mục 0i) – chưa được phân tích. Trước khi chạy: đọc siêu dữ liệu 'quy_chuan_a1' của đủ 8 tab "
  "(get_spreadsheet fields sheets.properties.sheetId + sheets.developerMetadata), ghi {sheetId: mã} vào results/a1_meta.json rồi chạy với A1_META=results/a1_meta.json")
 def require(meta_file,notes_file=None):
     """Dùng trong run_day/audit: BẮT BUỘC có mã A1 đọc từ sheet; lệch → dừng."""
