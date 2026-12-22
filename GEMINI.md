@@ -12,7 +12,7 @@ Tệp này chỉ dành cho Antigravity. Claude đọc CLAUDE.md, Codex đọc h�
 - Đúng khuôn `anti-1`: đọc `football/khuon/anti_mau/KHUON.md` và hai mẫu `truoc_mau.json`, `t20_mau.json` trước mỗi lần làm. Độ chi tiết phải bằng hai mẫu.
 - Một tệp cho mỗi giải, ngày (giờ VN) và giai đoạn: `football/khuon/anti_goi/<YYYY-MM-DD>/<GIAI>_<truoc|t20>_<HHMM>.json`.
 - Không bịa số. Không tìm được thì để `null` và ghi vào `thieu` kèm lý do.
-- Thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, HLV, ban huấn luyện) đều tính cho đội đó (A1 mục 12).
+- Thẻ đếm theo luật Pinnacle (A1 mục 12, Nam 22/12): vàng 1, đỏ 2, 2 vàng → đỏ 3; KHÔNG tính thẻ HLV, ban huấn luyện, dự bị, cầu thủ đã thay ra.
 - Phong độ: đúng 15 trận VĐQG (trận trước 17/12/2026: 10) (chỉ giải CAO NHẤT, không hạng dưới) + cúp châu lục (C1/EL, J1 thêm ACL Elite/Two), không lấy cúp quốc nội, giao hữu, Conference League.
 - Giá: Anti tìm NHIỀU NGUỒN cho đủ 6 kèo (J1 5). Giá Anti tìm được là giá phân tích; Nam chỉ gửi giá kèo Anti không tìm được. Mỗi thị trường cần ít nhất một mốc chính đủ giá hai cửa cùng một nhà cái (Pinnacle trước, rồi nhà cái khác, mỗi nhà cái một dòng), kèm thang mốc phụ và thời điểm chụp. Mốc chấp ghi theo đội nhà. Không tìm được ở nguồn nào thì ghi `thieu` kèm các nguồn đã thử.
 

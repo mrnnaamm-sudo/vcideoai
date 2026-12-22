@@ -1386,15 +1386,17 @@ def _ca12_dem_the():
     from khuon.nap import diem_the, the_su_kien
     md=lambda *c:{'content':{'matchFacts':{'events':{'events':[{'type':'Card','card':x,'isHome':i%2==0}
                                                                  for i,x in enumerate(c)]}}}}
-    ev=the_su_kien(md('Yellow','YellowRed','Red'))   # nhà: vàng + đỏ trực tiếp; khách: thẻ vàng thứ hai
+    ev=the_su_kien(md('Yellow','YellowRed','Red'))   # nhà: vàng + đỏ trực tiếp; khách: thẻ vàng thứ hai (đỏ)
+    phu=md('Yellow','Yellow')
+    phu['content']['matchFacts']['events']['events'][1]['time']=104   # hiệp phụ
     return (diem_the(md('Yellow'))==1 and diem_the(md('Red'))==2 and diem_the(md('Yellow','Red'))==3
-            and diem_the(md('Yellow','YellowRed'))==2 and diem_the(md('Yellow','Yellow','Red'))==4
+            and diem_the(md('Yellow','YellowRed'))==3 and diem_the(md('Yellow','Yellow','Red'))==4 and diem_the(phu)==1
             and diem_the({},(2,1),(0,1))==5 and diem_the(md('Lạ'),(1,0),(0,0))==1
-            and ev==((1,1),(1,0)) and sum(ev[0])+2*sum(ev[1])==diem_the(md('Yellow','YellowRed','Red')))
+            and ev==((1,0),(1,1)) and sum(ev[0])+2*sum(ev[1])==diem_the(md('Yellow','YellowRed','Red')))
 
 
 def _ca12_cham_the_su_kien():
-    """Lượt chấm (khuon/ket_qua.so_lieu) dùng cùng cách đếm mục 12 theo sự kiện: vàng thứ hai không vào cột đỏ."""
+    """Lượt chấm (khuon/ket_qua.so_lieu) dùng cùng cách đếm mục 12 theo sự kiện: 2 vàng → đỏ = 1 vàng + 1 đỏ (3 điểm)."""
     from unittest.mock import patch
     from khuon import ket_qua as K, nap, fotmob as F
     ev=[{'type':'Card','card':x,'isHome':h} for x,h in (('Yellow',False),('YellowRed',False),('Yellow',True))]
@@ -1405,7 +1407,7 @@ def _ca12_cham_the_su_kien():
          patch.object(nap,'ty_so_ky',return_value=(1,0)):
         r=K.so_lieu(1,(1,2,'2026-12-05T12:30:00Z'),'PL',['A','B'])
     s=r['stats']
-    return s['yellow_cards']==(1,2) and s['red_cards']==(0,0) and K.so_do('card',r,0)==3
+    return s['yellow_cards']==(1,1) and s['red_cards']==(0,1) and K.so_do('card',r,0)==4
 
 def _ca0l_ly_do_du():
     """Mục 0(l): ô phải có mọi mục thiếu nguồn hiện hành; ghi thêm mục thiếu theo A1 cũ không bị chặn, thiếu một mục thì chặn."""
@@ -1420,16 +1422,16 @@ def _ca0l_ly_do_du():
 
 
 def _ca12_chuan_hoa_ket_qua():
-    """Mục 12 (09/12): chấm kết quả quy đổi vàng thứ hai như mẫu, và bù đỏ thống kê tổng có mà sự kiện thiếu."""
+    """Mục 12 (22/12, Pinnacle): quy đổi vàng thứ hai như mẫu; đỏ của dự bị chỉ có ở thống kê tổng thì không bù."""
     from khuon.nap import the_chuan_hoa, diem_the
     md=lambda *c:{'content':{'matchFacts':{'events':{'events':[{'type':'Card','card':x,'isHome':h} for x,h in c]}}}}
     # Villarreal–Sabah: nhà 3 vàng + 1 vàng thứ hai, khách 1 đỏ trực tiếp; tổng FotMob vàng 2–0, đỏ 1–1
     v=md(('Yellow',True),('Yellow',True),('Yellow',True),('YellowRed',True),('Red',False))
     a=the_chuan_hoa(v,(2,0),(1,1))
-    # AEK–Galatasaray: sự kiện thiếu đỏ của cầu thủ dự bị khách; tổng đỏ 1–2
+    # AEK–Galatasaray: đỏ của cầu thủ dự bị khách chỉ có ở thống kê tổng (đỏ 1–2)
     k=md(*[('Yellow',True)]*3,('YellowRed',True),*[('Yellow',False)]*4,('Red',False))
     b=the_chuan_hoa(k,(2,4),(1,2))
-    return (a==((4,0),(0,1)) and diem_the(v,(2,0),(1,1))==6 and b==((4,4),(0,2)) and diem_the(k,(2,4),(1,2))==12
+    return (a==((3,0),(1,1)) and diem_the(v,(2,0),(1,1))==7 and b==((3,4),(1,1)) and diem_the(k,(2,4),(1,2))==11
             and the_chuan_hoa({},(1,2),(0,1))==((1,2),(0,1)))
 
 def _ca33_cloud_chung_va_quyen():
@@ -1572,7 +1574,7 @@ def _ca_moi_muc_co_ca():
 
 CASES += [
     ('11','Mục 11 – tệp FotMob còn hạn được dùng lại, không tra web lại',_ca11_tai_dung),
-    ('12','Mục 12 – đếm thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 2 (theo sự kiện)',_ca12_dem_the),
+    ('12','Mục 12 – đếm thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 3, không tính hiệp phụ (theo sự kiện, luật Pinnacle)',_ca12_dem_the),
     ('12','Mục 12 – lượt chấm đếm thẻ theo sự kiện: vàng thứ hai không vào cột đỏ (11/12)',_ca12_cham_the_su_kien),
     ('0','Mục 0(l) – ô đủ mọi lý do thiếu nguồn hiện hành; mục thiếu theo A1 cũ ghi thêm không chặn (11/12)',_ca0l_ly_do_du),
     ('19','Mục 19 – Poisson + 25% Elo (Δ+65)/220, góc FT chéo nhà/khách, thẻ TB × trọng tài × tính chất',_ca19_mo_hinh),
@@ -1952,14 +1954,15 @@ CASES+=[('6','Mục 6 – người dùng đã gửi giá chấp/tài xỉu bàn 
         ('31','Mục 31(a) – không có trận đối đầu đủ điều kiện 5 năm là đủ nguồn, không áp 0(l) (08/12)',_ca31_khong_gap)]
 
 
-# ---- A1 mục 12 (Nam 11/12): thẻ của bất kỳ ai thuộc đội (HLV, dự bị, không trên sân) đều tính cho đội đó ----
-def _ca12_the_hlv_tinh_cho_doi():
+# ---- A1 mục 12 (Nam 22/12, luật Pinnacle): thẻ HLV, dự bị, cầu thủ đã thay ra không tính ----
+def _ca12_khong_tinh_the_ngoai_san():
     from khuon.nap import diem_the, the_su_kien
     ev=[{'type':'Card','card':'Yellow','isHome':False,'cardDescription':{'localizedKey':'coach','defaultText':'Coach'}},
         {'type':'Card','card':'Yellow','isHome':True,'cardDescription':{'localizedKey':'not_on_pitch','defaultText':'Not on pitch'}},
         {'type':'Card','card':'Red','isHome':False}]
     md={'content':{'matchFacts':{'events':{'events':ev}}}}
-    return the_su_kien(md)==((1,1),(0,1)) and diem_the(md)==4
+    chi_hlv={'content':{'matchFacts':{'events':{'events':ev[:2]}}}}
+    return the_su_kien(md)==((0,0),(0,1)) and diem_the(md,(1,1),(0,1))==2 and diem_the(chi_hlv,(1,1),(0,0))==0
 
 
 # ---- A1 mục 33: gói dữ liệu Antigravity (khuôn anti-1, cổng C33) ----
@@ -2113,7 +2116,7 @@ def _ca33_gop_giu_moi_nhat():
         tr=_js.loads((Path(tmp)/'pin_truoc.json').read_text())
     return a is False and b is True and tr[0]['bookmakers'][0]['last_update']=='2026-12-09T01:00:00Z'
 
-CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, không trên sân) tính cho đội đó (Nam 11/12)',_ca12_the_hlv_tinh_cho_doi),
+CASES+=[('12','Mục 12 – thẻ HLV, dự bị, cầu thủ đã thay ra không tính cho đội (luật Pinnacle, Nam 22/12)',_ca12_khong_tinh_the_ngoai_san),
         ('33','Mục 33 – hai mẫu Anti chuẩn (tệp Nam 10/12) đạt khuôn anti-1',_ca33_mau_dat),
         ('33','C33 – thiếu trường không lý do / cúp quốc nội trong phong độ → chặn; ghi lý do ở thieu → đạt',_ca33_thieu_truong_chan),
         ('33','C33 – gói t20 ngoài khung 35 phút hoặc XI thiếu người → chặn',_ca33_t20_khung_gio),
@@ -2129,7 +2132,7 @@ CASES+=[('12','Mục 12 – thẻ của bất kỳ ai thuộc đội (HLV, khôn
         ('1','Mục 1 – gói Anti: phong độ chỉ VĐQG cao nhất + cúp châu lục; cúp quốc nội/hạng dưới → chặn (Nam 11/12)',_ca01_phong_do_chi_vdqg_cao_nhat)]
 
 def _ca12_cham_the_hlv():
-    """Lượt chấm (ket_qua.so_lieu): thẻ vàng HLV và thẻ cầu thủ không trên sân tính cho đội đó (Nam 11/12)."""
+    """Lượt chấm (ket_qua.so_lieu): thẻ HLV và thẻ cầu thủ không trên sân không tính (Nam 22/12)."""
     from unittest.mock import patch
     from khuon import ket_qua as K, nap, fotmob as F
     co=lambda k:{'localizedKey':k,'defaultText':k}
@@ -2142,18 +2145,18 @@ def _ca12_cham_the_hlv():
     with patch.object(F,'tran',return_value=d), patch.object(nap,'thong_ke_mau',return_value=(dict(st),{k:'FotMob' for k in st})), \
          patch.object(nap,'ty_so_ky',return_value=(1,0)):
         r=K.so_lieu(1,(1,2,'2026-12-05T12:30:00Z'),'PL',['A','B'])
-    return r['stats']['yellow_cards']==(2,1) and K.so_do('card',r,0)==3
+    return r['stats']['yellow_cards']==(1,0) and K.so_do('card',r,0)==1
 
 def _ca33_the_ngoai_san_goi():
-    """C33.8: trận mẫu có thẻ HLV/không trên sân mà gói chưa xác nhận đã cộng vào vang/do → chặn."""
+    """C33.8: trận mẫu có thẻ HLV/không trên sân mà gói chưa xác nhận đã bỏ khỏi vang/do → chặn."""
     from khuon.anti import kiem_goi
     d=_anti_mau('truoc_mau.json')
     r=next(x for x in d['tran'][0]['phong_do']['khach'] if 'Coach' in (x.get('ghi_chu_the') or ''))
-    r.pop('vang_gom_ngoai_san')
-    return any('C33.8' in x and 'vang_gom_ngoai_san' in x for x in kiem_goi(d))
+    r.pop('da_bo_the_ngoai_san')
+    return any('C33.8' in x and 'da_bo_the_ngoai_san' in x for x in kiem_goi(d))
 
-CASES+=[('12','Mục 12 – lượt chấm: thẻ HLV / không trên sân tính cho đội đó (Nam 11/12)',_ca12_cham_the_hlv),
-        ('33','C33.8 – gói Anti phải cộng thẻ HLV/không trên sân vào vang/do của đội (mục 12)',_ca33_the_ngoai_san_goi)]
+CASES+=[('12','Mục 12 – lượt chấm: thẻ HLV / không trên sân không tính (luật Pinnacle, Nam 22/12)',_ca12_cham_the_hlv),
+        ('33','C33.8 – gói Anti phải bỏ thẻ HLV/không trên sân khỏi vang/do (mục 12)',_ca33_the_ngoai_san_goi)]
 
 def _ca06_gia_anti():
     """Mục 6/33 (Nam 11/12): Nam chưa gửi → giá góc/thẻ/chấp góc lấy từ gói Anti (Pinnacle trước, rồi nhà cái khác); Nam gửi → chỉ giá Nam."""
@@ -2999,6 +3002,55 @@ def _ca25_ten_elo():
     dung={'Málaga':'Malaga','Mallorca':'Mallorca','Paris Saint-Germain':'Paris SG','Paris FC':'Paris FC'}
     return all(nap._elo_key(t)==k and nap.elo_club(t)==(nap.ELO_ALL[k][1],'ClubElo') for t,k in dung.items())
 CASES+=[('25','Mục 25 – Málaga/Mallorca và Paris Saint-Germain/Paris FC lấy đúng Elo của từng đội',_ca25_ten_elo)]
+
+# ---- A1 mục 43 (Nam 22/12): cầu dao tier A/B La Liga + chạy thử mô hình mới ----
+def _ca43_trang_thai():
+    """30 kèo gần nhất, chỉ kèo đá trước ngày xét; máy kém giá → khóa, không kém → mở, chưa đủ 30 → khóa."""
+    from rules import cau_dao as C
+    d=lambda n,pe,y:[dict(ngay=f'2026-11-{i%28+1:02d}',gio='20:00',mid=f'LL{i}',mk='hc',pe=pe,pf=0.5,y=y) for i in range(n)]
+    kem,tot=d(30,0.7,0.0),d(30,0.7,1.0)
+    return (C.trang_thai('LL','hc','2026-12-23',kem)['khoa'] and not C.trang_thai('LL','hc','2026-12-23',tot)['khoa']
+            and C.trang_thai('LL','hc','2026-12-23',tot[:29])['khoa'] and C.trang_thai('LL','tot','2026-12-23',tot)['n']==0
+            and not C.trang_thai('LL','hc','2026-12-23',kem+[dict(r,ngay='2026-12-01',mid='m'+r['mid']) for r in tot])['khoa']
+            and C.trang_thai('LL','hc','2026-12-01',kem+[dict(r,ngay='2026-12-01',mid='m'+r['mid']) for r in tot])['khoa'])
+
+def _ca43_engine():
+    """Bước 43: chỉ La Liga, chỉ trận từ 23/12, chỉ hạ A/B về C+; thị trường mở thì giữ tier."""
+    from unittest.mock import patch
+    from rules import cau_dao as C, engine as E
+    def cham(khoa,tab='LL',kick='2027-01-03T20:00:00Z'):
+        b=bet(tab=tab,kick=kick)
+        with patch.object(C,'trang_thai',return_value=dict(khoa=khoa,n=30,chenh=0.02 if khoa else -0.02)):
+            r=E._grade(b)
+        return r['t'],[x for x in r['steps'] if x[0]=='43'],b.get('truoc_cau_dao')
+    goc=cham(False,'PL')[0]
+    a,s,tr=cham(True); m,s2,tr2=cham(False)
+    return (goc in ('A','B') and a=='C+' and s[0][2]=='C+' and tr==goc and m==goc and s2[0][2] is None and tr2 is None
+            and cham(True,'PL')[:2]==(goc,[]) and cham(True,kick='2026-12-21T20:00:00Z')[:2]==(goc,[]))
+
+def _ca43_so():
+    """Lượt chấm nối sổ: chỉ La Liga + 5 thị trường, bỏ hoàn/chờ, chấm lại thay dòng cũ, chạy lại không đổi."""
+    import tempfile
+    from rules import cau_dao as C
+    o=dict(tab='LL',mid='LL1',mk='hc',res='Thắng nửa',ev=0.05,odds=2.0,pf=0.5,kick='2027-01-03T20:00:00Z')
+    with tempfile.TemporaryDirectory() as tmp:
+        a=C.cap_nhat([o,dict(o,mk='card'),dict(o,tab='PL'),dict(o,mk='tot',res='Hoàn'),dict(o,mk='cor',res='Chờ số liệu')],tmp)
+        r=C.doc('LL',tmp); b=C.cap_nhat([o],tmp); c=C.cap_nhat([dict(o,res='Thua')],tmp); r2=C.doc('LL',tmp)
+    return a==1 and b==0 and c==1 and r==[dict(ngay='2027-01-04',gio='03:00',mid='LL1',mk='hc',pe=0.525,pf=0.5,y=0.75)] and r2[0]['y']==0.0 and len(r2)==1
+
+def _ca43_thu():
+    """Mô hình chạy thử: khóa số dự báo trận Athletic Club – Real Betis 22/12 (không ai chỉnh tham số trong thời gian thử)."""
+    from rules import thu_43 as T
+    d=T.doc(); cu=[r for r in d['tran'] if r['utc']<='2026-12-21T20:00:00Z']
+    x=T.du_bao(dict(d,tran=cu))['5868172']
+    gan=lambda a,b:all(abs(p-q)<1e-3 for p,q in zip(a,b))
+    P=T.xac_suat('hc',[1.5,1.0],-0.5)
+    return gan(x['V2'],[1.6504,1.3397]) and gan(x['G2'],[6.9211,3.9437,2.8716,2.1433]) and abs(P.sum()-1)<1e-4 and T.DANG_THU in T.bang('2026-12-23','2026-12-23')
+
+CASES+=[('43','Mục 43(a) – cầu dao: 30 kèo gần nhất đá trước ngày xét, máy kém giá hoặc chưa đủ thì khóa, không kém thì tự mở',_ca43_trang_thai),
+        ('43','Mục 43(a) – bước 43 chỉ hạ A/B La Liga về C+ từ trận 23/12; giải khác, trận trước đó, thị trường mở giữ nguyên',_ca43_engine),
+        ('43','Mục 43(b) – lượt chấm nối sổ cầu dao đúng dòng, chạy lại không nhân đôi',_ca43_so),
+        ('43','Mục 43(d) – chạy thử V2/G2 (ĐANG THỬ): dự báo khóa đúng bản đã backtest 22/12',_ca43_thu)]
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

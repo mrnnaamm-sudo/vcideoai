@@ -150,26 +150,23 @@ def _stat(md, per, key):
 
 def chi_tiet_tran(mid):
     """Một trận FotMob → số [chủ nhà, khách]: h1, ft, góc H1/FT, vàng, đỏ, xG, sút, trúng đích."""
-    from khuon import fotmob as FM
+    from khuon import fotmob as FM, nap as NAP
     md = FM.tran(str(mid), True, max_age=30 * 86400)
     teams = md['header']['teams']
     ev = ((md.get('content') or {}).get('matchFacts') or {}).get('events', {}).get('events', [])
     ht = next((e for e in ev if e.get('type') == 'Half' and e.get('halfStrShort') == 'HT'), None)
     info = ((md.get('content') or {}).get('matchFacts') or {}).get('infoBox') or {}
-    the = [e for e in ev if e.get('type') == 'Card' and e.get('isHome') in (True, False)]
-
-    def dem(loai):          # dự phòng khi stats không có thẻ: đếm sự kiện thẻ (mục 12: ai thuộc đội cũng tính)
-        if not the:
-            return None
-        return [sum(1 for e in the if e['isHome'] is h and e.get('card') in loai) for h in (True, False)]
+    vang, do = _stat(md, 'All', 'yellow_cards'), _stat(md, 'All', 'red_cards')
+    the = NAP.the_chuan_hoa(md, vang, do)   # mục 12 (luật Pinnacle): theo sự kiện, bỏ thẻ HLV/dự bị
+    if the:
+        vang, do = map(list, the)
     return dict(nha=teams[0]['name'], khach=teams[1]['name'], nha_id=str(teams[0]['id']),
                 utc=md['header']['status'].get('utcTime'), giai=md['general'].get('leagueName'),
                 vong=md['general'].get('leagueRoundName'), san=(info.get('Stadium') or {}).get('name'),
                 ft=[teams[0].get('score'), teams[1].get('score')],
                 h1=[ht['homeScore'], ht['awayScore']] if ht else None,
                 goc_ft=_stat(md, 'All', 'corners'), goc_h1=_stat(md, 'FirstHalf', 'corners'),
-                vang=_stat(md, 'All', 'yellow_cards') or dem(('Yellow', 'YellowRed')),
-                do=_stat(md, 'All', 'red_cards') or dem(('Red', 'YellowRed')),
+                vang=vang, do=do,
                 xg=_stat(md, 'All', 'expected_goals'), sut=_stat(md, 'All', 'total_shots'),
                 trung_dich=_stat(md, 'All', 'ShotsOnTarget'))
 

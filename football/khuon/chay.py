@@ -402,6 +402,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           **({'ns34':b['ns34']} if b.get('ns34') is not None else {}),
           **({'ns34h':b['ns34h']} if b.get('ns34h') is not None else {}),
           **({'r37':b['r37']} if b.get('r37') else {}),
+          **({'truoc_cau_dao':b['truoc_cau_dao']} if b.get('truoc_cau_dao') else {}),
           **({'xi_chot':b['xi_chot']} if b.get('xi_chot') else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]

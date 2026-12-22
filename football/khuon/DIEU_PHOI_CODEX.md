@@ -49,6 +49,7 @@ Codex đọc ghi chú A1 + siêu dữ liệu `quy_chuan_a1` của 6 tab giải (
 - MỤC 36 (ĐANG THỬ 15–28/12): ket_qua.py in thêm báo cáo ngày Shadow / bị hạ nhưng vẫn về / nhãn giá; 29/12 01 chạy `python3 -B rules/thu_36.py 2026-12-15 2026-12-28` và báo Nam kết quả 2 tuần (cùng ĐX1).
 - MỤC 35 (Nam 13/12): ket_qua.py tự in và lưu (ket_qua_<dd-mm>.json → doi_tier_ab) mục 'KÈO ĐỔI TIER A/B LÚC CHỐT T−20' dưới bảng RR ngày (từng kèo: tier trước → chốt, kết quả, RR 1R, đánh giá vào/bỏ; tổng lên/xuống, RR do đổi tier) và bù ô BM còn thiếu vào kế hoạch ghi. Báo cáo chấm gửi Nam phải có mục này ngay dưới RR ngày. RR tuần: thêm `python3 -B rules/doi_tier.py tuan <thứ Hai> <Chủ nhật> --doc-lai <doc_lai 6 tab>` – rà toàn bộ đổi tier A/B, RR do đổi tier, kèo thắng bị bỏ lỡ, độ ổn định; đề xuất CHỜ NAM DUYỆT, không tự đổi tier/quy tắc.
 - Sau mỗi lượt chấm, gửi luồng 03 kế hoạch ghi **RÀ SOÁT RR SAU TRẬN** vào N:V của tab 'Tổng kết RR tuần' theo mục 26(d). Phần tổng kết 7 phần chạy theo lịch riêng.
+- MỤC 43 (Nam 22/12, chỉ La Liga): ket_qua.py tự nối kèo vừa chấm vào `results/cau_dao_LL.json` (in 'Mục 43: sổ cầu dao thêm/đổi … kèo'); tệp này PHẢI commit cùng hồ sơ ngày, nếu không trận sau dùng trạng thái khóa cũ. Tin báo chấm có trận La Liga thêm một dòng trạng thái từ `python3 -B rules/cau_dao.py`.
 
 ## 4. Tổng kết RR tuần (chỉ khi người dùng ra lệnh)
 Codex tổng hợp đúng mẫu tuần (7 phần ở N200, thẻ tính riêng, chấp góc dòng riêng, danh sách review CHỜ DUYỆT) và lập kế hoạch ghi; luồng 03 "03 – Ghi Sheet bằng script khóa" ghi; Codex đọc ngược kiểm.

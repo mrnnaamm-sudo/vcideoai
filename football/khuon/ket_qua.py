@@ -13,7 +13,7 @@ from khuon.dinh_danh import nhan_tran, utc
 from khuon.ke_hoach import dia_chi
 from rules import keo_mo_rong as MR
 from model import settle as asian_settle
-from rules import a1_sync, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
+from rules import a1_sync, cau_dao as CD, cong_chan, doi_tier as DT, rr_tier as RT, doi_chot as DC
 
 RESULT={1:'Thắng',.5:'Thắng nửa',0:'Hoàn',-.5:'Thua nửa',-1:'Thua'}
 
@@ -57,8 +57,6 @@ def so_lieu(fid,identity,ma,names):
             ht=nap.ty_so_ky(d,45)
             if short=='FT':
                 stats,source=nap.thong_ke_mau(d,g)
-                if stats.get('yellow_cards') and stats.get('red_cards'):   # mục 12: quy đổi vàng thứ hai như mẫu
-                    stats['yellow_cards'],stats['red_cards']=nap.the_chuan_hoa(d,stats['yellow_cards'],stats['red_cards'])
             else:
                 first,second=(nap.stats_of(d['content'],part) for part in ('FirstHalf','SecondHalf'))
                 for field,k in (('cf_ca','corners'),('yellow_cards','yellow_cards'),('red_cards','red_cards')):
@@ -66,6 +64,8 @@ def so_lieu(fid,identity,ma,names):
                     stats[field]=tuple(x+y for x,y in zip(a,b)) if a and b else None
                 c1=nap._pair(first.get('corners'))
                 stats['h1']=sum(c1) if c1 else None
+            if stats.get('yellow_cards') and stats.get('red_cards'):   # mục 12: đếm theo sự kiện như mẫu phong độ
+                stats['yellow_cards'],stats['red_cards']=nap.the_chuan_hoa(d,stats['yellow_cards'],stats['red_cards'])
     except (RuntimeError,KeyError,ValueError,TypeError):
         pass
     pending=bool(d and not d['header']['status'].get('finished') and not d['header']['status'].get('cancelled')
@@ -312,6 +312,8 @@ def main():
     count=cong_chan.xuat(path,ngay,rows,{ma:payload.get(ma,{}) for ma in leagues},before,plans,
                    giai=leagues,ket_qua=out,rr=rr,bien_ban=a.bien_ban,ho_so=[(folder/f'ket_qua_{d}.json',report)])
     print(f'{sum(o["rr"] is not None for o in out)}/{len(out)} kèo có RR, kế hoạch {count} ô')
+    if (n:=CD.cap_nhat(out,folder)):   # mục 43: sổ cầu dao La Liga (commit cùng hồ sơ ngày)
+        print(f'Mục 43: sổ cầu dao thêm/đổi {n} kèo')
     for note in issues:
         print(note)
     print(md_ab)

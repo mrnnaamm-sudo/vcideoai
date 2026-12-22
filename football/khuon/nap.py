@@ -70,11 +70,13 @@ def _red(md,S):
     return red or _pair([st.get('numberOfHomeRedCards'),st.get('numberOfAwayRedCards')])
 
 
-THE_DIEM={'yellow':1,'yellowred':1,'secondyellow':1,'red':2}
+THE_VANG,THE_DO=('yellow',),('red','yellowred','secondyellow')
+THE_NGOAI_SAN=('coach','not_on_pitch')   # mục 12 (Nam 22/12, luật Pinnacle): HLV, ban huấn luyện, dự bị, người đã thay ra
 def the_su_kien(md):
-    """Mục 12 theo sự kiện thẻ FotMob: ((vàng nhà, vàng khách), (đỏ trực tiếp nhà, đỏ trực tiếp khách)).
-    Thẻ vàng thứ hai ('YellowRed') tính là 1 vàng, KHÔNG cộng đỏ → vàng + 2×đỏ đúng A1: vàng 1; đỏ trực tiếp 2;
-    1 vàng rồi đỏ trực tiếp 3; 2 vàng → đỏ 2. Thiếu sự kiện / loại thẻ lạ / không rõ đội → None."""
+    """Mục 12 (luật Pinnacle, Nam 22/12) theo sự kiện thẻ FotMob: ((vàng nhà, vàng khách), (đỏ nhà, đỏ khách)),
+    điểm thẻ = vàng + 2×đỏ. Vàng 1; đỏ trực tiếp 2; vàng rồi đỏ trực tiếp 3; 2 vàng → đỏ 3 (vàng đầu 1 + đỏ 2, thẻ vàng
+    thứ hai không cộng riêng). KHÔNG tính thẻ người không đang thi đấu (THE_NGOAI_SAN) và thẻ hiệp phụ (phút > 90).
+    Không có sự kiện thẻ nào / loại thẻ lạ / không rõ đội → None."""
     ev=((((md.get('content') or {}).get('matchFacts') or {}).get('events') or {}).get('events') or [])
     cards=[e for e in ev if e.get('type')=='Card']
     if not cards:
@@ -82,37 +84,22 @@ def the_su_kien(md):
     y,r=[0,0],[0,0]
     for e in cards:
         c=str(e.get('card') or '').replace(' ','').lower()
-        if c not in THE_DIEM or not isinstance(e.get('isHome'),bool):
+        if c not in THE_VANG+THE_DO or not isinstance(e.get('isHome'),bool):
             return None
-        i=0 if e['isHome'] else 1
-        if c=='red':
-            r[i]+=1
-        else:
-            y[i]+=1
+        if (e.get('cardDescription') or {}).get('localizedKey') in THE_NGOAI_SAN or (e.get('time') or 0)>90:
+            continue
+        (r if c in THE_DO else y)[0 if e['isHome'] else 1]+=1
     return tuple(y),tuple(r)
 
 
 def the_chuan_hoa(md,yc=None,rc=None):
-    """Mục 12 (bài học 09/12): vàng/đỏ theo sự kiện FotMob (thẻ vàng thứ hai = 1 vàng, không cộng đỏ), rồi bù thẻ đỏ
-    mà thống kê tổng có nhưng danh sách sự kiện thiếu (vd đỏ cho cầu thủ dự bị): đỏ = đỏ trực tiếp sự kiện
-    + max(0, đỏ tổng − đỏ trực tiếp − vàng thứ hai) mỗi đội. yc/rc là thống kê tổng THÔ. Không có sự kiện → (yc, rc)."""
-    ev=the_su_kien(md)
-    if not ev:
-        return (tuple(yc),tuple(rc)) if yc and rc else None
-    y,r=ev
-    if not rc:
-        return y,r
-    evs=((((md.get('content') or {}).get('matchFacts') or {}).get('events') or {}).get('events') or [])
-    yr=[0,0]
-    for e in evs:
-        if e.get('type')=='Card' and str(e.get('card') or '').replace(' ','').lower()!='red' and \
-                str(e.get('card') or '').replace(' ','').lower()!='yellow':
-            yr[0 if e['isHome'] else 1]+=1
-    return y,tuple(r[i]+max(0,rc[i]-r[i]-yr[i]) for i in (0,1))
+    """Mục 12: vàng/đỏ theo sự kiện FotMob. Có sự kiện thì KHÔNG bù theo thống kê tổng: tổng của FotMob gồm cả thẻ
+    HLV/dự bị mà Pinnacle không tính. Không có sự kiện → (yc, rc) thống kê tổng."""
+    return the_su_kien(md) or ((tuple(yc),tuple(rc)) if yc and rc else None)
 
 
 def diem_the(md,yc=None,rc=None):
-    """Điểm thẻ trận theo mục 12 (the_chuan_hoa, yc/rc thống kê tổng thô); không có sự kiện → vàng + 2×đỏ."""
+    """Điểm thẻ trận theo mục 12 (the_chuan_hoa); không có sự kiện → vàng + 2×đỏ của thống kê tổng."""
     v=the_chuan_hoa(md,yc,rc)
     return sum(v[0])+2*sum(v[1]) if v else None
 
@@ -227,7 +214,7 @@ def ban_ghi(mid,tid,tour_name,*,expected=None):
     stat,src=thong_ke_mau(d,tour_name)
     cor=stat['cf_ca']; c1=stat['h1']; yc=stat['yellow_cards']; rc=stat['red_cards']; xg=stat['xg']
     yc0,rc0=yc,rc
-    if yc and rc and the_su_kien(d):   # mục 12: cột vàng/đỏ theo sự kiện (bù đỏ thiếu) để vàng + 2×đỏ = thẻ quy đổi
+    if yc and rc and the_su_kien(d):   # mục 12: cột vàng/đỏ theo sự kiện để vàng + 2×đỏ = thẻ quy đổi
         yc,rc=the_chuan_hoa(d,yc,rc)
     if c1 is not None and cor and c1>sum(cor):
         c1=None
@@ -649,7 +636,7 @@ def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None,giai=None):
                     p1,p2=_pair(S1.get(key)),_pair(S2.get(key))
                     return tuple(a+b for a,b in zip(p1,p2)) if p1 and p2 else None
                 cor,y,r=(pair90(k) for k in ('corners','yellow_cards','red_cards'))
-                the=sum(y)+2*sum(r) if y and r else None
+                the=diem_the(d,y,r) if y and r else None   # mục 12: chỉ thẻ trong 90 phút
             else:
                 S=stats_of(c)
                 cor,y,r=_pair(S.get('corners')),_pair(S.get('yellow_cards')),_red(d,S)

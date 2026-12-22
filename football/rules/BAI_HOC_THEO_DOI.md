@@ -33,3 +33,8 @@ Mục thẻ (thẻ toàn bộ, thẻ vào T1): CHƯA duyệt, giữ chờ.
 - Quy tắc đang áp dụng bình thường từ trận 23/12: lượt chốt T−20 có đội XI khớp mô phỏng < 80% → chấp góc FT về C, không xét vắng ai. Trong thời gian theo dõi không siết thêm, không nới.
 - Đo trên hồ sơ chốt (`xi_chot`, `steps`) + `ket_qua_*.json`: chấp góc FT có đội < 80% lấy TIER NẾU KHÔNG SIẾT (tier ngay trước bước '37(a)'), thắng–thua, RR 1R của kèo bị hạ khỏi A/B; so với nhóm từ 80%. Tách riêng: góc FT, góc H1 (vẫn theo điều kiện vắng chủ lực), kèo bàn, kèo mở rộng.
 - 05/01/2027 báo Nam. Dưới 80% vẫn thua nhiều → giữ luật vĩnh viễn, không xem xét thêm; không còn thua nhiều → trình số liệu để Nam quyết. Mốc nền 05–21/12: A/B < 80% thua 9/9, từ 80% trở lên 3–1.
+
+## 9. Cầu dao A/B La Liga và chạy thử mô hình mới (A1 mục 43) – THEO DÕI từ 23/12/2026 (Nam 22/12 09:39)
+- Cầu dao đang áp thật cho La Liga. Đo: kèo có trường `truoc_cau_dao` trong hồ sơ (tier A/B trước khi khóa) thắng–thua, RR 1R nếu vẫn vào; trạng thái từng thị trường: `python3 -B rules/cau_dao.py`.
+- Chạy thử V2/G2/Elo từ 150 (`rules/thu_43.py`): không chỉnh tham số trong thời gian thử. 04/01/2027 báo tiến độ, chưa kết luận; cần khoảng 125 trận.
+- Mốc nền 23/11–22/12: mọi kèo La Liga trừ thẻ −18,73R/180 kèo, A/B −9,42R.

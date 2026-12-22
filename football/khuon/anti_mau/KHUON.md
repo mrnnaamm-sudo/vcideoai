@@ -41,7 +41,7 @@
 
 ## Đếm thẻ (A1 mục 12)
 
-Vàng = 1, đỏ trực tiếp = 2, 1 vàng rồi đỏ trực tiếp = 3, 2 vàng → đỏ = 2. **Thẻ của bất kỳ ai thuộc đội (cầu thủ, dự bị, cầu thủ không trên sân, HLV, ban huấn luyện) đều tính cho đội đó.** Trận có thẻ HLV hoặc thẻ "Not on pitch": cộng vào `vang`/`do` của đội đó, ghi rõ ở `ghi_chu_the` và đặt `"vang_gom_ngoai_san": true`. Thiếu cờ này thì cổng C33.8 chặn.
+Theo luật Pinnacle (Nam 22/12): vàng = 1, đỏ trực tiếp = 2, 1 vàng rồi đỏ trực tiếp = 3, 2 vàng → đỏ = 3 (ghi vàng đầu vào `vang`, thẻ đỏ vào `do`; thẻ vàng thứ hai không ghi thêm vào `vang`). **KHÔNG tính thẻ của người không đang thi đấu: HLV, ban huấn luyện, dự bị trên ghế, cầu thủ đã thay ra ("Coach", "Not on pitch").** Trận có loại thẻ này: không cộng vào `vang`/`do`, ghi rõ ở `ghi_chu_the` và đặt `"da_bo_the_ngoai_san": true`. Thiếu cờ này thì cổng C33.8 chặn.
 
 ## Giá (A1 mục 6, 33(d))
 
