@@ -124,7 +124,6 @@ def luc_luong(nm, ll, raw):
 _RUT_AY = ((' – chưa có giá đối chứng/cặp giá trước và sau', ''), (' (ngưỡng phản bác 0,95)', ''),
            ('nguy cơ xoay tua, điểm cộng cho cửa đối thủ', 'nguy cơ xoay tua, cộng cửa đối thủ'),
            ('Champions League', 'C1'), ('Europa League', 'EL'), ('đội hình giả định phản bác', 'đội hình phản bác'),
-           ('H2H không có trận đủ điều kiện trong 5 năm', 'H2H 5 năm không có trận đủ điều kiện'),
            (' – lưu ý ', ' '), ('KHÔNG VÀO Ưu tiên/TOP (trận không có A/B)', 'KHÔNG VÀO (trận không có A/B)'))
 
 

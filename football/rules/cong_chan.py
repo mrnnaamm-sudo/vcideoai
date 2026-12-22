@@ -383,6 +383,9 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
                 errors.extend(f"{b['tab']} dòng {b['row']}: mục 0(l) thiếu hồ sơ chuỗi nguồn"
                               for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
+            if ket_qua is None:   # mục 44: lý do ghi ở ô kết luận phải khớp EV và bước hạ trong hồ sơ
+                errors.extend(f"{b['tab']} dòng {b['row']} {b['mk']}: {z}" for b in engine
+                              for z in L44.loi_chu(b,((payload.get(b['tab'],{}).get(str(b['row'])) or {}).get('asy') or ['']*7)[6]))
             if ket_qua is None and any(b.get('tab') in L44.GIAI for b in engine) and (ly:=L44.chan_han(ngay)):   # mục 44(g)
                 errors.append(ly)
             if ket_qua is None and ngay>=dt.date(2026,12,8):   # C06.5: đủ giá người dùng trên bộ máy và Sheet

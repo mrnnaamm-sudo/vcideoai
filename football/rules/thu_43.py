@@ -15,11 +15,14 @@ Cần khoảng 125 trận mới để kết luận; trước đó chỉ báo ti�
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 import urllib.request
 from pathlib import Path
 
+for _b in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):   # ma trận nhỏ: 1 luồng là đủ; nhiều luồng thì hai lượt
+    os.environ.setdefault(_b, '1')                                          # chạy cùng lúc tranh CPU và treo ngay ở ca kiểm 43(d)
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]

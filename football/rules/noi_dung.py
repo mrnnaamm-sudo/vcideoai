@@ -25,7 +25,7 @@ def GON_loi(d):
     return err
 
 _H2H = re.compile(r'Mục 31: H2H (?:[\d,]+/\d+ \(\d+%\) • cùng sân (?:[\d,]+/\d+ \(\d+%\)|–)|'
-                  r'chưa có (?:số liệu (?:góc/thẻ|thị trường) từng trận|dữ liệu nguồn đối đầu)|'
+                  r'chưa có (?:số liệu (?:góc/thẻ|thị trường) từng trận|tỷ số H1 từng trận|dữ liệu nguồn đối đầu)|'
                   r'không có trận đủ điều kiện trong 5 năm|thiếu dữ liệu để xác định cửa/mốc tham chiếu)')
 _DEC = r'\d+(?:[,.]\d+)?'
 _XG_PAIR = re.compile(rf'xG ghi–lọt ({_DEC})–({_DEC})(?= • |$)')

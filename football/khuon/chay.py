@@ -325,6 +325,7 @@ for ma in a.giai.split(','):
         b44=None
         if L44.ap(ma,'hc',r['kick']):   # mục 44: số liệu đội/đội hình của trận cho 6 tiêu chí
             b44=L44.chuan_bi((r['th'],r['ta']),r['kick'],(r['H'],r['A']),[q if q and len(set(q))==11 else None for q in (r['xi_chinh_thuc'] or (None,None))],od.get('hc'),od.get('tot'))
+            if b44['thieu']: WARN.append(f"MỤC 44 THIẾU SỐ LIỆU – {r['lab']}: {b44['thieu']} → 5 kèo chính tối đa C. Chạy `python3 -B rules/la_liga_44.py nap` rồi chạy lại lượt này.")
         for mk in tt:
             if mk=='h1' and min(n_h1)<8 and h1_od and all(n_h1):
                 # Mục 15 (Nam 08/12): có giá người dùng thì vẫn ghi cửa/mốc/giá trên mẫu hiện có; mục 15 xếp C.

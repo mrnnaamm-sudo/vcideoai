@@ -75,6 +75,8 @@ def main():
             r=subprocess.run(cmd,capture_output=True,text=True,env=env)
             if r.returncode:
                 cong_chan.bao_loi([f'chay.py {ma}: {r.stderr or r.stdout}'],a.bien_ban)
+            for dong in r.stdout.splitlines():   # cảnh báo của lượt chạy (vd mục 44 thiếu số liệu đội) phải tới người chốt
+                if dong.startswith('⚠'): print(dong)
             NEW[(ma,tag)]={f:cong_chan.doc(Path(scratch)/f'{f}_{tag}.json') for f in F}
     EN=[o for N in NEW.values() for o in N['engine']]
     thieu34=[f"{o['tab']}{o['row']} {o['lab']}: C34.1 lượt chốt thiếu bước giả định nổ bàn sớm (mục 34)"
