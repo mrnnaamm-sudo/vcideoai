@@ -4,7 +4,8 @@ Chương trình thường, không gọi Codex/Anti nên canh không tốn token.
   python3 -B khuon/rung.py canh --ngay 2026-12-26 --tran 'PL:Arsenal,PL:Chelsea' [--phut 9]
       Bắt đầu khoảng phút 44. Hết --phut mà còn trận thì in 'CÒN CANH' → gọi lại đúng lệnh đó (trận xong không làm lại).
       Trận nào tính xong là in và thoát ngay để báo Nam trước khi đá lại.
-  python3 -B khuon/rung.py cham --ngay 2026-12-26      chấm sổ kèo rung (lượt chấm 06:07)
+  python3 -B khuon/rung.py cham --ngay 2026-12-26      chấm sổ kèo rung (lượt chấm 06:07, TRƯỚC khuon/ket_qua.py)
+  python3 -B khuon/rung.py rr --tu 2026-12-21 --den 2026-12-27   RR tuần: nhóm kèo rung và RR cộng cả kèo rung
   python3 -B khuon/rung.py bao_cao                     cộng dồn mọi ngày
 
 Nguồn: ESPN (tỉ số, góc, sút, thẻ, trạng thái nghỉ – cập nhật vài giây); FotMob bổ sung xG (chỉ để đọc).
@@ -25,7 +26,7 @@ from khuon import espn, fotmob, nap_espn                               # noqa: E
 from khuon.anti_may import LID, _stat, dec                             # noqa: E402
 from khuon.dinh_danh import cung_tran, doi_key                         # noqa: E402
 from khuon.pinnacle_web import B                                       # noqa: E402
-from rules import keo_rung as KR                                       # noqa: E402
+from rules import keo_rung as KR, khung_rung as KG                     # noqa: E402
 from rules.cong_chan import ghi                                        # noqa: E402
 
 VN = dt.timezone(dt.timedelta(hours=7))
@@ -288,7 +289,7 @@ def canh(ngay, chon, phut, engine=None, slug=None, lid=None):
 
 # ---------- chấm ----------
 def cham(ngay):
-    from khuon.ket_qua import so_do, so_lieu
+    from khuon.ket_qua import chu_thuc_te, so_do, so_lieu
     S = doc(tep_so(ngay))
     tran = tran_cua_ngay(ngay) if S else {}
     for i, t in S.items():
@@ -300,6 +301,7 @@ def cham(ngay):
             print(f"{t['nha']} – {t['khach']}: chưa có kết quả")
             continue
         ft = t['ft'] = dict(ban=list(r['ft']), goc=r['stats'].get('cf_ca'), the=so_do('card', r, 0))
+        t['thuc_te'] = chu_thuc_te(r)
         for x in t['keo']:
             x['kq'] = KR.ket_qua(x, t['h1'], ft)
             if x['vao']:
@@ -310,15 +312,42 @@ def cham(ngay):
     print('\n'.join(KR.bao_cao([S])) if S else f'Không có kèo rung ngày {ngay}')
 
 
+def rr_ky(tu, den, thu_muc=None):
+    """RR của một kỳ (tuần): kèo rung + kèo trước trận theo bản chốt lấy từ results/ket_qua_*.json của từng ngày."""
+    from khuon.ket_qua import dong_rr, grp
+    goc = Path(thu_muc or ROOT / 'results')
+    trong = lambda ngay: tu <= str(ngay) <= den   # noqa: E731
+    rung = [o for f in sorted((goc / 'rung').glob('*.json')) if trong(f.stem) for o in KG.keo_vao(doc(f))]
+    truoc, co_ngay = {}, set()
+    for f in sorted(goc.glob('ket_qua_*.json')):
+        d = doc(f)
+        if isinstance(d, dict) and trong(d.get('ngay')):
+            co_ngay.add(d['ngay'])
+            truoc.update({(d['ngay'], o['tab'], o['row']): o for o in d['keo']})
+    thieu = {f.stem for f in (goc / 'rung').glob('*.json') if trong(f.stem)} - co_ngay
+    dong = [f'RR KÈO RUNG {tu} → {den}'] + [f'  • {ten}: {dong_rr(grp(x))}' for ten, x in KG.nhom_rung(rung, truoc.values()).items()]
+    if not rung:
+        dong.append('  • không có kèo rung vào được')
+    if thieu:
+        dong.append('Thiếu hồ sơ chấm trước trận của ngày ' + ', '.join(sorted(thieu)) + ': dòng cộng chưa đủ')
+    return dong
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('viec', choices=('canh', 'cham', 'bao_cao'))
+    ap.add_argument('viec', choices=('canh', 'cham', 'bao_cao', 'rr'))
+    ap.add_argument('--tu')
+    ap.add_argument('--den')
     ap.add_argument('--ngay')
     ap.add_argument('--tran')
     ap.add_argument('--phut', type=float, default=9)
     a = ap.parse_args(argv)
     if a.viec == 'bao_cao':
         print('\n'.join(KR.bao_cao(KR.doc_so())))
+    elif a.viec == 'rr':
+        if not (a.tu and a.den):
+            ap.error('thiếu --tu, --den')
+        print('\n'.join(rr_ky(a.tu, a.den)))
     elif not a.ngay:
         ap.error('thiếu --ngay')
     elif a.viec == 'cham':

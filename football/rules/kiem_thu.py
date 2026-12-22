@@ -1337,7 +1337,7 @@ def _ca_hien_thi_that():
     from khuon import hien_thi as H
     g={'A5':'DANH SÁCH KÈO • GIỜ VIỆT NAM','A6':'Trận','A7':'k1','A8':'k2','A10':'NHẬN ĐỊNH & TIER',
        'A11':'Tier','A12':'Trận','A13':'k1','A14':'k2','A16':'★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2)',
-       'A18':'2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN','A20':'KẾT QUẢ CÁC TRẬN • RR','A22':'BẢNG RR THEO NHÓM',
+       'A18':'2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN','A19':'KÈO RUNG','A20':'KẾT QUẢ CÁC TRẬN • RR','A22':'BẢNG RR THEO NHÓM',
        'I12':H.NHAN_CAN_CU,'J12':H.NHAN_KET_LUAN,'I13':'cc1','I14':'cc2','J13':'kl1','J14':'kl2',
        'L20':'A • A – B','M20':'TB 10 trận','L21':'B • A – B','M21':'TB 10 trận','L25':'TRỌNG TÀI CÁC TRẬN • CHỈ SỐ THẺ','L26':'Trận','L27':'12:00 • A – B'}
     dung=H.loi_hien_thi_that('LL',g,2,1)
@@ -3357,11 +3357,70 @@ def _ca45_ngung34h():
     d=lambda ay,steps=():dict(mk='tot',chot=True,t='B',steps=list(steps),odl=[46379],asy=['x',1.9,'','','B','',ay])
     return (x('2026-12-22T16:59:00Z') and not x('2026-12-22T17:00:00Z') and not loi_34h(d('')) and loi_34h(d('⚡ KÈO CHẾT SỚM (mục 34h)'))
             and loi_34h(d('',[('34h','áp',None)])))
+def _so45():
+    """Sổ một ngày: một trận PL hai kèo A/B đã chấm, một trận CL một kèo B chưa chấm, kèm kèo C+ không vào."""
+    k=lambda mk,cua,odds,t,ev,vao,kq=None:dict(mk=mk,line=0,side=0,cua=cua,odds=odds,t=t,ev=ev,p=(1+ev)/odds,pm=.6,pf=.5,san=1.85,vao=vao,**({} if kq is None else dict(kq=kq)))
+    h=dict(ban=[0,1],goc=[3,2],sut=[8,3],vang=[1,0],do=[0,0])
+    return {'1':dict(tab='PL',nha='Nha',khach='Khach',kick='2026-12-26T15:00:00Z',h1=h,ft=dict(ban=[1,2]),thuc_te='H1 0–1 | FT 1–2',
+                     keo=[k('tot','Tài 2,5 bàn (cả trận)',1.95,'B',.06,True,-1),k('hc','Nha 0 (tính từ hiệp 2)',2.0,'A',.11,True,1),k('cor','Tài 9 góc (cả trận)',1.9,'C+',.03,False,1)]),
+            '2':dict(tab='CL',nha='X',khach='Y',kick='2026-12-26T20:00:00Z',h1=h,keo=[k('chc','X -1 góc (tính từ hiệp 2)',1.9,'B',.07,True)])}
+def _ca45_khung():
+    """Khung A5: khối KÈO RUNG ngay dưới 2 KÈO / HƯỚNG ƯU TIÊN, dòng kết quả, dòng nhóm; dòng RR cũ giữ nguyên chữ; chạy lại không đổi."""
+    import re
+    from khuon import hien_thi as H
+    from khuon.giai import COT,GIAI
+    from rules import khung_rung as K
+    f=H.a5_chuan(H.MAU_A5); bo=re.sub(r'"(?:[^"]|"")*"','',f); cl=H.doi_cot(f,-3)
+    cu=re.sub(r';ruR\("[^;]*;.*?\)(?=;(?:ruR|fT|ff)\()','',f)     # bỏ dòng kèo rung → các dòng nhóm cũ còn nguyên
+    nhom=re.findall(r'(?:fT|ff|ruR)\("([^"]+)";',f)
+    i=nhom.index(K.UT+', 20p trước trận'); j=nhom.index(K.TB+', 20p trước trận')
+    thieu=f.replace('HSTACK("KÈO RUNG";','HSTACK("X";')
+    mau=[{'properties':{'sheetId':9},'conditionalFormats':[{'booleanRule':{'condition':{'values':[{'userEnteredValue':'=REGEXMATCH(TO_TEXT($A5);"^(★ KÈO|KẾT QUẢ CÁC TRẬN|BẢNG RR THEO NHÓM)")'}]}}}]}]
+    r=K.ke_hoach_mau_tieu_de(mau,{9}); mau[0]['conditionalFormats'][0]=r[0]['updateConditionalFormatRule']['rule']
+    return (not K.loi_khung_rung(f) and K.them_khoi_rung(f,COT,GIAI['PL']['vung_rung'])==f and bo.count('(')==bo.count(')') and len(f)<30000
+            and nhom[i+1]==K.UT+K.RUNG and nhom[j+1:j+3]==[K.UT+K.CONG,K.TB+K.CONG] and len(re.findall(r'(?:fT|ff)\("',cu))==len(re.findall(r'(?:fT|ff)\("',f))==18
+            and '$AQ$2200:$AQ$2699=ngay' in f and '$AN$2200:$AN$2699=ngay' in cl and not K.loi_khung_rung(cl)
+            and K.loi_khung_rung(thieu) and K.loi_khung_rung(f.replace('Tier A (trừ thẻ) kèo rung','x'))
+            and '|KÈO RUNG$)")' in str(r) and not K.ke_hoach_mau_tieu_de(mau,{9})
+            and all(v[0]>2199 and v[1]<min(a for a,_ in cf['vung_phong_do']) for cf in GIAI.values() for v in [cf['vung_rung']]))
+def _ca45_ghi():
+    """Ghi Sheet: chỉ kèo A/B, Ưu tiên theo EV, đúng vùng; chạy lại dùng lại dòng cũ, kèo bị bỏ thì xóa trống, ngày/tab khác không đụng."""
+    import datetime as _dt
+    from tools import ghi_rung as W
+    d=_dt.date(2026,12,26); so=_so45(); s=46382
+    a=W.ke_hoach(d,so,'PL',{2200:[s-1,'Nha (Nhà) – Khach (Khách)']})
+    co={r:[x['ngay'],x['tran']] for r,x in a.items()}; co[2200]=[s-1,'Nha (Nhà) – Khach (Khách)']
+    b=W.ke_hoach(d,so,'PL',co); so['1']['keo'][0]['vao']=False; c=W.ke_hoach(d,so,'PL',co); x,cl=a[2201],W.ke_hoach(d,_so45(),'CL',{})[2200]
+    return (list(a)==[2201,2202] and a==b and c[2202] is None and c[2201]==x and x['tier']=='A' and x['ket_luan'].startswith('Ưu tiên 1 • KÈO RUNG')
+            and x['ket_qua']=='Thắng' and x['ngay']==s and abs(x['gio']-22/24)<1e-6 and x['mau_keo'].startswith('H1 0–1 • góc 3–2') and a[2202]['ket_qua']=='Thua'
+            and cl['ket_qua']=='' and cl['thuc_te']=='' and 'danh_sach' not in W.O)
+def _ca45_rr():
+    """RR ngày/tuần: dòng kèo rung riêng, dòng cộng = trước trận bản chốt + kèo rung (trừ thẻ); kèo C+ không tính; chưa chấm thì chờ."""
+    import json,tempfile
+    from pathlib import Path
+    from khuon import rung as G
+    from khuon.ket_qua import grp
+    from rules import khung_rung as K
+    so=_so45(); r=K.keo_vao(so); pl=K.keo_vao(so,['PL'])
+    truoc=[dict(mk='hc',pri=1,t='B',tab='PL',row=1,res='Thắng',rr=.9,von=1,odds=1.9,ev=.06,pe=.55),dict(mk='tot',pri=None,t='C',tab='PL',row=2,res='Thua',rr=-.25,von=.25,odds=1.9,ev=0,pe=.5),
+           dict(mk='card',pri=1,t='B',tab='PL',row=3,res='Thua',rr=-1,von=1,odds=1.9,ev=.06,pe=.55)]
+    g={k:grp(v) for k,v in K.nhom_rung(pl,truoc).items()}
+    with tempfile.TemporaryDirectory() as t:
+        (Path(t)/'rung').mkdir(); (Path(t)/'rung/2026-12-26.json').write_text(json.dumps({'1':so['1']})); (Path(t)/'ket_qua_26-12.json').write_text(json.dumps(dict(ngay='2026-12-26',keo=truoc)))
+        tuan='\n'.join(G.rr_ky('2026-12-21','2026-12-27',t)); rong='\n'.join(G.rr_ky('2026-12-28','2027-01-03',t))
+    gan=lambda x,y:abs(x-y)<1e-9
+    return (len(r)==3 and [o['pri'] for o in pl]==[1,2] and pl[0]['t']=='A' and r[2]['rr'] is None and r[2]['res']=='Chờ số liệu' and not K.nhom_rung([],truoc)
+            and gan(g['Ưu tiên kèo rung']['rr'],.5) and gan(g['Tier A kèo rung']['rr'],1.5) and gan(g['Tier B kèo rung']['rr'],-1)
+            and gan(g['Ưu tiên, 20p trước trận + kèo rung']['rr'],1.4) and gan(g['Toàn bộ (trừ thẻ), 20p trước trận + kèo rung']['rr'],1.15)
+            and gan(g['Toàn bộ (trừ thẻ), 20p trước trận + kèo rung']['von'],3.75) and '+1.15R trên vốn 3.75R' in tuan and 'không có kèo rung' in rong)
 CASES+=[('45','Mục 45(b)(c) – kỳ vọng hiệp 2 từ giá trước trận và hiệp 1; thiếu số thì không tự điền',_ca45_ky_vong),
         ('45','Mục 45(e)(f) – EV ≥ 5%, giá 1,80–2,60, lệch ≤ 15 điểm, mỗi nhóm một kèo, giá tối thiểu; khoảng giá khi chờ giá',_ca45_chon),
         ('45','Mục 45(e)(f)(h) – mỗi kèo rung có tier A/B/C+/C theo EV, chỉ A/B được vào, tier hiện trong tin',_ca45_tier),
         ('45','Mục 45(e) – phần tin vào máy theo loại kèo, Tài/Xỉu bàn cao nhất B, thẻ cao nhất C+',_ca45_loai),
-        ('45','Mục 45(d)(i) – chấp live tính từ hiệp 2, Tài/Xỉu cả trận, sổ riêng vốn theo tier',_ca45_cham),
+        ('45','Mục 45(d)(i) – chấp live tính từ hiệp 2, Tài/Xỉu cả trận, sổ vốn theo tier',_ca45_cham),
+        ('45','Mục 45(j) – khung A5: khối KÈO RUNG, dòng kết quả, dòng nhóm kèo rung và hai dòng cộng; dòng cũ giữ nguyên',_ca45_khung),
+        ('45','Mục 45(j) – ghi Sheet: chỉ tier A/B, đúng vùng, chạy lại không nhân đôi',_ca45_ghi),
+        ('45','Mục 45(j) – RR ngày và RR tuần có dòng kèo rung và dòng cộng',_ca45_rr),
         ('45','Mục 45(b)(d) – chỉ bảng live đang mở, giá chụp sau hết hiệp 1, nhận đúng giờ nghỉ',_ca45_nguon),
         ('45','Mục 45(a)(f)(g) – trận toàn tier C vẫn xét, không giá mới thì không đề xuất, báo tình trạng kèo trước trận',_ca45_tin),
         ('45','Mục 45(g) – ngừng 34(h) từ trận 23/12, cổng chặn nếu còn ghi',_ca45_ngung34h)]

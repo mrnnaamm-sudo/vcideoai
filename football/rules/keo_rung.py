@@ -306,7 +306,7 @@ def bao_cao(so_ngay):
     tran = [t for s in so_ngay for t in s.values()]
     moi = [x for t in tran for x in t.get('keo') or () if x.get('kq') is not None]
     vao = [x for x in moi if x['vao']]
-    dong = [f"KÈO RUNG (mục 45, sổ riêng, không cộng vào RR ngày/tuần): {len(tran)} trận đã xem, {len(vao)} kèo đề xuất đã chấm"]
+    dong = [f"KÈO RUNG (mục 45): {len(tran)} trận đã xem, {len(vao)} kèo đề xuất đã chấm"]
     if vao:
         dong.append(_dong_rr('Tổng', vao))
         for t in 'AB':

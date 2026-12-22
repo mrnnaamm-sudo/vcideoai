@@ -80,6 +80,7 @@ for ma, cf in GIAI.items():
     # Nới 04/12 (Nam): thêm 600–2199 cho kèo chính, 400–599 cho chấp góc – mọi tab (tab đầy dòng thì cổng chặn)
     cf['vung_chinh'] = ((150,399),(600,HET_KEO)) if ma=='J1' else ((150,199),(250,399),(600,HET_KEO))
     cf['vung_chc'] = ((200,249),(400,599))
+    cf['vung_rung'] = (2200,2299) if ma=='J1' else (2200,2699)   # mục 45(j): kèo rung giờ nghỉ, dòng riêng ngoài vùng kèo
     cf['hien_thi'] = dict(chon_ngay='B1', keo='A5', phong_do='J5' if ma=='CL' else 'L5', nguon='L3',
                          chot='I3' if ma!='CL' else 'L3', ten_mau='L1' if ma=='J1' else 'J2')
     cf['dong_phong_do'] = (2600,3099) if ma=='J1' else None
