@@ -7,7 +7,7 @@ Cách tính:
   1. Kỳ vọng trước trận (bàn, góc, thẻ) suy từ giá trước trận đã lưu trong hồ sơ; thiếu giá thì dùng kỳ vọng của mô hình (kv).
   2. Kỳ vọng hiệp 2 = kỳ vọng trước trận × tỷ lệ hiệp 2 × chỉnh theo hiệp 1 (tỉ số, thẻ đỏ, cú sút, góc, thẻ). Hệ số HE_SO học trên
      1.940 trận 6 giải mùa 2025/26–2026/27 (Poisson, co ridge). Kiểm ngoài mẫu: góc tốt lên rõ, bàn và thẻ chỉ tốt lên ít.
-  3. Xác suất dùng = trung bình của máy và giá live bỏ biên; EV = xác suất × giá − 1.
+  3. Xác suất dùng = TIN_MAY[loại kèo] × máy + phần còn lại × giá live bỏ biên; EV = xác suất × giá − 1.
   4. Tier riêng của kèo rung theo EV (cùng mức EV mục 8): A ≥ 10%, B ≥ 5%, C+ ≥ 2%, còn lại C. Chỉ A/B được đề xuất vào.
 CHƯA CÓ SỐ LIỆU CHỨNG MINH LỜI so với giá live: mọi tin phải giữ câu CANH_BAO."""
 import json
@@ -34,6 +34,10 @@ EV_A = .10            # tier A
 EV_VAO = .05          # tier B: EV tối thiểu để đề xuất vào
 EV_SAN = .02          # tier C+; giá tối thiểu còn chấp nhận = (1 + EV_SAN) / xác suất dùng
 GIA_MIN, GIA_MAX = 1.80, 2.60   # 1,80 như mục 34(h)
+# Phần tin vào máy theo loại kèo = nửa hệ số đo được (trần 1): trên 1.940 trận, chênh của máy so với mốc chỉ biết tỉ số và thẻ đỏ
+# đúng được bao nhiêu (kiểm chéo 5 phần). Nửa còn lại dành cho giá live vì chưa có giá live cũ để đo. Hệ quả ở giá 1,80–2,60:
+# Tài/Xỉu bàn cao nhất B, thẻ cao nhất C+.
+TIN_MAY = {'hc': .50, 'btts': .50, 'cor': .45, 'chc': .45, 'tgn': .45, 'tgk': .45, 'tot': .30, 'card': .15}
 LECH_MAX = .15        # máy cao hơn giá quá 15 điểm % → nghi thiếu tin, bỏ
 TOI_DA = 2            # kèo tối đa mỗi trận, mỗi nhóm một kèo
 BIEN = .975           # xác suất bỏ biên ≈ BIEN / giá, dùng khi chưa có giá live mới
@@ -212,7 +216,7 @@ def cham(gia, h2, h1, ten):
             o, oo = odds[side], odds[1 - side]
             pf = (1 / o) / (1 / o + 1 / oo)
             pm = xac_suat(d, line, o, side, mk in ('hc', 'chc'))
-            p = (pm + pf) / 2
+            p = TIN_MAY[mk] * pm + (1 - TIN_MAY[mk]) * pf
             ev = p * o - 1
             ly = ('giá ngoài 1,80–2,60' if not GIA_MIN <= o <= GIA_MAX else
                   'máy lệch giá quá nhiều' if pm - pf > LECH_MAX else 'không đủ lời' if ev < EV_VAO else None)
@@ -237,11 +241,11 @@ def cho_gia(h2, h1, ten):
         d = phan_phoi(mk, h2, h1)
         if not d:
             continue
-        chap = mk in TINH_LAI
+        chap, w = mk in TINH_LAI, TIN_MAY[mk]
         moc = [x / 2 for x in range(-15, 60)] if not chap else [x / 2 for x in range(-12, 13)]
         line = min(moc, key=lambda x: abs(_ev(d, x, 2.0, 0, chap)))
         for side in (0, 1):
-            tu = lambda ev: max(GIA_MIN, _do(lambda o: (xac_suat(d, line, o, side, chap) * o + BIEN) / 2 - 1 - ev, 1.01, 15))   # noqa: E731,B023
+            tu = lambda ev: max(GIA_MIN, _do(lambda o: w * xac_suat(d, line, o, side, chap) * o + (1 - w) * BIEN - 1 - ev, 1.01, 15))   # noqa: E731,B023
             san, san_a = tu(EV_VAO), tu(EV_A)
             # máy lệch giá quá LECH_MAX thì bỏ: giá cao hơn mức này là dấu hiệu thiếu tin
             tran = min(GIA_MAX, _do(lambda o: xac_suat(d, line, o, side, chap) - BIEN / o - LECH_MAX, 1.01, 15))   # noqa: B023
@@ -315,7 +319,12 @@ def bao_cao(so_ngay):
     do = [x for x in moi if x['side'] == 0 and abs(x['kq']) == 1]
     if do:
         s = {k: sum((x[k] - (x['kq'] > 0)) ** 2 for x in do) / len(do) for k in ('pm', 'pf', 'p')}
-        dong.append(f"Sai số trên {len(do)} mốc: máy {s['pm']:.4f}, giá live {s['pf']:.4f}, trung bình hai bên {s['p']:.4f} (thấp hơn là tốt hơn)")
+        dong.append(f"Sai số trên {len(do)} mốc: máy {s['pm']:.4f}, giá live {s['pf']:.4f}, xác suất dùng {s['p']:.4f} (thấp hơn là tốt hơn)")
+        for mk in TEN:
+            g = [x for x in do if x['mk'] == mk]
+            if g:
+                dong.append(f"  • {TEN[mk]} ({len(g)} mốc): " + ', '.join(
+                    f"{ten} {sum((x[k] - (x['kq'] > 0)) ** 2 for x in g) / len(g):.4f}" for k, ten in (('pm', 'máy'), ('pf', 'giá live'))))
     if len(vao) < 50:
         dong.append(f'Mới {len(vao)}/50 kèo, chưa đủ để kết luận lời hay lỗ')
     return dong

@@ -3269,7 +3269,7 @@ def _ca45_chon():
         p=R.xac_suat(R.phan_phoi(mk,h2,h),line,2,side,mk in R.TINH_LAI)-lech
         o=[0,0]; o[side]=.975/p; o[1-side]=.975/(1-p); return [line,*o]
     tot,cor,chc=(R.phan_phoi(m,h2,h) for m in ('tot','cor','chc'))
-    g={'tot':gia('tot',2.5,0,.09),'cor':gia('cor',9.5,0,.10),'chc':gia('chc',-.5,0,.12)}
+    g={'hc':gia('hc',0,0,.10),'cor':gia('cor',9.5,0,.10),'chc':gia('chc',-.5,0,.12)}
     v=[x for x in R.cham(g,h2,h,ten) if x['vao']]
     xa=R.cham({'cor':gia('cor',9.5,0,.17)},h2,h,ten); it=R.cham({'cor':gia('cor',9.5,0,.03)},h2,h,ten)
     return (len(v)==2 and {R.NHOM[x['mk']] for x in v}=={'ban','goc'} and all(x['ev']>=.05 and 1.8<=x['san']<x['odds'] and abs(x['san']*x['p']-1.02)<1e-9 or x['san']==1.8 for x in v)
@@ -3279,7 +3279,7 @@ def _ca45_tier():
     """Tier kèo rung theo EV; giá ngoài khoảng/máy lệch giá quá 15 điểm → C; chỉ A/B được vào; tier có trong tin; giá chờ đúng tier khi thế ngược lại."""
     from khuon import rung as G; from rules import keo_rung as R
     T=R.tier; h=dict(ban=[0,1],goc=[3,2],sut=[8,3],trung=[3,2],do=[0,0],vang=[1,0],the=1); ten=['Nha','Khach']
-    h2=R.hiep_2(R.truoc_tran(_tran45()),h); x=[k for o in (1.85,1.95,2.05,2.15,2.25,2.35,2.45) for k in R.cham({'tot':[2.5,o,1/(.975**-1*1.0256-1/o)]},h2,h,ten)]
+    h2=R.hiep_2(R.truoc_tran(_tran45()),h); x=[k for o in (1.85,1.95,2.05,2.15,2.25,2.35,2.45) for k in R.cham({'hc':[0,o,1/(.975**-1*1.0256-1/o)]},h2,h,ten)]
     t=G.tinh(dict(tab='PL',nha='Nha',khach='Khach',kick='x',keo=_tran45()),h,{}); a=[k for k in t['cho_gia'] if k['san_a']]
     def lai(k,o):                    # chấm lại đúng cửa ở giá o, giá kia sao cho tổng xác suất bỏ biên = BIEN/o
         kia=1/((1/o)/(R.BIEN/o)-1/o); g=[k['line'],o,kia] if k['side']==0 else [k['line'],kia,o]
@@ -3289,6 +3289,15 @@ def _ca45_tier():
             and all(z['t'] in 'AB' for z in x if z['vao']) and any(z['vao'] for z in x) and not any(z['t'] in ('A','B') and z['ly_do'] for z in x)
             and a and all(lai(k,k['san_a']+.01)=='A' and (k['san_a']-k['san']<.03 or lai(k,k['san']+.01)=='B') for k in a)
             and 'VÀO ĐƯỢC, TIER A: Tài 2,5' in '\n'.join(G.tin(v)) and 'tier A từ' in '\n'.join(G.tin(t)))
+def _ca45_loai():
+    """Phần tin vào máy theo loại kèo: cùng độ chênh thì chấp bàn ≥ góc > Tài/Xỉu > thẻ; Tài/Xỉu cao nhất B, thẻ cao nhất C+."""
+    from rules import keo_rung as R
+    def cao(mk):                     # tier cao nhất đạt được trong khoảng giá, chênh máy – giá tới LECH_MAX
+        w=R.TIN_MAY[mk]; return min((R.tier((R.BIEN/o+w*.15)*o-1,o,.15) for o in (1.8,2,2.3,2.6)),key=['A','B','C+','C'].index)
+    h=dict(ban=[0,1],goc=[3,2],sut=[8,3],do=[0,0],the=1); h2=R.hiep_2(R.truoc_tran(_tran45()),h)
+    x=[k for k in R.cham({'tot':[2.5,2.1,1.8],'card':[4.5,1.95,1.95],'hc':[0,1.95,1.95],'cor':[9.5,1.95,1.95]},h2,h,['Nha','Khach'])]
+    return ({m:cao(m) for m in R.TIN_MAY}=={'hc':'A','btts':'A','cor':'A','chc':'A','tgn':'A','tgk':'A','tot':'B','card':'C+'} and set(R.TIN_MAY)==set(R.NHOM)
+            and len(x)==8 and all(abs(k['p']-(R.TIN_MAY[k['mk']]*k['pm']+(1-R.TIN_MAY[k['mk']])*k['pf']))<1e-9 for k in x))
 def _ca45_cham():
     """Chấp live tính từ hiệp 2, Tài/Xỉu tính cả trận; kèo gốc cộng cả hiệp 1; RR sổ riêng, vốn theo tier."""
     from rules import keo_rung as R
@@ -3351,6 +3360,7 @@ def _ca45_ngung34h():
 CASES+=[('45','Mục 45(b)(c) – kỳ vọng hiệp 2 từ giá trước trận và hiệp 1; thiếu số thì không tự điền',_ca45_ky_vong),
         ('45','Mục 45(e)(f) – EV ≥ 5%, giá 1,80–2,60, lệch ≤ 15 điểm, mỗi nhóm một kèo, giá tối thiểu; khoảng giá khi chờ giá',_ca45_chon),
         ('45','Mục 45(e)(f)(h) – mỗi kèo rung có tier A/B/C+/C theo EV, chỉ A/B được vào, tier hiện trong tin',_ca45_tier),
+        ('45','Mục 45(e) – phần tin vào máy theo loại kèo, Tài/Xỉu bàn cao nhất B, thẻ cao nhất C+',_ca45_loai),
         ('45','Mục 45(d)(i) – chấp live tính từ hiệp 2, Tài/Xỉu cả trận, sổ riêng vốn theo tier',_ca45_cham),
         ('45','Mục 45(b)(d) – chỉ bảng live đang mở, giá chụp sau hết hiệp 1, nhận đúng giờ nghỉ',_ca45_nguon),
         ('45','Mục 45(a)(f)(g) – trận toàn tier C vẫn xét, không giá mới thì không đề xuất, báo tình trạng kèo trước trận',_ca45_tin),
