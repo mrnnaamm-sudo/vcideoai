@@ -1,0 +1,90 @@
+[
+ {
+  "home_team": "Braga",
+  "away_team": "Académico Viseu",
+  "commence_time": "2026-12-22T18:45:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-22T15:23:26Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Braga",
+        "price": 2.02,
+        "point": -1.25
+       },
+       {
+        "name": "Académico Viseu",
+        "price": 1.893,
+        "point": 1.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.935,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.952,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Sporting CP",
+  "away_team": "Estoril",
+  "commence_time": "2026-12-22T20:45:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-22T15:23:26Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Sporting CP",
+        "price": 1.833,
+        "point": -2.0
+       },
+       {
+        "name": "Estoril",
+        "price": 2.07,
+        "point": 2.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.926,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 1.943,
+        "point": 3.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
