@@ -3537,10 +3537,27 @@ def _ca33_viec_du_giai():
             and V.khop_tt(a,x,1) and not V.khop_tt(a,dict(x,vang=19),1) and not V.khop_tt(a,dict(a,vang=21),9) and not V.khop_tt(a,None))
 
 
+def _ca33_viec_cach_dem():
+    """Trọng tài (Nam 23/12 15:00 "tìm cho kỹ mà đối chiếu"): các trang đếm thẻ khác nhau (2 vàng, dự bị, HLV) → khớp khi trùng đúng
+    một cách đếm; còn lệch thì chỉ ra đúng trận."""
+    from khuon import anti_viec as V
+    the=[('Yellow',None),('YellowRed',None),('Yellow','coach'),('Yellow','not_on_pitch')]
+    md=dict(content=dict(matchFacts=dict(events=dict(events=[dict(type='Card',card=c,cardDescription=dict(localizedKey=k) if k else None) for c,k in the])),
+                         stats=dict(Periods=dict(All=dict(stats=[dict(stats=[dict(key='yellow_cards',stats=[1,0]),dict(key='red_cards',stats=[1,0])])])))))
+    cach=V.the_tung_cach(md)
+    a=dict(tran=1,vang=2,do=1,cach=[list(c) for c in cach],ds=[['2026-09-17','Málaga – Villarreal',2,1]])
+    x=dict(tran=1,vang=2,do=1)
+    tt=lambda v:dict(x,tung_tran=[dict(ngay='2026-09-17',tran='Málaga vs Villarreal',vang=v,do=1)])
+    return (cach==((2,1),(1,1),(1,1),(3,1)) and V.khop_tt(a,x) and V.khop_tt(a,dict(x,vang=1)) and V.khop_tt(a,dict(x,vang=3))
+            and not V.khop_tt(a,dict(x,do=0)) and not V.khop_tt(a,dict(x,vang=4)) and V.soi_tung_tran(a,tt(2))==[]
+            and 'máy 2 vàng 1 đỏ, Anti 4 vàng' in V.soi_tung_tran(a,tt(4))[0] and 'Anti không có' in V.soi_tung_tran(a,x)[0])
+
+
 CASES+=[('33','Anti việc chạy đều – máy đếm câu tìm thật, thiếu thì trả lại trong cùng hội thoại',_ca33_viec_giao_chat),
         ('33','Anti việc chạy đều – kiểm chéo không lộ số máy, soi ngược chọn một kèo nguy nhất',_ca33_viec_so_sanh),
         ('33','Anti việc chạy đều – gộp trọng tài FotMob viết hai tên',_ca33_viec_trong_tai),
-        ('33','Anti việc chạy đều – số liệu trọng tài, Elo đủ 8 giải',_ca33_viec_du_giai)]
+        ('33','Anti việc chạy đều – số liệu trọng tài, Elo đủ 8 giải',_ca33_viec_du_giai),
+        ('33','Anti việc chạy đều – trọng tài: đúng một cách đếm thẻ, lệch thì chỉ ra trận',_ca33_viec_cach_dem)]
 
 
 if __name__=='__main__':
