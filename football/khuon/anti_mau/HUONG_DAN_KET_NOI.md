@@ -26,6 +26,9 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 4. **Claude (02)** kiểm cơ bản theo mục 6a, giao **03** ghi + đọc ngược, báo 01, rồi **Claude 01** báo Nam.
 5. Anti lỗi hoặc chưa đăng nhập ở máy chạy lịch thì vẫn chốt như cũ (bộ máy tự lấy Pinnacle và FotMob), báo Nam một dòng.
 
+### Việc chạy đều khác (Nam 23/12/2026)
+Kiểm chéo kết quả, số liệu Serie A/Liga Portugal, soi ngược kèo A/B (đang thử): `khuon/anti_viec.py`, cách dùng ở `DIEU_PHOI_CODEX.md` mục 2c. Trên cloud Anti chỉ có tìm kiếm web, không mở được trang, nên mọi số phải kèm câu trích từ kết quả tìm.
+
 ## Quyền của Anti
 - Model Gemini 4 Hydrogen (High) (`--model gemini-4-hydrogen-high`, settings.json do `tools/khoi_phuc_dang_nhap.sh` ghi). Chạy ở chế độ `--mode accept-edits --sandbox`: chỉ tìm web và ghi tệp được giao. Không chạy shell, không git push, không ghi Sheet, không sửa A1/bộ máy.
 - Quy tắc: `GEMINI.md` (gốc kho) và kỹ năng `.agents/skills/anti-lay-du-lieu`, `.agents/skills/anti-t20`.

@@ -68,3 +68,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Đủ 50 kèo VÀO ĐƯỢC đã chấm: `python3 -B khuon/rung.py bao_cao`, báo Nam. Sai số máy không thấp hơn giá live thì nói thẳng là không có lợi thế. Không tự đổi ngưỡng.
 - Tier kèo rung (Nam 22/12 19:27) chia theo EV như mục 8: A ≥ 10%, B ≥ 5%, C+ ≥ 2%. CHƯA có số đo cho thấy tier A ăn hơn tier B; báo cáo 50 kèo phải tách RR theo tier và nói rõ điều này.
 - Theo dõi (23/12, Sporting CP 0–1 Estoril, góc H1 4–2): máy thấp hơn giá live nhiều ở góc đội mạnh đang bị dẫn (Xỉu tổng góc 13: máy 65%, giá 48%; Xỉu góc Sporting 10: 71% và 49%; Estoril +5 góc: 72% và 50%). Trần lệch 15 điểm đã chặn cả ba. Nghi máy tính thiếu mức ép góc của đội mạnh bị dẫn; mới một trận, chưa kết luận, không đổi hệ số. Khi đủ 50 kèo xem riêng nhóm này.
+
+## 13. Anti soi ngược kèo A/B (Nam 23/12/2026) – ĐANG THỬ, chỉ ghi để đo
+- Thử 22/12 trên 8 kèo C+ của hai trận: Anti báo nguy cả 8 (7 kèo mức cao), chỉ 4 kèo thua → không giúp chọn. Tin tìm được thì thật (8/8 tin thật, giả phân loại đúng). Hồ sơ: /mnt/project-files/thu_anti_4_viec_22-12/.
+- Từ 23/12: mỗi trận bắt chọn đúng MỘT kèo nguy nhất và cho khả năng thua riêng từng kèo. Sổ `results/anti_viec/<ngày>_soi.json`.
+- Đủ 30 kèo "nguy nhất" đã chấm: `python3 -B khuon/anti_viec.py bao_cao`, báo Nam. Nhóm nguy nhất không thua nhiều hơn hẳn nhóm A/B còn lại → đề xuất bỏ việc này.

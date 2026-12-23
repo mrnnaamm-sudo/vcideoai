@@ -3478,5 +3478,53 @@ CASES+=[('0','Mục 0(e)(g)(i) – 8 tab: A1, bộ máy và mọi nguồn cùng 
         ('0','FotMob lỗi khi lấy trang đội → coi như thiếu nguồn, lượt không sập (22/12)',_ca0_doi_rong)]
 
 
+# ---- việc chạy đều của Anti (Nam 23/12): kiểm chéo, số liệu, soi ngược – không đổi tier ----
+def _ca33_viec_giao_chat():
+    """Máy đếm câu tìm thật (trùng câu chỉ tính một), thiếu/sai → trả lại cùng hội thoại, tối đa VONG vòng; đủ → dừng."""
+    import json as _js
+    from khuon import anti_viec as V
+    def ev(q): return _js.dumps(dict(event='step_update',conversation_id='c1',step_update=dict(
+        tool_name='search_web',state='DONE',tool_info=dict(parameters=dict(query=q)))))
+    goi_lai=[]
+    def lam(so_cau,ghi):
+        def goi(prompt,ma,cho):
+            goi_lai.append((ma,prompt)); i=len(goi_lai)
+            if ghi: (cho/'ra.json').write_text(_js.dumps({'x':i}),encoding='utf-8')
+            return [ev(f'cau {i} {j}') for j in range(so_cau)]+[ev(f'CAU  {i} 0'),'rác']
+        return goi
+    d,n,loi,v=V.giao('đề','{}',6,lambda x:[],lam(3,True)); ok=(n,loi,v)==(6,[],2) and d=={'x':2}
+    ok=ok and goi_lai[0][0] is None and goi_lai[1][0]=='c1' and 'BỊ TRẢ LẠI' in goi_lai[1][1] and '3/6' in goi_lai[1][1]
+    goi_lai.clear(); d,n,loi,v=V.giao('đề','{}',1,lambda x:[],lam(2,False))
+    return ok and d is None and loi and v==V.VONG
+
+def _ca33_viec_so_sanh():
+    """Kiểm chéo: lệch thì bắt kiểm lại mà KHÔNG lộ số máy; điểm thẻ theo mục 12; soi ngược bắt chọn đúng một kèo."""
+    from khuon import anti_viec as V
+    the=[dict(ten='a',doi='khach',phut=42,loai='vang'),dict(ten='a',doi='khach',phut=55,loai='vang_thu_hai'),
+         dict(ten='HLV',doi='nha',phut=60,loai='do_truc_tiep',tren_san=False)]
+    t=dict(so=1,ht=[0,2],ft=[0,2],goc_h1=[4,0],goc_ft=None,the=the,nguon=[dict(muc=m,trich='câu trích dài đủ') for m in ('ht','ft','the')])
+    may={'9':dict(ht=[0,2],ft=[0,2],goc_h1=[7,0],goc_ft=[8,0],the=[0,3])}
+    m=dict(fid='9',nha='A',khach='B')
+    loi=V.kiem_cheo({'tran':[t]},[m],may); ss=V.so_sanh(t,may['9'])
+    ok=ss==dict(ht='khớp',ft='khớp',goc_h1='LỆCH',goc_ft='Anti thiếu',the='khớp') and len(loi)==2 and '7' not in ''.join(loi)
+    bc=[dict(noi_dung='x',trich='câu trích dài đủ',ngay='21/12')]*4
+    k=dict(so=1,bang_chung=bc,trai_chieu=[1],kha_nang_thua=dict(K1=60,K2=40),nguy_nhat='K1',vi_sao_chon='vì')
+    ds=[dict(m,ab=[dict(ma='K1'),dict(ma='K2')])]
+    return ok and not V.kiem_soi({'tran':[k]},ds) and V.kiem_soi({'tran':[dict(k,kha_nang_thua=dict(K1=60,K2=60))]},ds) \
+        and V.kiem_soi({'tran':[dict(k,nguy_nhat='K1, K2')]},ds)
+
+def _ca33_viec_trong_tai():
+    """FotMob viết một trọng tài bằng hai tên → gộp; tên viết đầy đủ trên web khớp đúng người."""
+    from khuon import anti_viec as V
+    ds=V.gop_ten([dict(ten=['Miguel Nogueira'],tran=9,vang=41,do=2),dict(ten=['Miguel Bertolo Nogueira'],tran=2,vang=8,do=1),
+                  dict(ten=['Miguel Fonseca'],tran=3,vang=15,do=2)])
+    return [(a['tran'],a['vang'],a['do']) for a in ds]==[(11,49,3),(3,15,2)] and V.tim_ten('Miguel Bértolo Nogueira',ds) is ds[0]
+
+
+CASES+=[('33','Anti việc chạy đều – máy đếm câu tìm thật, thiếu thì trả lại trong cùng hội thoại',_ca33_viec_giao_chat),
+        ('33','Anti việc chạy đều – kiểm chéo không lộ số máy, soi ngược chọn một kèo nguy nhất',_ca33_viec_so_sanh),
+        ('33','Anti việc chạy đều – gộp trọng tài FotMob viết hai tên',_ca33_viec_trong_tai)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
