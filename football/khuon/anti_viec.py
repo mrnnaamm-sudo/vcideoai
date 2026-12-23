@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from khuon import fotmob as FM, nap                                    # noqa: E402
+from khuon import espn, fotmob as FM, nap                                 # noqa: E402
 from khuon.anti import CO_AGY                                          # noqa: E402
 from khuon.dinh_danh import doi_key                                    # noqa: E402
 from khuon.giai import GIAI                                            # noqa: E402
@@ -263,7 +263,7 @@ def cheo(ngay, chon=None, goi=None):
 
 
 # ------------------------------------------------------------------ việc 4: trọng tài, phân công, Elo
-KHUON_SL = ('{"trong_tai":[{"ten":"tên đầy đủ","tran":0,"vang":0,"do":0,"pen":null,"trang":"","trich":""}],'
+KHUON_SL = ('{"trong_tai":[{"ten":"tên đầy đủ","tran":0,"vang":0,"do":0,"pen":null,"trang":"","trich":"","tung_tran":[{"ngay":"YYYY-MM-DD","tran":"Đội nhà – Đội khách","vang":0,"do":0}]}],'
             '"phan_cong":[{"tran":"Đội nhà – Đội khách","trong_tai":"tên hoặc Chưa công bố","trang":"","trich":"","ngay":""}],'
             '"elo":[{"doi":"đúng tên trong đề","elo":0,"trich":"","ngay":""}],"thieu":[{"muc":"","cau_da_tim":[]}]}')
 
@@ -273,29 +273,70 @@ def _tu(s):
     return {w for w in re.findall(r'[a-z]+', ''.join(c for c in s if not unicodedata.combining(c))) if len(w) > 2}
 
 
+# FotMob ghi sai mã trọng tài: {mã sai: mã đúng}. Málaga – Villarreal 17/09/2026 ghi "Miguel Ángel Chua Ortiz", thật là Ortiz Arias.
+MA_TT_SAI = {1001083402: 1001071534}
+
+
+def the_tung_cach(md):
+    """Vàng, đỏ của một trận theo bốn cách đếm các trang hay dùng: ((vàng, đỏ), ...).
+    1. mọi thẻ của cầu thủ, kể cả dự bị, thẻ vàng đầu của người bị 2 vàng vẫn tính; 2. như 1, bỏ dự bị;
+    3. thống kê tổng (2 vàng chỉ còn 1 đỏ); 4. như 1, thêm HLV."""
+    s = nap.stats_of(md['content'], 'All') or {}
+    tong = tuple(int(sum(nap._pair(s.get(k)) or (0, 0))) for k in ('yellow_cards', 'red_cards'))
+    ev = [e for e in ((md['content'].get('matchFacts') or {}).get('events') or {}).get('events') or [] if e.get('type') == 'Card']
+    if not ev:
+        return (tong,) * 4
+
+    def dem(bo):
+        c = [str(e.get('card')).replace(' ', '').lower() for e in ev
+             if (e.get('cardDescription') or {}).get('localizedKey') not in bo]
+        return sum(x in nap.THE_VANG for x in c), sum(x in nap.THE_DO for x in c)
+    return dem(('coach',)), dem(nap.THE_NGOAI_SAN), tong, dem(())
+
+
+def tt_espn(giai, m):
+    """Tên trọng tài từ ESPN khi FotMob bỏ trống; không tìm ra đúng một trận → None."""
+    t0 = dt.datetime.fromisoformat(m['status']['utcTime'][:10])
+    for lui in (0, 1):   # ngày của ESPN theo giờ Mỹ
+        try:
+            for e in espn.lich_ngay(giai, (t0 - dt.timedelta(days=lui)).strftime('%Y%m%d')):
+                doi = {c['homeAway']: _tu(c['team']['displayName']) for c in e['competitions'][0]['competitors']}
+                if all(doi.get(k, set()) & _tu(m[k]['name']) for k in ('home', 'away')):
+                    o = (espn.tran(giai, e['id']).get('gameInfo') or {}).get('officials') or []
+                    return next((x.get('displayName') or x.get('fullName') for x in o), None)
+        except (RuntimeError, KeyError, TypeError, ValueError):
+            continue
+    return None
+
+
 def dem_trong_tai(giai):
-    """Đếm từ trang trận FotMob mùa này, gộp theo mã trọng tài (FotMob viết một người bằng nhiều tên): [{ten, tran, vang, do}]."""
-    xong = [str(m['id']) for m in FM.giai(GIAI[giai]['fotmob'])['fixtures']['allMatches']
+    """Đếm từ trang trận FotMob mùa này, gộp theo trọng tài: [{ten, tran, vang, do, cach, ds}].
+    vang/do = thẻ của cầu thủ; cach = tổng theo từng cách đếm (the_tung_cach); ds = từng trận [ngày, trận, vàng, đỏ]."""
+    xong = [m for m in FM.giai(GIAI[giai]['fotmob'])['fixtures']['allMatches']
             if m['status'].get('finished') and not m['status'].get('cancelled')]
 
-    def mot(fid):
+    def mot(m):
         try:
-            md = FM.tran(fid)
+            md = FM.tran(str(m['id']))
             R = md['content']['matchFacts']['infoBox'].get('Referee') or {}
-            s = nap.stats_of(md['content'], 'All') or {}
-            y, r = nap._pair(s.get('yellow_cards')), nap._pair(s.get('red_cards'))
-            return (R.get('id') or R.get('text'), R.get('text'), sum(y or (0, 0)), sum(r or (0, 0))) if R.get('text') else None
+            ten = R.get('text') or tt_espn(giai, m)
+            ma = MA_TT_SAI.get(R.get('id'), R.get('id'))
+            return (ma or ten, None if R.get('id') in MA_TT_SAI else ten, the_tung_cach(md), m) if ten else None
         except (RuntimeError, KeyError, TypeError, ValueError):
             return None
     g = {}
     with ThreadPoolExecutor(6) as ex:
         for x in ex.map(mot, xong):
             if x:
-                a = g.setdefault(x[0], dict(ten=[], tran=0, vang=0, do=0))
-                a['ten'] += [x[1]] if x[1] not in a['ten'] else []
+                ma, ten, cach, m = x
+                a = g.setdefault(ma, dict(ten=[], tran=0, vang=0, do=0, cach=[[0, 0] for _ in cach], ds=[]))
+                a['ten'] += [ten] if ten and ten not in a['ten'] else []
                 a['tran'] += 1
-                a['vang'] += int(x[2])
-                a['do'] += int(x[3])
+                for c, (v, d) in zip(a['cach'], cach):
+                    c[0] += v
+                    c[1] += d
+                a['vang'], a['do'] = a['cach'][0]
+                a['ds'].append([m['status']['utcTime'][:10], f"{m['home']['name']} – {m['away']['name']}", *cach[0]])
     return gop_ten(g.values())
 
 
@@ -310,6 +351,9 @@ def gop_ten(ds):
             c[0]['ten'] += a['ten']
             for k in ('tran', 'vang', 'do'):
                 c[0][k] += a[k]
+            if a.get('cach'):
+                c[0]['cach'] = [[x + y for x, y in zip(u, v)] for u, v in zip(c[0]['cach'], a['cach'])]
+                c[0]['ds'] = c[0]['ds'] + a['ds']
         else:
             ra.append(dict(a, ten=list(a['ten'])))
     return sorted(ra, key=lambda a: -a['tran'])
@@ -324,12 +368,34 @@ def tim_ten(ten, ds):
 
 
 def khop_tt(a, x, thieu=0):
-    """Số trọng tài của Anti khớp máy; thieu = số trận FotMob không ghi trọng tài → Anti được nhiều hơn trong khoảng đó."""
+    """Số trọng tài của Anti khớp máy khi trùng đúng một cách đếm (the_tung_cach); thieu = số trận không nguồn nào ghi trọng tài
+    → Anti được nhiều hơn trong khoảng đó."""
     if not x or any(not isinstance(x.get(k), (int, float)) for k in ('tran', 'vang', 'do')):
         return False
     if x['tran'] == a['tran']:
-        return x['vang'] == a['vang'] and x['do'] == a['do']
+        return [x['vang'], x['do']] in [list(c) for c in a.get('cach') or [(a['vang'], a['do'])]]
     return a['tran'] < x['tran'] <= a['tran'] + thieu and x['vang'] >= a['vang'] and x['do'] >= a['do']
+
+
+def soi_tung_tran(a, x):
+    """Chỉ ra đúng trận làm lệch: so bảng từng trận của Anti (tung_tran) với máy → [chuỗi]."""
+    ra, con = [], list((x or {}).get('tung_tran') or [])
+    for ngay, tran, v, d in a.get('ds') or []:
+        t0 = dt.date.fromisoformat(ngay)
+
+        def dung(t):
+            try:
+                return abs((dt.date.fromisoformat(str(t.get('ngay'))[:10]) - t0).days) <= 1 and _tu(t.get('tran')) & _tu(tran)
+            except ValueError:
+                return False
+        t = next((t for t in con if dung(t)), None)
+        if t is None:
+            ra.append(f'{ngay} {tran}: Anti không có')
+            continue
+        con.remove(t)
+        if (t.get('vang'), t.get('do')) != (v, d):
+            ra.append(f"{ngay} {tran}: máy {v} vàng {d} đỏ, Anti {t.get('vang')} vàng {t.get('do')} đỏ")
+    return ra + [f"{t.get('ngay')} {t.get('tran')}: máy không có" for t in con]
 
 
 def bang_bxh(giai):
@@ -350,7 +416,7 @@ def so_lieu(giai, tu, den, goi=None):
     thieu_tt = da_xong - sum(a['tran'] for a in dem)
     bxh = bang_bxh(giai) if GIAI[giai]['elo'] == 'bxh' else None   # J1: ClubElo không có, Elo tính từ bảng xếp hạng
     pham_vi = ', chỉ vòng phân hạng và vòng trong, không tính vòng loại' if giai in ('CL', 'EL') else ''
-    can = [a for a in dem if a['tran'] >= 3][:15]
+    can = [a for a in dem if a['tran'] >= 3 and a['ten']][:15]
     doi = sorted({m[s]['name'] for m in sap for s in ('home', 'away')})
     ten_tran = [f"{m['home']['name']} – {m['away']['name']} ({nap.vn(m['status']['utcTime']).strftime('%d/%m %H:%M')} giờ VN)" for m in sap]
 
@@ -361,7 +427,12 @@ def so_lieu(giai, tu, den, goi=None):
             if not t or any(t[0].get(k) is None for k in ('tran', 'vang', 'do')):
                 loi.append(f"trọng tài {max(a['ten'], key=len)}: thiếu số trận, vàng hoặc đỏ mùa này")
             elif not khop_tt(a, t[0], thieu_tt):
-                loi.append(f"trọng tài {max(a['ten'], key=len)}: kiểm lại số trận/vàng/đỏ, chỉ tính {GIAI[giai]['ten']} mùa này{pham_vi}")
+                tt = t[0].get('tung_tran') or []
+                du = len(tt) == t[0]['tran'] and all(sum(y.get(k) or 0 for y in tt) == t[0][k] for k in ('vang', 'do'))
+                loi.append(f"trọng tài {max(a['ten'], key=len)}: số trận/vàng/đỏ chưa đúng, chỉ tính {GIAI[giai]['ten']} mùa này{pham_vi}. " + (
+                    'Đọc lại tường thuật từng trận trong tung_tran, sửa trận sai' if du else
+                    'Các trang tổng hợp đếm khác nhau nên KHÔNG chép số tổng: tìm từng trận người này bắt, ghi đủ vào tung_tran '
+                    '(ngày, trận, thẻ vàng, thẻ đỏ của cầu thủ theo tường thuật) rồi tự cộng'))
             elif not t[0].get('trich'):
                 loi.append(f"trọng tài {max(a['ten'], key=len)}: chưa có câu trích")
         if bxh is None:
@@ -376,7 +447,7 @@ def so_lieu(giai, tu, den, goi=None):
         return loi
 
     de = (f"Bạn thu thập số liệu {GIAI[giai]['ten']} mùa 2026/27. KHÔNG dùng FotMob.\n"
-          '1. Từng trọng tài dưới đây: số trận, tổng thẻ vàng, tổng thẻ đỏ, số phạt đền CHỈ ở giải này mùa này' + pham_vi + ' (WhoScored, Transfermarkt, '
+          '1. Từng trọng tài dưới đây: số trận, tổng thẻ vàng, tổng thẻ đỏ của CẦU THỦ (không tính HLV), số phạt đền CHỈ ở giải này mùa này' + pham_vi + ' (WhoScored, Transfermarkt, '
           'worldfootball, zerozero, footystats...): ' + '; '.join(max(a['ten'], key=len) for a in can) +
           '\n2. Trọng tài được phân công cho các trận sắp tới (trang liên đoàn, báo thể thao bản địa):\n- ' + '\n- '.join(ten_tran) +
           ('\n3. Điểm Elo hiện tại trên clubelo.com của: ' if bxh is None else
@@ -389,7 +460,8 @@ def so_lieu(giai, tu, den, goi=None):
     for a in can:
         t = next((x for x in d['trong_tai'] if tim_ten(x['ten'], dem) is a), None)
         bang.append(dict(ten=max(a['ten'], key=len), may={k: a[k] for k in ('tran', 'vang', 'do')}, anti=t,
-                         khop=khop_tt(a, t, thieu_tt)))
+                         khop=khop_tt(a, t, thieu_tt), may_cach=a['cach'], may_tung_tran=a['ds'],
+                         lech=[] if khop_tt(a, t, thieu_tt) else soi_tung_tran(a, t)))
     elo = []
     for x in d.get('elo') or []:
         e = nap.elo_club(x.get('doi') or '')
@@ -406,6 +478,8 @@ def so_lieu(giai, tu, den, goi=None):
     for b in bang:
         if not b['khop']:
             print(f"  Trọng tài {b['ten']}: máy {b['may']}, Anti " + (str({k: b['anti'].get(k) for k in ('tran', 'vang', 'do')}) if b['anti'] else 'chưa có'))
+            for x in b['lech']:
+                print('    ' + x)
     print('Lưu', p.relative_to(ROOT))
     return p
 
