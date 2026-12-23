@@ -2,7 +2,7 @@
 
   python3 -B khuon/anti_viec.py cheo --ngay 2026-12-26 [--tran 'PL:Arsenal,...']
       Kiểm chéo kết quả (lượt chấm, SAU ket_qua.py, TRƯỚC khi gửi luồng 03): Anti tìm nguồn ngoài FotMob, máy so.
-  python3 -B khuon/anti_viec.py so_lieu --giai SA,PT --tu 2027-01-02 --den 2027-01-06
+  python3 -B khuon/anti_viec.py so_lieu --tu 2027-01-02 --den 2027-01-06   # cả 8 giải; thêm --giai PL,LL nếu chỉ cần vài giải
       Trước mỗi vòng Serie A, Liga Portugal: trọng tài mùa này, phân công, Elo các đội sắp đá.
   python3 -B khuon/anti_viec.py soi --ngay 2026-12-26 [--tran ...]
       ĐANG THỬ: soi ngược kèo A/B (sau lượt phân tích). Mỗi trận chọn MỘT kèo nguy nhất. Chỉ ghi để đo.
@@ -323,6 +323,21 @@ def tim_ten(ten, ds):
     return ds[diem[0][1]]
 
 
+def khop_tt(a, x, thieu=0):
+    """Số trọng tài của Anti khớp máy; thieu = số trận FotMob không ghi trọng tài → Anti được nhiều hơn trong khoảng đó."""
+    if not x or any(not isinstance(x.get(k), (int, float)) for k in ('tran', 'vang', 'do')):
+        return False
+    if x['tran'] == a['tran']:
+        return x['vang'] == a['vang'] and x['do'] == a['do']
+    return a['tran'] < x['tran'] <= a['tran'] + thieu and x['vang'] >= a['vang'] and x['do'] >= a['do']
+
+
+def bang_bxh(giai):
+    """BXH FotMob (giải tính Elo theo bảng, mục 25): {tên: (hạng, điểm, hiệu số)}."""
+    tb = FM.giai(GIAI[giai]['fotmob'])['table'][0]['data']['table']['all']
+    return {x['name']: (x['idx'], x['pts'], x['goalConDiff']) for x in tb}
+
+
 def so_lieu(giai, tu, den, goi=None):
     sap = [m for m in FM.giai(GIAI[giai]['fotmob'])['fixtures']['allMatches']
            if not m['status'].get('finished') and tu <= nap.vn(m['status']['utcTime']).strftime('%Y-%m-%d') <= den]
@@ -330,6 +345,11 @@ def so_lieu(giai, tu, den, goi=None):
         print(f'SỐ LIỆU {giai}: không có trận từ {tu} đến {den}')
         return None
     dem = dem_trong_tai(giai)
+    da_xong = sum(bool(m['status'].get('finished')) and not m['status'].get('cancelled')
+                  for m in FM.giai(GIAI[giai]['fotmob'])['fixtures']['allMatches'])
+    thieu_tt = da_xong - sum(a['tran'] for a in dem)
+    bxh = bang_bxh(giai) if GIAI[giai]['elo'] == 'bxh' else None   # J1: ClubElo không có, Elo tính từ bảng xếp hạng
+    pham_vi = ', chỉ vòng phân hạng và vòng trong, không tính vòng loại' if giai in ('CL', 'EL') else ''
     can = [a for a in dem if a['tran'] >= 3][:15]
     doi = sorted({m[s]['name'] for m in sap for s in ('home', 'away')})
     ten_tran = [f"{m['home']['name']} – {m['away']['name']} ({nap.vn(m['status']['utcTime']).strftime('%d/%m %H:%M')} giờ VN)" for m in sap]
@@ -340,37 +360,46 @@ def so_lieu(giai, tu, den, goi=None):
             t = [x for x in d['trong_tai'] if tim_ten(x['ten'], dem) is a]
             if not t or any(t[0].get(k) is None for k in ('tran', 'vang', 'do')):
                 loi.append(f"trọng tài {max(a['ten'], key=len)}: thiếu số trận, vàng hoặc đỏ mùa này")
-            elif [t[0][k] for k in ('tran', 'vang', 'do')] != [a[k] for k in ('tran', 'vang', 'do')]:
-                loi.append(f"trọng tài {max(a['ten'], key=len)}: kiểm lại số trận/vàng/đỏ, chỉ tính {GIAI[giai]['ten']} mùa này")
+            elif not khop_tt(a, t[0], thieu_tt):
+                loi.append(f"trọng tài {max(a['ten'], key=len)}: kiểm lại số trận/vàng/đỏ, chỉ tính {GIAI[giai]['ten']} mùa này{pham_vi}")
             elif not t[0].get('trich'):
                 loi.append(f"trọng tài {max(a['ten'], key=len)}: chưa có câu trích")
-        co = {x.get('doi'): x.get('elo') for x in d['elo']}
-        loi += [f'Elo {x}: thiếu' for x in doi if not co.get(x)]
+        if bxh is None:
+            co = {x.get('doi'): x.get('elo') for x in d['elo']}
+            loi += [f'Elo {x}: thiếu' for x in doi if not co.get(x)]
+        else:
+            co = {x.get('doi'): x for x in d['bxh']}
+            loi += [f'bảng xếp hạng {x}: thiếu hoặc cần kiểm lại hạng, điểm, hiệu số' for x in doi
+                    if tuple((co.get(x) or {}).get(k) for k in ('hang', 'diem', 'hieu_so')) != bxh.get(x)]
         if len(d['phan_cong']) < len(sap):
             loi.append(f"phân công: mới {len(d['phan_cong'])}/{len(sap)} trận (chưa công bố thì ghi rõ Chưa công bố)")
         return loi
 
     de = (f"Bạn thu thập số liệu {GIAI[giai]['ten']} mùa 2026/27. KHÔNG dùng FotMob.\n"
-          '1. Từng trọng tài dưới đây: số trận, tổng thẻ vàng, tổng thẻ đỏ, số phạt đền CHỈ ở giải này mùa này (WhoScored, Transfermarkt, '
+          '1. Từng trọng tài dưới đây: số trận, tổng thẻ vàng, tổng thẻ đỏ, số phạt đền CHỈ ở giải này mùa này' + pham_vi + ' (WhoScored, Transfermarkt, '
           'worldfootball, zerozero, footystats...): ' + '; '.join(max(a['ten'], key=len) for a in can) +
           '\n2. Trọng tài được phân công cho các trận sắp tới (trang liên đoàn, báo thể thao bản địa):\n- ' + '\n- '.join(ten_tran) +
-          '\n3. Điểm Elo hiện tại trên clubelo.com của: ' + '; '.join(doi))
-    d, n, loi, v = giao(de, KHUON_SL, TIM['so_lieu'], kiem, goi)
+          ('\n3. Điểm Elo hiện tại trên clubelo.com của: ' if bxh is None else
+           '\n3. Bảng xếp hạng hiện tại (hạng, điểm, hiệu số bàn thắng bại) của: ') + '; '.join(doi))
+    khuon = KHUON_SL if bxh is None else re.sub(r'"elo":\[.*?\]', '"bxh":[{"doi":"đúng tên trong đề","hang":0,"diem":0,"hieu_so":0,"trich":""}]', KHUON_SL)
+    d, n, loi, v = giao(de, khuon, TIM['so_lieu'], kiem, goi)
     if d is None:
         raise LoiAnti('Anti không ghi được tệp số liệu: ' + '; '.join(loi))
     bang = []
     for a in can:
         t = next((x for x in d['trong_tai'] if tim_ten(x['ten'], dem) is a), None)
         bang.append(dict(ten=max(a['ten'], key=len), may={k: a[k] for k in ('tran', 'vang', 'do')}, anti=t,
-                         khop=bool(t) and all(t.get(k) == a[k] for k in ('tran', 'vang', 'do'))))
+                         khop=khop_tt(a, t, thieu_tt)))
     elo = []
-    for x in d['elo']:
+    for x in d.get('elo') or []:
         e = nap.elo_club(x.get('doi') or '')
         elo.append(dict(x, may=e[0] if e else None))
     p = _luu(f'{tu}_so_lieu_{giai}.json', dict(giai=giai, tu=tu, den=den, thu_luc=dt.datetime.now(VN).isoformat(timespec='minutes'),
-             so_lan_tim=n, vong=v, con_thieu=loi, trong_tai=bang, elo=elo, phan_cong=d['phan_cong'], thieu=d.get('thieu')))
+             so_lan_tim=n, vong=v, con_thieu=loi, trong_tai=bang, elo=elo, bxh=[dict(x, may=bxh.get(x.get('doi'))) for x in d.get('bxh') or []] if bxh else None, phan_cong=d['phan_cong'], thieu=d.get('thieu')))
     print(f"SỐ LIỆU {giai} {tu}–{den}: trọng tài khớp {sum(b['khop'] for b in bang)}/{len(bang)} • phân công đã có "
-          f"{sum('chưa' not in str(x.get('trong_tai')).lower() for x in d['phan_cong'])}/{len(sap)} • Elo {len(elo)}/{len(doi)}")
+          f"{sum('chưa' not in str(x.get('trong_tai')).lower() for x in d['phan_cong'])}/{len(sap)} • " +
+          (f'Elo {len(elo)}/{len(doi)}' if bxh is None else 'BXH khớp ' + str(sum(
+              (x.get('hang'), x.get('diem'), x.get('hieu_so')) == bxh.get(x.get('doi')) for x in d['bxh'])) + f'/{len(doi)}'))
     lech = [f"{x['doi']} máy {x['may']}, web {x['elo']}" for x in elo if x.get('elo') and (x['may'] is None or abs(x['may'] - x['elo']) > 3)]
     if lech:
         print('Elo máy cũ hoặc thiếu (chạy khuon/elo_moi.py trước lượt phân tích): ' + '; '.join(lech))
@@ -500,10 +529,16 @@ def main(argv=None):
         if x.viec == 'bao_cao':
             bao_cao()
         elif x.viec == 'so_lieu':
-            if not (x.giai and x.tu and x.den):
-                ap.error('so_lieu cần --giai --tu --den')
-            for g in x.giai.split(','):
-                so_lieu(g, x.tu, x.den)
+            if not (x.tu and x.den):
+                ap.error('so_lieu cần --tu --den (không ghi --giai = cả 8 giải)')
+            hong = 0
+            for g in (x.giai.split(',') if x.giai else GIAI):   # một giải hỏng không chặn giải sau
+                try:
+                    so_lieu(g, x.tu, x.den)
+                except LoiAnti as exc:
+                    hong = 1
+                    print(f'ANTI KHÔNG CHẠY ĐƯỢC (so_lieu {g}): {exc}')
+            return hong
         elif not x.ngay:
             ap.error(f'{x.viec} cần --ngay')
         else:
