@@ -3642,5 +3642,39 @@ CASES+=[('33','Anti việc chạy đều – máy đếm câu tìm thật, thi�
         ('33','Anti việc chạy đều – trọng tài: đúng một cách đếm thẻ, lệch thì chỉ ra trận',_ca33_viec_cach_dem)]
 
 
+
+def _ca_co_odds():
+    """Cờ odds lạ (Nam 23/12): đúng chỗ, đúng giải, từ 26/12 giờ VN; chỉ thêm trường co_odds, không đổi tier hay R."""
+    import copy, json, tempfile
+    from pathlib import Path
+    from rules import co_odds as C
+    def tran(tab,hc,mk,side,line,t='B',kick='2026-12-26T15:00:00.000Z',odds=1.9,**kw):
+        chung=dict(tab=tab,mid=tab+'1',row=600,time='22:00',lab='X (Nhà) – Y (Khách)',kick=kick,rdx=dict(r=1.0))
+        ds=[dict(chung,mk='hc',side=0,line=hc,odds=1.9,t='C')]
+        if mk=='hc': ds=[]
+        return ds+[dict(chung,mk=mk,side=side,line=line,odds=odds,t=t,**kw)]
+    def co(*a,**kw):
+        ds=tran(*a,**kw); goc=copy.deepcopy(ds); C.gan(ds); ra=ds[-1].pop('co_odds',[]); [o.pop('co_odds',None) for o in ds]
+        return ra if ds==goc else 'ĐỔI TRƯỜNG KHÁC'
+    ok=co('PL',-1.0,'chc',1,-2.5)==['chap_goc_doi_yeu'] and co('PL',1.0,'chc',0,2.5)==[] and co('PL',-1.0,'chc',0,-2.5)==[]
+    ok&=co('BL',-1.0,'chc',1,-2.5)==[] and co('J1',-1.0,'chc',1,-2.5)==[]
+    ok&=co('PL',-1.25,'cor',1,10)==['xiu_goc_lech_suc'] and co('PL',-1.0,'cor',1,10)==[] and co('LL',-1.5,'cor',1,10)==[]
+    ok&=co('CL',0.5,'card',1,4.5)==['xiu_the_can_suc'] and co('CL',0.75,'card',1,4.5)==[] and co('CL',None,'card',1,4.5)==[]
+    ok&=co('LL',None,'hc',1,-0.5)==['ll_doi_yeu'] and co('LL',None,'hc',0,-0.5)==[] and co('LL',None,'hc',0,0)==[] and co('PL',None,'hc',1,-0.5)==[]
+    ok&=co('BL',-0.5,'tot',1,3.0)==['bl_xiu'] and co('BL',-0.5,'tot',0,3.0)==[] and co('PL',-0.5,'tot',1,3.0)==[]
+    # ngày tính theo giờ VN: 25/12 17:30 UTC = 26/12 00:30
+    ok&=co('PL',-1.0,'chc',1,-2.5,kick='2026-12-25T16:30:00.000Z')==[] and co('PL',-1.0,'chc',1,-2.5,kick='2026-12-25T17:30:00.000Z')!=[]
+    ok&=co('PL',-1.0,'chc',1,-2.5,odds=None)==[]
+    b=C.gan(tran('PL',-1.0,'chc',1,-2.5))[-1]; c=C.gan(tran('PL',-1.0,'chc',1,-2.5,t='C+'))[-1]
+    ok&='ĐANG THỬ' in C.tin(b,'Y +2,5 góc') and C.tin(c,'') is None
+    with tempfile.TemporaryDirectory() as td:
+        keo=[dict(o,res=r) for o,r in zip(tran('PL',-1.0,'chc',1,-2.5),('Thắng','Thua'))]
+        (Path(td)/'ket_qua_26-12.json').write_text(json.dumps(dict(ngay='2026-12-26',keo=keo)),encoding='utf-8')
+        (Path(td)/'ket_qua_25-12.json').write_text(json.dumps(dict(ngay='2026-12-25',keo=keo)),encoding='utf-8')
+        bc=C.bao_cao(thu_muc=td)
+    return ok and '| Có cờ | 1 | 0–1, -1,00R | 0–1, -1,00R |' in bc and '| Không cờ | 1 | 1–0, +0,90R | chưa có kèo |' in bc
+CASES+=[('0','Cờ odds lạ (ĐANG THỬ) – đúng giải và loại kèo, từ 26/12, không đổi tier/R; báo cáo tách có cờ và không cờ',_ca_co_odds)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
