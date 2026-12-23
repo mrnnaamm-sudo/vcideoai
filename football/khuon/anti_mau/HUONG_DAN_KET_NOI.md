@@ -23,7 +23,7 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 1. Lịch chốt trên cloud chạy khoảng **T−35**.
 2. **Anti** chạy `anti.py chay <GIAI> <ngày> t20 --tran '<Đội nhà>' --phut 10`: chụp giá ở đúng mốc đã phân tích, mốc chính mới, XI chính thức, trọng tài, tin lực lượng mới. Gói phải chụp trong 35 phút trước giờ đá (C33.2).
 3. **Codex** chạy `chot.py` (tự nạp gói t20), đánh giá lại so với lần phân tích trước, cổng chặn ĐẠT 0 lỗi.
-4. **Claude (02)** kiểm cơ bản theo mục 6a, giao **03** ghi + đọc ngược, báo 01, rồi **Claude 01** báo Nam.
+4. **Claude (02)** kiểm kỹ từng kèo (Nam 23/12/2026, `DIEU_PHOI_CODEX.md` mục 2, dòng KIỂM KỸ), giao **03** ghi + đọc ngược, báo 01, rồi **Claude 01** báo Nam.
 5. Anti lỗi hoặc chưa đăng nhập ở máy chạy lịch thì vẫn chốt như cũ (bộ máy tự lấy Pinnacle và FotMob), báo Nam một dòng.
 
 ### Việc chạy đều khác (Nam 23/12/2026)
