@@ -10,7 +10,7 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'hc_h1':('Chấp bàn H1','chinh_thuc'),'tot_h1':('Tài/Xỉu bàn H1','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='8d66adb3cda3'
+A1_VERSION='e7dee144d95b'
 # Mục 32(f) (Nam 18/12): MỌI việc giao Codex, mọi tab, chạy mô hình này ở mức suy luận này (tools/codex_chay.sh, tools/codex_cau_hinh.py).
 CODEX_MO_HINH='gpt-6.3-astra'
 CODEX_SUY_LUAN='high'
@@ -18,7 +18,7 @@ CODEX_SUY_LUAN='high'
 from khuon.giai import CUP_CHAU_LUC, VDQG
 MAU_GIAI=(*VDQG.values(),*CUP_CHAU_LUC)
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "c656364a4952", "0": "544671fd077a", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "75cbf34fe73b", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "75efdfd4c60d", "13": "805ae2ed46cc", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "6d309729cadc", "18": "656eba1c2612", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "0797b0a7934e", "31": "64bbca7a18a4", "32": "0933542f6ce2", "33": "9f245dad81eb", "34": "4ae2de82b938", "35": "49d0eed48217", "36": "bf64898e34e8", "37": "bd14602d3187", "38": "0f2e61297e79", "39": "eb7352d58033", "40": "742105737ac5", "41": "1ed387f05788", "42": "7e85db501583", "43": "25ca34b629ad", "44": "6b5638541128", "45": "181af8008d4a"}
+MUC_HASH={"đầu": "c656364a4952", "0": "544671fd077a", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "77ee0454a44d", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "75efdfd4c60d", "13": "927f114cfa64", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "6d309729cadc", "18": "656eba1c2612", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "a60bcf2a03f4", "30": "0797b0a7934e", "31": "64bbca7a18a4", "32": "0933542f6ce2", "33": "9f245dad81eb", "34": "4ae2de82b938", "35": "49d0eed48217", "36": "bf64898e34e8", "37": "bd14602d3187", "38": "0f2e61297e79", "39": "eb7352d58033", "40": "742105737ac5", "41": "1ed387f05788", "42": "7e85db501583", "43": "25ca34b629ad", "44": "6b5638541128", "45": "181af8008d4a"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={
@@ -35,7 +35,7 @@ REG={
  10:dict(loai='trinh_bay',noi='định dạng có điều kiện của tab'),
  11:dict(loai='du_lieu',noi='tái dùng tệp đã tải (g/, d28/fm, j1/fm)'),
  12:dict(loai='mo_hinh',noi='khuon/nap.the_su_kien, diem_the (luật Pinnacle: vàng + 2×đỏ theo sự kiện, bỏ HLV/dự bị/hiệp phụ; mẫu phong độ, đối đầu, anti_may, ket_qua dùng chung); cổng C33.8'),
- 13:dict(loai='quy_trinh',noi='lịch chấm kết quả sau trận (chỉ 06:07, cách gọn mục 6)'),
+ 13:dict(loai='quy_trinh',noi='lịch chấm kết quả sau trận (chỉ 06:07 sáng có trận, cách gọn mục 6)'),
  14:dict(loai='cham',buoc=('14(8)','14(8b)','14(2)','14(1)'),thi_truong={'hc':('14(8)','14(8b)','14(2)','14(1)'),'tot':('14(8b)','14(1)'),'cor':('14(8b)',),'h1':('14(8b)',),'chc':('14(8)','14(8b)','14(2)')}),
  15:dict(loai='cham',buoc='15',thi_truong=ALL),
  16:dict(loai='cham',buoc='16',thi_truong=ALL),
