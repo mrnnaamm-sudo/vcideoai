@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from khuon.dinh_danh import doi_key
-from rules import kiem_lech_tt
+from rules import kiem_lech_tt, r_de_xuat as RDX
 from rules.doi_tier import cua
 
 GIA_GIAM = 0.03      # giá đang có thấp hơn giá chốt từ 3% thì nhắc
@@ -82,6 +82,7 @@ def dong_keo(o, anh):
     pe = (o['ev'] + 1) / o['odds']
     dong = [f"  {nhan}: {truoc}@{o['odds']} {o['t']} • EV {o['ev']:+.1%} • xác suất {pe:.1%}, giá công bằng {o['pf']:.1%}, "
             f"mẫu {o['ps']:.1%}, mô hình {o['pm']:.1%}" + (f" • {o['r37']['txt']}" if o.get('r37') else '')
+            + (f" • R đề xuất {RDX.chu(o['rdx']['r'])} ({o['rdx']['ly']})" if o.get('rdx') else '')
             + (f" • Ưu tiên {o['pri']}" if o.get('pri') else '')]
     ha = [f'{m}: {k} → {d}' for m, k, d in o['steps'] if d]
     if ha or o['t'] in ('A', 'B'):

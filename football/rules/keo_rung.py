@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from model import ev_margin, nb_pmf, pois, settle                       # noqa: E402
+from rules import r_de_xuat as RDX                                      # noqa: E402
 from rules.rr_tier import von                                           # noqa: E402
 
 CANH_BAO = 'Kèo rung chưa có số liệu chứng minh lời'
@@ -222,6 +223,8 @@ def cham(gia, h2, h1, ten):
                   'máy lệch giá quá nhiều' if pm - pf > LECH_MAX else 'không đủ lời' if ev < EV_VAO else None)
             ra.append(dict(mk=mk, line=line, side=side, odds=o, pm=pm, pf=pf, p=p, ev=ev, t=tier(ev, o, pm - pf), san=max(GIA_MIN, (1 + EV_SAN) / p),
                            cua=cua(mk, line, side, ten), ly_do=ly, vao=False))
+    for x in ra:   # mục 46: R đề xuất, chỉ tier A/B được vào nên tier khác 0R
+        x['r'] = RDX.tinh(x['t'], x['ev'], x['odds'], x['mk'], bo=None if x['t'] in ('A', 'B') else 'kèo rung chỉ vào tier A/B')['r']
     ra.sort(key=lambda x: -x['ev'])
     nhom = set()
     for x in ra:
@@ -292,11 +295,15 @@ def rr(kq, odds):
     return None if kq is None else kq * (odds - 1) if kq > 0 else float(kq)
 
 
+def _von(x):
+    return von(x['t']) if x.get('r') is None else x['r']   # sổ trước 24/12 chưa có R đề xuất
+
+
 def _dong_rr(ten, keo):
     if not keo:
         return None
-    v = sum(von(x['t']) for x in keo)
-    r = sum(von(x['t']) * rr(x['kq'], x['odds']) for x in keo)
+    v = sum(_von(x) for x in keo)
+    r = sum(_von(x) * rr(x['kq'], x['odds']) for x in keo)
     return (f"{ten}: {len(keo)} kèo, thắng {sum(x['kq'] > 0 for x in keo)} – thua {sum(x['kq'] < 0 for x in keo)}, "
             f"{so(round(r, 2), True)}R trên vốn {so(v)}R")
 

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import ghi_sheet_sa as G                                               # noqa: E402
 from khuon.giai import GIAI                                            # noqa: E402
 from khuon.ke_hoach import coord, dia_chi                              # noqa: E402
+from rules import r_de_xuat as RDX                                     # noqa: E402
 from rules.keo_rung import CANH_BAO, phan_tram, so                     # noqa: E402
 from rules.khung_rung import keo_vao                                   # noqa: E402
 
@@ -38,11 +39,12 @@ def dong(ngay, x, t):
     h = t['h1']
     gia_luc = dt.datetime.fromtimestamp(t['luc_gia'], VN).strftime('Giá lúc %H:%M %d/%m') if t.get('luc_gia') else ''
     may = f"máy {phan_tram(goc['pm'])}, giá {phan_tram(goc['pf'])}, EV {so(round(100 * goc['ev'], 1), True)}%"
+    r_dx = f" • R đề xuất {RDX.chu(x['von'])}" if RDX.ap(ngay) else ''   # mục 46
     return dict(ngay=(ngay - dt.date(1899, 12, 30)).days, tran=x['tran'], phan_tich=x['cua'], gia=round(x['odds'], 3),
                 mau_keo=f"H1 {_cap(h.get('ban'))} • góc {_cap(h.get('goc'))} • sút {_cap(h.get('sut'))} • thẻ vàng {_cap(h.get('vang'))}"
                         + (f" • THẺ ĐỎ {_cap(h['do'])}" if sum(h.get('do') or [0]) else ''),
-                can_cu=f'{may} • {CANH_BAO}', tier=x['t'], nguon=gia_luc,
-                ket_luan=f"Ưu tiên {x['pri']} • KÈO RUNG giờ nghỉ • tier {x['t']} • {may} • dưới {so(round(goc['san'], 2))} thì bỏ",
+                can_cu=f'{may} • {CANH_BAO}', tier=x['t'], nguon=x['von'] if RDX.ap(ngay) else gia_luc,
+                ket_luan=f"Ưu tiên {x['pri']} • KÈO RUNG giờ nghỉ • tier {x['t']}{r_dx} • {may} • dưới {so(round(goc['san'], 2))} thì bỏ",
                 thuc_te=t.get('thuc_te') or '', ket_qua=x['res'] if t.get('ft') else '',
                 gio=round((kick.hour * 60 + kick.minute) / 1440, 9))
 

@@ -17,6 +17,7 @@ from khuon.ke_hoach import _doi_so, addr, coord
 from rules.rr_tier import loi_r37, loi_rr_tier, them_rr_tier
 from rules.doi_chot import loi_doi_chot, them_doi_chot
 from rules.khung_rung import loi_khung_rung, them_khoi_rung
+from rules import r_de_xuat as RDX
 
 NGAY = 'IF(ISNUMBER($B$1);$B$1;IFERROR(DATEVALUE($B$1);0))'
 MAU_NGAY_CU = re.compile(r'IF\(ISNUMBER\(\$B\$1\);\$B\$1;IFERROR\(DATEVALUE\(\$B\$1\);0\)\)=(\d{5})$')
@@ -114,8 +115,13 @@ def ke_hoach_j1(source):
             moi = them_rr_tier(them_khoi_35(moi, HET_KEO))   # mục 35 khối 7 + mục 17 RR theo tier (khung J1 riêng)
             moi = them_doi_chot(moi, cf['cot'], HET_KEO)      # mục 38: đổi tier/TOP/Ưu tiên lúc chốt + RR 2 dòng/nhóm
             moi = them_khoi_rung(moi, cf['cot'], cf['vung_rung'])   # mục 45(j): khối KÈO RUNG + RR kèo rung
+            moi = RDX.them_khung(moi, cf['cot'], HET_KEO, cf['vung_rung'])   # mục 46: ô R đề xuất, vốn RR = R đề xuất
         if moi != cur:
             out[cell] = moi
+    a3 = str(source.get('A3', ''))
+    if a3.startswith('=IF(ISNUMBER($B$1);') and RDX.NHAN_TIER not in a3:   # mục 46
+        _, cu, rest = _doi_so(a3[1:], 'IF')
+        out['A3'] = f"=IF(ISNUMBER($B$1);{RDX.nhan_a3(cu, '$B$1')};{rest})"
     return out
 
 
@@ -187,6 +193,7 @@ def a5_chuan(a5_mau):
     from khuon.giai import COT, GIAI
     out = them_doi_chot(out, COT, HET_KEO)   # mục 38 (Nam 18/12): đổi tier/TOP/Ưu tiên lúc chốt T−20 + RR 2 dòng/nhóm
     out = them_khoi_rung(out, COT, GIAI['PL']['vung_rung'])   # mục 45(j) (Nam 22/12): khối KÈO RUNG + RR kèo rung
+    out = RDX.them_khung(out, COT, HET_KEO, GIAI['PL']['vung_rung'])   # mục 46 (Nam 23/12): ô R đề xuất, vốn RR = R đề xuất
     if re.search(r'(?<![\d$])4636\d(?!\d)', out):
         raise ValueError('Mẫu A5 còn ngày cứng')
     return out
@@ -200,7 +207,7 @@ def khung_chuan(ma, source, a5_mau):
     so_tt = len(cf['tt'])
     a2 = (f'Giờ Việt Nam • Mẫu 15 trận gần nhất (VĐQG + cúp châu lục) • {so_tt} thị trường/trận • '
           'Odds trống = chờ giá • Thẻ: vàng 1, đỏ 2, vàng rồi đỏ trực tiếp 3, 2 vàng→đỏ 3, không tính HLV/dự bị')
-    out = {'A2': _chuoi(a2), 'A3': _chuoi(NHAN_TIER), 'I1': _chuoi('CĂN CỨ & DỰ ĐOÁN')}
+    out = {'A2': _chuoi(a2), 'A3': RDX.nhan_a3(_chuoi(NHAN_TIER), NGAY), 'I1': _chuoi('CĂN CỨ & DỰ ĐOÁN')}
     can_cu = _khoi_cot(cot, NHAN_CAN_CU, cot['can_cu'])
     ket_luan = _khoi_cot(cot, NHAN_KET_LUAN, cot['ket_luan'])
     phong_do = _khoi_phong_do(cf, TIEU_DE_PHONG_DO, TIEU_DE_TRONG_TAI, cot['het_trong_tai'])
@@ -263,6 +270,7 @@ def loi_khung(ma, formulas, ngay_serials):
         errs += [f'{e} ({ma})' for e in loi_doi_chot(formulas.get('A5', ''))]
         errs += [f'{e} ({ma})' for e in loi_r37(formulas.get('A5', ''))]
         errs += [f'{e} ({ma})' for e in loi_khung_rung(formulas.get('A5', ''))]
+        errs += [f'{e} ({ma})' for e in RDX.loi_khung(formulas.get('A5', ''))]
         return errs
     o_can = ('A2', 'A3', 'I1', 'I4', 'J4', 'A5', 'I5') + (('J2', 'L3', 'J5') if ma == 'CL' else ('I2', 'J2', 'I3', 'K5', 'L5'))
     for cell in o_can:
@@ -280,6 +288,7 @@ def loi_khung(ma, formulas, ngay_serials):
             errs += [f'{e} ({ma})' for e in loi_doi_chot(val)]
             errs += [f'{e} ({ma})' for e in loi_r37(val)]
             errs += [f'{e} ({ma})' for e in loi_khung_rung(val)]
+            errs += [f'{e} ({ma})' for e in RDX.loi_khung(val)]
     for s in ngay_serials:
         if s < moc:
             errs.append(f'C17.8 {ma} ngày {s} nhỏ hơn mốc khung chuẩn {moc}')

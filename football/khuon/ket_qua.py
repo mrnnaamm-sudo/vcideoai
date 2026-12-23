@@ -176,7 +176,7 @@ def ket_qua_keo(b,r,ngay=None):
     odds=b['odds']
     o['res']=res
     o['rr_1r']=RT.rr_1r(res,odds)
-    o['von']=RT.von(o.get('t'),ngay,RT.r_goi_y(b))   # Nam 19/12: kèo có R gợi ý mục 37 lúc chốt → vốn = R gợi ý
+    o['von']=RT.von_dong(b,ngay)   # từ 24/12: R đề xuất đã khóa trong hồ sơ (mục 46); trước đó theo tier / R gợi ý 37
     o['rr']=o['rr_1r']*o['von']
     o['pe']=(b['ev']+1)/odds if b.get('ev') is not None else None
     return o

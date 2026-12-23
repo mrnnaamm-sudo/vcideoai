@@ -2632,7 +2632,7 @@ def _ca17_rr_tier_khung():
     cl = H.doi_cot(a5, -3)
     ok = RT.loi_rr_tier(a5) == [] and RT.them_rr_tier(a5) == a5 and RT.loi_rr_tier(H.MAU_A5) != []
     ok &= 'pl;plgoc*vn;' in a5 and 'TEXT(s/v;"0.0%")' in a5 and f'>={RT.NGAY_AP_SERIAL};' in a5
-    ok &= '$AW$150:$AW$' in a5.split('vn;IF(', 1)[1][:200] and '$AT$150:$AT$' in cl.split('vn;IF(', 1)[1][:200]
+    ok &= '$AW$150:$AW$' in a5.split('vn;IF(', 1)[1][:500] and '$AT$150:$AT$' in cl.split('vn;IF(', 1)[1][:500]
     # tên biến LET không được trùng địa chỉ ô (pl1 = ô PL1 → #NAME? đã gặp khi thử trên Sheet TEST 18/12)
     ok &= not re.search(r'[;(]pl1;', a5)
     return bool(ok)
@@ -2789,7 +2789,11 @@ def _ca17_r37_von():
     ok = abs(a['rr'] - 1.2) < 1e-9 and z['rr'] == 0 and z['von'] == 0 and c['rr'] == 0.25 and cu['rr'] == 1.0
     ok &= RT.r_goi_y(dict(base, chot=False)) is None and tr['von'] == 1.5 and abs(grp([a, z])['von'] - 1.2) < 1e-9
     ok &= RT.o_r37(1.2) == 'R gợi ý 1,2R' and RT.o_r37(1.0) == 'R gợi ý 1R' and RT.von('B', '2026-12-19', 0.8) == 0.8
-    a5 = H.a5_chuan(H.MAU_A5)
+    giu, H.RDX.them_khung = H.RDX.them_khung, lambda f, *_: f   # phần khung của ngày trước 24/12 (mục 46 bọc ngoài)
+    try:
+        a5 = H.a5_chuan(H.MAU_A5)
+    finally:
+        H.RDX.them_khung = giu
     ok &= RT.loi_r37(a5) == [] and 'REGEXEXTRACT($AY$150:$AY$2199;"R gợi ý ([0-9]+)")' in a5
     ok &= 'REGEXEXTRACT($AV$150:$AV$2199;"R gợi ý ([0-9]+)")' in H.doi_cot(a5, -3)   # CL lệch 3 cột
     i = a5.index('vn;IF(IFERROR(1*')
@@ -3359,7 +3363,7 @@ def _ca45_ngung34h():
             and loi_34h(d('',[('34h','áp',None)])))
 def _so45():
     """Sổ một ngày: một trận PL hai kèo A/B đã chấm, một trận CL một kèo B chưa chấm, kèm kèo C+ không vào."""
-    k=lambda mk,cua,odds,t,ev,vao,kq=None:dict(mk=mk,line=0,side=0,cua=cua,odds=odds,t=t,ev=ev,p=(1+ev)/odds,pm=.6,pf=.5,san=1.85,vao=vao,**({} if kq is None else dict(kq=kq)))
+    k=lambda mk,cua,odds,t,ev,vao,kq=None:dict(mk=mk,line=0,side=0,cua=cua,odds=odds,t=t,ev=ev,p=(1+ev)/odds,pm=.6,pf=.5,san=1.85,vao=vao,r={'A':1.5,'B':1.0}.get(t,0.0),**({} if kq is None else dict(kq=kq)))
     h=dict(ban=[0,1],goc=[3,2],sut=[8,3],vang=[1,0],do=[0,0])
     return {'1':dict(tab='PL',nha='Nha',khach='Khach',kick='2026-12-26T15:00:00Z',h1=h,ft=dict(ban=[1,2]),thuc_te='H1 0–1 | FT 1–2',
                      keo=[k('tot','Tài 2,5 bàn (cả trận)',1.95,'B',.06,True,-1),k('hc','Nha 0 (tính từ hiệp 2)',2.0,'A',.11,True,1),k('cor','Tài 9 góc (cả trận)',1.9,'C+',.03,False,1)]),
@@ -3427,6 +3431,84 @@ CASES+=[('45','Mục 45(b)(c) – kỳ vọng hiệp 2 từ giá trước trận
         ('45','Mục 45(a)(f)(g) – trận toàn tier C vẫn xét, không giá mới thì không đề xuất, báo tình trạng kèo trước trận',_ca45_tin),
         ('45','Mục 45(g) – ngừng 34(h) từ trận 23/12, cổng chặn nếu còn ghi',_ca45_ngung34h)]
 
+
+
+# ---- Mục 46 (Nam 23/12/2026, "/#"): R đề xuất = vốn tính RR, trận từ 24/12 ----
+def _b46(**k):
+    b=dict(tab='PL',row=600,mid=1,mk='hc',side=0,line=-0.5,odds=1.9,ev=.08,t='B',steps=[],notes=[],kick='2026-12-26T15:00:00Z',lab='A (Nhà) – B (Khách)',time='22:00',chot=True)
+    b.update(k)
+    return b
+def _ca46_tinh():
+    """Công thức, hệ số tier, chấp góc, trần C+ 0,8 / C 0,5, A/B không trần, các trường hợp 0R; trận trước 24/12 không có R."""
+    from rules import r_de_xuat as R
+    r=lambda **k:R.cua_dong(_b46(**k))['r']
+    pb=[('30(c)','cờ phản bác: x','C+')]
+    ok=(r()==1.3 and r(t='A',ev=.12,odds=1.8)==2.3 and r(t='A',ev=.4,odds=1.7)==8.6 and r(mk='chc')==.7 and r(mk='chc',steps=pb)==.3
+        and r(t='C+',ev=.04)==.3 and r(t='C+',ev=.2)==.8 and r(t='C',ev=.05)==.2 and r(t='C',ev=.3)==.5)
+    ok&=all(r(**k)==0 for k in (dict(ev=.019),dict(ev=-.1,t='C'),dict(odds=None),dict(t='C',mk='card'),dict(t='C',abn='lệch'),dict(t='C',tier_truoc_nguon='B'),
+        *(dict(t='C',steps=[(m,'x','C')]) for m in R.VE_C)))
+    ok&=r(t='C',steps=[('27','đội hình','C')])>0 and r(t='C+',steps=[('28','x','C+')])>0
+    a,b=_b46(steps=[]),_b46(kick='2026-12-23T16:59:00Z'); R.gan([a,b])
+    return ok and R.r_cua(a)==1.3 and 'rdx' not in b and '15 × EV 8% ÷ 0,9' in a['rdx']['ly']
+def _ca46_rr():
+    """Vốn RR = R đã khóa trong hồ sơ (kể cả 0R), cả trước trận lẫn bản chốt; trước 24/12 giữ cách cũ; mục 35 và ĐX1 theo R."""
+    import datetime as dt
+    from khuon.ket_qua import ket_qua_keo
+    from rules import doi_chot as DC,doi_tier as DT,r_de_xuat as R
+    kq={'ft':(1,0),'ht':None,'stats':{},'source':{}}; d=dt.date(2026,12,26)
+    a=_b46(rdx=dict(r=1.3),r37=dict(r=2.0),truoc_chot=dict(t='C+',side=0,line=-0.5,odds=2.0,r=.6)); gan=lambda x,y:abs(x-y)<1e-9
+    x,y=ket_qua_keo(a,kq,d),ket_qua_keo(DC.keo_truoc_chot(a),kq,d)
+    ok=gan(x['rr'],1.17) and x['von']==1.3 and gan(y['rr'],.6) and ket_qua_keo(dict(a,rdx=dict(r=0.0)),kq,d)['von']==0 and ket_qua_keo(a,kq,dt.date(2026,12,23))['von']==2.0
+    k=dict(ngay='2026-12-26',tab='PL',row=600,lab='A – B',mk='hc',odds=2.0,t_dx1='C+',r_dx1=.8,truoc=dict(t='B',side=0,line=0,r=1.0),chot=dict(t='C',side=0,line=0,r=.2))
+    z=DT.gan_ket_qua([k],[dict(tab='PL',row=600,res='Thắng')])[0]
+    ok&=gan(z['rr'],.2) and gan(z['rr_doi'],-.8) and gan(z['rr_dx1'],-.2) and DT.anh(a)['r']==1.3 and 'r' not in DT.anh(dict(a,rdx=None))
+    return ok and [str(u) for w in R.tach_ky('2026-12-21','2026-12-27') for u in w]==['2026-12-21','2026-12-23','2026-12-24','2026-12-27'] and len(R.tach_ky('2026-12-28','2027-01-03'))==1
+def _ca46_hien_thi():
+    """Ô AX = R đề xuất, chữ kết luận khớp; ảnh trước chốt có R; tin báo chỉ tier A/B; cổng bắt R sai, quá trần, lệch ô."""
+    from khuon import gon
+    from khuon.giai import COT
+    from rules import doi_chot as DC,r_de_xuat as R
+    a=_b46(); R.gan([a]); s=dict(a,s={'odds':1.9,'ev':.08}); c=_b46(t='C+',ev=.04); c0=_b46(t='C',ev=.01); R.gan([c,c0])
+    ok=gon.ax(s)==1.3 and gon.ax(dict(s,s={'odds':None}))=='Chờ giá' and R.chu_ay(a)=='R đề xuất 1,3R' and R.chu_ay(c)=='C+ • 0,3R' and R.chu_ay(c0)=='C • không vào'
+    ok&='1,3R' in R.tin(a,'A -0,5') and R.tin(c,'x') is None and R.tin(c0,'x') is None
+    L=R.loi_ay
+    ok&=L('Ưu tiên 1 • R đề xuất 1,3R • x','B',1.3) is None and L('C+ • 0,3R • x','C+','0,3') is None and L('x • C • không vào','C',0) is None and L('x • C • 0,2R','C',.2) is None and L('x • C • không vào','C','Chờ giá') is None
+    ok&=all((L('R đề xuất 1,2R','B',1.3),L('x','C+',.3),L('C+ • 0,3R','C',.3),L('C • không vào','C',.3),L('C • không vào','B',0)))
+    g=lambda t,r:{'AW9':t,'AS9':'A','AT9':1.9,'AX9':r,'AY9':'x'}; o=lambda x,y:DC.o_truoc_chot(DC.trang_thai_o(x,COT,9),DC.trang_thai_o(y,COT,9))
+    ok&=o(g('C',.2),g('B',1.3))=='C|A|1,9|||0,2' and o(g('B',.8),g('B',1.3))=='B|A|1,9|||0,8' and o(g('B',.8),g('B','0,8'))=='' and o(g('C','Giá lúc 1'),g('B','Giá lúc 2'))=='C|A|1,9||'
+    ok&=o(g('C',0),g('B',1))=='C|A|1,9|||0' and DC.doc_anh('C|A|1,9|||0,2')['r']=='0,2'
+    p=lambda v:{'PL':{'600':{'asy':['A',1.9,'','','B',v,'']}}}
+    sai=_b46(rdx=dict(r=1.4)); qua=_b46(t='C',ev=.3,rdx=dict(r=.9))
+    return ok and R.loi_ho_so([a],p(1.3))==[] and all(R.loi_ho_so(*z) for z in (([a],p(1.2)),([sai],),([qua],),([_b46()],))) and R.loi_ho_so([_b46(kick='2026-12-23T12:00:00Z')])==[]
+def _ca46_khung():
+    """Khung A5: tiêu đề, giá trị, vốn RR theo ô R cho ngày từ 24/12; công thức ngày cũ còn nguyên bên trong; chạy lại không đổi; khung cũ bị chặn."""
+    from khuon import hien_thi as H
+    from khuon.giai import COT,GIAI
+    R=H.RDX; giu=R.them_khung; R.them_khung=lambda f,*_:f
+    try: cu=H.a5_chuan(H.MAU_A5)
+    finally: R.them_khung=giu
+    f=H.a5_chuan(H.MAU_A5); v=GIAI['PL']['vung_rung']
+    import re
+    chu=re.sub(r'"(?:[^"]|"")*"','',f)
+    ok=R.loi_khung(f)==[] and len(R.loi_khung(cu))==5 and R.them_khung(cu,COT,2199,v)==f==R.them_khung(f,COT,2199,v) and chu.count('(')==chu.count(')')
+    i=cu.index(';vn;')+4; ok&=cu[i:cu.index(';plgoc;',i)] in f and f.count(f'>={R.SERIAL};')==8
+    ok&='IF(ngay>=46380;"R đề xuất";"Giá lúc")' in f and H.dieu_kien(1)[:-1]+'46380;"'+R.NHAN_TIER in H.khung_chuan('PL',{},H.MAU_A5)['A3']
+    return bool(ok)
+def _ca46_rung():
+    """Kèo rung: A/B có R theo cùng cách tính, C+/C 0R; tin báo và sổ RR dùng R; sổ trước 24/12 theo tier."""
+    from khuon import rung as G
+    from rules import khung_rung as K,keo_rung as KR
+    so=_so45()
+    for t in so.values(): t['keo'][0]['r']=.7
+    v=[o['von'] for o in K.keo_vao(so)]
+    for t in so.values(): t['kick']='2026-12-23T15:00:00Z'
+    x=KR.cham({'tot':[2.5,2.05,1.85],'cor':[9,2.0,1.9]},KR.hiep_2(dict(g=[1.5,1.2],c=[5.5,4.5],k=4),dict(ban=[0,1],goc=[3,2],sut=[8,3],vang=[1,0],do=[0,0])),dict(ban=[0,1],goc=[3,2],sut=[8,3],vang=[1,0],do=[0,0]),['N','K'])
+    return v==[1.5,.7,.7] and [o['von'] for o in K.keo_vao(so)]==[1.5,1,1] and x and all((z['r']>0)==(z['t'] in('A','B')) for z in x) and G._r_dx(dict(r=1.2))==', R đề xuất 1,2R' and G._r_dx({})==''
+CASES+=[('46','Mục 46 – R đề xuất: công thức, trần C+ 0,8R và C 0,5R, A/B không trần, các trường hợp 0R, chỉ trận từ 24/12',_ca46_tinh),
+        ('46','Mục 46 – vốn RR = R đã khóa trong hồ sơ (0R → 0); trước 24/12 giữ cách cũ; mục 35, ĐX1 theo R; kỳ có hai bản thì tách',_ca46_rr),
+        ('46','Mục 46 – ô R đề xuất, chữ kết luận, ảnh trước chốt, tin báo chỉ tier B trở lên; cổng C46.1, C46.2, C09.7',_ca46_hien_thi),
+        ('46','C46.3 – khung A5 cột R đề xuất và vốn RR theo ô này từ 24/12; ngày cũ giữ nguyên',_ca46_khung),
+        ('46','Mục 46 – kèo rung dùng cùng cách tính R, chỉ tier A/B',_ca46_rung)]
 
 
 # ---------- 8 TAB KÈO (Nam 22/12): Serie A và Liga Portugal dùng nguyên bộ chung ----------

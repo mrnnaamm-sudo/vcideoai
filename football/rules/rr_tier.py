@@ -8,10 +8,13 @@ Dùng chung cho RR ngày (khuon/ket_qua.py, khung A5 khuon/hien_thi.them_rr_tier
 R GỢI Ý mục 37 (Nam 19/12, "/#"): kèo có dòng 'R GỢI Ý 37' ở lượt chốt T−20 thì vốn của kèo = đúng số R gợi ý đó
 (kể cả 0R); kèo không có R gợi ý tính theo bảng tier trên. Áp cho RR theo bản chốt (RR ngày dòng ', 20p trước trận',
 RR tuần, khuon/ket_qua.py), kèo đá từ 19/12. Dòng phân tích trước trận và mục 35 giữ vốn theo tier.
+Kèo đá từ 24/12/2026: vốn = R ĐỀ XUẤT mục 46 (rules/r_de_xuat.py) cho mọi kèo, cả phân tích trước trận lẫn bản chốt (von_dong).
 Trên Sheet: lượt chốt ghi 'R gợi ý <x>R' trong kết luận AY (CL AV); khung A5 đọc số đó làm vốn (them_r37, cổng C17.10).
 """
 import datetime as dt
 import re
+
+from rules import r_de_xuat as RDX
 
 VON_TIER = {'A': 1.5, 'B': 1.0, 'C+': 0.5, 'C': 0.25}
 VON_MAC_DINH = 0.25
@@ -51,6 +54,13 @@ def r_goi_y(b):
     return None if r is None else float(r)
 
 
+def von_dong(b, ngay=None):
+    """Vốn của một dòng hồ sơ: từ 24/12 = R đề xuất đã khóa (mục 46; hồ sơ không có R → 0); trước đó theo tier / R gợi ý 37."""
+    if RDX.ap(_ngay(ngay)):
+        return RDX.r_cua(b) or 0.0
+    return von(b.get('t'), ngay, r_goi_y(b))
+
+
 def rr_1r(res, odds):
     """Kết quả 1R của kèo (mục 17); chưa có kết quả hoặc thiếu giá → None."""
     res = str(res or '')
@@ -73,6 +83,8 @@ def nhan_von(ngay=None):
     d = _ngay(ngay)
     if d is not None and d < NGAY_AP:
         return '1R/kèo (trước 18/12)'
+    if RDX.ap(d):
+        return 'vốn = R đề xuất từng kèo (RR mới từ 24/12)'
     return 'R theo tier: A 1,5 • B 1 • C+ 0,5 • C 0,25'
 
 
