@@ -4,7 +4,7 @@ Sau khi chot.py qua cổng, lệnh này gom một chỗ những gì Claude phả
   • EV, xác suất công bằng, trần lệch thị trường tính lại độc lập (rules/kiem_lech_tt.py);
   • giá Pinnacle lúc chạy so với giá đã chốt, EV ở giá mới (giữ nguyên xác suất);
   • đội hình chính thức trong hồ sơ so với ESPN;
-  • tier trước → chốt, từng bước hạ tier, lý do, R gợi ý.
+  • tier trước → chốt, từng bước hạ tier, lý do, R đề xuất (trận trước 24/12: R gợi ý).
 Dòng '⚠' là chỗ phải tra tiếp trước khi báo Nam; không có '⚠' vẫn phải đọc từng kèo A/B.
   python3 -B khuon/kiem_chot.py --ngay 2026-12-26 --tran 'PL:Everton,PL:Fulham' [--anh <tệp ảnh giá>] [--khong-mang]
 """
