@@ -278,20 +278,23 @@ MA_TT_SAI = {1001083402: 1001071534}
 
 
 def the_tung_cach(md):
-    """Vàng, đỏ của một trận theo bốn cách đếm các trang hay dùng: ((vàng, đỏ), ...).
+    """Vàng, đỏ của một trận theo năm cách đếm các trang hay dùng: ((vàng, đỏ), ...).
     1. mọi thẻ của cầu thủ, kể cả dự bị, thẻ vàng đầu của người bị 2 vàng vẫn tính; 2. như 1, bỏ dự bị;
-    3. thống kê tổng (2 vàng chỉ còn 1 đỏ); 4. như 1, thêm HLV."""
+    3. thống kê tổng (2 vàng chỉ còn 1 đỏ); 4. như 1, thêm HLV;
+    5. như 1, thẻ vàng thứ hai vừa tính vàng vừa tính đỏ (biên bản J.League)."""
     s = nap.stats_of(md['content'], 'All') or {}
     tong = tuple(int(sum(nap._pair(s.get(k)) or (0, 0))) for k in ('yellow_cards', 'red_cards'))
     ev = [e for e in ((md['content'].get('matchFacts') or {}).get('events') or {}).get('events') or [] if e.get('type') == 'Card']
     if not ev:
-        return (tong,) * 4
+        return (tong,) * 5
 
     def dem(bo):
         c = [str(e.get('card')).replace(' ', '').lower() for e in ev
              if (e.get('cardDescription') or {}).get('localizedKey') not in bo]
         return sum(x in nap.THE_VANG for x in c), sum(x in nap.THE_DO for x in c)
-    return dem(('coach',)), dem(nap.THE_NGOAI_SAN), tong, dem(())
+    ct = dem(('coach',))
+    v2 = sum(str(e.get('card')).replace(' ', '').lower() in ('yellowred', 'secondyellow') for e in ev)
+    return ct, dem(nap.THE_NGOAI_SAN), tong, dem(()), (ct[0] + v2, ct[1])
 
 
 def tt_espn(giai, m):
