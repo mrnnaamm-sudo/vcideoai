@@ -1,20 +1,20 @@
 # BẢNG ĐỐI CHIẾU QUY CHUẨN CHUNG: A1 ↔ BỘ MÁY
-Lập lúc 22/12/2026 23:01 (giờ VN) • Mã phiên bản quy chuẩn: **8d66adb3cda3** • Bộ máy ghim: **8d66adb3cda3**
+Lập lúc 23/12/2026 14:44 (giờ VN) • Mã phiên bản quy chuẩn: **e7dee144d95b** • Bộ máy ghim: **e7dee144d95b**
 **KẾT LUẬN: ĐỒNG BỘ – A1 và bộ máy giống hệt nhau**
 
 ## 1. A1 trên từng tab
 | Tab | Mã A1 trên tab | So với bộ máy | Toàn văn A1 so với bộ máy |
 |---|---|---|---|
-| Champions League | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Ngoại hạng Anh | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| La Liga | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Bundesliga | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Europa League | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| J1 League | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Serie A | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
-| Liga Portugal | 8d66adb3cda3 | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Champions League | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Ngoại hạng Anh | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| La Liga | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Bundesliga | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Europa League | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| J1 League | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Serie A | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
+| Liga Portugal | e7dee144d95b | KHỚP | TRÙNG TỪNG KÝ TỰ |
 
-## 2. Ca kiểm ý nghĩa: 335/335 ĐẠT
+## 2. Ca kiểm ý nghĩa: 338/338 ĐẠT
 
 ## 3. Từng mục: mã A1 = mã bộ máy
 | Mục | Nội dung | Mã A1 | Mã bộ máy | Khớp | Bộ máy thực hiện | Ca kiểm |
@@ -26,14 +26,14 @@ Lập lúc 22/12/2026 23:01 (giờ VN) • Mã phiên bản quy chuẩn: **8d66a
 | 3 | Bảng phong độ (cột L trở đi) | d10da4adccc6 | d10da4adccc6 | ✔ | Khuôn ghi sheet • khối phong độ trong dải vung_phong_do của khuon/giai.py (cong_chan.khoi_bo_sung chỉ cấp dòng trong dải; cổng C3.2) | 2/2 |
 | 4 | Khối 'TRỌNG TÀI CÁC TRẬN' ngay dưới bảng phong độ | 658296451e0e | 658296451e0e | ✔ | Khuôn ghi sheet • nap.py / nguon_web.py (J.League, PitchLabStats); nap.py / nguon_web.py (J.League, PitchLabStats); khối trọng tài trong dải vung_trong_tai của khuon/giai.py, khung đọc ở khuon/hien_thi.py (phong_do.py / noi_dung.py) | 5/5 |
 | 5 | Kèo thẻ BẮT BUỘC xét trọng tài và tính chất trận (mục 24). LỌC VÀO KÈO THẺ (Nam | 1f62da4fcdf9 | 1f62da4fcdf9 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '5' • áp cho: Thẻ | 12/12 |
-| 6 | Trước trận | 75cbf34fe73b | 75cbf34fe73b | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 13/13 |
+| 6 | Trước trận | 77ee0454a44d | 77ee0454a44d | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 13/13 |
 | 7 | Tin lực lượng | 5c199614424f | 5c199614424f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '7' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • nap.luc_luong / nguon_web.py (án J1, Transfermarkt); AV và BK dòng chấp bàn, trạng thái 7 trên mọi kèo | 10/10 |
 | 8 | Chấm kèo (BẢN THỬ từ 28/11 – (a)(b), so sánh với cách cũ ở tổng kết tuần 30/11) | 8e09e8271615 | 8e09e8271615 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '8' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 21/21 |
 | 9 | Mỗi trận tối đa 2 kèo ưu tiên ('Ưu tiên 1 • …', 'Ưu tiên 2 • …') và CHỈ chọn từ | d16aee37363f | d16aee37363f | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '9' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • engine.rank sau H2H | 15/15 |
 | 10 | Trình bày thống nhất | 67a5260315d9 | 67a5260315d9 | ✔ | Khuôn ghi sheet • định dạng có điều kiện của tab | 1/1 |
 | 11 | Tái sử dụng dữ liệu đã có trong file trước, chỉ tra web phần mới/thiếu. | 1ce05d97aac1 | 1ce05d97aac1 | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • tái dùng tệp đã tải (g/, d28/fm, j1/fm) | 1/1 |
 | 12 | Cách đếm thẻ – THEO LUẬT PINNACLE (Nam 22/12/2026, mọi tab kèo, thay bản 11/12) | 75efdfd4c60d | 75efdfd4c60d | ✔ | Mô hình xác suất (model.py) • khuon/nap.the_su_kien, diem_the (luật Pinnacle: vàng + 2×đỏ theo sự kiện, bỏ HLV/dự bị/hiệp phụ; mẫu phong độ, đối đầu, anti_may, ket_qua dùng chung); cổng C33.8 | 5/5 |
-| 13 | Sau trận | 805ae2ed46cc | 805ae2ed46cc | ✔ | Quy trình theo lịch • lịch chấm kết quả sau trận (chỉ 06:07, cách gọn mục 6) | 3/3 |
+| 13 | Sau trận | 927f114cfa64 | 927f114cfa64 | ✔ | Quy trình theo lịch • lịch chấm kết quả sau trận (chỉ 06:07 sáng có trận, cách gọn mục 6) | 3/3 |
 | 14 | Bài học đã rút (C1 25–26/11) | 3e48f530da2a | 3e48f530da2a | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '14(8), 14(8b), 14(2), 14(1)' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc | 15/15 |
 | 15 | TRẬN KHÔNG ĐỦ SỐ LIỆU | f1764f438a5d | f1764f438a5d | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '15' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 5/5 |
 | 16 | KIỂM TRA KÈO BẤT THƯỜNG (bắt buộc trước khi chấm tier) | cf37705765d5 | cf37705765d5 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '16' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ | 17/17 |
@@ -53,7 +53,7 @@ Lập lúc 22/12/2026 23:01 (giờ VN) • Mã phiên bản quy chuẩn: **8d66a
 | 30 | CHẤP GÓC FT (thị trường thứ 6, mọi giải, từ 28/11 theo người dùng). (a) CÁCH NGƯ | 0797b0a7934e | 0797b0a7934e | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '30(c)' • áp cho: Chấp góc | 1/1 |
 | 31 | LỊCH SỬ ĐỐI ĐẦU – H2H (tiêu chí phụ, CHỈ GHI CHÚ – là dữ kiện bổ sung giúp phân | 64bbca7a18a4 | 64bbca7a18a4 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '31' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ • rules/h2h.py / nap.doi_dau; AV/AY mọi kèo kể cả mốc tham chiếu, tóm tắt 1 dòng ở AV chấp bàn; chỉ ghi chú | 23/23 |
 | 32 | TRÌNH BÀY TINH GỌN (người dùng 04/12/2026 23 | 0933542f6ce2 | 0933542f6ce2 | ✔ | Khuôn ghi sheet • 32(f) Codex: registry.CODEX_MO_HINH/CODEX_SUY_LUAN, tools/codex_chay.sh, tools/codex_cau_hinh.py (gọi từ khoi_phuc_dang_nhap.sh); khuon/gon.py (ax, luc_luong, doi_chieu_xi, key_lech, lich, GIOI_HAN, loi_nguon); trinh_bay.bk_text/truoc_tran; engine 27(f) ngưỡng 0,95; cổng C32.1–C32.3 (rules/noi_dung.GON_loi, cong_chan); khung: hien_thi.lam_sach_khung + cổng C32.4 (hien_thi.loi_nguon_khung) | 10/10 |
-| 33 | ĐẦU VÀO TỪ ANTIGRAVITY (Anti) – KHUÔN DỮ LIỆU VÀ LƯỢT T−20 (Nam 11/12, mọi tab, | 9f245dad81eb | 9f245dad81eb | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33; 33(g) J1: _kiem_khung_luc_luong (C33.13) + _tin_doi → checked_categories (nap.luc_luong) | 16/16 |
+| 33 | ĐẦU VÀO TỪ ANTIGRAVITY (Anti) – KHUÔN DỮ LIỆU VÀ LƯỢT T−20 (Nam 11/12, mọi tab, | 9f245dad81eb | 9f245dad81eb | ✔ | Khâu nạp dữ liệu (run_day) + kiểm đầu vào (audit) • khuon/anti.py: khuôn anti-1 (kiem_goi = cổng C33), nap → bản giá Pinnacle bàn + bản tin KHUON_LUC_LUONG + gia/anti_tham_chieu.json; chay.py tự gọi, nap.anti_luc_luong; mẫu khuon/anti_mau/; ca kiểm 33; 33(g) J1: _kiem_khung_luc_luong (C33.13) + _tin_doi → checked_categories (nap.luc_luong) | 19/19 |
 | 34 | GIẢ ĐỊNH NỔ BÀN SỚM CHO KÈO CHẤP GÓC – KÈO GỠ LIVE; MỞ RỘNG 34(h) KÈO CHẾT SỚM C | 4ae2de82b938 | 4ae2de82b938 | ✔ | Bộ máy chấm (engine.grade) • bước kiểm '34' • engine.gia_dinh_no_som (trong rank, chỉ lượt chốt, dòng chấp góc; không đổi tier/Ưu tiên/TOP); trinh_bay ns34; cổng C34 noi_dung.loi_34 + chot.py; chot.py in giả định + kèo gỡ live cho tin báo; 34(h): engine.keo_chet_som (mọi kèo A/B lượt chốt, NS34H_GO kèo gỡ theo kịch bản), trinh_bay/chay ns34h, cổng C34.4–C34.6 noi_dung.loi_34h, gon.rut_gon_ay bỏ bằng chứng mẫu 34h, chot.py in KÈO CHẾT SỚM 34h | 2/2 |
 | 35 | KÈO ĐỔI TIER A/B LÚC CHỐT T−20 – ĐÁNH GIÁ TRONG RR NGÀY VÀ RR TUẦN (Nam 13/12, m | 49d0eed48217 | 49d0eed48217 | ✔ | Quy trình theo lịch • rules/doi_tier.py (la_doi_ab, dung_lai từ results/ho_so, gan_ket_qua, bang_ngay, ra_soat_tuan, đề xuất chờ duyệt); khuon/chot.py lưu truoc_chot + ô BM (CL BJ); khuon/ket_qua.py mục dưới bảng RR ngày + bù ô BM; khung A5 khối 7 khuon/hien_thi.khoi_35; cổng C35.1 hien_thi.loi_khung | 7/7 |
 | 36 | THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER (Nam duyệt 15/12, | bf64898e34e8 | bf64898e34e8 | ✔ | Quy trình theo lịch • rules/thu_36.py (shadow, nhan_gia, ly_do_doi, dong_ghi_chu, bao_cao; ĐANG THỬ 15–28/12, chỉ ghi nhận); khuon/chay.py + khuon/chot.py gắn hồ sơ dòng và in SHADOW 36 / NHÃN GIÁ 36 / LÝ DO ĐỔI TIER 36; ghi chú ô C1 qua cong_chan.ghi_chu_tier_ke_hoach + khuon/ghi_chu_tier (phần Theo dõi ĐANG THỬ); rules/doi_tier.py ly_do_36; khuon/ket_qua.py báo cáo ngày | 3/3 |
@@ -227,10 +227,10 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — T1: mô hình ngược chiều (EV mô hình < 0) → C
 - ✔ ĐẠT — T1: không có sàn giá – giá 1,60 lệch 7,5 điểm → C+
 
-### Mục 6 — ✔ khớp (mã 75cbf34fe73b)
+### Mục 6 — ✔ khớp (mã 77ee0454a44d)
 **A1:**
 
-6. Trước trận: cập nhật liên tục; chốt 20 phút trước giờ đá cho mọi trận của khung (người dùng 01/12, xác nhận 04/12) (trọng tài, đội hình, odds, chấn thương), phân tích lại đủ 6 thị trường (chấp bàn, tài xỉu bàn, góc FT, góc H1, thẻ, chấp góc FT; J1 bỏ thẻ theo mục 29g), xếp lại tier, gửi người dùng 2 kèo tự tin nhất mỗi khung. Kèo/mốc/odds KHÔNG tìm được thì BỎ TRỐNG (không tự đoán, không bịa), người dùng sẽ tự điền; khi có giá thì chấm lại ngay theo đủ mục 8, 15, 16. Nguồn giá: người dùng đã gửi giá kèo nào (mọi thị trường, kể cả chấp bàn và tài xỉu bàn) thì CHỈ dùng giá người dùng gửi để phân tích, không tìm thêm giá từ nguồn khác (Nam 08/12, mọi tab); chấp bàn và tài xỉu bàn người dùng chưa gửi giá thì lấy Pinnacle (Odds API) mới nhất, không có Pinnacle thì lấy giá nhà cái khác trong gói Anti; góc FT, góc H1, thẻ, chấp góc lấy giá Anti tìm được từ nhiều nguồn (gói Anti mục 33, mốc chính đủ hai cửa cùng một nhà cái, ưu tiên Pinnacle) khi người dùng chưa gửi (Nam 11/12: người dùng chỉ gửi giá khi Anti không tìm được); KHÔNG dùng giá quy đổi từ 1X2 hay giá tự ước tính (có giá quy đổi → coi như chờ giá, tier C). CÁCH GỌN (Nam 05/12, tiết kiệm token): CHỈ cho lượt chốt 20 phút trước giờ đá và lượt chấm 06:07 (mục 13) – bộ máy (Codex) chạy toàn bộ chốt/chấm, cổng chặn ĐẠT 0 lỗi, Claude chỉ kiểm cơ bản đúng A1 = bộ máy (mã A1, cổng, kế hoạch đúng vùng; không phân tích lại sâu, không tự tính lại), rồi luồng 03 ghi + đọc ngược và báo một tin; phân tích người dùng yêu cầu (kể cả khi người dùng gửi giá) vẫn làm ĐẦY ĐỦ.
+6. Trước trận: cập nhật liên tục; chốt 20 phút trước giờ đá cho mọi trận của khung (người dùng 01/12, xác nhận 04/12) (trọng tài, đội hình, odds, chấn thương), phân tích lại đủ 6 thị trường (chấp bàn, tài xỉu bàn, góc FT, góc H1, thẻ, chấp góc FT; J1 bỏ thẻ theo mục 29g), xếp lại tier, gửi người dùng 2 kèo tự tin nhất mỗi khung. Kèo/mốc/odds KHÔNG tìm được thì BỎ TRỐNG (không tự đoán, không bịa), người dùng sẽ tự điền; khi có giá thì chấm lại ngay theo đủ mục 8, 15, 16. Nguồn giá: người dùng đã gửi giá kèo nào (mọi thị trường, kể cả chấp bàn và tài xỉu bàn) thì CHỈ dùng giá người dùng gửi để phân tích, không tìm thêm giá từ nguồn khác (Nam 08/12, mọi tab); chấp bàn và tài xỉu bàn người dùng chưa gửi giá thì lấy Pinnacle (Odds API) mới nhất, không có Pinnacle thì lấy giá nhà cái khác trong gói Anti; góc FT, góc H1, thẻ, chấp góc lấy giá Anti tìm được từ nhiều nguồn (gói Anti mục 33, mốc chính đủ hai cửa cùng một nhà cái, ưu tiên Pinnacle) khi người dùng chưa gửi (Nam 11/12: người dùng chỉ gửi giá khi Anti không tìm được); KHÔNG dùng giá quy đổi từ 1X2 hay giá tự ước tính (có giá quy đổi → coi như chờ giá, tier C). CÁCH GỌN (Nam 05/12, tiết kiệm token; sửa 23/12): CHỈ cho lượt chấm 06:07 (mục 13) – bộ máy (Codex) chạy toàn bộ lượt chấm, cổng chặn ĐẠT 0 lỗi, Claude chỉ kiểm cơ bản đúng A1 = bộ máy (mã A1, cổng, kế hoạch đúng vùng; không phân tích lại sâu, không tự tính lại), rồi luồng 03 ghi + đọc ngược và báo một tin. KIỂM KỸ LƯỢT CHỐT (Nam 23/12, mọi tab): lượt chốt 20 phút trước giờ đá, cổng ĐẠT 0 lỗi xong Claude soi từng kèo (đội hình chính thức, giá, EV, từng bước tier, Ưu tiên, lý do đổi tier; A/B trước) rồi mới ghi và báo, chậm nhất 8 phút trước giờ đá; không chỉnh tier tay. Phân tích người dùng yêu cầu (kể cả khi người dùng gửi giá) vẫn làm ĐẦY ĐỦ.
 
 **Bộ máy:** Bộ máy chấm (engine.grade) • bước kiểm '6' • áp cho: Chấp bàn, Tài/Xỉu bàn, Góc FT, Góc H1, Chấp góc, Thẻ
 
@@ -356,12 +356,12 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 12 – thẻ HLV, dự bị, cầu thủ đã thay ra không tính cho đội (luật Pinnacle, Nam 22/12)
 - ✔ ĐẠT — Mục 12 – lượt chấm: thẻ HLV / không trên sân không tính (luật Pinnacle, Nam 22/12)
 
-### Mục 13 — ✔ khớp (mã 805ae2ed46cc)
+### Mục 13 — ✔ khớp (mã 927f114cfa64)
 **A1:**
 
-13. Sau trận: cập nhật kết quả liên tục (H1/FT, góc H1/FT, thẻ theo đội), chấm mọi kèo; chưa đủ số liệu ghi 'Chờ số liệu' và hẹn kiểm tra lại đến khi đủ; tính RR (TOP, Ưu tiên, Tier A/B/C, toàn bộ), chốt vé ở tab 'Kèo đã vào'. Lịch chấm tự động chỉ chạy 06:07 giờ VN mỗi ngày (Nam 05/12, bỏ 18:07), gom mọi trận đã đá xong (giờ đá + 2h15) chưa chấm, làm theo cách gọn ở mục 6; không có trận chờ chấm → báo một dòng, dừng.
+13. Sau trận: cập nhật kết quả liên tục (H1/FT, góc H1/FT, thẻ theo đội), chấm mọi kèo; chưa đủ số liệu ghi 'Chờ số liệu' và hẹn kiểm tra lại đến khi đủ; tính RR (TOP, Ưu tiên, Tier A/B/C, toàn bộ), chốt vé ở tab 'Kèo đã vào'. Lịch chấm tự động chỉ chạy 06:07 giờ VN những sáng có trận chờ chấm (Nam 05/12 bỏ 18:07; Nam 23/12 bỏ chạy hằng ngày), gom mọi trận đã đá xong (giờ đá + 2h15) chưa chấm, làm theo cách gọn ở mục 6; không có trận chờ chấm → báo một dòng, dừng.
 
-**Bộ máy:** Quy trình theo lịch • lịch chấm kết quả sau trận (chỉ 06:07, cách gọn mục 6)
+**Bộ máy:** Quy trình theo lịch • lịch chấm kết quả sau trận (chỉ 06:07 sáng có trận, cách gọn mục 6)
 
 **Ca kiểm ý nghĩa (theo A1 thì phải ra):**
 - ✔ ĐẠT — C13.1/C26.1/C30.4: Kèo ¼ dùng đúng giá chốt, giữ EV và lý do chờ riêng
@@ -730,6 +730,9 @@ QUY CHUẨN CHUNG – ÁP DỤNG GIỐNG NHAU CHO MỌI TAB BÓNG ĐÁ (trừ ta
 - ✔ ĐẠT — Mục 33 – tom-tat ưu tiên mốc chính Pinnacle hơn nguồn dự phòng
 - ✔ ĐẠT — C33.8 – gói Anti phải bỏ thẻ HLV/không trên sân khỏi vang/do (mục 12)
 - ✔ ĐẠT — Mục 33(g) – J1 bắt buộc khung lực lượng đủ 3 nhóm (C33.13); nhóm đã rà không có ai = xác nhận không có (Nam 12/12)
+- ✔ ĐẠT — Anti việc chạy đều – máy đếm câu tìm thật, thiếu thì trả lại trong cùng hội thoại
+- ✔ ĐẠT — Anti việc chạy đều – kiểm chéo không lộ số máy, soi ngược chọn một kèo nguy nhất
+- ✔ ĐẠT — Anti việc chạy đều – gộp trọng tài FotMob viết hai tên
 
 ### Mục 34 — ✔ khớp (mã 4ae2de82b938)
 **A1:**
