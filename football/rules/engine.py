@@ -10,6 +10,7 @@ from khuon.giai import mau_tran_kick
 from rules import cau_dao as CD
 from rules import keo_mo_rong as MR
 from rules import la_liga_44 as L44
+from rules import r_de_xuat as RDX
 DOWN={'A':'B','B':'C+','C+':'C','C':'C'}
 ORD={'A':0,'B':1,'C+':2,'C':3}
 RR_CHUNG=('hc','tot','cor','h1','chc')   # mục 29(b): thẻ tính RR riêng
@@ -724,7 +725,8 @@ def r_goi_y(rows):
     (Nam tự quyết số R vào; phân tích trước trận đo RR theo tier mục 17). Không đổi tier, Ưu tiên, TOP. Ghi b['r37']."""
     for b in rows:
         b.pop('r37',None)
-        if not b.get('chot') or 'steps' not in b or b.get('t') not in R37_GOC or not (b.get('s') or {}).get('odds'):
+        if (not b.get('chot') or 'steps' not in b or b.get('t') not in R37_GOC or not (b.get('s') or {}).get('odds')
+                or _tu_ngay(b,RDX.NGAY.isoformat())):   # từ 24/12: R đề xuất mục 46 thay
             continue
         mk,side=b['mk'],b['s'].get('side')
         r=R37_GOC[b['t']]; ly=[f"{b['t']} {_vn(r)}R"]
@@ -784,7 +786,8 @@ def rank(matches,slot_of):
         for i,b in enumerate(c[:2]):
             b['top']=f'★ TOP {i+1} khung {sl}'
     for rows in matches.values():
-        r_goi_y(rows)   # mục 37(b): chỉ lượt chốt, sau Ưu tiên/TOP, không đổi tier/nhãn
+        r_goi_y(rows)   # mục 37(b): chỉ lượt chốt của trận trước 24/12
+        RDX.gan(rows)   # mục 46: R đề xuất mọi kèo của trận từ 24/12, sau Ưu tiên/TOP, không đổi tier/nhãn
         for b in rows:
             if 'steps' not in b:
                 continue

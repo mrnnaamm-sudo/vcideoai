@@ -11,6 +11,7 @@ Khung A5:
 Ghi/đọc Sheet: tools/ghi_rung.py. RR ngày/tuần bằng số: nhom_rung(), dùng ở khuon/ket_qua.py và khuon/rung.py rr."""
 import copy
 
+from rules import r_de_xuat as RDX
 from rules.rr_tier import von
 
 TIEU_DE = 'KÈO RUNG'
@@ -38,7 +39,7 @@ def khoi_rung(cot, dai):
             'HSTACK("Trận";"Cửa / hướng";"Odds";"Tier";"Kết quả";"Hết hiệp 1";"Thực tế";"Ưu tiên");'
             f'IF(COUNTIF({r("ngay")};ngay)=0;HSTACK("Chưa có kèo rung cho ngày này";{trong});ARRAYFORMULA(CHOOSECOLS(SORT(FILTER(HSTACK({r("tran")};{r("phan_tich")};{r("gia")};{r("tier")};'
             f'IF({r("ket_qua")}="";"Chờ kết quả";{r("ket_qua")});{r("mau_keo")};IF({r("thuc_te")}="";"";{r("thuc_te")});'
-            f'IFERROR(REGEXEXTRACT({r("ket_luan")};"^Ưu tiên [12]");"");{r("gio")}&"|"&{r("tran")}&"|"&{r("ket_luan")});'
+            f'IFERROR(REGEXEXTRACT({r("ket_luan")};"^Ưu tiên [12]");"")&IF(ISNUMBER({r("nguon")});" • "&{r("nguon")}&"R";"");{r("gio")}&"|"&{r("tran")}&"|"&{r("ket_luan")});'
             f'{r("ngay")}=ngay);9;TRUE);1;2;3;4;5;6;7;8)));{TRONG};')
 
 
@@ -155,9 +156,9 @@ def keo_vao(so_ngay, giai=None):
         if giai and t['tab'] not in giai:
             continue
         for i, x in enumerate(sorted((x for x in t.get('keo') or () if x['vao']), key=lambda x: -x['ev']), 1):
-            v, kq = von(x['t']), x.get('kq')
+            v, kq = (x.get('r') or 0.0) if RDX.ap(RDX.ngay_vn(t['kick'])) else von(x['t']), x.get('kq')   # mục 46: vốn = R đề xuất
             r1 = None if kq is None else kq * (x['odds'] - 1) if kq > 0 else float(kq)
-            ra.append(dict(mid=mid, tab=t['tab'], tran=f"{t['nha']} (Nhà) – {t['khach']} (Khách)", mk=x['mk'], cua=x['cua'], odds=x['odds'], t=x['t'],
+            ra.append(dict(mid=mid, tab=t['tab'], tran=f"{t['nha']} (Nhà) – {t['khach']} (Khách)", mk=x['mk'], cua=x['cua'], odds=x['odds'], t=x['t'], r=x.get('r'),
                            ev=x['ev'], pe=x['p'], pri=i, res=TEN_KQ[kq], von=v, rr_1r=r1, rr=None if r1 is None else r1 * v))
     return ra
 

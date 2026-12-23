@@ -16,7 +16,7 @@ from khuon.dinh_danh import HET_KEO, doi_key, nhan_tran, thi_truong
 from khuon.ke_hoach import (
     addr, coord, dia_chi, equal_cell, grid, ke_hoach_o, o_gia_tri, requests_ke_hoach, simulate, tach_o,
 )
-from rules import a1_sync, audit, kiem_lech_tt, la_liga_44 as L44
+from rules import a1_sync, audit, kiem_lech_tt, la_liga_44 as L44, r_de_xuat as RDX
 
 def doc(path):
     try:
@@ -276,10 +276,22 @@ def loi_mat_gia(before, plan):
     return errors
 
 
+def _ngay_o(v):
+    """Ô ngày của dòng kèo (số ngày Google Sheets hoặc dd/mm/yyyy) → date; không đọc được → None."""
+    try:
+        return dt.date(1899,12,30)+dt.timedelta(days=int(float(v)))
+    except (TypeError, ValueError):
+        try:
+            return dt.datetime.strptime(str(v),'%d/%m/%Y').date()
+        except ValueError:
+            return None
+
+
 def loi_tier_ay(before, plan):
     """C09.7: câu chữ tier trong kết luận AY phải khớp tier AW của CHÍNH dòng đó (chỉ kiểm ô AY kế hoạch ghi):
     tier C ghi 'C • không vào' (tier khác không có cụm này); C+ ghi 'C+ • ½R'; tier khác C+ không được có 'C+ • ½R'; cụm cũ 'C+ ½R mô phỏng'
-    (đọc nhầm thành tier dòng) bị chặn – C+ ở kèo khác của trận ghi 'C+ ½R ở kèo khác: <tên kèo>'."""
+    (đọc nhầm thành tier dòng) bị chặn – C+ ở kèo khác của trận ghi 'C+ ½R ở kèo khác: <tên kèo>'.
+    Trận từ 24/12 (mục 46): C+ ghi 'C+ • <x>R'; C ghi 'C • <x>R' hoặc 'C • không vào' (0R); A/B ghi 'R đề xuất <x>R'; số R phải khớp ô R đề xuất."""
     cells,_ = ban_doc(before)
     errors = []
     for cf in GIAI.values():
@@ -293,6 +305,12 @@ def loi_tier_ay(before, plan):
             o_t = f"{col['tier']}{r}"
             t = str(moi.get(o_t) if moi.get(o_t) is not None else cells[cf['tab']].get(o_t,'')).strip()
             ay = str(ay)
+            lay = lambda k: moi.get(o) if moi.get(o := f'{col[k]}{r}') is not None else cells[cf['tab']].get(o, '')   # noqa: B023,E731
+            if RDX.ap(_ngay_o(lay('ngay'))):
+                sai = RDX.loi_ay(ay, t, lay('nguon'))
+                if sai:
+                    errors.append(f"{cf['tab']} {cell} ({lay('tran')}): C09.7 kết luận lệch tier {t or '(trống)'} – {sai}")
+                continue
             sai = ('C+ ½R mô phỏng' in ay and 'cụm cũ "C+ ½R mô phỏng" đọc nhầm thành tier dòng') or \
                   (t!='C+' and 'C+ • ½R' in ay and 'có "C+ • ½R"') or \
                   (t=='C' and 'C • không vào' not in ay and 'thiếu "C • không vào"') or \
@@ -383,6 +401,8 @@ def kiem(ngay, engine, payload, before, plan, *, giai, ket_qua=None, rr=None, me
                 errors.extend(f"{b['tab']} dòng {b['row']}: mục 0(l) thiếu hồ sơ chuỗi nguồn"
                               for b in engine if not b.get('nguon_muc'))
             errors.extend(kiem_lech_tt.kiem(engine,ngay)[0])
+            if ket_qua is None:
+                errors.extend(RDX.loi_ho_so(engine,payload))   # mục 46: R đề xuất đúng cách tính, đúng trần, khớp Sheet
             if ket_qua is None:   # mục 44: lý do ghi ở ô kết luận phải khớp EV và bước hạ trong hồ sơ
                 errors.extend(f"{b['tab']} dòng {b['row']} {b['mk']}: {z}" for b in engine
                               for z in L44.loi_chu(b,((payload.get(b['tab'],{}).get(str(b['row'])) or {}).get('asy') or ['']*7)[6]))

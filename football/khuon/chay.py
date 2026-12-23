@@ -15,6 +15,7 @@ from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
 from rules import la_liga_44 as L44
+from rules import doi_tier as DT, r_de_xuat as RDX
 from rules import registry as REG
 from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
@@ -423,6 +424,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           **({'ns34':b['ns34']} if b.get('ns34') is not None else {}),
           **({'ns34h':b['ns34h']} if b.get('ns34h') is not None else {}),
           **({'r37':b['r37']} if b.get('r37') else {}),
+          **({'rdx':b['rdx']} if b.get('rdx') else {}),   # mục 46: R đề xuất, khóa trước giờ đá
           **({'truoc_cau_dao':b['truoc_cau_dao']} if b.get('truoc_cau_dao') else {}),
           **({'b44':b['x']['b44'],'cu44':b['cu44']} if b['x'].get('b44') else {}),   # mục 44: 6 tiêu chí + kết quả bộ cũ
           **({'xi_chot':b['xi_chot']} if b.get('xi_chot') else {}),
@@ -471,6 +473,9 @@ for w in WARN: print('⚠',w)
 for b in BETS:
     if b['t'] in('A','B') or b.get('top') or b.get('pri'):
         print(b['tab'],b['row'],b['time'],b['lab'][:40],b['mk'],b['s']['odds'],b['t'],b.get('pri') or '',b.get('top') or '')
+for o in out:   # mục 46: tin báo chỉ nêu R đề xuất của tier B trở lên
+    if (d:=RDX.tin(o,DT.cua(o))):
+        print(d)
 for o in out:   # mục 36: tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi' (ĐANG THỬ, không có R)
     if (o.get('shadow') or {}).get('ap'):
         print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")

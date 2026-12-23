@@ -26,7 +26,7 @@ from khuon import espn, fotmob, nap_espn                               # noqa: E
 from khuon.anti_may import LID, _stat, dec                             # noqa: E402
 from khuon.dinh_danh import cung_tran, doi_key                         # noqa: E402
 from khuon.pinnacle_web import B                                       # noqa: E402
-from rules import keo_rung as KR, khung_rung as KG                     # noqa: E402
+from rules import keo_rung as KR, khung_rung as KG, r_de_xuat as RDX   # noqa: E402
 from rules.cong_chan import ghi                                        # noqa: E402
 
 VN = dt.timezone(dt.timedelta(hours=7))
@@ -209,6 +209,10 @@ def _gia(x):
     return f'{x:.2f}'.replace('.', ',')
 
 
+def _r_dx(x):
+    return '' if x.get('r') is None else f", R đề xuất {RDX.chu(x['r'])}"   # mục 46
+
+
 def tin(t):
     """Phần tin báo Nam của một trận."""
     h, cap = t['h1'], lambda v: f'{v[0]}–{v[1]}' if v else 'chưa có'
@@ -223,7 +227,7 @@ def tin(t):
         ra += [f"  • {x['cua']}: tier B từ {_gia(x['san'])}" + (f", tier A từ {_gia(x['san_a'])}" if x['san_a'] else '') + f", quá {_gia(x['tran'])} thì bỏ" for x in t['cho_gia']] or ['  • không có cửa nào']
     else:
         for x in (x for x in t['keo'] if x['vao']):
-            ra.append(f"VÀO ĐƯỢC, TIER {x['t']}: {x['cua']} @{_gia(x['odds'])}, dưới {_gia(x['san'])} thì bỏ • máy {KR.phan_tram(x['pm'])}, "
+            ra.append(f"VÀO ĐƯỢC, TIER {x['t']}: {x['cua']} @{_gia(x['odds'])}{_r_dx(x)}, dưới {_gia(x['san'])} thì bỏ • máy {KR.phan_tram(x['pm'])}, "
                       f"giá {KR.phan_tram(x['pf'])}, EV {KR.so(round(100 * x['ev'], 1), True)}%{_quan_he(x, t['goc'])}")
         if not any(x['vao'] for x in t['keo']):
             x = t['keo'][0] if t['keo'] else None
@@ -313,6 +317,11 @@ def cham(ngay):
 
 
 def rr_ky(tu, den, thu_muc=None):
+    """RR kèo rung một kỳ; kỳ có cả ngày trước và từ 24/12 thì hai bản RR riêng, không cộng (mục 46)."""
+    return [d for x, y in RDX.tach_ky(tu, den) for d in _rr_mot_ban(str(x), str(y), thu_muc)]
+
+
+def _rr_mot_ban(tu, den, thu_muc=None):
     """RR của một kỳ (tuần): kèo rung + kèo trước trận theo bản chốt lấy từ results/ket_qua_*.json của từng ngày."""
     from khuon.ket_qua import dong_rr, grp
     goc = Path(thu_muc or ROOT / 'results')

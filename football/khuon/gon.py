@@ -36,10 +36,12 @@ MO_RONG = ('btts', 'tgn', 'tgk', 'hc_h1', 'tot_h1')   # rules.keo_mo_rong.MA
 
 
 def ax(b):
-    """Cột AX: chỉ thời điểm giá (dữ liệu chính), không tên nguồn."""
+    """Cột AX: R đề xuất (mục 46, trận từ 24/12); trận trước đó là thời điểm giá, không tên nguồn."""
     s = b['s']
     if not s.get('odds'):
         return 'Chờ giá'
+    if b.get('rdx'):
+        return b['rdx']['r']
     # Giá Pinnacle máy: chấp/tài xỉu bàn và 5 kèo mở rộng mục 39 (btts, tgn, tgk, hc_h1, tot_h1 – Arcadia).
     if str(b.get('price_src') or '').startswith('Pinnacle') and (b['mk'] in ('hc', 'tot') or b['mk'] in MO_RONG):
         gio = gio_vn(b.get('price_src'))

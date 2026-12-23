@@ -100,7 +100,7 @@ def shadow(o):
     rec = dict(ap=ap, goc=goc, t=o.get('t'), ly_do=ly, ev=ev)
     if ap:
         rec['txt'] = (f"👁 SHADOW ({DANG_THU} – mục 36): {TT.get(o['mk'], o['mk'])} {cua(o)} @{_so(o['odds'])} – công thức đạt "
-                      f"{goc}, hạ còn {o['t']} chỉ vì {'; '.join(ly)} • EV {_so(round(ev * 100, 1))}% • không vào A/B, không có R, "
+                      f"{goc}, hạ còn {o['t']} chỉ vì {'; '.join(ly)} • EV {_so(round(ev * 100, 1))}% • không vào A/B, {'R đề xuất chỉ ghi trên Sheet' if o.get('rdx') else 'không có R'}, "
                       "Nam tự quyết vào tiền lẻ hay theo dõi")
     return rec
 

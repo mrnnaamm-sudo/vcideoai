@@ -1,7 +1,7 @@
 """A1 mục 38 (Nam 18/12/2026, "/#", mọi tab kèo): HIỂN THỊ THAY ĐỔI LÚC CHỐT T−20 Ở KHUNG A5.
 
 Lượt chốt T−20 lưu ẢNH TRƯỚC CHỐT của từng dòng kèo vào cột `truoc_chot` (BN; CL BK) dạng
-    '<tier>|<cửa như cột AS>|<odds>|<nhãn TOP như AY>|<Ưu tiên n>'
+    '<tier>|<cửa như cột AS>|<odds>|<nhãn TOP như AY>|<Ưu tiên n>' (trận từ 24/12 thêm '|<R đề xuất>', mục 46)
 (chỉ ghi khi lượt chốt làm đổi tier, cửa/mốc, odds, TOP hoặc Ưu tiên; dòng không đổi để trống = trước chốt giống hiện tại).
 Lượt chấm ghi kết quả của CỬA TRƯỚC CHỐT vào cột `kq_truoc` (BO; CL BL) khi cửa/mốc trước chốt khác cửa chốt.
 
@@ -18,9 +18,12 @@ Khung A5 (bộ máy dựng, không gõ tay):
 """
 import re
 
+from rules import r_de_xuat as RDX
+
 SEP = '|'
 NHAN_CHOT = ', 20p trước trận'
 TIEU_DE_TOP = '★ KÈO ƯU TIÊN MỖI KHUNG GIỜ (TOP 1 – TOP 2)'
+NHAN_TOP_KHOI = f'HSTACK("{TIEU_DE_TOP}"'
 TIEU_DE_UT = '2 KÈO / HƯỚNG ƯU TIÊN MỖI TRẬN'
 DAU_HIEU = 'fT;LAMBDA('   # khung đã có mục 38
 
@@ -29,22 +32,24 @@ def _so(x):
     return '' if x in (None, '') else f'{float(x):g}'.replace('.', ',')
 
 
-def anh_o(tier, cua, odds, top, uu):
-    """Giá trị ô BN: ảnh trước chốt."""
-    return SEP.join(str(x or '').replace(SEP, '/') for x in (tier, cua, _so(odds), top, uu))
+def anh_o(tier, cua, odds, top, uu, r=None):
+    """Giá trị ô BN: ảnh trước chốt. r: R đề xuất mục 46 (None: trận hệ cũ, ảnh 5 trường)."""
+    return SEP.join(str(x or '').replace(SEP, '/') for x in (tier, cua, _so(odds), top, uu, *(() if r is None else (_so(r),))))
 
 
 def doc_anh(s):
-    p = (str(s or '').split(SEP) + [''] * 5)[:5]
-    return dict(t=p[0], cua=p[1], odds=p[2], top=p[3], uu=p[4]) if s else None
+    p = (str(s or '').split(SEP) + [''] * 6)[:6]
+    return dict(t=p[0], cua=p[1], odds=p[2], top=p[3], uu=p[4], r=p[5]) if s else None
 
 
 def o_truoc_chot(truoc, sau):
     """truoc/sau: dict t, cua, odds, top, uu (cửa như cột AS). Trả '' khi lượt chốt không đổi gì cần hiển thị."""
     k = ('t', 'cua', 'top', 'uu')
-    if all(str(truoc.get(x) or '') == str(sau.get(x) or '') for x in k) and _so(truoc.get('odds')) == _so(sau.get('odds')):
+    if all(str(truoc.get(x) or '') == str(sau.get(x) or '') for x in k) and _so(truoc.get('odds')) == _so(sau.get('odds'))\
+            and _so(truoc.get('r')) == _so(sau.get('r')):
         return ''
-    return anh_o(truoc.get('t'), truoc.get('cua'), truoc.get('odds'), truoc.get('top'), truoc.get('uu'))
+    return anh_o(truoc.get('t'), truoc.get('cua'), truoc.get('odds'), truoc.get('top'), truoc.get('uu'),
+                 None if truoc.get('r') is None and sau.get('r') is None else truoc.get('r') or 0)
 
 
 # Nam 19/12 ("/#", sửa 09:18): suất TOP/Ưu tiên không có kèo nhận ở lượt chốt vẫn GIỮ dòng kèo lúc đầu (trận, cửa, odds,
@@ -84,11 +89,12 @@ def trang_thai_o(cells, col, row):
     g = lambda k: cells.get(f"{col[k]}{row}")
     ay = str(g('ket_luan') or '')
     m, u = RX_TOP.search(ay), RX_UU.search(ay)
-    try:
-        odds = float(str(g('gia')).replace(',', '.')) if g('gia') not in (None, '') else None
-    except ValueError:
-        odds = None
-    return dict(t=str(g('tier') or ''), cua=str(g('phan_tich') or ''), odds=odds,
+    def so(k):
+        try:
+            return float(str(g(k)).replace(',', '.')) if g(k) not in (None, '') else None
+        except ValueError:
+            return None
+    return dict(t=str(g('tier') or ''), cua=str(g('phan_tich') or ''), odds=so('gia'), r=so('nguon'),
                 top=m[0] if m else '', uu=u[0] if u else '')
 
 
@@ -123,7 +129,8 @@ def keo_truoc_chot(b):
     if not b.get('chot') or not tr:
         return b
     return dict(b, t=tr.get('t'), side=tr.get('side'), line=tr.get('line'), odds=tr.get('odds'),
-                pri=tr.get('pri'), top=tr.get('top'), r37=None)   # phân tích trước trận: vốn theo tier (không R gợi ý)
+                pri=tr.get('pri'), top=tr.get('top'), r37=None,   # phân tích trước trận: vốn theo tier (không R gợi ý)
+                **({'rdx': dict(r=tr['r'])} if tr.get('r') is not None else {}))   # từ 24/12: R đề xuất lúc phân tích (mục 46)
 
 
 def doi_cua(b):

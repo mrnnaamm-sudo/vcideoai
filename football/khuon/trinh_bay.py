@@ -179,7 +179,7 @@ def doi_chieu_xi(r, ngan=False):
 
 
 def payload(MATCH,ser,src_txt):
-    from rules import rr_tier as RT
+    from rules import r_de_xuat as RDX, rr_tier as RT
     PAY={}
     for mid,bs in MATCH.items():
         hasB=any(o['t'] in('A','B') and o['mk']!='card' and not o.get('abn') for o in bs)
@@ -193,18 +193,20 @@ def payload(MATCH,ser,src_txt):
             if b.get('abn'): pre.append(next((n for n in notes if n.startswith('⚠')),'⚠ KÈO BẤT THƯỜNG')); notes=[n for n in notes if not n.startswith('⚠')]
             if b['mk']=='hc' and not hasB:   # mục 9 'KHÔNG VÀO'; C+ ở kèo KHÁC ghi rõ tên kèo để không đọc nhầm thành tier dòng này (C09.7)
                 khac=[NM[o['mk']] for o in bs if o is not b and o['t']=='C+' and o['mk']!='card']
-                pre.append('KHÔNG VÀO Ưu tiên/TOP (trận không có A/B)'+(' • C+ ½R ở kèo khác: '+', '.join(dict.fromkeys(khac)) if khac else ''))
+                pre.append('KHÔNG VÀO Ưu tiên/TOP (trận không có A/B)'+((' • C+ ở kèo khác: ' if b.get('rdx') else ' • C+ ½R ở kèo khác: ')+', '.join(dict.fromkeys(khac)) if khac else ''))
             if b['mk']=='card':
                 if b.get('card_pri'): pre.append('Thẻ ưu tiên (mục 29, RR riêng)')
-                core=f"{base} • kèo thẻ RR riêng (mục 29) • tier {t}"+('' if t in('A','B') else (' • ½R' if t=='C+' else ' • không vào'))
+                core=f"{base} • kèo thẻ RR riêng (mục 29) • tier {t}"+('' if t in('A','B') else (f" • {RDX.chu(RDX.r_cua(b))}" if t=='C+' and b.get('rdx') else ' • ½R' if t=='C+' else ' • không vào'))
             elif t in('A','B'):
                 if b.get('pri'): pre.append(f"Ưu tiên {b['pri']}")
                 if b.get('top'): pre.append(b['top'])
                 core=base+(' • tier B dự phòng (trận đã đủ 2 ưu tiên)' if b.get('dp') else '')
-            elif t=='C+': pre.append('C+ • ½R'); core=base+(' • '+L44.ly_do(b) if b['x'].get('b44') else f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)")
-            else: core=base+' • '+reason_c(b)+' • C • không vào'
+            elif t=='C+': pre.append(RDX.chu_ay(b) if b.get('rdx') else 'C+ • ½R'); core=base+(' • '+L44.ly_do(b) if b['x'].get('b44') else f" • mẫu (co về thị trường) {pc(s['psa'])}, giá ≥ 1,65 (mục 18b)")
+            else: core=base+' • '+reason_c(b)+' • '+(RDX.chu_ay(b) if b.get('rdx') else 'C • không vào')
             if b.get('r37'):   # mục 37(b) + Nam 19/12: R gợi ý lượt chốt = vốn tính RR (khung A5 đọc cụm này)
                 pre.append(RT.o_r37(b['r37']['r']))
+            if b.get('rdx') and t in ('A','B'):   # mục 46: R đề xuất = vốn tính RR
+                pre.append(RDX.chu_ay(b))
             if b.get('lineup_review'):
                 notes.append('Mục 27(f): '+b['lineup_review'])
             if b['mk']=='hc': notes.insert(0,f"Mục 25: Elo gốc {round(b['elo'][0])}–{round(b['elo'][1])}")
