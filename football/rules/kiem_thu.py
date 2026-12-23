@@ -3548,7 +3548,7 @@ def _ca33_viec_cach_dem():
     a=dict(tran=1,vang=2,do=1,cach=[list(c) for c in cach],ds=[['2026-09-17','Málaga – Villarreal',2,1]])
     x=dict(tran=1,vang=2,do=1)
     tt=lambda v:dict(x,tung_tran=[dict(ngay='2026-09-17',tran='Málaga vs Villarreal',vang=v,do=1)])
-    return (cach==((2,1),(1,1),(1,1),(3,1)) and V.khop_tt(a,x) and V.khop_tt(a,dict(x,vang=1)) and V.khop_tt(a,dict(x,vang=3))
+    return (cach==((2,1),(1,1),(1,1),(3,1),(3,1)) and V.khop_tt(a,x) and V.khop_tt(a,dict(x,vang=1)) and V.khop_tt(a,dict(x,vang=3))
             and not V.khop_tt(a,dict(x,do=0)) and not V.khop_tt(a,dict(x,vang=4)) and V.soi_tung_tran(a,tt(2))==[]
             and 'máy 2 vàng 1 đỏ, Anti 4 vàng' in V.soi_tung_tran(a,tt(4))[0] and 'Anti không có' in V.soi_tung_tran(a,x)[0])
 
