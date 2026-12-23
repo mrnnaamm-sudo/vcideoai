@@ -1,0 +1,26 @@
+# Mẫu lịch chấm 06:07 (chạy một lần, chỉ sáng có trận)
+
+Nam 23/12/2026: "Lịch 6h07 sáng thì hôm nào có trận mới chạy thôi". Lịch chấm hằng ngày đã tắt. Mỗi sáng có trận chờ chấm có đúng một lịch chạy một lần.
+
+## Cách tạo
+- KHI NÀO: tạo cùng lúc với lịch chốt T−20 và lịch kèo rung, ngay khi trận được giao phân tích.
+- SÁNG NÀO: sáng đầu tiên mà 06:07 giờ VN không sớm hơn giờ đá + 2h15. Trận đá từ 03:53 trở đi (VN) thì để sáng hôm sau. Ví dụ: trận 21:00 26/12 và trận 03:00 27/12 cùng chấm sáng 27/12; trận 04:00 27/12 chấm sáng 28/12.
+- KHÔNG TRÙNG: xem danh sách lịch trước. Đã có 'Chấm 06:07 <dd/mm>' cho sáng đó thì thôi, lượt chấm tự gom mọi trận đã đá xong.
+- LỊCH: tên 'Chấm 06:07 <dd/mm>', chạy một lần lúc `<YYYY-MM-DD>T06:07:00[Asia/Ho_Chi_Minh]`, gửi vào luồng 02 – Rà soát hiện hành (luồng khác tạo thì đặt đích là phiên luồng 02, hoặc nhắn luồng 02 tạo).
+- HẠN: sáng cuối là 12/01/2027 (Nam 22/12 18:42). Sau đó không tạo, chờ Nam.
+- Lượt chấm còn kèo 'Chờ số liệu' hoặc trận chưa xong → tạo lượt 06:07 sáng kế tiếp (trong hạn trên). Trận hoãn sang ngày khác thì tạo lịch theo giờ đá mới.
+
+## Nội dung lịch (chép nguyên)
+```text
+LỊCH CHẤM 06:07 VN, chạy một lần (Nam 23/12/2026: chỉ chạy sáng có trận; hạn sáng 12/01/2027).
+1) git fetch origin main, lấy main mới nhất; bash football/tools/khoi_phuc_dang_nhap.sh; kiểm codex login status NGAY và gọi thử một lệnh Codex thật (login status vẫn báo đã đăng nhập khi phiên đã bị thu hồi); mất phiên → báo 01/Nam một dòng. Đọc lại hướng dẫn Project, CLAUDE.md, DIEU_PHOI_CODEX.md mục 2b và 3, A1 hiện hành (quy chuẩn khóa từ 22/12, 8 tab; mục 45 kèo rung; La Liga mục 43/44). Kiểm A1 bằng /mnt/project-files/02_ra_soat/cong_cu/kiem_a1.py + rules/a1_sync.py. A1 lệch → dừng, báo.
+2) Tìm mọi trận đã đá xong (giờ đá + 2h15) mà Sheet chưa có kết quả (tools/doc_ban_doc.py đủ CL,EL,PL,LL,BL,SA,PT,J1). Không có (vd hoãn) → báo Nam 1 dòng, dừng (vẫn làm bước 2b nếu có sổ kèo rung chưa chấm).
+2b) KÈO RUNG (A1 45(j)) – làm TRƯỚC ket_qua.py: với mỗi ngày có results/rung/<YYYY-MM-DD>.json chưa chấm, chạy python3 -B khuon/rung.py cham --ngay <YYYY-MM-DD> (giao Codex cùng lượt).
+3) Codex chấm theo football/khuon/DIEU_PHOI_CODEX.md mục 3 (khuon/ket_qua.py từng ngày, mẫu prompt /mnt/project-files/cham_23-12_0607/prompt_codex.txt; có La Liga thì thêm phần La Liga của /mnt/project-files/cham_22-12_0607/prompt_codex.txt; thư mục /mnt/project-files/cham_<dd-mm>_0607/), chạy env -u GOOGLE_SHEETS_SA_B64 -u GOOGLE_SA_JSON, Codex không sửa mã/quy chuẩn, không ghi Sheet. Cổng ĐẠT 0 lỗi → Claude kiểm cơ bản (6a) → luồng 03 ghi + đọc ngược + nghiệm thu.
+3b) Có kèo rung A/B: chép sổ đã chấm sang /mnt/project-files/rung/<YYYY-MM-DD>.json, nhắn 03 chạy lại python3 -B tools/ghi_rung.py --ngay <YYYY-MM-DD> --so /mnt/project-files/rung/<YYYY-MM-DD>.json --thuc-hien.
+3c) Commit engine, ket_qua_*.json, results/rung/*, results/cau_dao_LL.json, results/la_liga_44_rr.json, results/la_liga_44_tran.json, khuon/gia/<ngày>/anh/ → PR → gộp.
+4) Báo Nam MỘT tin: số trận/kèo đã chấm, RR ngày theo tier (dòng phân tích và 20p trước trận, A/B riêng; đếm đủ cả kèo 0R), A/B thắng–thua, mục 35, RR kèo rung và RR ngày đã cộng kèo rung, trạng thái cau_dao.py nếu có La Liga, lỗi. Kèo rung đủ 50 kèo → rung.py bao_cao, báo Nam.
+5) Còn kèo chờ số liệu hoặc trận chưa xong → tạo lượt 06:07 sáng kế tiếp theo football/khuon/mau_lich_cham.md (không sau 12/01/2027).
+6) Riêng sáng 12/01/2027: chưa đủ giờ đá + 2h15 thì hẹn chạy lại ngay khi đủ giờ, xong trước 08:00 (luồng La Liga báo Nam lúc 08:00). Không tạo lịch chấm nào sau lượt này.
+Không tự tổng kết RR tuần (chỉ khi Nam bảo).
+```
