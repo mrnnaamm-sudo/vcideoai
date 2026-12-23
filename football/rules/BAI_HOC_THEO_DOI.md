@@ -73,3 +73,19 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Thử 22/12 trên 8 kèo C+ của hai trận: Anti báo nguy cả 8 (7 kèo mức cao), chỉ 4 kèo thua → không giúp chọn. Tin tìm được thì thật (8/8 tin thật, giả phân loại đúng). Hồ sơ: /mnt/project-files/thu_anti_4_viec_22-12/.
 - Từ 23/12: mỗi trận bắt chọn đúng MỘT kèo nguy nhất và cho khả năng thua riêng từng kèo. Sổ `results/anti_viec/<ngày>_soi.json`.
 - Đủ 30 kèo "nguy nhất" đã chấm: `python3 -B khuon/anti_viec.py bao_cao`, báo Nam. Nhóm nguy nhất không thua nhiều hơn hẳn nhóm A/B còn lại → đề xuất bỏ việc này.
+
+## 14. Cờ odds lạ theo từng giải, từng kèo (Nam 23/12/2026) – ĐANG THỬ từ trận 26/12, chỉ cảnh báo
+- Nam chọn "Gắn cờ cảnh báo, giữ nguyên tier". Bộ máy `rules/co_odds.py`; KHÔNG đổi tier, R, Ưu tiên, Sheet, A1. Ngưỡng cố định, không chỉnh trong thời gian thử.
+- Căn cứ: 1.275 kèo 25/11–23/12 (tìm ra sau khi biết kết quả, nên số lỗ dưới đây thường đẹp hơn thực tế sẽ gặp) và 13.014 trận cũ. Hồ sơ: /mnt/project-files/odds_la_23-12/theo_giai/.
+
+| Cờ báo Nam | Giải | Mốc nền, thắng–thua, RR 1R | Trận cũ |
+|---|---|---|---|
+| Chấp góc cầm đội yếu, đội mạnh đá sân nhà | trừ BL, J1 | 29–42, −16,60R (A/B 1–8) | Phong độ tính thiếu góc đội mạnh sân nhà 1,0–3,2 góc, cả 5 giải |
+| Xỉu góc FT khi đội nhà chấp từ 1,25 bàn | trừ CL, LL, J1 | 5–16, −11,85R | Tổng góc cao hơn phong độ 0,4–0,6 |
+| Xỉu thẻ khi chấp dưới 0,75 | trừ BL, J1 | 5–17, −12,75R | Tổng thẻ cao hơn phong độ 0,1–0,4 |
+| Cầm đội yếu ở chấp bàn | LL | 12–17, −5,42R | ROI −4,6%, lỗ 7/8 mùa |
+| Chọn Xỉu bàn | BL | 6–11, −3,35R | Xỉu 2,5 ROI −9,7%, lỗ 8/8 mùa |
+
+- Cả năm cờ: 166 kèo, 57–103, −49,98R (A/B 6–14); kèo không cờ 589–467, +62,52R. Giải bị trừ là giải kèo của mình ở chỗ đó đã lãi hoặc hòa, hoặc chưa có kèo (J1); vẫn đo dưới dòng 'Chỉ đo'. Serie A, Liga Portugal gắn cờ theo số trận cũ, chưa có kèo của mình để kiểm.
+- Chỉ đo, không báo: thẻ giá từ 2,15; Tài thẻ khi chấp từ 1,25; PL chấp góc phong độ từ 65% mà giá không theo; La Liga chấp góc giá đứng yên; J1 góc FT mốc dưới 9,5; J1 chấp bàn giá 1,90–2,02.
+- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/co_odds.py --den 2027-01-11`. So kèo có cờ với không cờ, tách A/B, nói rõ số kèo. Chỉ đề xuất hạ tier khi trận mới vẫn lỗ cùng chiều; Nam quyết.
