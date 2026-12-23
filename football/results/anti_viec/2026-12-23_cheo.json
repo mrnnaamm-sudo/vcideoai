@@ -1,0 +1,378 @@
+[
+ {
+  "mid": "PT5887711",
+  "tran": "Braga – Académico Viseu",
+  "tab": "PT",
+  "so_lan_tim_nhom": 93,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    3,
+    2
+   ],
+   "goc_h1": [
+    7,
+    0
+   ],
+   "goc_ft": [
+    10,
+    5
+   ],
+   "the": [
+    1,
+    1
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    3,
+    2
+   ],
+   "goc_h1": [
+    7,
+    0
+   ],
+   "goc_ft": [
+    10,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Pau Víctor",
+     "doi": "nha",
+     "phut": 51,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ewerton",
+     "doi": "khach",
+     "phut": 74,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Bruno Pinheiro",
+     "doi": "khach",
+     "phut": 90,
+     "loai": "do_truc_tiep",
+     "tren_san": false
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBr5TiCOkh4kggHbaqnGQyYYIoOvg1nphOO33j-DeTp8AFSb5brbZjGhfFOp6jIO2CuB6lOIYodMUMLC9KORwRNqVPJoLAkK0lH6Wxn8c6jsfKgbaAouzi7PDFFL81GWCN4UAhKueNQ8HKoYbDmr8YlSKXkmjp5BqpVks4T6cFVsogTUT9q0le",
+     "trich": "Half-Time Score: Sporting Braga 1 – 0 Académico de Viseu. First-Half Goal: Gabriel Silva scored right before the break in the 44th minute",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "ht",
+     "trang": "WhoScored",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeUli17FWyrC2XGMNB3CgvKM3ZJugBc2fU-M9ed0nrWNL7t-Ea7udZyXYDntLB7LXlu6VLV6LLRgTTTryouIG_KgzqUZK_srJZVVyTdY-scWQnptfXyVXOc8ZcQKJ1DZ9OtPjGH6PkPS3ZI2kk9Ac1c2wEJ3FgthFXMjf3oOI4qC1nW7yYLuItfeqk9HdIXtkAibN-bCgRYEX_mQ==",
+     "trich": "SC Braga vs. Académico de Viseu on December 22, 2026, Braga led 1–0 at half-time",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "ft",
+     "trang": "Zerozero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYD3smxxfmsNtEG2YkZ5H8bchF1TTnW2Ndbuo4dsAFaQw1QVyV-kCqRN9svPSqMNw87TTlI_Zsa9HVJqwU2FdMwHCmkMw_yusuEMpfnI5Jtwc0oD_sQeYR_PFk1Mpy6i3lNhMtH436gEnloHltaZbMBi3P9eB7VywE",
+     "trich": "No portal zerozero.pt, o jogo entre o SC Braga e o Académico referente à época 2026/27 da Liga Portugal Betclic, realizado a 22 de dezembro de 2026, terminou com a vitória do SC Braga por 3-2.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "ft",
+     "trang": "Flashscore.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpOJWEVsq4KgRhqTs9P4GWi0kGYQ4zjTea2sWxsC49kuCKeihoGTsQ1CbG8y1fP3qMTjLebcBzHA5kOWkUdJWLYE-Z6o0FqV5cPgYlN95ELmgwqf9PgakGv8E_Fhwp2hd236MZ7ilh5mqSpEL2mm7bG3JNHZ7OVMGrw0LCrQ1TvHWGjeTB8lHttmFHaFBJI7vhKXy22g5s_dstChYvKwwa2EiDUW4V474FysB5PX7A31UVhZYzfgtt2x_e3SRS4ybdfkxdB_a1h4I7FVFOPKDg3nsj",
+     "trich": "Sporting de Braga venceu o Académico de Viseu por 3 a 2... Gabriel Silva (44'), Pau Víctor (76' pen), Ricardo Horta (90+4' pen); Nils Mortimer, André Clóvis (90').",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Diário de Viseu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoTq5Mavyj6WHmk4s-WI4Zrxtjsa1FCTFhOPyJ5xzAZLnoLmKGYPUmRQVytP0eLU6UzVe2AmoBXcrdsMkfMiGCu0Z6nK-olMvONUERMf26ZXF0BU8gj7D5IZHLKHcA3g4lqFY5wftuj-dfb6aXttoL1Zwx963-X-R0tqvdyQ4WSggdEcV4aC1VmxrtonaIJA4R8wtXqe2Ikfi4UQ==",
+     "trich": "Ao intervalo: O SC Braga acumulava 7 cantos a favor, contra nenhum (0) canto do Académico de Viseu (Nota ao intervalo: 7–0 para os bracarenses).",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "CA Notícias",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwHX3aOkhU7K_7P01nG4wNG9AgJ9TuaJ-i6drcFzLFjAv8t8udkv24JRKRO3Vr3db96tG4oHSJcUv9Rad2e3TyktOlRLgjZROQr-kK4GvMS3N-ClmyVPY_20hzS6kHeIYp_dECu8Zgmo8w2MbMUsBRm8uCgk1JVg3DTGF8",
+     "trich": "Cantos (Pontapés de Canto): SC Braga 10 / 5 Académico de Viseu (Nota ao intervalo: 7–0 para os bracarenses)",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Record",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzyKHqvaWEQ9k353MDGoIrVW2muQxtpKWv00KF60cOlvpxyNdc_3y1Y36IEejQm_Arq9rsF7jIdAZ39ydK9m_ZG-jXhpto5QHtOpC1oiJFXawiQ_N8G5TJY-u4FF3xcDeYY6lLhHfmxPe73BvKrifl6Hqn8GuvpCMNZRQYxPjnV7tbcmJ1",
+     "trich": "as estatísticas oficiais de cantos foram: Sp. Braga: 10 cantos; Académico de Viseu: 5 cantos.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "365Scores",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEp65WTeySuJUslAeMs8F2P-Va2iPODUyCAf3b0kq5IuIPs7zAHynTLawhDb5kinFHw0FaA9g-Ioz3i05XRIuDJrDFbielvKN5qU9_mFBh4veHKa-K3TvORE4DDqll1_DaJp0L9SSrezAjfdy8C8P-ogsauHky8DIoU2WOV-WsIbgazNdU-ASagBQnVMSE0cXKB",
+     "trich": "Cantos (Pontapés de Canto): SC Braga 10 / 5 Académico de Viseu",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "TuFutbolero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGt2hWJM9Yrd7RCEl3exrMoQTvJYKIm82jjoggjTfH6aEqFdeNTs30xe1GHdsLU82AuEY46UI0k-dSDOK4BQ7-zkiyiRiomUouxsXVrWCRQThha433RflTmnLr4M8taxOEYcDuwyXV13oBPMxcrHSlPp2Ip6kapBZ3Wiojx80L2342FID_sdW8Be8umzfXNK9nsicTP_lwx7Cs_4VyjGb4L",
+     "trich": "Cartões amarelos: Pau Víctor (Sporting de Braga) aos 51 minutos; Ewerton (Académico de Viseu) aos 74 minutos. Cartões vermelhos: Bruno Pinheiro (treinador do Académico de Viseu) expulso aos 90+3 minutos.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNTBWETQt68kOr28xyXQGLtIZp897QIu1H3ObYFJKl4QYDo56Q48vC4qaGKU1Tb7TjH_x8kxlH1J1NM-66WBqFBKY4Ox7PFOr-CvK8Mumk89nSN3Tz18iEIQEyQBwmZTybWEBk0m14zisjwsQXQ6HaZjU_8q8BLvJ-UgbHiQaFv3SD0d3Mjvz5",
+     "trich": "Pau Víctor was shown a yellow card in the 51st minute for a foul. Ewerton was shown a yellow card in the 74th minute for a foul that also conceded a penalty to Braga.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "O Jogo",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExGNxbOn1IN3MbNPZq3LMUfFvz1TJ_yE9l_3T7fPe_Lum-1KiZYP65LPbMnBB6ZIgKB3L4lks8tJgdnbvS9YO6NgketC9FBCT9oCCT12t_kNlipp3zNih6otJL0F1k5kOgUvzobgAo_9NXmWi6GX_Z2kWuaRAPdsHPoTsaY82iBll7MFHeCOUCxLQVdU4qjmBu9iZjvyRBXpAVO_QhDIc_xd4=",
+     "trich": "o treinador do Académico de Viseu, Bruno Pinheiro, foi expulso com cartão vermelho direto já nos descontos da partida (aos 90+4 minutos).",
+     "ngay": "2026-12-22"
+    }
+   ],
+   "mau_thuan": [
+    "Tong so the vang: Futbol24 ghi tong 3 the vang (Braga 1, Academico de Viseu 2), trong khi dien bien chi tiet tren TuFutbolero, Abril, Sky Sports va Total Football Analysis chi ghi nhan 2 the vang (Pau Victor 51', Ewerton 74'/75') va 1 the do truc tiep cho HLV Bruno Pinheiro (90+3'/90+4').",
+    "Phut the phat: The vang cua Ewerton duoc Sky Sports, Abril va Total Football Analysis ghi phut 74', con IOL ghi phut 75'. The do cua HLV Bruno Pinheiro duoc TuFutbolero va Total Football Analysis ghi 90+3', con O Jogo va Flashscore.pt ghi 90+4'.",
+    "Phat goc ca tran: Ban tom tat ket qua tim tren Apostaganha/LiveSoccerTV nhac '10 cantos para o SC Braga e 4 (ou 5)', trong khi Record, 365Scores, WhoScored, Zerozero, BeSoccer, Dongqiudi va 163.com deu xac nhan 10-5."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PT5887716",
+  "tran": "Sporting CP – Estoril",
+  "tab": "PT",
+  "so_lan_tim_nhom": 93,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    4,
+    2
+   ],
+   "goc_ft": [
+    6,
+    5
+   ],
+   "the": [
+    2,
+    5
+   ]
+  },
+  "anti": {
+   "so": 2,
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    4,
+    2
+   ],
+   "goc_ft": [
+    6,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Antef Tsoungui",
+     "doi": "khach",
+     "phut": 10,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ferro",
+     "doi": "khach",
+     "phut": 12,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Paulo Fonseca",
+     "doi": "nha",
+     "phut": 35,
+     "loai": "vang",
+     "tren_san": false
+    },
+    {
+     "ten": "Silas Andersen",
+     "doi": "nha",
+     "phut": 45,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ricard Sánchez",
+     "doi": "khach",
+     "phut": 45,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Axel Camblan",
+     "doi": "khach",
+     "phut": 54,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Flávio Gonçalves",
+     "doi": "nha",
+     "phut": 64,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Jordan Holsgrove",
+     "doi": "khach",
+     "phut": 64,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "VSPORTS",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_A6vIEy-4fUizKhpit2cawc0ubSDdMgc7-nCwJYn4zh8xmuR1ha2mkbRjHF7NrJJPwFxyTgyU0TFZ1xHkycQ7VLTDJCOuc7LKlgox1NQqmkoFN5H3uaWvB6xZx0AxbxD8O0Y9IMHQozcx7_80ehMBv-Xxa_rGx4sXSA==",
+     "trich": "registavam uma vantagem parcial de 0-1 para o Estoril (golo de Yanis Begraoui aos 36').",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "ht",
+     "trang": "Qiumiwu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4AHTVWb94NHl3DYoTMWa9PJ2jFcrRTZ60ndLs6j7kIqJjGfMp4h1ieXtu91pDLDhkaGnX7gwJc4W2FIKVQPkaCdJziPge20JwfLJbrVeOre0OJHxN8dvy1FR9ymdIbv4=",
+     "trich": "最终比分：葡萄牙体育 3-1 埃斯托里尔（上半场比分 0-1）",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "ft",
+     "trang": "Zerozero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmxMqlIxqJ7h2B1NbQnQaYnRlus42lk6flEOnHEfdNrBU77IPHfbKkrcUsBW9zv46fQYJ1LKQPDMmlQo46Rm3kXkl3BrK5nnsuz_XA1f2ogEffv1aDbElulQm923EuqkyWJO-sx7oV_LCql6Hp-4JgZo6sXlghofeqzf6DLF1YnkVDAh4gRBbp3v1j8UY1iGUJrOtXpJ9begUdRVFGBj-yFNII4deGcOr55jrqYu4=",
+     "trich": "Sporting 3-1 Estoril Praia (22 de dezembro de 2026): Estoril Praia: Yanis Begraoui (36'); Sporting CP: Rodrigo Zalazar (49'), Luís Guilherme (62') e Fotis Ioannidis (75').",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "ft",
+     "trang": "RTP",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4hxn513YjwPd3essZeafvO98__3mFxJVT13dT7RbHoN79ioZ68Is9wKe-pGsRr_Ut7n8SPn4R-bQentYE_eaWuwOjhewEWyGL8AeoWohpSEDmv2tWH5NuF38gIn4DOQSYCptXUpGbwEdy75JV2sVhRyc0QGI0paNOVoxeKf4eoiwdm_ARvG5qdTo=",
+     "trich": "O Sporting venceu o Estoril por 3-1 em Alvalade, operando uma reviravolta no marcador depois de chegar ao intervalo a perder (0-1).",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLPOg5nU-DQDwT_AsufsXA7_29wh5RTLWY1LLUoSM2zfnVObkeeG9yTtWRpDQc3Yv9J_zyxkQdRxkxrpTayMcUEWy6iuqbqZPDQPYuKlTVd5pmv_9n6Rm48MAF-AnhV7uu27mrTPoMsgTpxOLu8Wm7fg_gszEh5u9FYxItv_Gz_ffOhTeRuiNMZ4vcdOFLDg6veqp9QjM7bmhMvShVCXr3FIwqJcHqFZUdK0SlsTTt-0bcwp0=",
+     "trich": "ao intervalo (com o resultado de 0-1 a favor do Estoril), as estatísticas de cantos (pontapés de canto) registavam: Sporting: 4 cantos; Estoril: 2 cantos.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Record",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG110OFPRTmrjRkK8eRKtMHibYn7jBByNGGYJhA4_G_Fe1WmglDLogmq5O9KjFhd7f23shrwlSr7FRWLGy_lPiCpRvgMwT2Q3hKRlwa9GdYAloWcxBTY6k6qu0I-XIpwis-7HZz5ZqWPEN4U80CZUXTRG1eZYFOEhR-VFxu7RKhgTbcUasWd-NI-gAB4Ak=",
+     "trich": "No intervalo da partida entre Sporting CP e Estoril realizada a 22 de dezembro de 2026, as estatísticas oficiais registavam 4 cantos para o Sporting e 2 cantos para o Estoril (4-2 em cantos ao intervalo).",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "PlayerStats.football",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXOiZnecPBS6sLTVph-3CC6XAp9wC5-bRunPCZTZ1YDLMDIH6RE15KTiaD_Oa9k7iRnWHF23KjCAN0zXAvzhmcQv-_fi122Oy2sHiXjsst3SmmIgTbCYY19cXtVoYz4oTbln7NMKDtdYzewGVszaJOzPL_k_667wo=",
+     "trich": "First-half corner kicks: 22' 1st Corner, 26' 2nd Corner, 30' 3rd Corner, 33' 4th Corner, 42' 5th Corner, 45' 6th Corner.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "WhoScored",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzK8v5WQzOOx13RV1V_eTFQuzQ7t2xe9fLrtnuhBFtjTUQkRgUBngs3ZMpPaFxO_ZtWasw43huNjtWH_PgHib6AHPogI7yeT0lrs4IHqRYTHoO2dlToF1N2dBIVNVbb_QphhWQcdzZ5L9qJWbWwV-JWL0HEBDgsOjFxa10Yhn71Q_WLeYX_jiijcibU53oddcVWRo2Mhf2cvI=",
+     "trich": "a estatística de cantos terminou da seguinte forma: Sporting CP: 6 cantos; Estoril Praia: 5 cantos; Total: 11 cantos.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQ--K4BTFkW9c1UzDXczi_1KfzmKpWlBMwBAAkGlHuqt2q4OMLEXENVvji5LlZrbJYzem9UHFTT06bGmkDyx4H1ghxMcpD68SVYCgN0ZOYgzd9iwJUAPNv3xR27UcPz6GBJwfe3Bg9829SY1y_K0McLGrKOlpFdjmdkNOyz006Cn9Y60oL3Vl_qGAyB7U=",
+     "trich": "as estatísticas finais de cantos (corners) totalizaram: Sporting CP: 6 cantos; Estoril: 5 cantos; Total no jogo: 11 cantos.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvjcohBax_JfejeBUk4a4Ag-jfLb0-v1nZ9h8TFpGSiAkXotf9LNmBQneMgODv6OGackXuDAlWCvecyqQ9mLWDR2XtkTwirYUejWJ3Og9izP6KF5Trs52oPg0-GjjFjWpJ-dHXc69tqFy_RMiGy-bs0R20VNffKTlyMhx95n_LeBO8",
+     "trich": "Silas Andersen (45+1'), Flávio Gonçalves (64'), Ricard Sánchez (45+2'), Axel Camblan (54'), Jordan Holsgrove (64'), Antef Tsoungui (10'), Ferro (12'), alongside a card for Sporting's bench/staff. Substitutions: Tsoungui/Camblan off 60', Silas Andersen off 71', Flávio Gonçalves off 78'/79', Ricard Sánchez off 79', Holsgrove off 83'.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "Observador",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0Z_BjUREY9F5T8eokhqz-CzYAp7R9aTZNvdyFWFyZ9zwNmob8yRfcRwm6W8Ns7GSD82NBdAcPtUOX6nR0SwkCMHKaAIFqQzf18QCqjZJBBCtkd2xE9lQsUx_ZuJHdX6_n6zDhnhZBnfHqnPQJPjN5yqZ4AHhozzq0EGH1Y2aaG60zXFHRjue2lASItsd83Jv5fesQ",
+     "trich": "Sporting manager Paulo Fonseca received a yellow card while on the bench (at the 35th minute of the first half) for protesting against a refereeing decision.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "Placar",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3HK67mkN0fD6mJZfNuHZMziwrPqlVHwgRnFXHZBq6B1mBkevUwlgtVzeacF9BXu5AS1RiBEemWjm5UqUfJKmS7ojF11ki1Ax7ls7guQBDZgFcdSQV7mFmfLZtgmd5h7jRso0_xAZUv8XglbUZREQY0ACnp-lNnqhiXC6wFkCEBMfipVRJpOzF8aljQbCkPtycX8M4pXyN6Ra-1wuYDpd8tWVXaPz1",
+     "trich": "A partida terminou com um total de 3 cartões amarelos para o Sporting e 5 cartões amarelos para o Estoril.",
+     "ngay": "2026-12-22"
+    },
+    {
+     "muc": "the",
+     "trang": "365Scores",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHj8G6fXM9zCHbJyr2eSrPBpxEQGvgG2AAzFXhh_XBW3pOxKVbXSIkr_XdTqIYJKxsC-_E9bp5cKhbUFjUMBBcBfXx9noh5r_oSfWBifS2ruWP7fQTXMEBKLvp9n1byzan1KedUGuT9tIip7M4qR2QzUlO9JJQQSPBoTwbvUCpeNx02CRQJRBfUyR_fNLKIjWaQFiFW",
+     "trich": "Não houve registo de cartões vermelhos ou expulsões diretas durante esta partida de 22 de dezembro de 2026.",
+     "ngay": "2026-12-22"
+    }
+   ],
+   "mau_thuan": [
+    "Tong so the vang cua Sporting CP: Sky Sports ghi Sporting co 2 the vang (tinh cau thu tren san), con Placar ghi 3 the vang cho Sporting (tinh ca the vang cua HLV Paulo Fonseca phut 35 tren bang ghe chi dao duoc Observador, Copascore va Sports Mole ghi nhan).",
+    "Phut bu gio hiep 1: Terrikon ghi Silas Andersen va Ricard Sanchez nhan the vang phut 45', trong khi Sky Sports, Observador va Total Football Analysis ghi Silas Andersen phut 45+1', va Total Football Analysis, Sports Mole, Copascore ghi Ricard Sanchez phut 45+2'."
+   ],
+   "thieu": []
+  }
+ }
+]
