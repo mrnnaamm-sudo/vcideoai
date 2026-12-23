@@ -3521,9 +3521,26 @@ def _ca33_viec_trong_tai():
     return [(a['tran'],a['vang'],a['do']) for a in ds]==[(11,49,3),(3,15,2)] and V.tim_ten('Miguel Bértolo Nogueira',ds) is ds[0]
 
 
+def _ca33_viec_du_giai():
+    """Không ghi --giai → chạy đủ 8 giải, một giải hỏng không chặn giải sau; trận FotMob thiếu trọng tài chỉ nới đúng số trận đó."""
+    import contextlib, io
+    from unittest import mock
+    from khuon import anti_viec as V
+    goi=[]
+    def gia(g,tu,den):
+        goi.append(g)
+        if g=='LL': raise V.LoiAnti('thử')
+    with mock.patch.object(V,'so_lieu',gia), contextlib.redirect_stdout(io.StringIO()):
+        rc=V.main(['so_lieu','--tu','2027-01-02','--den','2027-01-05'])
+    a=dict(tran=5,vang=20,do=1); x=dict(tran=6,vang=24,do=1)
+    return (goi==list(V.GIAI) and len(goi)==8 and rc==1 and V.khop_tt(a,dict(a)) and not V.khop_tt(a,x)
+            and V.khop_tt(a,x,1) and not V.khop_tt(a,dict(x,vang=19),1) and not V.khop_tt(a,dict(a,vang=21),9) and not V.khop_tt(a,None))
+
+
 CASES+=[('33','Anti việc chạy đều – máy đếm câu tìm thật, thiếu thì trả lại trong cùng hội thoại',_ca33_viec_giao_chat),
         ('33','Anti việc chạy đều – kiểm chéo không lộ số máy, soi ngược chọn một kèo nguy nhất',_ca33_viec_so_sanh),
-        ('33','Anti việc chạy đều – gộp trọng tài FotMob viết hai tên',_ca33_viec_trong_tai)]
+        ('33','Anti việc chạy đều – gộp trọng tài FotMob viết hai tên',_ca33_viec_trong_tai),
+        ('33','Anti việc chạy đều – số liệu trọng tài, Elo đủ 8 giải',_ca33_viec_du_giai)]
 
 
 if __name__=='__main__':
