@@ -5,7 +5,7 @@ Có bất kỳ dòng lệch → KHÔNG được báo kèo cho người dùng."""
 import json,sys,re,os,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rules import registry, a1_sync
-from khuon.giai import GIAI, mau_hop_le
+from khuon.giai import BO_THE, GIAI, mau_hop_le
 from rules.noi_dung import loi_keo,loi_trong_tai,loi_phong_do,loi_hien_thi
 # A1 ↔ bảng đối chiếu: mọi mục trong A1 phải có trong REG và ngược lại
 A1=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'quy_chuan.md')).read()
@@ -48,7 +48,7 @@ def _kiem(P, S, *, trong_tai=None, phong_do=None, hien_thi=None, ban_truoc=None,
             if 'Đã kiểm quy chuẩn' not in ay: err.append(f"{tab}{r}: thiếu dòng kiểm quy chuẩn")
             if re.match(r'^(?:Ưu tiên [12]|★ TOP [12])(?: |$)',ay) and t not in('A','B'): err.append(f"{tab}{r}: Ưu tiên/TOP trên tier {t}")
             if d.get('pri'): pri.setdefault(d['mid'],[]).append(r)
-            need=registry.need(d['mk']) if d['mk']!='card' or tab!='J1' else ['6','29(g)']
+            need=registry.need(d['mk']) if d['mk']!='card' or tab not in BO_THE else ['6','29(g)']
             if not registry.official(d['mk']): continue   # mục 0(h): kèo chờ tích hợp không chấm nên không đòi bước kiểm
             got={m for m,k,dd in d['steps']}
             if not ('15' in got and any(m=='15' and dd for m,k,dd in d['steps'])):

@@ -1,6 +1,6 @@
 # Khuôn dữ liệu Antigravity "anti-1" (A1 mục 33)
 
-Áp cho cả 8 tab: CL, EL, PL, LL, BL, SA, PT, J1. Mỗi tệp JSON là **một giải, một ngày (giờ VN của giờ đá), một giai đoạn**.
+Áp cho cả 9 tab: CL, EL, PL, LL, BL, SA, PT, NL, J1. Mỗi tệp JSON là **một giải, một ngày (giờ VN của giờ đá), một giai đoạn**.
 
 - Tên tệp: `football/khuon/anti_goi/<YYYY-MM-DD>/<GIAI>_<truoc|t20>_<HHMM>.json`, ví dụ `CL_truoc_1430.json`, `CL_t20_0025.json`. HHMM là giờ VN lúc thu.
 - Kiểm trước khi chuyển: `python3 football/khuon/anti.py kiem <tệp>`. Chỉ chuyển khi in **"CỔNG C33 – ĐẠT 0 lỗi"**.
@@ -14,10 +14,10 @@
 |---|---|---|
 | `khuon` | có | luôn `"anti-1"` |
 | `giai_doan` | có | `"truoc"` (phân tích trước trận) hoặc `"t20"` (chụp trong 35 phút trước giờ đá) |
-| `giai` | có | `CL`, `EL`, `PL`, `LL`, `BL`, `SA` (Serie A), `PT` (Liga Portugal), `J1` |
+| `giai` | có | `CL`, `EL`, `PL`, `LL`, `BL`, `SA` (Serie A), `PT` (Liga Portugal), `NL` (Eredivisie, bỏ thẻ), `J1` |
 | `ngay` | có | ngày VN của giờ đá, `YYYY-MM-DD` |
 | `thu_luc` | có | thời điểm thu gói |
-| `bo_thi_truong` | không | kèo người dùng bỏ, ví dụ `["card"]` (EL 11/12). J1 đã tự bỏ thẻ |
+| `bo_thi_truong` | không | kèo người dùng bỏ, ví dụ `["card"]` (EL 11/12). J1, NL đã tự bỏ thẻ |
 | `tran` | có | danh sách trận (mọi trận của giải trong ngày, hoặc đúng danh sách Nam giao) |
 
 ## Mỗi trận

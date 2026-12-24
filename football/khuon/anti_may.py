@@ -23,7 +23,7 @@ from khuon.dinh_danh import cung_tran, doi_key  # noqa: E402
 
 VN = dt.timezone(dt.timedelta(hours=7))
 B = 'https://guest.api.arcadia.pinnacle.com/0.1'
-LID = {'J1': 2157, 'PL': 1980, 'LL': 2196, 'BL': 1842, 'CL': 2627, 'EL': 2630, 'SA': 2436, 'PT': 2386}
+LID = {'J1': 2157, 'PL': 1980, 'LL': 2196, 'BL': 1842, 'CL': 2627, 'EL': 2630, 'SA': 2436, 'PT': 2386, 'NL': 1928}
 THEM = ('hc_h1', 'tot_h1', 'chc_h1', 'card_hc', 'ml', 'ml_h1', 'card_ml',
         'tt_ban_nha', 'tt_ban_khach', 'tt_goc_nha', 'tt_goc_khach', 'tt_the_nha', 'tt_the_khach', 'btts')
 TEN_THEM = {'hc_h1': 'Chấp bàn H1', 'tot_h1': 'Tài/Xỉu bàn H1', 'chc_h1': 'Chấp góc H1', 'card_hc': 'Chấp thẻ FT',

@@ -5,7 +5,7 @@ Chỉ cảnh báo và ghi nhận: KHÔNG đổi tier, R đề xuất, Ưu tiên,
 
   • B1 CỜ ĂN MAY (chấp bàn FT): m = TB 10 trận của (hiệu bàn − 0,30 × hiệu sút trúng đích). Đội được chọn ăn may hơn đối thủ
     từ 0,6 bàn → cảnh báo. gan(rows) ghi o['an_may']; tin(o, cua) là dòng tin báo cho kèo tier B trở lên.
-  • B2, B3 (đo sau trận, PL LL BL SA PT): góc, thẻ, chênh góc tính theo 30 trận co về mức giải; thẻ cộng thêm phần đối đầu.
+  • B2, B3 (đo sau trận, PL LL BL SA PT NL; NL không có kèo thẻ): góc, thẻ, chênh góc tính theo 30 trận co về mức giải; thẻ cộng thêm phần đối đầu.
     So với kỳ vọng của máy và số thật. Lịch sử lấy football-data.co.uk, chỉ dùng trận trước ngày đá.
   • B4 (đo sau trận, PT và J1): chấp bàn theo đội trội đối đầu cùng giải 5 năm.
 CLI: python3 -B rules/phong_do_thu.py [--tu 2026-12-26] [--den 2027-01-12] [--lich-su <thư mục csv>] [--bo-lich-su]
@@ -31,7 +31,7 @@ DU_KEO = 100                                    # đủ số kèo dính cờ th�
 # B2, B3: hệ số khớp trên 39.688 trận 2001–12/2026. Kỳ vọng = mức giải + hệ số × (TB 30 trận − mức giải) [+ hệ số đối đầu × lệch].
 HS_GOC, HS_CHENH, HS_THE, HS_THE_DD, HS_DD = 0.714, 0.723, 0.895, 0.920, 0.250
 N_DAI, N_GIAI = 30, 420
-CSV = {'PL': 'E0', 'LL': 'SP1', 'BL': 'D1', 'SA': 'I1', 'PT': 'P1'}
+CSV = {'PL': 'E0', 'LL': 'SP1', 'BL': 'D1', 'SA': 'I1', 'PT': 'P1', 'NL': 'N1'}
 B4_GIAI = {'PT': ('Liga Portugal',), 'J1': ('J. League', 'J1 League')}   # khớp đúng tên, không lấy hạng dưới hay cúp
 B4_NGUONG = 0.6
 BAN_THU = {'card': (('thẻ 30 trận', 'card'), ('thẻ 30 trận + đối đầu', 'card_dd')),

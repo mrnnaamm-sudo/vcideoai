@@ -20,7 +20,7 @@ from rules import r_de_xuat as RDX                                      # noqa: 
 
 NGAY = dt.date(2026, 12, 26)
 AB = ('A', 'B')
-TAT_CA = ('CL', 'EL', 'PL', 'LL', 'BL', 'SA', 'PT', 'J1')
+TAT_CA = ('CL', 'EL', 'PL', 'LL', 'BL', 'SA', 'PT', 'NL', 'J1')
 _CHAP = ('hc', 'chc')
 _RR = {'Thắng': lambda x: x - 1, 'Thắng nửa': lambda x: (x - 1) / 2, 'Hoàn': lambda x: 0.0, 'Hòa': lambda x: 0.0,
        'Thua nửa': lambda x: -0.5, 'Thua': lambda x: -1.0}

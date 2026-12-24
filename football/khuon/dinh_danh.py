@@ -23,6 +23,10 @@ ALIASES = {
     'nacional da madeira':'nacional', 'c d nacional':'nacional', 'cd nacional':'nacional', 'sporting lisbon':'sporting cp',
     'estrela':'estrela da amadora', 'estrela amadora':'estrela da amadora', 'estoril praia':'estoril',
     'guimaraes':'vitoria de guimaraes', 'vitoria guimaraes':'vitoria de guimaraes',
+    # Eredivisie (Nam 24/12): Pinnacle, ESPN, Sports Mole ↔ FotMob
+    'sc heerenveen':'heerenveen', 'cambuur leeuwarden':'cambuur', 'sc cambuur':'cambuur', 'ajax amsterdam':'ajax',
+    'feyenoord rotterdam':'feyenoord', 'az':'az alkmaar', 'nec':'nec nijmegen', 'zwolle':'pec zwolle', 'den haag':'ado den haag',
+    'sbv excelsior':'excelsior', 'excelsior rotterdam':'excelsior',
     'union st gilloise':'union saint gilloise', 'royale union saint gilloise':'union saint gilloise',
     'nk celje':'celje', 'olympiakos':'olympiacos', 'olympiacos piraeus':'olympiacos',
 }

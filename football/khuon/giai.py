@@ -1,6 +1,6 @@
 """CẤU HÌNH GIẢI – nơi DUY NHẤT phải sửa khi thêm giải mới (mục 0g: tab mới chỉ thêm phần nạp dữ liệu).
 Mỗi giải: id FotMob, tab sheet (sheetId), mã Odds API (giá Pinnacle chấp/tài xỉu), tên giải dùng cho mục 1 (registry.MAU_GIAI),
-Elo: 'clubelo' (bảng elo/elo_all.json) hoặc 'bxh' (1500 + 110 × hiệu số/trận, mục 25), thị trường (J1 bỏ thẻ – mục 29g)."""
+Elo: 'clubelo' (bảng elo/elo_all.json) hoặc 'bxh' (1500 + 110 × hiệu số/trận, mục 25), thị trường (J1, Eredivisie bỏ thẻ – mục 29g; xem BO_THE)."""
 from khuon.ke_hoach import addr, coord
 from khuon.dinh_danh import HET_KEO
 
@@ -15,6 +15,8 @@ GIAI={
            tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'PT':dict(ten='Liga Portugal',fotmob=61,sheet=209,tab='Liga Portugal',odds='soccer_portugal_primeira_liga',mau='Portuguese Primeira Liga',elo='clubelo',
            tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
+ 'NL':dict(ten='Eredivisie',fotmob=57,sheet=210,tab='Eredivisie',odds='soccer_netherlands_eredivisie',mau='Dutch Eredivisie',elo='clubelo',
+           tt=('hc','tot','cor','h1','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'J1':dict(ten='J1 League',fotmob=223,sheet=207,tab='J1 League',odds='soccer_japan_j_league',mau='J1 League',elo='bxh',
            tt=('hc','tot','cor','h1','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
  'CL':dict(ten='Champions League',fotmob=42,sheet=100,tab='Champions League',odds='soccer_uefa_champs_league',mau='UEFA Champions League',elo='clubelo',
@@ -22,6 +24,7 @@ GIAI={
  'EL':dict(ten='Europa League',fotmob=73,sheet=203,tab='Europa League',odds='soccer_uefa_europa_league',mau='UEFA Europa League',elo='clubelo',
            tt=('hc','tot','cor','h1','card','chc','btts','tgn','tgk','hc_h1','tot_h1'),tra_ve=5),
 }
+BO_THE = tuple(ma for ma, cf in GIAI.items() if 'card' not in cf['tt'])   # mục 29(g): giải không có kèo thẻ
 # Vị trí các trường logic trong nguồn dữ liệu và công thức dùng chung.
 COT = dict(ngay='AQ', tran='AR', gio='BC', phan_tich='AS', gia='AT', mau_keo='AU', can_cu='AV', nguon='AX', tier='AW',
            ket_luan='AY', thuc_te='AZ', ket_qua='BA', danh_sach='BB', thi_truong='BE',
@@ -93,6 +96,8 @@ for ma, cf in GIAI.items():
         # Tab mở 23/12/2026 (Nam 22/12): dựng từ khuôn Bundesliga, không có ngày cũ
         'SA':(46379,((2800,3199),(3500,4999)),((3200,3400),)),
         'PT':(46379,((2800,3199),(3500,4999)),((3200,3400),)),
+        # Tab mở 24/12/2026 (Nam 24/12): dựng từ khuôn Bundesliga, bỏ thẻ theo mục 29(g)
+        'NL':(46380,((2800,3199),(3500,4999)),((3200,3400),)),
         'EL':(46354,((3700,4099),(4400,4999)),((4100,4300),)),
         'CL':(46353,((3000,3399),(3700,4999)),((3400,3600),)),
         # J1 giữ khung J1 riêng (ISNUMBER($B$1)); L5 đọc các dải dưới đây (mở rộng 04/12 vì dải cũ sắp đầy).
@@ -101,7 +106,7 @@ for ma, cf in GIAI.items():
 # FotMob top flights. Các ID ngoài danh mục chỉ được lấy qua primaryLeague đã xác minh.
 VDQG = {
     47:'English Premier League',87:'Spanish LALIGA',54:'German Bundesliga',
-    55:'Italian Serie A',61:'Portuguese Primeira Liga',53:'French Ligue 1',223:'J1 League',
+    55:'Italian Serie A',61:'Portuguese Primeira Liga',53:'French Ligue 1',57:'Dutch Eredivisie',223:'J1 League',
     262:'Azerbaijan Premier League',71:'Turkish Süper Lig',118:'Armenian Premier League',
 }
 CUP_CHAU_LUC=('UEFA Champions League','UEFA Europa League','ACL','ACL Elite','ACL Two')

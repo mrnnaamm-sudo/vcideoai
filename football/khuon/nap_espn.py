@@ -7,6 +7,7 @@ GIAI_ESPN = {
     'J1 League': 'jpn.1', 'English Premier League': 'eng.1',
     'Spanish LALIGA': 'esp.1', 'German Bundesliga': 'ger.1',
     'Italian Serie A': 'ita.1', 'Portuguese Primeira Liga': 'por.1',
+    'Dutch Eredivisie': 'ned.1',
     'UEFA Champions League': 'uefa.champions', 'UEFA Europa League': 'uefa.europa',
     'ACL Elite': 'afc.champions', 'ACL Two': 'afc.championstwo',
 }

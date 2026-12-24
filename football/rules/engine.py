@@ -6,7 +6,7 @@ import sys,os,math
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import tier,tier_old
 from corner_style import verdict_flags
-from khuon.giai import mau_tran_kick
+from khuon.giai import BO_THE, GIAI, mau_tran_kick
 from rules import cau_dao as CD
 from rules import keo_mo_rong as MR
 from rules import la_liga_44 as L44
@@ -94,9 +94,9 @@ def check16(b):
     return None
 
 def so_mau_15(league,H,A,can_the=True):
-    """Mục 15: số trận đủ số liệu góc; thêm thẻ khi trận có phân tích kèo thẻ (J1 bỏ thẻ 29g;
+    """Mục 15: số trận đủ số liệu góc; thêm thẻ khi trận có phân tích kèo thẻ (J1, Eredivisie bỏ thẻ 29g;
     trận người dùng không gửi giá thẻ – vd EL 11/12 Nam bỏ kèo thẻ – chỉ xét góc)."""
-    need=('cor',) if league=='J1' or not can_the else ('cor','cards')
+    need=('cor',) if league in BO_THE or not can_the else ('cor','cards')
     return tuple(sum(all(q.get(k) is not None for k in need) for q in R) for R in (H,A))
 
 
@@ -109,9 +109,9 @@ def _grade(b):
     def step(muc,kq,doi=None,*,state='✓'):
         steps.append((muc,kq,doi))
         status[muc]=state
-    # mục 29(g): J1 bỏ kèo thẻ
-    if mk=='card' and b['league']=='J1':
-        step('29(g)','J1 bỏ kèo thẻ'); return dict(t='C',steps=steps,notes=notes)
+    # mục 29(g): J1, Eredivisie bỏ kèo thẻ
+    if mk=='card' and b['league'] in BO_THE:
+        step('29(g)',f"{'J1' if b['league']=='J1' else GIAI[b['league']]['ten']} bỏ kèo thẻ"); return dict(t='C',steps=steps,notes=notes)
     # mục 6: chỉ giá nhà cái thật
     if s['odds'] and b.get('price_src')=='quy đổi':
         step('6','giá quy đổi từ 1X2 – không phải giá nhà cái → coi như chờ giá','C')
