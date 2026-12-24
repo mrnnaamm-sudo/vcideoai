@@ -478,9 +478,11 @@ for w in WARN: print('⚠',w)
 for b in BETS:
     if b['t'] in('A','B') or b.get('top') or b.get('pri'):
         print(b['tab'],b['row'],b['time'],b['lab'][:40],b['mk'],b['s']['odds'],b['t'],b.get('pri') or '',b.get('top') or '')
-for o in out:   # mục 46: tin báo chỉ nêu R đề xuất của tier B trở lên
+for o in out:   # mục 46: phần kèo chính nêu R đề xuất của tier B trở lên
     if (d:=RDX.tin(o,DT.cua(o))):
         print(d)
+if not a.chot:   # bảng nhỏ kèo C+/C có R (Nam 25/12); lượt chốt do chot.py in
+    print(*RDX.bang_nho(out,DT.cua),sep='\n')
 for o in out:   # cờ odds lạ, cờ ăn may (ĐANG THỬ): chỉ báo kèo tier B trở lên
     for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o))):
         if d:

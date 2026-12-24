@@ -10,7 +10,7 @@ MARKETS={'hc':('Chấp bàn FT','chinh_thuc'),'tot':('Tài/Xỉu bàn FT','chinh
          'hc_h1':('Chấp bàn H1','chinh_thuc'),'tot_h1':('Tài/Xỉu bàn H1','chinh_thuc')}
 def official(mk): return MARKETS.get(mk,(None,'cho_tich_hop'))[1]=='chinh_thuc'
 # Mã phiên bản A1 mà bộ máy đang áp (rules/a1_sync.py). Chỉ đổi CÙNG LÚC với quy_chuan.md + A1 các tab.
-A1_VERSION='8a684d05ea3d'
+A1_VERSION='b64e54a9932d'
 # Mục 32(f) (Nam 18/12): MỌI việc giao Codex, mọi tab, chạy mô hình này ở mức suy luận này (tools/codex_chay.sh, tools/codex_cau_hinh.py).
 CODEX_MO_HINH='gpt-6.3-astra'
 CODEX_SUY_LUAN='high'
@@ -18,7 +18,7 @@ CODEX_SUY_LUAN='high'
 from khuon.giai import CUP_CHAU_LUC, VDQG
 MAU_GIAI=(*VDQG.values(),*CUP_CHAU_LUC)
 # Mục 0(j): MÃ TỪNG MỤC của A1 mà bộ máy đã cài đúng ý. Sửa/bổ sung mục nào → sửa bộ máy + ca kiểm (rules/kiem_thu.py) của mục đó rồi mới ghim mã mới (python3 rules/a1_sync.py --ma-muc).
-MUC_HASH={"đầu": "c656364a4952", "0": "c3854edd591d", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "25179eca30e8", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "75efdfd4c60d", "13": "927f114cfa64", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "9aa97860f0a3", "18": "1fe254a5447f", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "84f34252117f", "30": "6bdf4a9ba79f", "31": "64bbca7a18a4", "32": "f4794bcbe0df", "33": "c49f1f252bcd", "34": "4ae2de82b938", "35": "ad722a2e9e19", "36": "bf64898e34e8", "37": "4b514f02a1f9", "38": "8c6a642d8f42", "39": "eb7352d58033", "40": "742105737ac5", "41": "1ed387f05788", "42": "7e85db501583", "43": "25ca34b629ad", "44": "6b5638541128", "45": "c006acbb3b56", "46": "720a1a9de319"}
+MUC_HASH={"đầu": "c656364a4952", "0": "c3854edd591d", "1": "56faf0a9c2c3", "2": "50256dcae16a", "3": "d10da4adccc6", "4": "658296451e0e", "5": "1f62da4fcdf9", "6": "25179eca30e8", "7": "5c199614424f", "8": "8e09e8271615", "9": "d16aee37363f", "10": "67a5260315d9", "11": "1ce05d97aac1", "12": "75efdfd4c60d", "13": "927f114cfa64", "14": "3e48f530da2a", "15": "f1764f438a5d", "16": "cf37705765d5", "17": "9aa97860f0a3", "18": "1fe254a5447f", "19": "acd1417d3bb4", "20": "5e67b42f9c6e", "21": "2c6531a1a9dc", "22": "e7a687db3807", "23": "d85f36f1aafc", "24": "0a40c7974de7", "25": "06f00223529f", "26": "96d2f1448608", "27": "6fd52a95bdce", "28": "7d5ed5190a55", "29": "84f34252117f", "30": "6bdf4a9ba79f", "31": "64bbca7a18a4", "32": "f4794bcbe0df", "33": "c49f1f252bcd", "34": "4ae2de82b938", "35": "ad722a2e9e19", "36": "bf64898e34e8", "37": "4b514f02a1f9", "38": "8c6a642d8f42", "39": "eb7352d58033", "40": "742105737ac5", "41": "1ed387f05788", "42": "7e85db501583", "43": "25ca34b629ad", "44": "6b5638541128", "45": "c006acbb3b56", "46": "2db3ea466296"}
 ALL=('hc','tot','cor','h1','chc','card')
 RR=('hc','tot','cor','h1','chc')
 REG={
