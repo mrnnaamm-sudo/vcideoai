@@ -2,9 +2,7 @@
 Sheet chỉ ghi dữ liệu chính – không tên nguồn, link, tên trang, mã HTTP, 'đã thử'. Hồ sơ nguồn đầy đủ lưu trong
 engine/sheet_engine (khóa nguon_chi_tiet, fotmob, nguon_muc, price_src) để cổng chặn kiểm. Đội hình: sơ đồ + tên
 trụ cột vắng/nghi ngờ/có thể dự bị, không liệt kê cả 11 người. Mỗi ô có giới hạn độ dài (GIOI_HAN)."""
-import difflib
 import re
-import unicodedata
 from datetime import datetime, timedelta, timezone
 
 # Giới hạn ký tự mỗi ô (C32.2). AV dòng chấp bàn chứa thêm H2H + mục 7 + mục 23 nên rộng hơn.
@@ -15,7 +13,6 @@ _NGUON = re.compile(r'https?://|www\.|\.com\b|\.jp\b|\(đã thử|\bAPI \d{3}\b|
                     r'|\bJ\.League\b|nguồn bổ sung|\(nguồn ')
 _VN = timezone(timedelta(hours=7))
 TRU_COT_TOI_DA = 4
-_CHU_LA = str.maketrans({'ø': 'o', 'ł': 'l', 'đ': 'd', 'ı': 'i', 'ß': 'ss', 'æ': 'ae'})   # chữ NFKD không tách được
 
 
 def loi_nguon(text):
@@ -198,28 +195,11 @@ def doi_chieu_xi(r, ngan=False, toi_da=None):
     return txt
 
 
-def _tu_ten(name):
-    text = unicodedata.normalize('NFKD', str(name).casefold().translate(_CHU_LA))
-    return re.findall(r'[a-z0-9]+', ''.join(c for c in text if not unicodedata.combining(c)))
-
-
-def _cung_nguoi(a, b):
-    """Hai cách viết tên của một cầu thủ trong cùng đội: trùng họ (từ cuối ≥ 4 ký tự, vd Joe/Joseph Scally), tên này
-    chứa trọn tên kia, tên gọi tắt là tiền tố (Chupe ~ Chupete) hoặc sai chính tả nhỏ (Ishihara ~ Ishikara)."""
-    x, y = _tu_ten(a), _tu_ten(b)
-    if not x or not y:
-        return False
-    if set(x) <= set(y) or set(y) <= set(x) or x[-1] == y[-1] and len(x[-1]) >= 4:
-        return True
-    if len(x) == len(y) == 1 and min(len(x[0]), len(y[0])) >= 4 and (x[0].startswith(y[0]) or y[0].startswith(x[0])):
-        return True
-    return difflib.SequenceMatcher(None, ' '.join(x), ' '.join(y)).ratio() >= 0.85
-
-
 def _ghep_xi_thieu(fm, ten, mine):
     """Tên trong đội hình mô phỏng ứng với những người đá chính chưa ghép được vào mẫu (ghép 1–1, tên trùng hẳn trước)."""
+    import lineup as LU
     def bo(ds, con):
-        for hop in (lambda a, b: _tu_ten(a) == _tu_ten(b), _cung_nguoi):
+        for hop in (lambda a, b: LU.tu_ten(a) == LU.tu_ten(b), LU.cung_nguoi):
             for a in list(ds):
                 b = next((q for q in con if hop(a, q)), None)
                 if b is not None:

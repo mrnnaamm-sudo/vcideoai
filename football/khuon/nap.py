@@ -17,8 +17,7 @@ def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if
 def toks(s): return {w for w in re.split(r'[^a-z0-9]+',norm(s)) if len(w)>=4 and w not in('borussia','club','real','united','city','sport','football')}
 ELO_ALL=json.loads(Path(os.environ.get('KHUON_CLUBELO') or Path(ROOT)/'elo/elo_all.json').read_text(encoding='utf-8'))
 MAP=json.load(open(os.path.join(ROOT,'elo/map.json')))
-DERBY=json.load(open(os.path.join(ROOT,'rules/derby.json')))
-def is_derby(a,b): return any((toks(a)&toks(x) and toks(b)&toks(y)) or (toks(a)&toks(y) and toks(b)&toks(x)) for x,y in DERBY)
+from rules.derby import is_derby                                        # noqa: E402
 ALIAS=json.load(open(os.path.join(ROOT,'khuon','elo_alias.json'))) if os.path.exists(os.path.join(ROOT,'khuon','elo_alias.json')) else {}
 def _w(s): return [w for w in re.split(r'[^a-z0-9]+',norm(s)) if w]
 STOP={'fc','afc','cf','sc','ac','club','de','the','sv','vfl','vfb','tsg','fsv','1','04','05','1899','1846','1848','1910'}

@@ -1,6 +1,7 @@
 """Mục 27 – Đội hình giả định mạnh nhất & chỉ số sức mạnh đội hình (tiêu chí phụ).
 Dữ liệu: FotMob matchDetails của 10 trận gần nhất (đội hình ra sân, phút, điểm, giá trị) + trận sắp đá (vắng mặt, đội hình dự kiến)."""
-import json, math, re, unicodedata
+import difflib, json, math, re, unicodedata
+CHU_LA=str.maketrans({'ø':'o','ł':'l','đ':'d','ı':'i','ß':'ss','æ':'ae'})   # chữ NFKD không tách được
 POS={0:'GK',1:'DEF',2:'MID',3:'FWD'}
 def side_of(d,tid):
     g=d['general']; return 'homeTeam' if str(g['homeTeam']['id'])==str(tid) else 'awayTeam'
@@ -83,12 +84,12 @@ def availability(next_file,tid,rotation=0.0):
     pred=[p['id'] for p in (t.get('starters') or [])] if lu.get('lineupType') in ('predicted','standard') else []
     return av,outs,pred,lu.get('lineupType')
 def _name(name):
-    text=unicodedata.normalize('NFKD',name.casefold())
+    text=unicodedata.normalize('NFKD',name.casefold().translate(CHU_LA))
     return ''.join(c for c in text if c.isalnum())
 
 
 def _tu(name):
-    text=unicodedata.normalize('NFKD',name.casefold())
+    text=unicodedata.normalize('NFKD',name.casefold().translate(CHU_LA))
     return {w for w in re.split(r'[^a-z0-9]+',''.join(c for c in text if not unicodedata.combining(c))) if len(w)>=2}
 
 
@@ -134,6 +135,34 @@ def tim_cau_thu(names,P):
     return None
 
 
+def tu_ten(name):
+    text=unicodedata.normalize('NFKD',str(name).casefold().translate(CHU_LA))
+    return re.findall(r'[a-z0-9]+',''.join(c for c in text if not unicodedata.combining(c)))
+
+
+def cung_nguoi(a,b):
+    """Hai cách viết tên của một cầu thủ trong cùng đội: trùng họ (từ cuối ≥ 4 ký tự, vd Joe/Joseph Scally), tên này
+    chứa trọn tên kia, tên gọi tắt là tiền tố (Chupe ~ Chupete) hoặc sai chính tả nhỏ (Ishihara ~ Ishikara)."""
+    x,y=tu_ten(a),tu_ten(b)
+    if not x or not y: return False
+    if set(x)<=set(y) or set(y)<=set(x) or x[-1]==y[-1] and len(x[-1])>=4: return True
+    if len(x)==len(y)==1 and min(len(x[0]),len(y[0]))>=4 and (x[0].startswith(y[0]) or y[0].startswith(x[0])): return True
+    return difflib.SequenceMatcher(None,' '.join(x),' '.join(y)).ratio()>=0.85
+
+
+def ghep_xi(names,P):
+    """pid của từng tên trong XI (None nếu không có trong mẫu), mỗi cầu thủ chỉ dùng một lần. Tên khop_ten không nhận
+    (tên gọi khác, sai chính tả: 'Andy Robertson' ~ 'Andrew Robertson', 'Taishi Senba' ~ 'Taishi Semba') được ghép với
+    cầu thủ còn lại của đội khi chỉ có MỘT người khớp cung_nguoi (cùng cách tính % khớp mục 37(a)); mơ hồ thì để trống."""
+    out=[]
+    for n in names:
+        pid=khop_ten(n,P); out.append(pid if pid not in out else None)
+    con={i:[pid for pid,p in P.items() if pid not in out and cung_nguoi(n,p['name'])] for i,n in enumerate(names) if out[i] is None}
+    for i,c in con.items():
+        if len(c)==1 and sum(c[0] in d for d in con.values())==1: out[i]=c[0]
+    return out
+
+
 def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None):
     P,XIs=player_table(match_files,tid)
     if not P: return None
@@ -142,8 +171,7 @@ def team_report(match_files,tid,next_file,rotation=0.0,extra=None,personnel=None
     extra=extra or {}
     named=extra.get('xi_names') or []
     if named and (not fm_pred or extra.get('xi_kind')=='standard' and ltype!='standard'):
-        fm_pred=[pid for name in named if (pid:=khop_ten(name,P)) is not None]
-        fm_pred=list(dict.fromkeys(fm_pred))
+        fm_pred=[pid for pid in ghep_xi(named,P) if pid is not None]
         ltype=extra['xi_kind']
     for category,probability in (('injury',0.0),('suspension',0.0),('doubt',0.5)):
         for name in extra.get(category,()):
