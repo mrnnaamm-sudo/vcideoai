@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from khuon.dinh_danh import doi_key
-from rules import co_odds as CO, kiem_lech_tt, r_de_xuat as RDX
+from rules import co_odds as CO, do_tin as DTIN, kiem_lech_tt, r_de_xuat as RDX
 from rules.doi_tier import cua
 
 GIA_GIAM = 0.03      # giá đang có thấp hơn giá chốt từ 3% thì nhắc
@@ -91,6 +91,8 @@ def dong_keo(o, anh):
         dong.append('      cờ odds lạ (ĐANG THỬ, không đổi tier): ' + '; '.join(CO.NHOM[m]['ten'] for m in o['co_odds']))
     if (o.get('an_may') or {}).get('co'):
         dong.append(f"      cờ ăn may (ĐANG THỬ, không đổi tier): đội được chọn ăn may hơn {o['an_may']['lech']:.1f} bàn/trận".replace('.', ','))
+    if o.get('do_tin'):
+        dong.append('      độ tin (ĐANG THỬ, không đổi tier): ' + DTIN.chu(o))
     if o.get('ly_do_doi_tier'):
         dong.append('      đổi tier: ' + o['ly_do_doi_tier'])
     if anh is not None and o['mk'] != 'card':
