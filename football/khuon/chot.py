@@ -13,7 +13,7 @@ from khuon.giai import GIAI
 from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, co_odds as CO, cong_chan, do_tin as DTIN, doi_tier as DT, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, r_de_xuat as RDX
+from rules import a1_sync, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, r_de_xuat as RDX
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -166,6 +166,9 @@ def main():
                 print(d)
     for o in EN:   # độ tin từng loại kèo (ĐANG THỬ): kèo tier B trở lên
         if d:=DTIN.tin(o,DT.cua(o)):
+            print(d)
+    for o in EN:   # điểm sức mạnh đội hình (ĐANG THỬ): một dòng mỗi trận
+        if d:=DXI.tin(o):
             print(d)
     # mục 36 (ĐANG THỬ 15–28/12, chỉ ghi nhận): tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi'; lý do đổi tier; nhãn giá
     for o in EN:

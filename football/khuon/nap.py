@@ -11,6 +11,7 @@ from khuon.giai import GIAI,ten_mau,CUP_CHAU_LUC,VDQG,MAU_TRAN,mau_tran
 from khuon.dinh_danh import doi_key, utc
 from corner_style import stats_of,_num,match_row,profile_venue,matchup,flags,summary
 import lineup as LU
+from rules import diem_xi as DXI
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def vn(t): return utc(t).astimezone(dt.timezone(dt.timedelta(hours=7)))
 def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn')
@@ -555,11 +556,15 @@ def pred_names(tin):
     return [name.strip() for name in tin.get('pred','').split('•')[-1].split(',') if name.strip()]
 
 
-def doi_hinh(files,tid,next_path,min_mau=10,*,extra=None,rotation=0.0,personnel=None):
+def doi_hinh(files,tid,next_path,min_mau=10,*,extra=None,rotation=0.0,personnel=None,du_tin=True):
     """Mục 27: đội hình giả định + FotMob dự kiến/chính thức (lineup.team_report)."""
     r=LU.team_report(files,str(tid),next_path,rotation=rotation,extra=extra,
                      personnel=personnel)
     if not r or r['n']<min_mau or len(r['mine'])!=11: return None,None
+    try:   # ĐIỂM ĐỘI HÌNH (ĐANG THỬ, Nam 25/12): chỉ ghi thêm số, lỗi ở đây không được làm hỏng lượt chạy
+        r['diem_xi']=DXI.cham(files,str(tid),next_path,r,du_tin)
+    except Exception as exc:
+        print(f'⚠ Điểm đội hình (ĐANG THỬ) đội {tid}: {exc!r}',file=sys.stderr)
     out={}
     for part in('att','def','all'):
         x=r['idx'][part]; a,b=x.get('rel'),x.get('rel_fm')
@@ -973,8 +978,8 @@ def _nap_fotmob(ma,ngay,chi_tran,*,refresh=False):
             if not fm_xi[index] and xi and len(set(xi['players']))==11:
                 return dict(xi_names=xi['players'],xi_kind='predicted',xi_source=xi['source'])
             return None
-        LH,rh=doi_hinh(fh,th,nxt,extra=xi_extra(0),rotation=0.2 if sched[0]['rot'] else 0.0,personnel=ll[0]['players'])
-        LA,ra=doi_hinh(fa,ta,nxt,extra=xi_extra(1),rotation=0.2 if sched[1]['rot'] else 0.0,personnel=ll[1]['players'])
+        LH,rh=doi_hinh(fh,th,nxt,extra=xi_extra(0),rotation=0.2 if sched[0]['rot'] else 0.0,personnel=ll[0]['players'],du_tin=ll[0].get('du_luc_luong',True))
+        LA,ra=doi_hinh(fa,ta,nxt,extra=xi_extra(1),rotation=0.2 if sched[1]['rot'] else 0.0,personnel=ll[1]['players'],du_tin=ll[1].get('du_luc_luong',True))
         h2h=doi_dau(md,kick,th,ta,giai=cf['mau'])
         h2h_fm_tra_loi=(md.get('_fotmob') or {}).get('source')!=NG.ESPN and 'h2h' in (md.get('content') or {})
         h2h_traces={}
