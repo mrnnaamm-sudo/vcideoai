@@ -15,7 +15,7 @@ from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
 from rules import la_liga_44 as L44
-from rules import co_odds as CO, doi_tier as DT, r_de_xuat as RDX
+from rules import co_odds as CO, doi_tier as DT, phong_do_thu as PDT, r_de_xuat as RDX
 from rules import registry as REG
 from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
@@ -432,6 +432,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
      for b in BETS]
 TH36.gan(out,lambda o:None)   # mục 36 (ĐANG THỬ 15–28/12): nhãn SHADOW vào hồ sơ dòng – không đổi tier/Ưu tiên/TOP/Sheet AW–AY
 CO.gan(out)   # CỜ ODDS LẠ (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
+PDT.gan(out)   # CỜ ĂN MAY (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
 # kế hoạch ghi: AQ:AY, BB:BJ, BK:BL theo từng đoạn dòng liền nhau (không đụng AZ:BA kết quả)
 KH=[]
 for ma,rows in PAY.items():
@@ -477,9 +478,10 @@ for b in BETS:
 for o in out:   # mục 46: tin báo chỉ nêu R đề xuất của tier B trở lên
     if (d:=RDX.tin(o,DT.cua(o))):
         print(d)
-for o in out:   # cờ odds lạ (ĐANG THỬ): chỉ báo kèo tier B trở lên
-    if (d:=CO.tin(o,DT.cua(o))):
-        print(d)
+for o in out:   # cờ odds lạ, cờ ăn may (ĐANG THỬ): chỉ báo kèo tier B trở lên
+    for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o))):
+        if d:
+            print(d)
 for o in out:   # mục 36: tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi' (ĐANG THỬ, không có R)
     if (o.get('shadow') or {}).get('ap'):
         print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")

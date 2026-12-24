@@ -89,3 +89,19 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Cả năm cờ: 166 kèo, 57–103, −49,98R (A/B 6–14); kèo không cờ 589–467, +62,52R. Giải bị trừ là giải kèo của mình ở chỗ đó đã lãi hoặc hòa, hoặc chưa có kèo (J1); vẫn đo dưới dòng 'Chỉ đo'. Serie A, Liga Portugal gắn cờ theo số trận cũ, chưa có kèo của mình để kiểm.
 - Chỉ đo, không báo: thẻ giá từ 2,15; Tài thẻ khi chấp từ 1,25; PL chấp góc phong độ từ 65% mà giá không theo; La Liga chấp góc giá đứng yên; J1 góc FT mốc dưới 9,5; J1 chấp bàn giá 1,90–2,02.
 - Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/co_odds.py --den 2027-01-11`. So kèo có cờ với không cờ, tách A/B, nói rõ số kèo. Chỉ đề xuất hạ tier khi trận mới vẫn lỗ cùng chiều; Nam quyết.
+
+## 15. Phong độ và lịch sử đối đầu (Nam 24/12/2026) – ĐANG THỬ từ trận 26/12, chỉ cảnh báo và ghi nhận
+- Nam duyệt cả bốn phần bổ sung (15:49), không duyệt L3, L4, L5. Bộ máy `rules/phong_do_thu.py`; KHÔNG đổi tier, R, Ưu tiên, Sheet, A1. Hệ số, ngưỡng cố định trong thời gian thử. Hồ sơ: /mnt/project-files/phong_do_doi_dau_24-12/.
+- Căn cứ: 41.124 trận 6 giải 2005–12/2026, Claude và Codex tính riêng. Odds đã tính gần hết phong độ và đối đầu: thêm cả hai vào sau giá không giải thích thêm được gì.
+
+| Phần | Nội dung | Trận cũ | Mốc xem lại |
+|---|---|---|---|
+| B1 | Cờ ăn may, chấp bàn FT: đội chọn ăn may hơn từ 0,6 bàn (10 trận, bàn trừ 0,30 × sút trúng đích) | Đội ít ăn may hơn: lệch từ 0,6 ROI −0,1% (13.120 trận), từ 1 bàn +2,1% ± 2,3 (5.415); đội ăn may từ 1 bàn −9,2% | 100 kèo dính cờ |
+| B2 | Thẻ: cộng lệch đối đầu, hệ số 0,25 | Sai số ngoài mẫu 2,005 → 2,002 thẻ, rất nhỏ | 12/01/2027 |
+| B3 | Góc, thẻ, chênh góc theo 30 trận co về mức giải | Ngoài mẫu so với 15 trận: tổng góc và thẻ gần như không đổi, chênh góc 3,31 → 3,27 | 12/01/2027 |
+| B4 | Chấp bàn theo đội trội đối đầu ở PT, J1 | PT từ 1 bàn +4,9% (790 trận); J1 kèo thắng trận +6,0% (746) | 100 trận |
+
+- Chạy ngược kèo thật 25/11–23/12 (64–66 kèo mỗi loại, sai số trung bình máy → bản thử): tổng góc 2,90 → 3,01; thẻ 1,61 → 1,70, có đối đầu 1,68; chênh góc 4,08 → 3,83. Chỉ chênh góc có dấu hiệu tốt hơn máy.
+- L1 (bỏ 14(8), 14(8b), 20(d) ở chấp bàn): không đủ căn cứ, giữ. Nhóm bị hạ trừ nhóm giữ +2,2 / −0,4 / −1,1 điểm %, đều trong sai số; trên 817 kèo thật chỉ chạm 4 kèo chấp bàn, tránh được khoảng 1,5R.
+- L2 (chuyển trọng số mẫu mục 8 sang giá): chạy lại trận cũ không khá hơn, chấp bàn −4,0% → −4,4%, Tài/Xỉu 2,5 −9,0% → −9,5%, La Liga −5,0% → −9,8%. Không đề xuất nữa.
+- Trả lời mục 31(g): 71 trận có đủ đối đầu, ủng hộ −2,2R (151 kèo), phản bác +0,6R (138 kèo). Không nâng đối đầu thành tiêu chí chính.
