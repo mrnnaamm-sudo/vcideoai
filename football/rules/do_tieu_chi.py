@@ -7,7 +7,10 @@ Chỉ tính lại từ hồ sơ sau trận: KHÔNG đổi tier, R đề xuất, 
   • Góc H1: kỳ vọng kéo một nửa về mốc nhà cái, độ dao động 1,1 (máy 1,3, không kéo).
   • Thẻ: độ dao động 1,3 (máy 1,6); trọng tài chỉ tính nửa phần lệch; và cả hai.
   • Mục 27: kèo bị hạ bậc vì đội hình yếu thắng thua ra sao.
-Mỗi bản chọn cửa có EV cao nhất theo trọng số mục 8 (40/30/30), giá lúc chốt, vốn 1R.
+  • Trọng số mục 8 (Nam 24/12 16:36, chỉ đo): mô hình/phong độ/giá 35/35/30 và 40/35/25 so với 40/30/30 đang chạy.
+  • Giới hạn lệch giá quá 8 điểm (Nam 24/12 16:36, giữ và đo tiếp): kèo bị hạ thắng thua ra sao, và bản bỏ giới hạn.
+    Hai phần này xếp tier lại bằng công thức mục 8, giữ nguyên các bước hạ khác của kèo, tính cả RR theo R đề xuất mục 46.
+Ở bảng đầu, mỗi bản chọn cửa có EV cao nhất theo trọng số mục 8 (40/30/30), giá lúc chốt, vốn 1R.
 CLI: python3 -B rules/do_tieu_chi.py [--tu 2026-12-26] [--den 2027-01-11] [--ket-qua <thư mục>]
 """
 import collections
@@ -18,12 +21,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import model                                                             # noqa: E402
-from rules import phong_do_thu as PDT                                    # noqa: E402
+from rules import phong_do_thu as PDT, r_de_xuat as RDX, thu_42 as T42    # noqa: E402
 
 NGAY = PDT.NGAY
 BO_GIAI = ('LL',)                                # bộ riêng mục 44 tới 12/01/2027
 W = (0.4, 0.3, 0.3)                              # mục 8: mô hình, mẫu, giá
 AB = PDT.AB
+KEO_8 = ('hc', 'tot', 'h1', 'chc')               # các kèo đang dùng trọng số W
+# (tên, trọng số, bỏ giới hạn lệch 8 điểm)
+BAN_8 = (('40/30/30, đang chạy', W, False), ('35/35/30', (0.35, 0.35, 0.30), False), ('40/35/25', (0.40, 0.35, 0.25), False),
+         ('40/30/30, bỏ giới hạn 8 điểm', W, True))
 
 
 def _tai_xiu(o, ky_vong, dao_dong):
@@ -74,6 +81,9 @@ def hieu_that(o):
     so = PDT.that(o.get('az'))
     if o['mk'] == 'chc':
         return so['goc'][0] - so['goc'][1] + o['line'] if 'goc' in so else None
+    if o['mk'] in ('hc', 'tot'):
+        nha, khach = so.get('ban') or (None, None)
+        return None if nha is None else nha - khach + o['line'] if o['mk'] == 'hc' else nha + khach - o['line']
     if o['mk'] == 'card':
         return sum(so['the']) - o['line'] if 'the' in so else None
     m = re.search(r'Góc H1 (\d+)', o.get('az') or '')
@@ -93,6 +103,59 @@ def chon(o, pm):
 
 def bi_ha_27(o):
     return any(str(s[0]) == '27' and len(s) > 2 and s[2] for s in o.get('steps') or ())
+
+
+def bi_ha_lech(o):
+    """Mục 8: kèo A/B về C+ vì xác suất ước tính lệch giá quá 8 điểm."""
+    return any(T42._la_buoc_lech(*s) for s in T42._steps(o))
+
+
+def du_so_8(o):
+    return (o.get('tab') not in BO_GIAI and o.get('mk') in KEO_8 and PDT._du(o) and all(_gia(o))
+            and None not in (o.get('ps'), o.get('ev')))
+
+
+def cham_8(o, w, bo_gioi_han=False):
+    """(cửa, tier, R đề xuất) nếu dùng trọng số w. Xác suất mô hình lấy ngược từ EV đã ghi; đổi cửa thì không có bước hạ nào để giữ."""
+    gia, s = _gia(o), o['side']
+    ps = o['ps'] if s == 0 else 1 - o['ps']
+    pf = (1 / gia[0]) / (1 / gia[0] + 1 / gia[1])
+    ps_chon, pf_chon = (ps, pf) if s == 0 else (1 - ps, 1 - pf)
+    pm = ((o['ev'] + 1) / o['odds'] - W[1] * (ps_chon + pf_chon) / 2 - W[2] * pf_chon) / W[0]
+    pm = pm if s == 0 else 1 - pm
+    ung = []
+    for cua, (m, p, f, g) in enumerate(((pm, ps, pf, gia[0]), (1 - pm, 1 - ps, 1 - pf, gia[1]))):
+        mau = (p + f) / 2
+        pe = w[0] * m + w[1] * mau + w[2] * f
+        ung.append((pe * g - 1, cua, m * g - 1, pe - f, p, f, mau, g))
+    ev, cua, evm, lech, p, f, mau, g = max(ung, key=lambda x: x[0])
+    t = T42.cong_thuc_8(ev, evm, min(lech, 0.08) if bo_gioi_han else lech, p, f, mau, g)
+    if t == 'A' and lech > 0.08:
+        t = 'B'                                  # bỏ giới hạn chỉ giữ kèo ở B, tier A vẫn cần lệch trong 8 điểm
+    bo, phan_bac = None, False
+    if cua == s:
+        t = T42._ha(t, T42.so_bac_ha_khac(o))
+        bo = RDX._bo(o, t)
+        phan_bac = any(b[0] == '30(c)' and 'phản bác' in str(b[1]) for b in o.get('steps') or ())
+    return cua, t, RDX.tinh(t, ev, g, o['mk'], phan_bac, bo)['r']
+
+
+def bao_cao_8(ds):
+    keo = [(o, PDT._RR[o['res']](o['odds'])) for o in ds if du_so_8(o) and o.get('res') in PDT._RR]
+    keo = [(o, rr, h) for o, rr in keo if (h := hieu_that(o)) is not None]
+    dong = ['| Mô hình/phong độ/giá, chấp bàn, Tài/Xỉu, góc H1, chấp góc | Kèo | A/B, vốn 1R | RR theo R đề xuất | Vốn |', '|---|---:|---|---:|---:|']
+    for ten, w, bo in BAN_8:
+        ab, rr, von = [], 0.0, 0.0
+        for o, rr_goc, h in keo:
+            cua, t, r = cham_8(o, w, bo)
+            kq = rr_goc if cua == o['side'] else PDT._rr_cua(h if cua == 0 else -h, _gia(o)[cua])
+            if t in AB:
+                ab.append(kq)
+            rr, von = rr + r * kq, von + r
+        dong.append(f'| {ten} | {len(keo)} | {PDT._tong(ab)} | {rr:+.2f}R | {von:.1f}R |'.replace('.', ','))
+    ha = [(o, PDT._RR[o['res']](o['odds'])) for o in ds
+          if o.get('tab') not in BO_GIAI and o.get('res') in PDT._RR and bi_ha_lech(o)]
+    return dong + [f"Mục 8, kèo bị hạ vì lệch giá quá 8 điểm (mọi loại kèo): {len(ha)} kèo, {_tong_ha(ha)}"]
 
 
 def bao_cao(tu=None, den=None, thu_muc=None):
@@ -120,7 +183,7 @@ def bao_cao(tu=None, den=None, thu_muc=None):
     ha = [(o, PDT._RR[o['res']](o['odds'])) for o in ds if o.get('tab') not in BO_GIAI and o.get('res') in PDT._RR and bi_ha_27(o)]
     dong.append(f"Mục 27, kèo bị hạ bậc vì đội hình yếu: {len(ha)} kèo, {_tong_ha(ha)}")
     dong.append('Sai số là bình phương lệch giữa xác suất ước tính và kết quả, càng nhỏ càng tốt; giá tự nó khoảng 0,25.')
-    return '\n'.join(dong)
+    return '\n'.join(dong + bao_cao_8(ds))
 
 
 def _tong_ha(ha):

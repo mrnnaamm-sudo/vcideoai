@@ -3770,5 +3770,25 @@ def _ca_do_tieu_chi():
 CASES+=[('0','Đo song song tiêu chí còn yếu (ĐANG THỬ) – khớp EV máy, trừ La Liga, từ 26/12, không đổi tier/R',_ca_do_tieu_chi)]
 
 
+def _ca_do_trong_so():
+    """Đo thêm (Nam 24/12 16:36, chỉ đo): bản 40/30/30 ra đúng tier máy; bỏ giới hạn 8 điểm đưa kèo về B nhưng giữ bước hạ khác; đổi trọng số đổi EV."""
+    import copy
+    from rules import do_tieu_chi as D
+    def keo(pm,ps,o1=1.95,o2=1.95,steps=(),t='C+',**kw):   # cửa đầu được chọn
+        pf=(1/o1)/(1/o1+1/o2); pe=.4*pm+.3*(ps+pf)/2+.3*pf
+        return dict(dict(tab='PL',mk='hc',side=0,line=-0.5,odds=o1,ps=ps,ev=pe*o1-1,t=t,sides=[dict(side=0,odds=o1),dict(side=1,odds=o2)],
+                    steps=[['8','tier B',None],*steps],az='FT 2–0 | Góc FT 5–5 = 10',res='Thắng'),**kw)
+    lech=['8','lệch thị trường 10.0 điểm > 8 → tối đa C+','C+']
+    a=keo(.68,.70,steps=[lech]); b=keo(.68,.70,steps=[lech,['27','đội hình yếu','C']],t='C'); c=keo(.58,.62,t='B')
+    goc=copy.deepcopy([a,b,c])
+    ok=D.cham_8(a,D.W)[:2]==(0,'C+') and D.cham_8(a,D.W,True)[:2]==(0,'B') and D.cham_8(a,D.W,True)[2]>D.cham_8(a,D.W)[2]>0
+    ok&=D.cham_8(b,D.W)[1]=='C' and D.cham_8(b,D.W,True)[1]=='C+'                    # bước 27 vẫn hạ một bậc
+    ok&=D.cham_8(c,D.W)[1]=='B'==D.cham_8(c,D.W,True)[1] and D.cham_8(c,(.4,.35,.25))[2]!=D.cham_8(c,(.1,.3,.6))[2]
+    ok&=D.bi_ha_lech(a) and not D.bi_ha_lech(c) and not D.du_so_8(dict(a,tab='LL')) and D.hieu_that(a)==1.5
+    bc='\n'.join(D.bao_cao_8([a,b,c,dict(a,tab='LL')]))
+    return ok and [a,b,c]==goc and 'quá 8 điểm (mọi loại kèo): 2 kèo, 2–0' in bc and '| 35/35/30 | 3 |' in bc
+CASES+=[('0','Đo trọng số 35/35/30, 40/35/25 và bản bỏ giới hạn lệch 8 điểm (ĐANG THỬ) – khớp tier máy, giữ bước hạ khác, trừ La Liga',_ca_do_trong_so)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
