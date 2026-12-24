@@ -157,6 +157,27 @@ def tin(b, cua):
             f"{chu(r_cua(b))} ({b['rdx']['ly']})")
 
 
+def bang_nho(rows, cua):
+    """Bảng nhỏ cuối tin phân tích và tin chốt (Nam 25/12): mỗi trận một dòng, cột C+ và cột C, đủ mọi kèo có R trên 0R.
+    cua(b) = chữ cửa chọn; trận không có kèo nào thì bỏ dòng; cả lượt không có → danh sách rỗng."""
+    tran = {}
+    for b in rows:
+        if b.get('t') in ('C+', 'C') and b.get('odds') and (r_cua(b) or 0) > 0:
+            tran.setdefault((b['kick'], b['lab']), []).append(b)
+    if not tran:
+        return []
+
+    def o(ds, t):
+        ds = sorted((b for b in ds if b['t'] == t), key=lambda b: (-r_cua(b), b['row']))
+        return '; '.join(f"{cua(b)} @{_vn(b['odds'])} • {chu(r_cua(b))}" for b in ds) or 'Không có'
+
+    tong = {t: chu(round(sum(r_cua(b) for ds in tran.values() for b in ds if b['t'] == t), 1)) for t in ('C+', 'C')}
+    ten = lambda lab: lab.replace(' (Nhà)', '').replace(' (Khách)', '')   # noqa: E731
+    return (['BẢNG R KÈO C+ VÀ C', '| Trận | C+ | C |', '|---|---|---|']
+            + [f"| {ten(k[1])} | {o(ds, 'C+')} | {o(ds, 'C')} |" for k, ds in sorted(tran.items())]
+            + ['', f"Tổng R: C+ {tong['C+']} • C {tong['C']}"])
+
+
 # ---------------- cổng chặn ----------------
 def loi_ho_so(engine, payload=None):
     """C46.1: mọi kèo từ 24/12 có R đúng công thức, đúng trần. C46.2: ô 'R đề xuất' trên Sheet = R trong hồ sơ."""

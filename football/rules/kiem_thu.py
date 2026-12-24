@@ -3464,13 +3464,14 @@ def _ca46_rr():
     ok&=gan(z['rr'],.2) and gan(z['rr_doi'],-.8) and gan(z['rr_dx1'],-.2) and DT.anh(a)['r']==1.3 and 'r' not in DT.anh(dict(a,rdx=None))
     return ok and [str(u) for w in R.tach_ky('2026-12-21','2026-12-27') for u in w]==['2026-12-21','2026-12-23','2026-12-24','2026-12-27'] and len(R.tach_ky('2026-12-28','2027-01-03'))==1
 def _ca46_hien_thi():
-    """Ô AX = R đề xuất, chữ kết luận khớp; ảnh trước chốt có R; tin báo chỉ tier A/B; cổng bắt R sai, quá trần, lệch ô."""
+    """Ô AX = R đề xuất, chữ kết luận khớp; ảnh trước chốt có R; tin báo tier A/B, bảng nhỏ C+/C trên 0R; cổng bắt R sai, quá trần, lệch ô."""
     from khuon import gon
     from khuon.giai import COT
     from rules import doi_chot as DC,r_de_xuat as R
     a=_b46(); R.gan([a]); s=dict(a,s={'odds':1.9,'ev':.08}); c=_b46(t='C+',ev=.04); c0=_b46(t='C',ev=.01); R.gan([c,c0])
     ok=gon.ax(s)==1.3 and gon.ax(dict(s,s={'odds':None}))=='Chờ giá' and R.chu_ay(a)=='R đề xuất 1,3R' and R.chu_ay(c)=='C+ • 0,3R' and R.chu_ay(c0)=='C • không vào'
     ok&='1,3R' in R.tin(a,'A -0,5') and R.tin(c,'x') is None and R.tin(c0,'x') is None
+    bg=R.bang_nho([c0,a,c],lambda b:'A -0,5'); ok&=len(bg)==6 and bg[3].endswith('| A -0,5 @1,9 • 0,3R | Không có |') and bg[5]=='Tổng R: C+ 0,3R • C 0R' and R.bang_nho([a,c0],str)==[]
     L=R.loi_ay
     ok&=L('Ưu tiên 1 • R đề xuất 1,3R • x','B',1.3) is None and L('C+ • 0,3R • x','C+','0,3') is None and L('x • C • không vào','C',0) is None and L('x • C • 0,2R','C',.2) is None and L('x • C • không vào','C','Chờ giá') is None
     ok&=all((L('R đề xuất 1,2R','B',1.3),L('x','C+',.3),L('C+ • 0,3R','C',.3),L('C • không vào','C',.3),L('C • không vào','B',0)))
@@ -3506,7 +3507,7 @@ def _ca46_rung():
     return v==[1.5,.7,.7] and [o['von'] for o in K.keo_vao(so)]==[1.5,1,1] and x and all((z['r']>0)==(z['t'] in('A','B')) for z in x) and G._r_dx(dict(r=1.2))==', R đề xuất 1,2R' and G._r_dx({})==''
 CASES+=[('46','Mục 46 – R đề xuất: công thức, trần C+ 0,8R và C 0,5R, A/B không trần, các trường hợp 0R, chỉ trận từ 24/12',_ca46_tinh),
         ('46','Mục 46 – vốn RR = R đã khóa trong hồ sơ (0R → 0); trước 24/12 giữ cách cũ; mục 35, ĐX1 theo R; kỳ có hai bản thì tách',_ca46_rr),
-        ('46','Mục 46 – ô R đề xuất, chữ kết luận, ảnh trước chốt, tin báo chỉ tier B trở lên; cổng C46.1, C46.2, C09.7',_ca46_hien_thi),
+        ('46','Mục 46 – ô R đề xuất, chữ kết luận, ảnh trước chốt, tin báo tier B trở lên, bảng nhỏ C+/C có R; cổng C46.1, C46.2, C09.7',_ca46_hien_thi),
         ('46','C46.3 – khung A5 cột R đề xuất và vốn RR theo ô này từ 24/12; ngày cũ giữ nguyên',_ca46_khung),
         ('46','Mục 46 – kèo rung dùng cùng cách tính R, chỉ tier A/B',_ca46_rung)]
 

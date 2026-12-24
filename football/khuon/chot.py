@@ -158,8 +158,9 @@ def main():
             print(f"KIỂM T−20 37(a) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)}: {st}")
     for o in sorted((o for o in EN if o.get('r37')),key=lambda o:(-o['r37']['r'],o['time'])):
         print(f"R GỢI Ý 37 {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)} • tier {o.get('t')}: {o['r37']['txt']}")
-    for o in sorted((o for o in EN if o.get('t') in ('A','B') and o.get('rdx')),key=lambda o:(-o['rdx']['r'],o['time'])):   # mục 46: tin báo chỉ nêu R của tier B trở lên
+    for o in sorted((o for o in EN if o.get('t') in ('A','B') and o.get('rdx')),key=lambda o:(-o['rdx']['r'],o['time'])):   # mục 46: phần kèo chính nêu R của tier B trở lên
         print(RDX.tin(o,DT.cua(o)))
+    print(*RDX.bang_nho(EN,DT.cua),sep='\n')   # bảng nhỏ kèo C+/C có R (Nam 25/12)
     for o in EN:   # cờ odds lạ, cờ ăn may (ĐANG THỬ): chỉ báo kèo tier B trở lên
         for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o))):
             if d:
