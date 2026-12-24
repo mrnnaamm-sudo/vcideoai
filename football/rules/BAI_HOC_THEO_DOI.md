@@ -124,3 +124,9 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Mẫu kèo thật nhỏ, chưa bản nào chứng minh có lời. La Liga không tính vì đang chạy mục 44.
 - Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/do_tieu_chi.py --den 2027-01-11`. Nam quyết, không tự áp.
 - Chưa xử lý: tệp `rules/tinh_chat_<ngày>.json` (trận quyết định, hết động lực) không ai lập từ 28/11 nên phần đó của mục 23(c), 24 không chạy; ít trận kiểu này trước 12/01.
+
+### 16b. Trọng số và giới hạn lệch giá 8 điểm (Nam 24/12/2026 16:36: chỉ đo, chưa loại bỏ gì)
+- Kèo thật 27/11–23/12 trừ La Liga, 562 kèo dùng 40/30/30. RR theo R đề xuất: đang chạy +49,6R; 35/35/30 +51,7R; 40/35/25 +52,8R; mọi mức giảm sâu hơn đều thấp hơn. Chênh 2–3R là quá nhỏ; 30.882 trận cũ không bản nào hơn rõ.
+- Giới hạn lệch giá quá 8 điểm: 127 kèo bị hạ, 71–49, +13,7R (ROI 11%, A/B giữ lại 42%). Bỏ hẳn: RR theo R đề xuất +49,8R → +58,1R nhưng vốn 164R → 268R, ROI 30% → 22%. Nới lên 10 hoặc 12 điểm không tăng RR.
+- Mục 27: 37 kèo C+ bị đẩy xuống C thắng 23–13, +8,4R; tính theo R đề xuất thì bỏ bước này không tăng RR.
+- Giữ nguyên quy tắc, `rules/do_tieu_chi.py` đo từ trận 26/12 tới sáng 12/01/2027, báo Nam cùng các phần ở mục 16. Số liệu: /mnt/project-files/nang_cap_tieu_chi_24-12/trong_so_va_ha_bac/.
