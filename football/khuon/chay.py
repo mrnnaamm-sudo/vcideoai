@@ -15,7 +15,7 @@ from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
 from rules import la_liga_44 as L44
-from rules import co_odds as CO, doi_tier as DT, phong_do_thu as PDT, r_de_xuat as RDX
+from rules import co_odds as CO, diem_xi as DXI, doi_tier as DT, phong_do_thu as PDT, r_de_xuat as RDX
 from rules import registry as REG
 from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
@@ -73,6 +73,7 @@ if len(KNOWN)!=sum(bool(b.get('identity')) for b in BASE):
 OUT=a.thu_muc_ket_qua
 _BAN_TRUOC=cong_chan.doc_bat_buoc(a.ban_truoc,a.bien_ban) if a.ban_truoc else []
 PREV={x['mid']:x.get('xi') for x in _BAN_TRUOC if x['mk']=='hc'}
+PREV_DXI={x['mid']:[(q or {}).get('diem_xi') for q in x.get('xi_chi_tiet') or (None,None)] for x in _BAN_TRUOC if x['mk']=='hc'}   # điểm đội hình mô phỏng, khóa trước giờ công bố
 # Nam 11/12 (3.4): giá/mốc lần phân tích trước để lượt chốt so – engine.gia_nguoc
 PREV_GIA={(x['mid'],x['mk']):dict(line=x.get('line'),side=x.get('side'),odds=x.get('odds')) for x in _BAN_TRUOC}
 for _ma in a.giai.split(','):
@@ -315,6 +316,8 @@ for ma in a.giai.split(','):
         xi=[q['mine'] if q else None for q in r['lineup_raw']]
         comparison=PREV.get(mid) or [None,None]
         official=[dict(q,mine=before or q['mine']) if q else None for q,before in zip(r['lineup_raw'],comparison)]
+        if a.chot:   # điểm đội hình (ĐANG THỬ): so XI chính thức với mô phỏng đã khóa ở lượt phân tích
+            official=[dict(q,diem_xi=DXI.khoa(q.get('diem_xi'),t)) if q else None for q,t in zip(official,PREV_DXI.get(mid) or (None,None))]
         bk=bk_text(r,official)
         # mục 27(f)+32: XI chính thức lệch trụ cột so với mô phỏng → thận trọng (ngưỡng phản bác 0,95)
         lineup=tuple(dict(L,than_trong=bool(GON.key_lech(q))) if L else L for L,q in zip(r['lineup'],official))
@@ -481,6 +484,10 @@ for o in out:   # mục 46: tin báo chỉ nêu R đề xuất của tier B tr�
 for o in out:   # cờ odds lạ, cờ ăn may (ĐANG THỬ): chỉ báo kèo tier B trở lên
     for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o))):
         if d:
+            print(d)
+if not a.chot:   # điểm sức mạnh đội hình mô phỏng (ĐANG THỬ); lượt chốt do chot.py in
+    for o in out:
+        if (d:=DXI.tin(o)):
             print(d)
 for o in out:   # mục 36: tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi' (ĐANG THỬ, không có R)
     if (o.get('shadow') or {}).get('ap'):

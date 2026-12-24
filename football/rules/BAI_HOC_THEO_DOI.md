@@ -149,3 +149,18 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Ngưỡng mức đặt sau khi đã thấy số liệu; cố định trong thời gian thử. CAO cần 30 kèo A/B, THẤP cần 15, cả hai phải rõ ở khoảng 95%.
 - La Liga 5 kèo chính từ 23/12 chấm cách mới (mục 44) nên đếm riêng từ 0.
 - Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/do_tin.py --den 2027-01-11`; xem kèo báo CAO có thật sự ăn hơn các mức khác không.
+
+## 18. Điểm sức mạnh đội hình (Nam 25/12/2026, Claude làm) – ĐANG THỬ từ trận 26/12, chỉ hiện thông tin
+- `rules/diem_xi.py`: 100đ = đội hình mạnh nhất đủ người. Mỗi cầu thủ một giá trị (giá trị chuyển nhượng, điểm trận, bàn và kiến tạo kỳ vọng, tỉ lệ ra sân); mất ai trừ phần chênh với người thay. Mô phỏng trừ tin vắng (nghi ngờ trừ nửa), khóa ở lượt phân tích. KHÔNG đổi tier, R, Ưu tiên, Sheet, A1.
+- Căn cứ: 3.742 trận 7 giải, trọng số chọn trên 2025/26, kiểm trên 2026/27. Hồ sơ, mã đo: /mnt/project-files/diem_doi_hinh_25-12/.
+
+| Hai đội lệch thêm 10đ | 2025/26 | 2026/27 | Cả hai | % khớp, cả hai |
+|---|---|---|---|---|
+| Hiệu xG so với giá sớm | +0,06 (t 2,6) | +0,17 (t 4,4) | +0,10 (t 4,9) | t 3,0 |
+| Hiệu bàn so với giá sớm | +0,07 (t 2,0) | +0,20 (t 3,5) | +0,12 (t 3,8) | t 2,8 |
+| Hiệu bàn so với giá đóng | +0,03 (t 0,7) | +0,15 (t 2,5) | +0,07 (t 2,2) | t 1,6 |
+
+- Đưa cả hai vào cùng lúc thì % khớp không thêm gì. SA, NL, J1 yếu hơn, chưa kết luận riêng.
+- Giá sau khi có đội hình (ý 3, Nam nhắc rất nguy hiểm): lệch từ 10đ thì giá đóng đã theo đúng chiều ở 55% trận. Đánh theo đội ít mất hơn ở giá đóng, lệch từ 8đ: −49,8R rồi +2,5R; chỉ trận giá đứng yên: +0,2R rồi +13,9R, sai số trùm qua 0. KHÔNG dùng chọn kèo.
+- Tin vắng thật tháng 12: báo vắng chắc 689 lượt, 10 lượt vẫn đá chính; nghi ngờ 243 lượt, 40 lượt đá chính (16%), nên trừ nửa có thể còn nhẹ. Nam quyết sau khi có thêm số.
+- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/diem_xi.py --den 2027-01-11`.

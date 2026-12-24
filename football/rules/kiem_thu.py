@@ -3838,5 +3838,49 @@ def _ca_do_trong_so():
 CASES+=[('0','Đo trọng số 35/35/30, 40/35/25 và bản bỏ giới hạn lệch 8 điểm (ĐANG THỬ) – khớp tier máy, giữ bước hạ khác, trừ La Liga',_ca_do_trong_so)]
 
 
+def _ca_diem_xi():
+    """Điểm đội hình (Nam 25/12): mỗi trụ cột một mức trừ; vắng trừ đủ, nghi ngờ trừ nửa, trở lại thì cộng; mô phỏng khóa trước; không đổi tier/R."""
+    import copy, json, tempfile
+    from pathlib import Path
+    from rules import diem_xi as D
+    vt=[0]+[1]*4+[2]*4+[3]*2+[0,1,2,3]                        # 11 chính + 4 dự bị (thủ môn, hậu vệ, tiền vệ, tiền đạo)
+    def nguoi(i,xg=None):
+        hay={9:(100e6,8.0,.9),10:(40e6,7.0,.4)}.get(i,(20e6,6.8,.1) if i<11 else (8e6,6.4,.1))
+        return dict(id=i,name=f'Cau{chr(65+i)} Thu{chr(65+i)}',usualPlayingPositionId=vt[i],marketValue=hay[0],performance=dict(rating=hay[1])),hay[2]
+    def tran(chinh,loai='standard'):
+        db=[i for i in range(15) if i not in chinh]
+        ps={str(i):dict(stats=[dict(stats={'Expected goals (xG)':dict(stat=dict(value=nguoi(i)[1]))})]) for i in chinh}
+        doi=lambda s,b:dict(starters=[nguoi(i)[0] for i in s],subs=[nguoi(i)[0] for i in b])
+        return dict(general=dict(homeTeam=dict(id=1),awayTeam=dict(id=2)),content=dict(playerStats=ps,lineup=dict(lineupType=loai,homeTeam=doi(chinh,db),awayTeam=doi([],[]))))
+    ten=lambda i:nguoi(i)[0]['name']
+    with tempfile.TemporaryDirectory() as td:
+        ghi=lambda n,d:(Path(td)/n).write_text(json.dumps(d),encoding='utf-8') and str(Path(td)/n)
+        F=[ghi(f'm{k}.json',tran(list(range(11)))) for k in range(10)]
+        def ho(chinh=None,vang=None):
+            nx=ghi('n.json',tran(chinh)) if chinh else None
+            return D.cham(F,'1',nx,dict(fm_pred_type='standard' if chinh else None,vang=vang or {}))
+        du=ho(); mat=dict(map(tuple,du['tru_cot'])); sao,phu=ten(9),ten(10)
+        ok=du['mp']==[100,100,100] and mat[sao]>mat[phu]>0 and 'ct' not in du
+        v=ho(vang={sao:0.0}); n=ho(vang={sao:0.5})
+        ok&=abs(100-v['mp'][0]-mat[sao])<.11 and abs((100-n['mp'][0])*2-mat[sao])<.21 and v['mp'][1]<100==v['mp'][2]
+        khong_sao=[i for i in range(11) if i!=9]+[14]
+        ve=D.khoa(ho(list(range(11))),v)                       # báo vắng nhưng đá chính → cộng lại đủ
+        ok&=abs(ve['chenh'][0]-mat[sao])<.11 and ve['tro_lai']==[sao] and ve['khoa'] is True
+        dung=D.khoa(ho(khong_sao),v); bat=D.khoa(ho(khong_sao),du)
+        ok&=abs(dung['chenh'][0])<.11 and abs(bat['chenh'][0]+mat[sao])<.11 and bat['thieu'][0][::2]==[sao,'dự bị']
+        ok&=D.khoa(ho(khong_sao,{sao:0.0}),du)['chenh']==bat['chenh']   # tin vắng ghi sau khi có đội hình không sửa mô phỏng
+        ok&=D.khoa(ho(khong_sao),None)['khoa'] is False and D.khoa(None,v) is None
+    o=dict(mk='hc',tab='PL',row=150,mid='1',time='19:30',lab='X (Nhà) – Y (Khách)',t='B',side=1,line=0.0,odds=1.9,res='Thắng',az='FT 0–1',
+           kick='2026-12-26T12:30:00.000Z',xi_chi_tiet=[dict(diem_xi=bat),dict(diem_xi=dung)],xi_chot=[dict(khop=10),dict(khop=11)])
+    goc=copy.deepcopy(o); d=D.tin(o)
+    ok&='ĐANG THỬ' in d and f'bất ngờ thiếu {sao} dự bị' in d and 'khớp 10/11' in d and 'X mất nhiều hơn' in d and o==goc
+    ok&=D.tin(dict(o,kick='2026-12-25T12:30:00.000Z')) is None and D.tin(dict(o,mk='tot')) is None
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td)/'ket_qua_26-12.json').write_text(json.dumps(dict(ngay='2026-12-26',keo=[o])),encoding='utf-8')
+        bc=D.bao_cao(thu_muc=td)
+    return ok and '| 1 | -1,00 bàn |' in bc and 'cầm đội mất ít hơn: 1 kèo, 1–0' in bc
+CASES+=[('0','Điểm sức mạnh đội hình (ĐANG THỬ) – mức trừ riêng từng người, mô phỏng khóa trước, không đổi tier/R',_ca_diem_xi)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
