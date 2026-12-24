@@ -3692,6 +3692,38 @@ def _ca_co_odds():
 CASES+=[('0','Cờ odds lạ (ĐANG THỬ) – đúng giải và loại kèo, từ 26/12, không đổi tier/R; báo cáo tách có cờ và không cờ',_ca_co_odds)]
 
 
+def _ca_do_tin():
+    """Độ tin từng loại kèo (Nam 25/12): chỉ tier A/B trận từ 26/12; mức theo ngưỡng cố định; không đổi trường khác."""
+    import copy, json, tempfile
+    from pathlib import Path
+    from rules import do_tin as T
+    def keo(mk='hc',t='B',tab='PL',kick='2026-12-26T15:00:00.000Z',odds=1.9,mid='1',**kw):
+        return dict(tab=tab,mid=mid,row=150,time='22:00',lab='X (Nhà) – Y (Khách)',mk=mk,side=0,line=0,t=t,odds=odds,kick=kick,rdx=dict(r=1.0),**kw)
+    def loat(thang,thua,**kw):
+        return [keo(mid=str(i),res='Thắng' if i<thang else 'Thua',ngay='2026-12-26',**kw) for i in range(thang+thua)]
+    m=lambda *a,**kw:next(iter(T.bang(loat(*a,**kw)).values()))['muc']
+    ok=m(25,5)=='CAO' and m(24,5)=='CHƯA ĐỦ SỐ' and m(17,14)=='VỪA' and m(2,13)=='THẤP' and m(2,12)=='CHƯA ĐỦ SỐ'
+    ok&=m(25,5,t='C')=='CHƯA ĐỦ SỐ'                                            # chỉ đếm tier A/B
+    bu=loat(25,5)+[dict(o,mid='c'+o['mid'],t='C') for o in loat(0,40)]          # cả loại kèo lỗ → không được CAO
+    ok&=next(iter(T.bang(bu).values()))['muc']=='VỪA'
+    with tempfile.TemporaryDirectory() as td:
+        nen=T.bang(T.doc(td))
+        (Path(td)/'ket_qua_23-12.json').write_text(json.dumps(dict(ngay='2026-12-23',keo=loat(9,0))),encoding='utf-8')
+        ok&=T.bang(T.doc(td))==nen                                              # ngày đã có trong tệp nền không đếm lại
+        moi=T.gan([keo(res='Thắng')],td); ds=json.dumps(dict(ngay='2026-12-26',keo=moi))
+        for f in ('ket_qua_26-12.json','ket_qua_26-12_lai.json'): (Path(td)/f).write_text(ds,encoding='utf-8')
+        sau=T.bang(T.doc(td)); k=(False,'hc')
+        ok&=sau[k]['ab']['n']==nen[k]['ab']['n']+1 and T.bang(T.doc(td,'2026-12-25'))==nen
+        ok&=f"{moi[0]['do_tin']['muc']}: 1 kèo, 1–0, +0,9R" in T.bao_cao(td)
+        goc=[keo(),keo(t='C+'),keo(odds=None),keo(kick='2026-12-25T16:30:00.000Z'),keo(tab='LL',kick='2027-01-02T13:00:00.000Z'),keo('btts','A')]
+        ra=T.gan(copy.deepcopy(goc),td); co=[o.pop('do_tin',None) for o in ra]
+    ok&=ra==goc and [bool(x) for x in co]==[True,False,False,False,True,True]
+    ok&=co[4]['rieng'] and co[4]['muc']=='CHƯA ĐỦ SỐ' and co[4]['n']==0         # La Liga cách chấm mới đếm riêng
+    d=T.tin(dict(goc[0],do_tin=co[0]),'X 0'); d44=T.tin(dict(goc[4],do_tin=co[4]),'X 0')
+    return ok and 'ĐANG THỬ' in d and 'thắng' in d and 'chưa có kèo nào' in d44 and T.tin(goc[1],'') is None and set(T.TEN)==set(__import__('rules.do_luong',fromlist=['TEN']).TEN)
+CASES+=[('0','Độ tin từng loại kèo (ĐANG THỬ) – chỉ kèo A/B trận từ 26/12, La Liga cách mới đếm riêng, không đổi tier/R',_ca_do_tin)]
+
+
 def _ca_an_may():
     """Phong độ + đối đầu thử (Nam 24/12): cờ ăn may đúng cửa, đúng ngưỡng, từ 26/12 giờ VN; kỳ vọng 30 trận chỉ dùng trận trước ngày đá;
     đối đầu PT/J1 chỉ lấy cùng giải; không đổi tier hay R."""

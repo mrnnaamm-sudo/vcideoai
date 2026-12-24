@@ -130,3 +130,22 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Giới hạn lệch giá quá 8 điểm: 127 kèo bị hạ, 71–49, +13,7R (ROI 11%, A/B giữ lại 42%). Bỏ hẳn: RR theo R đề xuất +49,8R → +58,1R nhưng vốn 164R → 268R, ROI 30% → 22%. Nới lên 10 hoặc 12 điểm không tăng RR.
 - Mục 27: 37 kèo C+ bị đẩy xuống C thắng 23–13, +8,4R; tính theo R đề xuất thì bỏ bước này không tăng RR.
 - Giữ nguyên quy tắc, `rules/do_tieu_chi.py` đo từ trận 26/12 tới sáng 12/01/2027, báo Nam cùng các phần ở mục 16. Số liệu: /mnt/project-files/nang_cap_tieu_chi_24-12/trong_so_va_ha_bac/.
+
+## 17. Độ tin từng loại kèo (Nam 25/12/2026 "Ý 4 ok triển khai thử") – ĐANG THỬ từ trận 26/12, chỉ hiện thông tin
+- `rules/do_tin.py`: tin chốt T−20 thêm một dòng cho kèo tier B trở lên, nói loại kèo đó ở tier A/B đến nay thắng thua ra sao. KHÔNG đổi tier, R, Ưu tiên, Sheet, A1. Theo loại kèo, không theo giải.
+- Căn cứ: 1.275 kèo 25/11–23/12, vốn 1R mỗi kèo (`results/do_tin_nen.json`); đã chấm lại 1.089 kèo bàn và góc từ tỉ số, số góc: lệch 0. Sau mỗi lượt chấm số tự cập nhật.
+
+| Loại kèo | Mức | Tier A/B | Mọi tier | Mọi tier, tới 06/12 → từ 07/12 |
+|---|---|---|---|---|
+| Chấp bàn | CAO | 36–13, +19,4R | 116–93, +16,6R | +14,3R → +2,4R |
+| Tài/Xỉu bàn | VỪA | 18–13, +5,5R | 113–98, +15,8R | +19,7R → −3,9R |
+| Góc H1 | CHƯA ĐỦ SỐ | 14–4, +8,3R | 121–99, +5,4R | −7,8R → +13,2R |
+| Góc cả trận | CHƯA ĐỦ SỐ | 8–9, −2,2R | 107–108, −14,1R | −14,3R → +0,3R |
+| Chấp góc | THẤP | 4–15, −11,2R | 92–91, −10,5R | +0,3R → −10,8R |
+| Thẻ | CHƯA ĐỦ SỐ | 3–6, −3,6R | 86–72, −1,0R | −6,4R → +5,4R |
+
+- "Kèo bàn hơn kèo góc" KHÔNG còn đúng cho cả nhóm: từ 07/12 kèo bàn −1,5R, kèo góc +2,7R. Chỉ chấp bàn (tốt) và chấp góc (xấu) giữ cùng chiều ở A/B cả hai giai đoạn. Sai số xác suất máy so với giá chưa phân biệt được rõ ở loại nào khi tính mọi tier.
+- Chấp góc A/B: 9 trong 15 kèo thua có đội khớp XI dưới 80%, nay mục 37(a) đưa về C; 10 kèo còn lại 4–6 (6 kèo không đo được XI). Mức THẤP phần lớn là số của quy tắc cũ, xem lại khi có kèo mới.
+- Ngưỡng mức đặt sau khi đã thấy số liệu; cố định trong thời gian thử. CAO cần 30 kèo A/B, THẤP cần 15, cả hai phải rõ ở khoảng 95%.
+- La Liga 5 kèo chính từ 23/12 chấm cách mới (mục 44) nên đếm riêng từ 0.
+- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/do_tin.py --den 2027-01-11`; xem kèo báo CAO có thật sự ăn hơn các mức khác không.
