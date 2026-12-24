@@ -28,4 +28,4 @@ Skill này chỉ dẫn đường. Quy chuẩn phân tích nằm ở MỘT chỗ:
 - Hồ sơ ngày (`results/engine_*`, `sheet_engine_*`, `ho_so/`, sổ La Liga) đã commit và gộp vào `main`.
 
 ## Báo Nam
-Tiếng Việt, ngắn: kèo A/B xếp ưu tiên chung cả khung, Ưu tiên 1/2 từng trận, R đề xuất của kèo tier B trở lên (dòng `R ĐỀ XUẤT 46`), cuối tin phân tích và tin chốt chép bảng nhỏ `BẢNG R KÈO C+ VÀ C` (mọi kèo C+, C có R trên 0R), trận KHÔNG VÀO, thay đổi so với lần trước, lỗi nếu có. Không sửa tier tay. Không đổi quy chuẩn khi đang khóa (xem đầu `CLAUDE.md`), chỉ sửa lỗi máy.
+Tiếng Việt, ngắn: kèo A/B xếp ưu tiên chung cả khung, Ưu tiên 1/2 từng trận, R đề xuất của kèo tier B trở lên (dòng `R ĐỀ XUẤT 46`), cuối tin phân tích và tin chốt chép bảng nhỏ `BẢNG R KÈO C+ VÀ C` (mọi kèo C+, C có R trên 0R), dưới mỗi kèo tier B trở lên có dòng `Lý do: …` viết bằng lời, không EV hay % (DIEU_PHOI_CODEX.md mục 2, DÒNG LÝ DO), trận KHÔNG VÀO, thay đổi so với lần trước, lỗi nếu có. Không sửa tier tay. Không đổi quy chuẩn khi đang khóa (xem đầu `CLAUDE.md`), chỉ sửa lỗi máy.
