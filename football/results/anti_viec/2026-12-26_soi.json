@@ -1,0 +1,328 @@
+[
+ {
+  "mid": "PL5795578",
+  "tab": "PL",
+  "tran": "Everton – Sunderland",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -0.5,
+    "row": 665,
+    "tier": "B",
+    "odds": 2.0,
+    "ten": "Chấp bàn: Sunderland +0,5"
+   },
+   {
+    "ma": "K2",
+    "mk": "tgk",
+    "side": 0,
+    "line": 3.5,
+    "row": 672,
+    "tier": "B",
+    "odds": 1.758,
+    "ten": "Góc đội khách FT: Tài 3,5 góc Sunderland"
+   }
+  ],
+  "anti": {
+   "so": 1,
+   "bang_chung": [
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Sunderland kiếm trung bình đúng 3,00 quả phạt góc/trận trên sân khách mùa 2026/27 (24 góc sau 8 trận sân khách), thấp hơn mốc Tài 3,5 góc. Trong 8 trận sân khách đã đấu, Sunderland có tới 5 trận chỉ kiếm từ 3 góc trở xuống (0 góc trước Bournemouth, 0 góc trước Newcastle, 2 góc trước Aston Villa, 2 góc trước Liverpool, 3 góc trước Brentford), đặc biệt 3 trận sân khách gần nhất liên tiếp đều <= 2 góc (Villa 2, Liverpool 2, Newcastle 0).",
+     "vi_sao_thua": "Kèo Tài 3,5 góc Sunderland thua nếu đội khách chỉ có từ 0 đến 3 quả phạt góc; thành tích 3,00 góc/trận sân khách và chuỗi 3 trận xa nhà gần nhất chỉ đạt trung bình 1,33 góc/trận cho thấy xác suất Sunderland dừng ở <= 3 góc rất cao.",
+     "nang": "cao",
+     "trang": "FootyMetrics / StatMuse / Premier League / FootballCritic / FOX Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEm-z3sJf67BCan-XmCe1hVgj6_zc9sM43kf3jrr49ylx8QRsZ9DisJ-2HU4bJS66TRFKpYUhtJIznUVOC-J60jklRTuzhujtsDp1T5GamUydKEOvV2PppKDqBHImE8RZsBctJZh-J9",
+     "ngay": "2026-12-25",
+     "trich": "Corners Won For (Away Average): 3.00 per game",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Ở 2 trận sân khách trong tháng 12/2026 tại Ngoại hạng Anh, Sunderland đều tạo ra rất ít phạt góc và cầm bóng thấp: thua Liverpool 1-2 ngày 02/12 (30,8% kiểm soát bóng, 2 góc so với 10 góc của Liverpool) và thắng Newcastle 1-0 ngày 06/12 (0 góc so với 16 góc của Newcastle).",
+     "vi_sao_thua": "Khi đá sân khách Sunderland chủ động lùi sâu phòng ngự phản công và nhường thế trận, gần như không tạo được áp lực biên kéo góc ngay cả khi thắng trận.",
+     "nang": "cao",
+     "trang": "StatMuse / FOX Sports / Footi.team",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_4D5OZwsBpeC8AtQ4GWA0EzPBx9Pr4lpJau5EFn4u5APpFYSHDbpedBAIAKgnBe91RKY7HY8DQEq6bwLfs9jlw2X8UqYP6gLCoqclH10oQJuSQY596WfADNIA_SFj6nGcYY9Ez3xiER5PQsxv83Ojt54epdLIEjUu3KQ=",
+     "ngay": "2026-12-06",
+     "trich": "December 6, 2026: Newcastle United 0–1 Sunderland (Away) - Sunderland Corners Taken: 0",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Everton trên sân nhà Hill Dickinson Stadium mùa 2026/27 chỉ để đối thủ hưởng trung bình khoảng 4,17 đến 4,29 quả phạt góc/trận (thấp hơn hẳn mức ~6,75 góc/trận trên sân khách), trong đó giữ Man Utd ở mức 3 góc (06/09) và Coventry City ở mức 2 góc (06/11).",
+     "vi_sao_thua": "Hàng thủ Everton trên sân nhà hạn chế tương đối tốt số tình huống phạt góc của các đội cửa dưới.",
+     "nang": "vua",
+     "trang": "Dongqiudi / ScoutPicks / StatMuse / Premier League",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH23HUXzKOLsG3askD8bv0X2BR_a-lap84O187CGJ2byCPcr0QL_3eZH2Ra9BqO-4aTzOxcvKZx7vRIVJsRugogBNyU_d44CDuG9oBRyVCkhJHlUg9GDiXfW7DiwAQg1_rrTI_aC6HxsUY=",
+     "ngay": "2026-12-25",
+     "trich": "Everton Home Corners Against (Average): ~4.17 to 4.29 per match",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Sunderland chịu tổn thất lực lượng nặng (danh sách vắng mặt lên tới khoảng 10 cầu thủ) và mất các trụ cột tấn công lẫn cầm nhịp quan trọng nhất trong 72 giờ trước trận: tiền đạo chủ lực Brian Brobbey dính chấn thương mới nghiêm trọng trên sân tập, đội trưởng Granit Xhaka sang Đức điều trị chấn thương bắp chân/gót và đều bị loại khỏi loạt trận lễ hội; Chemsdine Talbi nghỉ 2-4 tuần (gân kheo); Enzo Le Fée đau dây chằng gối khả năng vắng mặt trận Boxing Day.",
+     "vi_sao_thua": "Mất đồng thời trung phong làm tường (Brobbey), tiền vệ điều phối (Xhaka), tiền vệ sáng tạo (Le Fée) và chạy cánh (Talbi) làm suy giảm nghiêm trọng khả năng giữ bóng, phản công và ép biên kiếm phạt góc của Sunderland (đe dọa cả K1 lẫn K2).",
+     "nang": "cao",
+     "trang": "Sunderland Echo / Liverpool Echo / Premier League / Goal",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzBhVtLiJrslDu5GnupF66Vp3boz_E7nB7qbVqXc8KszeTlR7MbI92uN58ZznNluSU_Flm7S6wCjkEtKdBhsp7MkLV5JdgxMyYJbVH1pmGpMxjMedIahDXpXNtPlmK_1praEScA7kSu-CcOGukiALUBUxT3uYuoHxhJOzYa6_daMUlI3pkiVwjsJYNLFwJRMwTXhn18Mg7p9E=",
+     "ngay": "2026-12-23",
+     "trich": "A further setback. It's a significant injury, but we have to wait. It's a different injury.",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Kiểm tra khả năng đá chính của 2 ca trở lại bên phía Sunderland: trung vệ Dan Ballard (nghỉ từ tháng 9) nhiều khả năng chỉ ngồi dự bị theo lời HLV Régis Le Bris, còn tiền đạo Wilson Isidor mới tập lại cuối tuần và chưa chắc đạt 100% thể lực đá chính ngay.",
+     "vi_sao_thua": "Tin cầu thủ trở lại không đồng nghĩa Sunderland có đủ lực lượng đá chính sung mãn ngay tại Goodison/Hill Dickinson Stadium; hàng thủ và hàng công vẫn thiếu sự gắn kết và cảm giác bóng.",
+     "nang": "vua",
+     "trang": "Sunderland Echo / Liverpool Echo",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKseOyry6fp84PyQabXZajewOLrKHiBoziYfsOXXW3p1lCp_yZjGazng8JibsO9B-qBAplARVbGnAbCHxp0vMMO9HLegzvwpShTSW9a5NKJQxnGfUCyG7eaoapAhiiCI8SIqqwF68oMuxHuJ51dzyrnlePl3SWjyZPVKXyYtN5xtdNjK7Z_WoDSCL4dncHOqqzTdLF8ThNQznRC8IFWjO-uDJvL_m_u3g5dIkB",
+     "ngay": "2026-12-23",
+     "trich": "With all that in mind, it is possible he could be on the bench for Everton.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Sunderland có thành tích sân khách kém ở Ngoại hạng Anh 2026/27: chỉ thắng 1, hòa 2, thua 5 trong 8 trận (giành 5/24 điểm, thủng lưới 15 bàn - trung bình 1,88 bàn/trận và để lọt lưới trung bình 1,00 bàn ngay trong hiệp 1 khi xa nhà).",
+     "vi_sao_thua": "Tỷ lệ thua sân khách 62,5% và thói quen thủng lưới sớm ngay hiệp 1 khiến Sunderland +0,5 dễ rơi vào thế rượt đuổi và thua trận trước Everton.",
+     "nang": "cao",
+     "trang": "FootyMetrics / FBref / StatMuse",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHL8xinJ-UP8e_e5cC__MHfvdORXklAjHaelaE6AAjNAfBK1K0uvSwkB-Ezg4bCAoF8y3uH-SMLi9Q_QOYGx0LftHv0pdfCjjxEzfD1bKBbBZGisDoPqYKU1shzFRrMBC6ZsrncpBnr",
+     "ngay": "2026-12-25",
+     "trich": "Record: 1 Win, 2 Draws, 5 Losses (W1, D2, L5)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Everton bất bại 6/7 trận sân nhà Ngoại hạng Anh mùa 2026/27 (thắng Crystal Palace 2-0, Ipswich 1-0, Coventry 3-1; hòa Man Utd 2-2, Liverpool 1-1, Fulham 2-2; chỉ thua Chelsea 0-2), vừa giải tỏa tinh thần bằng chiến thắng 4-0 trước Fleetwood Town (17/12) với cú đúp của Thierno Barry, trung vệ Jarrad Branthwaite trở lại đá chính sau khi được nghỉ giữ sức, và HLV David Moyes nhấn mạnh áp lực buộc phải thắng.",
+     "vi_sao_thua": "Sức ép phải chấm dứt chuỗi 6 trận không thắng ở Ngoại hạng Anh trước khi gặp Man City ngày 29/12 cùng thành tích sân nhà ổn định giúp Everton có động lực và cơ sở giành trọn 3 điểm, làm thua kèo Sunderland +0,5.",
+     "nang": "vua",
+     "trang": "TEAMtalk / EvertonResults / Liverpool Echo",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpeDuUmq8u7ALm70DM3dURrO16csvYTpkyZ2rm6ZPVOQ7piKPCkFtSW3PbTs-NveASHLDHpbmk91P7VX8Ume2GqdSofVN3f2xMN3cW3_j8-vTewv8aqS4UbLVU6rQUs0g4Sv_6z-PDxTYpx8cuE82x00RGcBEWxgQSEa1kK__dJTheOxycdovxZXctVfqZhgArP4aEIul1DXpL5A==",
+     "ngay": "2026-12-24",
+     "trich": "I think every manager would tell you every game's a must-win; every game's a pressured one when you're in the job and I've been in the job quite a while now.",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Everton đang trải qua chuỗi 6 trận liên tiếp không thắng ở Ngoại hạng Anh (thua 3 trận gần nhất trước Aston Villa 1-2, Brighton 1-2, Nottingham Forest 1-2) và thủng lưới từ 2 bàn trở lên ở 4 vòng gần nhất; David Moyes thừa nhận đội hình quá mỏng (chỉ còn 16 cầu thủ ngoài thủ môn lành lặn, mất tiền vệ James Garner do án treo giò 5 thẻ vàng và Christian Nørgaard chấn thương dài hạn).",
+     "trang": "beIN SPORTS / Liverpool Echo",
+     "ngay": "2026-12-24",
+     "trich": "I'm disappointed by the current run but not surprised. People should not be surprised [considering] our squad."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Thành tích đối đầu mùa 2025/26 nghiêng hoàn toàn về Sunderland (Everton không thắng trong 3 lần gặp: hòa 1-1 tại Sunderland, hòa 1-1 và Sunderland thắng luân lưu 3-0 tại FA Cup, Sunderland thắng 3-1 ngay trên sân Everton ngày 17/05/2026); ngoài ra Sunderland đang bất bại 3 vòng Ngoại hạng Anh gần nhất (thắng Newcastle 1-0, hòa Forest 2-2, hòa Palace 2-2).",
+     "trang": "Premier League / WhoScored",
+     "ngay": "2026-12-25",
+     "trich": "May 17, 2026 (Premier League – Matchweek 37): Everton 1–3 Sunderland"
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Ở trận gần nhất ngày 20/12/2026 gặp Crystal Palace (bị dẫn 0-2 ở hiệp 1 và gỡ hòa 2-2), Sunderland kiếm tới 7 quả phạt góc; đồng thời xét tổng cả mùa Everton thuộc nhóm chịu nhiều phạt góc nhất giải (~5,5 góc/trận, từng để Liverpool kiếm 9 góc và Chelsea 7 góc trên sân nhà).",
+     "trang": "StatMuse / Statz.ai / Dongqiudi",
+     "ngay": "2026-12-20",
+     "trich": "December 20, 2026: Sunderland 2–2 Crystal Palace (Home) - Sunderland Corners Taken: 7"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Chỉ số phạt góc cả mùa của Sunderland lệch giữa các trang: một bảng tổng hợp của Statz.ai ghi ~4,4 góc/trận, nhưng số liệu chính thức của Premier League (55 góc sau 16 trận = 3,44 góc/trận) và một trang khác của Statz.ai ghi 3,44 góc/trận; riêng sân khách FootyMetrics và StatMuse khớp nhau ở mức 24 góc / 8 trận = 3,00 góc/trận."
+    },
+    {
+     "noi_dung": "Số bàn thua sân khách của Sunderland: FBref/TimelineFootball ghi 16 bàn thua trong tóm tắt tổng, nhưng cộng từng trận sân khách (2+1+5+2+3+0+2+0) ra 15 bàn thua, khớp với FootyMetrics và StatMuse (15 bàn, 1,88 bàn/trận)."
+    },
+    {
+     "noi_dung": "Ngày thi đấu lệch nhau giữa nguồn: Everton 2-2 Fulham được Evertonia/Dongqiudi ghi ngày 06/12/2026 còn EvertonResults ghi 05/12/2026; trận kế tiếp Everton vs Man City được Goal/Eticketing/FPLIntel ghi ngày 29/12/2026 (20:15 GMT) còn Everton-mad ghi 30/12/2026."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 48,
+    "K2": 68
+   },
+   "nguy_nhat": "K2",
+   "vi_sao_chon": "K2 (Tài 3,5 góc Sunderland, xác suất thua 68%) nguy hiểm hơn K1 (48%) vì dữ liệu sân khách của Sunderland rất cực đoan: chỉ đạt trung bình 3,00 góc/trận (24 góc/8 trận), dưới ngưỡng 3,5 ở 5/8 trận sân khách và đặc biệt 3 trận sân khách gần nhất liên tiếp đều <= 2 góc (Villa 2, Liverpool 2, Newcastle 0). Cộng thêm việc mất Brobbey, Xhaka, Talbi và Le Fée, Sunderland thiếu hẳn hỏa lực ép biên trước một Everton chỉ chịu ~4,17-4,29 góc/trận tại sân nhà. Trong khi đó K1 (Sunderland +0,5) vẫn có cửa hòa cao do Everton không thắng 6 trận PL liên tiếp, mất James Garner vì treo giò và chỉ còn 16 cầu thủ ngoài thủ môn lành lặn."
+  },
+  "so_lan_tim_nhom": 70,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2026-12-25T06:07+07:00"
+ },
+ {
+  "mid": "PL5795584",
+  "tab": "PL",
+  "tran": "Tottenham Hotspur – AFC Bournemouth",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -0.25,
+    "row": 695,
+    "tier": "B",
+    "odds": 1.909,
+    "ten": "Chấp bàn: AFC Bournemouth +0,25"
+   },
+   {
+    "ma": "K2",
+    "mk": "hc_h1",
+    "side": 1,
+    "line": 0.0,
+    "row": 703,
+    "tier": "B",
+    "odds": 2.22,
+    "ten": "Chấp bàn H1: AFC Bournemouth 0 H1"
+   }
+  ],
+  "anti": {
+   "so": 2,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Bournemouth đang rơi vào chuỗi sa sút kỷ lục lịch sử bóng đá Anh: 6 trận liên tiếp không thắng trên mọi đấu trường (2 hòa, 4 thua — 4 vòng PL không thắng) ngay sau chuỗi 11 trận thắng liên tiếp. Hàng thủ thủng lưới ồ ạt trong tháng 12: thua Hull City 0-2 trên sân nhà (05/12), thua Arsenal 1-4 (13/12), thua Liverpool 2-4 ở Carabao Cup (16/12) và để Coventry gỡ hòa 1-1 phút 89 (19/12).",
+     "vi_sao_thua": "Phong độ lao dốc và khả năng sụp đổ cuối trận (đặc biệt ở hiệp 2) khiến Bournemouth +0,25 dễ thua trọn tiền nếu Tottenham thắng chung cuộc.",
+     "nang": "cao",
+     "trang": "FotMob / The Guardian / beIN SPORTS",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_KV-sual952s5Yi1M2IOMgCizz6IsVFWff_gMOT6LRmhU1iBYaOfVxZ1ueCCJiCX3QkUCL1w_NTd5z8tYLCzpgzqc0DAKgLA5HvZ7x3lN8fbg5rKURRWB7cEiPZfJZnWqubSGuNWxGO8BzpkQS2wJjW8Mge_91QhgbHASsuGJj3-tp9iIv-5MezleO-lgmKAqFAn4ytkp_JRTMyhjU5_PGsFSeWPbb9XlT6Do0lb5AH9ZxpY=",
+     "ngay": "2026-12-20",
+     "trich": "crashing into a winless run of six matches across all competitions (2 draws, 4 losses) after previously enjoying a blistering 11-game winning streak",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Trên sân khách tại Ngoại hạng Anh mùa 2026/27, Bournemouth đã thủng lưới tới 15 bàn sau 7 trận (trung bình 2,14 bàn/trận) và chỉ giữ sạch lưới đúng 1/7 trận (14%).",
+     "vi_sao_thua": "Hàng thủ nhận trung bình hơn 2 bàn/trận khi xa nhà khó đứng vững trọn 90 phút tại sân Tottenham.",
+     "nang": "cao",
+     "trang": "FootyMetrics / FBref",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTZtclz_hJj4pssFAqEvK-kIZXGGsEqj54TaO0IA81P_3q7StK9F1inraKQB-j7x6QWO3rKPteYal1ePCB9ID38p4z9aR0DQl3RTasAtECjxSI7e7ul430BhJlaHAwsO4Q7oySPIDOQRaO4g==",
+     "ngay": "2026-12-25",
+     "trich": "Goals Conceded Away: 15 goals in 7 matches",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Tottenham đang bất bại 5 trận sân nhà liên tiếp tại Ngoại hạng Anh (thắng Coventry 3-1, thắng Crystal Palace 2-0, thắng Ipswich 2-0, hòa Fulham 1-1, hòa Arsenal 1-1). Đáng chú ý cho K2: Spurs dẫn trước 1-0 ngay trong hiệp 1 ở 4/5 trận sân nhà này (Coventry, Palace, Ipswich, Arsenal), với nhiều bàn thắng sân nhà đến sớm trong khoảng phút 0-15.",
+     "vi_sao_thua": "Nếu Tottenham tái hiện thói quen nhập cuộc nhanh trên sân nhà (dẫn H1 ở 80% chuỗi 5 trận sân nhà gần nhất), cả K2 (Bournemouth 0 H1) lẫn K1 (Bournemouth +0,25) đều gặp nguy cơ thua.",
+     "nang": "cao",
+     "trang": "TheFishy.co.uk / Premier League / FootballCritic / Statometrics",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHo8GIMC3_TAetuHxhn1yiQtnTbwGdHzCXROfcRt24HlAAoI87l0DvNmgcUKiIs3r4MrhKXoiUbFlOacbVtCTrnRNxLJ_sk_aHz-CPHjOjomdKxTdJ6XpwVsv1GTfWwCEPbADq-gM55-xVAEw==",
+     "ngay": "2026-12-25",
+     "trich": "Half-Time Score: 1–0",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Bournemouth có dấu hiệu căng thẳng nội bộ và lịch di chuyển sát giờ: tiền đạo Evanilson bực tức khi bị thay ra phút 65 trận Coventry (Marco Rose phải nhắc nhở công khai về sự ích kỷ); đồng thời Rose cho cầu thủ nghỉ ngơi ở nhà và chỉ bay/di chuyển lên London vào tối ngày 25/12 để đá 15:00 ngày 26/12, trong khi Bournemouth vắng Juanlu Sánchez, Alex Tóth, Julián Araujo và Romain Faivre.",
+     "vi_sao_thua": "Chuẩn bị muộn ngay tối trước trận và lục đục từ vị trí tiền đạo cắm chính ảnh hưởng tiêu cực đến tính kỷ luật và thể lực cuối trận của đội khách.",
+     "nang": "vua",
+     "trang": "Bournemouth Echo / Herald Scotland / Starting11",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEC0hZ1n92i_2TpRtnfUsyQq63Dmq0IKNm7wV58cLUNQLP2j0lWzmfxM9tb6xWUkU8Db5iY7ahBq7HkSGcr251eKt2UodQeKCN3Tw2o_IDuJRD1BbAUSvUIuOfUntSo-Gch5CP1uyouvb0HFnVaEjg-xvZIBgKu926zM_G_pv_V_0pzOi9-wBtGkQ5Ety5mU46On85uxD8b",
+     "ngay": "2026-12-23",
+     "trich": "And then I hope everyone has a nice Christmas with his family and then we go on 25th evening to London and play 26th Tottenham.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Tottenham đón chào sự trở lại của tài năng chạy cánh 18 tuổi Luca Williams-Barnett (vốn đã đá chính 4/5 trận trước khi được cho nghỉ trận Liverpool vì mệt mỏi), đồng thời HLV Roberto De Zerbi lên tiếng bảo vệ mạnh mẽ trung phong Dominic Solanke trước ngày tái ngộ đội bóng cũ Bournemouth và nhấn mạnh sự nghiêm túc tối đa của toàn đội dịp Giáng sinh.",
+     "vi_sao_thua": "Khả năng Williams-Barnett trở lại đội hình xuất phát giúp tăng tốc độ biên cho Spurs, còn Solanke được trao niềm tin tuyệt đối trước CLB cũ.",
+     "nang": "vua",
+     "trang": "Tottenham Hotspur Official / Football.London / beIN SPORTS / Newsfusion",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNgMLAnve0-2daLhRGzrAvEnoRblPI6G8gh9mhcpLf0rYHbcZRy4K34dDlSEqTSvhrkIgqWKZi_ypPR_A5k20xnErhUuLpYmTeg5avGBUNzX79Wue6Q05KZGQ0djFfi711UTI1orJHZXuVySEPd2yPoWorpKPUSGNH5-5vEuRrYDtCwU3QQEywjd-Hm1CGKO4hwLSGrYZXNlkx-zKjvgKmNPtCfdYAnzqw8A==",
+     "ngay": "2026-12-22",
+     "trich": "No, we need a Dominic Solanke with confidence. Maybe we need many things, but it is not right to say now [about transfers].",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Số liệu hiệp 1 sân khách của Bournemouth mùa 2026/27 cực kỳ vững: trong 7 trận sân khách Ngoại hạng Anh, Bournemouth bất bại tới 6 trận ở H1 (4 lần dẫn trước khi hết H1: Man City 1-0, Newcastle 2-1, Man Utd 2-0, Ipswich 1-0; 2 lần hòa H1: Fulham 1-1, Arsenal 1-1; chỉ thua H1 đúng 1 trận tại Chelsea 0-2). Ngay cả trận gần nhất gặp Coventry (19/12), Bournemouth cũng dẫn 1-0 sau H1.",
+     "trang": "Premier League / WhoScored / NBC Sports / StatMuse",
+     "ngay": "2026-12-25",
+     "trich": "Half-time score: Arsenal 1–1 Bournemouth"
+    },
+    {
+     "keo": [
+      "K2",
+      "K1"
+     ],
+     "noi_dung": "Tottenham cũng không thắng 4 vòng Ngoại hạng Anh gần nhất (hòa Fulham 1-1, hòa Arsenal 1-1, thua Hull City 0-2, thua Liverpool 1-2) và đặc biệt bị dẫn bàn sau H1 ở 3/4 trận tháng 12 này (Fulham dẫn 1-0 H1, Hull City dẫn 2-0 H1, Liverpool dẫn 1-0 H1).",
+     "trang": "NBC Sports / Premier League / The Guardian",
+     "ngay": "2026-12-19",
+     "trich": "Half-time score: Hull City 2–0 Tottenham"
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Tottenham vắng 5 cầu thủ do chấn thương (Xavi Simons, Wilson Odobert, Savio, Mykhailo Mudryk, Tosin Adarabioyo) và Richarlison vừa chính thức rời CLB sang Trabzonspor ngày 24/12. Ngoài ra Bournemouth đã thắng Tottenham trong cả 2 lần đối đầu mùa 2025/26 (1-0 trên sân khách và 3-2 trên sân nhà), và HLV Marco Rose khẳng định sẽ giữ lối chơi áp sát cường độ cao cùng sự trở lại của Alex Scott.",
+     "trang": "Premier League / SportsJoe / Premier Injuries",
+     "ngay": "2026-12-23",
+     "trich": "We will keep our approach, we will not change how we want to play. We want to play with intensity and play forwards, and we will need every player."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Tình trạng tiền vệ Alex Scott: Starting11.com xếp Scott diện nghi ngờ (75% cơ hội ra sân) sau chấn thương mắt/đầu ở trận gặp Coventry, trong khi Marco Rose (qua Herald Scotland, Dave.sport, Premier Injuries) xác nhận Scott đã tập luyện đầy đủ nhiều ngày liên tiếp và đủ thể lực đá trận Tottenham."
+    },
+    {
+     "noi_dung": "Lịch sử trận sân nhà Spurs tháng 10-11/2026: một tóm tắt tìm kiếm không liệt kê trận sân nhà nào tháng 10-11, nhưng Sky Sports, Premier League, FootballWebpages và TheFishy.co.uk đều xác nhận Spurs đá và thắng cả 3 trận sân nhà giai đoạn này (Coventry 3-1, Crystal Palace 2-0, Ipswich 2-0)."
+    },
+    {
+     "noi_dung": "Đội hình dự kiến Tottenham: Squawka/SportsMole nêu tên Vicario, Drăgușin, Sarr, Bentancur trong đội hình dự kiến, trong khi đội hình đá chính thực tế gần nhất ngày 19/12 gặp Liverpool (theo WhoScored và LFCHistory) gồm Antonín Kinský, Jan Paul van Hecke, Andy Robertson, Sandro Tonali, Mateus Fernandes, Dominic Solanke."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 56,
+    "K2": 36
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "K1 (Bournemouth +0,25 FT, xác suất thua 56%) nguy hiểm hơn K2 (Bournemouth 0 H1, 36%) vì dữ liệu cho thấy Bournemouth thường chơi rất tốt trong 45 phút đầu (bất bại H1 ở 6/7 trận sân khách mùa này, đồng thời Spurs bị dẫn H1 ở 3/4 trận PL tháng 12; K2 lại có cửa hoàn tiền nếu H1 hòa). Ngược lại, Bournemouth sụp đổ rõ rệt trong hiệp 2 và cả trận (thua ngược Man City 1-2, thua Arsenal 1-4 sau khi hòa H1 1-1, đánh rơi chiến thắng phút 89 trước Coventry, thủng lưới 2,14 bàn/trận sân khách và đang có chuỗi 6 trận không thắng). Trong khi đó Tottenham bất bại 5 trận sân nhà liên tiếp, có thêm Williams-Barnett trở lại và Solanke được hậu thuẫn tối đa."
+  },
+  "so_lan_tim_nhom": 70,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2026-12-25T06:07+07:00"
+ }
+]
