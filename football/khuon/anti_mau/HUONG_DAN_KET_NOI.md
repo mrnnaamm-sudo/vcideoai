@@ -1,6 +1,6 @@
 # Hướng dẫn kết nối Antigravity (Anti) vào quy trình phân tích kèo
 
-Cập nhật 11/12/2026. Áp cho cả 8 tab: CL, EL, PL, LL, BL, SA, PT, J1.
+Cập nhật 11/12/2026. Áp cho cả 9 tab: CL, EL, PL, LL, BL, SA, PT, NL, J1.
 
 Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows của Nam không cần bật, không cần mở Antigravity. Anti dùng gói Google của Nam (đăng nhập Google), không dùng API trả phí.
 
@@ -12,7 +12,7 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 ## Nam giao trận X ngày Y: ai làm gì
 
 ### Lúc phân tích (Nam nhắn "Phân tích <giải> ngày <dd/mm/yyyy>")
-1. **Claude** đọc hướng dẫn Project, CLAUDE.md, kiểm A1 8 tab đồng bộ.
+1. **Claude** đọc hướng dẫn Project, CLAUDE.md, kiểm A1 9 tab đồng bộ.
 2. **Anti** (Claude gọi `python3 -B khuon/anti.py chay <GIAI> <YYYY-MM-DD> truoc [--tran 'Đội nhà']`): tìm web nhiều nguồn, ghi gói khuôn `anti-1` đủ chi tiết như mẫu (Elo, trọng tài, BXH, lịch, XI dự kiến, lực lượng, giá 6 kèo nhiều nhà cái, phong độ 15 trận (trận trước 17/12: 10), đối đầu). Bộ máy kiểm cổng C33, còn lỗi thì đưa lại cho Anti sửa (tối đa 3 vòng). ĐẠT thì gói được chép sang thư mục chung `/mnt/project-files/anti_goi/<ngày>/`.
 3. **Codex** chạy bộ máy (`chay.py`, tự nạp gói Anti): giá Anti là giá phân tích khi Nam chưa gửi; lực lượng, XI, mục tiêu từ gói. Codex chạy cổng chặn `rules/cong_chan.py` đến khi ĐẠT 0 lỗi và lập kế hoạch ghi.
 4. **Claude** kiểm kế hoạch đúng quy chuẩn = A1 = bộ máy. Kèo thiếu giá thì gom hỏi Nam một lần.
@@ -27,7 +27,7 @@ Anti chạy **trên cloud 'Phan-tich-A1-Cloud'**, giống Codex. Máy Windows c�
 5. Anti lỗi hoặc chưa đăng nhập ở máy chạy lịch thì vẫn chốt như cũ (bộ máy tự lấy Pinnacle và FotMob), báo Nam một dòng.
 
 ### Việc chạy đều khác (Nam 23/12/2026)
-Kiểm chéo kết quả, số liệu trọng tài/Elo cả 8 giải, soi ngược kèo A/B (đang thử): `khuon/anti_viec.py`, cách dùng ở `DIEU_PHOI_CODEX.md` mục 2c. Trên cloud Anti chỉ có tìm kiếm web, không mở được trang, nên mọi số phải kèm câu trích từ kết quả tìm.
+Kiểm chéo kết quả, số liệu trọng tài/Elo cả 9 giải, soi ngược kèo A/B (đang thử): `khuon/anti_viec.py`, cách dùng ở `DIEU_PHOI_CODEX.md` mục 2c. Trên cloud Anti chỉ có tìm kiếm web, không mở được trang, nên mọi số phải kèm câu trích từ kết quả tìm.
 
 ## Quyền của Anti
 - Model Gemini 4 Hydrogen (High) (`--model gemini-4-hydrogen-high`, settings.json do `tools/khoi_phuc_dang_nhap.sh` ghi). Chạy ở chế độ `--mode accept-edits --sandbox`: chỉ tìm web và ghi tệp được giao. Không chạy shell, không git push, không ghi Sheet, không sửa A1/bộ máy.

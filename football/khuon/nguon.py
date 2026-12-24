@@ -35,7 +35,7 @@ SOURCES = {
     'score_cards':(FM, ESPN),
 }
 SOURCE_LEAGUES = {
-    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL','J1','SA','PT'},
+    JLEAGUE: {'J1'}, TRANSFER: {'J1'}, SPORTSMOLE: {'PL','LL','BL','J1','SA','PT','NL'},
     PITCHLAB: {'J1'},
 }
 

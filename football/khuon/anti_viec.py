@@ -2,8 +2,8 @@
 
   python3 -B khuon/anti_viec.py cheo --ngay 2026-12-26 [--tran 'PL:Arsenal,...']
       Kiểm chéo kết quả (lượt chấm, SAU ket_qua.py, TRƯỚC khi gửi luồng 03): Anti tìm nguồn ngoài FotMob, máy so.
-  python3 -B khuon/anti_viec.py so_lieu --tu 2027-01-02 --den 2027-01-06   # cả 8 giải; thêm --giai PL,LL nếu chỉ cần vài giải
-      Trước mỗi vòng Serie A, Liga Portugal: trọng tài mùa này, phân công, Elo các đội sắp đá.
+  python3 -B khuon/anti_viec.py so_lieu --tu 2027-01-02 --den 2027-01-06   # cả 9 giải; thêm --giai PL,LL nếu chỉ cần vài giải
+      Trước mỗi vòng của mọi giải: trọng tài mùa này, phân công, Elo các đội sắp đá.
   python3 -B khuon/anti_viec.py soi --ngay 2026-12-26 [--tran ...]
       ĐANG THỬ: soi ngược kèo A/B (sau lượt phân tích). Mỗi trận chọn MỘT kèo nguy nhất. Chỉ ghi để đo.
   python3 -B khuon/anti_viec.py cham_soi --ngay 2026-12-26     chấm sổ soi (sau ket_qua.py)
@@ -607,7 +607,7 @@ def main(argv=None):
             bao_cao()
         elif x.viec == 'so_lieu':
             if not (x.tu and x.den):
-                ap.error('so_lieu cần --tu --den (không ghi --giai = cả 8 giải)')
+                ap.error('so_lieu cần --tu --den (không ghi --giai = cả 9 giải)')
             hong = 0
             for g in (x.giai.split(',') if x.giai else GIAI):   # một giải hỏng không chặn giải sau
                 try:

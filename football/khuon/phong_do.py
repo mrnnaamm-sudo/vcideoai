@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from khuon import nap, fotmob as FM, nguon as NG, gon as GON
+from khuon.giai import BO_THE, GIAI
 from corner_style import stats_of, _num
 
 
@@ -123,8 +124,8 @@ def dong_trong_tai(m,ma,ser):
     yc,avg_league,rm=r.get('ryc'),r.get('ravg'),r.get('rm') or 0
     source=r.get('source') or m['nguon_tran'].split(' • ',1)[0]
     label=nhan_trong_tai(nm,rm,yc,avg_league)
-    if ma=='J1':
-        effect='J1 bỏ kèo thẻ theo mục 29(g)'
+    if ma in BO_THE:
+        effect=f"{'J1' if ma=='J1' else GIAI[ma]['ten']} bỏ kèo thẻ theo mục 29(g)"
     else:
         effect='Theo mục 5' if label not in ('MẪU MỎNG','CHỜ CÔNG BỐ') else 'Chưa đủ mẫu trọng tài để xét B/C+ theo mục 5'
     missing=[]
@@ -159,7 +160,6 @@ def xuat(ma,ngay,out,M,dong=None):
             json.dump(rows,f,ensure_ascii=False)
         print(len(rows),'dòng →',path)
     if dong:
-        from khuon.giai import GIAI
         tab=GIAI[ma]['tab']; col=GIAI[ma]['cot']; d=int(dong)
         day=dt.date.fromisoformat(ngay)
         path=f"results/ke_hoach_phong_do_{ma}_{day:%d-%m}.json"

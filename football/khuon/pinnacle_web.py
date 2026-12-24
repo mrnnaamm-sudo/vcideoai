@@ -3,7 +3,7 @@
 đổi sang ĐÚNG định dạng Odds API (spreads/totals, giá thập phân) để bộ máy dùng y như cũ.
 
 python3 khuon/pinnacle_web.py <mã giải> <tệp ra> [<tệp Odds API tham chiếu để khớp tên đội>]
-mã giải: J1=2157, PL=1980, LL=2196, BL=1842, SA=2436, PT=2386 (tra thêm: /0.1/sports/29/leagues)."""
+mã giải: J1=2157, PL=1980, LL=2196, BL=1842, SA=2436, PT=2386, NL=1928 (tra thêm: /0.1/sports/29/leagues)."""
 import json
 import sys
 import time
@@ -16,7 +16,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from khuon.dinh_danh import cung_tran,doi_key,utc
 from rules.cong_chan import ghi
 
-LID={'J1':2157,'PL':1980,'LL':2196,'BL':1842,'CL':2627,'EL':2630,'SA':2436,'PT':2386}
+LID={'J1':2157,'PL':1980,'LL':2196,'BL':1842,'CL':2627,'EL':2630,'SA':2436,'PT':2386,'NL':1928}
 B='https://guest.api.arcadia.pinnacle.com/0.1'
 
 

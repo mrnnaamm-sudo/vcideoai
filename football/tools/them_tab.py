@@ -4,10 +4,10 @@
 Nhân bản tab Bundesliga (giữ định dạng, độ rộng cột, bộ lọc), xóa sạch dữ liệu và ghi chú của
 Bundesliga trong bản sao, dựng khung hiển thị chuẩn (hien_thi.ke_hoach_khung trên khung trống), gắn A1 + mã quy_chuan_a1.
 
-  python3 tools/them_tab.py --giai SA,PT --ngay-dau 02/01/2027,27/12/2026 --ra <thư mục>
+  python3 tools/them_tab.py --giai NL --ngay-dau 09/01/2027 --ra <thư mục>
      → 1_dung_tab.json (nhân bản + làm sạch), 2_khung.json (khung + tiêu đề), 3_a1.json (A1 + mã)
 Luồng 03 ghi lần lượt 1 → 2 → 3 bằng ghi_sheet_sa.py; bước 3 là bước cuối của cả lượt thêm tab.
-Tab đã có trên Sheet → dừng, không ghi đè.
+Tab mới đứng sau các tab giải châu Âu đang có. Tab đã có trên Sheet → dừng, không ghi đè.
 """
 import argparse
 import json
@@ -34,10 +34,11 @@ def dung_tab(ma, sheets, ngay_dau, thu_tu=0):
         raise SystemExit(f"DỪNG – tab {cf['tab']} đã có trên Sheet")
     mau = theo_id[goc['sheet']]
     sid, grid = cf['sheet'], mau['properties']['gridProperties']
+    vi_tri = max(theo_id[g['sheet']]['properties']['index'] for m, g in GIAI.items() if m != 'J1' and g['sheet'] in theo_id) + 1
     vung = lambda r0, r1, c0=0, c1=grid['columnCount']: dict(
         sheetId=sid, startRowIndex=r0, endRowIndex=r1, startColumnIndex=c0, endColumnIndex=c1)
     out = [{'duplicateSheet': dict(sourceSheetId=goc['sheet'], newSheetId=sid, newSheetName=cf['tab'],
-                                   insertSheetIndex=mau['properties']['index'] + 1 + thu_tu)},
+                                   insertSheetIndex=vi_tri + thu_tu)},
            # Dữ liệu và ghi chú cũ: từ hàng 5 trở xuống, cùng ghi chú/công thức khung 4 hàng đầu (tiêu đề cột AO trở đi giữ)
            {'updateCells': {'range': vung(4, grid['rowCount']), 'fields': 'userEnteredValue,note'}},
            {'updateCells': {'range': vung(0, 4, 0, 40), 'fields': 'userEnteredValue,note'}},

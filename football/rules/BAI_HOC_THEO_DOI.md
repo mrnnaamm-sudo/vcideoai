@@ -86,7 +86,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 | Cầm đội yếu ở chấp bàn | LL | 12–17, −5,42R | ROI −4,6%, lỗ 7/8 mùa |
 | Chọn Xỉu bàn | BL | 6–11, −3,35R | Xỉu 2,5 ROI −9,7%, lỗ 8/8 mùa |
 
-- Cả năm cờ: 166 kèo, 57–103, −49,98R (A/B 6–14); kèo không cờ 589–467, +62,52R. Giải bị trừ là giải kèo của mình ở chỗ đó đã lãi hoặc hòa, hoặc chưa có kèo (J1); vẫn đo dưới dòng 'Chỉ đo'. Serie A, Liga Portugal gắn cờ theo số trận cũ, chưa có kèo của mình để kiểm.
+- Cả năm cờ: 166 kèo, 57–103, −49,98R (A/B 6–14); kèo không cờ 589–467, +62,52R. Giải bị trừ là giải kèo của mình ở chỗ đó đã lãi hoặc hòa, hoặc chưa có kèo (J1); vẫn đo dưới dòng 'Chỉ đo'. Serie A, Liga Portugal gắn cờ theo số trận cũ, chưa có kèo của mình để kiểm. Eredivisie (thêm 24/12) gắn cờ theo số chung của các giải, chưa đo riêng.
 - Chỉ đo, không báo: thẻ giá từ 2,15; Tài thẻ khi chấp từ 1,25; PL chấp góc phong độ từ 65% mà giá không theo; La Liga chấp góc giá đứng yên; J1 góc FT mốc dưới 9,5; J1 chấp bàn giá 1,90–2,02.
 - Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/co_odds.py --den 2027-01-11`. So kèo có cờ với không cờ, tách A/B, nói rõ số kèo. Chỉ đề xuất hạ tier khi trận mới vẫn lỗ cùng chiều; Nam quyết.
 

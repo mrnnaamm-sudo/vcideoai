@@ -650,7 +650,8 @@ def doi_dau(md,kick,th,ta,chi_tiet=True,*,tai_tran=None,giai=None):
             tournament=q.get('comp') or ''
             domestic={'J. League':'J1 League','Premier League':'English Premier League',
                       'LaLiga':'Spanish LALIGA','Bundesliga':'German Bundesliga',
-                      'Serie A':'Italian Serie A','Liga Portugal':'Portuguese Primeira Liga'}
+                      'Serie A':'Italian Serie A','Liga Portugal':'Portuguese Primeira Liga',
+                      'Eredivisie':'Dutch Eredivisie'}
             eligible=domestic.get(tournament) or (tournament if tournament in ES.GIAI_ESPN else None)
             if eligible:
                 try:
