@@ -42,8 +42,7 @@ def moved(o1,o2,mk,side):
     return dict(back=back or up,txt=f"Pinnacle {os.environ.get('EU_GIA_MOC','20:40 → 22:45')}: mốc {l1:g} → {l2:g}, giá cửa chọn {p1} → {p2}")
 # ---------- mục 23: lịch thi đấu ----------
 TC=json.load(open(f'rules/tinh_chat_{DAYK}.json')) if os.path.exists(f'rules/tinh_chat_{DAYK}.json') else {}
-DERBY=json.load(open('rules/derby.json'))
-def is_derby(a,b): return any((toks(a)&toks(x) and toks(b)&toks(y)) or (toks(a)&toks(y) and toks(b)&toks(x)) for x,y in DERBY)
+from rules.derby import is_derby
 def big_opp(name):
     """Đối thủ kế tiếp Elo ≥ 1800 (ClubElo, khớp tên theo từ khóa)."""
     t=toks(name)

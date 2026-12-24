@@ -2551,7 +2551,7 @@ def _ca37a_khop_ten_thieu():
     ten=['Álvaro Valles','Natan','Marc Bartra','Junior Firpo','Héctor Bellerín','Isco','Marc Roca','Nelson Deossa','Cucho Hernández','Abde Ezzalzouli','Aitor Ruibal']
     r=dict(fm_pred_type='standard',fm_names=fm,xi_nguon_names=ten,mine=mine,best=mine,key=[],pos={'Juan Hernández':'FWD','Troy Parrott':'FWD'},vai={})
     b=gon.xi_chot(r); la=gon.xi_chot(dict(r,xi_nguon_names=[*ten[:8],'Người Mới',*ten[9:]]))
-    c=gon._cung_nguoi
+    import lineup; c=lineup.cung_nguoi
     return (b==dict(khop=8,vang_tc=['Troy Parrott'],vang_canh=[]) and la['khop']==7
             and gon.xi_chot(dict(r,xi_nguon_names=ten[:10])) is None and gon.xi_chot(dict(r,mine=[])) is None
             and gon.xi_chot(dict(r,fm_pred_type='predicted')) is None
@@ -3716,6 +3716,58 @@ def _ca_an_may():
         bc=P.bao_cao(thu_muc=td,dai=False)
     return ok and '| Có cờ ăn may (lệch từ +0,6) | 1 | 0–1, -1,00R | 0–1, -1,00R |' in bc and '| Đội ít ăn may hơn (từ −0,6) | 1 | 1–0, +0,90R |' in bc
 CASES+=[('0','Phong độ + đối đầu thử (ĐANG THỬ) – cờ ăn may đúng cửa, từ 26/12, không đổi tier/R; kỳ vọng 30 trận không nhìn trước; đối đầu PT/J1 cùng giải',_ca_an_may)]
+
+
+def _ca_ghep_xi_mo_phong():
+    """Lỗi máy 24/12: XI chính thức viết tên khác FotMob đội thì cả mục 27 trống; ghép 1–1, không đoán khi mơ hồ, không dùng một người hai lần."""
+    import lineup as LU
+    P={i:dict(name=t) for i,t in enumerate(('Andrew Robertson','Joe Scally','Shuto Semba','Albert Grønbaek','Marcos Llorente','Diego Llorente'),1)}
+    g=lambda *ten: LU.ghep_xi(list(ten),P)
+    ok=g('Andy Robertson')==[1] and g('Joseph Scally')==[2] and g('Shuto Senba')==[3] and g('Albert Gronbaek')==[4]
+    ok&=g('Marcos Llorente','Diego Llorente')==[5,6] and g('M. Nobody','Người Mới')==[None,None]
+    ok&=g('Andrew Robertson','Andy Robertson')==[1,None]
+    return ok
+CASES+=[('27','Ghép tên XI chính thức viết khác với mẫu: đủ người thì mục 27 chạy, tên lạ hoặc đã dùng để trống',_ca_ghep_xi_mo_phong)]
+
+
+def _ca_derby():
+    """Lỗi máy 24/12: chỉ trùng một chữ (City, Atl, Celta) đã bị coi là derby; nay phải đủ các chữ của tên trong danh sách."""
+    from rules.derby import is_derby as d
+    khong=(('Manchester City','Liverpool'),('Leeds United','Manchester City'),('Barcelona','Atlético Madrid'),('Celta de Vigo','Deportivo Alavés'))
+    co=(('Celta de Vigo','Deportivo A Coruña'),('1. FC Köln','Borussia Mönchengladbach'),('Manchester City','Manchester United'),
+        ('Benfica','Sporting CP'),('Real Madrid','Atlético Madrid'),('Inter','Milan'))
+    return not any(d(a,b) or d(b,a) for a,b in khong) and all(d(a,b) and d(b,a) for a,b in co)
+CASES+=[('24','Derby: đủ tên hai đội mới tính (Man City–Liverpool không phải, Köln–Gladbach phải)',_ca_derby)]
+
+
+def _ca_do_tieu_chi():
+    """Đo song song tiêu chí yếu (24/12): bản 'máy đang chạy' ra đúng EV của model.py, bỏ La Liga, không sửa hồ sơ, cộng RR đúng."""
+    import copy, json, tempfile
+    from pathlib import Path
+    import model
+    from rules import do_tieu_chi as D
+    def mau(lech): return [dict(gf=1+i%3,ga=(i+lech)%3,cf=4+i%4,ca=3+(i+lech)%4,cor=7+i%4+(i+lech)%4,h1=3+(i+lech)%4,cards=2+(i+lech)%5,home=i%2==0) for i in range(15)]
+    H,A=mau(0),mau(1); ref=dict(ryc=4.6,ravg=4.0,rm=30)
+    kv,ra=model.evaluate(H,A,dict(h1=(4.5,1.95,1.85),card=(4.0,1.9,1.9)),ref=ref)
+    ra['chc']=model.chc_eval(H,A,-1.0,1.88,1.94,kv)
+    ds=[]
+    for mk,x in ra.items():
+        s=max(x['sides'],key=lambda z:z['ev'])
+        ds.append(dict(tab='PL',mk=mk,line=x['line'],side=s['side'],odds=s['odds'],ps=s['ps'],ev=s['ev'],t='C',kv=kv,kick='2026-12-26T15:00:00.000Z',
+                       sides=[dict(side=z['side'],odds=z['odds']) for z in x['sides']],steps=[['27','đội hình yếu','C']],
+                       az='FT 1–0 | Góc H1 6.0 | Góc FT 8–2 = 10 | Quy đổi 4–3',res='Thắng'))
+    goc=copy.deepcopy(ds); ok=len(ds)==3
+    for o in ds:
+        cua,ev,_=D.chon(o,D.BAN[o['mk']][0][1](o))
+        ok&=D.du_so(o) and cua==o['side'] and abs(ev-o['ev'])<1e-9
+        ok&=any(abs(D.chon(o,f(o))[1]-ev)>1e-6 for _,f in D.BAN[o['mk']][1:]) and not D.du_so(dict(o,tab='LL'))
+        ok&=D.hieu_that(o)=={'h1':1.5,'card':3.0,'chc':5.0}[o['mk']] and D.hieu_that(dict(o,az='Chờ số liệu')) is None
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td)/'ket_qua_26-12.json').write_text(json.dumps(dict(ngay='2026-12-26',keo=ds+[dict(ds[0],tab='LL')])),encoding='utf-8')
+        (Path(td)/'ket_qua_25-12.json').write_text(json.dumps(dict(ngay='2026-12-25',keo=ds)),encoding='utf-8')
+        bc=D.bao_cao(thu_muc=td)
+    return ok and ds==goc and 'ĐANG THỬ' in bc and '| Góc H1, máy đang chạy | 1 |' in bc and 'đội hình yếu: 3 kèo, 3–0' in bc
+CASES+=[('0','Đo song song tiêu chí còn yếu (ĐANG THỬ) – khớp EV máy, trừ La Liga, từ 26/12, không đổi tier/R',_ca_do_tieu_chi)]
 
 
 if __name__=='__main__':

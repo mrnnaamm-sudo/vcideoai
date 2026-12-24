@@ -105,3 +105,22 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - L1 (bỏ 14(8), 14(8b), 20(d) ở chấp bàn): không đủ căn cứ, giữ. Nhóm bị hạ trừ nhóm giữ +2,2 / −0,4 / −1,1 điểm %, đều trong sai số; trên 817 kèo thật chỉ chạm 4 kèo chấp bàn, tránh được khoảng 1,5R.
 - L2 (chuyển trọng số mẫu mục 8 sang giá): chạy lại trận cũ không khá hơn, chấp bàn −4,0% → −4,4%, Tài/Xỉu 2,5 −9,0% → −9,5%, La Liga −5,0% → −9,8%. Không đề xuất nữa.
 - Trả lời mục 31(g): 71 trận có đủ đối đầu, ủng hộ −2,2R (151 kèo), phản bác +0,6R (138 kèo). Không nâng đối đầu thành tiêu chí chính.
+
+## 16. Rà các tiêu chí còn lại (Nam 24/12/2026, Claude làm) – sửa hai lỗi máy, phần yếu ĐANG ĐO từ trận 26/12
+- Căn cứ: 34.372 trận 5 giải (football-data.co.uk, đo từ 2015), 1.750 trận FotMob, 965 kèo thật trừ thẻ 27/11–23/12. Hồ sơ, mã đo: /mnt/project-files/nang_cap_tieu_chi_24-12/.
+- Lỗi máy 1, đã sửa: XI chính thức có một tên viết khác (Andy/Andrew Robertson, Joe/Joseph Scally) thì cả mục 27 để trống và kèo mất Ưu tiên. 12–23/12 có 20 lượt đội bị, sau sửa ghép được 16; 4 lượt còn lại là cầu thủ J1 không có trong mẫu. `lineup.ghep_xi`.
+- Lỗi máy 2, đã sửa: derby nhận theo một chữ, nên Man City–Leeds, Man City–Liverpool, Barcelona–Atlético, Celta–Alavés bị coi là derby (thẻ ×1,15), Köln–Gladbach bị sót. `rules/derby.py` đòi đủ tên.
+
+| Tiêu chí | Trận cũ | Kèo thật ngoài La Liga (vốn 1R) | Kết luận |
+|---|---|---|---|
+| Chấp góc, dao động 1,3 lần | Thật khoảng 1,7, máy quá tự tin | EV từ 2%: +2,37R → +3,37R (105 kèo) | Đo song song |
+| Góc H1, dao động 1,3, không kéo về mốc | Thật 1,10; kéo nửa về mốc giảm sai số | EV từ 5%: +5,48R → +4,32R | Đo song song |
+| Thẻ, dao động 1,6 | Thật 1,34 (PL 1,21, PT 1,57) | EV từ 2%: +3,74R → +5,46R (66 kèo) | Đo song song |
+| Trọng tài tính đủ | PL 6.994 trận: co lại theo số trận tốt hơn | +3,74R → +0,11R, ngược với trận cũ | Đo song song |
+| Mục 27 hạ bậc vì đội hình yếu | Không có dữ liệu | 71 kèo bị hạ vẫn 40–27, +9,52R | Đo song song |
+| Mục 8 lọc lệch, 28, 30(c), 14(1) | – | Kèo bị hạ bởi 28, 30(c), 14(1): 47 kèo, −17,05R | Giữ |
+| Elo 25%, xG 50%, sân nhà 60%, lịch nghỉ, xoay tua | Đổi không có lời sau giá | Không khác biệt | Giữ |
+
+- Mẫu kèo thật nhỏ, chưa bản nào chứng minh có lời. La Liga không tính vì đang chạy mục 44.
+- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/do_tieu_chi.py --den 2027-01-11`. Nam quyết, không tự áp.
+- Chưa xử lý: tệp `rules/tinh_chat_<ngày>.json` (trận quyết định, hết động lực) không ai lập từ 28/11 nên phần đó của mục 23(c), 24 không chạy; ít trận kiểu này trước 12/01.
