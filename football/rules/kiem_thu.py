@@ -3873,12 +3873,13 @@ def _ca_diem_xi():
     o=dict(mk='hc',tab='PL',row=150,mid='1',time='19:30',lab='X (Nhà) – Y (Khách)',t='B',side=1,line=0.0,odds=1.9,res='Thắng',az='FT 0–1',
            kick='2026-12-26T12:30:00.000Z',xi_chi_tiet=[dict(diem_xi=bat),dict(diem_xi=dung)],xi_chot=[dict(khop=10),dict(khop=11)])
     goc=copy.deepcopy(o); d=D.tin(o)
-    ok&='ĐANG THỬ' in d and f'bất ngờ thiếu {sao} dự bị' in d and 'khớp 10/11' in d and 'X mất nhiều hơn' in d and o==goc
+    ok&='ĐANG THỬ' in d and f'bất ngờ thiếu {sao} dự bị' in d and 'khớp 10/11 (91%) → MẤT TRỤ CỘT LỚN' in d and 'khớp 11/11 (100%) → ÍT ĐỔI' in d and 'X mất nhiều hơn' in d and o==goc
+    ok&=[D.ket_hop(*x) for x in ((8,-12),(8,-11.9),(9,-11.9),(None,-20))]==['yếu đi rõ','đổi nhiều người, sức tụt không nhiều','ít đổi',None]
     ok&=D.tin(dict(o,kick='2026-12-25T12:30:00.000Z')) is None and D.tin(dict(o,mk='tot')) is None
     with tempfile.TemporaryDirectory() as td:
         (Path(td)/'ket_qua_26-12.json').write_text(json.dumps(dict(ngay='2026-12-26',keo=[o])),encoding='utf-8')
         bc=D.bao_cao(thu_muc=td)
-    return ok and '| 1 | -1,00 bàn |' in bc and 'cầm đội mất ít hơn: 1 kèo, 1–0' in bc
+    return ok and '| 1 | -1,00 bàn |' in bc and 'cầm đội mất ít hơn: 1 kèo, 1–0' in bc and 'mất trụ cột lớn: 1 lượt đội, -1,00 bàn' in bc
 CASES+=[('0','Điểm sức mạnh đội hình (ĐANG THỬ) – mức trừ riêng từng người, mô phỏng khóa trước, không đổi tier/R',_ca_diem_xi)]
 
 

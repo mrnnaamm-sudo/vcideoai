@@ -29,6 +29,7 @@ NGUOI_MOI = dict(rt=-0.05, sh=0.0)               # người đá chính chưa c�
 BAN_MOI_10D = 0.11                               # hai đội lệch thêm 10đ ≈ 0,11 bàn (khoảng 0,06–0,18)
 MUC = ((-4, 'nhẹ'), (-12, 'mức hay gặp'), (-16, 'nhiều'), (-999, 'rất nhiều'))   # 62 lượt đội 19–23/12: giữa −8, một phần mười từ −14
 IT_PHUT = 270
+KHOP_CAO, TUT_MANH = 9, -12                       # 9/11 = trên 80% như mục 37(a); −12đ là khoảng một phần sáu lượt đội tụt nặng nhất
 TUYEN = ('GK', 'DEF', 'MID', 'FWD')
 CONG = ('MID', 'FWD')
 
@@ -191,6 +192,15 @@ def muc(chenh):
     return 'mạnh hơn mô phỏng' if chenh > 2 else 'như mô phỏng' if chenh >= -2 else next(t for m, t in MUC if chenh >= m)
 
 
+def ket_hop(khop, chenh):
+    """Đọc chung % khớp và điểm (Nam 25/12 "vẫn kết hợp với % khớp"): khớp cho biết đổi mấy người, điểm cho biết mất bao nhiêu sức."""
+    if khop is None:
+        return None
+    if khop >= KHOP_CAO:
+        return 'mất trụ cột lớn' if chenh <= TUT_MANH else 'ít đổi'
+    return 'yếu đi rõ' if chenh <= TUT_MANH else 'đổi nhiều người, sức tụt không nhiều'
+
+
 def _doi(ten, d, khop):
     if not d:
         return f'{ten}: không chấm được (thiếu mẫu cầu thủ)'
@@ -213,7 +223,7 @@ def _doi(ten, d, khop):
         ghi.append('đổi sơ đồ')
     c = d['chenh']
     dong = (f"{ten} mô phỏng {_s(d['mp'][0])}đ → chính thức {_s(d['ct'][0])}đ ({_s(c[0], True)}, {muc(c[0])}; tấn công {_s(c[1], True)}, phòng ngự {_s(c[2], True)})"
-            + (f', khớp {khop}/11' if khop is not None else ''))
+            + (f', khớp {khop}/11 ({khop * 100 / 11:.0f}%) → {ket_hop(khop, c[0]).upper()}' if khop is not None else ''))
     return dong + ''.join(f'; {x}' for x in (['bất ngờ thiếu ' + ', '.join(thieu)] if thieu else []) + ghi)
 
 
@@ -271,6 +281,12 @@ def bao_cao(tu=None, den=None, thu_muc=None):
     for ten, dk in (('dưới 5đ', lambda x: x < 5), ('5–10đ', lambda x: 5 <= x < 10), ('từ 10đ', lambda x: x >= 10)):
         if v := kem(dk):
             dong.append(f'| {ten} | {len(v)} | {so(sum(v) / len(v))} bàn |')
+    nhom = collections.defaultdict(list)                                  # mỗi đội một lượt, theo nhãn kết hợp
+    for o, _, h in tran.values():
+        for i, (d, x) in enumerate(zip(ho_so(o), o.get('xi_chot') or (None, None))):
+            if n := ket_hop((x or {}).get('khop'), d['chenh'][0]):
+                nhom[n].append(h if i == 0 else -h)
+    dong += [f'Kết hợp % khớp và điểm, {n}: {len(v)} lượt đội, {so(sum(v) / len(v))} bàn so với mốc chấp' for n, v in sorted(nhom.items())]
     ab = collections.defaultdict(list)
     for o, l, _ in tran.values():
         if o.get('t') in ('A', 'B') and o.get('res') in PDT._RR and abs(l) >= 5:
