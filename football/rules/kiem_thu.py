@@ -3676,5 +3676,47 @@ def _ca_co_odds():
 CASES+=[('0','Cờ odds lạ (ĐANG THỬ) – đúng giải và loại kèo, từ 26/12, không đổi tier/R; báo cáo tách có cờ và không cờ',_ca_co_odds)]
 
 
+def _ca_an_may():
+    """Phong độ + đối đầu thử (Nam 24/12): cờ ăn may đúng cửa, đúng ngưỡng, từ 26/12 giờ VN; kỳ vọng 30 trận chỉ dùng trận trước ngày đá;
+    đối đầu PT/J1 chỉ lấy cùng giải; không đổi tier hay R."""
+    import copy, datetime as dt, json, tempfile
+    from pathlib import Path
+    from rules import phong_do_thu as P
+    def mau(gd,sut,n=15,thieu=0):   # 10 trận gần nhất có hiệu bàn gd, hiệu sút sut; trận cũ hơn lệch hẳn để bắt lỗi lấy sai trận
+        ds=[dict(date=(dt.date(2026,12,20)-dt.timedelta(days=5*i)).strftime('%d/%m/%Y'),gf=3+(gd if i<10 else 9),ga=3,sotf=5+(sut if i<10 else 0),sota=5) for i in range(n)]
+        for m in ds[:thieu]: m['sotf']=None
+        return ds
+    def keo(side=0,a=(1,0),b=(0,0),t='B',kick='2026-12-26T15:00:00.000Z',mk='hc',**kw):
+        return dict(tab='PL',mid='1',row=600,time='22:00',lab='X (Nhà) – Y (Khách)',kick=kick,mk=mk,side=side,line=-0.5,odds=1.9,t=t,
+                    rdx=dict(r=1.0),mau_tran=[mau(*a),mau(*b)],**kw)
+    def co(*a,**kw):
+        ds=[keo(*a,**kw)]; goc=copy.deepcopy(ds); P.gan(ds); ra=ds[0].pop('an_may',None)
+        return ra if ds==goc else 'ĐỔI TRƯỜNG KHÁC'
+    ok=co()=={'doi':[1.0,0.0],'n':[10,10],'lech':1.0,'co':True} and co(1)['lech']==-1.0 and not co(1)['co']
+    ok&=co(a=(1,3))['lech']==0.1 and not co(a=(1,3))['co'] and co(a=(1,1),b=(0,-1))['lech']==0.4        # sút nhiều hơn thì không phải ăn may
+    ok&=co(a=(0,-2))['co'] is True                                                                     # đúng 0,6 là có cờ
+    ok&=co(a=(1,0,7)) is None and co(mk='chc') is None and co(kick='2026-12-25T16:30:00.000Z') is None and co(kick='2026-12-25T17:30:00.000Z')['co']
+    b=P.gan([keo()])[0]; c=P.gan([keo(t='C+')])[0]
+    ok&='ĐANG THỬ' in P.tin(b,'X -0,5') and 'lệch +1,0' in P.tin(b,'X -0,5') and P.tin(c,'') is None and P.tin(P.gan([keo(1)])[0],'') is None
+    # RR quy từ hiệu so với mốc: thắng nửa, thua nửa, hoàn
+    ok&=[round(P._rr_cua(h,1.9),3) for h in (1,0.25,0,-0.25,-1)]==[0.9,0.45,0.0,-0.5,-1.0]
+    # B4: cùng giải mới tính, hạng dưới và cúp bỏ
+    dd=lambda comp,n=4: [dict(comp=comp,home_id='1',away_id='2',hg=3,ag=0,cu=False)]*n
+    j=lambda ds,tab='J1': P.doi_dau_troi(dict(tab=tab,mk='hc',identity=['d','m','hc','1','2'],h2h_matches=ds))
+    ok&=j(dd('J. League'))==0 and j(dd('J. League 2')) is None and j(dd('Cup')) is None and j(dd('J. League',1))==0 and j(dd('J. League'),'PL') is None
+    # B2, B3: trận cùng ngày hoặc sau không được lọt vào kỳ vọng
+    ng=dt.date(2026,12,26); ls=[(ng-dt.timedelta(days=3*i),'X','Y',1,0,6,4,4) for i in range(40,0,-1)]; tr=(ng,'X','Y',2,1,20,20,20)
+    k=P.ky_vong_30(ls+[tr],tr); k2=P.ky_vong_30(ls+[tr,(ng+dt.timedelta(days=1),'X','Y',0,0,30,30,30)],tr)
+    ok&=k==k2 and abs(k['cor']-10)<1e-9 and abs(k['card']-4)<1e-9 and abs(k['card_dd']-4)<1e-9 and P.ky_vong_30(ls[-20:],tr) is None
+    ok&=P.tim_tran(ls+[tr],ng,'X (Nhà) – Y (Khách)',dict(ban=(2,1),goc=(20,20)))==tr and P.tim_tran(ls+[tr],ng,'X – Y',dict(ban=(2,2),goc=(20,20))) is None
+    with tempfile.TemporaryDirectory() as td:
+        k1=dict(keo(),res='Thua',az='FT 0–1 | Góc FT 5–5 = 10'); k0=dict(keo(1),res='Thắng',az='FT 0–1 | Góc FT 5–5 = 10')
+        (Path(td)/'ket_qua_26-12.json').write_text(json.dumps(dict(ngay='2026-12-26',keo=[k1,k0])),encoding='utf-8')
+        (Path(td)/'ket_qua_25-12.json').write_text(json.dumps(dict(ngay='2026-12-25',keo=[k1])),encoding='utf-8')
+        bc=P.bao_cao(thu_muc=td,dai=False)
+    return ok and '| Có cờ ăn may (lệch từ +0,6) | 1 | 0–1, -1,00R | 0–1, -1,00R |' in bc and '| Đội ít ăn may hơn (từ −0,6) | 1 | 1–0, +0,90R |' in bc
+CASES+=[('0','Phong độ + đối đầu thử (ĐANG THỬ) – cờ ăn may đúng cửa, từ 26/12, không đổi tier/R; kỳ vọng 30 trận không nhìn trước; đối đầu PT/J1 cùng giải',_ca_an_may)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

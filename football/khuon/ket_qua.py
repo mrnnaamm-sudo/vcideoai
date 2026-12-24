@@ -346,8 +346,9 @@ def main():
         print(thu_36.bao_cao(ngay,ngay,folder))
     except (OSError,ValueError,KeyError) as exc:
         print(f'Mục 36 (ĐANG THỬ): chưa lập được báo cáo ngày – {exc}',file=sys.stderr)
-    from rules import co_odds
+    from rules import co_odds, phong_do_thu
     print(co_odds.bao_cao(thu_muc=folder))   # cờ odds lạ (ĐANG THỬ, trận từ 26/12): lũy kế có cờ / không cờ, chỉ báo cáo
+    print(phong_do_thu.bao_cao(thu_muc=folder,dai=False))   # cờ ăn may, đối đầu PT/J1 (ĐANG THỬ, trận từ 26/12): lũy kế, chỉ báo cáo
     for note in thieu_ab:
         print('Mục 35 thiếu hồ sơ:',note)
 

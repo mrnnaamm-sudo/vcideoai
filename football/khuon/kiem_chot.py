@@ -89,6 +89,8 @@ def dong_keo(o, anh):
         dong.append('      hạ tier: ' + ('; '.join(ha) or 'không'))
     if o.get('co_odds'):
         dong.append('      cờ odds lạ (ĐANG THỬ, không đổi tier): ' + '; '.join(CO.NHOM[m]['ten'] for m in o['co_odds']))
+    if (o.get('an_may') or {}).get('co'):
+        dong.append(f"      cờ ăn may (ĐANG THỬ, không đổi tier): đội được chọn ăn may hơn {o['an_may']['lech']:.1f} bàn/trận".replace('.', ','))
     if o.get('ly_do_doi_tier'):
         dong.append('      đổi tier: ' + o['ly_do_doi_tier'])
     if anh is not None and o['mk'] != 'card':
