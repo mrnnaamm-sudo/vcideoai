@@ -8,7 +8,7 @@ Chỉ cảnh báo và ghi nhận: KHÔNG đổi tier, R đề xuất, Ưu tiên,
   • B2, B3 (đo sau trận, PL LL BL SA PT NL; NL không có kèo thẻ): góc, thẻ, chênh góc tính theo 30 trận co về mức giải; thẻ cộng thêm phần đối đầu.
     So với kỳ vọng của máy và số thật. Lịch sử lấy football-data.co.uk, chỉ dùng trận trước ngày đá.
   • B4 (đo sau trận, PT và J1): chấp bàn theo đội trội đối đầu cùng giải 5 năm.
-CLI: python3 -B rules/phong_do_thu.py [--tu 2026-12-26] [--den 2027-01-12] [--lich-su <thư mục csv>] [--bo-lich-su]
+CLI: python3 -B rules/phong_do_thu.py [--tu 2026-12-26] [--den 2027-01-30] [--lich-su <thư mục csv>] [--bo-lich-su]
 """
 import collections
 import csv

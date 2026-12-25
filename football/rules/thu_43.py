@@ -9,7 +9,7 @@ kết quả trong thời gian thử. Mỗi trận chỉ dùng dữ liệu các t
   • E150 – đối chứng: khi Elo lệch từ 150 thì hiệu bàn = (Elo nhà + 65 − Elo khách)/100, tổng bàn và các trận khác giữ bản đang áp.
 
 CLI: python3 -B rules/thu_43.py nap                      – nạp thêm trận La Liga đã xong (FotMob, ClubElo) vào results/thu_43_LL.json
-     python3 -B rules/thu_43.py 2026-12-23 2027-01-04 [--ra bao_cao_43.md]
+     python3 -B rules/thu_43.py 2026-12-23 2027-01-30 [--ra bao_cao_43.md]
 Cần khoảng 125 trận mới để kết luận; trước đó chỉ báo tiến độ.
 """
 import argparse

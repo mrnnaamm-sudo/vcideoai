@@ -11,11 +11,11 @@ Chỉ đưa vào A1 khi có đủ dữ liệu (nhiều trận, RR rõ). Bài đ�
 | 4 | Báo RR Ưu tiên/TOP trước tổng mô hình; tách RR thẻ | Đã có: A1 mục 26(a) báo theo thứ tự TOP → 2 kèo ưu tiên → tier → toàn bộ; mục 29 RR thẻ riêng. Nhận xét "lỗ tập trung ở tier B" mới 1 ngày (03/12) | Thứ tự báo đã có; phần tier B theo dõi ở RR tuần |
 | 5 | Nhiều kèo góc cùng thua → rà kỳ vọng tổng góc | Đã có: A1 mục 26 (z ≥ 1,5); trận Tottenham – Fulham chưa chạm ngưỡng | Đã có trong A1, không bổ sung |
 
-## 6. Trần hạ 1 bậc ở lượt chốt T−20 (ĐX1) – CHẠY SONG SONG 14–28/12/2026 (Nam duyệt 14/12)
+## 6. Trần hạ 1 bậc ở lượt chốt T−20 (ĐX1) – CHẠY SONG SONG 14/12/2026–30/01/2027 (Nam duyệt 14/12; Nam 25/12 22:08 dời hạn)
 - Nguồn: rà 16 kèo đổi tier A/B tuần 07–14/12 (/mnt/project-files/rr_tuan_07-14-12/nguyen_nhan_ha_tier.md). Nguyên nhân chính kèo thắng bị hạ: hạ chồng 2–3 bậc trong một lượt chốt (mục 27(f) + mục 8 tính trùng tin đội hình; B rơi thẳng C khi EV < 5%).
 - ĐX1: lượt chốt hạ tối đa 1 bậc so với phân tích trước (A→B, B→C+, C+→C); ngoại lệ vẫn hạ thẳng: 14(1) giá đi ngược, 26(e) lệch trụ cột, thiếu nguồn, thiếu/chờ giá, EV lúc chốt < 2%. Gồm ĐX2 (không cộng mục 8 với 27) và ĐX3 (EV 3,5–5% → C+).
 - Cách chạy: rules/doi_tier.py tính 'tier nếu áp ĐX1' (tier_dx1) và in dòng 'Song song ĐX1 … CHƯA ÁP' trong mục 35 của báo cáo RR ngày (ket_qua.py) và RR tuần. KHÔNG đổi tier, Sheet, Ưu tiên, TOP, A1.
-- Mốc xét: tuần 07–14/12 RR do đổi tier −4,05R → nếu áp ĐX1 −1,86R. Đến 28/12 (hoặc đủ ≥ 30 kèo đổi tier A/B đã chấm) báo Nam; ĐX1 vẫn dương thì đề xuất áp chính thức (sửa đồng bộ A1 = quy chuẩn = bộ máy, mục 0(j)). ĐX4 (giữ ngưỡng 27(f) 0,90; tỷ lệ < 0,75 phải kiểm lại nguồn đội hình) theo dõi cùng đợt.
+- Mốc xét: tuần 07–14/12 RR do đổi tier −4,05R → nếu áp ĐX1 −1,86R. 31/01/2027 báo Nam (cần ≥ 30 kèo đổi tier A/B đã chấm); ĐX1 vẫn dương thì đề xuất áp chính thức (sửa đồng bộ A1 = quy chuẩn = bộ máy, mục 0(j)). ĐX4 (giữ ngưỡng 27(f) 0,90; tỷ lệ < 0,75 phải kiểm lại nguồn đội hình) theo dõi cùng đợt.
 
 ## 7. Review tuần 07–14/12/2026 – Nam duyệt 14/12 08:39 (trừ thẻ; ĐX1–ĐX4 vẫn chạy thử, chưa áp)
 | Mục review | Đã duyệt | Cách áp |
@@ -25,18 +25,18 @@ Chỉ đưa vào A1 khi có đủ dữ liệu (nhiều trận, RR rõ). Bài đ�
 | Chấp bàn A/B (12 kèo +7,82R) | Thu thêm mẫu trước khi chỉnh điều kiện | Theo dõi, xét lại khi ≥ 30 kèo |
 | Mục 26(e) Ưu tiên (19 kèo +1,78R) | Giữ ghi nhận nhãn mất lúc chốt, tích lũy bảng trước/sau | Theo dõi bằng mục 35 + RR tuần |
 | Mục 8 A/B sát 6–8 điểm (12 kèo −0,03R) | Giữ ngưỡng 8 điểm | Không đổi |
-| Mục 35 hạ khỏi A/B | Theo dõi ĐX1 song song | Mục 6, báo Nam 28/12 |
+| Mục 35 hạ khỏi A/B | Theo dõi ĐX1 song song | Mục 6, báo Nam 31/01/2027 |
 | Kiểm (9) công cụ lịch sử | Kiểm theo phiên bản trọng số | ĐÃ ÁP: rules/kiem_lech_tt.py dùng góc FT 10/30/60 chỉ từ 11/12 15:57 (PR 86), trước đó 40/30/30 → 09–14/12 0 cảnh báo |
 Mục thẻ (thẻ toàn bộ, thẻ vào T1): CHƯA duyệt, giữ chờ.
 
-## 8. Siết chấp góc FT khi XI khớp < 80% (A1 mục 37(a)) – THEO DÕI 23/12/2026–04/01/2027 (Nam 22/12 06:21)
+## 8. Siết chấp góc FT khi XI khớp < 80% (A1 mục 37(a)) – THEO DÕI 23/12/2026–30/01/2027 (Nam 22/12 06:21; Nam 25/12 22:08 dời hạn)
 - Quy tắc đang áp dụng bình thường từ trận 23/12: lượt chốt T−20 có đội XI khớp mô phỏng < 80% → chấp góc FT về C, không xét vắng ai. Trong thời gian theo dõi không siết thêm, không nới.
 - Đo trên hồ sơ chốt (`xi_chot`, `steps`) + `ket_qua_*.json`: chấp góc FT có đội < 80% lấy TIER NẾU KHÔNG SIẾT (tier ngay trước bước '37(a)'), thắng–thua, RR 1R của kèo bị hạ khỏi A/B; so với nhóm từ 80%. Tách riêng: góc FT, góc H1 (vẫn theo điều kiện vắng chủ lực), kèo bàn, kèo mở rộng.
-- 05/01/2027 báo Nam. Dưới 80% vẫn thua nhiều → giữ luật vĩnh viễn, không xem xét thêm; không còn thua nhiều → trình số liệu để Nam quyết. Mốc nền 05–21/12: A/B < 80% thua 9/9, từ 80% trở lên 3–1.
+- 31/01/2027 báo Nam. Dưới 80% vẫn thua nhiều → giữ luật vĩnh viễn, không xem xét thêm; không còn thua nhiều → trình số liệu để Nam quyết. Mốc nền 05–21/12: A/B < 80% thua 9/9, từ 80% trở lên 3–1.
 
 ## 9. Cầu dao A/B La Liga và chạy thử mô hình mới (A1 mục 43) – THEO DÕI từ 23/12/2026 (Nam 22/12 09:39)
 - Cầu dao đang áp thật cho La Liga. Đo: kèo có trường `truoc_cau_dao` trong hồ sơ (tier A/B trước khi khóa) thắng–thua, RR 1R nếu vẫn vào; trạng thái từng thị trường: `python3 -B rules/cau_dao.py`.
-- Chạy thử V2/G2/Elo từ 150 (`rules/thu_43.py`): không chỉnh tham số trong thời gian thử. 04/01/2027 báo tiến độ, chưa kết luận; cần khoảng 125 trận.
+- Chạy thử V2/G2/Elo từ 150 (`rules/thu_43.py`): không chỉnh tham số trong thời gian thử. 31/01/2027 báo Nam; cần khoảng 125 trận.
 - Mốc nền 23/11–22/12: mọi kèo La Liga trừ thẻ −18,73R/180 kèo, A/B −9,42R.
 
 ## 10. Đợt đo trước khi khóa quy chuẩn (Nam 22/12/2026) – KHÔNG đổi quy tắc nào
@@ -58,8 +58,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 ## 11. Xỉu góc FT (A1 mục 40(a), tối đa C) – khi nào mở khóa (Nam hỏi 22/12/2026)
 - Nguyên nhân thua: máy gần như chưa đoán được tổng góc. Trên 615 trận 5 giải ngoài La Liga, tương quan dự báo và thực tế 0,09; máy báo dưới 8,5 góc (trung bình 8,1) thì thực tế 9,4. Cả 9 kèo Xỉu góc A/B (2 thắng, 7 thua) đều trước 12/12, khi công thức chưa co dự báo về mốc nhà cái.
 - Từ 12/12 (đã co về mốc): Xỉu góc 43 kèo, 22 thắng, 19 thua, +0,93R, không kèo nào lên A/B. Khóa C hiện gần như không cắt mất kèo A/B nào.
-- Đo lại 01/02/2027 trên trận từ 22/12, gồm bản góc G2 (mã: /mnt/project-files/nang_cap_6_giai_22-12/B_mo_hinh/ma/). Chỉ trình Nam mở khóa khi đủ cả hai: (1) dự báo góc của máy hoặc G2 sai ít hơn giá trên trận mới, khoảng 95% không qua 0; (2) ít nhất 50 kèo Xỉu góc có giá, RR 1R dương. Thiếu một điều kiện thì giữ khóa. Không tự mở.
-- Đo cùng ngày 01/02/2027: TÀI THẺ (mục 5 khóa A/B, tối đa C+). Tính lại theo cách đếm thẻ mới (mục 12), 61 kèo Tài thẻ có hồ sơ: 35 thắng, 21 thua, 5 hoàn, +8,81R; riêng 34 kèo từ 12/12 +10,46R; 14 kèo đạt lọc C+: 8 thắng, 3 thua, 3 hoàn, +3,76R. Đủ 30 kèo Tài thẻ C+ mà RR 1R vẫn dương thì trình Nam cho lên B. Xỉu thẻ cùng cách đo: 32 kèo −7,66R, giữ khóa.
+- Đo lại 31/01/2027 trên trận từ 22/12, gồm bản góc G2 (mã: /mnt/project-files/nang_cap_6_giai_22-12/B_mo_hinh/ma/). Chỉ trình Nam mở khóa khi đủ cả hai: (1) dự báo góc của máy hoặc G2 sai ít hơn giá trên trận mới, khoảng 95% không qua 0; (2) ít nhất 50 kèo Xỉu góc có giá, RR 1R dương. Thiếu một điều kiện thì giữ khóa. Không tự mở.
+- Đo cùng ngày 31/01/2027: TÀI THẺ (mục 5 khóa A/B, tối đa C+). Tính lại theo cách đếm thẻ mới (mục 12), 61 kèo Tài thẻ có hồ sơ: 35 thắng, 21 thua, 5 hoàn, +8,81R; riêng 34 kèo từ 12/12 +10,46R; 14 kèo đạt lọc C+: 8 thắng, 3 thua, 3 hoàn, +3,76R. Đủ 30 kèo Tài thẻ C+ mà RR 1R vẫn dương thì trình Nam cho lên B. Xỉu thẻ cùng cách đo: 32 kèo −7,66R, giữ khóa.
 
 ## 12. Kèo rung giờ nghỉ (A1 mục 45, Nam 22/12/2026) – THEO DÕI từ 23/12/2026
 - Hệ số học trên 1.940 trận (PL, BL, LL, J1, C1, EL, mùa 2025/26–2026/27), so với cách chỉ chia đều kỳ vọng trước trận. Mức giảm sai số log mỗi trận: bàn 0,013 ± 0,004; góc 0,094 ± 0,013; thẻ 0,007 ± 0,003. Nghĩa là đoán góc hiệp 2 tốt lên rõ, bàn và thẻ chỉ tốt lên ít.
@@ -88,7 +88,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 
 - Cả năm cờ: 166 kèo, 57–103, −49,98R (A/B 6–14); kèo không cờ 589–467, +62,52R. Giải bị trừ là giải kèo của mình ở chỗ đó đã lãi hoặc hòa, hoặc chưa có kèo (J1); vẫn đo dưới dòng 'Chỉ đo'. Serie A, Liga Portugal gắn cờ theo số trận cũ, chưa có kèo của mình để kiểm. Eredivisie (thêm 24/12) gắn cờ theo số chung của các giải, chưa đo riêng.
 - Chỉ đo, không báo: thẻ giá từ 2,15; Tài thẻ khi chấp từ 1,25; PL chấp góc phong độ từ 65% mà giá không theo; La Liga chấp góc giá đứng yên; J1 góc FT mốc dưới 9,5; J1 chấp bàn giá 1,90–2,02.
-- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/co_odds.py --den 2027-01-11`. So kèo có cờ với không cờ, tách A/B, nói rõ số kèo. Chỉ đề xuất hạ tier khi trận mới vẫn lỗ cùng chiều; Nam quyết.
+- Báo Nam 31/01/2027: `python3 -B rules/co_odds.py --den 2027-01-30`. So kèo có cờ với không cờ, tách A/B, nói rõ số kèo. Chỉ đề xuất hạ tier khi trận mới vẫn lỗ cùng chiều; Nam quyết.
 
 ## 15. Phong độ và lịch sử đối đầu (Nam 24/12/2026) – ĐANG THỬ từ trận 26/12, chỉ cảnh báo và ghi nhận
 - Nam duyệt cả bốn phần bổ sung (15:49), không duyệt L3, L4, L5. Bộ máy `rules/phong_do_thu.py`; KHÔNG đổi tier, R, Ưu tiên, Sheet, A1. Hệ số, ngưỡng cố định trong thời gian thử. Hồ sơ: /mnt/project-files/phong_do_doi_dau_24-12/.
@@ -97,8 +97,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 | Phần | Nội dung | Trận cũ | Mốc xem lại |
 |---|---|---|---|
 | B1 | Cờ ăn may, chấp bàn FT: đội chọn ăn may hơn từ 0,6 bàn (10 trận, bàn trừ 0,30 × sút trúng đích) | Đội ít ăn may hơn: lệch từ 0,6 ROI −0,1% (13.120 trận), từ 1 bàn +2,1% ± 2,3 (5.415); đội ăn may từ 1 bàn −9,2% | 100 kèo dính cờ |
-| B2 | Thẻ: cộng lệch đối đầu, hệ số 0,25 | Sai số ngoài mẫu 2,005 → 2,002 thẻ, rất nhỏ | 12/01/2027 |
-| B3 | Góc, thẻ, chênh góc theo 30 trận co về mức giải | Ngoài mẫu so với 15 trận: tổng góc và thẻ gần như không đổi, chênh góc 3,31 → 3,27 | 12/01/2027 |
+| B2 | Thẻ: cộng lệch đối đầu, hệ số 0,25 | Sai số ngoài mẫu 2,005 → 2,002 thẻ, rất nhỏ | 31/01/2027 |
+| B3 | Góc, thẻ, chênh góc theo 30 trận co về mức giải | Ngoài mẫu so với 15 trận: tổng góc và thẻ gần như không đổi, chênh góc 3,31 → 3,27 | 31/01/2027 |
 | B4 | Chấp bàn theo đội trội đối đầu ở PT, J1 | PT từ 1 bàn +4,9% (790 trận); J1 kèo thắng trận +6,0% (746) | 100 trận |
 
 - Chạy ngược kèo thật 25/11–23/12 (64–66 kèo mỗi loại, sai số trung bình máy → bản thử): tổng góc 2,90 → 3,01; thẻ 1,61 → 1,70, có đối đầu 1,68; chênh góc 4,08 → 3,83. Chỉ chênh góc có dấu hiệu tốt hơn máy.
@@ -122,14 +122,14 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 | Elo 25%, xG 50%, sân nhà 60%, lịch nghỉ, xoay tua | Đổi không có lời sau giá | Không khác biệt | Giữ |
 
 - Mẫu kèo thật nhỏ, chưa bản nào chứng minh có lời. La Liga không tính vì đang chạy mục 44.
-- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/do_tieu_chi.py --den 2027-01-11`. Nam quyết, không tự áp.
-- Chưa xử lý: tệp `rules/tinh_chat_<ngày>.json` (trận quyết định, hết động lực) không ai lập từ 28/11 nên phần đó của mục 23(c), 24 không chạy; ít trận kiểu này trước 12/01.
+- Báo Nam 31/01/2027: `python3 -B rules/do_tieu_chi.py --den 2027-01-30`. Nam quyết, không tự áp.
+- Chưa xử lý: tệp `rules/tinh_chat_<ngày>.json` (trận quyết định, hết động lực) không ai lập từ 28/11 nên phần đó của mục 23(c), 24 không chạy; ít trận kiểu này trong đợt thử.
 
 ### 16b. Trọng số và giới hạn lệch giá 8 điểm (Nam 24/12/2026 16:36: chỉ đo, chưa loại bỏ gì)
 - Kèo thật 27/11–23/12 trừ La Liga, 562 kèo dùng 40/30/30. RR theo R đề xuất: đang chạy +49,6R; 35/35/30 +51,7R; 40/35/25 +52,8R; mọi mức giảm sâu hơn đều thấp hơn. Chênh 2–3R là quá nhỏ; 30.882 trận cũ không bản nào hơn rõ.
 - Giới hạn lệch giá quá 8 điểm: 127 kèo bị hạ, 71–49, +13,7R (ROI 11%, A/B giữ lại 42%). Bỏ hẳn: RR theo R đề xuất +49,8R → +58,1R nhưng vốn 164R → 268R, ROI 30% → 22%. Nới lên 10 hoặc 12 điểm không tăng RR.
 - Mục 27: 37 kèo C+ bị đẩy xuống C thắng 23–13, +8,4R; tính theo R đề xuất thì bỏ bước này không tăng RR.
-- Giữ nguyên quy tắc, `rules/do_tieu_chi.py` đo từ trận 26/12 tới sáng 12/01/2027, báo Nam cùng các phần ở mục 16. Số liệu: /mnt/project-files/nang_cap_tieu_chi_24-12/trong_so_va_ha_bac/.
+- Giữ nguyên quy tắc, `rules/do_tieu_chi.py` đo từ trận 26/12 tới 30/01/2027, 31/01 báo Nam cùng các phần ở mục 16. Số liệu: /mnt/project-files/nang_cap_tieu_chi_24-12/trong_so_va_ha_bac/.
 
 ## 17. Độ tin từng loại kèo (Nam 25/12/2026 "Ý 4 ok triển khai thử") – ĐANG THỬ từ trận 26/12, chỉ hiện thông tin
 - `rules/do_tin.py`: tin chốt T−20 thêm một dòng cho kèo tier B trở lên, nói loại kèo đó ở tier A/B đến nay thắng thua ra sao. KHÔNG đổi tier, R, Ưu tiên, Sheet, A1. Theo loại kèo, không theo giải.
@@ -148,7 +148,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Chấp góc A/B: 9 trong 15 kèo thua có đội khớp XI dưới 80%, nay mục 37(a) đưa về C; 10 kèo còn lại 4–6 (6 kèo không đo được XI). Mức THẤP phần lớn là số của quy tắc cũ, xem lại khi có kèo mới.
 - Ngưỡng mức đặt sau khi đã thấy số liệu; cố định trong thời gian thử. CAO cần 30 kèo A/B, THẤP cần 15, cả hai phải rõ ở khoảng 95%.
 - La Liga 5 kèo chính từ 23/12 chấm cách mới (mục 44) nên đếm riêng từ 0.
-- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/do_tin.py --den 2027-01-11`; xem kèo báo CAO có thật sự ăn hơn các mức khác không.
+- Báo Nam 31/01/2027: `python3 -B rules/do_tin.py --den 2027-01-30`; xem kèo báo CAO có thật sự ăn hơn các mức khác không.
 
 ## 18. Điểm sức mạnh đội hình (Nam 25/12/2026, Claude làm) – ĐANG THỬ từ trận 26/12, chỉ hiện thông tin
 - `rules/diem_xi.py`: 100đ = đội hình mạnh nhất đủ người. Mỗi cầu thủ một giá trị (giá trị chuyển nhượng, điểm trận, bàn và kiến tạo kỳ vọng, tỉ lệ ra sân); mất ai trừ phần chênh với người thay. Mô phỏng trừ tin vắng (nghi ngờ trừ nửa), khóa ở lượt phân tích. KHÔNG đổi tier, R, Ưu tiên, Sheet, A1.
@@ -163,6 +163,6 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Đưa cả hai vào cùng lúc thì % khớp không thêm gì. SA, NL, J1 yếu hơn, chưa kết luận riêng.
 - Giá sau khi có đội hình (ý 3, Nam nhắc rất nguy hiểm): lệch từ 10đ thì giá đóng đã theo đúng chiều ở 55% trận. Đánh theo đội ít mất hơn ở giá đóng, lệch từ 8đ: −49,8R rồi +2,5R; chỉ trận giá đứng yên: +0,2R rồi +13,9R, sai số trùm qua 0. KHÔNG dùng chọn kèo.
 - Tin vắng thật tháng 12: báo vắng chắc 689 lượt, 10 lượt vẫn đá chính; nghi ngờ 243 lượt, 40 lượt đá chính (16%), nên trừ nửa có thể còn nhẹ. Nam quyết sau khi có thêm số.
-- Báo Nam sau lượt chấm sáng 12/01/2027: `python3 -B rules/diem_xi.py --den 2027-01-11`.
+- Báo Nam 31/01/2027: `python3 -B rules/diem_xi.py --den 2027-01-30`.
 - Kết hợp % khớp với điểm (Nam 25/12 "vẫn kết hợp với % khớp"), 2.340 trận: trộn hai số thành một điểm thì đoán kém hơn điểm riêng (sai số xG mùa kiểm: điểm 1,329; trộn 75/25 1,332; trộn 50/50 1,336; % khớp 1,342), vì hai số trùng nhau nhiều (tương quan 0,81). Vì vậy giữ hai số riêng và đọc chung bằng nhãn `diem_xi.ket_hop`. Theo nhóm, xG so với kỳ vọng giá sớm: khớp từ 80% +0,05 (1.458 lượt đội); khớp dưới 80% mà điểm giữ +0,01 (2.395); khớp dưới 80% và điểm tụt mạnh −0,12 ± 0,07 (827), hai mùa cùng chiều.
 - Mốc tụt mạnh: trận cũ −20đ, bản chạy thật −12đ, vì trận cũ thiếu tin vắng nên điểm tụt lớn hơn (giữa −12 so với −8); hai mốc cùng ứng khoảng một phần sáu lượt đội. Kèo thật 19–22/12 mới 31 trận, chưa đủ kết luận.

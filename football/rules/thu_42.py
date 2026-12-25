@@ -1,7 +1,7 @@
-"""A1 mục 42 (Nam duyệt 21/12/2026 15:18, 6 tab kèo): THỬ SONG SONG – LA LIGA VÀ CHẤP GÓC FT (ĐANG THỬ 22/12/2026–03/01/2027).
+"""A1 mục 42 (Nam duyệt 21/12/2026 15:18, 6 tab kèo): THỬ SONG SONG – LA LIGA VÀ CHẤP GÓC FT (ĐANG THỬ 22/12/2026–30/01/2027).
 
 Chỉ tính lại từ hồ sơ engine (results/ho_so/<ngày>/<giải>/<lượt>/engine.json) và kết quả đã chấm; KHÔNG đổi tier, Ưu tiên,
-R, Sheet hay quy tắc đang áp. 04/01/2027 báo Nam: bản nào qua được cả backtest 4 tuần lẫn 2 tuần chạy thử mới đề xuất áp.
+R, Sheet hay quy tắc đang áp. 31/01/2027 báo Nam: bản nào qua được cả backtest 4 tuần lẫn thời gian chạy thử mới đề xuất áp.
 
   • bien_the_a(o)          – (a) chấp góc FT: bỏ RIÊNG bước hạ C+ vì lệch thị trường > 8 điểm (mục 8); giữ mọi bước khác.
   • bien_the_b(o, a)       – (b) La Liga (chấp bàn, Tài/Xỉu bàn, góc H1, chấp góc): co xác suất mô hình a (0,25 / 0,50) về
@@ -10,7 +10,7 @@ R, Sheet hay quy tắc đang áp. 04/01/2027 báo Nam: bản nào qua được c
   • bien_the_c(o, cung_tran) – (c) chấp góc FT: đối chiếu chiều với thị trường tổng góc từng đội (mục 39 tgn/tgk cùng trận):
                               'đồng chiều' / 'ngược chiều' / None (thiếu giá).
   • bao_cao(tu, den, kq)   – gom hồ sơ lượt cuối mỗi trận + kết quả → RR 1R mỗi bản so bản đang áp.
-CLI: python3 -B rules/thu_42.py 2026-12-22 2027-01-03 --ket-qua '/mnt/project-files/cham_*/ket_qua_*.json' [--ra bao_cao_42.md]
+CLI: python3 -B rules/thu_42.py 2026-12-22 2027-01-30 --ket-qua '/mnt/project-files/cham_*/ket_qua_*.json' [--ra bao_cao_42.md]
 """
 import argparse
 import glob
