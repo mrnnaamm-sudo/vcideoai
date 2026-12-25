@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Santa Clara",
+  "away_team": "Estrela da Amadora",
+  "commence_time": "2026-12-27T15:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-25T23:11:50Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Santa Clara",
+        "price": 1.962,
+        "point": -0.5
+       },
+       {
+        "name": "Estrela da Amadora",
+        "price": 1.893,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.04,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.813,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
