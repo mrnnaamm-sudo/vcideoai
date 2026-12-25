@@ -166,3 +166,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Báo Nam 31/01/2027: `python3 -B rules/diem_xi.py --den 2027-01-30`.
 - Kết hợp % khớp với điểm (Nam 25/12 "vẫn kết hợp với % khớp"), 2.340 trận: trộn hai số thành một điểm thì đoán kém hơn điểm riêng (sai số xG mùa kiểm: điểm 1,329; trộn 75/25 1,332; trộn 50/50 1,336; % khớp 1,342), vì hai số trùng nhau nhiều (tương quan 0,81). Vì vậy giữ hai số riêng và đọc chung bằng nhãn `diem_xi.ket_hop`. Theo nhóm, xG so với kỳ vọng giá sớm: khớp từ 80% +0,05 (1.458 lượt đội); khớp dưới 80% mà điểm giữ +0,01 (2.395); khớp dưới 80% và điểm tụt mạnh −0,12 ± 0,07 (827), hai mùa cùng chiều.
 - Mốc tụt mạnh: trận cũ −20đ, bản chạy thật −12đ, vì trận cũ thiếu tin vắng nên điểm tụt lớn hơn (giữa −12 so với −8); hai mốc cùng ứng khoảng một phần sáu lượt đội. Kèo thật 19–22/12 mới 31 trận, chưa đủ kết luận.
+
+## 19. Dịp Giáng sinh (Nam 26/12/2026) – chỉ cảnh báo, không đổi quy tắc
+- 20 mùa Ngoại hạng Anh 2005/06–2025/26 (bỏ 2020/21), 26/12: 160 trận so với 2.660 trận nền. Bàn 2,77 và 2,73; góc 10,94 và 10,75; thẻ 3,64 và 3,65: không khác ngày thường.
+- Chủ nhà 18/12–04/01 (739 trận) thắng 41,0%, giá ngụ ý 44,0%; chấp chủ nhà −10,4% vốn, chấp khách +2,2%. Đầu tháng 9 cũng lệch gần vậy (−8,8%), Championship cùng dịp không có, nên chưa dùng chọn kèo.
+- Rủi ro thật nằm ở đội hình: ốm lây, kỷ luật, xoay tua, treo giò. Danh sách soi và số liệu: /mnt/project-files/giang_sinh_26-12/.
