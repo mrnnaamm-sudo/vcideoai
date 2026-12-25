@@ -2423,7 +2423,7 @@ CASES += [('35', 'Mục 35(a) – đổi tier có A/B (C→B, B→C, B→A, A→
 
 
 
-# ---- A1 mục 36 (Nam 15/12, ĐANG THỬ 15–28/12): Shadow, nhãn giá, lý do đổi tier – chỉ ghi nhận ----
+# ---- A1 mục 36 (Nam 15/12, ĐANG THỬ 15/12–30/01): Shadow, nhãn giá, lý do đổi tier – chỉ ghi nhận ----
 def _r36(**k):
     o=dict(tab='PL',row=300,mk='tot',lab='A (Nhà) – B (Khách)',time='22:00',side=1,line=2.5,odds=1.95,ev=0.06,t='C+',abn=None,
            steps=[('6','giá nhà cái',None),('8','tier B',None),('14(8b)','5 trận gần nhất 3/10','C+'),('27','trung tính',None)],notes=[])
@@ -3141,17 +3141,17 @@ def _ca44_song_song():
             and (r[0]['ngay'],r[0]['gio'],r[0]['rr'],r[0]['cu']['res'])==('2027-01-02','20:00',-1.5,'Thắng') and 'doi_manh' not in r[0])
 
 def _ca44_han():
-    """Hết vòng 12/01/2027: RR kèo B trở lên không dương hoặc chưa có kèo → chặn chờ Nam; dương hoặc Nam cho chạy tiếp → không chặn."""
+    """Hết hạn thử 31/01/2027: RR kèo B trở lên không dương hoặc chưa có kèo → chặn chờ Nam; dương hoặc Nam cho chạy tiếp → không chặn."""
     import json, tempfile
     from unittest.mock import patch
     from rules import la_liga_44 as L
-    def chay(ds,ngay='2027-01-16'):
+    def chay(ds,ngay='2027-02-01'):
         with tempfile.TemporaryDirectory() as tmp:
             L.tep_rr(tmp).write_text(json.dumps(ds)); return L.chan_han(ngay,tmp)
     r=lambda rr,t='B',ngay='2027-01-10':dict(ngay=ngay,gio='20:00',mid=f'{rr}{t}{ngay}',mk='hc',t=t,rr=rr,odds=2.0,res='Thắng')
     with patch.object(L,'QUYET_DINH','tiep'): tiep=chay([r(-1)])
-    return (all([chay([]),chay([r(-1)]),chay([r(1),r(-1)]),chay([r(-1),r(5,'C+')]),chay([r(-1),r(5,ngay='2027-01-16')])])
-            and 'báo Nam' in chay([r(-1)]) and not chay([r(-1)],'2027-01-12') and not chay([r(1.2),r(-1)]) and not tiep)
+    return (all([chay([]),chay([r(-1)]),chay([r(1),r(-1)]),chay([r(-1),r(5,'C+')]),chay([r(-1),r(5,ngay='2027-02-01')])])
+            and 'báo Nam' in chay([r(-1)]) and not chay([r(-1)],'2027-01-16') and not chay([r(-1)],'2027-01-31') and not chay([r(1.2),r(-1)]) and not tiep)
 
 def _ca44_chu():
     """Lý do ghi ở ô kết luận khớp EV và bước hạ; ô nhận định có bản ngắn đủ 6 số; cổng bắt câu sai."""
@@ -3207,7 +3207,7 @@ CASES+=[('44','Mục 44(a)(b)(c) – La Liga: 6 tiêu chí chia đều, thiếu 
         ('44','Mục 44(e) – bước cũ 8, 14(8), 14(8b), 20(d), 28, 30(c), 43 không hạ; 27, 14(1), 40(a), thiếu số liệu đội vẫn hạ',_ca44_buoc),
         ('44','Mục 44 – cổng tính lại tier, EV, cửa, giá từ hồ sơ; hồ sơ sửa tay bị chặn',_ca44_cong),
         ('44','Mục 44(h) – bộ cũ chấm song song nuôi sổ cầu dao; sổ RR nối đúng, không nhân đôi',_ca44_song_song),
-        ('44','Mục 44(g) – hết 2 tuần có giải mà chưa ổn thì chặn lượt La Liga chờ Nam',_ca44_han),
+        ('44','Mục 44(g) – hết hạn thử 31/01/2027 mà chưa ổn thì chặn lượt La Liga chờ Nam',_ca44_han),
         ('44','Mục 44 – lý do ở ô kết luận khớp EV và bước hạ, bản nhận định ngắn đủ số, cổng bắt câu sai',_ca44_chu),
         ('31','Mục 31 – mọi câu H2H bộ máy ghi đều được cổng nhận, kể cả thiếu tỷ số H1',_ca31_cau),
         ('44','Mục 44(a)(b) – sổ số liệu nền, thiếu trận mới nhất thì báo thiếu, ghép tên đội hình',_ca44_so)]

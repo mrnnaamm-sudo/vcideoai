@@ -433,7 +433,7 @@ out=[dict(tab=b['tab'],row=b['row'],mid=b['mid'],mk=b['mk'],time=b['time'],lab=b
           **({'xi_chot':b['xi_chot']} if b.get('xi_chot') else {}),
           **({'nguon_h1':b['nguon_h1']} if b['nguon_h1'] else {}))
      for b in BETS]
-TH36.gan(out,lambda o:None)   # mục 36 (ĐANG THỬ 15–28/12): nhãn SHADOW vào hồ sơ dòng – không đổi tier/Ưu tiên/TOP/Sheet AW–AY
+TH36.gan(out,lambda o:None)   # mục 36 (ĐANG THỬ 15/12–30/01): nhãn SHADOW vào hồ sơ dòng – không đổi tier/Ưu tiên/TOP/Sheet AW–AY
 CO.gan(out)   # CỜ ODDS LẠ (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
 PDT.gan(out)   # CỜ ĂN MAY (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
 # kế hoạch ghi: AQ:AY, BB:BJ, BK:BL theo từng đoạn dòng liền nhau (không đụng AZ:BA kết quả)

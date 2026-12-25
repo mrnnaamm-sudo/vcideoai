@@ -41,7 +41,7 @@ THI_TRUONG = ('hc', 'tot', 'cor', 'h1', 'chc')
 BAN = ('hc', 'tot')
 NGAY_AP = '2026-12-23'
 BO_MOI = True                            # False = quay lại bộ cũ (mục 8 + các bước hạ + mục 43). Chỉ đổi khi Nam bảo.
-TU, HET = '2027-01-02', '2027-01-12'     # 2 tuần có trận La Liga: vòng 02–05/01 và vòng 09–12/01 (giờ VN)
+TU, HET = '2027-01-02', '2027-01-31'     # hạn thử tới hết 31/01 giờ VN (Nam 25/12 22:08, thay hạn 12/01)
 QUYET_DINH = None                        # điền 'tiep' khi Nam bảo chạy tiếp sau mốc báo
 NGUONG = (('A', .10), ('B', .05), ('C+', .02))
 MOC_DOI_YEU = 1.0                        # chấp bàn: cầm đội được chấp phải từ +1 bàn
@@ -737,7 +737,7 @@ def chan_han(ngay, thu_muc=None):
         return None
     ab = _ab(rows)
     so = f"{len(ab)} kèo B trở lên, RR {sum(r['rr'] for r in ab):+.2f}R".replace('.', ',') if ab else 'chưa có kèo B trở lên nào được chấm'
-    return (f'Mục 44: hết 2 tuần chạy bộ La Liga mới (đến {HET[8:]}/{HET[5:7]}/{HET[:4]}) mà chưa ổn ({so}) – DỪNG, báo Nam quyết '
+    return (f'Mục 44: hết hạn thử bộ La Liga mới (đến {HET[8:]}/{HET[5:7]}/{HET[:4]}) mà chưa ổn ({so}) – DỪNG, báo Nam quyết '
             'chạy tiếp hay quay lại bộ cũ; không tự chạy, không tự đổi')
 
 

@@ -7,7 +7,7 @@ Chỉ hiện thông tin và ghi để đo: KHÔNG đổi tier, R đề xuất, �
   • 100đ = đội hình mạnh nhất, đủ người, theo sơ đồ đội đã dùng trong mẫu. Mất ai thì trừ phần chênh với người thay.
   • mp = điểm mô phỏng sau khi trừ tin vắng (vắng chắc trừ đủ, nghi ngờ trừ nửa), khóa ở lượt phân tích trước khi có đội hình.
     ct = điểm đội hình chính thức. chênh = ct − mp là phần bất ngờ.
-CLI: python3 -B rules/diem_xi.py [--tu 2026-12-26] [--den 2027-01-11]
+CLI: python3 -B rules/diem_xi.py [--tu 2026-12-26] [--den 2027-01-30]
 """
 import collections
 import datetime as dt

@@ -11,7 +11,7 @@ Chỉ tính lại từ hồ sơ sau trận: KHÔNG đổi tier, R đề xuất, 
   • Giới hạn lệch giá quá 8 điểm (Nam 24/12 16:36, giữ và đo tiếp): kèo bị hạ thắng thua ra sao, và bản bỏ giới hạn.
     Hai phần này xếp tier lại bằng công thức mục 8, giữ nguyên các bước hạ khác của kèo, tính cả RR theo R đề xuất mục 46.
 Ở bảng đầu, mỗi bản chọn cửa có EV cao nhất theo trọng số mục 8 (40/30/30), giá lúc chốt, vốn 1R.
-CLI: python3 -B rules/do_tieu_chi.py [--tu 2026-12-26] [--den 2027-01-11] [--ket-qua <thư mục>]
+CLI: python3 -B rules/do_tieu_chi.py [--tu 2026-12-26] [--den 2027-01-30] [--ket-qua <thư mục>]
 """
 import collections
 import re
@@ -24,7 +24,7 @@ import model                                                             # noqa:
 from rules import phong_do_thu as PDT, r_de_xuat as RDX, thu_42 as T42    # noqa: E402
 
 NGAY = PDT.NGAY
-BO_GIAI = ('LL',)                                # bộ riêng mục 44 tới 12/01/2027
+BO_GIAI = ('LL',)                                # bộ riêng mục 44 tới 31/01/2027
 W = (0.4, 0.3, 0.3)                              # mục 8: mô hình, mẫu, giá
 AB = PDT.AB
 KEO_8 = ('hc', 'tot', 'h1', 'chc')               # các kèo đang dùng trọng số W

@@ -113,7 +113,7 @@ def danh_gia(truoc, chot, res):
     return 'Bỏ lỡ kèo thắng' if thang else 'Bỏ đúng – tránh thua' if thua else 'Hoàn'
 
 
-# ĐX1 – trần hạ 1 bậc ở lượt chốt T−20: CHẠY SONG SONG (Nam duyệt 14/12, 2 tuần 14–28/12; rules/BAI_HOC_THEO_DOI.md #6).
+# ĐX1 – trần hạ 1 bậc ở lượt chốt T−20: CHẠY SONG SONG (Nam duyệt 14/12, 14/12–30/01, Nam 25/12 22:08; rules/BAI_HOC_THEO_DOI.md #6).
 # Chỉ tính 'tier nếu áp ĐX1' để so trong báo cáo RR ngày/tuần; KHÔNG đổi tier, Sheet, Ưu tiên, TOP (mục 35(d)(e)).
 BAC = ('A', 'B', 'C+', 'C')
 DX1_NGOAI_LE = ('14(1)', '26(e)', 'hiếu nguồn', 'chờ giá', 'hiếu giá')
@@ -305,7 +305,7 @@ def dong_dx1(ds):
     t = tong(ds)['tất cả']
     kh = [d for d in ds if (d.get('t_dx1') or d['chot']['t']) != d['chot']['t']]
     ct = '; '.join(f"{d['lab']} {TT.get(d['mk'], d['mk'])}: {d['chot']['t']} → {d['t_dx1']} ({d['res']})" for d in kh)
-    return (f"Song song ĐX1 (trần hạ 1 bậc lúc chốt – CHƯA ÁP, theo dõi 14–28/12): {len(kh)} kèo khác tier"
+    return (f"Song song ĐX1 (trần hạ 1 bậc lúc chốt – CHƯA ÁP, theo dõi 14/12–30/01): {len(kh)} kèo khác tier"
             + (f" – {ct}" if ct else '') + f" • RR do đổi tier hiện hành {_r(t['rr_doi'])} | nếu áp ĐX1 {_r(t['rr_dx1'])}")
 
 

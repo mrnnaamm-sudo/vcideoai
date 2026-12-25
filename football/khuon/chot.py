@@ -89,7 +89,7 @@ def main():
     for o in EN:
         p=cu.get(DT.khoa(o)) or next((x for x in BK['engine'] if x['tab']==o['tab'] and x['row']==o['row']),{})
         o['truoc_chot']=DT.tu_chot(p,o)
-    TH36.gan(EN)   # mục 36 (ĐANG THỬ 15–28/12): SHADOW, nhãn giá có lô-gíc/nhiễu, lý do đổi tier → hồ sơ dòng + ghi chú C1
+    TH36.gan(EN)   # mục 36 (ĐANG THỬ 15/12–30/01): SHADOW, nhãn giá có lô-gíc/nhiễu, lý do đổi tier → hồ sơ dòng + ghi chú C1
     CO.gan(EN)   # CỜ ODDS LẠ (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
     PDT.gan(EN)   # CỜ ĂN MAY (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
     DTIN.gan(EN)   # ĐỘ TIN từng loại kèo (ĐANG THỬ, trận từ 26/12): chỉ hiện thông tin – không đổi tier/R/Ưu tiên/Sheet
@@ -136,9 +136,9 @@ def main():
         print(f"ĐỔI LÚC CHỐT 38 {b['cell']}: trước chốt {b['value']}")
     for o in EN:   # mục 35: kèo đổi tier A/B so với phân tích trước – tin báo Nam liệt kê từng dòng
         if DT.o_bm(o):
-            # ĐX1 chạy song song 14–28/12 (Nam 14/12): ghi rõ tier nếu áp trần hạ 1 bậc – CHƯA ÁP, không đổi tier/Sheet
+            # ĐX1 chạy song song 14/12–30/01 (Nam 14/12): ghi rõ tier nếu áp trần hạ 1 bậc – CHƯA ÁP, không đổi tier/Sheet
             t1=DT.tier_dx1((o.get('truoc_chot') or {}).get('t'),o.get('t'),o.get('notes'),o.get('ev'))
-            dx1=f"THỬ ĐX1 (chạy thử 2 tuần, CHƯA ÁP): nếu áp trần hạ 1 bậc → {t1}" if t1!=o.get('t') else "THỬ ĐX1 (chạy thử 2 tuần, CHƯA ÁP): không khác"
+            dx1=f"THỬ ĐX1 (chạy thử đến 30/01, CHƯA ÁP): nếu áp trần hạ 1 bậc → {t1}" if t1!=o.get('t') else "THỬ ĐX1 (chạy thử đến 30/01, CHƯA ÁP): không khác"
             print(f"ĐỔI TIER A/B (mục 35) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)}: {DT.o_bm(o)} • {dx1}")
     # mục 34: giả định nổ bàn sớm – tin báo Nam phải nêu giả định + kèo gỡ live
     for o in EN:
@@ -171,7 +171,7 @@ def main():
     for o in EN:   # điểm sức mạnh đội hình (ĐANG THỬ): một dòng mỗi trận
         if d:=DXI.tin(o):
             print(d)
-    # mục 36 (ĐANG THỬ 15–28/12, chỉ ghi nhận): tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi'; lý do đổi tier; nhãn giá
+    # mục 36 (ĐANG THỬ 15/12–30/01, chỉ ghi nhận): tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow theo dõi'; lý do đổi tier; nhãn giá
     for o in EN:
         if (o.get('shadow') or {}).get('ap'):
             print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")

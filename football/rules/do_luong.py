@@ -7,7 +7,7 @@ Trả lời hai câu cho từng giải và từng loại kèo:
   3. Giá đã chọn có tốt hơn giá SÁT GIỜ ĐÁ không: dùng ảnh Pinnacle cuối cùng trước bóng lăn (khuon/chup_gia.py),
      tra đúng mốc đã vào kể cả mốc phụ. Trận không có ảnh thì không tính.
 Khoảng 95% lấy mẫu lại theo TRẬN vì các kèo cùng trận không độc lập. Kèo thẻ tách riêng (mục 29).
-CLI: python3 -B rules/do_luong.py 2026-12-23 2027-01-12 [--ket-qua 'results/ket_qua_*.json']
+CLI: python3 -B rules/do_luong.py 2026-12-23 2027-01-30 [--ket-qua 'results/ket_qua_*.json']
 """
 import argparse
 import glob

@@ -1,6 +1,6 @@
 """A1 mục 36 (Nam duyệt 15/12, mọi tab kèo): THEO DÕI ĐANG THỬ – SHADOW, NHÃN BIẾN ĐỘNG GIÁ, LÝ DO ĐỔI TIER.
 
-Chạy song song 15/12–28/12/2026: chỉ gắn nhãn, ghi hồ sơ/ghi chú ô C1 và báo; KHÔNG đổi tier, Ưu tiên, TOP, ngưỡng,
+Chạy song song 15/12/2026–30/01/2027 (Nam 25/12 22:08): chỉ gắn nhãn, ghi hồ sơ/ghi chú ô C1 và báo; KHÔNG đổi tier, Ưu tiên, TOP, ngưỡng,
 trọng số hay quy tắc (cổng C09.5 giữ nguyên). Mọi chữ Nam nhìn thấy đều có 'ĐANG THỬ'.
 
   • shadow(o)       – (a) kèo rớt khỏi A/B chỉ vì 1–2 bước hạ BIÊN → nhánh SHADOW (không vào A/B, không có R).
@@ -9,7 +9,7 @@ trọng số hay quy tắc (cổng C09.5 giữ nguyên). Mọi chữ Nam nhìn t
   • bao_cao(...)    – (d) tổng kết: Shadow thắng/thua, RR nếu vào 1R; kèo bị hạ nhưng vẫn về theo lý do; nhãn giá.
 
 CLI (chỉ đọc hồ sơ, không ghi Sheet):
-  python3 -B rules/thu_36.py 2026-12-15 2026-12-28 [--ra bao_cao_36.md]
+  python3 -B rules/thu_36.py 2026-12-15 2027-01-30 [--ra bao_cao_36.md]
 """
 import argparse
 import datetime as dt
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 DANG_THU = 'ĐANG THỬ'
-TU, DEN = dt.date(2026, 12, 15), dt.date(2026, 12, 28)      # 2 tuần chạy thử; 29/12 báo Nam kết quả
+TU, DEN = dt.date(2026, 12, 15), dt.date(2027, 1, 30)      # hạn thử (Nam 25/12 22:08, thay 28/12); 31/01 báo Nam kết quả
 AB = ('A', 'B')
 RR_TT = ('hc', 'tot', 'cor', 'h1', 'chc')                   # thẻ khóa A/B (mục 5 T3) → không xét Shadow
 BIEN = ('28', '30(c)', '14(8b)', '20(d)', '14(8)')          # bước hạ biên: lối đá, xu hướng 5 trận, sân khách, phong độ ngắn
@@ -188,7 +188,7 @@ def gan(rows, truoc_cua=None):
     return rows
 
 
-# ---- (d) Báo cáo 2 tuần ----
+# ---- (d) Báo cáo cuối đợt ----
 def _kq(thu_muc, ngay):
     p = Path(thu_muc) / f'ket_qua_{ngay:%d-%m}.json'
     if not p.exists():

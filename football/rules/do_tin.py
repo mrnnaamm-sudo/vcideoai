@@ -10,7 +10,7 @@ Theo loại kèo, không theo giải. Ngưỡng cố định, không chỉnh tro
          THẤP = từ 15 kèo A/B và lỗ rõ (cả khoảng 95% dưới 0), cả loại kèo cũng lỗ (cảnh báo sớm hơn khen);
          CHƯA ĐỦ SỐ = dưới 30 kèo A/B; VỪA = còn lại.
   • La Liga từ 23/12 chấm 5 kèo chính bằng cách riêng (mục 44) nên đếm riêng, không trộn hai cách.
-CLI: python3 -B rules/do_tin.py [--den 2027-01-11]
+CLI: python3 -B rules/do_tin.py [--den 2027-01-30]
 """
 import json
 import math

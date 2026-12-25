@@ -7,7 +7,7 @@ Chỉ là cảnh báo: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay 
     Giải bị loại khỏi cờ là giải mà kèo của mình ở chỗ đó đã lãi hoặc hòa; vẫn đo dưới tên '(không báo cờ)'.
   • gan(rows): ghi o['co_odds'] = danh sách mã cờ được báo. tin(o, cua): dòng 'CỜ ODDS LẠ …' cho kèo tier B trở lên.
   • bao_cao(): thắng–thua, RR 1R của kèo có cờ và không cờ, từ results/ket_qua_*.json.
-CLI: python3 -B rules/co_odds.py [--tu 2026-12-26] [--den 2027-01-12]
+CLI: python3 -B rules/co_odds.py [--tu 2026-12-26] [--den 2027-01-30]
 """
 import datetime as dt
 import json
