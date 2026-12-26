@@ -170,7 +170,7 @@ def diem_the_anti(t):
     for c in t['the']:
         if c.get('doi') not in ('nha', 'khach') or c.get('loai') not in ('vang', 'vang_thu_hai', 'do_truc_tiep'):
             return None
-        if c.get('tren_san') is False or (c.get('phut') or 0) > 90:
+        if c.get('tren_san') is False:   # phút trên 90 là bù giờ; trận có hiệp phụ thì so_may không so thẻ
             continue
         d[c['doi'] == 'khach'] += 1 if c['loai'] == 'vang' else 2
     return d
