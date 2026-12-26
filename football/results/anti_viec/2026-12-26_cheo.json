@@ -1,0 +1,1027 @@
+[
+ {
+  "mid": "PL5795575",
+  "tran": "Aston Villa – Leeds United",
+  "tab": "PL",
+  "so_lan_tim_nhom": 242,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "LỆCH",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    2,
+    0
+   ],
+   "ft": [
+    2,
+    0
+   ],
+   "goc_h1": [
+    2,
+    1
+   ],
+   "goc_ft": [
+    5,
+    5
+   ],
+   "the": [
+    3,
+    2
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    2,
+    0
+   ],
+   "ft": [
+    2,
+    0
+   ],
+   "goc_h1": [
+    3,
+    2
+   ],
+   "goc_ft": [
+    5,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Melvin Bard",
+     "doi": "khach",
+     "phut": 23,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Matty Cash",
+     "doi": "nha",
+     "phut": 31,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Boubacar Kamara",
+     "doi": "nha",
+     "phut": 59,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ross Barkley",
+     "doi": "nha",
+     "phut": 75,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Noah Okafor",
+     "doi": "khach",
+     "phut": 78,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZlGg17A0ftpnrLAx4HHjMDaO0IKbbttB3A9ddADWyWGkvVgetDaGMcmKGOq6fTln2V72M8DLUuhI_tvCHyexvDQX_ar6XOHGsgdVVLDn2TBP9WWJI3UCB64wuN4PxRnwVIzW198bAfdc8TNxWCUG6PiDUpMia-_CTqPFl1ezsut-mXzQcDfcd1b3FgTGmWEqE6KtB0SEDEZ8X3tYIZA==",
+     "trich": "45'+1' Half-Time: Aston Villa 2, Leeds United 0.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ht",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEOMNLyeD3AwDMnfvuMi7HseAFjdWrmvMsGAs_yOHnch7HmD6DhJF0JvccdziWMGyECGffeKePKajrUIDpGnDXviKHUWAeXR6MYjgMeox9bAx5fGmeXgrHjJTpm43bfRtycclBV_BN9DaceZfPWDxulNxZQ2BKXXqlC_XUsnqJtft44jdJsDAJ0rAkSyzh",
+     "trich": "Aston Villa 2 – 0 Leeds United (HT: 2–0)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZlGg17A0ftpnrLAx4HHjMDaO0IKbbttB3A9ddADWyWGkvVgetDaGMcmKGOq6fTln2V72M8DLUuhI_tvCHyexvDQX_ar6XOHGsgdVVLDn2TBP9WWJI3UCB64wuN4PxRnwVIzW198bAfdc8TNxWCUG6PiDUpMia-_CTqPFl1ezsut-mXzQcDfcd1b3FgTGmWEqE6KtB0SEDEZ8X3tYIZA==",
+     "trich": "90'+6' Full-Time: Aston Villa 2, Leeds United 0.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBwnG4WfsjyTt35MjMCf9w6cpLd8eIP5c8LQPBqVqYRQ2kXo2duMoEK5hEOg8E0RemqolqhsZ91VIzCJKrH3NFOj75RPaZMiTuGyawQZ9AxUtDxuvn1eb_9xmXHmBhMpk5yneiQRsQL1EfZPhlfswBQPWI0whvzRlbmnxRLK1v-k7kKNYzShRWwpVHGCVlGTZeHCj4lbQb_7dL",
+     "trich": "Aston Villa defeated Leeds United with a score of 2–0 at Villa Park; Nicolas Jackson (16'), Ilia Gruev (28' own goal).",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "163.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1YMivmkQjRuVLRmOWSbRqRpSrZiHI2kV6B5Qz1kPZwwdljvQRQFJMlF145sFYHM0MQPEmEuYwHbw6T2Il2dmVZ89MlLHh2VaCe1BqR0aXJmbhvXtA4xpNuLU0Sgmv4l-upMg7vRTslbV6",
+     "trich": "半场比分：阿斯顿维拉 2-0 利兹联（上半场维拉取得3个角球，利兹联取得2个角球）",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "qiumiwu.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaX_hnDhTDNHqGpqYlCMuDiUBwgfWiasCAZ38jLx31u_ZwOeJqnHLyhU60yrBwHPztbycIJm1uDy1UDVML9WjDvfbGHkLTfVlgZ_0WAKHdcACU6ZjIsDtriJq4f-XcASc=",
+     "trich": "半场比分：阿斯顿维拉 2-0 利兹联（上半场维拉取得3个角球，利兹联取得2个角球）；全场角球数据：阿斯顿维拉 5-5 利兹联",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "live-result.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRRmPr9STYKWyNCy0dzE0Qe0PMUpmpFGcRs0LoHDg2XORSGVcLnQ8SovZq3ADx7F0z5PZk8i8TjkmfNx3vYU4yUj6SJU7stQ17NJpwAkZsLgghMC_u_R_OlYvFvKNXhAsXQCFtG2FmfWQH1KoemA__XpIKJDDRg80ResjO4cCZ0VLxxg6pA6r4yODydFXAey2pw143",
+     "trich": "the first-half statistics showed a total of 1 corner kick taken combined between both teams (Aston Villa 0, Leeds United 1).",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZlGg17A0ftpnrLAx4HHjMDaO0IKbbttB3A9ddADWyWGkvVgetDaGMcmKGOq6fTln2V72M8DLUuhI_tvCHyexvDQX_ar6XOHGsgdVVLDn2TBP9WWJI3UCB64wuN4PxRnwVIzW198bAfdc8TNxWCUG6PiDUpMia-_CTqPFl1ezsut-mXzQcDfcd1b3FgTGmWEqE6KtB0SEDEZ8X3tYIZA==",
+     "trich": "1' Kick-off: Leeds immediately winning a corner inside the first 15 seconds that Villa manage to clear",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "foxsports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEALW3ZTHJoQ6jiGhBp-JRKuVzbF20EetyHHikEWwL8J5FMJ8I5uo1bSCbPYmhWBe2mLeqix1B6VWtvqfCoArkvHjvg9hyx-sa2eIQ1CP7kFXmeoGYIoatOO-OhTXgAY-bcSVC8vX7Mkd_UnsKPKiylHNairbFWNlgQeZQuvcF5-vKhiKk5lkB-51vyPrF9oF5iVzhGYYALc4eTP1wBYS2KZ-pCpfdoXl_Ybzn16VU=",
+     "trich": "Corners: Aston Villa: 5, Leeds United: 5",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFX-CEawBkd1Y56IB0REbQejKfPpQelrSj2k5wNZDDnlWl8oBVU-QexNq7h-2OlW1KtYTgTJJ_yFfPe_AsnGqrM2BucEVsJbGdAVSU1Yy-t3HHNcrwZI5yF4-9znoZO6VO8NtbLmHCBJ5S3OKTwJ601LBxcjPzl2wrkGfnINGfR2LD9RzjUF6v10oWsekW5",
+     "trich": "Both teams finished with an equal share, recording 5 corners each (Total corners = 10)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGpnsgr3GM4uEtzvcFDy1DT06d8cebMdZ_3k8CBt0Y15uXkdoERWdKjygueTBvAfGGILW-ubHtVvNWFXGdYtSU0_xVWywSzo79yly-JA0VYgnrFTQhWJWUNOp7Ntf6JFou85hVcAleZjob8MWiVnRNkzf1FwTYblGOeWOIFilDl8IIWr5-5v6GrQi0626CvAOPE-rntDLDi",
+     "trich": "According to WhoScored.com data... Corners: Aston Villa: 3 corners, Leeds United: 3 corners, Total: 6 corners",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "besoccer.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9eP_iI-C5GB8unMX0RTeWspS9sasIQCxU0VZ1D3jLum6CJ6UJYtV8JTthjW1pID2QWbM5Ofdp8cDi4zqChSJyA-YgGMOLPzI5QIhTRTEkLwcPowsLyqACqiK2iH_rfjKAvKY3c_22GM5IAJUNPh6Q5WI7aSOOImoKUM4GAU4=",
+     "trich": "the total number of corner kicks recorded in the match was 5",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "soccernews.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXdTE3YvlmyvmatYKZI3MIWG8SyeiohsCqwI-CTKcb9mDr-YoTXFzsSrQA5R1WHcks83r5TmhsqoAMRIl0gTW7mwSZ5U-UvUWkwow1p8OCGs_Ds5Jo0PPC8rXpWPW-xiZDdTGrNDuA6-M1P3LHappH1dFbCl4IZyYzlt7C8ylhRCPE7U02320zsqvh7_RYPVannij-vc5hvuE=",
+     "trich": "Melvin Bard (Leeds United) – 23rd minute; Matty Cash (Aston Villa) – 31st minute; Boubacar Kamara (Aston Villa) – 59th minute; Ross Barkley (Aston Villa) – 75th minute; Noah Okafor (Leeds United) – 78th minute",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "playerstats.football",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3A_HqOtozhx1wTSoyQBadZzOe_Sjs_l3ahqdqw-YLc4h2iZmNPpPo1AKA023fGGDuBQ2aCY4mzO-xs4J1qn5rNznP7oPz8gVftrEl_4P2ZZbfrQ-yKhwOSgwFBWDj7hjK3P6SUo5ggS5msElc9-NUAwZsXY0qaPl6UkouWNI=",
+     "trich": "Aston Villa Bookings (3): Matty Cash (31'), Boubacar Kamara (59'), Ross Barkley (75'); Leeds United Bookings (2): Melvin Bard (23'), Noah Okafor (78'); Matty Cash Played 66' (Subbed off); Melvin Bard Subbed off at 62'; Noah Okafor Came on at 62'.",
+     "ngay": "2026-12-26"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: 163.com va qiumiwu.com (ban ghi dau) ghi 3-2 (Aston Villa 3 - 2 Leeds United, khop voi goc FT 5-5 va 5 qua trong H2 tai 48', 52', 73', 82', 90+1'), trong khi mot trang qiumiwu.com khac ghi 2:2 va live-result.com ghi 0-1 (Aston Villa 0 - 1 Leeds United).",
+    "goc_ft: foxsports.com, skysports.com, vavel.com, bongda24h.vn ghi 5-5 (tong 10), trong khi whoscored.com ghi 3-3 (tong 6) va besoccer.com ghi tong 5."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795578",
+  "tran": "Everton – Sunderland",
+  "tab": "PL",
+  "so_lan_tim_nhom": 242,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "LỆCH"
+  },
+  "may": {
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    0,
+    2
+   ],
+   "goc_h1": [
+    4,
+    1
+   ],
+   "goc_ft": [
+    11,
+    4
+   ],
+   "the": [
+    3,
+    2
+   ]
+  },
+  "anti": {
+   "so": 2,
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    0,
+    2
+   ],
+   "goc_h1": [
+    4,
+    1
+   ],
+   "goc_ft": [
+    11,
+    4
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Jack Grealish",
+     "doi": "nha",
+     "phut": 31,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Nilson Angulo",
+     "doi": "khach",
+     "phut": 37,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Trai Hume",
+     "doi": "khach",
+     "phut": 58,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Jake O'Brien",
+     "doi": "nha",
+     "phut": 62,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "James Tarkowski",
+     "doi": "nha",
+     "phut": 91,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-is9uCeYqvEMCZEWC-E4iCLgwcWzMgJe3Qg2G7AKVTbqIMiAnj5w_S-c8pZYcuYCEHwB5u8Onnow8U7g0UmmiedzZgmKZNk9KppuDhMyx6pVOegSzPXzM8Nn7ZEEJVc0dwIjjzLUw5jIiAO6lz4fbMe6jtK_xvreN-DlPpg_yf7-hrIEOPWT20t7tYs5ttBIKsiIj-ufhJ8lE9HA_OzaLBJ4=",
+     "trich": "Half-Time Score: Everton 0 – 1 Sunderland",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFkhwSj0aHkPFdoc_p-tO0a6lDYEVE0che0gaIF_GA40CF2eeaq2RZfJbbZ_fOwnKn5KrKBlxOCc5QHOxHv79rhUjrTwzFPQNZBAmvvA-hAOyeGik86Q8_LU_NLDOeUdx6MeTlfq11hGr3S6fT0qtoHcgroo5QSN5BD0oyxzgVAEsTulY7w2k6aDAjs-9YFWRSc6raEhAEFCg==",
+     "trich": "leading 1–0 at half-time thanks to a 41st-minute goal by Nilson Angulo",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoDjHSyTZir8uxcjR2ZNywx-bJpfu2OUQCivor9bpIOhASv9tREPsXF4MEbcHmD0SQGLmsyinkOU5YJzcEFvsqLC-OK3neEmUDL_hGtCcHkYALiUfeH8A2HYk6G0YhtmjiYk920NYrQ7zFVPZp90MN_ztxCJcAQdgKxDmb7r912jReBlUTndw=",
+     "trich": "Sunderland defeated Everton 2-0",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGltwp5TBqnDNFHOlyeSwyp50Q51kWeaAUuU85rnTPnBhUTN-kRpcuT-F9n-VnyQ9tCU-JBHL67ox5rF1GZLjSqwjC-uFknu-OEUeGHIUbQu58lgdw4brXXNoS8K_YZJZsJKpkhbODlG4goBpmZfdS0EOLHXAshglqc6tkpQUese1ZpslQ3DMvn5AhLyKxz0Ei9Vq9ixQ==",
+     "trich": "Full-Time: Everton 0-2 Sunderland (Nilson Angulo 41', Noah Sadiki 70')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "nowscore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCzok8ptIY6V6Tt4r2eV4Vnx2tB_PmpQRNpmkQMjT01gr6oafTX-Bxm8bvJOo5VkJ91XXk_M-F6t3ppfaSJRUD8HMLHK_JvfH6d0boftuNew40hkwaY0z8WhZ57e0-wu9GnA8Yqgo=",
+     "trich": "半场角球：埃弗顿 4 - 1 桑德兰",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "year1o.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbwd8sg0weixyRW8HkM0Ik8xdbuPO1zZmKIvXl26JVlFDYYmOTBwkyjtCXxHVi4517xKJqOxz1gcMzGSolpZRnIRcea3-Rirj_GQfsRzEtUMp7iU2oVPtrU_eOGbUX8AsgIuaczbo=",
+     "trich": "比赛开场仅第2分钟，客场作战的桑德兰便制造了本场比赛的第一个角球。",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "playerstats.football",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGghQO5fEsONPj5z7T2I71R9CL8IjBLAlkByyg39R19p-B8ZE077VTAbouPywoUr3R7Yx3xKgQCuWzLSKoJntmryJIV9pyOn9_LaeXLUYqHp5kdOh_c_aAjPSSjk359X5HMjEsVmfWfoVYX6rSrXZO7Pwuyfo6Ekw==",
+     "trich": "2': Everton won the first corner kick of the match; 28': 2nd, 3rd, and 4th corners (Everton); 44': 5th corner (Everton).",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoDjHSyTZir8uxcjR2ZNywx-bJpfu2OUQCivor9bpIOhASv9tREPsXF4MEbcHmD0SQGLmsyinkOU5YJzcEFvsqLC-OK3neEmUDL_hGtCcHkYALiUfeH8A2HYk6G0YhtmjiYk920NYrQ7zFVPZp90MN_ztxCJcAQdgKxDmb7r912jReBlUTndw=",
+     "trich": "Corner Kicks: Everton: 11, Sunderland: 4",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNqWTPA9ePwLp5za3uAjDPZUiZ7vGLfPlc-QcR6mRwgC81A7Z-fJvdRS-B6wiNbqireEOjlynNm_lwm3CkIuUZKJkfPdKAQ__Ia6JQy0jSuZlTcBhkjdXoykuAypZmUiPuztFdLhCpy8MHJnNkuZvwEtMb7lb-7pLS9w_UzNzP178ze9dLgRyFTUzcsDMGeu63xWExwsWt1g==",
+     "trich": "Everton leading heavily in total corners (11 to Sunderland's 4)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "kooratlive.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaMeclE53PplRhez6FenwBh4ekRChTK-hiWH_QKbmOmnP1dYPtm0ii73VRKywiGqjsk-YCC-Q_M9jdPbmCyT3ds4BJFdYKSXUMd4OJnrcSzDBWtMlGsGZCjp8CKROshx4gsWY7_HBRWPVWVjq0tFYldDatLQ==",
+     "trich": "31' Jack Grealish (Everton) – Yellow card; 37' Nilson Angulo (Sunderland) – Yellow card; 58' Trai Hume (Sunderland) – Yellow card; 62' Jake O'Brien (Everton) – Yellow card; 90'+1' James Tarkowski (Everton) – Yellow card.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "totalfootballanalysis.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElfH0Ud2W2KbhqIJypW7rBdNk4WhCMFH_KJJT1OK64RyybNUzE0V0Rer9TflG7d8OaY-cktkO81Nm57z-GAhGBYCxCLdbgJob5cRawNBkAMGa0bUyIFmWXtBXOwuHTU4771x1umk185zogNm3gfuiTXf-FfQzES20q0Id_52vl1-A=",
+     "trich": "31' – Jack Grealish (Everton) – Yellow card; 37' – Nilson Angulo (Sunderland) – Yellow card; 58' – Trai Hume (Sunderland) – Yellow card; 62' – Jake O'Brien (Everton) – Yellow card",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "playmakerstats.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY2OD1PFWvY_83I0rSEipN6_L76XRV7S3O-JehK6FLG3Wv03KSVu9bkIf8lxEWcUKCuFa8KOhaAiaxT6sRdF2ecdWZk2UxAQUfgp5vjsfB0J_TrrN6-8lcbo0EpmbRf7wiPr4A11cmuDsWNYwvn7ofg4IuC3ZhRhM1581y0yRl_w==",
+     "trich": "90+1' – James Tarkowski (Everton) – Yellow card",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "scorestrike.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHlASGg5ZS4rkV7RPwDUfaQHLwXkbJhJZawTwdIHHqbrCzxmvlqYFov2DVsO8qfb5m-CYtjnfCWP6AoDfPUvSluyGKDlGZbAeaaWW4_B9ZrzTxLl4GMnZ8AzEX3-I8fYsh_cZNQWIw-UNu2Ba85qio=",
+     "trich": "Jack Grealish (Everton) – Yellow card (31'); Nilson Angulo (Sunderland) – Yellow card (37'); Trai Hume (Sunderland) – Yellow card (58'); Jake O'Brien (Everton) – Yellow card (62')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "qiumiwu.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbYiYd6X_B7cfsbqRa-OBEJ-rb_0i9t1scO0xxAHqovXlvFc0qBu-jogxnQh1zwKE5aT9vt5iYU7vBCrlwqsNaVcda2IQ6dzt_LT9jqGYxU2bpvN9fKqqA2cqsAUeoNL8=",
+     "trich": "第31分钟：裁判出示本场比赛第一张黄牌，给了一名埃弗顿球员；第37分钟：桑德兰球员尼尔松·安古洛（N. Angulo）被裁判出示黄牌；第58分钟：桑德兰球员特雷·休姆（T. Hume）被出示黄牌；第62分钟：埃弗顿球员杰克·奥布莱恩（J. O'Brien）因为踢倒萨迪基吃到黄牌",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "nowscore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEH--dJgICsb3B669FN0TvwMlD-bH6ixk4zwB2LyAZv-W36sRktytWfZBqS-bMY8EnaByYV2qereHuH1M8z4w7wV1mHSJikNhqTHdP98tGqa89Z3uL-mpuL_QEomkAbyxQ21b5Ace8=",
+     "trich": "第58分钟：桑德兰球员特雷·休姆（T. Hume）被出示黄牌；第90分钟（含补时）：埃弗顿队长詹姆斯·塔科夫斯基（J. Tarkowski）犯规吃到黄牌",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHr_bD6RugWChhs-CR4Rb9H0mI2W9mtgcjqRkHdZw9YZq5STNYPexw9436vOxICAPbKv4sG32J0d2_OCQFNt6vn4nDnIYEZPaFuoouwXPPUHHc0JZuyz3oNkIigr2i59onrb897VBJ5V7xd7kA6ladndUfFsm7Oir_8utTOj-hFOjl4gxX2GTpV",
+     "trich": "Yellow Cards: Everton: 3, Sunderland: 2; Red Cards: Everton: 0, Sunderland: 0",
+     "ngay": "2026-12-26"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: nowscore.com ghi 4-1 (Everton 4 - 1 Sunderland), year1o.com & fzbopai.com ghi qua phat goc phut 2 thuoc ve Sunderland (tuong ung 4-1 voi 4 qua phut 28, 28, 28, 44 cua Everton); trong khi playerstats.football tom tat qua phat goc phut 2 thuoc ve Everton (tuong ung 5-0).",
+    "the: Jake O'Brien bi the vang phut 62 (kooratlive.com, totalfootballanalysis.com, scorestrike.com, qiumiwu.com, sportinglife.com) so voi phut 61 tren whoscored.com; Nilson Angulo phut 37 (kooratlive.com, totalfootballanalysis.com, scorestrike.com, qiumiwu.com) so voi 37'/38' tren vavel.com."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795579",
+  "tran": "Fulham – Brighton & Hove Albion",
+  "tab": "PL",
+  "so_lan_tim_nhom": 242,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "LỆCH"
+  },
+  "may": {
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    0,
+    4
+   ],
+   "goc_h1": [
+    2,
+    7
+   ],
+   "goc_ft": [
+    4,
+    11
+   ],
+   "the": [
+    3,
+    3
+   ]
+  },
+  "anti": {
+   "so": 3,
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    0,
+    4
+   ],
+   "goc_h1": [
+    2,
+    7
+   ],
+   "goc_ft": [
+    4,
+    11
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Diego Gómez",
+     "doi": "khach",
+     "phut": 33,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Rodrigo Muniz",
+     "doi": "nha",
+     "phut": 35,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Chema Andrés",
+     "doi": "khach",
+     "phut": 70,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Mats Wieffer",
+     "doi": "khach",
+     "phut": 83,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Gonzalo García",
+     "doi": "nha",
+     "phut": 85,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Calvin Bassey",
+     "doi": "nha",
+     "phut": 93,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1KUSsx-czHN8iLspxVZjRnQxptnTaXDm_f9m-fDBRs_dCdxXoVkZQLG8HhDCd1pNC55FcNztZX_4M86OzAdNXT0gK0d8P0JhV8MFpF84Wh5BqZ_CJDyl9PymdD3uvi84Fe1WVVCZ6dV8UTz9O6Tjhu6gvCBoK-l5NYL5T168VBbeciFQ8aL_TLC4HS3FKIJtfRDMZuQ==",
+     "trich": "Brighton & Hove Albion secured a 4-0 away victory against Fulham at Craven Cottage (Halftime: 0-1)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ht",
+     "trang": "playmakerstats.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNJSuwwVyYSGcRvfa-7wvAQAdSkN6g0oE9SXz3xGsqOMYHxEzbhJhWaNRCjfWydKuEJArvqEfofPZXU6LJe7VOMAf6MoLMZSYw6oVG9qkP-GWav_vGhPB5eRqgkYGkqGZ-XR5p-TpKegWAKw3FsCyxCwiCKetqWgalp6Obh5NVOTvMv46PR2h0Vw==",
+     "trich": "Final Score: Fulham 0 - 4 Brighton & Hove Albion (HT: 0-1)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQ01kCMZX-W_qFRRHcIEBAUQro_rRWqCj3_oTq2gYzLg7Hglptzo7UCUUJx_RdYFrd3Klk-OpfjyIxs59lcE6ntSpSAI6RuIqCUICd9U9_QYlMlH1KcD7mMswP294uCqMkbqgQ82vruc16Q_YBpnAsGhRuhRPlu_LX64mRVENvvFztqfjdeG3FIGX1tAWJuto1KdVc0g==",
+     "trich": "4-0 victory for Brighton",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYWraaBr0c27w5D5cAgg8PVFeq--pjdvBCEDabhNUM7wwBYQMst7wDFkrDXubQWfg9z_IL6QCw72t7-odPSfeF9ko_SlYFZ9hwYxeD9U85ipQpkJBUP9g0FInvWhWj35jBQkDEtXxfmLsSkM025Rxfbrb4BiaAaDOAjmJN3vGaLTfhJ-5Fph5rFlQgbgRsztxuyQZCEo5XOufY10pwErMBEJbCg1KGf9HbbGcFFqw=",
+     "trich": "Final Score: Fulham 0 – 4 Brighton & Hove Albion",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "nowscore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFb7qmPtfqWKXFthXunpaVPar96kXRmbBnNj3pj3d2MiGTRi1t-ShkknaDMYN9Fq3ceSamoX9Jx0LxbBjZRATcA3F80zwmJ8G7ghI-pyALH1vZIIujm-5nGkPGt71wR6X_eUKPR6dg=",
+     "trich": "半场角球数据：富勒姆 2 - 7 布莱顿",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "163.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvaLHLlHbb833i5Udm8J6xccXV1E1K8Om54BobBgN2-VrLZRIRtscU86rQDCmWbLsnCX7hlvykCvO6-ElDJanXgnNlEINHgrAvuhuVDDMbwvjKpX1m-50egaBze0oE_yuY9djVjR6zUdCV",
+     "trich": "布莱顿在上半场获得了7个角球，而富勒姆在上半场获得了2个角球（半场总计9个角球，布莱顿 7-2 富勒姆）",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVvZlkOIfk8Le5yGqvVabQ4MhXselZpvRxaROl91pOjCjRiBtzeYmLofRc8ymfEGCHhro2XGwooLU6PJw4YY4I9nQfMdGomdXLBCCspkIE6Ez-aC2KZ8kS6bwmWRMAN4TfRIDVC4GCFAzX3bq4cYAQ_hAt8ng8jfUYvw_Q78x2dUjfW99jpokk4A==",
+     "trich": "Brighton accumulated 7 corners in the first half alone. Fulham had 0 corners recorded at half-time.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5wdx6LHYvGJUFZoz-W2NW9csJXQmhlYLacbx0IyLqCxc5HBXTcGoK2R_G52Y8s3i3ld4avkRYogkgvPN7HNz9dXNwONuB8a0kqgWGLNKRfGl3BYZm9Isprsh1S2T1izcDcjVJLmS7w8sOTMCE35phdG-QGZ4t7tG2NXwZbcc4e148oy9xEGqYfaRKhUIhK6WFjv8L073UYwTtvY-5hKvlfE9_ugJFiTG-a9Pp3iM=",
+     "trich": "Corner Kicks: Fulham: 4, Brighton & Hove Albion: 11",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElykkldUi6_soYWr6tYxZ8za0udXO4d_TvG1IgISRDrIGbC1qDi5DbMSA_pQP9CMVRjrB7zSjgfVv6XaH0SkPTd0WVrGnCJ-7ixITmiNGgmM9ZePkwRQDd5pw2ByVQ7_ukQuUJOm2EKjL2VLm5lMclQEUKVM72IjCQW4WZON8Q8PvrwqZTV5BopL1fnlVY3t3zz_Wr9w==",
+     "trich": "Fulham Corners: 4, Brighton Corners: 11",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "totalfootballanalysis.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFk73iClHZgh5I5-rqu5EiHsqcT9ZOi_L3ueiShcCFzlPiKwo2SAaEvvAOgJV_ghlNbUDJoOLDXQM9ljzX97oqmStcxb6_F379smbY1HZE79H6Byugjx9idj7S93lFhivTIPxDr8BJjpuadkthllw-JX5Es7Vq4NT9TV0xXLAA=",
+     "trich": "the total corner kicks accumulated by the end of the full 90 minutes were 4 for Fulham and 7 for Brighton (combining for a total of 11 corners)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "football.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKwP0Iyl4Pn-7EDusBNZOMcZCdyIUmKxgozAyqPuDGG1Vxb3uf83oIpDoW-ZnQLo86J-MX3u7pLUhti4bcinj4KjcCLvHdmRIXjFPUk5qTwsqvQUICQt1eDCefK08=",
+     "trich": "Brighton Bookings: Diego Gómez (33'), Chema Andrés (70'), Mats Wieffer (83'); Fulham Bookings: Rodrigo Muniz (35'), Gonzalo García (85')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "playmakerstats.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGBxNDf8J-8OLIIEWorn5NxiaRCE3ZsUvgWndAngScT1IkYkaHNV7BY6fqv7cW1aUlkEn14QTrnZaWR9W3ZpOU7BFOeRGWzn6C3x4ziG-M8WDbeTZSJeAfVHYjb-ylU0n_FALPpKrZVI5hSXPFhpsBvJ5yv3Kc6myEHo3unNzIl6vtl8Ae8AsC3w==",
+     "trich": "Fulham Bookings: Calvin Bassey (90+3')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "brightonandhovealbion.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEG8yqk3s5WCEZEk6DMOmyBLYCRVFujXHwV_5m3_7-7t86sgVxzTpm_dUXb9WsVn3Cpm23vhO0AcmWaKWG5Yejn28Yzh3aCNa43uPFkAZZ6r4LQO4SajwNkP7cIAxgVjlkwEWSERz8DheiWS8xuLMRIiiuM5Fyuy0JbYaVTTgDa0ObtLf4U63gVkesatVl-_M7gEix6xN8=",
+     "trich": "the disciplinary record (bookings/yellow cards) was shared evenly with 3 yellow cards for each team (6 in total). There were no red cards issued during the match.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "sportsmole.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpwMVhjYfCm5A8b0lqZbjWLwkVnsBUxSWm1WjhEzAlKCosr-NyJYW2FbSkuE7M13yPshWVq8Zfxfq6AfvhLdWnw9lYIm4jVZ5l5JbhyKgelH7XcaGg_xdrDza2mXIO8Mxa4S9e9jjmIkZnJeWgwI9cENlcjijC582nCkMTCK0ppSS0h33X0ARHWHCyWPvvW1zKWtO4pA9gIb-Fp_E8mA==",
+     "trich": "Calvin Bassey received a yellow card late in the match (90'+3'), alongside bookings for teammate Rodrigo Muniz (35') and Gonzalo García (85'). Brighton players Diego Gómez (33') and Chema Andrés (70') were also carded.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "totalfootballanalysis.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGDkhwO2VfX2cITs99QheOYcJLa2QRP3ydG42Urdf3Mp4l-3MQVGsPUUd_L7AO-EXb1CyjxfESemXBokqsTOcP0efKYAmoFOQw4XA-zjLYD81gtgh65hN2ChMfVHAZQ7BEt4MOdsyOnHYS9FuE3yjAiSr-3JJ-TuqDGYVKlO4=",
+     "trich": "Rodrigo Muniz (Fulham): 35'; Mats Wieffer (Brighton): 83'; Calvin Bassey (Fulham): 90+3",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG20LCy11fX9gvP_kvLorK0OkVdtvsTBpKWXonZx2oTMRyl09EWdx5C59Ed58Ckz-XsM4mUrB58YifhjFwS8EsPmYEpT2kli6r1PL-hmBpaml3vWTyqvmCVt52htsDGk0Gur9CGKnxkah9-AQVDgIa_q45eAQZObcQkVGdfXQ0axRGinStO69TYBpOylwuDnQKYVg9Piw==",
+     "trich": "33' Diego Gómez; 83' Mats Wieffer; 85' Gonzalo García; 90+3' Calvin Bassey",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "footlive.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI2l7YTSNwHKHn22R8EAZMEWTMQXClz9u6CEoAeK5B8W9BBNKcI6fy-7GPdR2nNvaelXEPIVr0KGvVyrIh7NKXiCQfH-_UHLY7B83tifm7WegGh5MWPLNDcIjXoLwq6-WsqH6IaNqKAQlvrxcNTLsbkgKaqqyr9dsBEomd7B4=",
+     "trich": "a total of 6 yellow cards were issued (3 for Fulham, 3 for Brighton)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "besoccer.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3q2PsMThjb9Vjre0p7hkDsKHmVqglTr6eEEcZvQLyuf2TcqYpXeIzaTWoB_cNRaF2rI5PT_E6sPndGgFaIfRkBotAKFmiz2ag00Se4v1VgkKKwEw3UvHcYWWpHuv1FhYyJT_4QgNUE6gbsyO9WdtL6t47ZBkp",
+     "trich": "Calvin Bassey (Fulham) – booked in the 90'+3 minute (late in stoppage time) for pulling back Yasin Ayari in midfield",
+     "ngay": "2026-12-26"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: nowscore.com va 163.com ghi 2-7 (Fulham 2 - 7 Brighton), trong khi ban tom tat tu sofascore.com / flashscoreusa.com ghi Brighton 7 goc H1 va Fulham 0 goc H1 (0-7).",
+    "goc_ft: vavel.com, whoscored.com, playmakerstats.com, qiumiwu.com, nowscore.com ghi 4-11 (Fulham 4 - 11 Brighton), trong khi totalfootballanalysis.com ghi 4-7 (tong 11)."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795581",
+  "tran": "Ipswich Town – Brentford",
+  "tab": "PL",
+  "so_lan_tim_nhom": 242,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    0
+   ],
+   "goc_h1": [
+    2,
+    1
+   ],
+   "goc_ft": [
+    2,
+    3
+   ],
+   "the": [
+    1,
+    0
+   ]
+  },
+  "anti": {
+   "so": 4,
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    0
+   ],
+   "goc_h1": [
+    2,
+    1
+   ],
+   "goc_ft": [
+    2,
+    3
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Leif Davis",
+     "doi": "nha",
+     "phut": 3,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXi73_ieWJ2qOxH3dRNHxk_mwchhOgqjQrdkA4VZvhqr6uynIjn5xmDGvrA3bmsM6fg5_4yzYeMYPQZLLYcNcvZ8fdCShnZdrzZlP9aBbt6Y4AATioNAoezyLJCPlSqXK407a-5cDu1ArytGgde0mNQ7L_mXNucdSNaThDSCAPVKuM122MzNX3D1j3GCjYZGygOQrpfjHW",
+     "trich": "Half-Time (HT) Score: 0-0",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ht",
+     "trang": "365scores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBGSmZ6u-0fI8_-xwHBfPQ6U91xcwz-Nsm3lRN9CNB23g0fBN9UfkP-u_8nEow5Cj6CE8q0KTUAcAw0lFHJDbToqfz-diZivbOsvfvf8br52tKOFJhVXD8GpiYEy7WXkU3FHY8EQEOXwpbdUoAMcLyyPsZSNlNnCaptwQDA4ySwp_MD2Ww1pnX",
+     "trich": "Half-Time Score: 0–0",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "brentfordfc.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGr0FIf6dA6HAuxNOGyhtpi611wg_bdC63XHEFoPKPNuqTh1xIXXesEGEzD_9nlOIKTKjfdAytlseFAPAPMakz8oFHZQtAJjhtgjsWBLtJ0RO86Yb9Rn8GV5q8lSgK3jnKuNzKYQvonnBH_io1hdMajfoEtCGHosIfBiIfcAlUY8Abve_56qUJc1Q82EbDbWp0SIihzwAD4a8r2aQ==",
+     "trich": "The Premier League match between Ipswich Town and Brentford on December 26, 2026 (Boxing Day) ended in a 0-0 draw.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHxZif4c49XmGuusVhynHb5c7eyRefkl1DGaTXQkE8PbygsVYzl5xqq10gXPLl2GnX-I2-MyivPy4zakcNDZOrwlpRkDg4fn3wZfomkVIZZpfAKedcf0uuosnvs93xTxiw-4WxDRs_ZKSq7bSl9CizWpsA4E-0M7Y_Rlp9hbEqGkhkHGSCLtK-xgrCjmQ==",
+     "trich": "Score: Ipswich Town 0 – 0 Brentford",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "nowscore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaAM_7aMAK5wTVVBCMmHWzg27aPyCi6MxuQP7997qja3_YhGINcayxdqRIIoRPCcE3gDg4vXylWZs990ZEIigIDgJDWaBQedgR7FYnR4zsQt0YwozHEBM6IP-Ly-b6f8DE5ATUSYU=",
+     "trich": "半场角球：伊普斯维奇半场角球为 2 个，布伦特福德半场角球为 1 个（上半场总计3个，伊普斯维奇2:1布伦特福德）",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "year1o.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0fofLfdJVgo4oou_J663CC474zaNWWUdgshcQZj5AbxE9ykgJAswaTipcvFHGxQZEMWVFRKPUyMR4Dq76DXKD8AbDvgs4yxPYVNYmlLZQEESCPKgiYZL98vSIp_H_YrmFng==",
+     "trich": "其中上半场角球伊普斯维奇 1 - 1 布伦特福德",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "jshyjd88.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfnb9c7qaV9knGC1xp1Vx_BlDefFp2zXcvDvIR4WEZyMQXYYmCp6j9QeqWqyFxojMSA_ts9C-51aJpY2Fg_qGS_M7CoZwdMU8XxeraxplvQrqvFYbDjx-3vrV1w6g=",
+     "trich": "上半场双方的角球数为 2-2",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFPUXTXFriifF4k3iNGqlGDx5EHWAkpHb7huEx1NTZNCagMAFrc-8sx6SJLF0QSnPQBUprTUabBdHE73DFpInZEU6GFJnOotfBj3fy3TTgeSwg98b4DXNcUVQQoCwt9RxJ-UqAqqVXZYnzpRGJTl_4qMedceRd8okjzRON4ZralKzZdPWzMn1Q17aqA_A==",
+     "trich": "Corner Kicks: Ipswich Town: 2, Brentford: 3",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9p7Hax9rXeXxqOwrcpA0BgVLdU2Ac0FAv1LdWIrfv3Av3rF2ugRQbPeNj4MpjMG5UKJxUZKxP5ntM1JZB-ZlvNhfeTXiolFD-e9WHluQf2W5mBJdGRmjRZrKGK9iI5QI2o_nl6F2oGciiyQJ3uzlkAl4_u8PyC-Prif4crkKaegfBUe_xpwUVMG4XFQPs4nhAZCZxQWv1BP_hqOzry-Us49rNuw==",
+     "trich": "2 corners for Ipswich Town and 3 corners for Brentford (5 combined corners)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFPUXTXFriifF4k3iNGqlGDx5EHWAkpHb7huEx1NTZNCagMAFrc-8sx6SJLF0QSnPQBUprTUabBdHE73DFpInZEU6GFJnOotfBj3fy3TTgeSwg98b4DXNcUVQQoCwt9RxJ-UqAqqVXZYnzpRGJTl_4qMedceRd8okjzRON4ZralKzZdPWzMn1Q17aqA_A==",
+     "trich": "Yellow Cards: Ipswich Town: 1, Brentford: 0; Red Cards: 0-0",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "betmines.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF77704JBZ2Iv49PMNWOmHAFjHfP02SfXyGTvvqWNxIVr1gQYqV1a91vt1E-iXmEGThgy-_kCtFds423x0FN1e3r4ph3j16rm1hiWktjXJolml7CY_tMNWO92K8L6NlZRqEgrDp4iNS2J7qWov2cnagsn3R_p0S6nJal_mDLeg=",
+     "trich": "3’ minute: Leif Davis (Ipswich Town) – received a yellow card; 87' Jacob Greaves on for Leif Davis",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "soccernews.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDHWFLfWUy-QqKilJZCtXZNscaHMF0ZsnvKLtRL0Vav4CbxW_YE06x7rLWqOLSTl2Gs-n2ik21bK1_6IR8wh_bjsS-NCbJpwCoulORIYQjiXq3XM4sk4CRFEroc5kI20raPg5yEgldv8MgkKYrJ1FAvCcmhjCs7fWJOnbq8dKbdMb-fUYFsedsoxtyxT7lpGUhSrvtc_5j",
+     "trich": "Leif Davis (Ipswich Town) received a yellow card early in the match at the 3rd minute",
+     "ngay": "2026-12-26"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: nowscore.com ghi 2-1 (Ipswich 2 - 1 Brentford), year1o.com & plxs888.cn ghi 1-1, jshyjd88.com ghi 2-2."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795584",
+  "tran": "Tottenham Hotspur – AFC Bournemouth",
+  "tab": "PL",
+  "so_lan_tim_nhom": 71,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    1,
+    0
+   ],
+   "goc_h1": [
+    2,
+    1
+   ],
+   "goc_ft": [
+    5,
+    4
+   ],
+   "the": [
+    2,
+    2
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    1,
+    0
+   ],
+   "goc_h1": [
+    2,
+    1
+   ],
+   "goc_ft": [
+    5,
+    4
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Sandro Tonali",
+     "doi": "nha",
+     "phut": 35,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Adrien Truffert",
+     "doi": "khach",
+     "phut": 61,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Amine Adli",
+     "doi": "khach",
+     "phut": 77,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Pedro Porro",
+     "doi": "nha",
+     "phut": 83,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "WhoScored",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvBHvIwHzvwmGs1c3CUyyjgQWzNg1XAN7iezjr8NIIjY09tJQ-AXp26E24vNjnCxCHJyD6F4Rm88upvbjGluaIc0y-TSFH0DsgaI-7v6H4iGMrxltmgNfQQ7mQuRVJ-GATHPMw0BBsvltBn77DwRMqORIV0FmOfgUsS9KQIlEzzLx6XTbrBKaSFzEw0RkhxfZXv82ZGww3PGQY",
+     "trich": "Half-Time Score: 1-0 (Tottenham Hotspur 1 - 0 AFC Bournemouth)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ht",
+     "trang": "SoccerNews",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4yyd27ZxB9u6J1VcbrdlOqNo83RZtnBK7k_9rusvS64Qfz4oSsefwHWNM83TnXmdE5l4x_kxbKuQtBbb0rLH0KIbjG_CUWIyV4iyagudfcZcwpVwAApgvy8SBHGdFJdKi35VC7j7yDlKBabqWyUUfWTU2FRY3qTWKqASNHkfHFyhnILqHDcOGlb5r2CV4cqpVOIt-RwexVsOHmEqLXJY=",
+     "trich": "Half-Time Score: Tottenham Hotspur 1-0 AFC Bournemouth; Goal: James Maddison (12th minute)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ht",
+     "trang": "Qiumiwu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5FOGwrtBRqb7Z9m7n4IHkRUMyTol_jbr73pBu4zuN0r1jSykBZEeYlX3aTVC59ABMevRiIVtlzTZl1h9QOHV_IbfyRlzeVgfapjhMzsJIxvPCEj1i0RBV7HegaGY63g==",
+     "trich": "最终比分：热刺 1-0 伯恩茅斯（半场比分 1-0）",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQwju04sfy1QxIeQ94FSoXWYzMIhH25pqpJoyFFy1M-1XcgLTKIudOdM_iO7FhLgHGHngTCxMfJzcaKgFSr9Rk-cTHyq7u3k_8Sfis0K3EOvBSX-vFEbw3Qy_yt6LOVPtqZnDr80X2dCI48rArSDrnvEXglrd6aN0vkHW4LilOCyZAbSFZrmjN73y6q3TPPBKBozU=",
+     "trich": "Tottenham Hotspur 1 - 0 AFC Bournemouth (Goal: James Maddison 12')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQ_7h2v4hg3vo0LatYzdBkXv-s89NME2_1AaPul-UxGGmCqLbAyOkHlCYfwqE8iBFi6cL1g-cMfnuR2VLdzjaeV5jSFwWCdXtBmpakzruBLAdAI0C92I-91P_EqFd-fRcS3Eqn1TreH_S2djzIYmNI5MKhZH3BSiET8O7408m6Cxv8rs7tozWVwHW6x3rPRaIw5WcXc0BrOw==",
+     "trich": "Tottenham Hotspur 1-0 AFC Bournemouth; Goal: James Maddison (12')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "Vavel",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQNYPwk8GFCXCcTGXYkpSJlvre0D6ymZdhbAE_Cf0UyKIzW7kIOlwgfTH4z8forxCPuOAy-nqUmPgR2XPqcxdPiQZfS5vkeCob_BrZHIsTHnsIZZXt34p3Xf4eQAm_BvvnHAcRfveTHgs8hqxzn3WJpwp8hM7DUEGbcpZ3qwfdtunC_Xg0y770Ra4Xek7rqus3XDVWIz_yUBPvlsTcYGiP2v49",
+     "trich": "On Boxing Day (December 26, 2026), Tottenham Hotspur defeated AFC Bournemouth 1-0 at the Tottenham Hotspur Stadium",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "SoccerHighlightsHD",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvSKyO0vMjw_tUfwRMMSKokgK7Rd2zaEHqbHhhc52EpXXqft6GvR1HmmindVrCgSori3gTZaTEQ3gD18N3OwBRA2fWpjB7SVxApi9aa2I5pAnoDwN_GQgxasn8r6dfhX1bSvbC4aK28Z5pJVQnN3aHDhmceFeUw6-Ka0h4u3ur02hw4b0=",
+     "trich": "1st Half Corners: 2 - 1 (in favor of Tottenham)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Balls.ie",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEymcZ2rhaJeuebCirdRu_oAn4MNT0W7MsKqlzWZY3pE_mmCzZEyAczQCaeH5G_X3GBvejPMkcWvftNblEldYp7-huMnhWlFAxZZUPR2ejAcYDfF8yjl7lLnipx0GCU",
+     "trich": "9th Minute: Tottenham won the game's first corner after James Hill conceded. 11th Minute: Bournemouth won a corner right after Pedro Porro conceded.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Flashscore.co.za",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6bzI5UMaPbeX06dK-PK1pIKNWVC7x6XBMjQ8e-bB4X5J1uLTpU6k9w84Jif5qMPMEp3J2uimOXio1IaLF7eXpVjWQWSySfV2gQBigh-xoGFeDsmuVr2WAYMKpMaFtMn1UgyM97wLN7EXuM5Otg0_EUCzX25rbB1igYiotVcopxumeh5fFn9KQ",
+     "trich": "Around the 25th minute, Sandro Tonali had an effort from inside the box brilliantly blocked, forcing a Tottenham corner kick; Pedro Porro took the subsequent corner for Tottenham in the 26th minute.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Dongqiudi",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGiYAme6Fbu2CYl__5Hfo39CRBn0LFVfnU5YwRmJLPYQ9dUd2eK5Isq6KBoF91r4gPKZS7c2gMAr_YPvKA2sMg6NHRxTVYDah5Iu7Njoih0nBf46ONjvggf0MhB",
+     "trich": "上半场第25分钟左右...托纳利将球传至禁区，被伯恩茅斯防守球员泰勒·亚当斯封堵出底线角球",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQwju04sfy1QxIeQ94FSoXWYzMIhH25pqpJoyFFy1M-1XcgLTKIudOdM_iO7FhLgHGHngTCxMfJzcaKgFSr9Rk-cTHyq7u3k_8Sfis0K3EOvBSX-vFEbw3Qy_yt6LOVPtqZnDr80X2dCI48rArSDrnvEXglrd6aN0vkHW4LilOCyZAbSFZrmjN73y6q3TPPBKBozU=",
+     "trich": "Corner Kicks: Tottenham Hotspur 5, AFC Bournemouth 4",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Playmakerstats",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZRkSs2eJzLQnSzLhweLZXwJULajN4OEfy3VYfN4uva0TlQPNe2kWKipatEMtQYEE2cndVfnPFp-RRmDWgAuIkFjaarA8EREr5hUKtIUCavRZGLiU_",
+     "trich": "Tottenham Corners: 5, Bournemouth Corners: 4, Total Corners: 9",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "365Scores",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGE7oMuF5FouGW1Lu5Zct7lkEjZeZIYhwjHtJ2U6pyub9Z2QRBKw1MDSR8qlnwmxuIq22YBptufE1bRzK4NYLOKJBM8SiuKveBuiueeax40xFnYPIS84oKNdJdIMBjuUjvxjnrUwQb1C8egSqgZuVEcf5WTyx3Hu3NTP9NGBrActw4XiyVRv61OOfzFda4NZL3E",
+     "trich": "Saques de esquina (Corners): Tottenham 5 - 4 Bournemouth",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "SoccerNews",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhfezpHZfiKImLOwmxA4JvJqZBDPOdroPgMA0dA4AxnYvzSE4ubIPfm2EEpmUCCST6rQ-w8dAfBEiN9BxGZ1PYTMsIzEPNjYhuZvgUMu2ANHoQlSShwhSVvgkGxRdCb59xZ4DsBqCoyalp0IQ3teT8-desudrLrA-4tlLSskTL1qTff--JyI6nrAzczo5kymqw5qRXtfHOBsCKW5y9u5c=",
+     "trich": "Yellow Cards: Tottenham 2 (Sandro Tonali 35', Pedro Porro 83') - 2 Bournemouth (Adrien Truffert 61', Amine Adli 77'); Red Cards: 0",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "TotalFootballAnalysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDsu3ubP-kfZlproeoKRu3HntimPQG-lVMwDhteeJkaL5vM3GgtERrFYUO1e13gLMSaGKQcvG4_aktx2S8rN6g-OJLmZF1n2G7TS6MPDVYsVGHG14Es77nR33bDCS9II7xdGWf3ncHW9X7TmSpQX4HiAXTborJJCiHz6KuzHS7WYWSgw==",
+     "trich": "Tottenham Bookings: Sandro Tonali (35') and Pedro Porro (83'); Bournemouth Bookings: Adrien Truffert (61') and Amine Adli (77')",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "SoccerHighlightsHD",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1AJDleNRO_itKNoZLhCMIKEZYVAMnmOKf3zVaTnVZINpuKl5pGImnJf-gdWyj436GfUxcWQuVGARN5woVK42tT66Vp1dZFN_hPQ5d5_wJhV_r9IDI8rdPDosqDw6q5Ctpc1rA_4mMMtuX0_7CQui7Nx2PuWRE_4D96ZiRslSJ42SfxA==",
+     "trich": "Bournemouth players who received yellow cards: Adrien Truffert (61st minute), Amine Adli (77th minute)",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "WhoScored",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHRwACbakAXtn_6TLgv3pPm7xwF1mVN6YwchwGCeYW48nUmJVSKH4pfxeL9qR8kmGDDfXCrWDeNGoPhFfLtJX-6FI-Ynk9XolN65vmwnfwUx8BNt-d2U-PuqT0NE1whOxk-vptJdgobc3OYdZD-OQ5aFiVXMSt9rLVu1Ou70IAlCNWZTMJioifXuR-o6dThDJeKQb3Ab9tRfRqmg==",
+     "trich": "Sandro Tonali started in central midfield and played 90 minutes; Adrien Truffert started and was subbed off around 81'; Amine Adli came on around 62' for Kluivert; Pedro Porro started at right-back",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "FootballWebPages",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHi22fOrFCr_NlXnVdLLGDuTskCk_AlJHYTM1Cz8-kqpOfYSsvZBD82TkSm-LCMRCZoz46TsO-WS4eyt9ZHci2oBly_p1cZizmrteS16eMHhSWLCYsif4JZqzpQUllou0k2GdROu5DNGOUcKAPLnQX9XtKj7YxpO7rh4_M0a5XMbkL3gQUNtPlAM-1BTTVp9PZ3bb1GuTUfINNMtvYoS5f3",
+     "trich": "Pedro Porro started at right-back for Tottenham and was shown a yellow card in the 83rd minute; subbed off in stoppage time (90+3') for Archie Gray",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "the",
+     "trang": "Qiumiwu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7TBPRwQP2as5YcxpU9-1DBS-Mrw2oJC2WkRwSqcDehWDi-kaZjZHPCdan6Re-zkftacp2iUjF-pisOkJCI4q6NJjs97sWpSVLOUZ2wQcaaEur-mFf2sHRIuGrEhl1Jw==",
+     "trich": "波罗...并在比赛尾声阶段（第84分钟）吃到一张黄牌，直到第92分钟被阿奇·格雷换下",
+     "ngay": "2026-12-26"
+    }
+   ],
+   "mau_thuan": [
+    "Phut the vang cua Pedro Porro: SoccerNews, TotalFootballAnalysis, BaoNgheAn, Goal.com, FootballWebPages va SoccerHighlightsHD ghi phut 83', trong khi Qiumiwu/Sohu/Scorebat ghi phut 84'.",
+    "Phut ban thang cua James Maddison (khong anh huong ti so HT/FT 1-0): da so nguon (Sky Sports, NBC Sports, The Guardian, SoccerNews, Qiumiwu) ghi phut 12', trong khi AS.com va Flashscore ghi phut 11'.",
+    "Phut thay ra cua Pedro Porro (khong anh huong tren_san=true luc nhan the): FootballWebPages va SoccerHighlightsHD ghi 90+3', The Guardian ghi 91', Sohu/Scorebat ghi 92', con WhoScored ghi da tron 90 phut."
+   ],
+   "thieu": []
+  }
+ }
+]
