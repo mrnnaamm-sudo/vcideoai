@@ -12,7 +12,9 @@
     "row": 665,
     "tier": "B",
     "odds": 2.0,
-    "ten": "Chấp bàn: Sunderland +0,5"
+    "ten": "Chấp bàn: Sunderland +0,5",
+    "res": "Thắng",
+    "rr_1r": 1.13
    },
    {
     "ma": "K2",
@@ -22,7 +24,9 @@
     "row": 672,
     "tier": "B",
     "odds": 1.758,
-    "ten": "Góc đội khách FT: Tài 3,5 góc Sunderland"
+    "ten": "Góc đội khách FT: Tài 3,5 góc Sunderland",
+    "res": "Thắng",
+    "rr_1r": 0.8
    }
   ],
   "anti": {
@@ -187,7 +191,9 @@
     "row": 695,
     "tier": "B",
     "odds": 1.909,
-    "ten": "Chấp bàn: AFC Bournemouth +0,25"
+    "ten": "Chấp bàn: AFC Bournemouth +0,25",
+    "res": "Thua",
+    "rr_1r": -1.0
    },
    {
     "ma": "K2",
@@ -197,7 +203,9 @@
     "row": 703,
     "tier": "B",
     "odds": 2.22,
-    "ten": "Chấp bàn H1: AFC Bournemouth 0 H1"
+    "ten": "Chấp bàn H1: AFC Bournemouth 0 H1",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
