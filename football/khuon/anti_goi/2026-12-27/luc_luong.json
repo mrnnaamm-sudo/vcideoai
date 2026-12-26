@@ -457,79 +457,107 @@
    },
    "Newcastle United": {
     "sources": [
-     "Antigravity truoc 2026-12-26T06:16:49+07:00"
+     "Antigravity t20 2026-12-27T02:26:21+07:00"
     ],
     "players": [
      {
       "name": "Yoane Wissa",
       "status": "out",
       "reason": "suspension",
-      "source": "Antigravity truoc 2026-12-26T06:16:49+07:00",
-      "detail": "Nhận thẻ vàng thứ 5 (cởi áo ăn mừng trận gặp Brentford); án Premier League (treo giò 1 trận gặp Manchester City 27/12)",
-      "expected_return": null,
-      "checked_utc": "2026-12-26T06:16:49+07:00"
-     },
-     {
-      "name": "Dan Burn",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-26T06:16:49+07:00",
-      "detail": "Lật/căng cổ chân trận gặp Brentford; HLV Matthias Jaissle kỳ vọng kịp giảm sưng để thi đấu",
-      "expected_return": null,
-      "checked_utc": "2026-12-26T06:16:49+07:00"
-     },
-     {
-      "name": "Amar Dedić",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-26T06:16:49+07:00",
-      "detail": "Đau nhẹ gân kheo (nghỉ phòng ngừa trận Brentford); Đang tập để trở lại; RotoWire xếp dự kiến đá chính",
-      "expected_return": null,
-      "checked_utc": "2026-12-26T06:16:49+07:00"
+      "source": "Antigravity t20 2026-12-27T02:26:21+07:00",
+      "detail": "Nhận thẻ vàng thứ 5 (cởi áo ăn mừng bàn thắng bị từ chối ở trận gặp Brentford 19/12); án Premier League (treo giò 1 trận gặp Manchester City 27/12)",
+      "expected_return": "cuối 12/2026",
+      "checked_utc": "2026-12-27T02:26:21+07:00"
      },
      {
       "name": "Valentino Livramento",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-26T06:16:49+07:00",
-      "detail": "Chấn thương (vắng cuối tháng 12)",
+      "source": "Antigravity t20 2026-12-27T02:26:21+07:00",
+      "detail": "Chấn thương gân kheo, vắng mặt khỏi danh sách thi đấu",
       "expected_return": "cuối 12/2026",
-      "checked_utc": "2026-12-26T06:16:49+07:00"
+      "checked_utc": "2026-12-27T02:26:21+07:00"
      },
      {
       "name": "Ewen Jaouen",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-26T06:16:49+07:00",
-      "detail": "Chấn thương (vắng cuối tháng 12)",
+      "source": "Antigravity t20 2026-12-27T02:26:21+07:00",
+      "detail": "Chấn thương gân kheo, vắng mặt khỏi danh sách thi đấu",
       "expected_return": "cuối 12/2026",
-      "checked_utc": "2026-12-26T06:16:49+07:00"
+      "checked_utc": "2026-12-27T02:26:21+07:00"
+     },
+     {
+      "name": "Amar Dedić",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-27T02:26:21+07:00",
+      "detail": "Bình phục chấn thương nhẹ gân kheo và góp mặt trên ghế dự bị trận gặp Man City; Có tên trong danh sách dự bị; xi_fotmob.vang vẫn ghi 'Doubtful' nhưng thực tế có tên trên ghế dự bị",
+      "expected_return": null,
+      "checked_utc": "2026-12-27T02:26:21+07:00"
+     },
+     {
+      "name": "Daniel Burn",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-27T02:26:21+07:00",
+      "detail": "Kịp hồi phục sau đau nhẹ cổ chân ở trận gặp Brentford và đá chính; Đá chính từ đầu (trước trận từng là dấu hỏi thể lực)",
+      "expected_return": null,
+      "checked_utc": "2026-12-27T02:26:21+07:00"
      }
     ],
     "suspension": [],
     "goal": "Cạnh tranh suất dự cúp châu Âu (kém mốc châu lục 2đ, hơn nhóm xuống hạng 13đ) và cải thiện phong độ sân nhà",
-    "pred": "4-2-3-1 • Lukás Hornícek, Lewis Miley, Malick Thiaw, Sven Botman, Lewis Hall, Nico González, Jacob Ramsey, Jacob Murphy, Joelinton, Harvey Barnes, Matias Fernandez-Pardo",
-    "pred_source": "Antigravity truoc 2026-12-26T06:16:49+07:00"
+    "official": {
+     "players": [
+      "Lukás Hornícek",
+      "Lewis Miley",
+      "Malick Thiaw",
+      "Daniel Burn",
+      "Lewis Hall",
+      "Nico González",
+      "Jacob Ramsey",
+      "Jacob Murphy",
+      "Joelinton",
+      "Harvey Barnes",
+      "Matias Fernandez-Pardo"
+     ],
+     "source": "Antigravity t20 2026-12-27T02:26:21+07:00"
+    }
    },
    "Manchester City": {
     "sources": [
-     "Antigravity truoc 2026-12-26T06:16:49+07:00"
+     "Antigravity t20 2026-12-27T02:26:21+07:00"
     ],
     "players": [
      {
       "name": "Mateo Kovačić",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-26T06:16:49+07:00",
-      "detail": "Chấn thương mắt cá gặp phải đầu tháng 12 trận gặp Brentford",
+      "source": "Antigravity t20 2026-12-27T02:26:21+07:00",
+      "detail": "Chấn thương cơ/mắt cá chân, chưa tập luyện trở lại và vắng khỏi danh sách thi đấu",
       "expected_return": "cuối 12/2026",
-      "checked_utc": "2026-12-26T06:16:49+07:00"
+      "checked_utc": "2026-12-27T02:26:21+07:00"
      }
     ],
     "suspension": [],
     "goal": "Đua vô địch bám đuổi Arsenal (kém 6đ) và giữ chắc vị trí top 2",
-    "pred": "4-2-3-1 • Gianluigi Donnarumma, Matheus Nunes, Marc Guéhi, Abdukodir Khusanov, Nico O'Reilly, Elliot Anderson, Ayyoub Bouaddi, Antoine Semenyo, Enzo Fernández, Jérémy Doku, Erling Haaland",
-    "pred_source": "Antigravity truoc 2026-12-26T06:16:49+07:00"
+    "official": {
+     "players": [
+      "Gianluigi Donnarumma",
+      "Abdukodir Khusanov",
+      "Rúben Dias",
+      "Marc Guéhi",
+      "Joško Gvardiol",
+      "Elliot Anderson",
+      "Ayyoub Bouaddi",
+      "Antoine Semenyo",
+      "Enzo Fernández",
+      "Jérémy Doku",
+      "Erling Haaland"
+     ],
+     "source": "Antigravity t20 2026-12-27T02:26:21+07:00"
+    }
    }
   }
  },
