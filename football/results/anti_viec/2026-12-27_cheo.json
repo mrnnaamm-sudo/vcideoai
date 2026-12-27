@@ -3,14 +3,14 @@
   "mid": "PL5795580",
   "tran": "Hull City – Liverpool",
   "tab": "PL",
-  "so_lan_tim_nhom": 127,
-  "vong": 3,
+  "so_lan_tim_nhom": 130,
+  "vong": 2,
   "so_sanh": {
    "ht": "khớp",
    "ft": "khớp",
    "goc_h1": "khớp",
    "goc_ft": "khớp",
-   "the": "LỆCH"
+   "the": "khớp"
   },
   "may": {
    "ht": [
@@ -86,114 +86,78 @@
    "nguon": [
     {
      "muc": "ht",
-     "trang": "liverpoolfc.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEkPkMh0qDft_JQ1dL3PhL2i2Ad_i_rPX1fBvIZfB89XLRYqL50UfOn-ZILgh69tI6iMaOc40UbeUFN45U_Mk1WAzMhEg9NniLjqUirbajiA_j9U5jvS93GulBm1FTMF3g-s-Yzw7jZup62MWx-FQk63ljpxsmP7yC3ahLAr94Sst3VCU-5Hgg5X6Et9d-2EpeZ07lCDLeBhVA=",
-     "trich": "Half-Time: Hull City 0–1 Liverpool. Right on the stroke of half-time (45+1'), Dominik Szoboszlai delivered an inswinging corner, which Alexis Mac Allister glanced home at the near post to give the Reds a deserved lead.",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_qeY_JIUhMxzayEXBTHt24lIb8THJlY8_nla2a6fGmyewRXQxOz1pYA6oUQqa1kSFn2_u1sWm93tDcc8aBCvJOAaLYmAVDrn9-1cWe37CH5kdOMcGudDAE34ijUMZV_GuoerJRxLT-JzRjKBS2Tag7-VVAPzuOPtQfmGRQKflieD4ay1OP605SmC3-sDjq-_K",
+     "trich": "Half-time Score: Hull City 0–1 Liverpool; Alexis Mac Allister scored in first-half stoppage time (45+1').",
      "ngay": "2026-12-26"
     },
     {
      "muc": "ht",
+     "trang": "liverpoolfc.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1ihYlCR5699dfufPk4ubOB5ddGDtn5E-wo3Go_7IVwaR2UNA0AVuYrzaIfSBwQIMTph3zmfEMoCcERIbRbib1Fx9bcRmsORpiM2ymqpWaK97mDMmOvE7HagVuFk-6itYjtb_9fKW62HJk6RE-3IQwz6b-Yhvd4IovIV05zWBxlYXqOVMD7GDDEAUCgM9npIpzvbYloz4OQw==",
+     "trich": "Alexis Mac Allister broke the deadlock in stoppage time (45+1') by darting to the near post to glance home a header from a Dominik Szoboszlai inswinging corner.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWlMo90Cyj2vearEL0AohKqdNATB1QBe-Mn0Nkhmd4yFu0iStbYN0l6b0E6DSrGkYYJchJ2QISZRXlFGdXTsdpEs5k7KhfmsZ0-K4af-YPMCQOSNb5BQtHmwj0d9uKxDuUCeGg9W9eNP_OUm1ekapG2yze-kM=",
+     "trich": "Hull City 1-1 Liverpool; Hull City (1): John Egan 60'; Liverpool (1): Alexis Mac Allister 45+1'.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "ft",
+     "trang": "premierleague.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqeb-axZnrwfjknFlJB7pc5hRSY-f-UqNkw2-KbSaRICP-tZOjgVxuq_twoVdpmZv8rP5qvzw8tXSAB0TmhWTW_u6lH3NYQ-7M47zTF063NIoWeZt9sLg0BEVCeYgMlIcKwYK_6ip3etE2BcbGoU9BkkRXUy0b_tHqTA==",
+     "trich": "Premier League (Matchweek 17) — December 26, 2026, at the MKM Stadium: Hull City 1-1 Liverpool.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSoVRnGwy3ZxthPjBMpT6Ptd8gdP99vNJ-MUd3TqeXs-X5pPu0p3E_0qL0YZQWJ4FofBO-TfgLGFHZwH3P1aiCtSRelZ7P6F_Qgb-qb6JXtC1_8li4ZKhgViDUBaK0MDl-Ab9rTUD5jcqK1IAy0Y4jRZX-NhCsvoj32GCXIBCeGZI-_wKfn_E6ta6xFenUY86_",
+     "trich": "Liverpool won 7 corners in the first half alone... Dominik Szoboszlai delivered Liverpool's seventh corner of the first half in the first minute of added time (45'+1').",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baohatinh.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlOMn1vIeOtgzy4WptdYPtsbfP_yibQaTS1SaM_FapQRwR5aIrLlT47nsjAoayXYADcN9QpLFtHbWMszSk2ZfIOXahbz_l0ATubG762jbAbw2wQJT13fdHdMJMxFjzBSBJ-FampdEr7z_eTOZcb-kRDbJz8sg4iuInF7mcxm1YRBtj",
+     "trich": "Tính đến phút 37 của trận đấu, tỷ số phạt góc là 4 - 1 nghiêng về phía Liverpool; thông số phạt góc ở mốc phút thứ 49 là Hull City 1 - 7 Liverpool.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_ft",
      "trang": "365scores.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtE1Up54c59FTYs967aUkhTQlq7coZ_IcMVq4JT-YWHHmiekGa31-1Ks16OwXNdAlMFfXnLdixcfzLBTL4sC8rD2xUSKi52ML5beqvCKbAbZYNt__zJg2QmKPXFsLAKJUtiHwAERZoSykgZEGvvhRWitNV7qofrjVUTiskoCbLLGamSpf2nWf93P9o",
-     "trich": "The Premier League match between Hull City and Liverpool at the MKM Stadium on December 26, 2026, ended in a 1–1 draw (with Liverpool leading 1–0 at halftime).",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGspEi8kCJIN5-dKMSuRQQhPcTEBZa5sSn2Hhp4BzWTrvhX6jwap9DW-PjQpOrck6pBaIvqj4pmtpzE8sYcKHm_WJO7NyXe5yfh_3lQAL_JsBD182f4fbNMkufWwbRQ4Z0uGigj5YRcp8xMnTluTCW7bWSqZFT8w4ag_nO-LdkOh_I-gHKiBoIOT87B2A==",
+     "trich": "Corners: Hull City 2, Liverpool 8 (Total Corners: 10).",
      "ngay": "2026-12-26"
-    },
-    {
-     "muc": "ft",
-     "trang": "skysports.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExvcHJKfim5iwG1shqgsdqHq3J3RBBiH6vTKHOkxNz5ZxyivNfHt52aBXyxZpxch_ygcgNdYUGlx41iRFSGYmH5wvGdF9AMDnJcbNdhSgEPwe7m1mKQuETQnx1fA37vQ6pEglBmi4Zk5b3mUu-V3-a73NVmvqb2x8Cebh2gYOHgJDRpQ==",
-     "trich": "Hull City and Liverpool played out a 1-1 draw on Boxing Day (December 26, 2026) at the MKM Stadium in the Premier League.",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "ft",
-     "trang": "theguardian.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLYbH9-v-RYhr45PWn9A17VUvXEej6BoJDu2TyUETKeHIlp2CPEyXIML2NIfSjzS6Ffxl3GkSmQWtFYDHZgEDQorZxAiQZJNY9PK9RX5lyzo6YTDepZNzOQYrAw60vkPNvegBocIgJHNVknPSnjA93B-qZE0ug0C3YRXXjdSHgKfajMBUOjccBlaHvM1OtM5i1G0Z9DQ==",
-     "trich": "On Boxing Day (26 December 2026), Hull City held Liverpool to a 1–1 draw at the MKM Stadium in the Premier League. Hull equalized in the 60th minute through John Egan.",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "goc_h1",
-     "trang": "nowscore.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeX8msc3gVu3iiDXfbSGdF_lOh1N4RfkDHNHxaklYWt-axFfUNb9Vc89i1zJP9gDqWZhdKGswlwD-iFk75sBM3nqeDdzqQ749MVtdwLzGQTlQ8u34n0wN11euf2uG16ZJ51jeZrdE=",
-     "trich": "全场角球数：赫尔城 2 : 8 利物浦；半场角球数：赫尔城 1 : 7 利物浦。",
-     "ngay": "2026-12-27"
-    },
-    {
-     "muc": "goc_h1",
-     "trang": "vavel.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtDtaup0ZrWIxsnd7fb0KAxBSVAMrr60pG_lPHuV-m1A53bCGRWNx7P7l0ZHKEmrEJmrUxIkEtsO2s9IWgT3MkOmZfEsnUj3H9cPKeMcsioDuiFA3fDqK2D1oU0fkLmFKOQfP8Rk8e0XQzjqEa9N9vcIdRWS0bsD8zpbv2IEd2_u7AntSMZU5Ayfbwejar8Zf8EqCoZEI11rnUaDAvtc8uDg==",
-     "trich": "上半场角球数据：上半场结束时，利物浦在角球数上以 7比1 占优。",
-     "ngay": "2026-12-27"
-    },
-    {
-     "muc": "goc_h1",
-     "trang": "24h.com.vn",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCUMPMzWYeZlVTQOJe2wB9_vAFG9ktL99-KdVdGykQDCJKAaUi99HMcMzBXqD8vijiorc0VmdJ6JQcBjJKRt50jnK9ZLch3gQJkxmVk8RGGW73EL_rmw6u75GB5WpZt6qA-YNB3yZdqCDLGzEEoZqE-gRgKHrVPDnyjT-rCsrl0pDtOkkzriRam0mbHtAMSZviw0xvH0avmPss-CNYjykuj34hI5yEHug_et8EGyoe",
-     "trich": "Số lượng phạt góc hiệp 1: Liverpool áp đảo hoàn toàn với 7 quả phạt góc trong hiệp đấu đầu tiên; bàn mở tỷ số 1-0 ở phút 45+1' xuất phát từ chính quả phạt góc thứ 7 trong hiệp 1.",
-     "ngay": "2026-12-27"
     },
     {
      "muc": "goc_ft",
      "trang": "skysports.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVtbUTkSTTk9twBccTMBxSVhBnk7miPw8nj21Pga-4a2zQZ73V8UwH9XL86r3e-vXzOrPsbqXhomHB65nqru3ulZKVY91BbM-H3fV0Q_aDBWh1SJBYFKgfZzfXRksTMn7Nr-miopKbAAlP5rjeedLnbveL77Qz8aQA0_qdx1cVOnszS33d8QeX",
-     "trich": "Total Corners: 10 — Hull City: 2, Liverpool: 8.",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "goc_ft",
-     "trang": "zerozero.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlPYdIp0qBylWlJf_aMCxqSkUJVAaJzfVVDHkARaw8wrZw9ntq1zi7Uzd9ExacgB6g3d0NNb-BbLZRxE9mnFcG-2Kg5QBDQvB_6OEJquTF-SzZi1FlVs8txfTATBRGAp8zSGxiWTzEaJymy9hMWV4aYiVx3nU7PkR6tES_LKpGncoGCw==",
-     "trich": "No total dos 90 minutos, o Liverpool registou 8 cantos, enquanto o Hull City obteve 2 cantos (totalizando 10 pontapés de canto na partida).",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "goc_ft",
-     "trang": "whoscored.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVBqFAJfIkzj4N_VziTHg_Lx_qvZKbtMDjUNDrPbdRfANJpCIFPfMgZnphheUyh1yJUs_5lMQ_gty9TJbE-DecFQIiOCFM2bPZqloRdpu3bF34HEkRzHNEBI6q0rIP9UyOaND3hNrEDT2u3v2YKs0J8GbpmiF-BXVJCQQRvuGnvzzlTmuGJDFWOIP_sExRRivnMn4=",
-     "trich": "By the end of the 90 minutes, the total corner count finished with Hull City 2 – 8 Liverpool (10 total corners).",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2tEViJ_m6QQ1xJjsNmgYiH2dA2jUwaZfBjZtKaifoGuRHV7EIzmiNBq8I0Azz-EkuxRvGrmptLnqxOoBlQ4Vi3_851LDVJaWHKwHc0nRqNZnkCBXUQ585VscY65WPB8NXN3J3oMNlxxMwjhlC6NiUdY2lOVplPtpCd359U85UtNMT9ZUf660c7g==",
+     "trich": "The game finished with a total of 10 match corners (Hull City: 2, Liverpool: 8).",
      "ngay": "2026-12-26"
     },
     {
      "muc": "the",
-     "trang": "tribuna.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAVmdJsya2M1uyhy88qLGx4I1vcbXQrGf1wS7EpHSYV7_7SzFEHlw2QJurNhqI1D8Cj76BphI9_APDlRhL03JCPAxTc8qdmJ0GQS8x333ziLE_BOOlgA5_aoXwI1oS9NX50xbc0TkZ2mOk8VK5I5id1h8oehOiDXP9pCKCuVpV8n1yOyfIT-Cib534we0r9r_GykyQcs2hhdKQUL9o4ruIG0Wf2ZgYah_DHoseGh8j51M-bkUOs_U=",
-     "trich": "Milos Kerkez (Liverpool) – cautioned in the 82nd minute; Brooke Norton-Cuffy (Hull City) – cautioned in the 38th minute; Regan Slater (Hull City) – cautioned in the 77th minute; Lucas Gourna-Douath (Hull City) – cautioned in the 90+2 minute. Neither managers nor substitutes like McNair or Mendy received yellow cards.",
+     "trang": "typersi.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcKX32MhOKRTxmJwfZw6EPNqVyefABrAvzvsCqicp4Xr5H6o143B_wYMd1JmeQEqnowYWVwEyvxnb2bqhcC1jhPifNCt1Ymueh_EuP0W5eevyPUHc9MjxA84t7ia45J3Ru9MsYDHjzdqQMAxbUjubPAXI=",
+     "trich": "Hull City (3): Brooke Norton-Cuffy (38'), Regan Slater (77'), Lucas Gourna-Douath (90+2'); Liverpool (1): Milos Kerkez (82').",
      "ngay": "2026-12-26"
     },
     {
      "muc": "the",
-     "trang": "besoccer.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwx9tIO2tq3QSD1V_2WRXv2LQOMmivwk_tTtXpZnP_qjb0uVvC274ma3ZJbDGwAAGxUrcAm4w37h3fQZH9_YEL7HSd2sm3wh2rLRz_xtiPU6fgjLi9KVTVAMU3SWyyeWTRcpZUXLZxExKmbNRWPgWRlEg=",
-     "trich": "A total of 4 yellow cards were shown (3 for Hull City, 1 for Liverpool): Brooke Norton-Cuffy (38'), Regan Slater (77'), Milos Kerkez, Lucas Gourna-Douath (90'+2').",
+     "trang": "betmines.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyhU-apMAWwrdiZGjjmXKgQs6OwoVOFSaOoQnv2-Qyap13RwbhI3OmKNV0tesevixUDhkn1Pll8OMHh8kJcl75T0A9DJlpS2vTWUjRdC-D5LGzs0f_wp-f-4Iqmk1ptl2upTlysgTMvDoZfbktpscJPoQKCzgBpGhVpjc=",
+     "trich": "Brooke Norton-Cuffy (yellow 38', full 90); Regan Slater (yellow 77', subbed off 87'); Milos Kerkez (yellow 82', subbed off 83'); Lucas Gourna-Douath (yellow 90+2', full 90).",
      "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "tufutbolero.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEO2z9dJoGa1DbhgTtzUv9AMooNidTVHa7A5c5cTu8B4Rm-1N1ktkeFLTV86LudrwBpWdVklmv1z88nt84GVinoOQToxhpHY1Ogh8dPevQWyfP_DYE_yTcg3PtG9qLpuUvGmTM7Imt9pA-hxVSO2uUMCV6J6Iwx5IennFGDYvWcSSXngym_7ZR8nGKCjzNaBLgpYMliubSx6A==",
-     "trich": "第38分钟：赫尔城球员诺顿-库菲（Brooke Norton-Cuffy）；第77分钟：赫尔城球员雷根·斯莱特（Regan Slater）；第82分钟：利物浦球员米洛什·科尔克兹（Milos Kerkez）；第90+2分钟：赫尔城球员杜亚斯（Lucas Gourna-Douath）被黄牌警告。",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "as.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwwEwvuN0RkoA68oSr8gOBeFvNaK0hEnZ6cyM56s0tF_wx5hnayzVwAXMfNfIqG-MtyI9COWcO7MndC2yhiPAGqlodlh5apqYV5xFhZ-Y1xmN5Vr-MqfXovYcH-a6HMT54EWAGti19qluovg57JAvYxHpSiVqlSnwTspc8rNmWaj2Y842gsM_3sr2N",
-     "trich": "Tarjetas amarillas: Hull City (3): Brooke Norton-Cuffy (37'), Regan Slater (76') y Lucas Gourna-Douath (91'). Liverpool (1): Milos Kerkez (81'). Tarjetas rojas: 0.",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "sohu.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5eHSZnAExfXEclB4xVC-NYfUcWpAKAAQz-hia241W4A47Qg7Ua_V2RTdZyAtLrpZKhSlIhv2YRVRFihmOAZ8CIAmLXa5Nw98-FKdkCS0ajJl7B2J_-vPEDUI_2LgP15rbhZDG-PEIrXPyyD8Y_nc1voAC9lqkOh17pmJbnlOElwBky_zQulc=",
-     "trich": "第38分钟：赫尔城球员诺顿-库菲吃到黄牌；第77分钟：赫尔城球员斯莱特吃到黄牌；第82分钟：利物浦球员凯尔凯兹被出示黄牌警告；第90+3分钟：赫尔城球员杜亚斯领到黄牌。",
-     "ngay": "2026-12-27"
     }
    ],
    "mau_thuan": [
-    "goc_h1: nowscore.com và vavel.com ghi nhận phạt góc hiệp 1 là [1, 7] (tổng 8 quả trong hiệp 1, khớp với mốc 45+1' là quả thứ 8 của hiệp 1 trên playerstats.football và quả thứ 7 của Liverpool trên sofascore.com/liverpoolfc.com), nhưng một bản tóm tắt của sofascore.com ghi [0, 7], một bản tóm tắt của playerstats.football ghi [0, 8], còn qiumiwu.com ghi 1-1.",
-    "goc_ft và the: foxsports.com ghi nhận Hull City 2 - 7 Liverpool phạt góc (tổng 9) và Hull City 1 - 0 Liverpool thẻ vàng, lệch với skysports.com, 365scores.com, vavel.com, whoscored.com, zerozero.pt (phạt góc 2 - 8, thẻ vàng 3 - 1).",
-    "the: as.com hiển thị phút theo quy ước 0-indexed (37', 76', 81', 91') so với 38', 77', 82', 92' (sohu.com ghi 90+3' cho Gourna-Douath); telefootball.net liệt kê Nobel Mendy và một bản tóm tắt khác liệt kê Paddy McNair (54') thay vì Regan Slater/Gourna-Douath, trong khi tribuna.com, besoccer.com, tufutbolero.com, as.com, sohu.com và whoscored.com đều xác nhận 4 thẻ là Norton-Cuffy, Slater, Kerkez, Gourna-Douath."
+    "goc_h1: qiumiwu.com (https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGkeiPfBDDjW91h6925FocDxGXDx4JFdh71lIUU1YEdQaH57GrkynOBYEr1zT7lOiAwFXhfHGhNGhdovTxc5tTdr7bVm4S0GnYEgx676uQZHaoO7T0zuYTsCHLTVdYxu7ZmnR2S) ghi '半场角球数据大致为1-1或处于胶着状态', mâu thuẫn với sofascore.com (Liverpool 7 góc hiệp 1) và baohatinh.vn (phút 37 đã là 1-4, phút 49 là 1-7).",
+    "goc_ft: baohatinh.vn, baolamdong.vn và foxsports.com ghi góc cả trận Hull City 2 - 7 Liverpool, trong khi 365scores.com, skysports.com, footballwebpages.co.uk, telefootball.net, qiumiwu.com và bongda24h.vn ghi 2 - 8."
    ],
    "thieu": []
   }
@@ -202,14 +166,14 @@
   "mid": "PL5795583",
   "tran": "Newcastle United – Manchester City",
   "tab": "PL",
-  "so_lan_tim_nhom": 127,
-  "vong": 3,
+  "so_lan_tim_nhom": 130,
+  "vong": 2,
   "so_sanh": {
    "ht": "khớp",
    "ft": "khớp",
    "goc_h1": "khớp",
    "goc_ft": "khớp",
-   "the": "LỆCH"
+   "the": "khớp"
   },
   "may": {
    "ht": [
@@ -264,106 +228,621 @@
    "nguon": [
     {
      "muc": "ht",
-     "trang": "sofascore.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTTTDxWoKp1xKqe1vRUT406GjeZWJw4AnQyK5L_xICtWtc9j1zvD-T3RV1DIuT_Cg_r5zYXsXGBSSL-44B-EcKqK4e_FrQ9wj_5ixk7DEEibwsG8uUa_mnVL3WGZkGaZn0fZEX8BFR9NnuxmpOU8Cxnhmyqv6aCwBVJDoVH3xD9eCqMnf_uKK8CXKIi-PE",
-     "trich": "17' (0–1) Erling Haaland; 41' (1–1) Jacob Murphy; 44' (1–2) Jérémy Doku, sending the visitors in ahead at the half-time interval.",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMX91bkfvBW9RCd5IUn2gl68BXZXEy1yV8pG0VrWSX8gS3ieQUhTYHNai12t1O_RQiV88G1Iff1cMHnzEiGEj_VtqJD9_ME2-4zuy_T9S0t6u_Ey4vWyjdh_TIEyUeL9WSAKbKXrIA5LSP7pJfH9p3fLM-7GGvN4Lxg8jCsMpgLWWZkvX_6017Dq_sfI2AzdyczvKPwPT8QiLTUHzBnm90fg==",
+     "trich": "Half-Time Score: Newcastle United 1–2 Manchester City (Haaland 17', Murphy 41', Doku 44').",
      "ngay": "2026-12-26"
     },
     {
      "muc": "ht",
-     "trang": "qiumiwu.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIsHg8CJLZ-wwR9xGXd-oI3hi9K_NUSU2sN4Isb5rRnbZp4scLqkXu9Uuj-co9Qn0knGDCS1BWJoxIVXlszRYNUxb1a9s5BUMD1PQJId3VjIea-l87bMDLvE2wezH_7ps=",
-     "trich": "比赛结果：纽卡斯尔联 1-2 曼城（半场比分同为1-2）",
-     "ngay": "2026-12-27"
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGj3FACFy2LDi6HkER5mHrCfREEVa2at0mSQYDopKXKa8VH5iJxp8JXpCBRd_RsVEtOoGbvEERIsO7Lj1K1Gc0UcQAVdSjsmXRsP8rsXgPodHl7jpLut29Ftb0iB5MF-1OsJXdrjVojP4vh3s8OFvwZpIxTHEpac_DL6Z98Rhjk5PNqy84hWZke0lU8l3wPIsSdxDBdem5FT0JeeTTajQ==",
+     "trich": "Half-Time Score: Newcastle United 1–2 Manchester City; Full-Time Score: Newcastle United 1–2 Manchester City.",
+     "ngay": "2026-12-26"
     },
     {
      "muc": "ft",
-     "trang": "theguardian.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsF52yb7vDFVqC_VJPYNZ6EdLrMZ08KkN-NKeg2V5PSsyqd6cvmcewOh7uALavhQkxtjqyCeLJ3OwKf-r3LJXVy6V08g9VfMxMXlc3fv_ZxL6nxfbQinEk9SC5AOhkDpgGabmyRm0WQMQTytVDJ0GsjGLNxuVtVCHnwp4E6lRPjoEk7sJyzDuZMtcdUleJkiajWyV7SkU6JiRUsg1xaICN_w==",
-     "trich": "Newcastle United 1 – 2 Manchester City. Premier League – December 26, 2026 (Boxing Day) at St. James' Park.",
+     "trang": "tntsports.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjJoqc9kbzFAJX9Uz80k3XeI_D-i9E2K7S552ULoFEcJjgWTZgsYQ9d-hoMBCdukQPyRNOPlb4yLBG7gEKZgAXZ_IVSKfyZHfPIebujloubD34pMpEwURMNlKGdY7-FKbP56XfvWK4z6JnXuBiwWeqrzn3Eh2GYiUCr7ZG3KB3fOirLHuTY9P4CopS9pzIKLB_YEB9wuj0ocstVzVAUyrWfk8l0a32Kz5xBX1yHaIcQFV1U58s4x4=",
+     "trich": "Newcastle United 1–2 Manchester City (Played on December 26, 2026): Erling Haaland (17'), Jacob Murphy (41'), Jérémy Doku (44').",
      "ngay": "2026-12-26"
     },
     {
      "muc": "ft",
      "trang": "skysports.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEkqzPSkAQnsTXQx4zys-6V05cc1BjSABG3BFcCsbqKfhJsEH94PNmmorjMVsrPizbY1qzvj9zOOoxrrlpmB-kACYuNdgtYfmqszE7jUNDiDJe7KzJtFjuOAcMTZyKpB4N7Vx7_-KLnBmOyXFpLtpVH2NHcNNyKpq679FtHHpQZQQeAoHbnK4wWO0mRNziM93mYJ5IVaNM=",
-     "trich": "In the Premier League Boxing Day fixture on December 26, 2026, Manchester City defeated Newcastle United 2-1 at St. James' Park.",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRJVEnux6Rn1ORFbaMhKfMPxchLrXWzlFmLHQ30mGEHYJNbUl7H6cPBYEXIAfdzTezjrlLNtEKpyUA9m6tXfZSReU5mVMQ19KUD4G3Rdg8NEnp0DLHFMY6kR-qIjgVWm_Tm-sj3Ag3tM_0E7N123iEOG2pZjmjHJj6baJHRN_DAAhb2H5quKMkRevd3jAxjigh5q-cLg==",
+     "trich": "Newcastle United 1–2 Manchester City at St. James' Park, Attendance: 52,473.",
      "ngay": "2026-12-26"
     },
     {
      "muc": "goc_h1",
      "trang": "sofascore.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqmkonJAWzFY2LUeVe9VUBDiyGF023R5JNbmsKYdSnUnktW1HErDW7BjxUq0oMEwvbARZUIxWuNknwzsLdOdkQCawyK4UYS89NmqoPlaK7qXEghgon35P6uiMRz6Dv5yYV628xlsn-fN7xQP6VxuE0GgmBhfnj9KfNBCUYwO0-2K_nSYU9vjpb2rzwyRnT",
-     "trich": "First-Half Corner Statistics: Newcastle United: 3 corners, Manchester City: 1 corner. Total First-Half Corners: 4 corners.",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjb_XJMJKMBXExXmFZ6u-ES8t3Fg_EsaGCCHf4KjhLm6P6_kkw4wIjhqlc4hdsl7conSyG1lcL3poOS3Xhvj6Lb04uK5UYAQbjqKH7B06oYx-3i7GNmlc0uojO9cHsxGRwrzua_XU6K44CFhYDHSQYkwLsFTBsUYe984fPdpfrCvgr-OgE02yQmMTe8mbq",
+     "trich": "Newcastle United (HT): 3 corners; Manchester City (HT): 1 corner; Combined First-Half Corners: 4 corners.",
      "ngay": "2026-12-26"
     },
     {
      "muc": "goc_h1",
-     "trang": "whoscored.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9qjnRtETXrAxzid1S3Mpd7V3HpeKM23hO0zEr1M9CuGR9SVQ4Pfqm-2S7X4V8T_qDNzJMB85JXHAhQZfOHLUEN-P6AZ1GfhQikWTmODNu1VvOFBKJXacjPK-LPmK9xdWjtgeRL6oFUwGPRWHLI-IBzYIjVrOrPkh2ErMh6X8CJNAa5QJOjDFAEn_mNzl8Kt-0eeb1FpXOLC-ngyw8kAo=",
-     "trich": "Regarding the corner count specifically at half-time, Newcastle United led 3 corners to Manchester City's 1 (with the match finishing 6–4 overall to Newcastle by full-time).",
+     "trang": "yardbarker.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPDLb900IkKest4poEnP9qtmEyuTGgj9qbrJ-RHJGfHyN83oO5MdqxFNr-Wf68tww3_ax5CUP9A2JNc4HzK4H4MEojGWCBPEtDkUrGvkFdxGB4GdjgkNq_rxpYGBvK6-0CgnC3BLLI6C0abFTj63DSJqf2fleW6oRPrjEDj3LZGeNtk1TUnbmzu_ezjDliM2pMuw2JD0cusq1wa3NHNAKhRuXnkF69hrGWFRIAeJQT",
+     "trich": "Newcastle United (First Half Corners): 3; Manchester City (First Half Corners): 1; Total First Half Corners: 4.",
+     "ngay": "2026-12-26"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baohatinh.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE6yI8G2K-ky2dl5J5s8_ZiY1f13f9klIIlYIJYvX0dH8l3FGKqkRJW97FoCca9RNAER-dsEkbeBp6BbDgsuyPaHRKzcRjfyxM7JyTaaKvao5MBZZlPCjwGvYdUsx9QzLIqKDTXgGjFvpJM04pF7TLODquAfsY1m7eXh5JPqc83FVacukvCk2tH_IBVzG9aPVcH8MOLNqPb",
+     "trich": "Số lượng phạt góc hiệp 1: Newcastle United thực hiện 3 quả, trong khi Manchester City thực hiện 1 quả (tỷ số phạt góc hiệp 1 là 3-1 nghiêng về Newcastle).",
      "ngay": "2026-12-26"
     },
     {
      "muc": "goc_ft",
      "trang": "skysports.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9EjGksuAa0P8MwiTUJHZoVCWSqOG4pWIa_Anj-RDghE2-u6FekXIR11lVHhhCXzdntM4wvSMh4EU3Q_kfq6Az83qTjCOMHZql2BvLtpEAABvGGYV6hmA0z5EiwEjIeVsoOwB46XjMIupwA9n7HWSaTo1ORV0phFn6Lg4RXaPlV-ohn-Tcroz_sENczKGc2-ggPH2oL64=",
-     "trich": "Full-Time Corner Statistics: Newcastle United: 6 corners, Manchester City: 4 corners. Total Match Corners: 10 corners.",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3tQBHqJxnj9JTslKq0ObT7OgRrA7WBiKbg414xBeh_HPOzDS91RizDaYoZtndX1SxA7ix_oGMH5pbXXs1YsCywfW0-eBgXF2jK-ydNRE8FMd1wkPoAFt9gXMZkvXQi72-U-Bh_R2GECCiIp3ZjLzKh3KAztRTWTJL3RpNgDXgNoil-DnZhVukz8qVbnbaiMAJYzt2oQA=",
+     "trich": "Corner Kicks: Newcastle United: 6, Manchester City: 4.",
      "ngay": "2026-12-26"
     },
     {
      "muc": "goc_ft",
-     "trang": "whoscored.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjSp_2YHUnave7Rt1f0hR0m4kKHcJpVuj22vAp9PWVSKcDs7ELLFIbAjWbStBAFYfgOMtPjJTD-LnNVhV9JpCkLM9_Ft8s8PWUaKNTJBTBKEc8hOrxFn3fzfwjU3dAYsqJDtKKknJbaxKiODTLFOz4f_IxzKBnrWwcVycEdLmd2mTENMGXgN1a0b0aGv4vkS2uh_bvkkY-ph3mN5hV6Q==",
-     "trich": "ending with a total of 6 corners for Newcastle and 4 corners for Manchester City—totaling 10 combined corners.",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKqAILIXApAqk38I0LkpwV42jmbRPKdVYQcqwG_IDnB22vvE7BpQ2AGr3Mns8skV9sIbXJmxHvpGMC---Ttvk_o41eBhrI6OcuMS1UT7WX2W-0WoDJybUNsw3trXzuXdypfUaK4ae6INE8HjMmZKpLZbC1uWC06zsOb0lEx4jrfeMcZg0lG5fyTvcuJjOvr1gaAKNxkSAfrg4jg9w=",
+     "trich": "Newcastle United: 6 corners; Manchester City: 4 corners.",
      "ngay": "2026-12-26"
     },
     {
      "muc": "the",
-     "trang": "mundodeportivo.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF55_z10Vw42Ck7ZQyiBCvw0pOWFdpocd_ZGGPkqBykGsHyvvzLgD2MgVZiW7U5aJhB8a9TW57vAwElp0GMw9E3nydmlrncNwIuRfuBMCRN9eQ-prlm3AeyBKJNcUHZ5KXtZwmY5dmE02sGRyCesOSFFb__ZVC4Rtab9ail-UnYlWbZlzQV6Bnvq-Mbg1R2N7Pj_LXKpyls_wXg9zYJH9IeLAKY_a1UKygY4GmrSI-NICKxDgFJ7dfx9YtkuTXwEEICZwE5Uy4MlGquWAd82v8mV0bhy4g=",
-     "trich": "Tarjetas amarillas: 0 para el Newcastle United y 1 para el Manchester City (recibida por Rayan Cherki en el tiempo añadido, minuto 97). Tarjetas rojas: 0.",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3tQBHqJxnj9JTslKq0ObT7OgRrA7WBiKbg414xBeh_HPOzDS91RizDaYoZtndX1SxA7ix_oGMH5pbXXs1YsCywfW0-eBgXF2jK-ydNRE8FMd1wkPoAFt9gXMZkvXQi72-U-Bh_R2GECCiIp3ZjLzKh3KAztRTWTJL3RpNgDXgNoil-DnZhVukz8qVbnbaiMAJYzt2oQA=",
+     "trich": "Yellow Cards: Newcastle United: 0; Manchester City: 1 (Rayan Cherki in the 90+8' minute).",
      "ngay": "2026-12-26"
     },
     {
      "muc": "the",
-     "trang": "besoccer.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjgUN_cmcuSwQSrwWxRHu8rJzYVgbkaEpzC4yia2liuHw5bVog_e27Jcm6RNMaNbAIwxSYba0Grqdt9RGpWEBixs3zf8FFAUr6m0VUPe71CN-aiYAtYQB8BXdJ62ItJTmmSljabM7F7uDcKnVNWYR6X8mYhewmzd01rNHknjp2sfJo6bhOXLDnxyRuwgM=",
-     "trich": "Regarding discipline and cards, BeSoccer's match details show that Rayan Cherki received a yellow card late in the match (98').",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "abola.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBpRbYgkspMzUDnM1Y3mNIJBAcp5QpvAwufjHbqM_Vtn7ZYYmZlkvTQ5JlWJtFwEU21PBhU94l2_J8cvLrO5eEqRrkMk5YPRnCToYGHclVk0zcTexk10cd8Ho3pqDHIHEQHNjBxXrLnQxQNarhDIHSdN80DSjCKDl637kUemjgi64l3A==",
-     "trich": "o avançado francês Rayan Cherki do Manchester City viu um cartão amarelo já na reta final da partida, aos 90+8 minutos.",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "goal.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6kE2zLipfoj9dFVG0g2BWd1hPNLWtSPmN1bQLBIniHAhCU6JdQ4Gu6TGQ0Cf2CI128KhFHt17uzuCh4CxDrAAeqX-17QhoFcF4UXFAkZqmqYwuffEvZmfVdLUH05kf3vvQcnamla3a_X4i3VDKhQrz9VIJL107yWfh9JrwHBZgtXN4YpS5Py7DnRRC6huPIgZPMh4N6thnePWEB2s9WITcyHX0x0w8jmWlG_rJON9mE6Z_PWKIJk8E3JMMEiVS9hKTA==",
-     "trich": "Yellow Cards: 1 (Manchester City received 1 yellow card, which was shown to Rayan Cherki deep into stoppage time at 90+8'; Newcastle received 0).",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "365scores.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGr2q8hVaOKe3evBYi4FeUBsCvGk1Rt6HZJMPAnvJ-3GRl_56lRCDmTL0tRu_KPRM5H0BqzvH-qsZbbL6zaXhNf6QDG57JBh9cpx0bw-R6dNKzfPkZ3V0TWIeRQx0Yxp6lY5ZmvmVGIhB6pm0lUJUsuoHjLuyTIVsTEtUMdP6K-",
-     "trich": "According to 365Scores match details for the Premier League game between Newcastle United and Manchester City on December 26, 2026, Rayan Cherki received a yellow card in stoppage time (90'+8' minute) for a dangerous foul.",
-     "ngay": "2026-12-26"
-    },
-    {
-     "muc": "the",
-     "trang": "chroniclelive.co.uk",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGed_f685pW_7D_EOQCywvX0mG8tnxFtsdMrGMrGfGUPrUQT9xe6j-96usnTUGwNK_pmrhRBmy2SVuKG0l4JoGwHy95_qqPADBoqh27bL5fMxn6o9jaksg8kggrmOHJBV9rg9WpM8Y6q15C3g6eg-x6RDzfJilvTtUAqGhWcBGTB9tgETuq-75_71SiazXmk8o3whaXNw==",
-     "trich": "Manchester City's Rayan Cherki received a yellow card late in stoppage time (90+8') during the closing moments of the game.",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF70XuXtTqeWZsZHKuP0psk2S_yFX7rO-iXKda-MpavAH4IndXeH3uiZ4fhEuKqDa1769RwuQfKwa0CWwya1JWASa5hmpXmwQy3-8zBP4B3yZbpkKId8J_O67VWzN29T8vLLUzKtOgR8wsp3oBuNRmzLhXsxgt4b61SLqUVO2JJ5Xos51W8ej8pjOGSf4BZZQ2lf4-67Yl-9VQs59wDSg==",
+     "trich": "Rayan Cherki entered the match in the 81st minute, replacing Jérémy Doku, and received a yellow card late in stoppage time (90+8' minute) for a foul.",
      "ngay": "2026-12-26"
     }
    ],
    "mau_thuan": [
-    "goc_ft và the: bet365.com hiển thị phạt góc Newcastle United 3 - 6 Manchester City (tổng 9) và 0 thẻ vàng cho cả hai đội, mâu thuẫn với skysports.com, whoscored.com, sofascore.com, 365scores.com, chroniclelive.co.uk, mundodeportivo.com, besoccer.com, abola.pt, goal.com (phạt góc 6 - 4, thẻ vàng Newcastle 0 - 1 Man City cho Rayan Cherki).",
-    "the: mundodeportivo.com ghi nhận thẻ vàng của Rayan Cherki ở phút 97 (90+7') trong khi besoccer.com, abola.pt, 365scores.com, chroniclelive.co.uk, goal.com, skysports.com, whoscored.com và futbol24.com ghi phút 90+8' (98'); một kết quả tìm kiếm riêng về đội hình/thay người cho rằng không có thẻ vàng nào được rút cho Rayan Cherki."
+    "goc_ft: Một kết quả tìm khác trên skysports.com (https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMu_V6EqVFYHH5WG-nkBgtoE8_K69T42-zdP6bbMOe3Fbp7CnvYT3hzIJour0KUMiyMT8hUoSxD1t_0SEIDXd9g0apQihm-sqCrpdhzFPINKSfbmrLmloRa5ec2I81OuYi5UTKPDrJ7ZdG9QZ1wS0-fWQKrJjUgjycTGZmrMj1P7YGbg9BRVqL) ghi Newcastle 5 - 9 Man City, trong khi skysports.com (tìm kiếm khác), theguardian.com, 365scores.com, foxsports.com, lvscore.com, totalfootballanalysis.com và bongda24h.vn đều ghi Newcastle 6 - 4 Man City."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795576",
+  "tran": "Coventry City – Chelsea",
+  "tab": "PL",
+  "so_lan_tim_nhom": 130,
+  "vong": 2,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    1,
+    3
+   ],
+   "goc_h1": [
+    2,
+    0
+   ],
+   "goc_ft": [
+    5,
+    1
+   ],
+   "the": [
+    2,
+    3
+   ]
+  },
+  "anti": {
+   "so": 3,
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    1,
+    3
+   ],
+   "goc_h1": [
+    2,
+    0
+   ],
+   "goc_ft": [
+    5,
+    1
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Malo Gusto",
+     "doi": "khach",
+     "phut": 50,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Maxence Lacroix",
+     "doi": "khach",
+     "phut": 81,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Gustavo Hamer",
+     "doi": "nha",
+     "phut": 82,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Roméo Lavia",
+     "doi": "khach",
+     "phut": 91,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Caleb Yirenkyi",
+     "doi": "nha",
+     "phut": 97,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxReUpofahADjCxltlABkh-tItmM0DpLkniyDo02pws-wgNuWprxHCsPD7XenQOYLGlPzNxM1bux58n4vx9mvCEQwTOCgAYNVbSZplHSbJznfr6tDmeSfAVqDsLTYkdab4E8AMWP__iUImy79uX1dHXE2Uz5JOQwFAdrzxs_DnqHMlxXBxmW23_01Z9AQckKjCvnKHrrY=",
+     "trich": "Half-Time Score: Coventry City 0–1 Chelsea.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ht",
+     "trang": "chelseafc.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQErqvxQp-4NSiO1AXmWdNEMgSpNN_2SMe7_Bf3B4ZkVzftTR7hPmrwrzj7CGDFy4VmOYzuLS8_yEUlvLqCi2Kl2uolg9r7a2iGM5mgTWr0trpj_5FnovWBYQ4_7Ywm0pUelodCb0ScUI_YAlONvMCezgKOrEtIg3dudJb5OA6mPWRKG3F_NujtF54hncjh1ElFp5KIgZE8Kvgr6",
+     "trich": "07' – 0–1: João Pedro opens the scoring early; half-time score was 0–1 in favor of Chelsea.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaw9zGwzEb5jWnrpRhW4fLZC6FqKoMi5dVezPWAG-kR370eyzlhpM8eJqD1LULQfhUg7fOEpOu_hyq8u90zaRVEgq9nfRwZXhXWRBuXYV6cjOOOx1W6ZvLekI-nt5dxbZJ4-KMR776sMyg0xNOY2029Zlc5T5G-dozhnSEDQQ=",
+     "trich": "Chelsea defeated Coventry City 3–1 away at the Coventry Building Society Arena, courtesy of a hat-trick from João Pedro.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "premierleague.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDhho7dDpZQj1tQ0QgMIIyZ_SN_lD0Mm9s6GDZVxKaxTIT9FGWLZTGlLtFOdwOkWo7klCJMro32XDFTV4JVT3HaGFVyzx5rWO8-0sc7jRwzFAHoUrEFUBMAvKKTxkr8SPNGIT1cuqYe_5XBJkWTDMR2-4b9nAb04lICbF8Hw==",
+     "trich": "Coventry City 1–3 Chelsea (December 27, 2026), Premier League (Matchweek 17).",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "163.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXkJSvicgwTxPNvnWCz4dL3Kjg0YieFO9UAJMU2T3ArP4UHGFvxex-856l86hV2I7FcXuRHJ_2nZH_S_OAsdWep2yivAPNJghdc_qBEUqnFUDAZFx0rv2MtSlWPUdVg20L5BFsF_EfLYuxkzRvdTxZIV-EeJkRM2GHw4BFgLtLbwSR",
+     "trich": "在上半场结束时，切尔西半场角球数为 0个，而考文垂拥有 2个 角球（全场角球数最终为考文垂 5-1 切尔西）。",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "playerstats.football",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBDkNtjGP_02lAw40ftSihWSE3RP8y6AjIIHUqmzoyYorqpSxidTqfalA7Gmo4VM0H1YZIWrDK7FKi_ez_D7sNzuZ9hppcWyRJP5REH9i5zQ5pMe4jrF1xoLPb0Uji0yu4TfXHOUh6PvG_7JSsYK7Do5cpOCyjqjvi7a8=",
+     "trich": "1st Half Corners: 2 corners total (The 1st corner of the match was taken in the 12th minute, and the 2nd corner occurred around the 30th minute).",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJCkIxk3N4B5fa1gOOEJqrUlF-CBva5B7OKkWVHz_BoSLt6ot29wDTteIaA8bm9i98C3xR_ImoQcLUX2WTT2a_J85yQsII1RQjlsl-XMvDG7YJRqahG7YCUcM39B9H1b310lGH-Mq4kIL6ykY9p91W1lLK0pOsko_j4kZhkQXxwv5l-QgVPRUU86TvMzycSoA2",
+     "trich": "Thống kê phạt góc: Hiệp 1: Coventry 2 - 0 Chelsea; Cả trận: Coventry 5 - 1 Chelsea.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "reddit.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHOz1quLOoOAdlxY8-MVtH-iVWhFrR21wyQVFRHTfFyQhmc79sTU-toP0uE48sLK5pcY9M2B5kkO5wX_xgbZE03D5iC2phEDMna77mC1JJ9k0zuJb6ybbJHga8WRgeLJrcgn79RjOm1n2kA_Q9oMTkNJ5prM3OcVYxYmdSrnJGx2udLoGlT6xbLX1IlOn7hYZ7-qSLvWkWm",
+     "trich": "o lance de canto do Coventry aos 30 minutos cobrado por Gustavo Hamer.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0a0KDoW5YZ0vL-9dW0YbsmkJeVhPxjll3siaUzjFcVW223H-i42y9PMaIxKDOdj8A0tfl0DnDIqq0lo22JvMKL-RnKDCzc-ZfElFnORiBM31dzFQviMkEk8oq_Fb6IEhDvsv68B-KNUHsEW3tWmlOciVjaolbOrN2OLEFnuAHNu3uFW8OWJs7w-NV",
+     "trich": "Corners: Coventry City 5–1 Chelsea.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF7yUfr2Jur6vY_2Qt1ItWq1_gRFDE_oJ0AA9be7P-LxPdAh4wHHl-QXJ2YNFHHI5o7mPOs-nGonC7MZ3-oye2YBd0QxDuLSCw_BKM_ywzsAzoOfWRXCs-BpBmWcY_zVXWl6PsVUlZ1ao3J5cu1yVjf-GsoJ_lt4AVrXg5Ip1b8Of5JUt-PLwNHj00ExB3jKpzZ084Lzs=",
+     "trich": "full-match corner statistics finished at 5–1 (with Coventry winning 5 corners to Chelsea's 1 over the course of the 90 minutes).",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "football.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFgpKOc7nbon_gOmb2QHgZXo8FUPfasr-GsFhDiwcRdR8ire5uX2Wz0SpKoC2v7-tbH3o7YU46VFikgfmX2_HKkC7GJxSOs4e6NBcCM3o7-AVz_MEdjRE83Wh0PBVk=",
+     "trich": "Chelsea bookings (3): Malo Gusto (50'), Maxence Lacroix (81'), Roméo Lavia (88' / 90+1'); Coventry City bookings (2): Gustavo Hamer (82'), Caleb Yirenkyi (90+7').",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "sportinglife.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEz0i0zyLLEjfAtxbNx_Fh8zaTOghkvGoRJtnc2mc_B4AAzzE8OOKr2mnLBaCFGmsl5ohvKga4eP8dqoR89KdIUE7R6HS6mPQ8v_5mX0Wl4kKJ4vBxhPYql39T_tcqxVfC0vVaByi0ejk-AQs1hH7JaMUzstLMNfaEIZyfXhiMxG0lfyXhP0h2BjqyL",
+     "trich": "Maxence Lacroix yellow card 81st minute for time-wasting; Roméo Lavia came on as a 75th-minute substitute and received a yellow card during stoppage time (90+1 minute).",
+     "ngay": "2026-12-27"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: qiumiwu.com (https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZwCl0vVIwguxEYMJr0K0vvXjHgH9L-pycCdLy_KfhvYE8RUuTDOaOr0xd-e6s3s_l_mR7ixb8GrvezXC9r6UiL8XGRZhCCrPXW1PT1MP3geacpjha6whi7r0AGTW189e3YvZN) và 7m.hk ghi phạt góc hiệp 1 là Coventry 1 - 0 Chelsea, còn baohatinh.vn (https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF23Ws6IlxIY-lTNb1NRM7xx_YmuZpD1wZm4DRkwiV-XkXRud38z6kMHMqT1dgkQysHOx2YBsY_azh6Aafpaio6CWGyFQCOYKHLu0EdTt73hFXbyHA84PJ_quIXFB6ZtjsvaNZ3renqdznj4s7YBSIbgdJYL9ZB3Egxb-lfzhGu8cN-M5g2nkE=) ghi ngược lại Coventry 0 - 2 Chelsea; trong khi 163.com, baonghean.vn và playerstats.football (2 quả ở phút 12' và 30', trong đó reddit.com/ssbcrack.com xác nhận cả 2 quả đều của Coventry do Gustavo Hamer đá) ghi Hiệp 1 Coventry 2 - 0 Chelsea.",
+    "goc_ft: Một trang trả về từ telefootball.net ghi đảo thành Chelsea 5 - 1 Coventry và sportinglife.com ở một đoạn trích ghi Coventry 3 - 1 Chelsea, mâu thuẫn với skysports.com, whoscored.com, foxsports.com, playmakerstats.com và baolamdong.vn đều ghi Coventry 5 - 1 Chelsea.",
+    "the: chelseafc.com ở một lượt tìm nói Maxence Lacroix không nhận thẻ, nhưng sportinglife.com, chelseafc.com (lượt tìm sau), cyprus-mail.com, football.com và baonghean.vn đều xác nhận Lacroix nhận thẻ vàng phút 81' (mykhel.com ghi 80'); Gustavo Hamer được ghi 82' trên sportsmole.co.uk/football.com/baonghean.vn (mykhel.com ghi 81'); Roméo Lavia được ghi 90+1' trên sportinglife.com/sofascore.com/theguardian.com (football.com/tntsports.co.uk có nhắc 88'/90+1'); Caleb Yirenkyi được ghi 90+7' trên sportsmole.co.uk/football.com/baonghean.vn (mykhel.com/365scores.com ghi 90')."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PT5887723",
+  "tran": "Santa Clara – Estrela da Amadora",
+  "tab": "PT",
+  "so_lan_tim_nhom": 130,
+  "vong": 2,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    4,
+    0
+   ],
+   "goc_h1": [
+    3,
+    0
+   ],
+   "goc_ft": [
+    6,
+    2
+   ],
+   "the": [
+    3,
+    2
+   ]
+  },
+  "anti": {
+   "so": 4,
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    4,
+    0
+   ],
+   "goc_h1": [
+    3,
+    0
+   ],
+   "goc_ft": [
+    6,
+    2
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Pedro Pacheco",
+     "doi": "nha",
+     "phut": 12,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Emanuel Moreira",
+     "doi": "nha",
+     "phut": 25,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Stefan Leković",
+     "doi": "khach",
+     "phut": 48,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Joan Jordán",
+     "doi": "khach",
+     "phut": 56,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Guilherme Romão",
+     "doi": "nha",
+     "phut": 76,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQER7Do-j0KARNslxkQfykSZ02P5e9sWV09-sUi8GN04qMC_LzJRP76NLIbZMtUoMDgGr7zS-c4i0L2mMw3VYLQPoyH8SJHBsNZuhXJ8YaVqtPeQTfWfNpMRCHw0eNeoEVtcmLlhoVHkJvEhONnUe1eEHWPreCpHaI4UofGM6ts=",
+     "trich": "Half-time Score: Santa Clara 1–0 Estrela da Amadora (Pedro Ferreira 43').",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ht",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjTfsUf3C18Yx2B97_obxD9vrCZPhIuMje2_nM48IRVfNCJtd5gs3VYD9pgOAmyVMpFWU9rq_qwSHxJ36DVd0wRzj8OIY4YggDM0Z40r7gEYiPy0yDXfyphPJo8fnliaNlJs169_W3C_S51NW3xcQ8KSExD5aJCO0pFNluWc2xcTHtgw==",
+     "trich": "45'+1': First Half ends, Santa Clara 1, Estrela 0.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "observador.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3j7kilb5vy9QM9kN1L5YSZLBAp3k_IeCDaks0g9o_gObPaE52IMAXRi-X54lZ0FsYyvtRb7vu8zKh1g7QHHLnzKWAfD0noCaC0dwQDiAkpVPwGaGm8-A-9xvzKDFWDfm0T0BYf-kEmzt4TvX09deZf7X5xO4i5HM1lwmp8NrI_ZkhaTLfWv-lv3v8h5MsClXZNjQ_IVVoeRX6DglIZ1FXheI4vg==",
+     "trich": "Santa Clara 4–0 Estrela da Amadora: Pedro Ferreira (43'), Luís Fernando (58'), Pedro Pacheco (68'), Luan Patrick (85' own goal).",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgiu6634ZwqrV7Q4l5Qd6nn49LSTMTN9GM-dGCbL88q40BkzA-KF9T6flhwCdI1Ty6XWgEIyLtPwhYHMPi_FjBQeUEfCdKeoK3MxSLc_VFbBcTjtJmuHhzwtkT6JKUdeS1MA7LPpnhEpCatQvP4iqE10nC0aefVlxhZsEi0OPXPU1oFGKj97a-",
+     "trich": "Liga Portugal Betclic, 27 de dezembro de 2026: Santa Clara 4-0 Estrela da Amadora.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baohatinh.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdl-kqvnRIiHphn2L_G0QNIvqMBNLe41QxPHArqr8M0XNnc07Cfvs7Gyr7mww5W5H6G63NvaSo0bdzAJCIKlnKOlZtz9fFV2tfBkmPVo1utPNle3VEg9q60PdlVNV7uambpDc5GJ0vsOiPXAInT8gyZNdSNbMkwb99DNWLye65Ke0kXQ_7tspVM25G6mc6",
+     "trich": "Hiệp 1 (tỷ số lúc đó Santa Clara dẫn 1-0): Santa Clara áp đảo với 3 quả phạt góc so với 0 quả của Estrela.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMXoDn3LRU7jxgI1gfMjwE4NWp2RQIR375ue8AgnDOzD1NGH0QmWPsg7yvKQLYq_N8wj7TRISeWagwJOIzoKBzYK8jv3ZSoqK1QExNETaI7r2DgDtvK5ZLnxH7qyTkBZi8csLmeORp2975JWFc4xEaHh9utkXsFRUnCmB5LYnMV0d6spCmo5c8F0a_Uo-_qTJZQKjt0u2Fzw==",
+     "trich": "Hiệp 1 (tỷ số lúc đó Santa Clara dẫn 1-0): Santa Clara áp đảo với 3 quả phạt góc so với 0 quả của Estrela.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGg5yfsp35ENxmWekYAVjRxL9YdGD_AwzqFsDcxkba6xsrQxC16EHC9Y3de0DlaVtXzshXV3c9e0dhroku4xgEPD3jfwCjM1yiI7F8KoTA=",
+     "trich": "Santa Clara: 6 cantos; Estrela da Amadora: 2 cantos; Total na partida: 8 cantos.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgFbPAEEBuRATKyl_mDZ8deFlVv8N8cBOMvVU0k1YiqB_96m5c8Xa0KQlTG25Ks_FEPv4d8cuWubXLLkPjnSfTC3osGG_N14HsdlWTv8opMm02hCbjEVPT-ek7mRZ86yvw2-gZtMusc2nzoEC3i45Vr2udnmP9WijE0ETWQ2Wtcwg7dudfi7RySg==",
+     "trich": "Total Corners: 8 corners; Santa Clara Corners: 6; Estrela da Amadora Corners: 2.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "canoticias.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEp-tiYmNUAjinVQRZP-h9Tg7w5B4a0Q-OxzkGX4WZcZwsYoOsMIsb4LIeLbw4B4ZHK0VlIHd_AbNCZuqAyBWcEvV8FEN7YW93OHS4TNAoUjjErQMvAzitsgdHLAnBBeIT87Ion9KqwhbdStQH5kDyGRsgrlHDvl4KHcy-mIU6gJpig",
+     "trich": "5 yellow cards (3 for Santa Clara, 2 for Estrela da Amadora): Pedro Pacheco (12'), Emanuel Moreira (25'), Guilherme Romão (76'); Stefan Leković (48'), Joan Jordán (56'); Red Cards: None.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFy7SOJNoNdjwVCRWalxGbxp0tVVW_PcrqR1Mbcmnow5LTTtoiQRRo7vR2VIVt4f4QuMfCa-pXcWA2b8-j2bss-vYhR3pLB-VniPYM63a7FVOpP_3KA0KVhYNx2HKaRGRdjWrSatCSPMeZd7GsSXRBl7ay0XXoid-6HRT1i6HSTmjuFTSiVTK1u",
+     "trich": "Pedro Pacheco amarelo aos 12'; Guilherme Romão amarelo aos 76' e substituído aos 78'; Joan Jordán amarelo aos 56' e substituído aos 61'.",
+     "ngay": "2026-12-27"
+    }
+   ],
+   "mau_thuan": [
+    "goc_ft: titan007.com (https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRw2twyZijzDzj4pQhTHekgsrA7ISTLU2V77oCqflrs1rWKXKysVvT8JctvzoBom_IUWyZXcIWBHFikP-0mCnebaX-iYMn6aWbQawRK2I=) ghi góc cả trận là 5-5 (tổng 10), và totalcorner.com trong một đoạn trích ghi tới 9 quả, mâu thuẫn với zerozero.pt, skysports.com, whoscored.com, oddspedia.com, quemjoga.pt, canoticias.pt và baolamdong.vn đều ghi 6-2."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795582",
+  "tran": "Manchester United – Nottingham Forest",
+  "tab": "PL",
+  "so_lan_tim_nhom": 28,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    2,
+    0
+   ],
+   "goc_h1": [
+    5,
+    0
+   ],
+   "goc_ft": [
+    7,
+    2
+   ],
+   "the": [
+    2,
+    2
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    2,
+    0
+   ],
+   "goc_h1": [
+    5,
+    0
+   ],
+   "goc_ft": [
+    7,
+    2
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Bruno Fernandes",
+     "doi": "nha",
+     "phut": 28,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Liam Delap",
+     "doi": "khach",
+     "phut": 49,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ousmane Diomande",
+     "doi": "khach",
+     "phut": 54,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Harry Maguire",
+     "doi": "nha",
+     "phut": 54,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGU7NGuTjhTH2-VBD8U-tyiMcOA5a7ENKBxtZhb1Y7PLEwi1Kuwr29LG2oRJ2eV7rd226ymUxTzRBDU8TE9OHLcYKCHNDbrv7hJj9XNPoeQZXwfk5wxsdFuO90g54LGUVzqPHd-WJXEzWlQWjreRtzfAaB3x2oVi7u3hoDRfAhW7xJuz0mNBq6TGMQFIXNKNIQpUmXzoZPkBuD-vI1qA7dM0xXz8-9Pv9Ef",
+     "trich": "In the Premier League match between Manchester United and Nottingham Forest on December 27, 2026, the score was 0-0 at half-time.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ht",
+     "trang": "zhibo8.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYw-ySkPBSqG-FESymQDXsrsdGU-SvGlAFSrZ1i8axDUQyZwriO_i6wYDcauVfSesIK7vFnQ2CaR07A-eEUhgBNo9eccm1AIcGIw5b-yoIJCzIaS1RTxhouFmNCcHkbTQgJtRZwMttwidMnI5AIjiMrvKu5GPDu1xkNw==",
+     "trich": "半场比分：曼联 0-0 诺丁汉森林",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0oEKM4Z3M3HM6ycQrmFqdNrZ9lxZhzPZprOLw9lWQ9GRPDOTO2momjBaleHxfT32kBppin_QL_hnVJ8Pfz6zBvwJcHYik8Y2kSuU2XMIIY6gWRYwlsJosnusvz-FOLrJ8PIFeKeHlA9p65hhUnIKbkMFNwoyxAftoGMRpCLRsPwwJugs1IR7YEOn2U0E=",
+     "trich": "Manchester United secured a crucial 2-0 victory over Nottingham Forest under manager Mauricio Pochettino",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "365scores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKp9u62EgxxgUEDFo3yRpK9BhR4oz5Od1JyGa-6BJEi0W9HsFkkZX8JyVMH8qY4IuSfv0QP3CgQnsgKGSXlAFfXL0HjyEOVBSw3c5HTp3vZoy_Wd28iNq9hYem_DWqEQq_AHC0g8K_tpxkVqPwjqhg1L0OavNAItG7GfdsZvVjfZRp9SgWLXifc-VI_r6J7pnuKTdzXTecynfO-qXHxku4dc0=",
+     "trich": "Final Score: Manchester United 2–0 Nottingham Forest",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGC9SgD9Gq7WLW_VvK6Nbffrvd4-OJd5Isyr1teOir-05tNig4FYdrk_c36yECarhmNwLvdt3BeoKyBmLNOVqVXaMNM3VeZzs54NUnl0IpI2xd2mvopTme_dbt9CpK0_4tgGqNIxWodTCpnz4l7jQBewfWMK-UsoZnBeIwh1TjhUDbKeMGvst08xjkScA-BXDxaha4DnG_TeAG0",
+     "trich": "In the Premier League match between Manchester United and Nottingham Forest on December 27, 2026, Manchester United won 5 corners in the first half (while Nottingham Forest won 0), resulting in a first-half total of 5 corners.",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "soccerhighlightshd.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESCKQy9xx2VlDZDzMDdkWZ0vjPI5RczOo-1pih2xtQ9ftl36YMg6DeN1ZrQ62u9Kq7VM67f1exFfu2NPAO9rVo2yOLfShplZDtbQKxQsxlcAnmOfZP2Jl3Hwr4VQc3-ctt0lL50ekT7E3EuROyX5I0PfypJ7q51nC16Xnp8XcxDf_TB2kJYyuqen5O6GnrrRlY",
+     "trich": "Calci d'angolo nel primo tempo: 5–0 in favore del Manchester United",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_uUSmCcbbEVagiiEHGVOAkhKONxbPyS-jhEwOeFOMOOS9luONHPR72cCwbXuiHKwLg3A7lXibUsww6f482o70V8z3xBDGtK5qs3w9cCIlXISfVXF7GsSu0gd4kzS5o3Rlg0wGOvf33Aya_Z0VHoFJ2mCcmR7FExfHQ_qAVTuzhj5ZQDlQSrBCnIr36L2fEguEeeTmB-jE9lQ=",
+     "trich": "Saques de esquina (Corners): Manchester United: 7, Nottingham Forest: 2",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "premierleague.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXhI5K-VUQK94f3ycffhyrDWEf3VcWx-nJV_PcPKIkYodegH-nd8dJYGCvnl3QYDT3e_xF068ZpcwecGPrS6v_wCReKtoQhLU58BQ8nvVz6SWFmxsbWLKyw8doD7Z-s5u8dHMhSnVOFtd0iF8SpGT09orHXH8xl2CHx1xN0w5PiMRMn0eXkoP5QS9lZrTUDRco",
+     "trich": "英超官方及部分数据统计显示曼联获得7个角球、森林获得2个角球",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "tufutbolero.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWcTJa8snPwxwE3dKloRvY1nVuPPQqhkBTSHckyUxMO2gW9sFUZAQhNqL-N8vj4FwYBBY9NKK-9A4VOGxD2pc1yso4ArKu9dW9UX8tvogOHg-JAVCHqA0ZmvSwyAw1vvnC_EuzKnfb-KGTy8QjiCLrsjbmzi5EAevLIDqHcfLsr4Tsc9ay_RS94KqEmenLj0-3RUxYR5g=",
+     "trich": "Corners: Manchester United: 7, Nottingham Forest: 2",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "tufutbolero.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWcTJa8snPwxwE3dKloRvY1nVuPPQqhkBTSHckyUxMO2gW9sFUZAQhNqL-N8vj4FwYBBY9NKK-9A4VOGxD2pc1yso4ArKu9dW9UX8tvogOHg-JAVCHqA0ZmvSwyAw1vvnC_EuzKnfb-KGTy8QjiCLrsjbmzi5EAevLIDqHcfLsr4Tsc9ay_RS94KqEmenLj0-3RUxYR5g=",
+     "trich": "Yellow Cards (4 total): Manchester United: Bruno Fernandes (28'), Harry Maguire (54'); Nottingham Forest: Liam Delap (49'), Ousmane Diomande (54')",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESqgWsmjgITE7Nl45y0gvJMbJN7kZhQCbUD0BHC8KKxyBrKAvJmUHzGongRyHfITSWAE1Yz7BI4P7jXJxoNEWsRskev4_F9jJ-5xfyIcO-K4z0gUp4qEWc7c6Ja97yZAcj6Ln4-MFdGpA5_i1YQLK_MzzSZrpkN0H3cl-Z9LaviIIJHQJlig==",
+     "trich": "Both Liam Delap and Ousmane Diomande started for Nottingham Forest, and both received yellow cards during the match (Delap in the 49th minute, Diomande in the 54th minute)",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "elpais.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7LSSOTdjZMceBYL_sxFv1bc_irWUx-UgEGIySz55Ap2YT2X4PZSpznmy_aGad8bsDzYR47R37-HPW0lGZjuP1YYZujydwe9Eu5cxYAV8sBA5a5e6ZoA1vDs2cdcGYOHAPUPcvn3ELZ7_MaG-M63qEyWUBt3cXXyXGjZCfBB7jbVz4FX9e4GCpAfoZ0gjPJgZ8KQ-HJ-2j8lXOU7uxbw==",
+     "trich": "Tarjetas amarillas: Manchester United (2): Bruno Fernandes (min. 28) y Harry Maguire (min. 54). Nottingham Forest (2): Liam Delap (min. 49) y Ousmane Diomande (min. 53).",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "dave.sport",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMX3BZGbaBJ8dTN1dJV-sBKm159ihCxlvaYK9nD3NSX-M1zw2-OzVGVsPmWKpLoCyetGhHcuWxDuDCn9zJc8xS3H_WYuyllkzhhhfBwJTwwdE8GmUR_1dy2tAlPRs0XTfZ6B4mpdr0K_-rGiU9maT6Bef_uwjWHcaKzzzeB-VbC9llSduc9GZA75Px",
+     "trich": "Yellow cards: 4 total (2 for Manchester United, 2 for Nottingham Forest): Bruno Fernandes (28') and Harry Maguire (54') for Manchester United; Ousmane Diomande (54') (and one other) for Nottingham Forest. Red cards: 0",
+     "ngay": "2026-12-27"
+    }
+   ],
+   "mau_thuan": [
+    "Phut the vang cua Ousmane Diomande (va Harry Maguire): skysports.com, manutd.com, tufutbolero.com, dave.sport, soccer365.net va nbcsports.com ghi Diomande nhan the vang o phut 54 (cung phut 54 voi Maguire); trong khi elpais.com, betora.app va as.com ghi Diomande phut 53 (Maguire phut 54), con zhibo8.com ghi ca Diomande va Maguire o phut 53."
    ],
    "thieu": []
   }
