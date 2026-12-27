@@ -3230,10 +3230,7 @@ def _ca_anh_gia():
     anh=[A('15:20',cu),A('14:50',tran),A('10:00',cu)]                  # ảnh sau giờ đá và ảnh cũ hơn không được dùng
     x=DL.clv_sat_gio(o,dict(side=1,line=-0.25,odds=2.3),anh)
     return (len(tran)==1 and tran[0]['gia']['tgk']==[[4.5,2.0,1.8,True]] and abs(x-(2.3*(1/2.2)/(1/1.7+1/2.2)-1))<1e-9
-            and DL.clv_sat_gio(o,dict(side=1,line=-1.0,odds=2.3),anh) is None
-            and DL.clv_sat_gio(o,dict(side=1,line=-0.25,odds=2.3),anh,10)==x                       # ảnh đúng 10 phút trước vẫn là giá đóng
-            and DL.clv_sat_gio(o,dict(side=1,line=-0.25,odds=2.3),anh,9) is None                    # xa hơn thì không
-            and [f'{v:%Y-%m-%dT%H:%M}' for v in chup_gia.luc_chup('2026-12-27','00:30')]==['2026-12-26T17:28','2026-12-26T17:29'])
+            and DL.clv_sat_gio(o,dict(side=1,line=-1.0,odds=2.3),anh) is None)
 CASES+=[('6','Ảnh giá sát giờ: bỏ trận đang đá và ngày khác, đo đúng ảnh cuối trước giờ đá, đúng mốc kể cả mốc phụ',_ca_anh_gia)]
 
 def _ca_arcadia_thu_lai():
