@@ -179,3 +179,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Điều chắc hơn: máy báo Tài càng mạnh càng hay lỗ. Tài EV từ 5% lỗ khoảng 8% (12 giải), Tài EV dưới 5% lỗ khoảng 3%.
 - Kèo thật 05–26/12 (PL, LL, BL): 37 kèo soi được, nghi 4/17 kèo câm và 7/17 kèo thắng.
 - Đang làm: `rules/soi_tai.py`, ket_qua.py in số đếm kèo câm mọi tab sau mỗi lượt chấm. Đủ 50 kèo câm thì chạy `python3 -B rules/soi_tai.py`, báo Nam NGAY ở chat chính, không chờ 31/01/2027 (Nam 28/12). Báo lãi lỗ trên mọi kèo Tài cùng thời gian, gồm cả kèo thắng. Không đưa gợi ý đổi sang Xỉu vào tin chốt. Số liệu và mã thử: /mnt/project-files/tim_loc_tai_xiu_28-12/.
+
+## 21. Giá vào so với giá đóng (Nam 28/12/2026 "Chạy thử đi") – ĐANG THỬ, chỉ để đo
+- 25/11–27/12, kèo bàn tier A/B lần chốt cuối, giá đóng bet365 đúng mốc: 85/89 kèo, giá vào kém giá đóng (đã bỏ biên) 2,7% (95% −3,8 … −1,6), 19 kèo tốt hơn giá đóng; cửa ngược kém 3,1%; C+/C kém 2,5%. RR 1R của chính các kèo đó +23,7R: hai thước đo trái nhau, chưa đủ mẫu.
+- Bet365 so với trung bình thị trường (104 kèo) và Pinnacle (26 kèo) lệch trung bình 0,1 điểm %. Góc, thẻ không có giá đóng nên từ 29/12 chụp Pinnacle 2 phút và 1 phút trước giờ đá (`khuon/chup_gia.py --gio-da`).
+- Hồ sơ, mã đo: /mnt/project-files/gia_dong_28-12/. Báo 31/01/2027: `python3 -B rules/do_luong.py 2026-12-29 2027-01-30`, mục 4. KHÔNG dùng chọn kèo.
