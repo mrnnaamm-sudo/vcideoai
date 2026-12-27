@@ -6,6 +6,8 @@ Trả lời hai câu cho từng giải và từng loại kèo:
      Chỉ tính khi cùng mốc; đổi mốc thì đếm chiều chạy.
   3. Giá đã chọn có tốt hơn giá SÁT GIỜ ĐÁ không: dùng ảnh Pinnacle cuối cùng trước bóng lăn (khuon/chup_gia.py),
      tra đúng mốc đã vào kể cả mốc phụ. Trận không có ảnh thì không tính.
+  4. Giá đã chọn so với GIÁ ĐÓNG: như câu 3 nhưng chỉ dùng ảnh chụp trong 10 phút trước giờ đá, tách từng loại kèo
+     (chup_gia.py --gio-da, ảnh ở ANH_DONG, từ trận 29/12/2026).
 Khoảng 95% lấy mẫu lại theo TRẬN vì các kèo cùng trận không độc lập. Kèo thẻ tách riêng (mục 29).
 CLI: python3 -B rules/do_luong.py 2026-12-23 2027-01-30 [--ket-qua 'results/ket_qua_*.json']
 """
@@ -23,6 +25,8 @@ from khuon.dinh_danh import cung_tran, utc
 DIEM = {'Thắng': 1.0, 'Thắng nửa': 0.75, 'Thua nửa': 0.25, 'Thua': 0.0}   # hoàn không tính
 TEN = {'hc': 'Chấp bàn', 'tot': 'Tài/Xỉu bàn', 'cor': 'Góc FT', 'h1': 'Góc H1', 'chc': 'Chấp góc', 'card': 'Thẻ',
        'btts': 'BTTS', 'tgn': 'Góc đội nhà', 'tgk': 'Góc đội khách', 'hc_h1': 'Chấp bàn H1', 'tot_h1': 'Tài/Xỉu bàn H1'}
+ANH_DONG = Path('/mnt/project-files/gia_dong_anh')     # ảnh 2 phút và 1 phút trước giờ đá, thư mục chung của dự án
+PHUT_DONG = 10
 KEO_CHAP = ('hc', 'chc', 'hc_h1')
 
 
@@ -62,19 +66,23 @@ def clv(o):
 def doc_anh(tu, den, goc=None):
     """Mọi ảnh giá trong khoảng ngày, mới nhất đứng trước."""
     ra = []
-    for f in Path(goc or ROOT / 'khuon/gia').glob('*/anh/*.json'):
-        if tu <= f.parts[-3] <= den:
-            ra.append(json.loads(f.read_text(encoding='utf-8')))
+    for g in ([Path(goc)] if goc else [ROOT / 'khuon/gia', ANH_DONG]):
+        for f in g.glob('*/anh/*.json'):
+            if tu <= f.parts[-3] <= den:
+                ra.append(json.loads(f.read_text(encoding='utf-8')))
     return sorted(ra, key=lambda a: a['luc_utc'], reverse=True)
 
 
-def clv_sat_gio(o, keo, anh):
-    """CLV của keo = {side, line, odds} so với ảnh giá cuối trước giờ đá của trận o; None khi thiếu ảnh hoặc mốc."""
+def clv_sat_gio(o, keo, anh, phut=None):
+    """CLV của keo = {side, line, odds} so với ảnh giá cuối trước giờ đá của trận o; None khi thiếu ảnh hoặc mốc.
+    phut: chỉ nhận ảnh chụp trong ngần ấy phút trước giờ đá."""
     if None in (keo.get('side'), keo.get('line'), keo.get('odds')) or not o.get('kick'):
         return None
     nha, khach = (x.strip() for x in o['lab'].replace(' (Khách)', '').split(' (Nhà) – '))
     for a in anh:
         if a['giai'] != o['tab'] or utc(a['luc_utc']) >= utc(o['kick']):
+            continue
+        if phut and (utc(o['kick']) - utc(a['luc_utc'])).total_seconds() > 60 * phut:
             continue
         t = next((t for t in a['tran'] if cung_tran(nha, khach, o['kick'], t['nha'], t['khach'], t['start'])), None)
         if t is None:
@@ -177,6 +185,18 @@ def bao_cao(keo, anh=()):
                           f'{"–" if k is None else _so(k[0]) + "% … " + _so(k[1]) + "%"} |')
     else:
         ra.append('Chưa có trận nào vừa được chấm vừa có ảnh giá sát giờ.')
+    ra += ['', f'## 4. So với giá đóng (ảnh trong {PHUT_DONG} phút trước giờ đá)', '']
+    dong4 = []
+    for ten, lay in (('Giá lúc phân tích', lambda o: o.get('truoc_chot') or {}), ('Giá chốt T−20', lambda o: o if o.get('chot') else {})):
+        S = [(o, x) for o in keo if (x := clv_sat_gio(o, lay(o), anh, PHUT_DONG)) is not None]
+        ab = [r for r in S if lay(r[0]).get('t') in ('A', 'B')]
+        for t, r in [('mọi loại, trừ thẻ', [r for r in S if r[0]['mk'] != 'card']), ('tier A/B, trừ thẻ', [r for r in ab if r[0]['mk'] != 'card'])] \
+                + _nhom(S, lambda o: TEN.get(o['mk'], o['mk'])) + [(t + ', tier A/B', r) for t, r in _nhom(ab, lambda o: TEN.get(o['mk'], o['mk']))]:
+            if r:
+                k = khoang(_theo_tran(r), lambda L: 100 * _tb(L))
+                dong4.append(f'| {ten}, {t} | {len(r)} | {_so(100 * _tb([x for _, x in r]))}% | '
+                             f'{"–" if k is None else _so(k[0]) + "% … " + _so(k[1]) + "%"} | {sum(x > 0 for _, x in r)} |')
+    ra += ['| Nhóm | Kèo | CLV trung bình | 95% | Kèo CLV dương |', '|---|---:|---:|---|---:|'] + dong4 if dong4 else ['Chưa có trận nào có ảnh giá đóng.']
     ra += ['', 'CLV dương nghĩa là giá đã chọn tốt hơn giá công bằng về sau. Biên nhà cái làm CLV của kèo chọn ngẫu nhiên âm khoảng 2–4%.']
     return '\n'.join(ra)
 
