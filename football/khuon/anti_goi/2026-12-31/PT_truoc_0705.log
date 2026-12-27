@@ -1,0 +1,14 @@
+
+Lệch Anti↔máy: C39.2 Estoril–Alverca tgn: cả Pinnacle máy và Anti đều chưa có giá; C39.2 Estoril–Alverca tgk: cả Pinnacle máy và Anti đều chưa có giá; C39.2 Estoril–Alverca hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0 1.877/1.943); C39.2 Estoril–Alverca tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1 1.769/2.04)
+=== vòng 1 rc=0
+1 trận, 11 mục thiếu, [football/khuon/anti_goi/2026-12-31/PT_truoc_0705.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-31/PT_truoc_0705.json)
+
+
+Lệch Anti↔máy: C39.2 Estoril–Alverca tgn: cả Pinnacle máy và Anti đều chưa có giá; C39.2 Estoril–Alverca tgk: cả Pinnacle máy và Anti đều chưa có giá; C39.2 Estoril–Alverca hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0 1.877/1.943); C39.2 Estoril–Alverca tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1 1.769/2.04)
+=== vòng 2 rc=0
+Đã sửa 2 lỗi cổng C33 trong [PT_truoc_0705.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-31/PT_truoc_0705.json):
+- `trong_tai.mau_theo_giai[0]` (C33.3): bổ sung đầy đủ `pham_vi` (`"Liga Portugal 2026/27"`), `tran` (`5`), `vang_tb` (`5.1`) theo dữ liệu FotMob (kèm `do: 3`, `pen: 3`, `loi_tb: 28.7`), đồng thời bỏ mục thiếu `trong_tai.mau_theo_giai`.
+- `phong_do.nha` (C33.8): thêm mục `phong_do.nha` vào `thieu` giải thích lý do mới có 14 trận (Estoril mới đá 14 trận Liga Portugal 2026/27 do trận gặp Marítimo bị hoãn vì bão Bruna sang 05/01/2027 và không dự cúp châu Âu).
+
+1 trận, 11 mục thiếu, [football/khuon/anti_goi/2026-12-31/PT_truoc_0705.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-31/PT_truoc_0705.json)
+
