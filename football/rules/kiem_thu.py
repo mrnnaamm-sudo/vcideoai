@@ -3884,5 +3884,34 @@ def _ca_diem_xi():
 CASES+=[('0','Điểm sức mạnh đội hình (ĐANG THỬ) – mức trừ riêng từng người, mô phỏng khóa trước, không đổi tier/R',_ca_diem_xi)]
 
 
+def _ca_soi_tai():
+    """Sổ kèo Tài bị câm (Nam 28/12): chỉ đếm Tài bàn cả trận từ 28/12 ra Xỉu; số đo chỉ dùng trận trước ngày đá; đủ 50 thì nhắc báo Nam."""
+    import datetime as dt, json, tempfile
+    from pathlib import Path
+    from rules import soi_tai as S
+    def keo(i, ban, side=0, mk='tot', **kw):
+        return dict(dict(tab='PL', mid=str(i), row=150, mk=mk, side=side, line=2.75, odds=1.9, ev=0.06, t='B', kick='2026-12-28T15:00:00.000Z',
+                         sides=[dict(side=0, odds=1.9), dict(side=1, odds=2.0)], az=f'FT {ban}–0 | Góc FT 5–5',
+                         identity=['2026-12-28', str(i), mk, '8456', '8455']), **kw)
+    ds = [keo(i, 0) for i in range(49)] + [keo(60, 3), keo(61, 5), keo(62, 0, side=1), keo(63, 0, mk='tot_h1')]
+    with tempfile.TemporaryDirectory() as td:
+        ghi = lambda ngay, q: (Path(td)/f'ket_qua_{ngay[8:]}.json').write_text(json.dumps(dict(ngay=ngay, keo=q)), encoding='utf-8')
+        ghi('2026-12-27', [keo(90, 0)]); ghi('2026-12-28', ds)
+        truoc = S.dem(td)
+        ghi('2026-12-29', [keo(64, 1), keo(0, 0)])                            # trận chấm lại không đếm hai lần
+        sau = S.dem(td); bang = S.bao_cao(td, lich_su=td)
+    ok = '49/50 kèo câm trong 51 kèo Tài' in truoc and 'BÁO NAM' not in truoc
+    ok &= '50/50 kèo câm trong 52 kèo Tài' in sau and 'BÁO NAM NGAY' in sau
+    ok &= '| Không có số liệu để soi | 52 | 50 | 2 | 2–50, -48,65R |' in bang
+    tr = lambda n, h, a: (dt.date(2026, 8, 1) + dt.timedelta(days=n), dict(HomeTeam=h, AwayTeam=a, FTHG=2, FTAG=1, HTHG=1, HTAG=0, HS=14, AS=9, HST=5, AST=3, HC=6, AC=4))
+    ls = [tr(5*i, *(('Man City', 'Chelsea') if i % 2 else ('Chelsea', 'Man City'))) for i in range(12)]
+    hs = S.he_so(); a = S.soi(keo(1, 0), ls, hs)
+    nay = (dt.date(2026, 12, 28), dict(ls[0][1], FTHG=9, HS=40))
+    ok &= a is not None and a == S.soi(keo(1, 7), ls + [nay], hs) and a['nghi'] == (a['p'] <= a['f']) and S.soi(keo(1, 0), ls[:7], hs) is None
+    ok &= abs(S.f_tu_gia(2.5, 1.9, 1.9) - 0.5) < 1e-6 and S.f_tu_gia(3.0, 1.9, 1.9) > 0.5 > S.f_tu_gia(2.25, 1.9, 1.9)
+    return ok and all(len(d) == len(set(d.values())) == (18 if g in ('BL', 'PT', 'NL') else 20) for g, d in S.DOI.items())
+CASES+=[('0','Sổ kèo Tài bị câm (ĐANG THỬ) – đếm Tài ra Xỉu từ 28/12, đủ 50 báo Nam, số đo chỉ lấy trận trước, không đổi tier/R',_ca_soi_tai)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
