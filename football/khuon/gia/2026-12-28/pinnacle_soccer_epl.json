@@ -1,0 +1,46 @@
+[
+ {
+  "home_team": "Crystal Palace",
+  "away_team": "Arsenal",
+  "commence_time": "2026-12-27T19:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-26T23:51:16Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Crystal Palace",
+        "price": 2.05,
+        "point": 1.25
+       },
+       {
+        "name": "Arsenal",
+        "price": 1.862,
+        "point": -1.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.03,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.862,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
