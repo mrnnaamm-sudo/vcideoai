@@ -147,8 +147,8 @@
     "tier": "B",
     "odds": 2.05,
     "ten": "Chấp bàn: Coventry City +0,75",
-    "res": null,
-    "rr_1r": null
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -280,8 +280,8 @@
     "tier": "A",
     "odds": 1.847,
     "ten": "Chấp bàn: Nottingham Forest +0,5",
-    "res": null,
-    "rr_1r": null
+    "res": "Thua",
+    "rr_1r": -1.0
    },
    {
     "ma": "K2",
@@ -292,8 +292,8 @@
     "tier": "B",
     "odds": 2.03,
     "ten": "Tài/Xỉu bàn: Tài 3 bàn",
-    "res": null,
-    "rr_1r": null
+    "res": "Thua",
+    "rr_1r": -1.0
    },
    {
     "ma": "K3",
@@ -304,8 +304,8 @@
     "tier": "B",
     "odds": 1.885,
     "ten": "Góc H1: Xỉu 4,5 góc H1",
-    "res": null,
-    "rr_1r": null
+    "res": "Thua",
+    "rr_1r": -1.0
    },
    {
     "ma": "K4",
@@ -316,8 +316,8 @@
     "tier": "B",
     "odds": 1.885,
     "ten": "Chấp góc FT: Nottingham Forest +1,5 góc FT",
-    "res": null,
-    "rr_1r": null
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {

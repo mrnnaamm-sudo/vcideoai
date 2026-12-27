@@ -1,0 +1,221 @@
+[
+ {
+  "mid": "PL5795577",
+  "tran": "Crystal Palace – Arsenal",
+  "tab": "PL",
+  "so_lan_tim_nhom": 39,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    0,
+    4
+   ],
+   "goc_ft": [
+    1,
+    9
+   ],
+   "the": [
+    2,
+    3
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    0,
+    4
+   ],
+   "goc_ft": [
+    1,
+    9
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Chris Richards",
+     "doi": "nha",
+     "phut": 9,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Darío Osorio",
+     "doi": "nha",
+     "phut": 48,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ben White",
+     "doi": "khach",
+     "phut": 48,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Riccardo Calafiori",
+     "doi": "khach",
+     "phut": 50,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Max Dowman",
+     "doi": "khach",
+     "phut": 54,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMyKqWB3a8InfEf5pLaYNoxb4aJlRWOqruZ9a-hDjbr0Udsy4EksCnqM0L39pbsOKTMvnbVp_eOFJ_Ar0uoimRTbt5_SJiGr1kgwFuuAXIuwZCoVuxu5t4bGxhHxTSBEOlpggRr3qaGgH6Mf1HYK8sIPxzCPfFaIFkH74_ReN8jhMSrKJIlduS-Y8amkGj62XzwXgM-NqtLA==",
+     "trich": "Half-Time Score: Crystal Palace 0–0 Arsenal",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsIUABSKwd4cKtH967lAOUuQKCL2U_kD1hcz_z7x2PdvLcwBkRhnpw2Fq_sgcpxkInS1fk1qpB9IG3Spqlt-sZWhGHUCGKKF3AQXDhp_dNp2nKEM8MRJ8pTOJd-72iGRO9QKm5CqSPwAQGREG1m2pAvqpaixAP8a2BbEIENjqlT6mhp4leHLKpDEeOALq6tBr_LE5gfFxz5oHahWfIX_UHcIFMgfbG_DMMHuFESzX1jbvoZFM=",
+     "trich": "the match ended in a 1-1 draw (with a 0-0 half-time score)",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgvKoR8cWzMB_qF1bBl4dpVSBlbLKbiuVcq1NPqp9v0Fco0GO7TNdpDvINyAvH050AprG7qRoi6pNPEOYaZk2CuYn33P24pOKmv-FZWezpyrMFWPglFAzfCvF1CNvxHXd0AGCIfLokva57Up4v98w6U-BxavFu8eBWjdWegIfqcSZHAXNwkHsj-TWJmbpXKcS-OzD_LRj1pq8=",
+     "trich": "Crystal Palace: 1 (Axel Disasi 80'); Arsenal: 1 (Kai Havertz 71')",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvGhMfyvWPzLomYj6y_inE1RLQWRwdW-cHmzQ-JDSbI0joP7idSgMo3DHYqmsyks7v5xdkVfjKJ6D85PsrmE3pjrzhReBIeRC6sdpOGG4bfLkCYZiTO_KfzxgF6bdllCtQYZRv3hSAILYjDNRQbBIz8Y8anXO6YJ2ksyiR5x-4YxAI_-oT8lva6nQx",
+     "trich": "Crystal Palace and Arsenal on December 27, 2026, at Selhurst Park (which ended in a 1-1 draw)",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbA3IA82MB6gWeedPDY_WbEIST2ikqcZSDz3gIYAed7hEXkZTOCu2txFRdhMUEg2jYLZqX34rw03vLAbG5vZgLWB-9eRtHu6nm9Wt_UhLNnQiO5t9QTGr0i0U3r6Oc3aRgNjvUYYG0arrWLl0Y5qRe50TTiQtICBnOLARDwdtJPlexa0gT6KHcZS4Lcje_li6vRzHFxyWUyQ==",
+     "trich": "Crystal Palace (1st Half): 0 corners; Arsenal (1st Half): 4 corners; Total 1st Half Corners: 4 corners",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "fc-arsenal.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEF4tn5yaHgkvXY9E_TPdyMIdbsKctOVwfYzkyoqyDHTJFF91vw3T3Dd8NxygLKNmos9OfG0-8xs6wjEIfoXk_pwY3oAJZrdmJePKjsDFKyJzYSdrYaxsuznnbyn9uh8Hn0H4rqiXma9Bi-K-MQeOWUsPvLyv4abCJ3KiXEKXynkDQqO8SGIwbxBrU_DpnDQcjj-UnEY--4nOPYdMiz3FrQnNaD-HIeoWHHI49d5Kd_65m-kpdaGveLFQNOxKFgQruPMNnj4bXg5qkDa6nhkLAm3czXwg==",
+     "trich": "Arsenal dominated the first half—holding 69% possession and building a 4-0 advantage in corners by halftime",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "usatoday.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVsBtR_8YK5RgnvmI0h64XogDRPnlEJG0m0oI3TRuTrrQcu5qhA7RwaVYijElfZQahlbnMyS4UuVevQfZlQVg5VP89EpwTryzNbEsLNElf_WBM3cZS-vguUCNngxCqXbEix9dylslZpzTdHJYrDC9grUJkl04UECgNlUWGRtyRrlTw4LN8r2i2-YngI9fAGlZYvqJYoP3clbTqt-QnxDYyPgjayl_2FZcrTe0ZEg2NbBOaDIw6O6xn832wEKyRgNiiGo9k5xqfEE9g8Uzj",
+     "trich": "First Half Corners: Crystal Palace had 0 corners in the first half, while Arsenal had 4 corners",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvGhMfyvWPzLomYj6y_inE1RLQWRwdW-cHmzQ-JDSbI0joP7idSgMo3DHYqmsyks7v5xdkVfjKJ6D85PsrmE3pjrzhReBIeRC6sdpOGG4bfLkCYZiTO_KfzxgF6bdllCtQYZRv3hSAILYjDNRQbBIz8Y8anXO6YJ2ksyiR5x-4YxAI_-oT8lva6nQx",
+     "trich": "Corner Kicks: Crystal Palace: 1; Arsenal: 9; Total Corners: 10",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNKlxXrrGyu9lHuNi9IP2LEl0w4bTCDEiKxRIn6btgMP4gf-pScuA3jNf6V6pWtsG29A6opKDSDox3ClX9D0orI33EkJIrHdmswi9CTP4_IN21DKuz9udQ2kxkpDNkNbq7WNWheGCKLE0QZs8pXO20CEGyDQmj2YcESYmqWoNeKztGu9iHoI-RT8TZduebdXZcwMMki2UWpsG7AdaeeyIOC6qN",
+     "trich": "Corners: Crystal Palace: 1; Arsenal: 9",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "101greatgoals.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaymARrqiB1Sc4W1EfFY1kf7tsa6NAghSelcvvm1AhF8cwe3ETHRSDGnG7B5YpMJwoC13wU-aYrB6fDCEOgAInHOzTHJlGqUk9biGxoeX2PtBtq56PhPcOAoMYWllv34NISQFZoG5mCEJclIt_-mE373sJdQ_Ql4XtniSibddQl9dxBHb1phkBgQ8UoIdYlxs=",
+     "trich": "Crystal Palace Corners: 1; Arsenal Corners: 9; Total Corners: 10",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsi8lYbyYEVAzY3tyKeP8DEtlNmVVWN5sL66PJ-xTnqC3NK5139go92NRdoLHREJIxX8iqJ-QBtvMGlHsK3ar_QSTyVIQGRpLfYSQCU8hFJ18qg_smd95oxyZ03NM8PMiDQNV4Oj7SDrrRtr9E7Y9ktncxqcW5s4BYWT7h9GIFXNjIHhn7",
+     "trich": "Yellow Cards: Crystal Palace: 2, Arsenal: 3; Red Cards: Crystal Palace: 0, Arsenal: 0",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "as.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8aeM2zeoopLSs70M_3Uzl_034me4IIpJ7gU7pk9OAivHSY5oj36LopOBtdLXehQS7QwA66qLOMrXqLdsElWqn5Xelb-F0hecruHVtgCBtvcbcSQihvfzu2FLqGPjK8ODAhkbxJ5iQeH1lQgxjAXFazA-H2Xw9CZpFPEsh32TlSd1GJ3WVrCyvFN6FIaR1XSeE9Zt4S8i5RHNWfS43VRwRC1O7iQyn-2HAIj9p",
+     "trich": "Chris Richards (9'), Darío Osorio (48'), Ben White (48'), Riccardo Calafiori (50'), Max Dowman (54')",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "cpfc.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHU59gFacpw3PUXDDw0NZjsOm77EUHg4MSwOT9QZ5xsMiDNnjqFGr5VJy7Isdn5HWXrT-pHHY45NXiW0tvRrSqqDI36TqKSEP4_ncgdOmVxjAZ_3NM9ZHhHVnftmfCj5bg9VQ1yzbm0YweJ7oAxQF_QFhkG8qowKKmQciVtoBeUf7tjgouYqBRIgLspXcYTxie6YjR8zWs=",
+     "trich": "Crystal Palace defender Chris Richards received an early yellow card in the 9th minute for a professional/bad foul",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHUpsfOHaf-omuNcUZUylwJ2uA6y_4z5RNM9tb-ZkXq7KYI7AWJMtDHUoTdyoUdPBbbsjr34q8Yjs6XS0AN-6bNpPmDZ_acBH3s_RK_cDLqhmQ-8pDMjhL3Or2Zl6fkC0qw15f0DKpJ6xObl_DHuwUH5lJCfSkoczUTZ4S4VboIeMZKT4ZB0O5jFn8DrPVs4NE9nUaG_XZxd2P-8Eb3t8Myr4ckoPC7YeGRLYVafoDkiwsQluEAd2W7ThuI7g8GxttDg==",
+     "trich": "48': Darío Osorio (Crystal Palace) was shown a yellow card for dissent / waving an imaginary card; 48': Ben White (Arsenal) was booked for a foul",
+     "ngay": "2026-12-27"
+    },
+    {
+     "muc": "the",
+     "trang": "dave.sport",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEn4y7OoMv07zBswT9_CIMoV9iWqI6_dPcKo0DyoTEbpijd9oM75ZlT3DZWjMsMGsdtcIbIfFsdhyEFoVDg1_b5gk8mKuoaokmioyg-G2D2NAEbIfH3Rfbh4QwqJsqNvD-XetixJCEGYld7uUMKxvwk8w=",
+     "trich": "Because all three players picked up yellow cards, Arsenal manager Mikel Arteta subbed all three of them off simultaneously in the 56th minute",
+     "ngay": "2026-12-27"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "muc": "goc_h1",
+     "mo_ta": "sofascore.com, fc-arsenal.com và usatoday.com ghi nhận phạt góc hiệp 1 là Crystal Palace 0 - 4 Arsenal, trong khi bản tin tường thuật của baonghean.vn / baohatinh.vn (trích mốc tính đến phút 25 và hết hiệp 1) lại ghi Crystal Palace 0 - 1 Arsenal."
+    },
+    {
+     "muc": "goc_ft",
+     "mo_ta": "skysports.com, vavel.com và 101greatgoals.com đều xác nhận phạt góc cả trận là Crystal Palace 1 - 9 Arsenal (tổng 10), còn một đoạn trích ngắn từ usatoday.com bị nhầm lẫn số liệu hiệp 1 sang cả trận (0 và 4)."
+    },
+    {
+     "muc": "the",
+     "mo_ta": "energyradio.uk và reddit.com ghi thẻ vàng của Ben White ở phút 47' và Riccardo Calafiori ở phút 51', trong khi as.com, oddalerts.com, theguardian.com, besoccer.com và skysports.com ghi lần lượt là 48' và 50'."
+    },
+    {
+     "muc": "the",
+     "mo_ta": "Tường thuật của abola.pt (và tóm tắt 365scores.com/reddit) không ghi nhận thẻ vàng trong hiệp 1 (chỉ liệt kê 4 thẻ từ phút 47-55), trái với cpfc.co.uk, arsenal.com, as.com, theguardian.com (ghi nhận Chris Richards thẻ vàng phút 9') và tổng số thẻ của skysports.com/vavel.com (Crystal Palace 2 thẻ vàng, Arsenal 3 thẻ vàng)."
+    }
+   ],
+   "thieu": []
+  }
+ }
+]
