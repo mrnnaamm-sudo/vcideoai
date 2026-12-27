@@ -1,0 +1,11 @@
+
+Lệch Anti↔máy: C39.2 Hull City–Leeds United btts: BetVictor 1.8/1.9 lệch Pinnacle 1.952/1.855 > 0,15; C39.2 Hull City–Leeds United tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 2.2/1.637); C39.2 Hull City–Leeds United tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.98/1.8); C39.2 Hull City–Leeds United hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.25 1.787/2.05); C39.2 Hull City–Leeds United tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1 2.02/1.781)
+=== vòng 1 rc=0
+Đã hoàn thiện gói dữ liệu trước trận `PL` ngày `2026-12-30` (trận **Hull City – Leeds United**) trong [PL_truoc_0730.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-30/PL_truoc_0730.json), giữ nguyên toàn bộ phần máy và bổ sung đầy đủ các khối web:
+- Định danh, sân bãi (`MKM Stadium`, 24.983 chỗ), `elo.hang_nha` (#141 ClubElo), trọng tài (`Thomas Bramall`, quốc tịch Anh, tổ VAR từ Premier League, mẫu PL 2026/27).
+- `bxh` (tổng, VĐQG với khoảng cách điểm, mục tiêu, và `san` chép từ `bxh_may`) và `lich` (`tran_truoc`, `ngay_nghi`, `tran_ke` kèm lịch PL & FA Cup vòng 3 đầu 01/2027).
+- `doi_hinh` dự kiến 2 nguồn cho mỗi đội (`FotMob (predicted)` từ `xi_fotmob` đối chiếu với `MyLineups` / `Yorkshire Evening Post`) và `luc_luong` chi tiết từng cầu thủ (ghi rõ mâu thuẫn nguồn: Ethan Ampadu đã hết án treo giò 1 trận sau trận Aston Villa 26/12, Jean-Mattéo Bahoya đã ngồi dự bị trận Aston Villa, Lewie Coyle theo quy trình chấn động não, Ryan Giles nghi ngờ).
+- `keo_them` mục 39: đã bổ sung giá `btts` từ `Unibet` (`1.88 / 1.833`) và `BetVictor` (`1.8 / 1.9`), cùng `gia_tham_khao` 1X2 (`Unibet`, `OddsPortal`); các mục chưa có bảng giá hai cửa công khai trên web (`gia.card`, `keo_them.tt_goc_nha`, `keo_them.tt_goc_khach`, `keo_them.hc_h1`, `keo_them.tot_h1`) và số không có điểm đơn (`trong_tai.mau_12_thang.pen`, `elo.hang_khach`, `elo.ce`) đã ghi rõ trong `thieu`.
+
+1 trận, 31 mục thiếu, [football/khuon/anti_goi/2026-12-30/PL_truoc_0730.json](file:///home/user/vcideoai/football/khuon/anti_goi/2026-12-30/PL_truoc_0730.json)
+
