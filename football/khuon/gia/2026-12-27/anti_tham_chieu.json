@@ -1,4314 +1,369 @@
 {
- "PL": {
-  "Coventry City – Chelsea": {
-   "goi": "PL_t20_2025.json",
+ "PT": {
+  "Santa Clara – Estrela da Amadora": {
+   "goi": "PT_t20_2155.json",
    "giai_doan": "t20",
-   "thu_luc": "2026-12-27T20:26:04+07:00",
+   "thu_luc": "2026-12-27T21:55:46+07:00",
    "gia": [
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card",
-     "moc": 4.0,
-     "cua1": "Tài 4 thẻ",
-     "gia1": 1.901,
-     "cua2": "Xỉu 4 thẻ",
-     "gia2": 1.917
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Santa Clara -2 góc",
+     "gia1": 1.98,
+     "cua2": "Estrela da Amadora +2 góc",
+     "gia2": 1.794
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card",
-     "moc": 3.0,
-     "cua1": "Tài 3 thẻ",
-     "gia1": 1.317,
-     "cua2": "Xỉu 3 thẻ",
-     "gia2": 3.26
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "chc",
+     "moc": -3.0,
+     "cua1": "Santa Clara -3 góc",
+     "gia1": 2.53,
+     "cua2": "Estrela da Amadora +3 góc",
+     "gia2": 1.461
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card",
-     "moc": 3.5,
-     "cua1": "Tài 3,5 thẻ",
-     "gia1": 1.592,
-     "cua2": "Xỉu 3,5 thẻ",
-     "gia2": 2.34
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Santa Clara -2,5 góc",
+     "gia1": 2.19,
+     "cua2": "Estrela da Amadora +2,5 góc",
+     "gia2": 1.629
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 thẻ",
-     "gia1": 2.31,
-     "cua2": "Xỉu 4,5 thẻ",
-     "gia2": 1.602
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Santa Clara -1,5 góc",
+     "gia1": 1.775,
+     "cua2": "Estrela da Amadora +1,5 góc",
+     "gia2": 1.99
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card",
-     "moc": 5.0,
-     "cua1": "Tài 5 thẻ",
-     "gia1": 3.03,
-     "cua2": "Xỉu 5 thẻ",
-     "gia2": 1.36
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Santa Clara -1 góc",
+     "gia1": 1.585,
+     "cua2": "Estrela da Amadora +1 góc",
+     "gia2": 2.24
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc",
-     "moc": 2.0,
-     "cua1": "Coventry City +2 góc",
-     "gia1": 1.833,
-     "cua2": "Chelsea -2 góc",
-     "gia2": 1.98
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc",
-     "moc": 1.0,
-     "cua1": "Coventry City +1 góc",
-     "gia1": 2.23,
-     "cua2": "Chelsea -1 góc",
-     "gia2": 1.617
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc",
-     "moc": 1.5,
-     "cua1": "Coventry City +1,5 góc",
-     "gia1": 2.02,
-     "cua2": "Chelsea -1,5 góc",
-     "gia2": 1.769
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc",
-     "moc": 2.5,
-     "cua1": "Coventry City +2,5 góc",
-     "gia1": 1.662,
-     "cua2": "Chelsea -2,5 góc",
-     "gia2": 2.18
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc",
-     "moc": 3.0,
-     "cua1": "Coventry City +3 góc",
-     "gia1": 1.498,
-     "cua2": "Chelsea -3 góc",
-     "gia2": 2.49
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "cor",
-     "moc": 10.0,
-     "cua1": "Tài 10 góc",
-     "gia1": 1.943,
-     "cua2": "Xỉu 10 góc",
-     "gia2": 1.909
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "cor",
-     "moc": 9.0,
-     "cua1": "Tài 9 góc",
-     "gia1": 1.532,
-     "cua2": "Xỉu 9 góc",
-     "gia2": 2.47
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "cor",
      "moc": 9.5,
      "cua1": "Tài 9,5 góc",
-     "gia1": 1.73,
+     "gia1": 2.01,
      "cua2": "Xỉu 9,5 góc",
-     "gia2": 2.12
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "cor",
-     "moc": 10.5,
-     "cua1": "Tài 10,5 góc",
-     "gia1": 2.15,
-     "cua2": "Xỉu 10,5 góc",
-     "gia2": 1.704
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "cor",
-     "moc": 11.0,
-     "cua1": "Tài 11 góc",
-     "gia1": 2.46,
-     "cua2": "Xỉu 11 góc",
-     "gia2": 1.535
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "h1",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 góc H1",
-     "gia1": 1.806,
-     "cua2": "Xỉu 4,5 góc H1",
-     "gia2": 1.971
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "h1",
-     "moc": 4.0,
-     "cua1": "Tài 4 góc H1",
-     "gia1": 1.532,
-     "cua2": "Xỉu 4 góc H1",
-     "gia2": 2.38
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "h1",
-     "moc": 5.0,
-     "cua1": "Tài 5 góc H1",
-     "gia1": 2.12,
-     "cua2": "Xỉu 5 góc H1",
-     "gia2": 1.671
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 0.75,
-     "cua1": "Coventry City +0,75",
-     "gia1": 2.12,
-     "cua2": "Chelsea -0,75",
-     "gia2": 1.826
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": -0.25,
-     "cua1": "Coventry City -0,25",
-     "gia1": 4.74,
-     "cua2": "Chelsea +0,25",
-     "gia2": 1.221
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 0.0,
-     "cua1": "Coventry City 0",
-     "gia1": 4.15,
-     "cua2": "Chelsea 0",
-     "gia2": 1.267
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 0.25,
-     "cua1": "Coventry City +0,25",
-     "gia1": 2.93,
-     "cua2": "Chelsea -0,25",
-     "gia2": 1.455
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 0.5,
-     "cua1": "Coventry City +0,5",
-     "gia1": 2.39,
-     "cua2": "Chelsea -0,5",
-     "gia2": 1.645
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 1.0,
-     "cua1": "Coventry City +1",
-     "gia1": 1.82,
-     "cua2": "Chelsea -1",
-     "gia2": 2.1
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 1.25,
-     "cua1": "Coventry City +1,25",
-     "gia1": 1.625,
-     "cua2": "Chelsea -1,25",
-     "gia2": 2.42
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 1.5,
-     "cua1": "Coventry City +1,5",
-     "gia1": 1.503,
-     "cua2": "Chelsea -1,5",
-     "gia2": 2.73
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc",
-     "moc": 1.75,
-     "cua1": "Coventry City +1,75",
-     "gia1": 1.369,
-     "cua2": "Chelsea -1,75",
-     "gia2": 3.33
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 3.0,
-     "cua1": "Tài 3",
-     "gia1": 2.13,
-     "cua2": "Xỉu 3",
      "gia2": 1.8
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 2.0,
-     "cua1": "Tài 2",
-     "gia1": 1.306,
-     "cua2": "Xỉu 2",
-     "gia2": 3.7
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 2.25,
-     "cua1": "Tài 2,25",
-     "gia1": 1.493,
-     "cua2": "Xỉu 2,25",
-     "gia2": 2.73
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 1.667,
-     "cua2": "Xỉu 2,5",
-     "gia2": 2.31
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 2.75,
-     "cua1": "Tài 2,75",
-     "gia1": 1.833,
-     "cua2": "Xỉu 2,75",
-     "gia2": 2.06
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 3.25,
-     "cua1": "Tài 3,25",
-     "gia1": 2.44,
-     "cua2": "Xỉu 3,25",
-     "gia2": 1.61
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 2.73,
-     "cua2": "Xỉu 3,5",
-     "gia2": 1.498
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 3.75,
-     "cua1": "Tài 3,75",
-     "gia1": 3.21,
-     "cua2": "Xỉu 3,75",
-     "gia2": 1.38
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot",
-     "moc": 4.0,
-     "cua1": "Tài 4",
-     "gia1": 4.19,
-     "cua2": "Xỉu 4",
-     "gia2": 1.254
-    }
-   ],
-   "keo_them": [
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "btts",
-     "moc": 0.5,
-     "cua1": "BTTS Có",
-     "gia1": 1.714,
-     "cua2": "BTTS Không",
-     "gia2": 2.22
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card_hc",
-     "moc": 0.0,
-     "cua1": "Coventry City 0 thẻ",
-     "gia1": 2.06,
-     "cua2": "Chelsea 0 thẻ",
-     "gia2": 1.709
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card_hc",
-     "moc": -0.5,
-     "cua1": "Coventry City -0,5 thẻ",
-     "gia1": 2.64,
-     "cua2": "Chelsea +0,5 thẻ",
-     "gia2": 1.429
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card_hc",
-     "moc": 0.5,
-     "cua1": "Coventry City +0,5 thẻ",
-     "gia1": 1.606,
-     "cua2": "Chelsea -0,5 thẻ",
-     "gia2": 2.2
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "card_ml",
-     "moc": 0,
-     "cua1": "Coventry City",
-     "gia1": 2.66,
-     "cua2": "Chelsea",
-     "gia2": 2.21,
-     "hoa": 3.91
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc_h1",
-     "moc": 1.0,
-     "cua1": "Coventry City +1 góc H1",
-     "gia1": 1.847,
-     "cua2": "Chelsea -1 góc H1",
-     "gia2": 1.935
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc_h1",
-     "moc": 0.5,
-     "cua1": "Coventry City +0,5 góc H1",
-     "gia1": 2.15,
-     "cua2": "Chelsea -0,5 góc H1",
-     "gia2": 1.649
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "chc_h1",
-     "moc": 1.5,
-     "cua1": "Coventry City +1,5 góc H1",
-     "gia1": 1.595,
-     "cua2": "Chelsea -1,5 góc H1",
-     "gia2": 2.25
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc_h1",
-     "moc": 0.5,
-     "cua1": "Coventry City +0,5 H1",
-     "gia1": 1.769,
-     "cua2": "Chelsea -0,5 H1",
-     "gia2": 2.16
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc_h1",
-     "moc": 0.0,
-     "cua1": "Coventry City 0 H1",
-     "gia1": 3.45,
-     "cua2": "Chelsea 0 H1",
-     "gia2": 1.336
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc_h1",
-     "moc": 0.25,
-     "cua1": "Coventry City +0,25 H1",
-     "gia1": 2.17,
-     "cua2": "Chelsea -0,25 H1",
-     "gia2": 1.741
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc_h1",
-     "moc": 0.75,
-     "cua1": "Coventry City +0,75 H1",
-     "gia1": 1.503,
-     "cua2": "Chelsea -0,75 H1",
-     "gia2": 2.69
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "hc_h1",
-     "moc": 1.0,
-     "cua1": "Coventry City +1 H1",
-     "gia1": 1.253,
-     "cua2": "Chelsea -1 H1",
-     "gia2": 4.18
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "ml",
-     "moc": 0,
-     "cua1": "Coventry City",
-     "gia1": 5.45,
-     "cua2": "Chelsea",
-     "gia2": 1.649,
-     "hoa": 4.2
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "ml_h1",
-     "moc": 0,
-     "cua1": "Coventry City",
-     "gia1": 5.51,
-     "cua2": "Chelsea",
-     "gia2": 2.16,
-     "hoa": 2.57
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot_h1",
-     "moc": 1.25,
-     "cua1": "Tài 1,25 H1",
-     "gia1": 2.09,
-     "cua2": "Xỉu 1,25 H1",
-     "gia2": 1.781
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot_h1",
-     "moc": 0.75,
-     "cua1": "Tài 0,75 H1",
-     "gia1": 1.415,
-     "cua2": "Xỉu 0,75 H1",
-     "gia2": 2.93
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot_h1",
-     "moc": 1.0,
-     "cua1": "Tài 1 H1",
-     "gia1": 1.629,
-     "cua2": "Xỉu 1 H1",
-     "gia2": 2.32
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot_h1",
-     "moc": 1.5,
-     "cua1": "Tài 1,5 H1",
-     "gia1": 2.52,
-     "cua2": "Xỉu 1,5 H1",
-     "gia2": 1.541
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tot_h1",
-     "moc": 1.75,
-     "cua1": "Tài 1,75 H1",
-     "gia1": 3.19,
-     "cua2": "Xỉu 1,75 H1",
-     "gia2": 1.362
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.613,
-     "cua2": "Xỉu 1,5",
-     "gia2": 2.39
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 2.94,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.412
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_ban_nha",
-     "moc": 0.5,
-     "cua1": "Tài 0,5",
-     "gia1": 1.505,
-     "cua2": "Xỉu 0,5",
-     "gia2": 2.67
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_ban_nha",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 3.52,
-     "cua2": "Xỉu 1,5",
-     "gia2": 1.311
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_goc_khach",
-     "moc": 5.5,
-     "cua1": "Tài 5,5",
-     "gia1": 1.806,
-     "cua2": "Xỉu 5,5",
-     "gia2": 1.971
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_goc_nha",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 1.694,
-     "cua2": "Xỉu 3,5",
-     "gia2": 2.11
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_the_khach",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 2.5,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.493
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T20:25:55+07:00",
-     "tt": "tt_the_nha",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.559,
-     "cua2": "Xỉu 1,5",
-     "gia2": 2.33
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "FanDuel",
-     "thoi_diem": "2026-12-27T20:32:00+07:00",
-     "tt": "btts",
-     "moc": 0.5,
-     "cua1": "BTTS Có",
-     "gia1": 1.575,
-     "cua2": "BTTS Không",
-     "gia2": 2.36,
-     "nguon": "fanduel.com"
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Unibet",
-     "thoi_diem": "2026-12-27T20:32:00+07:00",
-     "tt": "btts",
-     "moc": 0.5,
-     "cua1": "BTTS Có",
-     "gia1": 1.57,
-     "cua2": "BTTS Không",
-     "gia2": 2.3,
-     "nguon": "unibet.co.uk"
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "William Hill",
-     "thoi_diem": "2026-12-27T20:32:00+07:00",
-     "tt": "btts",
-     "moc": 0.5,
-     "cua1": "BTTS Có",
-     "gia1": 1.533,
-     "cua2": "BTTS Không",
-     "gia2": 2.375,
-     "nguon": "williamhill.com"
-    }
-   ],
-   "gia_tham_khao": [],
-   "gia_goi_truoc": [
-    {
-     "goi": "PL_truoc_0615.json",
-     "thu_luc": "2026-12-26T06:16:49+07:00",
-     "gia": [
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 4.0,
-       "cua1": "Tài 4 thẻ",
-       "gia1": 2.05,
-       "cua2": "Xỉu 4 thẻ",
-       "gia2": 1.787
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 3.0,
-       "cua1": "Tài 3 thẻ",
-       "gia1": 1.362,
-       "cua2": "Xỉu 3 thẻ",
-       "gia2": 3.01
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 3.5,
-       "cua1": "Tài 3,5 thẻ",
-       "gia1": 1.676,
-       "cua2": "Xỉu 3,5 thẻ",
-       "gia2": 2.18
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 4.5,
-       "cua1": "Tài 4,5 thẻ",
-       "gia1": 2.49,
-       "cua2": "Xỉu 4,5 thẻ",
-       "gia2": 1.529
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 5.0,
-       "cua1": "Tài 5 thẻ",
-       "gia1": 3.29,
-       "cua2": "Xỉu 5 thẻ",
-       "gia2": 1.312
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 1.5,
-       "cua1": "Coventry City +1,5 góc",
-       "gia1": 1.962,
-       "cua2": "Chelsea -1,5 góc",
-       "gia2": 1.833
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 0.5,
-       "cua1": "Coventry City +0,5 góc",
-       "gia1": 2.33,
-       "cua2": "Chelsea -0,5 góc",
-       "gia2": 1.556
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 1.0,
-       "cua1": "Coventry City +1 góc",
-       "gia1": 2.15,
-       "cua2": "Chelsea -1 góc",
-       "gia2": 1.667
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 2.0,
-       "cua1": "Coventry City +2 góc",
-       "gia1": 1.752,
-       "cua2": "Chelsea -2 góc",
-       "gia2": 2.03
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 2.5,
-       "cua1": "Coventry City +2,5 góc",
-       "gia1": 1.606,
-       "cua2": "Chelsea -2,5 góc",
-       "gia2": 2.23
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 10.0,
-       "cua1": "Tài 10 góc",
-       "gia1": 1.926,
-       "cua2": "Xỉu 10 góc",
-       "gia2": 1.909
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 9.0,
-       "cua1": "Tài 9 góc",
-       "gia1": 1.521,
-       "cua2": "Xỉu 9 góc",
-       "gia2": 2.46
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 9.5,
-       "cua1": "Tài 9,5 góc",
-       "gia1": 1.714,
-       "cua2": "Xỉu 9,5 góc",
-       "gia2": 2.12
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 10.5,
-       "cua1": "Tài 10,5 góc",
-       "gia1": 2.13,
-       "cua2": "Xỉu 10,5 góc",
-       "gia2": 1.709
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 11.0,
-       "cua1": "Tài 11 góc",
-       "gia1": 2.43,
-       "cua2": "Xỉu 11 góc",
-       "gia2": 1.532
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 4.5,
-       "cua1": "Tài 4,5 góc H1",
-       "gia1": 1.8,
-       "cua2": "Xỉu 4,5 góc H1",
-       "gia2": 1.962
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 4.0,
-       "cua1": "Tài 4 góc H1",
-       "gia1": 1.526,
-       "cua2": "Xỉu 4 góc H1",
-       "gia2": 2.36
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 5.0,
-       "cua1": "Tài 5 góc H1",
-       "gia1": 2.11,
-       "cua2": "Xỉu 5 góc H1",
-       "gia2": 1.667
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.75,
-       "cua1": "Coventry City +0,75",
-       "gia1": 2.05,
-       "cua2": "Chelsea -0,75",
-       "gia2": 1.87
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": -0.25,
-       "cua1": "Coventry City -0,25",
-       "gia1": 4.19,
-       "cua2": "Chelsea +0,25",
-       "gia2": 1.256
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.0,
-       "cua1": "Coventry City 0",
-       "gia1": 3.69,
-       "cua2": "Chelsea 0",
-       "gia2": 1.307
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.25,
-       "cua1": "Coventry City +0,25",
-       "gia1": 2.77,
-       "cua2": "Chelsea -0,25",
-       "gia2": 1.49
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.5,
-       "cua1": "Coventry City +0,5",
-       "gia1": 2.31,
-       "cua2": "Chelsea -0,5",
-       "gia2": 1.671
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.0,
-       "cua1": "Coventry City +1",
-       "gia1": 1.758,
-       "cua2": "Chelsea -1",
-       "gia2": 2.16
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.25,
-       "cua1": "Coventry City +1,25",
-       "gia1": 1.585,
-       "cua2": "Chelsea -1,25",
-       "gia2": 2.5
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.5,
-       "cua1": "Coventry City +1,5",
-       "gia1": 1.467,
-       "cua2": "Chelsea -1,5",
-       "gia2": 2.82
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.75,
-       "cua1": "Coventry City +1,75",
-       "gia1": 1.34,
-       "cua2": "Chelsea -1,75",
-       "gia2": 3.45
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.0,
-       "cua1": "Tài 3",
-       "gia1": 1.943,
-       "cua2": "Xỉu 3",
-       "gia2": 1.943
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.0,
-       "cua1": "Tài 2",
-       "gia1": 1.254,
-       "cua2": "Xỉu 2",
-       "gia2": 4.1
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.25,
-       "cua1": "Tài 2,25",
-       "gia1": 1.418,
-       "cua2": "Xỉu 2,25",
-       "gia2": 2.98
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.5,
-       "cua1": "Tài 2,5",
-       "gia1": 1.588,
-       "cua2": "Xỉu 2,5",
-       "gia2": 2.46
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.75,
-       "cua1": "Tài 2,75",
-       "gia1": 1.725,
-       "cua2": "Xỉu 2,75",
-       "gia2": 2.2
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.25,
-       "cua1": "Tài 3,25",
-       "gia1": 2.2,
-       "cua2": "Xỉu 3,25",
-       "gia2": 1.719
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.5,
-       "cua1": "Tài 3,5",
-       "gia1": 2.46,
-       "cua2": "Xỉu 3,5",
-       "gia2": 1.588
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.75,
-       "cua1": "Tài 3,75",
-       "gia1": 2.86,
-       "cua2": "Xỉu 3,75",
-       "gia2": 1.448
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 4.0,
-       "cua1": "Tài 4",
-       "gia1": 3.59,
-       "cua2": "Xỉu 4",
-       "gia2": 1.312
-      }
-     ]
-    }
-   ],
-   "t20": {
-    "chup_gia_luc": "2026-12-27T20:25:55+07:00",
-    "keo_goc": [
-     {
-      "tt": "chc",
-      "moc_goc": 1.5,
-      "gia_moc_goc": [
-       2.02,
-       1.769
-      ],
-      "moc_chinh_hien_tai": 2.0,
-      "gia_moc_chinh": [
-       1.833,
-       1.98
-      ],
-      "lech": "+0,50 góc"
-     },
-     {
-      "tt": "hc",
-      "moc_goc": 0.75,
-      "gia_moc_goc": [
-       2.12,
-       1.826
-      ],
-      "moc_chinh_hien_tai": 0.75,
-      "gia_moc_chinh": [
-       2.12,
-       1.826
-      ],
-      "lech": "0"
-     },
-     {
-      "tt": "tot",
-      "moc_goc": 3.0,
-      "gia_moc_goc": [
-       2.13,
-       1.8
-      ],
-      "moc_chinh_hien_tai": 3.0,
-      "gia_moc_chinh": [
-       2.13,
-       1.8
-      ],
-      "lech": "0"
-     },
-     {
-      "tt": "cor",
-      "moc_goc": 10.0,
-      "gia_moc_goc": [
-       1.943,
-       1.909
-      ],
-      "moc_chinh_hien_tai": 10.0,
-      "gia_moc_chinh": [
-       1.943,
-       1.909
-      ],
-      "lech": "0"
-     },
-     {
-      "tt": "h1",
-      "moc_goc": 4.5,
-      "gia_moc_goc": [
-       1.806,
-       1.971
-      ],
-      "moc_chinh_hien_tai": 4.5,
-      "gia_moc_chinh": [
-       1.806,
-       1.971
-      ],
-      "lech": "0"
-     },
-     {
-      "tt": "card",
-      "moc_goc": 4.0,
-      "gia_moc_goc": [
-       1.901,
-       1.917
-      ],
-      "moc_chinh_hien_tai": 4.0,
-      "gia_moc_chinh": [
-       1.901,
-       1.917
-      ],
-      "lech": "0"
-     }
-    ]
-   },
-   "trong_tai": {
-    "ten": "Farai Hallam",
-    "quoc_tich": "Anh",
-    "mau_12_thang": {
-     "tran": 42,
-     "vang_tb": 3.95,
-     "tb_giai": 3.82,
-     "do": 0,
-     "pen": null,
-     "loi_tb": 23.31
-    },
-    "mau_theo_giai": [
-     {
-      "pham_vi": "Premier League 2026/27",
-      "tran": 4,
-      "vang_tb": 4.25,
-      "do": 0,
-      "pen": 1,
-      "loi_tb": 22.5
-     }
-    ],
-    "to_var": "Trợ lý Adrian Holmes, Simon Long; VAR Michael Salisbury; AVAR James Mainwaring; TT4 Rob Jones"
-   },
-   "doi_hinh": {
-    "trang_thai": "chinh_thuc",
-    "nha": {
-     "so_do": "3-4-2-1",
-     "xi": [
-      "Carl Rushworth",
-      "Aurèle Amenda",
-      "Ethan Pinnock",
-      "Bobby Thomas",
-      "Milan van Ewijk",
-      "Gustavo Hamer",
-      "Victor Torp",
-      "Stephen Mfuni",
-      "Tatsuhiro Sakamoto",
-      "Yann Gboho",
-      "Sidiki Cherif"
-     ],
-     "du_bi": [
-      "Daniel Bentley",
-      "Jay Dasilva",
-      "Matt Grimes",
-      "Joël Latibeaudiere",
-      "Ephron Mason-Clark",
-      "Frank Onyeka",
-      "Brandon Thomas-Asante",
-      "Jack Rudoni",
-      "Caleb Yirenkyi"
-     ]
-    },
-    "khach": {
-     "so_do": "4-2-3-1",
-     "xi": [
-      "Emiliano Martínez",
-      "Malo Gusto",
-      "Josh Acheampong",
-      "Maxence Lacroix",
-      "Pep Chavarría",
-      "Jordan Henderson",
-      "Moisés Caicedo",
-      "Pedro Neto",
-      "Cole Palmer",
-      "Morgan Rogers",
-      "João Pedro"
-     ],
-     "du_bi": [
-      "Mike Penders",
-      "Wesley Fofana",
-      "Valentín Barco",
-      "Roméo Lavia",
-      "Reggie Watson",
-      "Geovany Quenda",
-      "Estêvão",
-      "Jamie Gittens",
-      "Danny Welbeck"
-     ]
-    }
-   },
-   "thieu": [
-    {
-     "muc": "elo.ce",
-     "ly_do": "ClubElo hiển thị khoảng xác suất (~19,7–20,6% / ~25,1–25,6% / ~53,8–55,2%) nhưng không lấy được bộ ba số lẻ chính xác trên trang công khai"
-    },
-    {
-     "muc": "trong_tai.mau_12_thang.pen",
-     "ly_do": "FotMob không cấp số penalty 12 tháng mọi giải; chỉ có PL 2026/27 (1 pen/4 trận) trên PremierLineup/TheRefCard"
-    },
-    {
-     "muc": "keo_them.tt_goc_nha",
-     "ly_do": "Không lấy được giá 2 cửa chính xác cùng 1 nhà cái ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, betmgm, bet365, unibet, williamhill, covers, sportsgambler"
-    },
-    {
-     "muc": "keo_them.tt_goc_khach",
-     "ly_do": "Không lấy được giá 2 cửa chính xác cùng 1 nhà cái ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, betmgm, bet365, unibet, williamhill, covers, sportsgambler"
-    },
-    {
-     "muc": "keo_them.hc_h1",
-     "ly_do": "Không lấy được giá 2 cửa chính xác cùng 1 nhà cái ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, betmgm, bet365, unibet, williamhill, covers, sportsgambler"
-    },
-    {
-     "muc": "keo_them.tot_h1",
-     "ly_do": "Không lấy được giá 2 cửa chính xác cùng 1 nhà cái ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, betmgm, bet365, unibet, williamhill, covers, sportsgambler"
-    }
-   ]
-  },
-  "Hull City – Liverpool": {
-   "goi": "PL_t20_2355.json",
-   "giai_doan": "t20",
-   "thu_luc": "2026-12-26T23:55:57+07:00",
-   "gia": [
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card",
-     "moc": 4.0,
-     "cua1": "Tài 4 thẻ",
-     "gia1": 1.855,
-     "cua2": "Xỉu 4 thẻ",
-     "gia2": 1.962
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card",
-     "moc": 3.0,
-     "cua1": "Tài 3 thẻ",
-     "gia1": 1.278,
-     "cua2": "Xỉu 3 thẻ",
-     "gia2": 3.52
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card",
-     "moc": 3.5,
-     "cua1": "Tài 3,5 thẻ",
-     "gia1": 1.549,
-     "cua2": "Xỉu 3,5 thẻ",
-     "gia2": 2.43
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 thẻ",
-     "gia1": 2.3,
-     "cua2": "Xỉu 4,5 thẻ",
-     "gia2": 1.61
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card",
-     "moc": 5.0,
-     "cua1": "Tài 5 thẻ",
-     "gia1": 2.92,
-     "cua2": "Xỉu 5 thẻ",
-     "gia2": 1.382
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc",
-     "moc": 2.5,
-     "cua1": "Hull City +2,5 góc",
-     "gia1": 1.909,
-     "cua2": "Liverpool -2,5 góc",
-     "gia2": 1.909
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc",
-     "moc": 1.5,
-     "cua1": "Hull City +1,5 góc",
-     "gia1": 2.29,
-     "cua2": "Liverpool -1,5 góc",
-     "gia2": 1.588
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc",
-     "moc": 2.0,
-     "cua1": "Hull City +2 góc",
-     "gia1": 2.1,
-     "cua2": "Liverpool -2 góc",
-     "gia2": 1.714
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc",
-     "moc": 3.0,
-     "cua1": "Hull City +3 góc",
-     "gia1": 1.725,
-     "cua2": "Liverpool -3 góc",
-     "gia2": 2.08
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc",
-     "moc": 3.5,
-     "cua1": "Hull City +3,5 góc",
-     "gia1": 1.599,
-     "cua2": "Liverpool -3,5 góc",
-     "gia2": 2.26
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "cor",
-     "moc": 11.0,
-     "cua1": "Tài 11 góc",
-     "gia1": 2.01,
-     "cua2": "Xỉu 11 góc",
-     "gia2": 1.84
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "cor",
-     "moc": 10.0,
-     "cua1": "Tài 10 góc",
-     "gia1": 1.599,
-     "cua2": "Xỉu 10 góc",
-     "gia2": 2.32
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "cor",
-     "moc": 10.5,
-     "cua1": "Tài 10,5 góc",
-     "gia1": 1.794,
-     "cua2": "Xỉu 10,5 góc",
-     "gia2": 2.04
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "cor",
-     "moc": 11.5,
-     "cua1": "Tài 11,5 góc",
-     "gia1": 2.21,
-     "cua2": "Xỉu 11,5 góc",
-     "gia2": 1.667
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "cor",
-     "moc": 12.0,
-     "cua1": "Tài 12 góc",
-     "gia1": 2.55,
-     "cua2": "Xỉu 12 góc",
-     "gia2": 1.5
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "h1",
-     "moc": 5.0,
-     "cua1": "Tài 5 góc H1",
-     "gia1": 1.952,
-     "cua2": "Xỉu 5 góc H1",
-     "gia2": 1.826
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "h1",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 góc H1",
-     "gia1": 1.685,
-     "cua2": "Xỉu 4,5 góc H1",
-     "gia2": 2.1
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "h1",
-     "moc": 5.5,
-     "cua1": "Tài 5,5 góc H1",
-     "gia1": 2.24,
-     "cua2": "Xỉu 5,5 góc H1",
-     "gia2": 1.599
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 1.0,
-     "cua1": "Hull City +1",
-     "gia1": 1.8,
-     "cua2": "Liverpool -1",
-     "gia2": 2.15
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 0.0,
-     "cua1": "Hull City 0",
-     "gia1": 3.9,
-     "cua2": "Liverpool 0",
-     "gia2": 1.284
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 0.25,
-     "cua1": "Hull City +0,25",
-     "gia1": 2.85,
-     "cua2": "Liverpool -0,25",
-     "gia2": 1.467
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 0.5,
-     "cua1": "Hull City +0,5",
-     "gia1": 2.36,
-     "cua2": "Liverpool -0,5",
-     "gia2": 1.658
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 0.75,
-     "cua1": "Hull City +0,75",
-     "gia1": 2.08,
-     "cua2": "Liverpool -0,75",
-     "gia2": 1.833
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 1.25,
-     "cua1": "Hull City +1,25",
-     "gia1": 1.606,
-     "cua2": "Liverpool -1,25",
-     "gia2": 2.48
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 1.5,
-     "cua1": "Hull City +1,5",
-     "gia1": 1.49,
-     "cua2": "Liverpool -1,5",
-     "gia2": 2.81
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 1.75,
-     "cua1": "Hull City +1,75",
-     "gia1": 1.355,
-     "cua2": "Liverpool -1,75",
-     "gia2": 3.41
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc",
-     "moc": 2.0,
-     "cua1": "Hull City +2",
-     "gia1": 1.224,
-     "cua2": "Liverpool -2",
-     "gia2": 4.59
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 3.0,
-     "cua1": "Tài 3",
-     "gia1": 1.855,
-     "cua2": "Xỉu 3",
-     "gia2": 2.06
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 2.0,
-     "cua1": "Tài 2",
-     "gia1": 1.229,
-     "cua2": "Xỉu 2",
-     "gia2": 4.36
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 2.25,
-     "cua1": "Tài 2,25",
-     "gia1": 1.379,
-     "cua2": "Xỉu 2,25",
-     "gia2": 3.14
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 1.541,
-     "cua2": "Xỉu 2,5",
-     "gia2": 2.54
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 2.75,
-     "cua1": "Tài 2,75",
-     "gia1": 1.671,
-     "cua2": "Xỉu 2,75",
-     "gia2": 2.29
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 3.25,
-     "cua1": "Tài 3,25",
-     "gia1": 2.08,
-     "cua2": "Xỉu 3,25",
-     "gia2": 1.813
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 2.3,
-     "cua2": "Xỉu 3,5",
-     "gia2": 1.645
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 3.75,
-     "cua1": "Tài 3,75",
-     "gia1": 2.7,
-     "cua2": "Xỉu 3,75",
-     "gia2": 1.485
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot",
-     "moc": 4.0,
-     "cua1": "Tài 4",
-     "gia1": 3.36,
-     "cua2": "Xỉu 4",
-     "gia2": 1.341
-    }
-   ],
-   "keo_them": [
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "btts",
-     "moc": 0.5,
-     "cua1": "BTTS Có",
-     "gia1": 1.571,
-     "cua2": "BTTS Không",
-     "gia2": 2.52
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card_hc",
-     "moc": -0.5,
-     "cua1": "Hull City -0,5 thẻ",
-     "gia1": 1.735,
-     "cua2": "Liverpool +0,5 thẻ",
-     "gia2": 2.03
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card_hc",
-     "moc": -1.0,
-     "cua1": "Hull City -1 thẻ",
-     "gia1": 2.12,
-     "cua2": "Liverpool +1 thẻ",
-     "gia2": 1.649
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card_hc",
-     "moc": 0.0,
-     "cua1": "Hull City 0 thẻ",
-     "gia1": 1.35,
-     "cua2": "Liverpool 0 thẻ",
-     "gia2": 2.96
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "card_ml",
-     "moc": 0,
-     "cua1": "Hull City",
-     "gia1": 1.735,
-     "cua2": "Liverpool",
-     "gia2": 3.77,
-     "hoa": 4.06
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc_h1",
-     "moc": 1.5,
-     "cua1": "Hull City +1,5 góc H1",
-     "gia1": 1.769,
-     "cua2": "Liverpool -1,5 góc H1",
-     "gia2": 2.01
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc_h1",
-     "moc": 1.0,
-     "cua1": "Hull City +1 góc H1",
-     "gia1": 2.08,
-     "cua2": "Liverpool -1 góc H1",
-     "gia2": 1.699
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "chc_h1",
-     "moc": 2.0,
-     "cua1": "Hull City +2 góc H1",
-     "gia1": 1.513,
-     "cua2": "Liverpool -2 góc H1",
-     "gia2": 2.43
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc_h1",
-     "moc": 0.25,
-     "cua1": "Hull City +0,25 H1",
-     "gia1": 2.1,
-     "cua2": "Liverpool -0,25 H1",
-     "gia2": 1.806
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc_h1",
-     "moc": -0.25,
-     "cua1": "Hull City -0,25 H1",
-     "gia1": 3.98,
-     "cua2": "Liverpool +0,25 H1",
-     "gia2": 1.275
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc_h1",
-     "moc": 0.0,
-     "cua1": "Hull City 0 H1",
-     "gia1": 3.12,
-     "cua2": "Liverpool 0 H1",
-     "gia2": 1.398
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc_h1",
-     "moc": 0.5,
-     "cua1": "Hull City +0,5 H1",
-     "gia1": 1.719,
-     "cua2": "Liverpool -0,5 H1",
-     "gia2": 2.2
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "hc_h1",
-     "moc": 0.75,
-     "cua1": "Hull City +0,75 H1",
-     "gia1": 1.485,
-     "cua2": "Liverpool -0,75 H1",
-     "gia2": 2.75
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "ml",
-     "moc": 0,
-     "cua1": "Hull City",
-     "gia1": 5.1,
-     "cua2": "Liverpool",
-     "gia2": 1.667,
-     "hoa": 4.3
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "ml_h1",
-     "moc": 0,
-     "cua1": "Hull City",
-     "gia1": 4.87,
-     "cua2": "Liverpool",
-     "gia2": 2.21,
-     "hoa": 2.65
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot_h1",
-     "moc": 1.25,
-     "cua1": "Tài 1,25 H1",
-     "gia1": 1.901,
-     "cua2": "Xỉu 1,25 H1",
-     "gia2": 1.952
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot_h1",
-     "moc": 0.75,
-     "cua1": "Tài 0,75 H1",
-     "gia1": 1.345,
-     "cua2": "Xỉu 0,75 H1",
-     "gia2": 3.31
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot_h1",
-     "moc": 1.0,
-     "cua1": "Tài 1 H1",
-     "gia1": 1.498,
-     "cua2": "Xỉu 1 H1",
-     "gia2": 2.65
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot_h1",
-     "moc": 1.5,
-     "cua1": "Tài 1,5 H1",
-     "gia1": 2.27,
-     "cua2": "Xỉu 1,5 H1",
-     "gia2": 1.654
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tot_h1",
-     "moc": 1.75,
-     "cua1": "Tài 1,75 H1",
-     "gia1": 2.81,
-     "cua2": "Xỉu 1,75 H1",
-     "gia2": 1.45
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.549,
-     "cua2": "Xỉu 1,5",
-     "gia2": 2.54
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 2.79,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.45
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_ban_nha",
-     "moc": 0.5,
-     "cua1": "Tài 0,5",
-     "gia1": 1.415,
-     "cua2": "Xỉu 0,5",
-     "gia2": 3.01
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_ban_nha",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 3.0,
-     "cua2": "Xỉu 1,5",
-     "gia2": 1.4
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_goc_khach",
-     "moc": 6.5,
-     "cua1": "Tài 6,5",
-     "gia1": 1.813,
-     "cua2": "Xỉu 6,5",
-     "gia2": 1.962
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_goc_nha",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 1.621,
-     "cua2": "Xỉu 3,5",
-     "gia2": 2.23
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_the_khach",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.735,
-     "cua2": "Xỉu 1,5",
-     "gia2": 2.02
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T23:55:45+07:00",
-     "tt": "tt_the_nha",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 2.04,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.725
-    }
-   ],
-   "gia_tham_khao": [],
-   "gia_goi_truoc": [
-    {
-     "goi": "PL_truoc_0615.json",
-     "thu_luc": "2026-12-26T06:16:49+07:00",
-     "gia": [
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 4.0,
-       "cua1": "Tài 4 thẻ",
-       "gia1": 1.769,
-       "cua2": "Xỉu 4 thẻ",
-       "gia2": 2.06
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 3.0,
-       "cua1": "Tài 3 thẻ",
-       "gia1": 1.257,
-       "cua2": "Xỉu 3 thẻ",
-       "gia2": 3.63
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 3.5,
-       "cua1": "Tài 3,5 thẻ",
-       "gia1": 1.508,
-       "cua2": "Xỉu 3,5 thẻ",
-       "gia2": 2.52
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 4.5,
-       "cua1": "Tài 4,5 thẻ",
-       "gia1": 2.17,
-       "cua2": "Xỉu 4,5 thẻ",
-       "gia2": 1.667
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 5.0,
-       "cua1": "Tài 5 thẻ",
-       "gia1": 2.73,
-       "cua2": "Xỉu 5 thẻ",
-       "gia2": 1.42
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 2.5,
-       "cua1": "Hull City +2,5 góc",
-       "gia1": 1.877,
-       "cua2": "Liverpool -2,5 góc",
-       "gia2": 1.926
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 1.5,
-       "cua1": "Hull City +1,5 góc",
-       "gia1": 2.24,
-       "cua2": "Liverpool -1,5 góc",
-       "gia2": 1.599
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 2.0,
-       "cua1": "Hull City +2 góc",
-       "gia1": 2.06,
-       "cua2": "Liverpool -2 góc",
-       "gia2": 1.73
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 3.0,
-       "cua1": "Hull City +3 góc",
-       "gia1": 1.694,
-       "cua2": "Liverpool -3 góc",
-       "gia2": 2.1
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 3.5,
-       "cua1": "Hull City +3,5 góc",
-       "gia1": 1.578,
-       "cua2": "Liverpool -3,5 góc",
-       "gia2": 2.28
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 10.5,
-       "cua1": "Tài 10,5 góc",
-       "gia1": 1.826,
-       "cua2": "Xỉu 10,5 góc",
-       "gia2": 2.0
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 9.5,
-       "cua1": "Tài 9,5 góc",
-       "gia1": 1.5,
-       "cua2": "Xỉu 9,5 góc",
-       "gia2": 2.51
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 10.0,
-       "cua1": "Tài 10 góc",
-       "gia1": 1.621,
-       "cua2": "Xỉu 10 góc",
-       "gia2": 2.27
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 11.0,
-       "cua1": "Tài 11 góc",
-       "gia1": 2.02,
-       "cua2": "Xỉu 11 góc",
-       "gia2": 1.794
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 11.5,
-       "cua1": "Tài 11,5 góc",
-       "gia1": 2.22,
-       "cua2": "Xỉu 11,5 góc",
-       "gia2": 1.633
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 5.0,
-       "cua1": "Tài 5 góc H1",
-       "gia1": 1.962,
-       "cua2": "Xỉu 5 góc H1",
-       "gia2": 1.8
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 4.5,
-       "cua1": "Tài 4,5 góc H1",
-       "gia1": 1.69,
-       "cua2": "Xỉu 4,5 góc H1",
-       "gia2": 2.07
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 5.5,
-       "cua1": "Tài 5,5 góc H1",
-       "gia1": 2.25,
-       "cua2": "Xỉu 5,5 góc H1",
-       "gia2": 1.581
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.25,
-       "cua1": "Hull City +1,25",
-       "gia1": 1.87,
-       "cua2": "Liverpool -1,25",
-       "gia2": 2.04
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.25,
-       "cua1": "Hull City +0,25",
-       "gia1": 3.52,
-       "cua2": "Liverpool -0,25",
-       "gia2": 1.33
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.5,
-       "cua1": "Hull City +0,5",
-       "gia1": 2.8,
-       "cua2": "Liverpool -0,5",
-       "gia2": 1.472
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.75,
-       "cua1": "Hull City +0,75",
-       "gia1": 2.49,
-       "cua2": "Liverpool -0,75",
-       "gia2": 1.588
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.0,
-       "cua1": "Hull City +1",
-       "gia1": 2.16,
-       "cua2": "Liverpool -1",
-       "gia2": 1.758
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.5,
-       "cua1": "Hull City +1,5",
-       "gia1": 1.676,
-       "cua2": "Liverpool -1,5",
-       "gia2": 2.3
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.75,
-       "cua1": "Hull City +1,75",
-       "gia1": 1.515,
-       "cua2": "Liverpool -1,75",
-       "gia2": 2.69
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 2.0,
-       "cua1": "Hull City +2",
-       "gia1": 1.352,
-       "cua2": "Liverpool -2",
-       "gia2": 3.38
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 2.25,
-       "cua1": "Hull City +2,25",
-       "gia1": 1.299,
-       "cua2": "Liverpool -2,25",
-       "gia2": 3.76
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.25,
-       "cua1": "Tài 3,25",
-       "gia1": 2.02,
-       "cua2": "Xỉu 3,25",
-       "gia2": 1.87
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.25,
-       "cua1": "Tài 2,25",
-       "gia1": 1.342,
-       "cua2": "Xỉu 2,25",
-       "gia2": 3.38
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.5,
-       "cua1": "Tài 2,5",
-       "gia1": 1.483,
-       "cua2": "Xỉu 2,5",
-       "gia2": 2.73
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.75,
-       "cua1": "Tài 2,75",
-       "gia1": 1.595,
-       "cua2": "Xỉu 2,75",
-       "gia2": 2.45
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.0,
-       "cua1": "Tài 3",
-       "gia1": 1.758,
-       "cua2": "Xỉu 3",
-       "gia2": 2.14
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.5,
-       "cua1": "Tài 3,5",
-       "gia1": 2.26,
-       "cua2": "Xỉu 3,5",
-       "gia2": 1.685
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.75,
-       "cua1": "Tài 3,75",
-       "gia1": 2.61,
-       "cua2": "Xỉu 3,75",
-       "gia2": 1.532
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 4.0,
-       "cua1": "Tài 4",
-       "gia1": 3.22,
-       "cua2": "Xỉu 4",
-       "gia2": 1.369
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 4.25,
-       "cua1": "Tài 4,25",
-       "gia1": 3.57,
-       "cua2": "Xỉu 4,25",
-       "gia2": 1.313
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Action Network (US consensus)",
-       "thoi_diem": "2026-12-26T06:25:00+07:00",
-       "tt": "hc",
-       "moc": 1.5,
-       "cua1": "Hull City +1,5",
-       "gia1": 1.546,
-       "cua2": "Liverpool -1,5",
-       "gia2": 2.27,
-       "nguon": "actionnetwork.com"
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Action Network (US consensus)",
-       "thoi_diem": "2026-12-26T06:25:00+07:00",
-       "tt": "tot",
-       "moc": 2.5,
-       "cua1": "Tài 2,5",
-       "gia1": 1.568,
-       "cua2": "Xỉu 2,5",
-       "gia2": 2.33,
-       "nguon": "actionnetwork.com"
-      }
-     ]
-    }
-   ],
-   "t20": {
-    "chup_gia_luc": "2026-12-26T23:55:45+07:00",
-    "keo_goc": [
-     {
-      "tt": "hc",
-      "moc_goc": 1.25,
-      "gia_moc_goc": [
-       1.606,
-       2.48
-      ],
-      "moc_chinh_hien_tai": 1.0,
-      "gia_moc_chinh": [
-       1.8,
-       2.15
-      ],
-      "lech": "−0,25 bàn"
-     },
-     {
-      "tt": "tot",
-      "moc_goc": 3.25,
-      "gia_moc_goc": [
-       2.08,
-       1.813
-      ],
-      "moc_chinh_hien_tai": 3.0,
-      "gia_moc_chinh": [
-       1.855,
-       2.06
-      ],
-      "lech": "−0,25 bàn"
-     },
-     {
-      "tt": "cor",
-      "moc_goc": 10.5,
-      "gia_moc_goc": [
-       1.794,
-       2.04
-      ],
-      "moc_chinh_hien_tai": 11.0,
-      "gia_moc_chinh": [
-       2.01,
-       1.84
-      ],
-      "lech": "+0,50 góc"
-     },
-     {
-      "tt": "h1",
-      "moc_goc": 5.0,
-      "gia_moc_goc": [
-       1.952,
-       1.826
-      ],
-      "moc_chinh_hien_tai": 5.0,
-      "gia_moc_chinh": [
-       1.952,
-       1.826
-      ],
-      "lech": "0"
-     },
-     {
-      "tt": "card",
-      "moc_goc": 4.0,
-      "gia_moc_goc": [
-       1.855,
-       1.962
-      ],
-      "moc_chinh_hien_tai": 4.0,
-      "gia_moc_chinh": [
-       1.855,
-       1.962
-      ],
-      "lech": "0"
-     },
-     {
-      "tt": "chc",
-      "moc_goc": 2.5,
-      "gia_moc_goc": [
-       1.909,
-       1.909
-      ],
-      "moc_chinh_hien_tai": 2.5,
-      "gia_moc_chinh": [
-       1.909,
-       1.909
-      ],
-      "lech": "0"
-     }
-    ]
-   },
-   "trong_tai": {
-    "ten": "Darren England",
-    "quoc_tich": "Anh",
-    "mau_12_thang": {
-     "tran": 45,
-     "vang_tb": 4.22,
-     "tb_giai": 3.89,
-     "do": 2,
-     "pen": null,
-     "loi_tb": 22.27
-    },
-    "mau_theo_giai": [
-     {
-      "pham_vi": "Premier League 2026/27",
-      "tran": 9,
-      "vang_tb": 3.89,
-      "do": 0,
-      "pen": 0,
-      "loi_tb": 22.33
-     }
-    ],
-    "to_var": "Trợ lý Scott Ledger, Akil Howson; VAR Andrew Kitchen; AVAR Blake Antrobus; TT4 Adam Herczeg"
-   },
-   "doi_hinh": {
-    "trang_thai": "chinh_thuc",
-    "nha": {
-     "so_do": "5-3-2",
-     "xi": [
-      "Konstantinos Tzolakis",
-      "Semi Ajayi",
-      "John Egan",
-      "Nobel Mendy",
-      "Brooke Norton-Cuffy",
-      "Lucas Herrington",
-      "Matt Crooks",
-      "Lucas Gourna-Douath",
-      "Regan Slater",
-      "Sorba Thomas",
-      "Mohamed Belloumi"
-     ],
-     "du_bi": [
-      "Jack Butland",
-      "Charlie Hughes",
-      "Joe Gelhardt",
-      "Jens Hjertø-Dahl",
-      "Patrick McNair",
-      "Óscar Zambrano",
-      "Ilyas Ansah",
-      "Robinio Vaz",
-      "Mohamed Ali-Cho"
-     ]
-    },
-    "khach": {
-     "so_do": "4-2-3-1",
-     "xi": [
-      "Alisson Becker",
-      "Jeremie Frimpong",
-      "Joseph Gomez",
-      "Jérémy Jacquet",
-      "Miloš Kerkez",
-      "Alexis Mac Allister",
-      "Trey Nyoni",
-      "Víctor Muñoz",
-      "Dominik Szoboszlai",
-      "Rio Ngumoha",
-      "Alexander Isak"
-     ],
-     "du_bi": [
-      "Giorgi Mamardashvili",
-      "Giovanni Leoni",
-      "Kostas Tsimikas",
-      "Luke Chambers",
-      "James McConnell",
-      "Florian Wirtz",
-      "Federico Chiesa",
-      "Lewis Koumas",
-      "Will Wright"
-     ]
-    }
-   },
-   "thieu": [
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2015-04-29 Hull City–Liverpool: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2014-10-25 Liverpool–Hull City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2014-01-01 Liverpool–Hull City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2013-12-01 Hull City–Liverpool: FotMob không có goc_h1"
-    },
-    {
-     "muc": "trong_tai.mau_12_thang.pen",
-     "ly_do": "FotMob không cấp số penalty 12 tháng mọi giải; chỉ có PL 2026/27 (0 pen/9 trận) trên WhoScored/DefineScore"
-    },
-    {
-     "muc": "keo_them.btts",
-     "ly_do": "Không lấy được giá 2 cửa chính xác cùng 1 nhà cái ngoài Pinnacle (đã thử oddschecker, oddsportal, bet365, williamhill, unibet, actionnetwork, covers, sportsgambler, wincomparator, footballpredictions – chỉ thấy khoảng giá ước lượng BTTS Có ~1.53-1.57 / Không ~2.37-2.50)"
-    },
-    {
-     "muc": "keo_them.tt_goc_nha",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, bet365, williamhill, unibet, actionnetwork, covers, sportsgambler, kalshi"
-    },
-    {
-     "muc": "keo_them.tt_goc_khach",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, bet365, williamhill, unibet, actionnetwork, covers, sportsgambler, kalshi"
-    },
-    {
-     "muc": "keo_them.hc_h1",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, bet365, williamhill, unibet, actionnetwork, covers, sportsgambler"
-    },
-    {
-     "muc": "keo_them.tot_h1",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, bet365, williamhill, unibet, actionnetwork, covers, sportsgambler"
-    }
-   ]
-  },
-  "Manchester United – Nottingham Forest": {
-   "goi": "PL_truoc_0615.json",
-   "giai_doan": "truoc",
-   "thu_luc": "2026-12-26T06:16:49+07:00",
-   "gia": [
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card",
-     "moc": 4.0,
-     "cua1": "Tài 4 thẻ",
-     "gia1": 1.84,
-     "cua2": "Xỉu 4 thẻ",
-     "gia2": 1.99
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card",
-     "moc": 3.0,
-     "cua1": "Tài 3 thẻ",
-     "gia1": 1.29,
-     "cua2": "Xỉu 3 thẻ",
-     "gia2": 3.43
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card",
-     "moc": 3.5,
-     "cua1": "Tài 3,5 thẻ",
-     "gia1": 1.559,
-     "cua2": "Xỉu 3,5 thẻ",
-     "gia2": 2.41
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 thẻ",
-     "gia1": 2.24,
-     "cua2": "Xỉu 4,5 thẻ",
-     "gia2": 1.641
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card",
-     "moc": 5.0,
-     "cua1": "Tài 5 thẻ",
-     "gia1": 2.88,
-     "cua2": "Xỉu 5 thẻ",
-     "gia2": 1.392
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc",
-     "moc": -1.5,
-     "cua1": "Manchester United -1,5 góc",
-     "gia1": 1.917,
-     "cua2": "Nottingham Forest +1,5 góc",
-     "gia2": 1.885
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc",
-     "moc": -2.5,
-     "cua1": "Manchester United -2,5 góc",
-     "gia1": 2.32,
-     "cua2": "Nottingham Forest +2,5 góc",
-     "gia2": 1.559
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc",
-     "moc": -2.0,
-     "cua1": "Manchester United -2 góc",
-     "gia1": 2.12,
-     "cua2": "Nottingham Forest +2 góc",
-     "gia2": 1.685
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc",
-     "moc": -1.0,
-     "cua1": "Manchester United -1 góc",
-     "gia1": 1.709,
-     "cua2": "Nottingham Forest +1 góc",
-     "gia2": 2.08
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc",
-     "moc": -0.5,
-     "cua1": "Manchester United -0,5 góc",
-     "gia1": 1.571,
-     "cua2": "Nottingham Forest +0,5 góc",
-     "gia2": 2.29
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "cor",
-     "moc": 10.0,
-     "cua1": "Tài 10 góc",
-     "gia1": 2.0,
-     "cua2": "Xỉu 10 góc",
-     "gia2": 1.826
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "cor",
-     "moc": 9.0,
-     "cua1": "Tài 9 góc",
-     "gia1": 1.562,
-     "cua2": "Xỉu 9 góc",
-     "gia2": 2.37
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "cor",
-     "moc": 9.5,
-     "cua1": "Tài 9,5 góc",
-     "gia1": 1.775,
-     "cua2": "Xỉu 9,5 góc",
-     "gia2": 2.04
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "cor",
-     "moc": 10.5,
-     "cua1": "Tài 10,5 góc",
-     "gia1": 2.23,
-     "cua2": "Xỉu 10,5 góc",
-     "gia2": 1.645
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "cor",
-     "moc": 11.0,
-     "cua1": "Tài 11 góc",
-     "gia1": 2.6,
-     "cua2": "Xỉu 11 góc",
-     "gia2": 1.469
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "h1",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 góc H1",
-     "gia1": 1.885,
-     "cua2": "Xỉu 4,5 góc H1",
-     "gia2": 1.885
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "h1",
-     "moc": 4.0,
-     "cua1": "Tài 4 góc H1",
-     "gia1": 1.585,
-     "cua2": "Xỉu 4 góc H1",
-     "gia2": 2.24
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "h1",
-     "moc": 5.0,
-     "cua1": "Tài 5 góc H1",
-     "gia1": 2.2,
-     "cua2": "Xỉu 5 góc H1",
-     "gia2": 1.613
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": -0.5,
-     "cua1": "Manchester United -0,5",
-     "gia1": 2.07,
-     "cua2": "Nottingham Forest +0,5",
-     "gia2": 1.847
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": -1.5,
-     "cua1": "Manchester United -1,5",
-     "gia1": 3.86,
-     "cua2": "Nottingham Forest +1,5",
-     "gia2": 1.287
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": -1.25,
-     "cua1": "Manchester United -1,25",
-     "gia1": 3.44,
-     "cua2": "Nottingham Forest +1,25",
-     "gia2": 1.341
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": -1.0,
-     "cua1": "Manchester United -1",
-     "gia1": 3.03,
-     "cua2": "Nottingham Forest +1",
-     "gia2": 1.424
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": -0.75,
-     "cua1": "Manchester United -0,75",
-     "gia1": 2.4,
-     "cua2": "Nottingham Forest +0,75",
-     "gia2": 1.633
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": -0.25,
-     "cua1": "Manchester United -0,25",
-     "gia1": 1.794,
-     "cua2": "Nottingham Forest +0,25",
-     "gia2": 2.12
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": 0.0,
-     "cua1": "Manchester United 0",
-     "gia1": 1.532,
-     "cua2": "Nottingham Forest 0",
-     "gia2": 2.64
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": 0.25,
-     "cua1": "Manchester United +0,25",
-     "gia1": 1.41,
-     "cua2": "Nottingham Forest -0,25",
-     "gia2": 3.06
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc",
-     "moc": 0.5,
-     "cua1": "Manchester United +0,5",
-     "gia1": 1.334,
-     "cua2": "Nottingham Forest -0,5",
-     "gia2": 3.49
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 3.0,
-     "cua1": "Tài 3",
-     "gia1": 2.03,
-     "cua2": "Xỉu 3",
-     "gia2": 1.862
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 2.0,
-     "cua1": "Tài 2",
-     "gia1": 1.27,
-     "cua2": "Xỉu 2",
-     "gia2": 3.95
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 2.25,
-     "cua1": "Tài 2,25",
-     "gia1": 1.442,
-     "cua2": "Xỉu 2,25",
-     "gia2": 2.88
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 1.621,
-     "cua2": "Xỉu 2,5",
-     "gia2": 2.39
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 2.75,
-     "cua1": "Tài 2,75",
-     "gia1": 1.775,
-     "cua2": "Xỉu 2,75",
-     "gia2": 2.13
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 3.25,
-     "cua1": "Tài 3,25",
-     "gia1": 2.31,
-     "cua2": "Xỉu 3,25",
-     "gia2": 1.662
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 2.6,
-     "cua2": "Xỉu 3,5",
-     "gia2": 1.538
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 3.75,
-     "cua1": "Tài 3,75",
-     "gia1": 3.07,
-     "cua2": "Xỉu 3,75",
-     "gia2": 1.398
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot",
-     "moc": 4.0,
-     "cua1": "Tài 4",
-     "gia1": 4.01,
-     "cua2": "Xỉu 4",
-     "gia2": 1.264
-    }
-   ],
-   "keo_them": [
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "btts",
-     "moc": 0.5,
-     "cua1": "BTTS Có",
-     "gia1": 1.535,
-     "cua2": "BTTS Không",
-     "gia2": 2.58
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card_hc",
-     "moc": 0.5,
-     "cua1": "Manchester United +0,5 thẻ",
-     "gia1": 1.781,
-     "cua2": "Nottingham Forest -0,5 thẻ",
-     "gia2": 1.952
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card_hc",
-     "moc": 0.0,
-     "cua1": "Manchester United 0 thẻ",
-     "gia1": 2.37,
-     "cua2": "Nottingham Forest 0 thẻ",
-     "gia2": 1.51
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card_hc",
-     "moc": 1.0,
-     "cua1": "Manchester United +1 thẻ",
-     "gia1": 1.455,
-     "cua2": "Nottingham Forest -1 thẻ",
-     "gia2": 2.53
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "card_ml",
-     "moc": 0,
-     "cua1": "Manchester United",
-     "gia1": 3.05,
-     "cua2": "Nottingham Forest",
-     "gia2": 1.962,
-     "hoa": 4.05
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc_h1",
-     "moc": -0.5,
-     "cua1": "Manchester United -0,5 góc H1",
-     "gia1": 1.775,
-     "cua2": "Nottingham Forest +0,5 góc H1",
-     "gia2": 1.99
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc_h1",
-     "moc": -1.0,
-     "cua1": "Manchester United -1 góc H1",
-     "gia1": 2.09,
-     "cua2": "Nottingham Forest +1 góc H1",
-     "gia2": 1.68
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "chc_h1",
-     "moc": 0.0,
-     "cua1": "Manchester United 0 góc H1",
-     "gia1": 1.483,
-     "cua2": "Nottingham Forest 0 góc H1",
-     "gia2": 2.47
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc_h1",
-     "moc": -0.25,
-     "cua1": "Manchester United -0,25 H1",
-     "gia1": 2.11,
-     "cua2": "Nottingham Forest +0,25 H1",
-     "gia2": 1.781
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc_h1",
-     "moc": -0.75,
-     "cua1": "Manchester United -0,75 H1",
-     "gia1": 3.42,
-     "cua2": "Nottingham Forest +0,75 H1",
-     "gia2": 1.336
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc_h1",
-     "moc": -0.5,
-     "cua1": "Manchester United -0,5 H1",
-     "gia1": 2.6,
-     "cua2": "Nottingham Forest +0,5 H1",
-     "gia2": 1.526
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc_h1",
-     "moc": 0.0,
-     "cua1": "Manchester United 0 H1",
-     "gia1": 1.599,
-     "cua2": "Nottingham Forest 0 H1",
-     "gia2": 2.42
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "hc_h1",
-     "moc": 0.25,
-     "cua1": "Manchester United +0,25 H1",
-     "gia1": 1.382,
-     "cua2": "Nottingham Forest -0,25 H1",
-     "gia2": 3.16
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "ml",
-     "moc": 0,
-     "cua1": "Manchester United",
-     "gia1": 2.06,
-     "cua2": "Nottingham Forest",
-     "gia2": 3.53,
-     "hoa": 3.8
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "ml_h1",
-     "moc": 0,
-     "cua1": "Manchester United",
-     "gia1": 2.62,
-     "cua2": "Nottingham Forest",
-     "gia2": 3.92,
-     "hoa": 2.49
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot_h1",
-     "moc": 1.25,
-     "cua1": "Tài 1,25 H1",
-     "gia1": 2.02,
-     "cua2": "Xỉu 1,25 H1",
-     "gia2": 1.826
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot_h1",
-     "moc": 0.75,
-     "cua1": "Tài 0,75 H1",
-     "gia1": 1.389,
-     "cua2": "Xỉu 0,75 H1",
-     "gia2": 3.03
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot_h1",
-     "moc": 1.0,
-     "cua1": "Tài 1 H1",
-     "gia1": 1.581,
-     "cua2": "Xỉu 1 H1",
-     "gia2": 2.4
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot_h1",
-     "moc": 1.5,
-     "cua1": "Tài 1,5 H1",
-     "gia1": 2.43,
-     "cua2": "Xỉu 1,5 H1",
-     "gia2": 1.568
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tot_h1",
-     "moc": 1.75,
-     "cua1": "Tài 1,75 H1",
-     "gia1": 3.06,
-     "cua2": "Xỉu 1,75 H1",
-     "gia2": 1.383
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 2.45,
-     "cua2": "Xỉu 1,5",
-     "gia2": 1.571
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 0.5,
-     "cua1": "Tài 0,5",
-     "gia1": 1.273,
-     "cua2": "Xỉu 0,5",
-     "gia2": 3.76
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_ban_nha",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.781,
-     "cua2": "Xỉu 1,5",
-     "gia2": 2.08
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_ban_nha",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 3.58,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.295
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_goc_khach",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 1.662,
-     "cua2": "Xỉu 3,5",
-     "gia2": 2.14
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_goc_nha",
-     "moc": 5.5,
-     "cua1": "Tài 5,5",
-     "gia1": 1.87,
-     "cua2": "Xỉu 5,5",
-     "gia2": 1.901
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_the_khach",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 2.22,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.613
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-26T06:15:42+07:00",
-     "tt": "tt_the_nha",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.671,
-     "cua2": "Xỉu 1,5",
-     "gia2": 2.12
-    }
-   ],
-   "gia_tham_khao": [
-    {
-     "loai": "1X2 (Hòa BetMGM)",
-     "nha_cai": "Covers / BetMGM",
-     "hoa": 3.9,
-     "thoi_diem": "2026-12-26T06:25:00+07:00",
-     "nguon": "covers.com"
-    }
-   ],
-   "gia_goi_truoc": [],
-   "t20": null,
-   "trong_tai": {
-    "ten": "Andy Madley",
-    "quoc_tich": "Anh",
-    "mau_12_thang": {
-     "tran": 45,
-     "vang_tb": 3.36,
-     "tb_giai": 3.89,
-     "do": 5,
-     "pen": null,
-     "loi_tb": 22.96
-    },
-    "mau_theo_giai": [
-     {
-      "pham_vi": "Premier League 2026/27",
-      "tran": 10,
-      "vang_tb": 4.1,
-      "do": 0,
-      "pen": 4,
-      "loi_tb": 25.1
-     }
-    ],
-    "to_var": "Trợ lý Gary Beswick, Adam Nunn; VAR Paul Howard; AVAR Will Finnie; TT4 Tom Bramall"
-   },
-   "doi_hinh": {
-    "trang_thai": "du_kien",
-    "du_kien_cong_bo": "2026-12-27T22:15:00+07:00",
-    "nha": {
-     "so_do": "4-2-3-1",
-     "nguon_du_kien": [
-      {
-       "nguon": "FotMob (xi_fotmob)",
-       "so_do": "4-2-3-1",
-       "xi": [
-        "Senne Lammens",
-        "Noussair Mazraoui",
-        "Harry Maguire",
-        "Luke Shaw",
-        "Diogo Dalot",
-        "Andrey Santos",
-        "Kobbie Mainoo",
-        "Patrick Dorgu",
-        "Bruno Fernandes",
-        "Mason Mount",
-        "Marcus Rashford"
-       ],
-       "khac_biet": "Khác Sports Mole/OneFootball: Patrick Dorgu đá cánh và Rashford đá cắm vs Matheus Cunha đá cắm, Mason Mount đá cánh"
-      },
-      {
-       "nguon": "Sports Mole 25/12 / OneFootball",
-       "so_do": "4-2-3-1",
-       "xi": [
-        "Senne Lammens",
-        "Noussair Mazraoui",
-        "Harry Maguire",
-        "Luke Shaw",
-        "Diogo Dalot",
-        "Andrey Santos",
-        "Kobbie Mainoo",
-        "Mason Mount",
-        "Bruno Fernandes",
-        "Marcus Rashford",
-        "Matheus Cunha"
-       ],
-       "khac_biet": "Matheus Cunha đá trung phong thay Patrick Dorgu; Bryan Mbeumo bỏ ngỏ khả năng ra sân sau chấn thương ở trận Arsenal"
-      }
-     ]
-    },
-    "khach": {
-     "so_do": "3-4-2-1",
-     "nguon_du_kien": [
-      {
-       "nguon": "FotMob (xi_fotmob)",
-       "so_do": "3-4-2-1",
-       "xi": [
-        "Matz Sels",
-        "Jair Cunha",
-        "Nikola Milenković",
-        "Ousmane Diomande",
-        "Daniel Muñoz",
-        "Xaver Schlager",
-        "Ibrahim Sangaré",
-        "Luca Netz",
-        "Dan Ndoye",
-        "Morgan Gibbs-White",
-        "Liam Delap"
-       ],
-       "khac_biet": "Khác Squawka (cho rằng Murillo bị treo giò) nhưng RotoWire xác nhận Murillo đã mãn hạn treo giò từ trận Everton 20/12"
-      },
-      {
-       "nguon": "OneFootball / Sports Mole 25/12",
-       "so_do": "3-4-2-1",
-       "xi": [
-        "Matz Sels",
-        "Jair Cunha",
-        "Nikola Milenković",
-        "Ousmane Diomande",
-        "Daniel Muñoz",
-        "Xaver Schlager",
-        "Ibrahim Sangaré",
-        "Luca Netz",
-        "Dan Ndoye",
-        "Morgan Gibbs-White",
-        "Liam Delap"
-       ],
-       "khac_biet": "Cùng bộ khung 11 cầu thủ với FotMob; Murillo đã hết án treo giò sẵn sàng cạnh tranh suất trung vệ"
-      }
-     ]
-    }
-   },
-   "thieu": [
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2023-02-02 Manchester United–Nottingham Forest: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2023-01-26 Nottingham Forest–Manchester United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "trong_tai.mau_12_thang.pen",
-     "ly_do": "FotMob không cấp số penalty 12 tháng mọi giải; chỉ có PL 2026/27 (4 pen/10 trận) trên WhoScored/PremierLineup"
-    },
-    {
-     "muc": "keo_them.btts",
-     "ly_do": "Không lấy được đủ giá 2 cửa chính xác cùng 1 nhà cái ngoài Pinnacle (đã thử oddschecker, oddsportal, fanduel, wincomparator, bet365, betmgm, covers – chỉ thấy khoảng giá Yes ~1.55–1.57 / No +140)"
-    },
-    {
-     "muc": "keo_them.tt_goc_nha",
-     "ly_do": "Không có giá công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, bet365, betmgm, covers, oddspedia"
-    },
-    {
-     "muc": "keo_them.tt_goc_khach",
-     "ly_do": "Không có giá công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, bet365, betmgm, covers, oddspedia"
-    },
-    {
-     "muc": "keo_them.hc_h1",
-     "ly_do": "Không có giá công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, bet365, betmgm, covers, oddspedia"
-    },
-    {
-     "muc": "keo_them.tot_h1",
-     "ly_do": "Không có giá công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, bet365, betmgm, covers, oddspedia"
-    }
-   ]
-  },
-  "Newcastle United – Manchester City": {
-   "goi": "PL_t20_0225.json",
-   "giai_doan": "t20",
-   "thu_luc": "2026-12-27T02:26:21+07:00",
-   "gia": [
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card",
-     "moc": 5.0,
-     "cua1": "Tài 5 thẻ",
-     "gia1": 1.84,
-     "cua2": "Xỉu 5 thẻ",
-     "gia2": 1.98
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card",
-     "moc": 4.0,
-     "cua1": "Tài 4 thẻ",
-     "gia1": 1.328,
-     "cua2": "Xỉu 4 thẻ",
-     "gia2": 3.2
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 thẻ",
-     "gia1": 1.588,
-     "cua2": "Xỉu 4,5 thẻ",
-     "gia2": 2.34
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card",
-     "moc": 5.5,
-     "cua1": "Tài 5,5 thẻ",
-     "gia1": 2.18,
-     "cua2": "Xỉu 5,5 thẻ",
-     "gia2": 1.676
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card",
-     "moc": 6.0,
-     "cua1": "Tài 6 thẻ",
-     "gia1": 2.79,
-     "cua2": "Xỉu 6 thẻ",
-     "gia2": 1.415
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "chc",
-     "moc": 1.0,
-     "cua1": "Newcastle United +1 góc",
-     "gia1": 1.847,
-     "cua2": "Manchester City -1 góc",
-     "gia2": 1.962
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "chc",
-     "moc": 0.0,
-     "cua1": "Newcastle United 0 góc",
-     "gia1": 2.26,
-     "cua2": "Manchester City 0 góc",
-     "gia2": 1.602
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "chc",
-     "moc": 0.5,
-     "cua1": "Newcastle United +0,5 góc",
-     "gia1": 2.03,
-     "cua2": "Manchester City -0,5 góc",
-     "gia2": 1.769
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "chc",
-     "moc": 1.5,
-     "cua1": "Newcastle United +1,5 góc",
-     "gia1": 1.68,
-     "cua2": "Manchester City -1,5 góc",
-     "gia2": 2.15
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "chc",
-     "moc": 2.0,
-     "cua1": "Newcastle United +2 góc",
-     "gia1": 1.529,
-     "cua2": "Manchester City -2 góc",
-     "gia2": 2.42
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "cor",
-     "moc": 10.5,
-     "cua1": "Tài 10,5 góc",
-     "gia1": 1.962,
-     "cua2": "Xỉu 10,5 góc",
-     "gia2": 1.885
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "cor",
-     "moc": 9.5,
-     "cua1": "Tài 9,5 góc",
-     "gia1": 1.595,
-     "cua2": "Xỉu 9,5 góc",
-     "gia2": 2.32
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "cor",
-     "moc": 10.0,
-     "cua1": "Tài 10 góc",
-     "gia1": 1.741,
-     "cua2": "Xỉu 10 góc",
-     "gia2": 2.1
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "cor",
-     "moc": 11.0,
-     "cua1": "Tài 11 góc",
-     "gia1": 2.21,
-     "cua2": "Xỉu 11 góc",
-     "gia2": 1.671
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "cor",
-     "moc": 11.5,
-     "cua1": "Tài 11,5 góc",
-     "gia1": 2.45,
-     "cua2": "Xỉu 11,5 góc",
-     "gia2": 1.541
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "h1",
-     "moc": 5.0,
-     "cua1": "Tài 5 góc H1",
-     "gia1": 2.0,
-     "cua2": "Xỉu 5 góc H1",
-     "gia2": 1.775
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "h1",
-     "moc": 4.5,
-     "cua1": "Tài 4,5 góc H1",
-     "gia1": 1.725,
-     "cua2": "Xỉu 4,5 góc H1",
-     "gia2": 2.05
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "h1",
-     "moc": 5.5,
-     "cua1": "Tài 5,5 góc H1",
-     "gia1": 2.3,
-     "cua2": "Xỉu 5,5 góc H1",
-     "gia2": 1.568
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 0.5,
-     "cua1": "Newcastle United +0,5",
-     "gia1": 1.926,
-     "cua2": "Manchester City -0,5",
-     "gia2": 2.0
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": -0.5,
-     "cua1": "Newcastle United -0,5",
-     "gia1": 3.75,
-     "cua2": "Manchester City +0,5",
-     "gia2": 1.309
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": -0.25,
-     "cua1": "Newcastle United -0,25",
-     "gia1": 3.29,
-     "cua2": "Manchester City +0,25",
-     "gia2": 1.375
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 0.0,
-     "cua1": "Newcastle United 0",
-     "gia1": 2.83,
-     "cua2": "Manchester City 0",
-     "gia2": 1.483
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 0.25,
-     "cua1": "Newcastle United +0,25",
-     "gia1": 2.23,
-     "cua2": "Manchester City -0,25",
-     "gia2": 1.735
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 0.75,
-     "cua1": "Newcastle United +0,75",
-     "gia1": 1.709,
-     "cua2": "Manchester City -0,75",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.592,
+     "cua2": "Xỉu 8,5 góc",
      "gia2": 2.28
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 1.0,
-     "cua1": "Newcastle United +1",
-     "gia1": 1.498,
-     "cua2": "Manchester City -1",
-     "gia2": 2.78
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.769,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.03
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 1.25,
-     "cua1": "Newcastle United +1,25",
-     "gia1": 1.402,
-     "cua2": "Manchester City -1,25",
-     "gia2": 3.15
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.27,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.61
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc",
-     "moc": 1.5,
-     "cua1": "Newcastle United +1,5",
-     "gia1": 1.338,
-     "cua2": "Manchester City -1,5",
-     "gia2": 3.52
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.5,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.495
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.98,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.794
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.68,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.11
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.36,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.543
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot",
-     "moc": 3.0,
-     "cua1": "Tài 3",
-     "gia1": 2.0,
-     "cua2": "Xỉu 3",
-     "gia2": 1.909
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Santa Clara -0,5",
+     "gia1": 2.02,
+     "cua2": "Estrela da Amadora +0,5",
+     "gia2": 1.893
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot",
-     "moc": 2.0,
-     "cua1": "Tài 2",
-     "gia1": 1.264,
-     "cua2": "Xỉu 2",
-     "gia2": 3.96
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": -1.5,
+     "cua1": "Santa Clara -1,5",
+     "gia1": 3.99,
+     "cua2": "Estrela da Amadora +1,5",
+     "gia2": 1.274
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Santa Clara -1,25",
+     "gia1": 3.52,
+     "cua2": "Estrela da Amadora +1,25",
+     "gia2": 1.33
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Santa Clara -1",
+     "gia1": 3.06,
+     "cua2": "Estrela da Amadora +1",
+     "gia2": 1.42
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Santa Clara -0,75",
+     "gia1": 2.36,
+     "cua2": "Estrela da Amadora +0,75",
+     "gia2": 1.649
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Santa Clara -0,25",
+     "gia1": 1.73,
+     "cua2": "Estrela da Amadora +0,25",
+     "gia2": 2.22
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Santa Clara 0",
+     "gia1": 1.45,
+     "cua2": "Estrela da Amadora 0",
+     "gia2": 2.93
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Santa Clara +0,25",
+     "gia1": 1.34,
+     "cua2": "Estrela da Amadora -0,25",
+     "gia2": 3.45
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Santa Clara +0,5",
+     "gia1": 1.274,
+     "cua2": "Estrela da Amadora -0,5",
+     "gia2": 3.99
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot",
      "moc": 2.25,
      "cua1": "Tài 2,25",
-     "gia1": 1.442,
+     "gia1": 1.862,
      "cua2": "Xỉu 2,25",
-     "gia2": 2.9
+     "gia2": 2.03
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.352,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.32
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.441,
+     "cua2": "Xỉu 1,75",
+     "gia2": 2.92
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.578,
+     "cua2": "Xỉu 2",
+     "gia2": 2.5
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot",
      "moc": 2.5,
      "cua1": "Tài 2,5",
-     "gia1": 1.621,
+     "gia1": 2.13,
      "cua2": "Xỉu 2,5",
-     "gia2": 2.4
+     "gia2": 1.775
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot",
      "moc": 2.75,
      "cua1": "Tài 2,75",
-     "gia1": 1.769,
+     "gia1": 2.45,
      "cua2": "Xỉu 2,75",
-     "gia2": 2.15
+     "gia2": 1.592
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot",
-     "moc": 3.25,
-     "cua1": "Tài 3,25",
-     "gia1": 2.26,
-     "cua2": "Xỉu 3,25",
-     "gia2": 1.704
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot",
      "moc": 3.5,
      "cua1": "Tài 3,5",
-     "gia1": 2.52,
+     "gia1": 3.76,
      "cua2": "Xỉu 3,5",
-     "gia2": 1.571
+     "gia2": 1.29
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot",
-     "moc": 3.75,
-     "cua1": "Tài 3,75",
-     "gia1": 2.94,
-     "cua2": "Xỉu 3,75",
-     "gia2": 1.433
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot",
-     "moc": 4.0,
-     "cua1": "Tài 4",
-     "gia1": 3.7,
-     "cua2": "Xỉu 4",
-     "gia2": 1.293
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Action Network (DraftKings)",
-     "thoi_diem": "2026-12-27T02:26:21+07:00",
-     "tt": "hc",
-     "moc": 0.5,
-     "cua1": "Newcastle United +0,5",
-     "gia1": 1.909,
-     "cua2": "Manchester City -0,5",
-     "gia2": 1.769,
-     "nguon": "actionnetwork.com"
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Action Network (DraftKings)",
-     "thoi_diem": "2026-12-27T02:26:21+07:00",
-     "tt": "tot",
-     "moc": 3.5,
-     "cua1": "Tài 3,5",
-     "gia1": 2.25,
-     "cua2": "Xỉu 3,5",
-     "gia2": 1.625,
-     "nguon": "actionnetwork.com"
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 7.6,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.104
     }
    ],
    "keo_them": [
@@ -4316,1128 +371,929 @@
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "btts",
      "moc": 0.5,
      "cua1": "BTTS Có",
-     "gia1": 1.541,
+     "gia1": 1.901,
      "cua2": "BTTS Không",
-     "gia2": 2.6
+     "gia2": 1.952
     },
     {
-     "ky": "FT",
+     "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card_hc",
-     "moc": -0.5,
-     "cua1": "Newcastle United -0,5 thẻ",
-     "gia1": 2.06,
-     "cua2": "Manchester City +0,5 thẻ",
-     "gia2": 1.709
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card_hc",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "chc_h1",
      "moc": -1.0,
-     "cua1": "Newcastle United -1 thẻ",
-     "gia1": 2.67,
-     "cua2": "Manchester City +1 thẻ",
-     "gia2": 1.418
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card_hc",
-     "moc": 0.0,
-     "cua1": "Newcastle United 0 thẻ",
-     "gia1": 1.629,
-     "cua2": "Manchester City 0 thẻ",
-     "gia2": 2.15
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "card_ml",
-     "moc": 0,
-     "cua1": "Newcastle United",
-     "gia1": 2.06,
-     "cua2": "Manchester City",
-     "gia2": 2.71,
-     "hoa": 4.35
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "chc_h1",
-     "moc": 0.5,
-     "cua1": "Newcastle United +0,5 góc H1",
-     "gia1": 1.87,
-     "cua2": "Manchester City -0,5 góc H1",
-     "gia2": 1.917
+     "cua1": "Santa Clara -1 góc H1",
+     "gia1": 2.02,
+     "cua2": "Estrela da Amadora +1 góc H1",
+     "gia2": 1.763
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "chc_h1",
-     "moc": 0.0,
-     "cua1": "Newcastle United 0 góc H1",
-     "gia1": 2.22,
-     "cua2": "Manchester City 0 góc H1",
-     "gia2": 1.61
+     "moc": -1.5,
+     "cua1": "Santa Clara -1,5 góc H1",
+     "gia1": 2.36,
+     "cua2": "Estrela da Amadora +1,5 góc H1",
+     "gia2": 1.543
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "chc_h1",
-     "moc": 1.0,
-     "cua1": "Newcastle United +1 góc H1",
-     "gia1": 1.578,
-     "cua2": "Manchester City -1 góc H1",
-     "gia2": 2.29
+     "moc": -0.5,
+     "cua1": "Santa Clara -0,5 góc H1",
+     "gia1": 1.704,
+     "cua2": "Estrela da Amadora +0,5 góc H1",
+     "gia2": 2.07
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc_h1",
-     "moc": 0.25,
-     "cua1": "Newcastle United +0,25 H1",
-     "gia1": 1.84,
-     "cua2": "Manchester City -0,25 H1",
-     "gia2": 2.06
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "hc_h1",
      "moc": -0.25,
-     "cua1": "Newcastle United -0,25 H1",
-     "gia1": 3.28,
-     "cua2": "Manchester City +0,25 H1",
-     "gia2": 1.368
+     "cua1": "Santa Clara -0,25 H1",
+     "gia1": 2.11,
+     "cua2": "Estrela da Amadora +0,25 H1",
+     "gia2": 1.787
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc_h1",
+     "moc": -0.75,
+     "cua1": "Santa Clara -0,75 H1",
+     "gia1": 3.6,
+     "cua2": "Estrela da Amadora +0,75 H1",
+     "gia2": 1.311
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "hc_h1",
+     "moc": -0.5,
+     "cua1": "Santa Clara -0,5 H1",
+     "gia1": 2.68,
+     "cua2": "Estrela da Amadora +0,5 H1",
+     "gia2": 1.503
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "hc_h1",
      "moc": 0.0,
-     "cua1": "Newcastle United 0 H1",
-     "gia1": 2.52,
-     "cua2": "Manchester City 0 H1",
-     "gia2": 1.568
+     "cua1": "Santa Clara 0 H1",
+     "gia1": 1.51,
+     "cua2": "Estrela da Amadora 0 H1",
+     "gia2": 2.65
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "hc_h1",
-     "moc": 0.5,
-     "cua1": "Newcastle United +0,5 H1",
-     "gia1": 1.565,
-     "cua2": "Manchester City -0,5 H1",
-     "gia2": 2.53
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "hc_h1",
-     "moc": 0.75,
-     "cua1": "Newcastle United +0,75 H1",
-     "gia1": 1.365,
-     "cua2": "Manchester City -0,75 H1",
-     "gia2": 3.29
+     "moc": 0.25,
+     "cua1": "Santa Clara +0,25 H1",
+     "gia1": 1.306,
+     "cua2": "Estrela da Amadora -0,25 H1",
+     "gia2": 3.64
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "ml",
      "moc": 0,
-     "cua1": "Newcastle United",
-     "gia1": 3.8,
-     "cua2": "Manchester City",
-     "gia2": 1.99,
-     "hoa": 3.83
+     "cua1": "Santa Clara",
+     "gia1": 2.02,
+     "cua2": "Estrela da Amadora",
+     "gia2": 4.04,
+     "hoa": 3.47
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "ml_h1",
      "moc": 0,
-     "cua1": "Newcastle United",
-     "gia1": 4.06,
-     "cua2": "Manchester City",
-     "gia2": 2.54,
-     "hoa": 2.54
+     "cua1": "Santa Clara",
+     "gia1": 2.69,
+     "cua2": "Estrela da Amadora",
+     "gia2": 4.65,
+     "hoa": 2.2
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot_h1",
-     "moc": 1.25,
-     "cua1": "Tài 1,25 H1",
-     "gia1": 1.98,
-     "cua2": "Xỉu 1,25 H1",
-     "gia2": 1.87
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot_h1",
-     "moc": 0.75,
-     "cua1": "Tài 0,75 H1",
-     "gia1": 1.379,
-     "cua2": "Xỉu 0,75 H1",
-     "gia2": 3.13
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot_h1",
      "moc": 1.0,
      "cua1": "Tài 1 H1",
-     "gia1": 1.559,
+     "gia1": 2.03,
      "cua2": "Xỉu 1 H1",
-     "gia2": 2.49
+     "gia2": 1.813
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tot_h1",
+     "moc": 0.5,
+     "cua1": "Tài 0,5 H1",
+     "gia1": 1.435,
+     "cua2": "Xỉu 0,5 H1",
+     "gia2": 2.83
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.617,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 2.33
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 2.6,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.508
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tot_h1",
      "moc": 1.5,
      "cua1": "Tài 1,5 H1",
-     "gia1": 2.39,
+     "gia1": 3.16,
      "cua2": "Xỉu 1,5 H1",
-     "gia2": 1.599
-    },
-    {
-     "ky": "H1",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tot_h1",
-     "moc": 1.75,
-     "cua1": "Tài 1,75 H1",
-     "gia1": 2.98,
-     "cua2": "Xỉu 1,75 H1",
-     "gia2": 1.408
+     "gia2": 1.364
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.521,
+     "cua2": "Xỉu 0,5",
+     "gia2": 2.62
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tt_ban_khach",
      "moc": 1.5,
      "cua1": "Tài 1,5",
-     "gia1": 1.752,
+     "gia1": 3.53,
      "cua2": "Xỉu 1,5",
-     "gia2": 2.14
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tt_ban_khach",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 3.35,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.334
+     "gia2": 1.3
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tt_ban_nha",
      "moc": 1.5,
      "cua1": "Tài 1,5",
-     "gia1": 2.62,
+     "gia1": 2.17,
      "cua2": "Xỉu 1,5",
-     "gia2": 1.524
+     "gia2": 1.735
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tt_ban_nha",
      "moc": 0.5,
      "cua1": "Tài 0,5",
-     "gia1": 1.318,
+     "gia1": 1.219,
      "cua2": "Xỉu 0,5",
-     "gia2": 3.46
+     "gia2": 4.35
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
      "tt": "tt_goc_khach",
-     "moc": 5.5,
-     "cua1": "Tài 5,5",
-     "gia1": 1.926,
-     "cua2": "Xỉu 5,5",
-     "gia2": 1.855
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tt_goc_nha",
-     "moc": 4.5,
-     "cua1": "Tài 4,5",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
      "gia1": 1.847,
-     "cua2": "Xỉu 4,5",
+     "cua2": "Xỉu 3,5",
      "gia2": 1.935
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tt_the_khach",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 2.08,
-     "cua2": "Xỉu 2,5",
-     "gia2": 1.694
+     "thoi_diem": "2026-12-27T21:55:37+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 1.917,
+     "cua2": "Xỉu 5,5",
+     "gia2": 1.862
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-27T02:25:41+07:00",
-     "tt": "tt_the_nha",
-     "moc": 2.5,
-     "cua1": "Tài 2,5",
-     "gia1": 1.68,
-     "cua2": "Xỉu 2,5",
-     "gia2": 2.11
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "FanDuel",
-     "thoi_diem": "2026-12-27T02:26:21+07:00",
+     "nha_cai": "bet365",
+     "thoi_diem": "2026-12-27T21:56:00+07:00",
      "tt": "btts",
      "moc": 0.5,
      "cua1": "BTTS Có",
-     "gia1": 1.488,
+     "gia1": 1.91,
      "cua2": "BTTS Không",
-     "gia2": 2.58,
+     "gia2": 1.91,
+     "nguon": "wincomparator.com / oddalerts.com"
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "FanDuel",
+     "thoi_diem": "2026-12-27T21:56:00+07:00",
+     "tt": "tot_h1",
+     "moc": 0.5,
+     "cua1": "Tài 0,5 H1",
+     "gia1": 1.37,
+     "cua2": "Xỉu 0,5 H1",
+     "gia2": 2.94,
      "nguon": "fanduel.com"
     }
    ],
    "gia_tham_khao": [
     {
-     "loai": "1X2",
-     "nha_cai": "Action Network (DraftKings)",
-     "nha": 3.8,
-     "hoa": 3.8,
-     "khach": 1.833,
-     "thoi_diem": "2026-12-27T02:26:21+07:00",
-     "nguon": "actionnetwork.com"
+     "thi_truong": "Chấp bàn FT",
+     "nha_cai": "SportsGambler (odds feed)",
+     "moc": -0.5,
+     "gia1": 1.8,
+     "gia2": 1.87,
+     "thoi_diem": "2026-12-27T21:56:00+07:00",
+     "nguon": "sportsgambler.com"
     }
    ],
    "gia_goi_truoc": [
     {
-     "goi": "PL_truoc_0615.json",
-     "thu_luc": "2026-12-26T06:16:49+07:00",
+     "goi": "PT_truoc_0611.json",
+     "thu_luc": "2026-12-26T06:12:00+07:00",
      "gia": [
       {
        "ky": "FT",
        "loai_moc": "chinh",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 5.0,
-       "cua1": "Tài 5 thẻ",
-       "gia1": 1.885,
-       "cua2": "Xỉu 5 thẻ",
-       "gia2": 1.917
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "chc",
+       "moc": -1.5,
+       "cua1": "Santa Clara -1,5 góc",
+       "gia1": 1.794,
+       "cua2": "Estrela da Amadora +1,5 góc",
+       "gia2": 1.971
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 4.0,
-       "cua1": "Tài 4 thẻ",
-       "gia1": 1.35,
-       "cua2": "Xỉu 4 thẻ",
-       "gia2": 3.04
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "chc",
+       "moc": -2.5,
+       "cua1": "Santa Clara -2,5 góc",
+       "gia1": 2.19,
+       "cua2": "Estrela da Amadora +2,5 góc",
+       "gia2": 1.602
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 4.5,
-       "cua1": "Tài 4,5 thẻ",
-       "gia1": 1.625,
-       "cua2": "Xỉu 4,5 thẻ",
-       "gia2": 2.25
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "chc",
+       "moc": -2.0,
+       "cua1": "Santa Clara -2 góc",
+       "gia1": 1.99,
+       "cua2": "Estrela da Amadora +2 góc",
+       "gia2": 1.758
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 5.5,
-       "cua1": "Tài 5,5 thẻ",
-       "gia1": 2.21,
-       "cua2": "Xỉu 5,5 thẻ",
-       "gia2": 1.641
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "chc",
+       "moc": -1.0,
+       "cua1": "Santa Clara -1 góc",
+       "gia1": 1.606,
+       "cua2": "Estrela da Amadora +1 góc",
+       "gia2": 2.21
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "card",
-       "moc": 6.0,
-       "cua1": "Tài 6 thẻ",
-       "gia1": 2.84,
-       "cua2": "Xỉu 6 thẻ",
-       "gia2": 1.392
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "chc",
+       "moc": -0.5,
+       "cua1": "Santa Clara -0,5 góc",
+       "gia1": 1.49,
+       "cua2": "Estrela da Amadora +0,5 góc",
+       "gia2": 2.43
       },
       {
        "ky": "FT",
        "loai_moc": "chinh",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 0.5,
-       "cua1": "Newcastle United +0,5 góc",
-       "gia1": 1.935,
-       "cua2": "Manchester City -0,5 góc",
-       "gia2": 1.862
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "cor",
+       "moc": 9.5,
+       "cua1": "Tài 9,5 góc",
+       "gia1": 1.943,
+       "cua2": "Xỉu 9,5 góc",
+       "gia2": 1.847
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": -0.5,
-       "cua1": "Newcastle United -0,5 góc",
-       "gia1": 2.34,
-       "cua2": "Manchester City +0,5 góc",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "cor",
+       "moc": 8.5,
+       "cua1": "Tài 8,5 góc",
+       "gia1": 1.552,
+       "cua2": "Xỉu 8,5 góc",
+       "gia2": 2.34
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "cor",
+       "moc": 9.0,
+       "cua1": "Tài 9 góc",
+       "gia1": 1.709,
+       "cua2": "Xỉu 9 góc",
+       "gia2": 2.09
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "cor",
+       "moc": 10.0,
+       "cua1": "Tài 10 góc",
+       "gia1": 2.18,
+       "cua2": "Xỉu 10 góc",
+       "gia2": 1.649
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "cor",
+       "moc": 10.5,
+       "cua1": "Tài 10,5 góc",
+       "gia1": 2.4,
+       "cua2": "Xỉu 10,5 góc",
+       "gia2": 1.521
+      },
+      {
+       "ky": "H1",
+       "loai_moc": "chinh",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "h1",
+       "moc": 4.5,
+       "cua1": "Tài 4,5 góc H1",
+       "gia1": 1.952,
+       "cua2": "Xỉu 4,5 góc H1",
+       "gia2": 1.806
+      },
+      {
+       "ky": "H1",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "h1",
+       "moc": 4.0,
+       "cua1": "Tài 4 góc H1",
+       "gia1": 1.654,
+       "cua2": "Xỉu 4 góc H1",
+       "gia2": 2.13
+      },
+      {
+       "ky": "H1",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "h1",
+       "moc": 5.0,
+       "cua1": "Tài 5 góc H1",
+       "gia1": 2.31,
+       "cua2": "Xỉu 5 góc H1",
        "gia2": 1.552
       },
       {
        "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 0.0,
-       "cua1": "Newcastle United 0 góc",
-       "gia1": 2.14,
-       "cua2": "Manchester City 0 góc",
-       "gia2": 1.676
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 1.0,
-       "cua1": "Newcastle United +1 góc",
-       "gia1": 1.746,
-       "cua2": "Manchester City -1 góc",
-       "gia2": 2.04
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "chc",
-       "moc": 1.5,
-       "cua1": "Newcastle United +1,5 góc",
-       "gia1": 1.61,
-       "cua2": "Manchester City -1,5 góc",
-       "gia2": 2.22
-      },
-      {
-       "ky": "FT",
        "loai_moc": "chinh",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 10.0,
-       "cua1": "Tài 10 góc",
-       "gia1": 1.813,
-       "cua2": "Xỉu 10 góc",
-       "gia2": 2.02
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 9.0,
-       "cua1": "Tài 9 góc",
-       "gia1": 1.457,
-       "cua2": "Xỉu 9 góc",
-       "gia2": 2.64
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 9.5,
-       "cua1": "Tài 9,5 góc",
-       "gia1": 1.641,
-       "cua2": "Xỉu 9,5 góc",
-       "gia2": 2.24
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 10.5,
-       "cua1": "Tài 10,5 góc",
-       "gia1": 2.02,
-       "cua2": "Xỉu 10,5 góc",
-       "gia2": 1.794
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "cor",
-       "moc": 11.0,
-       "cua1": "Tài 11 góc",
-       "gia1": 2.29,
-       "cua2": "Xỉu 11 góc",
-       "gia2": 1.599
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 4.5,
-       "cua1": "Tài 4,5 góc H1",
-       "gia1": 1.752,
-       "cua2": "Xỉu 4,5 góc H1",
-       "gia2": 2.01
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 4.0,
-       "cua1": "Tài 4 góc H1",
-       "gia1": 1.488,
-       "cua2": "Xỉu 4 góc H1",
-       "gia2": 2.46
-      },
-      {
-       "ky": "H1",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "h1",
-       "moc": 5.0,
-       "cua1": "Tài 5 góc H1",
-       "gia1": 2.02,
-       "cua2": "Xỉu 5 góc H1",
-       "gia2": 1.73
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "chinh",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 0.5,
-       "cua1": "Newcastle United +0,5",
-       "gia1": 1.952,
-       "cua2": "Manchester City -0,5",
-       "gia2": 1.952
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "hc",
        "moc": -0.5,
-       "cua1": "Newcastle United -0,5",
-       "gia1": 3.64,
-       "cua2": "Manchester City +0,5",
-       "gia2": 1.314
+       "cua1": "Santa Clara -0,5",
+       "gia1": 1.962,
+       "cua2": "Estrela da Amadora +0,5",
+       "gia2": 1.893
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "hc",
+       "moc": -1.5,
+       "cua1": "Santa Clara -1,5",
+       "gia1": 3.76,
+       "cua2": "Estrela da Amadora +1,5",
+       "gia2": 1.277
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "hc",
+       "moc": -1.25,
+       "cua1": "Santa Clara -1,25",
+       "gia1": 3.32,
+       "cua2": "Estrela da Amadora +1,25",
+       "gia2": 1.336
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "hc",
+       "moc": -1.0,
+       "cua1": "Santa Clara -1",
+       "gia1": 2.89,
+       "cua2": "Estrela da Amadora +1",
+       "gia2": 1.429
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "hc",
+       "moc": -0.75,
+       "cua1": "Santa Clara -0,75",
+       "gia1": 2.27,
+       "cua2": "Estrela da Amadora +0,75",
+       "gia2": 1.658
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "hc",
        "moc": -0.25,
-       "cua1": "Newcastle United -0,25",
-       "gia1": 3.22,
-       "cua2": "Manchester City +0,25",
-       "gia2": 1.379
+       "cua1": "Santa Clara -0,25",
+       "gia1": 1.69,
+       "cua2": "Estrela da Amadora +0,25",
+       "gia2": 2.21
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "hc",
        "moc": 0.0,
-       "cua1": "Newcastle United 0",
-       "gia1": 2.8,
-       "cua2": "Manchester City 0",
-       "gia2": 1.481
+       "cua1": "Santa Clara 0",
+       "gia1": 1.431,
+       "cua2": "Estrela da Amadora 0",
+       "gia2": 2.89
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "hc",
        "moc": 0.25,
-       "cua1": "Newcastle United +0,25",
-       "gia1": 2.24,
-       "cua2": "Manchester City -0,25",
-       "gia2": 1.714
+       "cua1": "Santa Clara +0,25",
+       "gia1": 1.328,
+       "cua2": "Estrela da Amadora -0,25",
+       "gia2": 3.37
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "hc",
-       "moc": 0.75,
-       "cua1": "Newcastle United +0,75",
-       "gia1": 1.725,
-       "cua2": "Manchester City -0,75",
-       "gia2": 2.23
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.0,
-       "cua1": "Newcastle United +1",
-       "gia1": 1.508,
-       "cua2": "Manchester City -1",
-       "gia2": 2.72
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.25,
-       "cua1": "Newcastle United +1,25",
-       "gia1": 1.405,
-       "cua2": "Manchester City -1,25",
-       "gia2": 3.08
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "hc",
-       "moc": 1.5,
-       "cua1": "Newcastle United +1,5",
-       "gia1": 1.34,
-       "cua2": "Manchester City -1,5",
-       "gia2": 3.45
+       "moc": 0.5,
+       "cua1": "Santa Clara +0,5",
+       "gia1": 1.266,
+       "cua2": "Estrela da Amadora -0,5",
+       "gia2": 3.86
       },
       {
        "ky": "FT",
        "loai_moc": "chinh",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 3.0,
-       "cua1": "Tài 3",
-       "gia1": 1.877,
-       "cua2": "Xỉu 3",
-       "gia2": 2.02
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.0,
-       "cua1": "Tài 2",
-       "gia1": 1.234,
-       "cua2": "Xỉu 2",
-       "gia2": 4.34
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 2.25,
-       "cua1": "Tài 2,25",
-       "gia1": 1.389,
-       "cua2": "Xỉu 2,25",
-       "gia2": 3.12
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "tot",
        "moc": 2.5,
        "cua1": "Tài 2,5",
-       "gia1": 1.549,
+       "gia1": 2.04,
        "cua2": "Xỉu 2,5",
+       "gia2": 1.813
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "tot",
+       "moc": 1.5,
+       "cua1": "Tài 1,5",
+       "gia1": 1.322,
+       "cua2": "Xỉu 1,5",
+       "gia2": 3.35
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "tot",
+       "moc": 2.0,
+       "cua1": "Tài 2",
+       "gia1": 1.515,
+       "cua2": "Xỉu 2",
        "gia2": 2.56
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
+       "tt": "tot",
+       "moc": 2.25,
+       "cua1": "Tài 2,25",
+       "gia1": 1.775,
+       "cua2": "Xỉu 2,25",
+       "gia2": 2.07
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "tot",
        "moc": 2.75,
        "cua1": "Tài 2,75",
-       "gia1": 1.676,
+       "gia1": 2.33,
        "cua2": "Xỉu 2,75",
-       "gia2": 2.29
+       "gia2": 1.617
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "tot",
-       "moc": 3.25,
-       "cua1": "Tài 3,25",
-       "gia1": 2.13,
-       "cua2": "Xỉu 3,25",
-       "gia2": 1.769
+       "moc": 3.0,
+       "cua1": "Tài 3",
+       "gia1": 2.87,
+       "cua2": "Xỉu 3",
+       "gia2": 1.426
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "tot",
        "moc": 3.5,
        "cua1": "Tài 3,5",
-       "gia1": 2.39,
+       "gia1": 3.56,
        "cua2": "Xỉu 3,5",
-       "gia2": 1.621
+       "gia2": 1.292
       },
       {
        "ky": "FT",
        "loai_moc": "phu",
        "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
+       "thoi_diem": "2026-12-26T06:11:50+07:00",
        "tt": "tot",
-       "moc": 3.75,
-       "cua1": "Tài 3,75",
-       "gia1": 2.77,
-       "cua2": "Xỉu 3,75",
-       "gia2": 1.472
-      },
-      {
-       "ky": "FT",
-       "loai_moc": "phu",
-       "nha_cai": "Pinnacle",
-       "thoi_diem": "2026-12-26T06:15:42+07:00",
-       "tt": "tot",
-       "moc": 4.0,
-       "cua1": "Tài 4",
-       "gia1": 3.47,
-       "cua2": "Xỉu 4",
-       "gia2": 1.329
+       "moc": 4.5,
+       "cua1": "Tài 4,5",
+       "gia1": 7.01,
+       "cua2": "Xỉu 4,5",
+       "gia2": 1.102
       },
       {
        "ky": "FT",
        "loai_moc": "chinh",
-       "nha_cai": "Covers (US consensus)",
-       "thoi_diem": "2026-12-26T06:25:00+07:00",
+       "nha_cai": "Bovada",
+       "thoi_diem": "2026-12-26T06:12:00+07:00",
+       "tt": "hc",
+       "moc": -0.5,
+       "cua1": "Santa Clara -0,5",
+       "gia1": 1.98,
+       "cua2": "Estrela da Amadora +0,5",
+       "gia2": 1.847,
+       "nguon": "bovada.lv"
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Bovada",
+       "thoi_diem": "2026-12-26T06:12:00+07:00",
+       "tt": "hc",
+       "moc": -0.25,
+       "cua1": "Santa Clara -0,25",
+       "gia1": 1.8,
+       "cua2": "Estrela da Amadora +0,25",
+       "gia2": 2.05,
+       "nguon": "bovada.lv"
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "chinh",
+       "nha_cai": "Bovada",
+       "thoi_diem": "2026-12-26T06:12:00+07:00",
        "tt": "tot",
-       "moc": 3.5,
-       "cua1": "Tài 3,5",
-       "gia1": 2.2,
-       "cua2": "Xỉu 3,5",
-       "gia2": 1.606,
-       "nguon": "covers.com"
+       "moc": 2.5,
+       "cua1": "Tài 2,5",
+       "gia1": 2.05,
+       "cua2": "Xỉu 2,5",
+       "gia2": 1.8,
+       "nguon": "bovada.lv"
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "chinh",
+       "nha_cai": "bet365",
+       "thoi_diem": "2026-12-26T06:12:00+07:00",
+       "tt": "tot",
+       "moc": 2.5,
+       "cua1": "Tài 2,5",
+       "gia1": 2.05,
+       "cua2": "Xỉu 2,5",
+       "gia2": 1.75,
+       "nguon": "wincomparator.com / betmines.com"
       }
      ]
     }
    ],
    "t20": {
-    "chup_gia_luc": "2026-12-27T02:25:41+07:00",
+    "chup_gia_luc": "2026-12-27T21:55:37+07:00",
     "keo_goc": [
      {
       "tt": "hc",
-      "moc_goc": 0.5,
+      "moc_goc": -0.5,
       "gia_moc_goc": [
-       1.926,
-       2.0
+       2.02,
+       1.893
       ],
-      "moc_chinh_hien_tai": 0.5,
+      "moc_chinh_hien_tai": -0.5,
       "gia_moc_chinh": [
-       1.926,
-       2.0
+       2.02,
+       1.893
       ],
       "lech": "0"
      },
      {
       "tt": "tot",
-      "moc_goc": 3.0,
+      "moc_goc": 2.5,
       "gia_moc_goc": [
-       2.0,
-       1.909
+       2.13,
+       1.775
       ],
-      "moc_chinh_hien_tai": 3.0,
+      "moc_chinh_hien_tai": 2.25,
       "gia_moc_chinh": [
-       2.0,
-       1.909
+       1.862,
+       2.03
       ],
-      "lech": "0"
+      "lech": "−0,25 bàn"
      },
      {
       "tt": "cor",
-      "moc_goc": 10.0,
+      "moc_goc": 9.5,
       "gia_moc_goc": [
-       1.741,
-       2.1
+       2.01,
+       1.8
       ],
-      "moc_chinh_hien_tai": 10.5,
+      "moc_chinh_hien_tai": 9.5,
       "gia_moc_chinh": [
-       1.962,
-       1.885
+       2.01,
+       1.8
       ],
-      "lech": "+0,50 góc"
+      "lech": "0"
      },
      {
       "tt": "h1",
       "moc_goc": 4.5,
       "gia_moc_goc": [
-       1.725,
-       2.05
+       1.98,
+       1.794
       ],
-      "moc_chinh_hien_tai": 5.0,
+      "moc_chinh_hien_tai": 4.5,
       "gia_moc_chinh": [
-       2.0,
-       1.775
-      ],
-      "lech": "+0,50 góc"
-     },
-     {
-      "tt": "card",
-      "moc_goc": 5.0,
-      "gia_moc_goc": [
-       1.84,
-       1.98
-      ],
-      "moc_chinh_hien_tai": 5.0,
-      "gia_moc_chinh": [
-       1.84,
-       1.98
+       1.98,
+       1.794
       ],
       "lech": "0"
      },
      {
       "tt": "chc",
-      "moc_goc": 0.5,
+      "moc_goc": -1.5,
       "gia_moc_goc": [
-       2.03,
-       1.769
+       1.775,
+       1.99
       ],
-      "moc_chinh_hien_tai": 1.0,
+      "moc_chinh_hien_tai": -2.0,
       "gia_moc_chinh": [
-       1.847,
-       1.962
+       1.98,
+       1.794
       ],
-      "lech": "+0,50 góc"
+      "lech": "−0,50 góc"
      }
     ]
    },
    "trong_tai": {
-    "ten": "Stuart Attwell",
-    "quoc_tich": "Anh",
+    "ten": "Miguel Nogueira",
+    "quoc_tich": "Bồ Đào Nha (AF Lisboa)",
     "mau_12_thang": {
-     "tran": 43,
-     "vang_tb": 4.72,
-     "tb_giai": 3.89,
-     "do": 3,
+     "tran": 36,
+     "vang_tb": 4.78,
+     "tb_giai": 4.96,
+     "do": 5,
      "pen": null,
-     "loi_tb": 22.49
+     "loi_tb": 25.72
     },
     "mau_theo_giai": [
      {
-      "pham_vi": "Premier League 2026/27",
-      "tran": 9,
-      "vang_tb": 4.78,
+      "pham_vi": "Liga Portugal 2026/27",
+      "tran": 11,
+      "vang_tb": 4.45,
       "do": 3,
-      "pen": 2,
-      "loi_tb": 24.56
+      "pen": 3,
+      "loi_tb": 25.45
+     },
+     {
+      "pham_vi": "Liga Portugal 2025/26",
+      "tran": 15,
+      "vang_tb": 4.73,
+      "do": 2,
+      "loi_tb": 26.13
      }
     ],
-    "to_var": "Trợ lý Constantine Hatzidakis, Nick Hopton; VAR Jarred Gillett; AVAR Alex Chilowicz; TT4 Bobby Madley"
+    "su_nghiep": "~80 trận Primeira Liga: 4,44 vàng/trận, 19 đỏ, 26 pen (~0,33 pen/trận)",
+    "to_var": "Trợ lý Paulo Brás, Nuno Pires; TT4 João Soares; VAR Rui Costa; AVAR João Bessa Silva"
    },
    "doi_hinh": {
     "trang_thai": "chinh_thuc",
     "nha": {
-     "so_do": "4-2-3-1",
+     "so_do": "4-3-3",
      "xi": [
-      "Lukás Hornícek",
-      "Lewis Miley",
-      "Malick Thiaw",
-      "Daniel Burn",
-      "Lewis Hall",
-      "Nico González",
-      "Jacob Ramsey",
-      "Jacob Murphy",
-      "Joelinton",
-      "Harvey Barnes",
-      "Matias Fernandez-Pardo"
+      "Lucas França",
+      "Edgar Antunes",
+      "Pedro Pacheco",
+      "Emanuel Moreira",
+      "Guilherme Romão",
+      "Pedro Ferreira",
+      "Djé Tavares",
+      "Brenner",
+      "João Vasconcelos",
+      "Sorriso",
+      "Luís Fernando"
      ],
      "du_bi": [
-      "Nick Pope",
-      "Sven Botman",
-      "Fabian Schär",
-      "Amar Dedić",
-      "Aladji Bamba",
-      "William Osula",
-      "Bazoumana Touré",
-      "Anthony Elanga",
-      "Joe Willock"
+      "Neneca",
+      "Gonçalo Paciência",
+      "Tiago Ribeiro",
+      "Welinton Torrão",
+      "Léo Jacó",
+      "Fredy",
+      "Henrique Silva",
+      "Vitinho",
+      "Dani Borges",
+      "Afonso Duarte",
+      "Ythallo",
+      "Kamika"
      ]
     },
     "khach": {
-     "so_do": "4-2-3-1",
+     "so_do": "5-3-2",
      "xi": [
-      "Gianluigi Donnarumma",
-      "Abdukodir Khusanov",
-      "Rúben Dias",
-      "Marc Guéhi",
-      "Joško Gvardiol",
-      "Elliot Anderson",
-      "Ayyoub Bouaddi",
-      "Antoine Semenyo",
-      "Enzo Fernández",
-      "Jérémy Doku",
-      "Erling Haaland"
+      "Léo Linck",
+      "Luan Patrick",
+      "Stefan Leković",
+      "Bernardo Schappo",
+      "Rafa Soares",
+      "Joan Jordán",
+      "Kevin Höög Jansson",
+      "Tom Moustier",
+      "Lovro Zvonarek",
+      "Ianis Stoica",
+      "Leandro Antonetti"
      ],
      "du_bi": [
-      "Gerónimo Rulli",
-      "Iliman Ndiaye",
-      "Rayan Cherki",
-      "Vitor Reis",
-      "Matheus Nunes",
-      "Nico O'Reilly",
-      "Rico Lewis",
-      "Phil Foden",
-      "Allan"
+      "David Grilo",
+      "Atanas Chernev",
+      "Diogo Pinto",
+      "Lucas Mincarelli Davin",
+      "Vuk Pavicevic",
+      "Bénito",
+      "Alisson Jesus",
+      "Emerson Vanga",
+      "Santiago Serra",
+      "Henrique Poniewas"
      ]
     }
    },
    "thieu": [
     {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2022-08-21 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2022-05-08 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2021-12-19 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2021-05-15 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2020-12-27 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2020-07-09 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2020-06-29 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2019-11-30 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2019-01-30 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2018-09-01 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2018-01-21 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2017-12-28 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2016-04-20 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2015-10-03 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2015-02-22 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2014-10-30 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_ft",
-     "ly_do": "2014-10-30 Manchester City–Newcastle United: FotMob không có goc_ft"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2014-08-17 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2014-01-12 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2013-10-31 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_ft",
-     "ly_do": "2013-10-31 Newcastle United–Manchester City: FotMob không có goc_ft"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2013-08-20 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2013-03-30 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2012-12-15 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2012-05-06 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2011-11-19 Manchester City–Newcastle United: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.vang",
-     "ly_do": "2011-11-19 Manchester City–Newcastle United: FotMob không có vang"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2010-12-26 Newcastle United–Manchester City: FotMob không có goc_h1"
-    },
-    {
-     "muc": "doi_dau.tran.goc_h1",
-     "ly_do": "2010-10-03 Manchester City–Newcastle United: FotMob không có goc_h1"
+     "muc": "elo.hang_khach",
+     "ly_do": "ClubElo công khai không hiển thị thứ hạng số cụ thể cho Estrela da Amadora (chỉ có Elo 1483 và golo 1,26)"
     },
     {
      "muc": "trong_tai.mau_12_thang.pen",
-     "ly_do": "FotMob không cấp số penalty 12 tháng mọi giải; chỉ có PL 2026/27 (2 pen/9 trận) trên WhoScored/PremierLineup"
+     "ly_do": "FotMob và các nguồn công khai (WhoScored, PlayerStats, Dongqiudi) không tách riêng tổng penalty cho mẫu 36 trận 12 tháng mọi giải; chỉ có Liga Portugal 2026/27 (3 pen/11 trận) và sự nghiệp Primeira Liga (26 pen/~80 trận)"
+    },
+    {
+     "muc": "gia.card",
+     "ly_do": "Pinnacle Arcadia không mở kèo thẻ lúc 21:55 27/12 (cũng chưa mở ở gói PT_truoc_0611.json); đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, totalcorner.com, fanduel.com, bovada.lv, mrgreen.com, oddalerts.com nhưng không có giá hai cửa công khai"
+    },
+    {
+     "muc": "t20.keo_goc.card",
+     "ly_do": "Cả gói PT_truoc_0611.json và gói T−20 đều không có giá Pinnacle hoặc nhà cái công khai cho kèo thẻ nên không thể đối chiếu mốc gốc ↔ hiện tại"
     },
     {
      "muc": "keo_them.btts",
-     "ly_do": "Mới lấy được 1 nhà cái ngoài Pinnacle (FanDuel 1.488/2.58); chưa lấy được đủ giá 2 cửa ở nhà cái thứ hai trên oddschecker, oddsportal, bet365, williamhill, unibet, actionnetwork, covers, sportsgambler (chỉ thấy giá 1 cửa BTTS Có ~1.44–1.48)"
-    },
-    {
-     "muc": "keo_them.tt_goc_nha",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, bet365, betmgm, williamhill, unibet, covers, actionnetwork"
-    },
-    {
-     "muc": "keo_them.tt_goc_khach",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, bet365, betmgm, williamhill, unibet, covers, actionnetwork"
-    },
-    {
-     "muc": "keo_them.hc_h1",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, bet365, betmgm, williamhill, unibet, covers, actionnetwork"
+     "ly_do": "Mới ghi nhận được 1 nhà cái ngoài Pinnacle (bet365 BTTS Có/Không ~1,91/1,91 trên wincomparator.com / oddalerts.com); đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, bovada.lv, fanduel.com, actionnetwork.com, covers.com nhưng chưa lấy được giá hai cửa công khai ở nhà cái thứ 2 lúc T−20"
     },
     {
      "muc": "keo_them.tot_h1",
-     "ly_do": "Không có giá 2 cửa công khai ngoài Pinnacle trên oddschecker, oddsportal, fanduel, draftkings, bet365, betmgm, williamhill, unibet, covers, actionnetwork"
+     "ly_do": "Mới lấy được 1 nhà cái ngoài Pinnacle (FanDuel Tài/Xỉu 0,5 H1: 1,37/2,94 trên fanduel.com); đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, marathonbet.com, paddypower.com, bovada.lv, mrgreen.com nhưng chưa lấy được giá hai cửa công khai ở nhà cái thứ 2 lúc T−20"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Không có giá hai cửa công khai ngoài Pinnacle lúc T−20 trên oddschecker.com, oddsportal.com, oddspedia.com, totalcorner.com, statz.ai, sportsgambler.com, fanduel.com, bovada.lv, mrgreen.com"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Không có giá hai cửa công khai ngoài Pinnacle lúc T−20 trên oddschecker.com, oddsportal.com, oddspedia.com, totalcorner.com, statz.ai, sportsgambler.com, fanduel.com, bovada.lv, mrgreen.com"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Không có giá hai cửa công khai ngoài Pinnacle lúc T−20 trên oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, sportsgambler.com, fanduel.com, actionnetwork.com, covers.com, bovada.lv"
     }
    ]
   }
