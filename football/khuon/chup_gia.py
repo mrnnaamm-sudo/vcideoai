@@ -5,11 +5,15 @@ gồm mọi trận chưa đá của ngày, đủ hai cửa, mốc chính và m�
 cùng trước giờ đá để biết giá lúc phân tích và giá T−20 có tốt hơn giá sát giờ không.
 chot.py tự chụp cuối lượt chốt; chạy thêm lần nữa ngay trước khi báo Nam:
   python3 -B khuon/chup_gia.py --ngay 2026-12-26 --giai PL,BL
+GIÁ ĐÓNG (28/12/2026, tới 30/01/2027, chỉ để đo): --gio-da chờ tới 2 phút rồi 1 phút trước giờ đá mới chụp, --goc ghi vào
+thư mục chung để không phải commit từng lượt. Lịch: khuon/DIEU_PHOI_CODEX.md mục 2, dòng CHỤP GIÁ ĐÓNG.
+  python3 -B khuon/chup_gia.py --ngay 2026-12-29 --giai PT --gio-da 01:00 --goc /mnt/project-files/gia_dong_anh
 """
 import argparse
 import datetime as dt
 import json
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,19 +55,34 @@ def chup(giai, ngay, goc=None):
     return tep
 
 
+def luc_chup(ngay, gio_da):
+    """Hai mốc chụp giá đóng (UTC): 2 phút và 1 phút trước giờ đá VN; ngày trong hồ sơ là ngày VN của giờ đá."""
+    da = dt.datetime.fromisoformat(f'{ngay}T{gio_da}').replace(tzinfo=VN).astimezone(dt.timezone.utc)
+    return [da - dt.timedelta(minutes=p) for p in (2, 1)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--ngay', required=True)
     ap.add_argument('--giai', required=True)
+    ap.add_argument('--gio-da', help='HH:MM giờ VN: chờ rồi chụp 2 lần, 2 phút và 1 phút trước giờ đá')
+    ap.add_argument('--goc', help='thư mục gốc thay khuon/gia')
     a = ap.parse_args(argv)
     loi = 0
-    for ma in a.giai.split(','):
-        try:
-            tep = chup(ma, a.ngay)
-            print(f'CHỤP GIÁ {ma}: {tep.relative_to(ROOT) if tep else "không còn trận chưa đá"}')
-        except Exception as exc:   # chụp giá chỉ để đo, lỗi không được làm hỏng lượt chốt
-            loi = 1
-            print(f'CHỤP GIÁ {ma}: lỗi {exc} – bỏ qua, không ảnh hưởng kèo')
+    for luc in luc_chup(a.ngay, a.gio_da) if a.gio_da else (None,):
+        if luc:
+            cho = (luc - dt.datetime.now(dt.timezone.utc)).total_seconds()
+            if cho > 1800:
+                print(f'CHỤP GIÁ: còn {cho / 60:.0f} phút mới tới lúc chụp – sai ngày hoặc giờ, dừng')
+                return 1
+            time.sleep(max(cho, 0))
+        for ma in a.giai.split(','):
+            try:
+                tep = chup(ma, a.ngay, a.goc)
+                print(f'CHỤP GIÁ {ma}: {tep or "không còn trận chưa đá"}', flush=True)
+            except Exception as exc:   # chụp giá chỉ để đo, lỗi không được làm hỏng lượt chốt
+                loi = 1
+                print(f'CHỤP GIÁ {ma}: lỗi {exc} – bỏ qua, không ảnh hưởng kèo', flush=True)
     return loi
 
 
