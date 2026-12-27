@@ -171,3 +171,11 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - 20 mùa Ngoại hạng Anh 2005/06–2025/26 (bỏ 2020/21), 26/12: 160 trận so với 2.660 trận nền. Bàn 2,77 và 2,73; góc 10,94 và 10,75; thẻ 3,64 và 3,65: không khác ngày thường.
 - Chủ nhà 18/12–04/01 (739 trận) thắng 41,0%, giá ngụ ý 44,0%; chấp chủ nhà −10,4% vốn, chấp khách +2,2%. Đầu tháng 9 cũng lệch gần vậy (−8,8%), Championship cùng dịp không có, nên chưa dùng chọn kèo.
 - Rủi ro thật nằm ở đội hình: ốm lây, kỷ luật, xoay tua, treo giò. Danh sách soi và số liệu: /mnt/project-files/giang_sinh_26-12/.
+
+## 20. Kèo Tài vào trận câm rồi ra Xỉu (Nam 24–28/12/2026) – ĐANG GHI SỔ từ trận 28/12, không đổi quy tắc
+- Nam hỏi cách tránh kèo báo Tài mà trận tịt hoặc ghi sớm rồi im. Đã thử trên 47.470 trận 12 giải (football-data.co.uk, 2015–12/2026): lọc theo giá, phong độ, sút, góc, bàn hiệp 1, thời tiết, ngày nghỉ và 13 mô hình. Không cách nào chỉ ra trước được trận câm.
+- Cách khá nhất (hồi quy trên giá chốt và 13 số đo sút, góc, bàn), thử theo từng mùa, chỉ dùng số trước trận, kèo Tài EV từ 5% ở vùng giá cân, 2.444 kèo: nghi 907/1.336 kèo câm (68%) nhưng cũng nghi 709/1.108 kèo thắng (64%).
+- Đổi các kèo bị nghi sang Xỉu ở giá chuẩn: 12 giải +4,6% (1.616 kèo, z 2,0); riêng PL, BL, SA, PT, NL +2,4% (805 kèo, z 0,7); mùa 2026/27 −17% (34 kèo). Không giới hạn vùng giá thì 12 giải +1,5%, 5 giải +1,2%. Số +5,1% và +9,0% nói trước đó là trên vùng đã chọn sau khi nhìn kết quả, không dùng làm căn cứ.
+- Điều chắc hơn: máy báo Tài càng mạnh càng hay lỗ. Tài EV từ 5% lỗ khoảng 8% (12 giải), Tài EV dưới 5% lỗ khoảng 3%.
+- Kèo thật 05–26/12 (PL, LL, BL): 37 kèo soi được, nghi 4/17 kèo câm và 7/17 kèo thắng.
+- Đang làm: `rules/soi_tai.py`, ket_qua.py in số đếm kèo câm mọi tab sau mỗi lượt chấm. Đủ 50 kèo câm thì chạy `python3 -B rules/soi_tai.py`, báo Nam NGAY ở chat chính, không chờ 31/01/2027 (Nam 28/12). Báo lãi lỗ trên mọi kèo Tài cùng thời gian, gồm cả kèo thắng. Không đưa gợi ý đổi sang Xỉu vào tin chốt. Số liệu và mã thử: /mnt/project-files/tim_loc_tai_xiu_28-12/.
