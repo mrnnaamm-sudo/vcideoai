@@ -372,7 +372,7 @@ def ke_hoach(o):
     return dict(tab=TAB, changes=[dict(cell=c, value="'" + v if v else '') for c, v in o.items()])
 
 
-def khung_tab(sheet, ten, vi_tri, bang_, dong_ke, gop_o):
+def khung_tab(sheet, ten, vi_tri, bang_, dong_ke, gop_o, het=400):
     """Requests tạo một tab 12 cột cùng kiểu: bang_ = dòng đầu các bảng, dong_ke = (dòng đầu, số dòng), gop_o = (dòng, cột đầu, cột cuối)."""
     mau = lambda h: dict(zip(('red', 'green', 'blue'), (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))))
     vung = lambda r0, r1, c0=0, c1=12: dict(sheetId=sheet, startRowIndex=r0 - 1, endRowIndex=r1, startColumnIndex=c0, endColumnIndex=c1)
@@ -383,8 +383,8 @@ def khung_tab(sheet, ten, vi_tri, bang_, dong_ke, gop_o):
             f['backgroundColor'] = mau(nen)
         return {'repeatCell': dict(range=v, cell=dict(userEnteredFormat=f), fields='userEnteredFormat(' + ','.join(f) + ')')}
     dam = '1E3A59'
-    ra = [{'addSheet': dict(properties=dict(sheetId=sheet, title=ten, index=vi_tri, gridProperties=dict(rowCount=400, columnCount=12, hideGridlines=True)))},
-          kieu(vung(1, 400)), kieu(vung(1, 1), dam, 'FFFFFF', True, 15)]
+    ra = [{'addSheet': dict(properties=dict(sheetId=sheet, title=ten, index=vi_tri, gridProperties=dict(rowCount=het, columnCount=12, hideGridlines=True)))},
+          kieu(vung(1, het)), kieu(vung(1, 1), dam, 'FFFFFF', True, 15)]
     for i, w in enumerate((150, 110, 125, 270, 190, 120, 110, 180, 210, 110, 210, 170)):
         ra.append({'updateDimensionProperties': dict(range=dict(sheetId=sheet, dimension='COLUMNS', startIndex=i, endIndex=i + 1),
                                                      properties=dict(pixelSize=w), fields='pixelSize')})
@@ -393,7 +393,7 @@ def khung_tab(sheet, ten, vi_tri, bang_, dong_ke, gop_o):
     ra += [kieu(vung(b - 2, b - 2), dam, 'FFFFFF', True, 11) for b in bang_]
     ra += [kieu(vung(b - 1, b - 1), 'D9E6F2', dam=True) for b in bang_]
     vien = dict(style='SOLID', color=mau('D0D7DE'))
-    for a, b in [(d - 1, d + n - 1) for d, n in dong_ke] + [(bang_[-1] - 1, 400)]:
+    for a, b in [(d - 1, d + n - 1) for d, n in dong_ke] + [(bang_[-1] - 1, het)]:
         ra.append({'updateBorders': dict(range=vung(a, b), innerHorizontal=vien, bottom=vien)})
     return ra
 
