@@ -2,7 +2,7 @@
 
 CHỈ đo và hiện một mục riêng: KHÔNG đổi tier, R đề xuất, Ưu tiên, kèo trong tin, A1, không gửi app, không ghi 9 tab kèo.
 Câu hỏi duy nhất (cửa 1): máy có biết trước thị trường ở kèo chấp bàn cả trận không. Luật khóa 28/12/2026, không chỉnh giữa chừng:
-  • Vào sổ đo: mỗi trận một kèo chấp bàn cả trận, mọi tier, EV từ 2%, giá Pinnacle, trừ La Liga. Lấy đúng cửa, mốc, giá của
+  • Vào sổ đo: mỗi trận một kèo chấp bàn cả trận, mọi tier, EV từ 2%, giá Pinnacle, đủ 9 tab (Nam 28/12 15:39). Lấy đúng cửa, mốc, giá của
     LƯỢT PHÂN TÍCH ĐẦU TIÊN (đọc từ lịch sử git của hồ sơ ngày); lượt sau có đổi cũng không thay.
   • Giá sát giờ đá: ảnh Pinnacle cuối cùng trước bóng lăn, trong 10 phút (khuon/chup_gia.py --gio-da), đúng mốc ban đầu.
     Giá dịch = xác suất công bằng sát giờ ÷ xác suất công bằng lúc vào − 1 (dương = về phía máy). Không thay bằng nhà khác.
@@ -31,7 +31,7 @@ from rules import do_luong as DL                                        # noqa: 
 from rules import doi_tier as DT                                        # noqa: E402
 
 TU, DEN = '2026-12-29', '2027-02-28'
-DU_KEO, EV_MIN, THIEU_MAX, PHUT, BO_GIAI = 150, 0.02, 0.10, 10, ('LL',)
+DU_KEO, EV_MIN, THIEU_MAX, PHUT = 150, 0.02, 0.10, 10
 TIN_MAY, EV_B = 0.5, 0.02
 SO = ROOT / 'results' / 'quant_b.json'
 TAB, SHEET = 'Quant B chạy thử', 211
@@ -51,9 +51,7 @@ def _vao(o):
         o = dict(o, side=t['side'], line=t['line'], odds=t['odds'], t=t['t'], ev=None, sides=[], price_src='')
     r = dict(tab=o['tab'], lab=o['lab'], kick=o['kick'], side=o.get('side'), line=o.get('line'), odds=o.get('odds'), t=o.get('t'),
              ev=o.get('ev'))
-    if o['tab'] in BO_GIAI:
-        r['bo'] = 'La Liga theo luật riêng'
-    elif None in (r['side'], r['line'], r['odds'], r['ev']) or o.get('pf') is None:
+    if None in (r['side'], r['line'], r['odds'], r['ev']) or o.get('pf') is None:
         r['bo'] = 'thiếu giá hoặc EV lượt đầu'
     elif not str(o.get('price_src') or '').startswith('Pinnacle'):
         r['bo'] = 'giá vào không phải Pinnacle'
