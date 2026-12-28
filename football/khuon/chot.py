@@ -13,7 +13,7 @@ from khuon.giai import GIAI
 from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, r_de_xuat as RDX
+from rules import a1_sync, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, r_de_xuat as RDX
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -182,6 +182,7 @@ def main():
         g=o.get('nhan_gia') or {}
         if g.get('nhan') in ('có lô-gíc','nhiễu'):
             print(f"NHÃN GIÁ 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['lab'][:38]} {DT.cua(o)}: {g['txt']}")
+    print(*QB.muc_tin(EN,chot=True),sep='\n')   # QUANT B • CHẠY THỬ (Nam 28/12): mục riêng cuối tin chốt, chỉ trên giấy
     # Nam 22/12: ảnh giá sát giờ chỉ để đo (rules/do_luong.py); tự bắt lỗi, không ảnh hưởng kế hoạch đã xuất
     chup_gia.main(['--ngay',a.ngay,'--giai',','.join(sorted(grouped))])
 

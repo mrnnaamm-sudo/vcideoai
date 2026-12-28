@@ -5,7 +5,7 @@ gồm mọi trận chưa đá của ngày, đủ hai cửa, mốc chính và m�
 cùng trước giờ đá để biết giá lúc phân tích và giá T−20 có tốt hơn giá sát giờ không.
 chot.py tự chụp cuối lượt chốt; chạy thêm lần nữa ngay trước khi báo Nam:
   python3 -B khuon/chup_gia.py --ngay 2026-12-26 --giai PL,BL
-GIÁ ĐÓNG (28/12/2026, tới 30/01/2027, chỉ để đo): --gio-da chờ tới 2 phút rồi 1 phút trước giờ đá mới chụp, --goc ghi vào
+GIÁ ĐÓNG (28/12/2026, tới khi Quant B đủ 150 kèo, chậm nhất 28/02/2027, chỉ để đo): --gio-da chờ tới 2 phút rồi 1 phút trước giờ đá mới chụp, --goc ghi vào
 thư mục chung để không phải commit từng lượt. Lịch: khuon/DIEU_PHOI_CODEX.md mục 2, dòng CHỤP GIÁ ĐÓNG.
   python3 -B khuon/chup_gia.py --ngay 2026-12-29 --giai PT --gio-da 01:00 --goc /mnt/project-files/gia_dong_anh
 """
