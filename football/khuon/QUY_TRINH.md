@@ -56,7 +56,7 @@ A1_META=results/a1_meta.json python3 -B rules/cong_chan.py --ngay <YYYY-MM-DD> -
 A1_META=results/a1_meta.json python3 -B khuon/ket_qua.py --ngay <YYYY-MM-DD> --doc-lai <doc_lai.json> [--giai PL]
 ```
 1. Ghi `results/ke_hoach_ghi_ket_qua_<dd-mm>.json` (CL ghi AW:AX, các tab khác ghi AZ:BA). Trận chưa đủ số liệu → 'Chờ số liệu', đặt lịch kiểm lại.
-2. Kèo người dùng đã vào thật (tab 'Kèo đã vào'): ghi J (Kết quả), K (diễn biến), L (giờ cập nhật) theo MẪU DÒNG 34, sinh bằng `khuon/ve_that.py` (Nam 05/12: K = số liệu trận → kết quả vé + số đo + lãi/lỗ ròng • Bộ máy: tier/Ưu tiên/TOP lúc chốt + nguyên nhân, mẫu/hòa vốn/EV/kỳ vọng; vé @giá • điều kiện thắng).
+2. Tab 'Kèo đã vào': bỏ qua bước này trừ khi Nam bảo (Nam 28/12/2026 16:36: tab chỉ ghi và tính toán theo Nam yêu cầu, không lấy để đo vốn hay hiệu quả). Khi Nam bảo chấm vé: ghi J (Kết quả), K (diễn biến), L (giờ cập nhật) theo MẪU DÒNG 34, sinh bằng `khuon/ve_that.py` (Nam 05/12: K = số liệu trận → kết quả vé + số đo + lãi/lỗ ròng • Bộ máy: tier/Ưu tiên/TOP lúc chốt + nguyên nhân, mẫu/hòa vốn/EV/kỳ vọng; vé @giá • điều kiện thắng).
 3. Sau mỗi lượt chấm, gửi bảng **RÀ SOÁT RR SAU TRẬN** theo mục 26(d) cho luồng 03 ghi vào N:V ở tab 'Tổng kết RR tuần'. Đọc vùng để xác định khối trống và truyền `--rr-row <dòng>` khi lập kế hoạch. Tổng kết tuần 7 phần vẫn chạy theo lịch riêng.
 
 ## Bước 5 – Rút bài học (mục 0k)

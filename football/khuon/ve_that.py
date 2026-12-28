@@ -8,6 +8,7 @@ Nam 05/12/2026: ghi chú K của mọi vé từ nay phải giống hệt cách t
                      mẫu p% / hòa vốn q%, EV ±e%, kỳ vọng …; vé @giá
   [4] Điều kiện vé : • cần … để thắng (tự tính theo mốc vé)
 Tab 'Kèo đã vào' chỉ GHI KẾT QUẢ (A1 0(e)(k)): mô-đun này không được rules/engine đọc, không ảnh hưởng chấm tier.
+CHỈ chạy khi Nam bảo (Nam 28/12/2026 16:36); không lấy số của tab này để đo vốn hay hiệu quả.
 
 Dùng: python3 -B khuon/ve_that.py --vao <ve.json> --ra <ke_hoach.json>     (ve.json = danh sách vé, xem MAU_VAO)
       python3 -B khuon/ve_that.py --tu-kiem                                  (tái tạo đúng từng ký tự ô K34)
