@@ -14,6 +14,9 @@ không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy 
   • Giá vào: soi MỌI mốc, hai cửa, của Pinnacle, 1xBet, Stake, bet365; lấy giá cao nhất. Mỗi trận mỗi loại tối đa một kèo, EV cao nhất và từ 2%.
     Chỉ mốc Pinnacle đang mở, giá hợp lý 40–60% (vùng đã thử trên trận cũ). Nhà khác lệch Pinnacle quá 5 điểm ở mốc đó, hoặc mốc đó lạc quá 3 điểm so với
     các mốc còn lại của chính nhà đó, thì coi là giá cũ chưa sửa, không lấy.
+  • Tuổi giá (Nam 29/12/2026 02:04, từ lượt chốt sau đó): trang Pinnacle công khai có thể cũ tới 15 phút trong khi nhà khác gần như không trễ. Lúc
+    chốt, giá Pinnacle cũ quá 3 phút thì chưa vào: lệnh cho-gia đợi bản mới rồi soi lại cả bốn nhà, chậm nhất T−18; không kịp thì không vào, không
+    tính vào 150 kèo. T−18 vì bản lấy muộn hơn sẽ còn giữ tới giờ đá, làm hỏng ảnh giá sát giờ. Kèo khóa trước quy định này giữ nguyên.
   • Mỗi kèo 1R trên giấy. Xét mỗi nhóm ĐÚNG MỘT LẦN, khoảng 98,75% vì có bốn nhóm, lấy mẫu lại theo trận, cận dưới trên 0 mới ĐẠT.
     Nhóm 1: 50 kèo đầu, đo giá vào so với giá hợp lý Pinnacle sát giờ đá (số này ít dao động nên 50 kèo đủ đọc).
     Nhóm 2–4: 150 kèo đầu, đo bằng lãi lỗ thật; hết hạn chưa đủ thì là chưa đủ bằng chứng.
@@ -23,6 +26,7 @@ không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy 
 Sổ: results/quant_b2.json (nối lúc chấm, kèo khóa từ bản chốt) → commit cùng hồ sơ ngày.
 CLI: python3 -B rules/quant_b2.py            (nối sổ, in tiến độ)
      python3 -B rules/quant_b2.py soi 2026-12-29 [PL,PT]    (soi thử trên hồ sơ ngày, không ghi gì)
+     python3 -B rules/quant_b2.py cho-gia 2026-12-29  (ngay sau chot.py: đợi giá Pinnacle mới, soi lại, in lại phần này để đưa vào tin)
      python3 -B rules/quant_b2.py gom [ngày,...]  (sau mỗi lượt phân tích, chốt, kèo rung, chấm: đưa phần của máy này vào kho chung;
                                                   kèm ngày thì soi bổ sung bản dự kiến cho hồ sơ cũ chưa có)
      python3 -B rules/quant_b2.py tab <tệp>    (luồng 03: dựng tab 'Quant B chạy thử' từ kho chung → tools/ghi_sheet_sa.py)
@@ -45,7 +49,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from khuon import chup_gia                                              # noqa: E402
+from khuon import chup_gia, gia_tuoi                                    # noqa: E402
 from khuon.dinh_danh import cung_tran, doi_key, utc                     # noqa: E402
 from khuon.giai import GIAI                                             # noqa: E402
 from rules import do_luong as DL                                        # noqa: E402
@@ -55,6 +59,7 @@ from rules import quant_b as QB                                         # noqa: 
 TU, DEN, EV_MIN = '2026-12-29', '2027-06-30', 0.02
 DU_CHUNG = 150                          # Nam 28/12 15:34: đủ 150 kèo tự lọc, có lời thì mới sang bước tiếp theo
 DU_KEO = {1: 50, 2: 150, 3: 150, 4: 150}
+TUOI_MAX, HAN_CHO = 180, 18              # giây giá Pinnacle được cũ lúc chốt; phút trước giờ đá thì thôi đợi bản mới
 P_MIN, P_MAX, LECH_MAX, LECH_BANG, THIEU_MAX, PHUT = 0.40, 0.60, 0.05, 0.03, 0.10, 10
 SO = ROOT / 'results' / 'quant_b2.json'
 TAB, SHEET, SHEET_CU = 'Quant B chạy thử', 212, 211      # 211: tab riêng cũ của phần đo chấp bàn, đã ẩn
@@ -335,14 +340,15 @@ def gia_365(giai, tran):
 def lay_gia(giai, tran):
     """Giá ba nhà cho các trận [(nhà, khách, giờ UTC)] của một giải → ([{nhà cái: bảng}], [nhà cái lỗi]). Tổng cộng không quá 45 giây."""
     def pin():
-        luc = dt.datetime.now(dt.timezone.utc)
-        ds = [t for n in sorted({ngay_vn(k) for *_, k in tran}) for t in chup_gia.anh(giai, n, luc)]
+        luc, T = dt.datetime.now(dt.timezone.utc), gia_tuoi.doc(giai, tran)
+        ds = [t for n in sorted({ngay_vn(k) for *_, k in tran}) for t in chup_gia.anh(giai, n, luc, T)]
         ra = {}
         for i, x in enumerate(tran):
             t = next((t for t in ds if cung_tran(*x, t['nha'], t['khach'], t['start'])), None)
             if t:
                 ra[i] = {mk: {float(m[0]): [m[1], m[2]] for m in v} for mk, v in t['gia'].items() if mk in NHOM}
                 ra[i]['chinh'] = {mk: float(m[0]) for mk, v in t['gia'].items() for m in v if m[3]}
+                ra[i]['moc'] = t['moc']
         return ra
     viec = {'Pinnacle': pin}
     if giai in XBET:
@@ -464,10 +470,22 @@ def quet(keo, lay=lay_gia, thu_muc=None):
     for giai in sorted({o['tab'] for o in hc}):
         ds = [o for o in hc if o['tab'] == giai]
         gia, loi = lay(giai, [(*o['lab'].replace(' (Khách)', '').split(' (Nhà) – '), o['kick']) for o in ds])
+        nay = dt.datetime.now(dt.timezone.utc)
         for o, g in zip(ds, gia):
-            ra[o['mid']] = dict(soi(g, h1.get(o['mid']), phong_do(o, thu_muc)), nha=[k for k in g if g[k]], loi=loi,
-                                luc=f'{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}')
+            ra[o['mid']] = dict(soi(g, h1.get(o['mid']), phong_do(o, thu_muc)), nha=[k for k in g if g[k]], loi=loi, luc=f'{nay:%Y-%m-%dT%H:%M:%SZ}')
+            if moc := (g.get('Pinnacle') or {}).get('moc'):
+                ra[o['mid']]['tuoi'] = max(0, round((nay - utc(moc)).total_seconds()))
     return ra
+
+
+def cu(q):
+    """Giá Pinnacle lúc soi đã cũ quá mức cho vào kèo (bản không ghi tuổi là bản khóa trước 29/12 02:04, giữ nguyên)."""
+    return (q.get('tuoi') or 0) > TUOI_MAX
+
+
+def loc_cu(q):
+    """Lượt chốt: giá Pinnacle cũ thì không vào kèo nào, giữ các kèo đó ở bo_cu để biết đã bỏ gì."""
+    return dict(q, chon=[], bo_cu=q['chon']) if cu(q) else q
 
 
 def gan(keo, chot=True):
@@ -476,9 +494,46 @@ def gan(keo, chot=True):
         q = quet(keo)
         for o in keo:
             if o.get('mk') == 'hc' and o.get('mid') in q:
-                o['qb2'] = dict(q[o['mid']], chot=chot)
+                o['qb2'] = dict(loc_cu(q[o['mid']]) if chot else q[o['mid']], chot=chot)
     except Exception as exc:
         print(f'Quant B mở rộng: chưa soi được – {exc}', file=sys.stderr)
+
+
+def cho_gia(tep, ngu=time.sleep, doc=gia_tuoi.doc, quet_=None):
+    """Sau lượt chốt: trận nào giá Pinnacle còn cũ thì đợi bản mới (chậm nhất T−18) rồi soi lại bốn nhà, ghi vào hồ sơ ngày. Trả về hồ sơ."""
+    def nap_():
+        return json.loads(tep.read_text(encoding='utf-8'))
+
+    def luu(kq):                                                        # đọc lại ngay trước khi ghi để không đè việc khác trên hồ sơ
+        hs = nap_()
+        for o in hs:
+            if o.get('mk') == 'hc' and o.get('mid') in kq:
+                o['qb2'] = dict(kq[o['mid']], chot=True)
+        tep.write_text(json.dumps(hs, ensure_ascii=False, default=str), encoding='utf-8')
+    hs, han = nap_(), lambda o: utc(o['kick']).timestamp() - 60 * HAN_CHO
+    con = {o['mid']: o for o in hs if trong_dot(o) and (o.get('qb2') or {}).get('chot') and cu(o['qb2']) and time.time() < utc(o['kick']).timestamp()}
+    while con:
+        for mid in [m for m, o in con.items() if time.time() >= han(o)]:
+            luu({mid: dict(con.pop(mid)['qb2'], het_cho=True)})
+        hen = []
+        for giai in sorted({o['tab'] for o in con.values()}):
+            ds = {m: (*o['lab'].replace(' (Khách)', '').split(' (Nhà) – '), o['kick']) for m, o in con.items() if o['tab'] == giai}
+            T = doc(giai, list(ds.values())).values()
+            gia = {m: next((t for t in T if t['nha'] and cung_tran(*x, t['nha'], t['khach'], t['start'])), None) for m, x in ds.items()}
+            moi = [m for m, t in gia.items() if t and time.time() - t['moc'] <= TUOI_MAX - 60]    # chừa một phút để lấy ba nhà kia
+            if moi:
+                q = {m: loc_cu(v) for m, v in (quet_ or quet)([o for o in hs if o.get('mid') in moi]).items()}
+                luu(q)
+                for m in q:
+                    if not cu(q[m]):
+                        con.pop(m)
+            hen += [x for m, t in gia.items() if m in con and t and (x := gia_tuoi.lan_moi([t], time.time(), han(con[m])))]
+        if con:                                                         # không còn bản nào kịp hết hạn thì thôi, không ngồi đợi suông
+            if not hen:
+                luu({m: dict(o['qb2'], het_cho=True) for m, o in con.items()})
+                break
+            ngu(max(min(hen) - time.time(), 1))
+    return nap_()
 
 
 def du_kien(keo, thu_muc, ma_tep):
@@ -517,12 +572,15 @@ def muc_tin(keo, chot=False, so=None, q=None):
         if q is None:
             q = {o['mid']: o['qb2'] for o in hc if o.get('qb2')} if chot else quet(keo)
         ra = ['Quant B, đủ loại kèo, chọn trên giấy theo giá tốt nhất ' + ('(vào lúc T−20, 1R mỗi kèo):' if chot else '(dự kiến, chỉ tính khi chốt T−20):')]
-        khong, thieu, trong, loi = [], [], [], set()
+        khong, thieu, trong, loi, doi, tre = [], [], [], set(), [], []
         for o in hc:
             tran, r = o['lab'].replace(' (Nhà)', '').replace(' (Khách)', ''), q.get(o['mid'])
             loi |= set((r or {}).get('loi') or ())
             if not r or 'Pinnacle' not in r['nha']:
                 trong.append(tran)
+                continue
+            if chot and cu(r):
+                (tre if r.get('het_cho') else doi).append(f"{tran} (cũ {r['tuoi'] // 60} phút)")
                 continue
             if r['chon']:
                 ra.append(f"• {utc(o['kick']).astimezone(VN):%H:%M} {tran}: " + ', '.join(
@@ -533,6 +591,10 @@ def muc_tin(keo, chot=False, so=None, q=None):
                 thieu.append(f"{tran} thiếu số {', '.join(TEN[m] for m in r['thieu'])}")
         if khong:
             ra.append('• Không có kèo nào đủ lời: ' + ', '.join(khong) + '.')
+        if doi:
+            ra.append('• ĐANG ĐỢI GIÁ PINNACLE MỚI, chưa vào kèo: ' + ', '.join(doi) + '. Chạy cho-gia để có kết quả.')
+        if tre:
+            ra.append('• Không vào vì giá Pinnacle cũ, không kịp làm mới: ' + ', '.join(tre) + '.')
         if trong:
             ra.append('• Chưa có giá để soi: ' + ', '.join(trong) + '.')
         nha = [n for n in ('Pinnacle', '1xBet', 'Stake', 'bet365') if any(n in (q.get(o['mid']) or {}).get('nha', ()) for o in hc)]
@@ -567,7 +629,7 @@ def cham(k, az):
 
 
 def gia_dong(r, k, anh):
-    """Giá hợp lý Pinnacle của cửa đã vào ở ảnh cuối trong 10 phút trước giờ đá, đúng mốc."""
+    """(giá hợp lý Pinnacle của cửa đã vào ở ảnh cuối trong 10 phút trước giờ đá, đúng mốc; số giây từ lúc Pinnacle ra bản giá tới giờ đá)."""
     nha, khach = r['lab'].replace(' (Khách)', '').split(' (Nhà) – ')
     for a in anh:
         con = (utc(r['kick']) - utc(a['luc_utc'])).total_seconds()
@@ -577,7 +639,7 @@ def gia_dong(r, k, anh):
         g = next((g for g in (t or {}).get('gia', {}).get(k['mk'], ()) if g[0] == k['line']), None)
         if g:
             p = _cong_bang(g[1:3])
-            return round(p if k['side'] == 0 else 1 - p, 5)
+            return round(p if k['side'] == 0 else 1 - p, 5), round((utc(r['kick']) - utc(t['moc'])).total_seconds()) if t.get('moc') else None
     return None
 
 
@@ -591,10 +653,12 @@ def noi(so, dong, anh=()):
         q = o.get('qb2')
         if not trong_dot(o) or not q or not q.get('chot') or utc(q['luc']) >= utc(o['kick']):
             continue
-        r = so.setdefault(o['mid'], dict(tab=o['tab'], lab=o['lab'], kick=o['kick'], luc=q['luc'], nha=q['nha'], chon=q['chon'], xet=q['xet']))
+        r = so.setdefault(o['mid'], dict(tab=o['tab'], lab=o['lab'], kick=o['kick'], luc=q['luc'], nha=q['nha'], chon=q['chon'], xet=q['xet'], **{k: q[k] for k in ('tuoi', 'bo_cu') if k in q}))
         for k in r['chon']:
             if 'dong' not in k and (p := gia_dong(r, k, anh)):
-                k['dong'] = p
+                k['dong'], tuoi = p
+                if tuoi is not None:
+                    k['dong_tuoi'] = tuoi
             if 'kq' not in k and (c := cham(k, o.get('az'))):
                 k['kq'], k['rr'] = c[0], round(c[1], 4)
         if 'az' not in r and re.search(r'FT \d', o.get('az') or ''):
@@ -678,7 +742,7 @@ def tien_do(so, luc=None):
 # ---------- kho chung cho tab Sheet ----------
 # Các lượt chạy ở nhiều máy khác nhau: mỗi lượt gom phần mình vào kho chung, luồng 03 dựng tab từ kho nên không lượt nào xóa số của lượt khác.
 KHO = Path('/mnt/project-files/quant_b_tab')
-GIU = ('luc', 'nha', 'chon', 'xet')
+GIU = ('luc', 'nha', 'chon', 'xet', 'tuoi', 'bo_cu')
 
 
 def rung_chon(t):
@@ -717,12 +781,12 @@ def gom(thu_muc=None, kho=None, soi_ngay=()):
         for o in (o for o in hs if trong_dot(o)):
             q = o.get('qb2')
             if q and q.get('chot') and utc(q['luc']) < utc(o['kick']):
-                tran(o['mid'], o)['t20'] = {k: q[k] for k in GIU}
+                tran(o['mid'], o)['t20'] = {k: q[k] for k in GIU if k in q}
         if any(trong_dot(o) and ngay_vn(o['kick']) in soi_ngay for o in hs):
             du_kien(hs, thu_muc, f.stem[7:])
     for f in sorted(thu_muc.glob('quant_b2_du_kien_*.json')):
         for mid, q in json.loads(f.read_text(encoding='utf-8')).items():
-            tran(mid, q)['du_kien'] = {k: q[k] for k in GIU}
+            tran(mid, q)['du_kien'] = {k: q[k] for k in GIU if k in q}
     for f in sorted((thu_muc / 'rung').glob('*.json')):
         if f.stem >= TU:
             for i, t in json.loads(f.read_text(encoding='utf-8')).items():
@@ -851,7 +915,7 @@ def bang(tran, luc=None):
                     cuoi = [_gia(1 / k['dong']) if 'dong' in k else 'Thiếu giá' if 'az' in q else 'Chờ giờ đá', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—']
                 ds.append([lan, *dau, ten_keo(m['lab'], k), k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), *cuoi])
             if q and not q['chon'] and (lan != 'Dự kiến' or i not in so):
-                ds.append([lan, *dau, 'Không có kèo đủ lời' if 'Pinnacle' in q['nha'] else 'Chưa có giá để soi'])
+                ds.append([lan, *dau, 'Giá Pinnacle cũ, không vào' if lan != 'Dự kiến' and cu(q) else 'Không có kèo đủ lời' if 'Pinnacle' in q['nha'] else 'Chưa có giá để soi'])
         for k in rung.get(i, ()):
             ds.append(['Kèo rung', *dau, k['cua'], k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), '—', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—'])
         if k := m.get('do'):
@@ -897,6 +961,10 @@ def main(argv):
         return
     if argv[:1] == ['gom']:                                             # gom [ngày cần soi bổ sung,...]
         print(f"Quant B: gom {gom(soi_ngay=argv[1].split(',') if len(argv) > 1 else ())} trận có thay đổi vào kho chung")
+        return
+    if argv[:1] == ['cho-gia']:
+        hs = cho_gia(ROOT / f'results/engine_{argv[1][8:]}-{argv[1][5:7]}.json')
+        print(*muc_tin([o for o in hs if trong_dot(o) and (o.get('qb2') or {}).get('chot') and utc(o['kick']) > dt.datetime.now(dt.timezone.utc)], chot=True), sep='\n')
         return
     if argv[:1] == ['tab']:
         tran = doc_kho()
