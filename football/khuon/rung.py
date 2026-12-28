@@ -26,7 +26,7 @@ from khuon import espn, fotmob, nap_espn                               # noqa: E
 from khuon.anti_may import LID, _stat, dec                             # noqa: E402
 from khuon.dinh_danh import cung_tran, doi_key                         # noqa: E402
 from khuon.pinnacle_web import B                                       # noqa: E402
-from rules import keo_rung as KR, khung_rung as KG, r_de_xuat as RDX   # noqa: E402
+from rules import keo_rung as KR, khung_rung as KG, quant_b2 as QB2, r_de_xuat as RDX   # noqa: E402
 from rules.cong_chan import ghi                                        # noqa: E402
 
 VN = dt.timezone(dt.timedelta(hours=7))
@@ -288,6 +288,11 @@ def canh(ngay, chon, phut, engine=None, slug=None, lid=None):
                   + (f", giá chụp sau hết hiệp 1 {r['luc_gia'] - r['nghi']:.0f} giây" if r['luc_gia'] else ', chưa có giá mới'))
     if any(r['keo'] or r.get('cho_gia') for r in xong):
         print(KR.CANH_BAO)
+    try:                                   # phần chạy thử, hỏng thì tin kèo rung chính vẫn nguyên
+        if qb := QB2.tin_rung(xong):
+            print('\n' + '\n'.join(qb))
+    except (KeyError, TypeError, ValueError) as e:
+        print(f'[đo] Quant B kèo rung lỗi: {e!r}')
     print('CÒN CANH: ' + ','.join(f"{t['tab']}:{t['nha']}" for t in tran.values()) if tran else 'HẾT TRẬN CANH')
 
 
