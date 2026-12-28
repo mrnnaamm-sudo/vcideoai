@@ -1,5 +1,6 @@
 """GIÁ CHẠY • CHẠY THỬ (Nam 28/12/2026 20:56 "nếu nó nhảy vào B trở lên thì phải cảnh báo"; 21:01 "Áp dụng 3 cái cho mục chạy thử
-ghi rõ ra nếu có các kèo trùng như này, áp cho 50 kèo trùng rồi báo lại và chỉ áp cho khung T-20"; trận từ 29/12/2026 giờ VN) – ĐANG THỬ.
+ghi rõ ra nếu có các kèo trùng như này, áp cho 50 kèo trùng rồi báo lại và chỉ áp cho khung T-20"; 21:06 "Đáng xem cho tín hiệu tốt
+còn Cẩn thận cho tín hiệu xấu"; trận từ 29/12/2026 giờ VN) – ĐANG THỬ.
 
 CHỈ ở lượt chốt T−20, chỉ theo dõi: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay A1. Chỉ xét kèo chấp bàn cả trận (hc).
 Căn cứ (BAI_HOC_THEO_DOI mục 24): 54 kèo chấp bàn A/B 25/11–28/12 đủ giá mở, tới giá đóng chạy về phía mình 14–2,
@@ -9,6 +10,8 @@ gần yên 13–5, chạy ngược 9–6. Mẫu nhỏ, tìm ra sau khi biết k�
     chay = phần đội được chọn tăng thêm, tính bằng điểm %; ≤ −NGUONG là chạy ngược. Ngưỡng cố định trong thời gian thử.
   • Ba dấu hiệu: 1 giá chạy về phía mình; 2 giá chạy ngược mà số người vắng không giải thích được (gồm thiếu tin lực lượng);
     3 giá chạy ngược khi đội mình vắng nhiều hơn từ CHENH_VANG người.
+  • NHAN: mỗi kèo trùng ghi 'Đáng xem' (dấu hiệu 1, 3) hoặc 'Cẩn thận' (dấu hiệu 2), theo thắng thua mọi tier trước 29/12:
+    35–13, 13–8 và 8–17. Dấu hiệu 3 yếu nhất. Nhãn cố định trong thời gian thử, không đổi theo từng kèo.
   • gan(rows): ghi o['gia_chay']; không lấy được giá thì ghi lý do, không làm hỏng lượt chốt.
   • muc_tin(rows, cua): mục riêng trong tin chốt, đủ ba dấu hiệu, chỉ kèo tier B trở lên. tin(o, cua): dòng cảnh báo dưới kèo, chỉ dấu hiệu 2.
   • DU_KEO kèo tier B trở lên trùng dấu hiệu đầu tiên (cả ba gộp lại, theo giờ đá, đã chấm) thì báo Nam NGAY, xét một lần.
@@ -39,6 +42,7 @@ DU_KEO = 50
 TEN_MUC = 'GIÁ CHẠY • CHẠY THỬ'
 DAU_HIEU = {1: 'giá chạy VỀ PHÍA MÌNH', 2: 'giá chạy NGƯỢC MÌNH, số người vắng không giải thích được',
             3: 'giá chạy NGƯỢC MÌNH, đội mình vắng nhiều hơn'}
+NHAN = {1: 'Đáng xem', 2: 'Cẩn thận', 3: 'Đáng xem'}
 NHA_CAI = ('bet365', 'betmgm')      # bet365 trước; thiếu lịch sử giá thì dùng BetMGM
 G = 'https://www.betexplorer.com'
 
@@ -184,7 +188,7 @@ def tin(o, cua):
     """Dòng cảnh báo ngay dưới kèo: chỉ dấu hiệu 2, tier B trở lên."""
     if o.get('t') not in AB or nhom(o.get('gia_chay')) != 2:
         return None
-    return (f"CỜ GIÁ CHẠY NGƯỢC (ĐANG THỬ, không đổi tier) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {cua} • tier {o['t']}: "
+    return (f"CỜ GIÁ CHẠY NGƯỢC – {NHAN[2]} (ĐANG THỬ, không đổi tier) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {cua} • tier {o['t']}: "
             f"{chu(o)} • PHẢI soi ai vắng, mất tuyến nào trước khi vào")
 
 
@@ -197,7 +201,7 @@ def muc_tin(rows, cua, thu_muc=None):
     for n, ten in DAU_HIEU.items():
         ds = [o for o in hc if nhom(o['gia_chay']) == n]
         if ds:
-            ra += [f'Dấu hiệu {n} – {ten}:'] + [f"- {o['time']} {' – '.join(_doi(o))}: {cua(o)} @{_so(o['odds'])}, tier {o['t']} • {chu(o)}" for o in ds]
+            ra += [f'Dấu hiệu {n} – {ten}:'] + [f"- {NHAN[n]} • {o['time']} {' – '.join(_doi(o))}: {cua(o)} @{_so(o['odds'])}, tier {o['t']} • {chu(o)}" for o in ds]
     if len(ra) == 1:
         ra.append('Không có kèo nào trùng dấu hiệu.')
     ra += [f"Chưa kiểm được (thiếu giá mở): {' – '.join(_doi(o))}, {cua(o)}" for o in hc if nhom(o['gia_chay']) is None]
@@ -245,7 +249,7 @@ def bao_cao(tu=None, den=None, thu_muc=None):
     for n, ten in {**DAU_HIEU, 0: 'giá gần yên, để so sánh'}.items():
         ab = [r for o, r in (t if n else trong) if o.get('t') in AB and nhom(o['gia_chay']) == n]
         c = [r for o, r in trong if o.get('t') not in AB and nhom(o['gia_chay']) == n]
-        dong.append(f"| {f'{n}. ' if n else ''}{ten} | {len(ab)} kèo: {_tong(ab)} | {len(c)} kèo: {_tong(c)} |")
+        dong.append(f"| {f'{n}. {NHAN[n]}: ' if n else ''}{ten} | {len(ab)} kèo: {_tong(ab)} | {len(c)} kèo: {_tong(c)} |")
     loi = sum(nhom(o['gia_chay']) is None for o, _ in trong)
     return '\n'.join(dong + ([f'Không lấy được giá mở: {loi} kèo'] if loi else []) + [tien_do(thu_muc)])
 

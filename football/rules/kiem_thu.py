@@ -4076,6 +4076,7 @@ def _ca_gia_chay():
         muc=lambda *ds: '\n'.join(C.muc_tin(ds,lambda o:'CỬA',td))
         ok&=all('Chưa kiểm được' in muc(chay(keo(1),f)) and C.tin(chay(keo(1),f),'x') is None for f in (hong,lambda g,ds:{}))
         m=muc(ve,nguoc,thung,chay(keo(1,t='C+')))
+        ok&=[x.split(' • ')[0] for x in m.split('\n') if x.startswith('- ')]==['- Đáng xem','- Cẩn thận','- Đáng xem'] and 'Cẩn thận' in C.tin(nguoc,'x')
         ok&=[m.count(f'Dấu hiệu {n}') for n in (1,2,3)]==[1,1,1] and m.count('CỬA')==3 and '0/50' in m and 'Hull City thắng từ 3,40' not in m
         ok&='Không có kèo nào trùng' in muc(yen) and muc(chay(keo(1,t='C')))==''
     # một cửa thiếu lịch sử: suy từ hai cửa kia; thiếu hai cửa: không biết
