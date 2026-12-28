@@ -495,4 +495,4 @@ for o in out:   # mục 36: tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow
     if (o.get('shadow') or {}).get('ap'):
         print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")
 if not a.chot:   # QUANT B • CHẠY THỬ (Nam 28/12): mục riêng cuối tin, chỉ trên giấy; lượt chốt do chot.py in
-    print(*QB.muc_tin(out),*QB2.muc_tin(out),sep='\n')
+    print(*QB.muc_tin(out),*QB2.muc_tin(out,q=QB2.du_kien(out,OUT,DK)),sep='\n')

@@ -23,7 +23,11 @@ không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy 
 Sổ: results/quant_b2.json (nối lúc chấm, kèo khóa từ bản chốt) → commit cùng hồ sơ ngày.
 CLI: python3 -B rules/quant_b2.py            (nối sổ, in tiến độ)
      python3 -B rules/quant_b2.py soi 2026-12-29 [PL,PT]    (soi thử trên hồ sơ ngày, không ghi gì)
-     python3 -B rules/quant_b2.py tuan <tệp>   (RR tuần, sau quant_b.py tuan: kế hoạch ghi tab 'Quant B mọi loại kèo')
+     python3 -B rules/quant_b2.py gom [ngày,...]  (sau mỗi lượt phân tích, chốt, kèo rung, chấm: đưa phần của máy này vào kho chung;
+                                                  kèm ngày thì soi bổ sung bản dự kiến cho hồ sơ cũ chưa có)
+     python3 -B rules/quant_b2.py tab <tệp>    (luồng 03: dựng tab 'Quant B mọi loại kèo' từ kho chung → tools/ghi_sheet_sa.py)
+TAB SHEET (Nam 28/12 16:00): ghi sau mỗi lượt, gồm kèo dự kiến, kèo T−20, kèo rung giờ nghỉ, kết quả, RR ngày, RR tuần. Kèo rung lấy từ sổ
+results/rung (giá Pinnacle live, giá hợp lý mục 45, EV từ 2%), đếm riêng, KHÔNG tính vào 150 kèo; kèo dự kiến không tính RR.
 """
 import datetime as dt
 import difflib
@@ -466,7 +470,7 @@ def quet(keo, lay=lay_gia, thu_muc=None):
 
 
 def gan(keo, chot=True):
-    """Lượt chốt: gắn kết quả soi vào dòng chấp bàn của từng trận để hồ sơ ngày giữ lại. Lỗi ở đây không được làm hỏng lượt chốt."""
+    """Gắn kết quả soi vào dòng chấp bàn của từng trận để hồ sơ ngày giữ lại . Lỗi ở đây không được làm hỏng lượt chốt."""
     try:
         q = quet(keo)
         for o in keo:
@@ -474,6 +478,19 @@ def gan(keo, chot=True):
                 o['qb2'] = dict(q[o['mid']], chot=chot)
     except Exception as exc:
         print(f'Quant B mở rộng: chưa soi được – {exc}', file=sys.stderr)
+
+
+def du_kien(keo, thu_muc, ma_tep):
+    """Lượt phân tích: soi bản dự kiến và giữ ở results/quant_b2_du_kien_<dd-mm>.json để gom() đưa lên tab. None khi chưa soi được."""
+    try:
+        q, f = quet(keo, thu_muc=thu_muc), Path(thu_muc) / f'quant_b2_du_kien_{ma_tep}.json'
+        lab = {o['mid']: {k: o[k] for k in ('tab', 'lab', 'kick')} for o in keo if trong_dot(o)}
+        cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+        f.write_text(json.dumps(dict(cu, **{i: dict(v, **lab[i]) for i, v in q.items()}), ensure_ascii=False), encoding='utf-8')
+        return q
+    except Exception as exc:
+        print(f'Quant B mở rộng: chưa giữ được bản dự kiến – {exc}', file=sys.stderr)
+        return None
 
 
 # ---------- mục riêng trong tin ----------
@@ -657,30 +674,121 @@ def tien_do(so, luc=None):
     return ra
 
 
+# ---------- kho chung cho tab Sheet ----------
+# Các lượt chạy ở nhiều máy khác nhau: mỗi lượt gom phần mình vào kho chung, luồng 03 dựng tab từ kho nên không lượt nào xóa số của lượt khác.
+KHO = Path('/mnt/project-files/quant_b_tab')
+GIU = ('luc', 'nha', 'chon', 'xet')
+
+
+def rung_chon(t):
+    """Kèo rung Quant B (Nam 28/12 16:00) từ sổ kèo rung giờ nghỉ: giá Pinnacle live, giá hợp lý mục 45, EV từ 2%, mỗi loại một kèo, bỏ thẻ."""
+    ra = {}
+    for k in t.get('keo') or ():
+        if k['mk'] in NHOM and k.get('odds') and k.get('ev') is not None and k['ev'] >= EV_MIN and P_MIN <= k['p'] <= P_MAX and k['ev'] > ra.get(k['mk'], dict(ev=0))['ev']:
+            ra[k['mk']] = k
+    chon = []
+    for k in sorted(ra.values(), key=lambda k: -k['ev']):
+        c = dict(mk=k['mk'], cua=k['cua'], odds=k['odds'], p=k['p'], ev=k['ev'], nha='Pinnacle')
+        if k.get('kq') is not None:
+            c['kq'] = {1: 'Thắng', .5: 'Thắng nửa', 0: 'Hoàn', -.5: 'Thua nửa', -1: 'Thua'}[k['kq']]
+            c['rr'] = round(k['kq'] * (k['odds'] - 1) if k['kq'] > 0 else k['kq'], 4)
+        chon.append(c)
+    return chon
+
+
+def _do_day(r):
+    """Dòng sổ có bao nhiêu số đo: bản nhiều hơn là bản mới hơn."""
+    return sum((x in k) for k in r['chon'] for x in ('dong', 'kq')) + ('az' in r)
+
+
+def gom(thu_muc=None, kho=None, soi_ngay=()):
+    """Gom kèo dự kiến, kèo T−20, kèo rung, kết quả có trên máy này vào kho chung. Trả về số trận có thay đổi.
+    soi_ngay: ngày cần soi bổ sung bản dự kiến cho hồ sơ chạy từ trước khi máy tự lưu."""
+    thu_muc, kho = Path(thu_muc or ROOT / 'results'), Path(kho or KHO)
+    moi = {}
+
+    def tran(mid, x):
+        return moi.setdefault(mid, dict(tab=x['tab'], lab=x['lab'], kick=x['kick']))
+    for f in sorted(thu_muc.glob('engine_*.json')):
+        if not re.fullmatch(r'engine_\d\d-\d\d\.json', f.name):
+            continue
+        hs = json.loads(f.read_text(encoding='utf-8'))
+        for o in (o for o in hs if trong_dot(o)):
+            q = o.get('qb2')
+            if q and q.get('chot') and utc(q['luc']) < utc(o['kick']):
+                tran(o['mid'], o)['t20'] = {k: q[k] for k in GIU}
+        if any(trong_dot(o) and ngay_vn(o['kick']) in soi_ngay for o in hs):
+            du_kien(hs, thu_muc, f.stem[7:])
+    for f in sorted(thu_muc.glob('quant_b2_du_kien_*.json')):
+        for mid, q in json.loads(f.read_text(encoding='utf-8')).items():
+            tran(mid, q)['du_kien'] = {k: q[k] for k in GIU}
+    for f in sorted((thu_muc / 'rung').glob('*.json')):
+        if f.stem >= TU:
+            for i, t in json.loads(f.read_text(encoding='utf-8')).items():
+                if TU <= ngay_vn(t['kick']) <= DEN and t.get('keo'):
+                    tran(t['tab'] + str(i), dict(t, lab=f"{t['nha']} (Nhà) – {t['khach']} (Khách)"))['rung'] = dict(chon=rung_chon(t))
+    if (f := thu_muc / SO.name).exists():
+        for mid, r in json.loads(f.read_text(encoding='utf-8'))['keo'].items():
+            tran(mid, r)['so'] = r
+    n = 0
+    for mid, m in moi.items():
+        f = kho / ngay_vn(m['kick']) / f'{mid}.json'
+        cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+        x = dict(cu, **{k: m[k] for k in ('tab', 'lab', 'kick')})
+        for k in ('du_kien', 't20'):
+            if k in m and (k not in cu or m[k]['luc'] > cu[k]['luc']):
+                x[k] = m[k]
+        if 'so' in m and ('so' not in cu or _do_day(m['so']) > _do_day(cu['so'])):
+            x['so'] = m['so']
+        if 'rung' in m and ('rung' not in cu or sum('kq' in k for k in m['rung']['chon']) >= sum('kq' in k for k in cu['rung']['chon'])):
+            x['rung'] = m['rung']
+        if x != cu:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            tam = f.with_suffix('.tam')
+            tam.write_text(json.dumps(x, ensure_ascii=False), encoding='utf-8')
+            tam.replace(f)
+            n += 1
+    return n
+
+
+def doc_kho(kho=None):
+    return {f.stem: json.loads(f.read_text(encoding='utf-8')) for f in sorted(Path(kho or KHO).glob('20??-??-??/*.json'))}
+
+
 # ---------- tab Sheet ----------
-D_NHOM, D_TUAN, D_CT = 6, 14, 30        # dòng đầu của ba bảng
+D_NHOM, D_NGAY, D_TUAN, D_CT = 6, 15, 32, 47     # dòng đầu của bốn bảng
+SO_NGAY, SO_TUAN, HET_DONG = 14, 12, 3000
 DAU_NHOM = ['Nhóm kèo', '', '', 'Kèo đã chọn', 'Đo xong', 'Cần đủ', 'Lãi lỗ (1R mỗi kèo)', 'Giá vào so với giá hợp lý sát giờ', 'Xét bằng', 'Trung bình', 'Khoảng 98,75%', 'Đọc']
-DAU_TUAN = ['Tuần', 'Trận đã soi', 'Kèo đã chọn', *(TEN_NHOM[n] for n in TEN_NHOM), 'Lãi lỗ tuần', 'Lãi lỗ cộng dồn', '', '', '']
-DAU_CT = ['Tuần', 'Giờ đá (VN)', 'Giải', 'Trận', 'Kèo vào lúc T−20', 'Nhà cái', 'Giá vào', 'Giá hợp lý lúc vào', 'Lời dự kiến', 'Giá hợp lý sát giờ đá', 'Kết quả', 'RR (1R)']
+DAU_RR = ['Trận đã soi', 'Kèo vào lúc T−20', 'Thắng – hoàn – thua', 'RR T−20', 'Kèo rung', 'Thắng – hoàn – thua, kèo rung', 'RR kèo rung', 'RR cộng cả hai', 'RR cộng dồn', 'Còn chờ kết quả', '']
+DAU_CT = ['Lúc', 'Giờ đá (VN)', 'Giải', 'Trận', 'Kèo', 'Nhà cái', 'Giá', 'Giá hợp lý', 'Lời dự kiến', 'Giá hợp lý sát giờ đá', 'Kết quả', 'RR (1R)']
 
 
-def bang(d, tuan, luc=None):
-    """Toàn bộ chữ của tab: {ô: chữ}. Dựng lại từ sổ mỗi lần nên chạy lại không nhân đôi."""
-    so, tuan, o = d['keo'], sorted(tuan), {}
-    if len(tuan) > QB.SO_TUAN:
-        raise ValueError(f'quá {QB.SO_TUAN} tuần, bảng tuần không đủ chỗ')
+def _t20(m):
+    """Dòng sổ của trận: bản đã chấm nếu có, không thì bản chốt T−20 còn chờ."""
+    return m.get('so') or (dict(m['t20'], tab=m['tab'], lab=m['lab'], kick=m['kick']) if 't20' in m else None)
+
+
+def bang(tran, luc=None):
+    """Toàn bộ chữ của tab: {ô: chữ}. Dựng lại từ kho mỗi lần nên chạy lại không nhân đôi."""
+    luc, o = luc or dt.datetime.now(dt.timezone.utc), {}
+    so = {i: r for i, m in tran.items() if (r := _t20(m))}
     pt = lambda v: '—' if v is None else _so(100 * v) + '%'
+    rung = {i: m['rung']['chon'] for i, m in tran.items() if m.get('rung')}
 
     def dong(r, v):
         for c in range(12):
             o[f'{QB.COT[c]}{r}'] = v[c] if c < len(v) else ''
 
-    def lai(ks):
+    def rr(ks):
         v = [k['rr'] for k in ks if 'rr' in k]
-        return f'{_so(sum(v), 2)}R ({len(v)} kèo)' if v else '—'
+        return _so(sum(v), 2) + 'R' if v else '—'
+
+    def thb(ks):
+        v = [k['rr'] for k in ks if 'rr' in k]
+        return f'{sum(x > 0 for x in v)} – {sum(x == 0 for x in v)} – {sum(x < 0 for x in v)}' if v else '—'
     o['A1'] = 'QUANT B • MỌI LOẠI KÈO (chạy thử, chưa áp vào kèo thật)'
-    o['A2'] = ('Chạy trên giấy từ trận 29/12/2026, vào lúc T−20 khi đã có đội hình chính thức. Đủ 150 kèo mà có lời thì mới sang bước tiếp theo. Mỗi loại kèo một cách tính giá hợp lý riêng, rồi mua ở nhà cái '
-               'trả cao nhất trong Pinnacle, 1xBet, Stake, bet365. Không có kèo thẻ. Cập nhật mỗi lần anh bảo tính RR tuần.')
+    o['A2'] = ('Chạy trên giấy từ trận 29/12/2026, đủ 9 tab kèo, không có kèo thẻ, mỗi kèo 1R. Ghi sau mỗi lượt: phân tích trước trận (dự kiến, không tính RR), chốt T−20 (kèo vào), '
+               'kèo rung giờ nghỉ, và khi có kết quả. Đủ 150 kèo vào lúc T−20 mà có lời thì mới sang bước tiếp theo. Không cộng vào RR của các tab kèo.')
     o[f'A{D_NHOM - 2}'] = '1. TỪNG NHÓM KÈO'
     dong(D_NHOM - 1, DAU_NHOM)
     for i, n in enumerate(TEN_NHOM):
@@ -689,35 +797,70 @@ def bang(d, tuan, luc=None):
                           'Giá vào' if n == 1 else 'Lãi lỗ', pt(x['tb']), f"{pt(x['khoang'][0])} tới {pt(x['khoang'][1])}" if x['khoang'] else 'Chưa đủ 10 trận',
                           'Chưa kết luận' if x['nhan'] == 'ĐANG ĐO' else x['nhan']])
     c = chung(so)
-    dong(D_NHOM + len(TEN_NHOM), ['Tất cả, điều kiện đi tiếp', '', '', str(sum(len(r['chon']) for r in so.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
+    dong(D_NHOM + len(TEN_NHOM), ['Tất cả kèo T−20, điều kiện đi tiếp', '', '', str(sum(len(r['chon']) for r in so.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
                                   pt(c['gia']), 'Lãi lỗ dương', pt(c['rr'] / c['n'] if c['n'] else None),
                                   f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
-    o[f'A{D_TUAN - 2}'] = '2. TỔNG KẾT TỪNG TUẦN'
-    dong(D_TUAN - 1, DAU_TUAN)
-    for i in range(QB.SO_TUAN):
-        if i >= len(tuan):
-            dong(D_TUAN + i, [])
-            continue
-        t = tuan[i]
-        w = [r for r in so.values() if t[0] <= ngay_vn(r['kick']) <= t[1]]
-        k, cd = [k for r in w for k in r['chon']], [k for r in so.values() if ngay_vn(r['kick']) <= t[1] for k in r['chon']]
-        dong(D_TUAN + i, [QB._ten_tuan(t), str(len(w)), str(len(k)), *(lai([x for x in k if NHOM[x['mk']] == n]) for n in TEN_NHOM), lai(k), lai(cd)])
-    o[f'A{D_CT - 2}'] = '3. CHI TIẾT TỪNG KÈO'
+    kr = [k for v in rung.values() for k in v]
+    lai = [k['rr'] for k in kr if 'rr' in k]
+    dong(D_NHOM + len(TEN_NHOM) + 1, ['Kèo rung giờ nghỉ, đếm riêng', '', '', str(len(kr)), str(len(lai)), '—', rr(kr), '—', 'Chỉ theo dõi', pt(sum(lai) / len(lai) if lai else None), '—', 'Chưa kết luận'])
+
+    ngay = {i: ngay_vn(m['kick']) for i, m in tran.items()}
+
+    def bang_rr(d0, so_dong, ky):                                       # ky: ngày → khóa kỳ; mới nhất ở trên
+        cac = sorted({ky(ngay[i]) for i in tran if i in so or i in rung}, reverse=True)
+        for j in range(so_dong):
+            if j >= len(cac):
+                dong(d0 + j, [])
+                continue
+            k = cac[j]
+            trong, toi = [i for i in tran if ky(ngay[i]) == k], [i for i in tran if ky(ngay[i]) <= k]
+            a, b = [x for i in trong if i in so for x in so[i]['chon']], [x for i in trong for x in rung.get(i, ())]
+            cd = [x for i in toi if i in so for x in so[i]['chon']] + [x for i in toi for x in rung.get(i, ())]
+            dong(d0 + j, [k[1], str(sum(i in so for i in trong)), str(len(a)), thb(a), rr(a), str(len(b)), thb(b), rr(b), rr(a + b), rr(cd), str(sum('rr' not in x for x in a + b))])
+    thu2 = lambda n: dt.date.fromisoformat(n) - dt.timedelta(days=dt.date.fromisoformat(n).weekday())
+    o[f'A{D_NGAY - 2}'] = f'2. RR TỪNG NGÀY ({SO_NGAY} ngày gần nhất)'
+    dong(D_NGAY - 1, ['Ngày', *DAU_RR])
+    bang_rr(D_NGAY, SO_NGAY, lambda n: (n, f'{dt.date.fromisoformat(n):%d/%m/%Y}'))
+    o[f'A{D_TUAN - 2}'] = f'3. RR TỪNG TUẦN (thứ Hai tới Chủ nhật, {SO_TUAN} tuần gần nhất)'
+    dong(D_TUAN - 1, ['Tuần', *DAU_RR])
+    bang_rr(D_TUAN, SO_TUAN, lambda n: (thu2(n).isoformat(), f'{thu2(n):%d/%m}–{thu2(n) + dt.timedelta(days=6):%d/%m/%Y}'))
+    o[f'A{D_CT - 2}'] = '4. CHI TIẾT TỪNG KÈO (mới nhất ở trên)'
     dong(D_CT - 1, DAU_CT)
-    ct = [(r, k) for r in sorted(so.values(), key=lambda r: (utc(r['kick']), r['lab'])) for k in r['chon']]
-    for i, (r, k) in enumerate(ct):
-        dong(D_CT + i, [QB._tuan_cua(r, tuan), f"{utc(r['kick']).astimezone(VN):%d/%m %H:%M}", GIAI[r['tab']]['tab'], r['lab'].replace(' (Nhà)', '').replace(' (Khách)', ''),
-                        ten_keo(r['lab'], k), k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), _gia(1 / k['dong']) if 'dong' in k else 'Thiếu giá',
-                        k.get('kq') or 'Chờ', _so(k['rr'], 2) + 'R' if 'rr' in k else '—'])
-    for i in range(len(ct), len(ct) + 5):
-        dong(D_CT + i, [])
+    r = D_CT
+    for i, m in sorted(tran.items(), key=lambda x: (-utc(x[1]['kick']).timestamp(), x[1]['lab'])):
+        dau = [f"{utc(m['kick']).astimezone(VN):%d/%m %H:%M}", GIAI[m['tab']]['tab'], m['lab'].replace(' (Nhà)', '').replace(' (Khách)', '')]
+        qua, az = utc(m['kick']) <= luc, (m.get('so') or {}).get('az')
+        ds = []
+        for lan, q in (('Dự kiến', m.get('du_kien')), ('Vào T−20', so.get(i))):
+            for k in (q or {}).get('chon', ()):
+                if lan == 'Dự kiến':
+                    kq = cham(k, az) if az else None
+                    cuoi = ['—', kq[0] if kq else 'Chờ kết quả' if i in so else 'Không vào, thiếu lượt chốt' if qua else 'Chờ chốt T−20', 'Không tính']
+                else:
+                    cuoi = [_gia(1 / k['dong']) if 'dong' in k else 'Thiếu giá' if 'az' in q else 'Chờ giờ đá', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—']
+                ds.append([lan, *dau, ten_keo(m['lab'], k), k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), *cuoi])
+            if q and not q['chon'] and (lan != 'Dự kiến' or i not in so):
+                ds.append([lan, *dau, 'Không có kèo đủ lời' if 'Pinnacle' in q['nha'] else 'Chưa có giá để soi'])
+        for k in rung.get(i, ()):
+            ds.append(['Kèo rung', *dau, k['cua'], k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), '—', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—'])
+        for d in ds:
+            if r < HET_DONG:
+                dong(r, d)
+                r += 1
+    for i in range(r, min(r + 40, HET_DONG + 1)):                       # dọn dòng thừa của lần ghi trước
+        dong(i, [])
     return o
 
 
-def dung_tab():
-    """Requests tạo tab và định dạng, chỉ dùng một lần. Cùng kiểu với tab 'Quant B chạy thử'."""
-    return QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM) + 1), (D_TUAN, QB.SO_TUAN)],
-                        [(r, 0, 3) for r in range(D_NHOM - 1, D_NHOM + len(TEN_NHOM) + 1)])
+def dung_tab(doi=False):
+    """Requests tạo tab và định dạng, chỉ dùng một lần. doi=True: tab đã có, xếp lại bố cục."""
+    ra = QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_NGAY, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM) + 2), (D_NGAY, SO_NGAY), (D_TUAN, SO_TUAN)],
+                      [(r, 0, 3) for r in range(D_NHOM - 1, D_NHOM + len(TEN_NHOM) + 2)], HET_DONG)
+    if doi:
+        ca = dict(sheetId=SHEET)
+        ra[:1] = [{'updateSheetProperties': dict(properties=dict(sheetId=SHEET, gridProperties=dict(rowCount=HET_DONG)), fields='gridProperties.rowCount')},
+                  {'unmergeCells': dict(range=ca)}, {'updateCells': dict(range=ca, fields='userEnteredFormat')}]
+    return ra
 
 
 def main(argv):
@@ -726,15 +869,19 @@ def main(argv):
         giai = argv[2].split(',') if len(argv) > 2 else list(GIAI)
         print(*muc_tin([o for o in E if o['tab'] in giai]), sep='\n')
         return
-    if argv[:1] == ['dung-tab']:
-        Path(argv[1]).write_text(json.dumps([dict(requests=dung_tab())], ensure_ascii=False), encoding='utf-8')
+    if argv[:1] in (['dung-tab'], ['doi-tab']):
+        Path(argv[1]).write_text(json.dumps([dict(requests=dung_tab(argv[0] == 'doi-tab'))], ensure_ascii=False), encoding='utf-8')
         return
-    d = nap()
-    if argv[:1] == ['tuan']:                                            # các tuần lấy từ sổ Quant B cũ, chạy sau quant_b.py tuan
-        k = dict(QB.ke_hoach(bang(d, QB.doc_so()['tuan'])), tab=TAB)
+    if argv[:1] == ['gom']:                                             # gom [ngày cần soi bổ sung,...]
+        print(f"Quant B: gom {gom(soi_ngay=argv[1].split(',') if len(argv) > 1 else ())} trận có thay đổi vào kho chung")
+        return
+    if argv[:1] == ['tab']:
+        tran = doc_kho()
+        k = dict(QB.ke_hoach(bang(tran)), tab=TAB)
         Path(argv[1]).write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding='utf-8')
-        print(f"Kế hoạch ghi tab '{TAB}': {len(k['changes'])} ô → {argv[1]}")
-    print(tien_do(d['keo']))
+        print(f"Kế hoạch ghi tab '{TAB}': {len(tran)} trận, {len(k['changes'])} ô → {argv[1]}")
+        return
+    print(tien_do(nap()['keo']))
 
 
 if __name__ == '__main__':
