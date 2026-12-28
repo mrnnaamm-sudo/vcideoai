@@ -192,3 +192,13 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Bản giấy chọn khi EV từ 2% sau khi chỉ tin máy một nửa phần lệch khỏi giá. Mức một nửa là chọn trước, vì số đo cũ là 52% cho cả máy nhưng dao động rất rộng (−33 … 143) và có thể bằng 0. Áp ngược kèo cũ: 103/195 kèo chấp bàn được chọn, khoảng 13–28 kèo mỗi tuần đủ trận.
 - Thử lại trên 11 trận 26–28/12: chấm khớp kết quả đã lưu 11/11.
 - Báo cáo: "Phân tích bóng đá A1 theo hướng quant: báo cáo tổng hợp". Hồ sơ, mã: /mnt/project-files/quant_28-12/.
+
+## 23. Quant B, đủ loại kèo (Nam 28/12/2026 14:31–15:06: mỗi loại kèo một cách tính riêng, thử các mô hình định lượng trên trận cũ; "cứ chạy thử đã") – ĐANG THỬ từ trận 29/12, chỉ trên giấy
+- Thử 9 mô hình bàn thắng trên 41.212 trận, 16 giải, 07/2019–12/2026 (Elo, pi-rating, Dixon–Coles, Dixon–Coles theo cú sút, hai bộ lọc Kalman, hồi quy gộp, học máy LightGBM, trung bình): không cái nào đoán hơn giá mở Pinnacle; vào theo chúng tại Pinnacle lỗ 2,5–4,4% ở chấp bàn, 4,0–7,9% ở Tài/Xỉu. Vì vậy chấp bàn và Tài/Xỉu lấy giá Pinnacle làm giá hợp lý, lời đến từ mua ở nhà trả cao hơn.
+- Vào sát giờ, giá cao nhất thị trường hơn giá hợp lý từ 2%: chấp bàn +2,0% (95% 0,2 … 4,0; 8.649 kèo), Tài/Xỉu +2,3% (0,2 … 4,8; 8.980 kèo). Ngưỡng 1% chỉ +1,3% và +1,8%, sát 0. Số này lấy giá cao nhất trong rất nhiều nhà, bốn nhà đang dùng sẽ ít kèo hơn.
+- Dự đoán giá chạy từ mở tới đóng có tác dụng nhưng chỉ dùng được khi vào sớm, Nam chọn vào T−20 nên không dùng.
+- BTTS và kèo hiệp 1: nửa giá Pinnacle, nửa suy từ giá cả trận; hệ số học trên 35.448 trận. Góc: hồi quy Poisson trên góc và cú sút 15 trận cộng giá bàn, học trên 38.967 trận, tương quan với góc thật 0,16 (tổng) và 0,40 (chênh lệch).
+- Chạy lại luật đã khóa trên 132 trận 25/11–28/12, chỉ giá Pinnacle: góc cả trận 12 kèo +0,37R, chấp góc 14 kèo −0,51R, góc H1 15 kèo +5,92R. Quá ít để kết luận. Góc H1 lấy nửa số của máy hiện tại nên không phải số độc lập.
+- Soi thử 131 trận sắp đá 28/12: 10 kèo chấp bàn, 8 kèo Tài/Xỉu từ 2%, khoảng một phần bảy số trận có kèo; kèo bàn H1 1 kèo, BTTS 0. Góc hiệp 1, BTTS nhiều khả năng không đủ 150 kèo trước 28/02/2027.
+- Lọc giá gãy: bet365 có lúc để sót một mốc chưa sửa (Benfica – Sporting Tài 2,75 @1,90 trong khi Tài 3 @1,88), nhìn như lời 9%; máy bỏ mốc lạc quá 3 điểm so với các mốc khác của chính nhà đó.
+- Hồ sơ, mã nghiên cứu: /mnt/project-files/quant_28-12/thu_mo_hinh/.

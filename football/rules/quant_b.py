@@ -374,10 +374,10 @@ def ke_hoach(o):
     return dict(tab=TAB, changes=[dict(cell=c, value="'" + v if v else '') for c, v in o.items()])
 
 
-def dung_tab():
-    """Requests tạo tab và định dạng, chỉ dùng một lần."""
+def khung_tab(sheet, ten, vi_tri, bang_, dong_ke, gop_o):
+    """Requests tạo một tab 12 cột cùng kiểu: bang_ = dòng đầu các bảng, dong_ke = (dòng đầu, số dòng), gop_o = (dòng, cột đầu, cột cuối)."""
     mau = lambda h: dict(zip(('red', 'green', 'blue'), (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))))
-    vung = lambda r0, r1, c0=0, c1=12: dict(sheetId=SHEET, startRowIndex=r0 - 1, endRowIndex=r1, startColumnIndex=c0, endColumnIndex=c1)
+    vung = lambda r0, r1, c0=0, c1=12: dict(sheetId=sheet, startRowIndex=r0 - 1, endRowIndex=r1, startColumnIndex=c0, endColumnIndex=c1)
 
     def kieu(v, nen=None, chu='000000', dam=False, co=10, **kw):
         f = dict(textFormat=dict(fontFamily='Arial', fontSize=co, bold=dam, foregroundColor=mau(chu)), wrapStrategy='WRAP', verticalAlignment='MIDDLE', **kw)
@@ -385,22 +385,28 @@ def dung_tab():
             f['backgroundColor'] = mau(nen)
         return {'repeatCell': dict(range=v, cell=dict(userEnteredFormat=f), fields='userEnteredFormat(' + ','.join(f) + ')')}
     dam = '1E3A59'
-    ra = [{'addSheet': dict(properties=dict(sheetId=SHEET, title=TAB, index=11, gridProperties=dict(rowCount=400, columnCount=12, hideGridlines=True)))},
+    ra = [{'addSheet': dict(properties=dict(sheetId=sheet, title=ten, index=vi_tri, gridProperties=dict(rowCount=400, columnCount=12, hideGridlines=True)))},
           kieu(vung(1, 400)), kieu(vung(1, 1), dam, 'FFFFFF', True, 15)]
     for i, w in enumerate((150, 110, 125, 270, 190, 120, 110, 180, 210, 110, 210, 170)):
-        ra.append({'updateDimensionProperties': dict(range=dict(sheetId=SHEET, dimension='COLUMNS', startIndex=i, endIndex=i + 1),
+        ra.append({'updateDimensionProperties': dict(range=dict(sheetId=sheet, dimension='COLUMNS', startIndex=i, endIndex=i + 1),
                                                      properties=dict(pixelSize=w), fields='pixelSize')})
-    gop = lambda v: {'mergeCells': dict(range=v, mergeType='MERGE_ALL')}
-    ra += [gop(vung(r, r)) for r in (1, 2, D_TUAN - 2, D_THU - 2, D_CT - 2)] + [gop(vung(r, r, 1)) for r in (4, 5, 6)]
-    ra += [kieu(vung(4, 6), 'F2F9FF'), kieu(vung(4, 6, 0, 1), 'F2F9FF', dam=True)]
-    ra += [kieu(vung(r, r), dam, 'FFFFFF', True, 11) for r in (D_TUAN - 2, D_THU - 2, D_CT - 2)]
-    ra += [kieu(vung(r, r), 'D9E6F2', dam=True) for r in (D_TUAN - 1, D_THU - 1, D_CT - 1)]
-    for r in range(D_THU - 1, D_THU + len(THU_NGHIEM)):
-        ra += [gop(vung(r, r, a, b)) for a, b in ((0, 3), (3, 7), (7, 10), (10, 12))]
+    ra += [{'mergeCells': dict(range=vung(*v), mergeType='MERGE_ALL')} for v in
+           [(r, r) for r in (1, 2, *(b - 2 for b in bang_))] + [(r, r, a, b) for r, a, b in gop_o]]
+    ra += [kieu(vung(b - 2, b - 2), dam, 'FFFFFF', True, 11) for b in bang_]
+    ra += [kieu(vung(b - 1, b - 1), 'D9E6F2', dam=True) for b in bang_]
     vien = dict(style='SOLID', color=mau('D0D7DE'))
-    for a, b in ((D_TUAN - 1, D_TUAN + SO_TUAN - 1), (D_THU - 1, D_THU + len(THU_NGHIEM) - 1), (D_CT - 1, 400)):
+    for a, b in [(d - 1, d + n - 1) for d, n in dong_ke] + [(bang_[-1] - 1, 400)]:
         ra.append({'updateBorders': dict(range=vung(a, b), innerHorizontal=vien, bottom=vien)})
     return ra
+
+
+def dung_tab():
+    """Requests tạo tab và định dạng, chỉ dùng một lần."""
+    ra = khung_tab(SHEET, TAB, 11, [D_TUAN, D_THU, D_CT], [(D_TUAN, SO_TUAN), (D_THU, len(THU_NGHIEM))],
+                   [(r, 1, 12) for r in (4, 5, 6)] + [(r, a, b) for r in range(D_THU - 1, D_THU + len(THU_NGHIEM)) for a, b in ((0, 3), (3, 7), (7, 10), (10, 12))])
+    nen = {'red': 0xF2 / 255, 'green': 0xF9 / 255, 'blue': 1.0}
+    return ra + [{'repeatCell': dict(range=dict(sheetId=SHEET, startRowIndex=3, endRowIndex=6, startColumnIndex=0, endColumnIndex=12),
+                                     cell=dict(userEnteredFormat=dict(backgroundColor=nen)), fields='userEnteredFormat(backgroundColor)')}]
 
 
 def main(argv=None):
