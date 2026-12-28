@@ -204,3 +204,4 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Điều kiện đi tiếp (Nam 28/12 15:34, đặt trước trận đầu tiên): 150 kèo tự lọc đầu tiên có lời. Lãi lỗ của 150 kèo dao động khoảng ±16% nên có lời vẫn có thể do may; vì vậy luôn báo kèm giá vào so với giá sát giờ. Tốc độ khoảng 0,15–0,25 kèo mỗi trận.
 - Hồ sơ, mã nghiên cứu: /mnt/project-files/quant_28-12/thu_mo_hinh/.
 - Ghi tab sau mỗi lượt (Nam 28/12 16:00): kèo dự kiến, kèo T−20, kèo rung giờ nghỉ, kết quả, RR ngày, RR tuần, gom qua kho chung /mnt/project-files/quant_b_tab. Kèo rung lấy từ sổ `results/rung` (giá Pinnacle live, giá hợp lý theo mục 45, EV từ 2%, bỏ thẻ), đếm riêng, không tính vào 150 kèo.
+- Một tab (Nam 28/12 16:30): phần đo chấp bàn mục 22 gộp vào tab 'Quant B chạy thử' (sheetId 212), chỉ đổi chỗ hiện; luật, hai sổ và hai mốc 150 kèo vẫn riêng.

@@ -3947,15 +3947,14 @@ def _ca_quant_b():
     ok &= Q.xet(dict(day(150, 0, .02)), het)[3] == Q.xet(dict(day(400, 0, .02)), het)[3]                    # kèo thứ 151 trở đi không đổi kết luận
     m = Q.muc_tin([keo(1, chot=True, line=0.75, pf=0.5), keo(3)], chot=True, so=dict(so), luc=dt.datetime(2026, 12, 30, tzinfo=U))
     ok &= m[0].startswith('QUANT B • CHẠY THỬ') and len(m) == 3 and 'Fulham +1 @2,06 lúc phân tích, mốc nay là Fulham +0,75, thị trường đi về phía máy • Quant B CHỌN' in m[1]
-    b = Q.bang(dict(tuan=[['2026-12-29', '2027-01-03']], keo=so), luc)
-    return ok and b['A10'] == '29/12–03/01/2027' and b['D10'] == '3' and b['A42'] == '29/12–03/01/2027' and Q.muc_tin([keo(5, kick='2026-12-28T15:00:00Z')]) == []
+    return ok and Q.muc_tin([keo(5, kick='2026-12-28T15:00:00Z')]) == []
 CASES+=[('0','Quant B chạy thử (Nam 28/12) – khóa giá lượt phân tích đầu, đo bằng ảnh Pinnacle sát giờ, xét một lần ở 150 kèo, không đổi tier/R',_ca_quant_b)]
 
 
 def _ca_quant_b2():
     """Quant B đủ loại kèo (Nam 28/12): giá hợp lý từng nhóm, bỏ giá gãy, một kèo mỗi loại, chỉ vào sổ từ lượt chốt trước giờ đá, chấm đúng 10 loại."""
     import datetime as dt
-    from rules import quant_b as Q1, quant_b2 as Q
+    from rules import quant_b2 as Q
     U = dt.timezone.utc
     gan = lambda a, b, e=1e-3: abs(a - b) < e
     # đọc bảng giá ba nhà; mốc chấp ghi theo đội nhà
@@ -4029,19 +4028,26 @@ def _ca_quant_b2():
         ghi(b / 'quant_b2_du_kien_30-12.json', {'PL1': dict(keo(1, '2026-12-28T09:00:00Z', False)['qb2'], **ten), 'PL9': dict(keo(1, '2026-12-28T09:00:00Z', False)['qb2'], **dict(ten, kick='2026-12-31T19:30:00Z'), chon=[])})
         Q.gom(b, kho)
         t = Q.bang(Q.doc_kho(kho), dt.datetime(2026, 12, 28, 10, tzinfo=U))
-        ok &= [t[f'{c}48'] for c in 'ABEGKL'] == ['Dự kiến', '30/12 02:30', 'Hull City -0,5', '2,04', 'Chờ chốt T−20', 'Không tính'] and t['E47'] == 'Không có kèo đủ lời' and t['A15'] == ''
+        ok &= [t[f'{c}49'] for c in 'ABEGKL'] == ['Dự kiến', '30/12 02:30', 'Hull City -0,5', '2,04', 'Chờ chốt T−20', 'Không tính'] and t['E48'] == 'Không có kèo đủ lời' and t['A16'] == '' and t['D12'] == '0'
         ghi(a / 'engine_30-12.json', [dict(keo(1), az=None)])
         r_ = lambda mk, ev, kq, p=.5: dict(mk=mk, line=1, side=0, odds=2.1, p=p, ev=ev, t='C', cua=f'Cửa {mk}', kq=kq)
         ghi(a / 'rung' / '2026-12-30.json', {'1': dict(tab='PL', nha='Hull City', khach='Leeds United', kick=ten['kick'], keo=[r_('hc', .03, .5), r_('hc', .025, 1), r_('card', .2, 1), r_('cor', .01, 1), r_('tot', .3, 1, .62)])})
         Q.gom(a, kho)
         t = Q.bang(Q.doc_kho(kho), luc)
-        ok &= [t[f'{c}15'] for c in 'ABCDEFHK'] == ['30/12/2026', '1', '1', '—', '—', '1', '+0,55R', '1'] and [t[f'A{i}'] for i in range(47, 51)] == ['Dự kiến', 'Dự kiến', 'Vào T−20', 'Kèo rung']
+        ok &= [t[f'{c}16'] for c in 'ABCDEFHK'] == ['30/12/2026', '1', '1', '—', '—', '1', '+0,55R', '1'] and [t[f'A{i}'] for i in range(48, 52)] == ['Dự kiến', 'Dự kiến', 'Vào T−20', 'Kèo rung']
         ghi(b / 'quant_b2.json', dict(keo=so)); (b / 'quant_b2_du_kien_30-12.json').unlink()
         ok &= Q.gom(b, kho) == 1 and Q.gom(b, kho) == 0 and Q.gom(a, kho) == 0                  # máy có hồ sơ cũ hơn không xóa số của máy kia
         t = Q.bang(Q.doc_kho(kho), luc)
-        ok &= [t[f'{c}15'] for c in 'CDEHIJK'] == ['1', '1 – 0 – 0', '+1,04R', '+0,55R', '+1,59R', '+1,59R', '0'] and t['A32'] == '28/12–03/01/2027' and t['I32'] == '+1,59R'
-        ok &= [t[f'{c}48'] for c in 'AKL'] == ['Dự kiến', 'Thắng', 'Không tính'] and [t[f'{c}49'] for c in 'AKL'] == ['Vào T−20', 'Thắng', '+1,04R'] and t['E10'] == '1' and t['E11'] == '1'
-    ok &= len(Q1.dung_tab()) > 40 and Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
+        ok &= [t[f'{c}16'] for c in 'CDEHIJK'] == ['1', '1 – 0 – 0', '+1,04R', '+0,55R', '+1,59R', '+1,59R', '0'] and t['A33'] == '28/12–03/01/2027' and t['I33'] == '+1,59R'
+        ok &= [t[f'{c}49'] for c in 'AKL'] == ['Dự kiến', 'Thắng', 'Không tính'] and [t[f'{c}50'] for c in 'AKL'] == ['Vào T−20', 'Thắng', '+1,04R'] and t['E10'] == '1' and t['E11'] == '1'
+        # phần đo chấp bàn (rules/quant_b.py) gộp vào cùng tab (Nam 28/12 16:30): không tính RR, không đổi các số khác
+        do = dict(ten, side=0, line=-0.5, odds=2.0, t='C', ev=.03, pf=.5, b=True, dong=dict(odds=1.9, pf=.51, luc=''), kq='Thắng', rr=1.0)
+        ghi(a / 'quant_b.json', dict(keo=dict(PL1=do, PL7=dict(ten, bo='EV dưới 2%'))))
+        ok &= Q.gom(a, kho) == 1 and Q.gom(a, kho) == 0
+        t2 = Q.bang(Q.doc_kho(kho), luc)
+        ok &= [t2[f'{c}12'] for c in 'DEFGJL'] == ['1', '1', '150', 'Không tính', '+2,0%', 'Chưa kết luận'] and [t2[f'{c}52'] for c in 'AEHJKL'] == \
+            ['Chỉ đo giá', 'Hull City -0,5', '2,00', '1,961', 'Thắng', 'Không tính'] and all(t[k] == t2[k] for k in t if int(k[1:]) != 12 and int(k[1:]) < 52)
+    ok &= Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
     return bool(ok)
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
 
