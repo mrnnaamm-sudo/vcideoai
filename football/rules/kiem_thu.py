@@ -3315,6 +3315,8 @@ def _ca45_cham():
     bc='\n'.join(R.bao_cao([so]))
     return (k('hc',-.5,0)==1 and k('chc',-.5,0)==-1 and k('chc',-1.75,1)==1 and k('tot',2.75,0)==.5 and k('cor',12,1)==0 and k('tgn',6.5,0)==1
             and k('btts',.5,0)==1 and k('card',5.5,1)==-1 and R.ket_qua(dict(mk='cor',line=9,side=0),h,dict(ban=[1,2])) is None
+            and [R.keo_goc(dict(mk=m,line=l,side=s,odds=1.9),h2,x)[0] for m,l,s,x in (('btts',.5,1,dict(h,ban=[1,1])),('btts',.5,0,dict(h,ban=[1,1])),('tot',1.5,1,h),('tot',1.5,0,h),('cor',5.5,1,h))]==['đã thua','đã ăn','đã thua','đã ăn','đã thua']
+            and R.keo_goc(dict(mk='tot',line=2,side=1,odds=1.9),h2,h)[1] is not None and R.keo_goc(dict(mk='btts',line=.5,side=1,odds=1.9),h2,h)[1] is not None
             and R.keo_goc(goc,h2,h)[1]<.15 and '+1,5R trên vốn 1,5R' in bc and 'Tier A: 1 kèo' in bc and 'Tier C+ (không vào, chỉ theo dõi): 1 kèo, thắng 0 – thua 1, -0,5R' in bc and '1/50' in bc and abs(R.rr(.5,1.9)-.45)<1e-9)
 def _ca45_nguon():
     """Chỉ đọc bảng LIVE đang mở, kỳ cả trận, mốc cân giá nhất; giá cũ hơn giờ nghỉ bị bỏ; nhận đúng trạng thái nghỉ."""
