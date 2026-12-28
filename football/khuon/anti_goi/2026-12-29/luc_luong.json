@@ -246,81 +246,127 @@
    },
    "FC Porto": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:58+07:00"
+     "Antigravity t20 2026-12-29T03:11:19+07:00"
     ],
     "players": [
      {
       "name": "Vasco Sousa",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương chân",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Chấn thương chân (không có tên trong danh sách đăng ký thi đấu)",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T03:11:19+07:00"
      },
      {
       "name": "Santiago Giménez",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Bong gân cổ chân",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Bong gân cổ chân (không có tên trong danh sách đăng ký thi đấu)",
       "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T03:11:19+07:00"
      },
      {
       "name": "Gabriel Mec",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương cơ đùi trái từ tháng 11, đang hồi phục thể lực thi đấu; Đã tập lại từ đầu tháng 12 nhưng chưa trở lại danh sách thi đấu; Không có trong xi_fotmob.vang; một số trang như tips.gg ghi nhầm là treo giò",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Hồi phục chấn thương cơ đùi trái, có tên trên ghế dự bị; Đã trở lại danh sách thi đấu chính thức; Gói truoc và một số trang như tips.gg ghi vắng/treo giò; danh sách chính thức xác nhận ngồi dự bị",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T03:11:19+07:00"
+     },
+     {
+      "name": "Martim Fernandes",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Hồi phục chấn thương cơ khép, có tên trên ghế dự bị; Trở lại danh sách thi đấu chính thức",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T03:11:19+07:00"
      },
      {
       "name": "Dominik Prpić",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
       "detail": "Rời FC Porto sang Levante theo dạng cho mượn ngày 27/12/2026; Không có trong xi_fotmob.vang; một số trang như tips.gg ghi nhầm là treo giò",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T03:11:19+07:00"
      }
     ],
     "suspension": [],
     "goal": "Bảo vệ ngôi đầu bảng và mạch bất bại trước trận bán kết Taça da Liga gặp Benfica (06/01 giờ VN)",
-    "pred": "4-3-3 • Diogo Costa, Alberto Costa, Jan Bednarek, Jakub Kiwior, Zaidu Sanusi, Victor Froholdt, Pablo Rosario, Gabriel Veiga, Pepê, Samuel Aghehowa, Borja Sainz",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
+    "official": {
+     "players": [
+      "Diogo Costa",
+      "Alberto Costa",
+      "Jan Bednarek",
+      "Jakub Kiwior",
+      "Zaidu Sanusi",
+      "Pablo Rosario",
+      "Victor Froholdt",
+      "Gabriel Veiga",
+      "Pepê",
+      "Samuel Aghehowa",
+      "Borja Sainz"
+     ],
+     "source": "Antigravity t20 2026-12-29T03:11:19+07:00"
+    }
    },
    "Nacional": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:58+07:00"
+     "Antigravity t20 2026-12-29T03:11:19+07:00"
     ],
     "players": [
      {
       "name": "Léo Santos",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương đầu gối / dây chằng dài hạn; xi_fotmob ghi 'Day to day'; các nguồn Brazil ghi chấn thương đầu gối dài hạn",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Chấn thương đầu gối / dây chằng dài hạn (không có tên trong danh sách đăng ký thi đấu); xi_fotmob ghi 'Day to day'; các nguồn Brazil và danh sách chính thức xác nhận vắng mặt",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T03:11:19+07:00"
      },
      {
       "name": "Deivison",
       "status": "in",
       "reason": "available",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Footboom1 nêu nghi ngờ nhẹ nhưng Sports Mole, Netflu và xi_fotmob đều xếp đá chính; Footboom1 ghi nghi ngờ; các nguồn khác xác nhận sẵn sàng đá chính",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Vượt qua nghi ngờ thể lực nhẹ, đá chính; Footboom1/Flashscore ghi nghi ngờ; danh sách chính thức xác nhận đá chính",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T03:11:19+07:00"
+     },
+     {
+      "name": "Miguel Baeza",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T03:11:19+07:00",
+      "detail": "Hồi phục chấn thương, tập đầy đủ và trở lại đội hình xuất phát; Đã tập lại bình thường và đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T03:11:19+07:00"
      }
     ],
     "suspension": [],
     "goal": "Tích lũy điểm trụ hạng (đang hơn nhóm nguy hiểm 6đ); cải thiện hiệu suất ghi bàn trên sân khách",
-    "pred": "4-2-3-1 • Renato Marin, Deivison, Francisco Gonçalves, Zé Vítor, William Kokolo, Chiheb Labidi, Matheus Dias, Min-Kyu Song, Matchoi, Markus Gustav Jensen, Njoya Kader",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
+    "official": {
+     "players": [
+      "Renato Marin",
+      "Deivison",
+      "Francisco Gonçalves",
+      "Zé Vítor",
+      "José Gomes",
+      "Chiheb Labidi",
+      "Matheus Dias",
+      "Min-Kyu Song",
+      "Miguel Baeza",
+      "Markus Gustav Jensen",
+      "Njoya Kader"
+     ],
+     "source": "Antigravity t20 2026-12-29T03:11:19+07:00"
+    }
    }
   }
  },
- "kiem_luc_utc": "2026-12-28T08:37:58+00:00"
+ "kiem_luc_utc": "2026-12-28T17:26:26+00:00"
 }
