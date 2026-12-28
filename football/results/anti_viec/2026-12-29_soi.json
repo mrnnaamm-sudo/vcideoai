@@ -1,18 +1,28 @@
 [
  {
-  "mid": "PT5887722",
+  "mid": "PT5887719",
   "tab": "PT",
-  "tran": "FC Porto – Nacional",
+  "tran": "Gil Vicente – Arouca",
   "keo": [
    {
     "ma": "K1",
-    "mk": "tot_h1",
+    "mk": "hc",
     "side": 1,
-    "line": 1.5,
-    "row": 259,
+    "line": -0.5,
+    "row": 190,
     "tier": "B",
-    "odds": 1.917,
-    "ten": "Tài/Xỉu bàn H1: Xỉu 1,5 bàn H1"
+    "odds": 1.847,
+    "ten": "Chấp bàn: Arouca +0,5"
+   },
+   {
+    "ma": "K2",
+    "mk": "btts",
+    "side": 1,
+    "line": 0.5,
+    "row": 195,
+    "tier": "B",
+    "odds": 1.952,
+    "ten": "BTTS FT: BTTS Không"
    }
   ],
   "anti": {
@@ -20,106 +30,95 @@
    "bang_chung": [
     {
      "keo": [
-      "K1"
+      "K2"
      ],
-     "noi_dung": "FC Porto nổ Tài 1,5 bàn hiệp 1 ở 3/4 trận sân nhà gần nhất trên mọi đấu trường và 4/6 trận gần nhất tổng thể: thắng Famalicão 4-3 (H1 3-1 với 4 bàn), thắng Estrela da Amadora 3-2 (H1 1-1), thắng Sporting CP 2-0 (H1 2-0) và thắng Napoli 4-1 (H1 1-1).",
-     "vi_sao_thua": "Porto có thói quen đánh phủ đầu mạnh mẽ ngay tại Dragão hoặc tạo thế trận cởi mở từ hiệp 1 (ghi 2+ bàn H1 trước Sporting, ghi và thủng lưới sớm trước Estrela và Napoli, có tới 4 bàn H1 trên sân Famalicão), khiến mốc Xỉu 1,5 bàn H1 rất dễ bị phá vỡ ngay trước giờ nghỉ.",
-     "nang": "cao",
-     "trang": "zerozero.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTju5qd6wVvp0xBfGZ6CBrjehitPelsvduQJr7wal2nweBoK8JW-IEHSXfi40RLmB3mC2szcxlNh3NDE7qri2_Sd0KHWcoIb_kXpeAKAIcnn9jVhNB-i5bZNRNrKfwjelnR8gd4fQ9TrfZAUUeenS6b_tPMUWmUFytVEQUXYFau5nzbyiG",
-     "ngay": "2026-12-21",
-     "trich": "Resultado ao Intervalo (Int): 1-3 (Famalicão 3-4 FC Porto); 1-1 (FC Porto 3-2 Estrela da Amadora, 13/12/2026); FC Porto 2-0 Sporting CP (29/11/2026): Resultado ao Intervalo FC Porto 2-0 Sporting",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "HLV Francesco Farioli công khai chỉ trích hàng thủ FC Porto đánh mất sự chắc chắn trong 3 vòng Liga gần nhất (thủng lưới 7 bàn trước Santa Clara, Estrela da Amadora và Famalicão) dù hàng công vẫn tạo nhiều cơ hội và ghi 4 bàn trước Famalicão.",
-     "vi_sao_thua": "Sự mất cân bằng giữa sức tấn công lớn và lỗ hổng phòng ngự hiện tại của Porto làm tăng đồng thời hai kịch bản phá kèo Xỉu 1,5 H1: hoặc Porto dồn ép ghi 2 bàn sớm, hoặc Nacional ghi được bàn phản công như Estrela (30') và Famalicão (26') đã làm trong hiệp 1.",
-     "nang": "cao",
-     "trang": "flashscore.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHxcg7xKKfpf0OWVp2Zae9Y4vx9Kc5SmQrOTbUVFHN6YbIULoodAUBYimGsUuTGiaNDrp1gx_YJVOrD2NN4PGQjFwcy5OQEQS1p933r9JVPlllRHbW1q2lzoUd7DgYfGeEjx6OGZ93oV92WQCtSBaY5g5SYOtX4VI8FjVtZUqkwxFuJDQ39I4_JFEAXVccd7Io6SkVVC2__c47XLM3zV1mVTTG2-_AuUwKDXZft",
-     "ngay": "2026-12-21",
-     "trich": "Marcámos quatro golos e tivemos muitas oportunidades, claro que não estamos satisfeitos com a solidez defensiva nos últimos três jogos. Há muita coisa para melhorar (...) Há coisas que têm de mudar muito depressa, porque isto não somos nós, estes não são os nossos padrões.",
-     "so_nguon": 4
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Nacional từng vỡ trận ngay trong hiệp 1 khi gặp đội thuộc nhóm đầu (thua Benfica 0-2 ngay sau 21 phút đầu ngày 05/12, chung cuộc 0-4) và tiếp tục thủng lưới từ phút thứ 2 ở trận gần nhất gặp Moreirense (20/12, H1 0-1). Tổng 15 vòng Liga, Nacional nhận 25 bàn thua (xếp thứ 11).",
-     "vi_sao_thua": "Hàng thủ để lọt lưới sớm (phút 3' và 21' trước Benfica, phút 2' trước Moreirense) rất dễ sụp đổ sớm tại Estádio do Dragão khi phải chịu sức ép liên tục từ đội đầu bảng.",
-     "nang": "cao",
-     "trang": "scoutpicks.app",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEeJFjRDEBU8NGtQ4BP9OPz4PbJ5_BXNlmG57r19kr1ySbjPJ4IXt-pqKmexREN_I1DJK2IJ9HY9nnzuCHGP6HVQpcTsv2TTLIP5_DMVjx-IypHgIthGgQQfp6oZ5QBz9lLCF26lBOdh4osPqHWbMDzhUPcJtc59_iV8iYMq__jQA==",
-     "ngay": "2026-12-05",
-     "trich": "Resultado ao intervalo: Nacional 0 – 2 Benfica (Golos de Pavlidis aos 3' e Prestianni aos 21')",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Chính HLV João Henriques (Nacional) thừa nhận trong họp báo ngày 26/12/2026 rằng FC Porto thắng toàn bộ các trận sân nhà mùa này, ghi từ 2 bàn trở lên ở 6 trận sân nhà gần nhất và cực kỳ nguy hiểm ở các tình huống cố định.",
-     "vi_sao_thua": "HLV đối phương trực tiếp xác nhận sức sát thương ổn định (2+ bàn/trận trong 6 trận sân nhà gần nhất) và vũ khí bóng chết của Porto, báo hiệu nguy cơ Nacional thủng lưới nhiều hơn 1 bàn ngay trong hiệp 1.",
+     "noi_dung": "Nhóm 1 (Chấn thương): Gil Vicente khủng hoảng trung vệ khi Antonio Espigares đau đầu gối trái từ trận gặp Alverca (19/12/2026) và Arthur Tchaptchet vẫn chấn thương gân kheo; phía Arouca cũng vắng trung vệ Nino Galović (cùng Pedro Santos, Miguel Puche). Hàng thủ hai bên cùng thiếu trung vệ làm tăng rủi ro cả hai đội đều ghi bàn.",
+     "vi_sao_thua": "K2 (BTTS Không) thua nếu cả hai đội ghi bàn. Việc Gil Vicente thiếu Espigares và Tchaptchet khiến hàng thủ dễ thủng lưới trước Arouca, còn Arouca mất trung vệ Galović cũng dễ để lộ khoảng trống.",
      "nang": "cao",
      "trang": "abola.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHA1KW1_3dHtFHyWuSgVEHmoInar2MqG_8CMtHNxZuEgtG-pxq0cUGegPRlHUQ8IYustNLD8B4iqTMktpR848j7vcdHiC_BQXnOo1k4djV8ZMT45Xkq8WaoYs0mA2W0x3EZh3BeDhRKoay__EZw2cqLQaTbu_lI7yX6BFACzpIUor1qJsiVFNU0V4xCmHG2Cwcj3gDvc9tifvrNIIbOgQ58uF3kh0XbYQgZxDkwkplUNYc=",
-     "ngay": "2026-12-26",
-     "trich": "O FC Porto é uma equipa que tem os seus princípios muito bem definidos e que, em casa, ganhou os jogos todos nesta época. Nos últimos seis marcou dois ou mais golos por jogo e sabe gerir cada um dos seus momentos. É uma equipa muito forte na bola parada",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGTPISzutNA41T31vMHDI1vKWbNhitQhRXYfHnFaR5zIAKDR3GMUN1_jvJaBqgOXLfG2PvHZJqgXTlWijqL2JkTdYj9aLlcgacN1IRwu2HSNRzAa_yhINqCzMk3D_mtp-5HoSWVmq3hL0dL0vz6pnpmO8gMqEXKYoefbf_yFY-Yr0KSgkrNuHAdPxDQW6TbizCifAmag==",
+     "ngay": "2026-12",
+     "trich": "Antonio Espigares: O defesa central espanhol sofreu um desconforto no joelho esquerdo durante a partida frente ao Alverca (em meados de dezembro) e ficou sob avaliação médica, gerando grandes limitações nas opções para o centro da defesa; Arthur Tchaptchet: Outro dos centrais do plantel que tem constado no boletim clínico.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Nhóm 1 (Trở lại trong 72 giờ & khả năng đá chính): Hậu vệ phải Ricardo Esgaio mãn hạn treo giò 1 trận (sau thẻ vàng thứ 5 ở trận gặp Sporting) và trở lại đội hình xuất phát của Gil Vicente; phía Arouca thủ môn Arruabarrena bắt chính trận thứ 100. Riêng trung vệ Marvin Elimbi (nghỉ từ tháng 10 vì chấn thương cơ) có thông tin mâu thuẫn giữa các nguồn về việc được đăng ký trở lại nhưng không dự kiến đá chính.",
+     "vi_sao_thua": "Esgaio trở lại đá chính giúp cánh phải và khả năng lên bóng của Gil Vicente mạnh hơn (đe dọa K1 Arouca +0,5 và tăng khả năng chủ nhà ghi bàn cho K2), trong khi Elimbi khó đủ thể lực đá chính khiến trục trung vệ Gil Vicente vẫn mong manh (đe dọa K2).",
+     "nang": "vua",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGkvs17jnMRmHjuLj3xUB8eYRtO3HwBLR5VJAkc1wOeLsBVawpWoK6uyUgIk1lHcjOyvhBIW8O01AqbuzUBRyrbp2hpq5XmUPr_fAsdn7zCtWLKWWaY5mP6VuZFfn6nILYo920OPEiScZulrThdXvw_5JF36OB63AvsH4HzhmlEVfr3_j3ul1GHayAyZWioSI=",
+     "ngay": "2026-12-28",
+     "trich": "o seu regresso às opções da equipa gilista acontece logo a seguir, a 28 de dezembro de 2026, no encontro em casa frente ao Arouca, a contar para a Liga Portugal.",
      "so_nguon": 3
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Chủ công Samu Aghehowa đang đạt điểm rơi phong độ cực cao trong tháng 12 (19 bàn trong tháng 12 cho Porto, chiếm 34,5% tổng số 55 bàn cho CLB, vừa lập cú đúp trong hiệp 1 ở phút 15' và 30' vào lưới Famalicão ngày 21/12).",
-     "vi_sao_thua": "Dù Santiago Giménez tập riêng và nhiều khả năng vắng mặt, tiền đạo chủ lực Samu hoàn toàn sung sức và có duyên ghi bàn dồn dập trong tháng 12, đủ khả năng tự tạo cách biệt sớm trong 45 phút đầu.",
+     "noi_dung": "Nhóm 2 (Xoay tua và lịch kế tiếp): Sau trận gặp Arouca (28/12), Gil Vicente chỉ đá trận tiếp theo vào 03/01/2027 gặp SC Braga ở Taça de Portugal (nghỉ 6 ngày), còn ở giải VĐQG là 10/01/2027. Đội chủ nhà không có áp lực xoay tua và có thể tung đội hình mạnh nhất.",
+     "vi_sao_thua": "Không phải giữ sức cho trận kế tiếp nên Gil Vicente dồn toàn lực thắng trận khép lại năm 2026 trên sân nhà, làm K1 (Arouca +0,5) thua trực tiếp nếu Gil Vicente thắng.",
      "nang": "vua",
-     "trang": "record.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0GpcjyrRaQrKIBtXGYDGQuEZosM5jrfIFAcaNp342mdYi6n_RPh17Itbp2VNrXwtgQVHKYyB_MWqiPQ-1Hgrj2mf-WeiFqaBHwcA8ry6oQSKT4ZefweruXmAnlwVXRKcaMVVd097R7NGZnPSyQByvoz7_SdFDbHBAUXqVTgBaaViOO2NsKP4LKbWYgo0zCOQWZltAogwqTM3fT2PWtqx39jLTlYgAl1Z5ecbUUvzybne25cNg",
-     "ngay": "2026-12-23",
-     "trich": "dos 55 golos marcados pelo clube até então, 19 foram apontados em dezembro, o que representa 34,5% de toda a sua produção ofensiva de azul e branco",
+     "trang": "gilvicentefc.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY8HmovGuQmmXFsReguQkcRZOWE93mg9ptc5a-iaGxsscpDV6BK-oDT5DkZbOhztctKyDgoOPcw09D4p3mChumym1HPwWnywtlvesPXzc=",
+     "ngay": "2026-12-28",
+     "trich": "28 de dezembro (Segunda-feira, 18:45 | Liga Portugal - Jornada 16): Gil Vicente vs. FC Arouca; 3 de janeiro (Domingo, 18:00 | Taça de Portugal): Gil Vicente vs. SC Braga.",
      "so_nguon": 2
     },
     {
      "keo": [
-      "K1"
+      "K1",
+      "K2"
      ],
-     "noi_dung": "Áp lực phạt góc và bóng chết rất cao quanh các trận gần đây của FC Porto: 12 góc trước Famalicão (21/12), 7 góc trước Estrela (13/12), 12 góc trước Santa Clara (05/12), 8 góc trước Estoril (31/10); trung bình sân nhà hưởng 2,73 góc H1 (4,09 tổng góc H1 sân nhà), trong khi các trận sân khách của Nacional có trung bình 5,4 góc H1.",
-     "vi_sao_thua": "Tần suất ép sân và kiếm phạt góc dồn dập kết hợp với việc Porto rất mạnh bóng chết (chính Porto từng hạ Nacional từ phạt góc ở lượt về mùa trước) làm tăng số cơ hội cố định nguy hiểm ngay trong hiệp 1.",
+     "noi_dung": "Nhóm 3 (Họp báo HLV Gil Vicente - Luís Pinto): HLV chủ nhà khẳng định mục tiêu thắng trận một cách chủ động và pressing tầm cao để giữ vị trí trong nhóm đầu bảng kết thúc năm 2026.",
+     "vi_sao_thua": "Thái độ nhập cuộc chủ động để tìm chiến thắng trên sân nhà gây sức ép trực tiếp lên Arouca +0,5 (K1) và đẩy nhịp tấn công lên cao (K2).",
      "nang": "vua",
-     "trang": "betoncorners.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbSfP3Czj2Yuh9gYZTZjXqcvNwhXr5zxE5zkjN1C3Y9v513ykzHMNxJD78SU5oP8jaeMCl5_guHKyAzOS_Ufjln3J5d8ljASA9A8X3msuUOwyvt14jX6rTu6mPi2h2ukFlbiIHT2w=",
-     "ngay": "2026-12-27",
-     "trich": "Porto 1st Half Corners Won (Overall Average): Approximately 2.96 corners per first half across all competitions (and around 2.73 when playing at home). Combined First-Half Match Total: Games involving FC Porto average roughly 4.43 total corners in the first half",
-     "so_nguon": 2
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Về nhân sự và xoay tua: Nacional mất dài hạn trung vệ trụ cột Léo Santos (chấn thương đầu gối), còn tiền vệ Miguel Baeza bình phục bong gân mắt cá và được triệu tập (có thể đá chính). Phía Porto không có án treo giò, hậu vệ phải Martim Fernandes đã bình phục hoàn toàn chấn thương cơ khép và sáng cửa đá chính, đồng thời Porto được nghỉ trọn 7 ngày tới trận bán kết Taça da Liga gặp Benfica (05/01/2027) nên không cần xoay tua giữ sức.",
-     "vi_sao_thua": "Porto ra sân với đội hình mạnh nhất và động lực buộc thắng để giữ cách biệt 3 điểm trước Benfica (43 vs 40 điểm, ghi 38 bàn sau 15 vòng), đối đầu hàng thủ Nacional khuyết trung vệ Léo Santos.",
-     "nang": "vua",
-     "trang": "fcporto.pt",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIKQH8cpI3PSeSRQzP08qZ3nYOQ_hEUj4RYS8Kri_CBrcXKro5vh3ffV1Ltf_wWAv2WnMc16o69cR9Ewx0m5zxG554V-0KBcstakTbJb1B2vavfRDcgKgy9cp4ZwNmmSWSJ-4ds84CNBYSuNyfRaVZau1KAj_8j_7NYZ0fgC06-O2g-x8YlYcBdYBEZIxAHgekPHS8Kn6tsOUp",
-     "ngay": "2026-12-26",
-     "trich": "FC Porto: O seu jogo anterior para a I Liga está desdobrado para 28 de dezembro de 2026 (segunda-feira), defrontando o CD Nacional no Estádio do Dragão. Isto deixa os dragões com 7 dias de descanso exatos até à partida de Leiria a 5 de janeiro.",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "HLV João Henriques tuyên bố không e ngại sân Dragão và nhắc lại việc từng thắng Porto khi dẫn dắt AVS mùa trước, khẳng định 'không có gì là không thể' và 'không có đội bóng nào bất khả chiến bại'.",
-     "vi_sao_thua": "Nếu Nacional nhập cuộc với tâm lý tự tin, dám chuyển trạng thái phản công thay vì tử thủ thuần túy (và có thêm Miguel Baeza trở lại), khả năng xuất hiện bàn thắng ở cả hai đầu sân ngay hiệp 1 tăng lên.",
-     "nang": "thap",
      "trang": "noticiasaominuto.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFahHNgUelTQZ2dAn1aUlD2gEXTtYCCecYyPjDevCPRVtYzWO5RQTlucNHpSguVih4uBinGTY7AGDoZuxt2V_ET8bsSh_qm0TYRbxAEEKCC_F06NeGwks1WwuItWTeig0nS61SI1jaC5M6qdChPV6lAR7VpBeiM4vd0St3mcNnbAbo7eVN2hVimNsSLEGS00uQnNiw5tZ_UqI3u-9kd6xodOhGOfXWpBj_k_IRkW-I=",
-     "ngay": "2026-12-26",
-     "trich": "Mas, por outro lado, não há impossíveis. Ficou demonstrado na época passada, pelo AVS, que eu representava, e também pelo Santa Clara, que empatou com o FC Porto, recentemente (...); não há equipas imbatíveis no mundo",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHlX5uKiMDNCuhGLfTC5bZl2Kb8XZW79aN0N_bzC-6h20dJApjYJvdOAjgOJNNpKYlqeB83bFPfGcedu7AQlUy1EobagDK5M7pQ-B87ygq5DbyS-IZCRYK8iEhUyaULOG1fAMWg9HD4tf0Kn7npzIHIoLVFsE-PcbjJs7J90dBv9bi4ktAChlFFtJoU7PeX1SonmEmc3jRqYuGBEJqyILof6TyG5QSByw4_RhEjUWa3xO9a0bTo",
+     "ngay": "2026-12-27",
+     "trich": "Queremos sempre jogar para ganhar o próximo jogo. Queremos assumir isso de uma forma natural e ambiciosa. Aquilo que isso permite é consequência de uma forma de estar. Essa tem de ser a nossa motivação",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Nhóm 3 (Họp báo HLV Arouca - Vítor Severino): HLV đội khách tuyên bố thẳng mục tiêu tới Barcelos là giành chiến thắng và nhấn mạnh tinh thần dâng cao tìm bàn gỡ ngay cả khi bị dẫn trước.",
+     "vi_sao_thua": "Arouca không chọn lối chơi tử thủ 0-0; khi hai đội đều chơi để thắng và Arouca sẵn sàng dồn lên gỡ hòa nếu bị dẫn, kịch bản cả hai đội ghi bàn (làm thua K2 BTTS Không) rất dễ xảy ra.",
+     "nang": "cao",
+     "trang": "ominho.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFL44WiWTa-xhVSzeMjbHfh2OKuGzOKfhGys13TjJyXA1dETb7cv-As4lN7n9JpL3oDV3XLgbnZPrVVL32YEefOGOGEGGbSkqToCQjndPEdRI-qmjW5mdl-hpvwQjXg_VdcmIrSuaI4sSKbX58=",
+     "ngay": "2026-12-27",
+     "trich": "Há algum tempo que não vencemos, mas os momentos de derrota da nossa equipa foram muito apertados. Nos próprios empates, a equipa começa a perder e vai atrás, com uma personalidade e um espírito incríveis.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Nhóm 4 (Phong độ, số bàn, H1 và số góc): Arouca có tới 4/5 trận chính thức gần nhất đều ghi bàn lẫn thủng lưới (BTTS Có): hòa Casa Pia 1-1 (19/12, HT 1-1, góc 9-3), hòa Ac. Viseu 1-1 (11/12, HT 0-1), thua Braga 2-3 (05/12, HT 1-2, góc 3-7) và thua Mafra 1-2 (21/11). Trên sân khách mùa này, Arouca ghi 7 bàn và thủng lưới 9 bàn sau 8 trận.",
+     "vi_sao_thua": "Chuỗi 4/5 trận gần nhất của Arouca nổ BTTS Có cho thấy hàng công đội khách biết cách chọc thủng lưới đối phương (kể cả trên sân Braga ghi 2 bàn), đồng thời hàng thủ cũng liên tục để lọt lưới (trung bình >1 bàn thua/trận sân khách), đánh thẳng vào cửa BTTS Không (K2).",
+     "nang": "cao",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF0WtNjZ7y--7JVZPGrjVVWh0NDCQaCoPNoKQWbiiwNAQK-_YOMBxKdxuQs4-BT1Zgp7i1R0IpPNwFAwY3CE5LvFVmXgLvt1d60J3j5-HtPwWWo5eIp6m3k_r-bk8CxocuVg3FK80ae7tEXmkwCUgftdp4AEioI5b0IZJBy5gsWRiT",
+     "ngay": "2026-12-05",
+     "trich": "SC Braga 3–2 FC Arouca (5 de dezembro de 2026): Resultado ao Intervalo (HT): 2–1; Resultado Final (FT): 3–2; Cantos (Corners): 7 para o SC Braga / 3 para o FC Arouca (Total: 10 cantos)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Nhóm 4 (Động lực, phong độ & số góc Gil Vicente): Gil Vicente đứng thứ 5 (24 điểm, 7T-3H-5B), vừa thắng Alverca 1-0 trên sân khách (19/12, HT 0-0, bàn thắng phút 90+2 của Andreas Lausen, góc 5-6 tổng 11). Đây là trận đấu trực tiếp với đội xếp thứ 7 là Arouca (23 điểm) để giữ nhóm dự cúp châu Âu.",
+     "vi_sao_thua": "Gil Vicente có động lực rõ ràng giữ vị trí thứ 5 trước đối thủ bám sát chỉ 1 điểm và có đà tâm lý từ chiến thắng phút bù giờ ở vòng 15, nên đủ khả năng thắng sát nút để đánh bại kèo Arouca +0,5 (K1).",
+     "nang": "vua",
+     "trang": "scoutpicks.app",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIHY3S-jOiFTFEA6YOCtUNyOGA-mfXxCQPHhuFj0-9h0b6qPx8M_4hgl1tGXBIrtBhvM4YEk6ObbkCswkym4kkymEVSR7Knj4gW0x0w4IyUtlQ4-a1OuJvcfItKFGUMrBQfp-BC5FcHVv6u7isykNTNznQuJm-meVRA_4qP65sWdG8ug==",
+     "ngay": "2026-12-19",
+     "trich": "FC Alverca 0–1 Gil Vicente (19 de dezembro de 2026): Resultado ao Intervalo (HT): 0 - 0 (golo aos 90+2 minutos por Andreas Lausen); Cantos (Corners) Totais: 11 cantos no total (5 para o Alverca e 6 para o Gil Vicente).",
      "so_nguon": 2
     }
    ],
@@ -128,65 +127,248 @@
      "keo": [
       "K1"
      ],
-     "noi_dung": "Cả 2 lần đối đầu gần nhất giữa FC Porto và Nacional ở mùa 2025/26 đều về Xỉu 1,5 bàn hiệp 1: ngày 13/09/2025 tại Dragão kết thúc H1 1-0 (bàn duy nhất phút 31' của Samu trên chấm phạt đền, chung cuộc 1-0) và ngày 15/02/2026 tại Choupana kết thúc H1 0-0 (chung cuộc 0-1).",
-     "trang": "zerozero.pt",
-     "ngay": "2025-09-13",
-     "trich": "No jogo entre o FC Porto e o Nacional a 13 de setembro de 2025, a contar para a 5.ª jornada da Liga Portugal Betclic, o resultado ao intervalo era de 1-0. O único golo da primeira parte foi marcado por Samu (Samu Aghehowa), de grande penalidade, aos 31 minutos de jogo."
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "HLV João Henriques nhấn mạnh Nacional có chiến lược cụ thể để bịt khoảng trống khi không có bóng, hạn chế tối đa cơ hội của Porto và yêu cầu cầu thủ giữ cái đầu lạnh.",
-     "trang": "rtp.pt",
-     "ngay": "2026-12-26",
-     "trich": "estratégias para, quando não tivermos bola, conseguirmos impedir que o FC Porto tenha muitas oportunidades, porque vai ter algumas, naturalmente"
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Khi đá sân khách trước đối thủ mạnh khác là Sporting CP (05/09/2026), Nacional giữ sạch lưới hết hiệp 1 (H1 0-0, chung cuộc 0-2), và 4/6 trận sân khách tại Liga mùa này của Nacional có từ 1 bàn trở xuống trong H1 (0-0 Sporting, 0-0 Arouca, 0-1 Marítimo, 0-1 Casa Pia).",
+     "noi_dung": "HLV Luís Pinto (Gil Vicente) trong họp báo thừa nhận Arouca là đội luôn muốn cầm bóng và giữ bản sắc chơi bóng trước mọi đối thủ; phía HLV Vítor Severino (Arouca) cũng nhấn mạnh đã chuẩn bị kỹ chiến thuật để sang Barcelos giành chiến thắng.",
      "trang": "iol.pt",
-     "ngay": "2026-09-05",
-     "trich": "Sporting CP 2–0 CD Nacional (5.ª Jornada — 05/09/2026): Resultado ao intervalo: 0–0 / Resultado final: 2–0"
+     "ngay": "2026-12-27",
+     "trich": "É uma equipa que quer ter a bola e que nunca abdicou do seu jogo, seja contra que adversário for. É essa questão cultural que eles já têm, na forma de estar e de jogar, que mais valorizo."
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Thống kê cả mùa Liga 2026/27 của Gil Vicente có xu hướng ít bàn và ít BTTS: chỉ 33,3% số trận của Gil Vicente nổ BTTS và 33,3% nổ Tài 2,5; sân nhà 8 trận ghi 8 bàn (1,00/trận), thủng 7 bàn (0,87/trận) và TB chỉ 7,63 góc/trận. 3 trận gần nhất của Gil Vicente đều chỉ có một phía ghi bàn (0-1, 0-4, 1-0).",
+     "trang": "scoutpicks.app",
+     "ngay": "2026-12",
+     "trich": "Apenas 33,3% dos jogos da equipe ultrapassaram a marca de Mais de 2,5 gols... O mercado de Ambas as Equipas Marcam (BTTS) também se verifica em 33,3% dos duelos."
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Buổi họp báo trước trận của Francesco Farioli xếp lịch lúc 12h45 ngày 27/12/2026 giờ Bồ Đào Nha (chưa diễn ra tại thời điểm 07h17 giờ Việt Nam), nhưng trong phát biểu ngày 21/12 ông nhấn mạnh phải chấn chỉnh gấp sự chắc chắn phòng ngự — yếu tố có thể khiến Porto nhập cuộc thận trọng hơn trước các pha phản công của Nacional.",
-     "trang": "bolanarede.pt",
-     "ngay": "2026-12-27",
-     "trich": "A conferência de imprensa de antevisão de Francesco Farioli (relativa ao jogo do FC Porto frente ao CD Nacional, da 16.ª jornada da I Liga) realizou-se a 27 de dezembro de 2026, pelas 12h45"
+     "noi_dung": "Phong độ sân nhà của Gil Vicente không áp đảo: chỉ thắng 3/8 trận tại Barcelos mùa này (3T-2H-3B) và vừa thua 0-4 trên sân nhà trước Sporting CP (12/12, HT 0-0, góc 1-6), trong khi Arouca cả mùa mới thủng 13 bàn/15 trận và chỉ kém Gil Vicente đúng 1 điểm.",
+     "trang": "fbref.com",
+     "ngay": "2026-12",
+     "trich": "Jogos em casa: 8; Vitórias / Empates / Derrotas em casa: 3 vitórias, 2 empates e 3 derrotas (11 pontos conquistados em 24 possíveis)"
     }
    ],
    "mau_thuan": [
     {
-     "noi_dung": "Tình trạng nhân sự Miguel Baeza (Nacional): observador.pt và abola.pt ghi nhận anh đang bị nghi ngờ/theo dõi y tế ('em dúvida / sob observação médica'), trong khi record.pt, ojogo.pt và diarioviseu.pt (26/12/2026) xác nhận Baeza đã bình phục chấn thương mắt cá, tập 100% và được điền tên vào danh sách triệu tập ('está convocado').",
-     "trang": "record.pt vs observador.pt",
-     "ngay": "2026-12-26"
+     "chu_de": "Tình trạng bình phục và khả năng ra sân của trung vệ Marvin Elimbi (Gil Vicente)",
+     "nguon_1": "pressnet.pt / correiodamanhacanada.com (12/2026): HLV Luís Pinto xác nhận Elimbi đã bình phục chấn thương cơ và trở lại danh sách lựa chọn cho trận gặp Arouca.",
+     "nguon_2": "whoscored.com / footballpredictions.com / bongdaplus.vn (12/2026): Liệt kê Elimbi vẫn vắng mặt vì chấn thương cơ, không có tên và không đá chính, cặp trung vệ dự kiến là Buatu và Weverson/Espigares."
     },
     {
-     "noi_dung": "Kết quả trận Famalicão vs FC Porto ngày 21/12/2026: một tóm tắt dẫn nguồn vavel.com ghi nhầm 'FC Famalicão 4–3 FC Porto — Derrota', trái ngược với biên bản thi đấu của zerozero.pt, abola.pt, flashscore.pt và BXH ligaportugal.pt (Porto bất bại 43 điểm: 14 thắng, 1 hòa) đều xác nhận FC Porto thắng 4-3 trên sân khách (H1 1-3).",
-     "trang": "zerozero.pt vs vavel.com",
-     "ngay": "2026-12-21"
-    },
+     "chu_de": "Giờ thi đấu theo giờ địa phương trong tin tổng hợp",
+     "nguon_1": "ojogo.pt / gilvicentefc.pt: 18h45 giờ Bồ Đào Nha ngày 28/12/2026 (tương ứng 01h45 ngày 29/12/2026 giờ Việt Nam).",
+     "nguon_2": "Một bản tóm tắt kết hợp flashscore.com / sofascore.com ghi 19h45 Continental / 20h45 (lệch 1 múi giờ CET)."
+    }
+   ],
+   "thieu": [
     {
-     "noi_dung": "Ngày họp báo của HLV Francesco Farioli: bolanarede.pt ghi 27/12/2026 lúc 12h45 (Chủ nhật), trong khi tempo.co.mz viết nhầm ngày 'domingo, 28 de dezembro de 2026' (thực tế 28/12/2026 là thứ Hai, ngày diễn ra trận đấu).",
-     "trang": "bolanarede.pt vs tempo.co.mz",
-     "ngay": "2026-12-27"
+     "noi_dung": "Số phạt góc riêng trong hiệp 1 (HT corners) của các trận Alverca 0-1 Gil Vicente (19/12), Gil Vicente 0-4 Sporting (12/12), Estrela 1-0 Gil Vicente (06/12), Braga 3-2 Arouca (05/12), Arouca 1-1 Casa Pia (19/12) và tỉ số HT/số góc trận Mafra 2-1 Arouca (21/11) không hiển thị công khai trong kết quả tìm (chỉ có số góc toàn trận và tỉ số HT).",
+     "da_tim": [
+      "Gil Vicente ultimos jogos resultados estatisticas cantos 2026",
+      "Gil Vicente ultimos 5 jogos resultado intervalo cantos dezembro 2026",
+      "Arouca ultimos 5 jogos resultado intervalo cantos dezembro 2026",
+      "\"Alverca\" \"Gil Vicente\" \"0-1\" \"cantos\" OR \"corners\" \"intervalo\" OR \"HT\" dezembro 2026",
+      "\"Gil Vicente\" \"Sporting\" \"0-4\" \"cantos\" OR \"corners\" \"intervalo\" dezembro 2026",
+      "\"Arouca\" \"Casa Pia\" \"1-1\" \"cantos\" OR \"corners\" 19 dezembro 2026",
+      "\"Braga\" \"Arouca\" \"3-2\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Estrela da Amadora\" \"Gil Vicente\" \"1-0\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Arouca\" \"Rio Ave\" \"0-0\" \"cantos\" OR \"corners\" novembro 2026"
+     ]
     }
    ],
    "kha_nang_thua": {
-    "K1": 54
+    "K1": 42,
+    "K2": 54
    },
-   "nguy_nhat": "K1",
-   "vi_sao_chon": "Trận chỉ có duy nhất K1 (Xỉu 1,5 bàn H1, giá 1.917). Mức nguy cơ thua đạt 54% do FC Porto có 4/6 trận gần nhất (và 3/4 trận sân nhà gần nhất) nổ từ 2 bàn trở lên ngay hiệp 1, hàng thủ Porto thủng lưới 7 bàn trong 3 vòng Liga vừa qua, Samu ghi 19 bàn trong tháng 12, Porto nghỉ trọn 7 ngày tới trận kế gặp Benfica nên không xoay tua, còn Nacional mất trung vệ Léo Santos và từng thua 0-2 trong 21 phút đầu trước Benfica cũng như thủng lưới phút 2' trước Moreirense."
+   "nguy_nhat": "K2",
+   "vi_sao_chon": "K2 (BTTS Không, giá 1.952) nguy hiểm hơn K1 (Arouca +0,5, giá 1.847): Gil Vicente đang thiếu hụt trung vệ (Espigares đau gối trái, Tchaptchet chấn thương, Elimbi mâu thuẫn tình trạng và khó đá chính ngay sau hơn 2 tháng nghỉ), Arouca cũng mất trung vệ Nino Galović nhưng có chuỗi 4/5 trận gần nhất nổ BTTS Có (cùng tuyên bố đá để thắng của Vítor Severino). Trong khi đó, Gil Vicente chỉ thắng 3/8 trận sân nhà (37,5%) và vừa thua 0-4 Sporting tại Barcelos, nên cửa Arouca +0,5 vẫn có cơ sở cầm chân cao hơn so với cửa giữ sạch lưới một đầu của K2."
   },
-  "so_lan_tim_nhom": 64,
+  "so_lan_tim_nhom": 54,
   "vong": 1,
   "con_loi": [],
-  "luc": "2026-12-27T07:20+07:00"
+  "luc": "2026-12-28T15:57+07:00"
+ },
+ {
+  "mid": "PT5887722",
+  "tab": "PT",
+  "tran": "FC Porto – Nacional",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "tot",
+    "side": 1,
+    "line": 3.5,
+    "row": 251,
+    "tier": "A",
+    "odds": 1.971,
+    "ten": "Tài/Xỉu bàn: Xỉu 3,5 bàn"
+   },
+   {
+    "ma": "K2",
+    "mk": "tot_h1",
+    "side": 1,
+    "line": 1.5,
+    "row": 259,
+    "tier": "B",
+    "odds": 1.877,
+    "ten": "Tài/Xỉu bàn H1: Xỉu 1,5 bàn H1"
+   }
+  ],
+  "anti": {
+   "so": 2,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Nhóm 1 (Chấn thương & trở lại trong 72 giờ): Phía Nacional, hậu vệ Léo Santos vẫn chấn thương vắng mặt, còn tiền vệ trụ cột Miguel Baeza (vắng trận Moreirense vì bong gân cổ chân) đã trở lại tập luyện và nằm trong danh sách chuẩn bị. Phía Porto, hậu vệ phải Martim Fernandes bình phục chấn thương cơ khép và tập bình thường từ 23/12 (dù Alberto Costa vẫn được ojogo.pt xếp đá chính dự kiến), còn Santiago Giménez và Vasco Sousa vắng mặt vì chấn thương.",
+     "vi_sao_thua": "Nacional vắng hậu vệ Léo Santos khiến hàng thủ vốn đã thủng 25 bàn/15 trận càng dễ vỡ trước Porto (đe dọa cả Xỉu 3,5 K1 và Xỉu 1,5 H1 K2); đồng thời sự trở lại của trụ cột tấn công Miguel Baeza tăng thêm khả năng phản công ghi bàn cho Nacional để trận đấu vượt mốc 3,5 bàn (K1).",
+     "nang": "vua",
+     "trang": "record.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRXfkCV3tgAWDshYk7Sf4FNRgtn03s8-gZO4Eue6KN9g-tYiIoR98g9jRLM5uxWeQZ1UYbkWI5hKABDxcmHqGXe0Lws52xF7x6eg6qLP-iVsKtSCCNT3e3ALkONXdAM2YxYkoaoOOsw5vD2Cb9xXI7Tfn8DtREFutUtx-RpJljfk6ZdiPiJy3vqhX47xb-0fOxOF_9h-pa6WHaiQhPGOg8G-9UY0P1",
+     "ngay": "2026-12-26",
+     "trich": "os boletins clínicos e as antevisões do encontro apontaram que o jogador recuperou a tempo de voltar aos treinos sob as ordens de João Henriques e integrar as opções para a deslocação ao Estádio do Dragão",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Nhóm 2 (Xoay tua và lịch kế tiếp): Trận tiếp theo của FC Porto là bán kết Taça da Liga gặp Benfica ngày 05/01/2027 (cách tới 8 ngày), còn Nacional nghỉ tới 10/01/2027 mới gặp Gil Vicente. Với quãng nghỉ 8 ngày và mục tiêu khép lại năm 2026 trên đỉnh bảng, ojogo.pt dự kiến Porto tung đội hình mạnh nhất (Diogo Costa; Alberto Costa, Bednarek, Kiwior, Zaidu; Froholdt, Pablo Rosario, Gabri Veiga; William Gomes/Borja Sainz, Samu, Pepê).",
+     "vi_sao_thua": "Porto không cần xoay tua giữ sức và dùng tối đa hỏa lực hàng công đang ghi trung bình 2,57 bàn/trận tại Dragão (dù vắng Giménez vẫn có Samu, Borja Sainz, Pepê, Gabri Veiga), làm tăng rủi ro nổ tài bàn cả trận (K1) lẫn hiệp 1 (K2).",
+     "nang": "cao",
+     "trang": "fcporto.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZabieHu6_4NupIF964kiQ95re1aAOEkNJYn0E9RwKyB4HLO__flIGHcTwEpbQZpgxtDVO8wxNtoBnJWQhFqT9F1PHPaVEx2I1VOJiezLzl-FtXui8S5vEv-T2WJGJbw==",
+     "ngay": "2026-12-28",
+     "trich": "28 de dezembro (Segunda-feira, 20:45): FC Porto vs. CD Nacional; 5 de janeiro (Terça-feira, 20:15): SL Benfica vs. FC Porto - Taça da Liga (Meia-final).",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Nhóm 3 (Họp báo HLV Nacional - João Henriques): Chính HLV đội khách chỉ ra Porto thắng 100% trận sân nhà mùa này và ghi từ 2 bàn trở lên trong cả 6 trận gần nhất, đặc biệt nguy hiểm ở các tình huống cố định.",
+     "vi_sao_thua": "Xác nhận sức tấn công ổn định >=2 bàn/trận của Porto cùng sự nguy hiểm từ bóng chết (trong bối cảnh Porto thường kiếm 7-12 quả phạt góc/trận), khiến mốc Xỉu 3,5 (K1) và Xỉu 1,5 H1 (K2) dễ bị phá nếu Porto mở điểm sớm.",
+     "nang": "cao",
+     "trang": "cdnacional.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOqlIAXdUhY3YVzVxjhcPxWqbxCFM9vu4yLauDwaHpGBQHfWBjGL3W7oq7fYDSeOsCQTjH6NQAydDvh8yA8Qf9C_ZO7J_xMl4T6fiY3xOKo-quvWVTPqmCilJptzaelNERCS_wH9IdaJ3-FBar2BkjSFythunksrJ49JOnVNX6CyfE1u2-NeOkkDxC19ReHQHa",
+     "ngay": "2026-12-26",
+     "trich": "O FC Porto é uma equipa que tem os seus princípios muito bem definidos e, em casa, ganhou todos os jogos nesta época. Nos últimos 6 jogos marcou 2 ou mais golos por jogo. Sabem gerir cada um dos momentos de jogo e [são] muito fortes na bola parada.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Nhóm 3 (Họp báo HLV FC Porto - Francesco Farioli): Farioli thừa nhận Porto đang mất thói quen giữ sạch lưới (thủng lưới 7 bàn trong 3 vòng Liga gần nhất) và cảnh báo Nacional đạt trung bình 1,7 điểm/trận dưới thời HLV mới, rất mạnh thể chất ở hai biên.",
+     "vi_sao_thua": "Hàng thủ Porto thủng lưới liên tục ở 3 vòng giải VĐQG gần nhất gặp các đội dưới cơ (Santa Clara 2 bàn, Estrela 2 bàn, Famalicão 3 bàn). Nếu Nacional ghi được dù chỉ 1 bàn như cách họ làm trước Moreirense hay Marítimo, Xỉu 3,5 (K1) cực kỳ dễ gãy.",
+     "nang": "cao",
+     "trang": "correiodamanhacanada.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGU0ES_5j0WXcMhclccKwDHrykP5j7_QDHZPXmTybJQO-QoItJoOjYEEmGnEhg1GVJmY1-5MbLq4NdNgAak8TAwWGUn8RtL2Alt8xLuYnEZ_tUC0SsW5FLvu2s2qCgVUEDqFWm1GTPNgtr5AMJEcSvQhEjNE7-Bf2B1Z8PNJBOiQUDHmdrUg8o0Xx8ugunLsiMuE-XDZXoTSsLtt6Uan01mgNTc",
+     "ngay": "2026-12-27",
+     "trich": "Naturalmente, gostaríamos de recuperar os bons hábitos de não sofrer golos, de manter a baliza a zeros. É aquilo a que estamos habituados e aquilo que queremos.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Nhóm 4 (Phong độ bàn thắng, H1 và phạt góc của FC Porto): Cả 3 vòng Liga gần nhất của Porto đều nổ >= 4 bàn thắng (thua K1 Xỉu 3,5 100%) và 2/3 trận đó có >= 2 bàn ngay trong hiệp 1 (thua K2 Xỉu 1,5 H1): Famalicão 3-4 Porto (21/12, HT 1-3, góc 0-12), Porto 3-2 Estrela (13/12, HT 1-1, góc 7-2), Santa Clara 2-2 Porto (05/12, HT 0-0, góc 5-12). Tại Dragão, Porto toàn thắng 7 trận Liga, ghi 18 bàn và thủng 4 bàn.",
+     "vi_sao_thua": "Chuỗi 3 trận Liga liên tiếp có 4, 5 và 7 bàn (cộng thêm lượng phạt góc áp đảo 12, 7 và 12 quả cho Porto) chứng minh nhịp độ tấn công lẫn sơ hở phòng ngự của Porto đang đẩy tổng bàn thắng vượt xa mốc 3,5 (K1) và từng có 4 bàn H1 trước Famalicão, 2 bàn H1 trước Estrela (K2).",
+     "nang": "cao",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFY5vfD1WIUpXg4azvwsoFv4K_oVIA9tfM2xBkYW1x3_8pLOcBxVOld08ndWNIOx84Yesn_GknQzmuK3aFR0YlUbHhcoQaKoTIbsO0IiQjNuutKZk8aAJycilPxMoVzN25jYYrzpwo-cvN9M4ZLpuPA8iQIOa--euwymmDo",
+     "ngay": "2026-12-21",
+     "trich": "FC Famalicão 3–4 FC Porto (21 de dezembro de 2026): Resultado ao Intervalo: 1–3 a favor do FC Porto; FC Famalicão: 0 cantos; FC Porto: 12 cantos; Total: 12 cantos.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Nhóm 4 (Phong độ bàn thắng, H1 và phạt góc của Nacional): Nacional đã thủng lưới 25 bàn sau 15 vòng (trung bình 1,67 bàn thua/trận). Đáng chú ý khi gặp đối thủ nhóm đầu là Benfica hôm 05/12/2026, Nacional thủng lưới 2 bàn ngay trong hiệp 1 (HT 0-2, Pavlidis 3', Prestianni 21') và thua 0-4 chung cuộc (góc 2-4).",
+     "vi_sao_thua": "Khi đụng độ hàng công tốp đầu, hệ thống phòng ngự của Nacional từng sụp đổ rất sớm (2 bàn ngay từ phút 21 trước Benfica) và thua tới 0-4 chung cuộc, làm cả K2 lẫn K1 đối mặt kịch bản tương tự tại Dragão.",
+     "nang": "cao",
+     "trang": "footballwebpages.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUlsBQGljcXQYV-Dt6jSYvR0QN9Otrhj7Unh6v-Gcd_UY7GzyHcTFqnCMlDa_v_fCzCcXDAt_gU1vkVXSusj9c5z0z7pmUVtZg5dpOuRZMs_mfRQBbFM1c0Y5CLvJbCloTtmhCcdvXvQy-TaIo0CQjloLQcbRoRspsIlovZqnJlvr8A5OL6TVyI48Lkx_oCGTdz2aUv4mrzgo=",
+     "ngay": "2026-12-05",
+     "trich": "Nacional 0-4 Benfica (5 de dezembro de 2026): Resultado ao Intervalo (HT): 0-2 (com golos de Vangelis Pavlidis aos 3' e Gianluca Prestianni aos 21'); Cantos (Corners) no total do jogo: 6 cantos (2 para o Nacional e 4 para o Benfica).",
+     "so_nguon": 2
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "HLV João Henriques (Nacional) khẳng định sẽ tổ chức khối phòng ngự không bóng để hạn chế số cơ hội của Porto; đồng thời HLV Francesco Farioli nhấn mạnh mục tiêu tìm lại thói quen giữ sạch lưới tại Dragão (nơi Porto mới thủng 4 bàn sau 7 trận Liga).",
+     "trang": "correiodamanhacanada.com",
+     "ngay": "2026-12-26",
+     "trich": "Temos as nossas estratégias para, quando não tivermos bola, conseguirmos impedir que o FC Porto tenha muitas oportunidades, porque vai ter algumas, naturalmente."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Lịch sử đối đầu H2H 3 trận gần nhất giữa Porto và Nacional đều về Xỉu 3,5 và Nacional không ghi được bàn nào: Nacional 0-1 Porto (15/02/2026), Porto 1-0 Nacional (13/09/2025), Porto 3-0 Nacional (17/05/2025). Porto cũng vắng tiền đạo Santiago Giménez vì chấn thương mắt cá.",
+     "trang": "nb-bet.com",
+     "ngay": "2026-12",
+     "trich": "Nacional 0–1 FC Porto (15/02/2026 – Liga Portugal); FC Porto 1–0 Nacional (13/09/2025 – Liga Portugal); FC Porto 3–0 Nacional (17/05/2025 – Liga Portugal)"
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Trong 4 trận Liga gần nhất của Nacional, có tới 3 trận hiệp 1 chỉ có đúng 1 bàn (0-1 vs Moreirense 20/12, 0-1 vs Casa Pia 13/12, 0-1 vs Marítimo 27/11). Porto cũng từng hòa 0-0 trong hiệp 1 trước Santa Clara (05/12) và Liverpool (09/12).",
+     "trang": "predictstats.com",
+     "ngay": "2026-12-20",
+     "trich": "Nacional 1 - 1 Moreirense (20 de dezembro de 2026): Resultado ao Intervalo (HT): Nacional 0 - 1 Moreirense (Golo de Leonardo Vonić aos 2'); Cantos (Corners) Totais: Nacional 6 - 2 Moreirense."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "chu_de": "Số bàn thua sân khách của CD Nacional tại Liga Portugal 2026/27",
+     "nguon_1": "footystats.org (bảng tổng hợp thứ nhất) ghi nhận Nacional thủng lưới 10 bàn trên sân khách.",
+     "nguon_2": "footystats.org (bảng tổng hợp thứ hai / chỉ số trung bình) ghi nhận 14 bàn thua trong 7/8 trận sân khách (trung bình ~1,43 bàn thua/trận sân khách)."
+    }
+   ],
+   "thieu": [
+    {
+     "noi_dung": "Tỉ số hiệp 1 và số phạt góc của trận União de Leiria 0-2 FC Porto (17/12/2026, Taça de Portugal), cùng số phạt góc riêng trong hiệp 1 (HT corners) của các trận Famalicão 3-4 FC Porto, Santa Clara 2-2 FC Porto, Nacional 1-1 Moreirense, Casa Pia 0-1 Nacional, Nacional 0-4 Benfica và Marítimo 1-2 Nacional không có đủ trong dữ liệu công khai (trận Porto 3-2 Estrela chỉ có thống kê tạm tính H1 từ record.pt là 2-0 và FT 7-2).",
+     "da_tim": [
+      "FC Porto ultimos 5 jogos resultado intervalo cantos dezembro 2026",
+      "Nacional ultimos 5 jogos resultado intervalo cantos dezembro 2026",
+      "\"Famalicão\" \"FC Porto\" \"3-4\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Famalicão\" \"FC Porto\" \"3-4\" \"escanteios\" OR \"corners\" sofascore OR footystats OR flashscore",
+      "\"FC Porto\" \"Estrela da Amadora\" \"3-2\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Santa Clara\" \"FC Porto\" \"2-2\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Nacional\" \"Moreirense\" \"1-1\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Casa Pia\" \"Nacional\" \"0-1\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Nacional\" \"Benfica\" \"0-4\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026",
+      "\"Marítimo\" \"Nacional\" \"1-2\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" novembro 2026",
+      "\"Liverpool\" \"FC Porto\" \"1-2\" \"intervalo\" OR \"HT\" \"cantos\" OR \"corners\" dezembro 2026"
+     ]
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 52,
+    "K2": 43
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "K1 (Xỉu 3,5 bàn, giá 1.971) nguy hiểm hơn K2 (Xỉu 1,5 bàn H1, giá 1.877): Cả 3 vòng Liga gần nhất của Porto đều có từ 4 bàn trở lên (2-2 Santa Clara, 3-2 Estrela, 4-3 Famalicão — toàn thua Xỉu 3,5), Porto ghi 38 bàn/15 trận (6 trận gần nhất đều ghi >=2 bàn) và kéo tới 12 quả phạt góc trước cả Santa Clara lẫn Famalicão, còn Nacional vừa thua 0-4 trước Benfica và mất hậu vệ Léo Santos trong khi đón Miguel Baeza trở lại. Ngược lại ở kèo H1 (K2), Nacional có 3/4 trận Liga gần nhất hiệp 1 chỉ xuất hiện đúng 1 bàn (0-1) và Porto cũng có 2 trận 0-0 H1 trong tháng 12 (trước Santa Clara và Liverpool), nhưng bàn thắng hiệp 2 bùng nổ của hai đội lại dễ đánh sập mốc 3,5 bàn cả trận của K1."
+  },
+  "so_lan_tim_nhom": 54,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2026-12-28T15:57+07:00"
  }
 ]
