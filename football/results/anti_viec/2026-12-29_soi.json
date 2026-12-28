@@ -12,7 +12,9 @@
     "row": 190,
     "tier": "B",
     "odds": 1.847,
-    "ten": "Chấp bàn: Arouca +0,5"
+    "ten": "Chấp bàn: Arouca +0,5",
+    "res": "Thắng",
+    "rr_1r": 0.847
    },
    {
     "ma": "K2",
@@ -22,7 +24,9 @@
     "row": 195,
     "tier": "B",
     "odds": 1.952,
-    "ten": "BTTS FT: BTTS Không"
+    "ten": "BTTS FT: BTTS Không",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -204,7 +208,9 @@
     "row": 251,
     "tier": "A",
     "odds": 1.971,
-    "ten": "Tài/Xỉu bàn: Xỉu 3,5 bàn"
+    "ten": "Tài/Xỉu bàn: Xỉu 3,5 bàn",
+    "res": "Thua",
+    "rr_1r": -1.0
    },
    {
     "ma": "K2",
@@ -214,7 +220,9 @@
     "row": 259,
     "tier": "B",
     "odds": 1.877,
-    "ten": "Tài/Xỉu bàn H1: Xỉu 1,5 bàn H1"
+    "ten": "Tài/Xỉu bàn H1: Xỉu 1,5 bàn H1",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
