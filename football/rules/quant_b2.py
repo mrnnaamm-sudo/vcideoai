@@ -761,6 +761,25 @@ def rung_chon(t):
     return chon
 
 
+def tin_rung(ds):
+    """Mục Quant B trong tin giờ nghỉ (Nam 29/12/2026 06:46: kèo rung Quant B phải có trong tin báo). ds: các trận vừa tính xong của sổ kèo rung."""
+    ds = [t for t in ds if TU <= ngay_vn(t['kick']) <= DEN]
+    if not ds:
+        return []
+    ra = ['QUANT B • KÈO RUNG, CHẠY THỬ (mức nhỏ bằng nhau, chưa có số liệu chứng minh lời)']
+    for t in ds:
+        ten, vao = f"{t['nha']} – {t['khach']}", {x['cua'] for x in t.get('keo') or () if x.get('vao')}
+        chon = rung_chon(t)
+        if not t.get('keo'):
+            ra.append(f'• {ten}: không có kèo, ' + ('chưa có giá live mới' if t.get('trang_thai') == 'CHỜ GIÁ' else 'không kịp hoặc thiếu số liệu'))
+        elif not chon:
+            ra.append(f'• {ten}: không có kèo nào đủ lời')
+        for k in chon:
+            ra.append(f"• {ten}: {k['cua']} @{_gia(k['odds'])} Pinnacle, chỉ vào khi giá từ {_gia(math.ceil(round((1 + EV_MIN) / k['p'] * 100, 6)) / 100)}"
+                      + (' (đã có ở kèo rung chính, đừng vào hai lần)' if k['cua'] in vao else ''))
+    return ra
+
+
 def _do_day(r):
     """Dòng sổ có bao nhiêu số đo: bản nhiều hơn là bản mới hơn."""
     return sum((x in k) for k in r['chon'] for x in ('dong', 'kq')) + ('az' in r)

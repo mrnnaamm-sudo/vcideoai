@@ -4089,6 +4089,14 @@ def _ca_quant_b2():
         t2 = Q.bang(Q.doc_kho(kho), luc)
         ok &= [t2[f'{c}12'] for c in 'DEFGJL'] == ['1', '1', '150', 'Không tính', '+2,0%', 'Chưa kết luận'] and [t2[f'{c}52'] for c in 'AEHJKL'] == \
             ['Chỉ đo giá', 'Hull City -0,5', '2,00', '1,961', 'Thắng', 'Không tính'] and all(t[k] == t2[k] for k in t if int(k[1:]) != 12 and int(k[1:]) < 52)
+    # kèo rung Quant B có mặt trong tin giờ nghỉ (Nam 29/12 06:46): kèo, giá, giá tối thiểu, nhắc trùng kèo rung chính, không có thì nói rõ
+    r1 = dict(tab='PL', nha='Hull City', khach='Leeds United', kick='2026-12-29T19:30:00Z', trang_thai='ĐỦ GIÁ', keo=[
+        dict(mk='chc', cua='Leeds United +2,5 góc (tính từ hiệp 2)', odds=1.99, p=.537, ev=.069, vao=True), dict(mk='tgn', cua='Xỉu 10 góc Hull City (cả trận)', odds=1.8, p=.5717, ev=.029, vao=False),
+        dict(mk='cor', cua='Tài 9 góc (cả trận)', odds=2.0, p=.505, ev=.01, vao=False)])
+    r2 = dict(r1, nha='Everton', khach='Manchester City', keo=r1['keo'][2:]); r3 = dict(r2, keo=[], trang_thai='CHỜ GIÁ')
+    m = Q.tin_rung([r1, r2, r3])
+    ok &= len(m) == 5 and '@1,99 Pinnacle, chỉ vào khi giá từ 1,90 (đã có ở kèo rung chính' in m[1] and m[2].endswith('@1,80 Pinnacle, chỉ vào khi giá từ 1,79') \
+        and 'không có kèo nào đủ lời' in m[3] and 'chưa có giá live mới' in m[4] and Q.tin_rung([dict(r1, kick='2026-12-28T10:00:00Z')]) == []
     ok &= Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
     return bool(ok)
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
