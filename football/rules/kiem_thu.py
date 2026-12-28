@@ -4041,7 +4041,7 @@ def _ca_quant_b2():
         t = Q.bang(Q.doc_kho(kho), luc)
         ok &= [t[f'{c}15'] for c in 'CDEHIJK'] == ['1', '1 – 0 – 0', '+1,04R', '+0,55R', '+1,59R', '+1,59R', '0'] and t['A32'] == '28/12–03/01/2027' and t['I32'] == '+1,59R'
         ok &= [t[f'{c}48'] for c in 'AKL'] == ['Dự kiến', 'Thắng', 'Không tính'] and [t[f'{c}49'] for c in 'AKL'] == ['Vào T−20', 'Thắng', '+1,04R'] and t['E10'] == '1' and t['E11'] == '1'
-    ok &= len(Q1.dung_tab()) > 40 and Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True))
+    ok &= len(Q1.dung_tab()) > 40 and Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
     return bool(ok)
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
 
