@@ -1,357 +1,381 @@
 {
  "PT": {
   "Gil Vicente – Arouca": {
-   "goi": "PT_truoc_1537.json",
-   "giai_doan": "truoc",
-   "thu_luc": "2026-12-28T15:37:58+07:00",
+   "goi": "PT_t20_0110.json",
+   "giai_doan": "t20",
+   "thu_luc": "2026-12-29T01:11:01+07:00",
    "gia": [
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "chc",
      "moc": -1.5,
      "cua1": "Gil Vicente -1,5 góc",
-     "gia1": 1.935,
+     "gia1": 1.909,
      "cua2": "Arouca +1,5 góc",
+     "gia2": 1.877
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Gil Vicente -2,5 góc",
+     "gia1": 2.37,
+     "cua2": "Arouca +2,5 góc",
+     "gia2": 1.524
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Gil Vicente -2 góc",
+     "gia1": 2.14,
+     "cua2": "Arouca +2 góc",
+     "gia2": 1.658
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Gil Vicente -1 góc",
+     "gia1": 1.699,
+     "cua2": "Arouca +1 góc",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Gil Vicente -0,5 góc",
+     "gia1": 1.559,
+     "cua2": "Arouca +0,5 góc",
+     "gia2": 2.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.98,
+     "cua2": "Xỉu 9 góc",
      "gia2": 1.833
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "chc",
-     "moc": -2.5,
-     "cua1": "Gil Vicente -2,5 góc",
-     "gia1": 2.39,
-     "cua2": "Arouca +2,5 góc",
-     "gia2": 1.505
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "chc",
-     "moc": -2.0,
-     "cua1": "Gil Vicente -2 góc",
-     "gia1": 2.17,
-     "cua2": "Arouca +2 góc",
-     "gia2": 1.629
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "chc",
-     "moc": -1.0,
-     "cua1": "Gil Vicente -1 góc",
-     "gia1": 1.719,
-     "cua2": "Arouca +1 góc",
-     "gia2": 2.03
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "chc",
-     "moc": -0.5,
-     "cua1": "Gil Vicente -0,5 góc",
-     "gia1": 1.575,
-     "cua2": "Arouca +0,5 góc",
-     "gia2": 2.24
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "cor",
-     "moc": 9.0,
-     "cua1": "Tài 9 góc",
-     "gia1": 1.84,
-     "cua2": "Xỉu 9 góc",
-     "gia2": 1.952
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "cor",
      "moc": 8.0,
      "cua1": "Tài 8 góc",
-     "gia1": 1.439,
+     "gia1": 1.518,
      "cua2": "Xỉu 8 góc",
-     "gia2": 2.62
+     "gia2": 2.44
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "cor",
      "moc": 8.5,
      "cua1": "Tài 8,5 góc",
-     "gia1": 1.641,
+     "gia1": 1.752,
      "cua2": "Xỉu 8,5 góc",
-     "gia2": 2.19
+     "gia2": 2.05
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "cor",
      "moc": 9.5,
      "cua1": "Tài 9,5 góc",
-     "gia1": 2.06,
+     "gia1": 2.21,
      "cua2": "Xỉu 9,5 góc",
-     "gia2": 1.725
+     "gia2": 1.641
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "cor",
      "moc": 10.0,
      "cua1": "Tài 10 góc",
-     "gia1": 2.38,
+     "gia1": 2.57,
      "cua2": "Xỉu 10 góc",
-     "gia2": 1.535
+     "gia2": 1.467
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "h1",
      "moc": 4.0,
      "cua1": "Tài 4 góc H1",
-     "gia1": 1.752,
+     "gia1": 1.806,
      "cua2": "Xỉu 4 góc H1",
-     "gia2": 2.01
+     "gia2": 1.971
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "h1",
      "moc": 3.5,
      "cua1": "Tài 3,5 góc H1",
-     "gia1": 1.538,
+     "gia1": 1.578,
      "cua2": "Xỉu 3,5 góc H1",
-     "gia2": 2.34
+     "gia2": 2.29
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "h1",
      "moc": 4.5,
      "cua1": "Tài 4,5 góc H1",
-     "gia1": 2.04,
+     "gia1": 2.1,
      "cua2": "Xỉu 4,5 góc H1",
-     "gia2": 1.714
+     "gia2": 1.685
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "hc",
-     "moc": -0.5,
-     "cua1": "Gil Vicente -0,5",
-     "gia1": 2.07,
-     "cua2": "Arouca +0,5",
-     "gia2": 1.847
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "hc",
-     "moc": -1.5,
-     "cua1": "Gil Vicente -1,5",
-     "gia1": 4.08,
-     "cua2": "Arouca +1,5",
-     "gia2": 1.265
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "hc",
-     "moc": -1.25,
-     "cua1": "Gil Vicente -1,25",
-     "gia1": 3.61,
-     "cua2": "Arouca +1,25",
-     "gia2": 1.317
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "hc",
-     "moc": -1.0,
-     "cua1": "Gil Vicente -1",
-     "gia1": 3.15,
-     "cua2": "Arouca +1",
-     "gia2": 1.4
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "hc",
-     "moc": -0.75,
-     "cua1": "Gil Vicente -0,75",
-     "gia1": 2.43,
-     "cua2": "Arouca +0,75",
-     "gia2": 1.621
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc",
      "moc": -0.25,
      "cua1": "Gil Vicente -0,25",
-     "gia1": 1.763,
+     "gia1": 1.862,
      "cua2": "Arouca +0,25",
-     "gia2": 2.17
+     "gia2": 2.05
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Gil Vicente -1,25",
+     "gia1": 3.8,
+     "cua2": "Arouca +1,25",
+     "gia2": 1.294
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Gil Vicente -1",
+     "gia1": 3.34,
+     "cua2": "Arouca +1",
+     "gia2": 1.357
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Gil Vicente -0,75",
+     "gia1": 2.58,
+     "cua2": "Arouca +0,75",
+     "gia2": 1.552
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Gil Vicente -0,5",
+     "gia1": 2.18,
+     "cua2": "Arouca +0,5",
+     "gia2": 1.752
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc",
      "moc": 0.0,
      "cua1": "Gil Vicente 0",
-     "gia1": 1.463,
+     "gia1": 1.524,
      "cua2": "Arouca 0",
-     "gia2": 2.88
+     "gia2": 2.68
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc",
      "moc": 0.25,
      "cua1": "Gil Vicente +0,25",
-     "gia1": 1.344,
+     "gia1": 1.385,
      "cua2": "Arouca -0,25",
-     "gia2": 3.43
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "hc",
-     "moc": 0.5,
-     "cua1": "Gil Vicente +0,5",
-     "gia1": 1.275,
-     "cua2": "Arouca -0,5",
-     "gia2": 3.98
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "chinh",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "tot",
-     "moc": 2.25,
-     "cua1": "Tài 2,25",
-     "gia1": 1.901,
-     "cua2": "Xỉu 2,25",
-     "gia2": 1.99
-    },
-    {
-     "ky": "FT",
-     "loai_moc": "phu",
-     "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
-     "tt": "tot",
-     "moc": 1.5,
-     "cua1": "Tài 1,5",
-     "gia1": 1.366,
-     "cua2": "Xỉu 1,5",
      "gia2": 3.24
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Gil Vicente +0,5",
+     "gia1": 1.298,
+     "cua2": "Arouca -0,5",
+     "gia2": 3.77
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Gil Vicente +0,75",
+     "gia1": 1.2,
+     "cua2": "Arouca -0,75",
+     "gia2": 4.97
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.862,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.345,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot",
      "moc": 1.75,
      "cua1": "Tài 1,75",
-     "gia1": 1.461,
+     "gia1": 1.433,
      "cua2": "Xỉu 1,75",
-     "gia2": 2.85
+     "gia2": 2.96
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot",
      "moc": 2.0,
      "cua1": "Tài 2",
-     "gia1": 1.606,
+     "gia1": 1.571,
      "cua2": "Xỉu 2",
-     "gia2": 2.43
+     "gia2": 2.52
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot",
      "moc": 2.5,
      "cua1": "Tài 2,5",
-     "gia1": 2.17,
+     "gia1": 2.13,
      "cua2": "Xỉu 2,5",
-     "gia2": 1.741
+     "gia2": 1.769
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot",
      "moc": 2.75,
      "cua1": "Tài 2,75",
-     "gia1": 2.52,
+     "gia1": 2.45,
      "cua2": "Xỉu 2,75",
-     "gia2": 1.565
+     "gia2": 1.592
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot",
      "moc": 3.5,
      "cua1": "Tài 3,5",
-     "gia1": 3.9,
+     "gia1": 3.73,
      "cua2": "Xỉu 3,5",
-     "gia2": 1.275
+     "gia2": 1.293
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 7.7,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.102
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "bet365",
+     "thoi_diem": "2026-12-29T01:20:00+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.1,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.7
     }
    ],
    "keo_them": [
@@ -359,271 +383,674 @@
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "btts",
      "moc": 0.5,
      "cua1": "BTTS Có",
-     "gia1": 1.901,
+     "gia1": 1.82,
      "cua2": "BTTS Không",
-     "gia2": 1.952
+     "gia2": 2.04
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "chc_h1",
      "moc": -0.5,
      "cua1": "Gil Vicente -0,5 góc H1",
-     "gia1": 1.82,
+     "gia1": 1.787,
      "cua2": "Arouca +0,5 góc H1",
-     "gia2": 1.943
+     "gia2": 1.99
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "chc_h1",
      "moc": -1.0,
      "cua1": "Gil Vicente -1 góc H1",
-     "gia1": 2.17,
+     "gia1": 2.13,
      "cua2": "Arouca +1 góc H1",
-     "gia2": 1.629
+     "gia2": 1.667
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "chc_h1",
      "moc": 0.0,
      "cua1": "Gil Vicente 0 góc H1",
-     "gia1": 1.505,
+     "gia1": 1.485,
      "cua2": "Arouca 0 góc H1",
-     "gia2": 2.41
+     "gia2": 2.49
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc_h1",
      "moc": -0.25,
      "cua1": "Gil Vicente -0,25 H1",
-     "gia1": 2.14,
+     "gia1": 2.21,
      "cua2": "Arouca +0,25 H1",
-     "gia2": 1.763
+     "gia2": 1.719
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc_h1",
      "moc": -0.75,
      "cua1": "Gil Vicente -0,75 H1",
-     "gia1": 3.68,
+     "gia1": 3.81,
      "cua2": "Arouca +0,75 H1",
-     "gia2": 1.301
+     "gia2": 1.286
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc_h1",
      "moc": -0.5,
      "cua1": "Gil Vicente -0,5 H1",
-     "gia1": 2.72,
+     "gia1": 2.81,
      "cua2": "Arouca +0,5 H1",
-     "gia2": 1.49
+     "gia2": 1.465
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc_h1",
      "moc": 0.0,
      "cua1": "Gil Vicente 0 H1",
-     "gia1": 1.535,
+     "gia1": 1.588,
      "cua2": "Arouca 0 H1",
-     "gia2": 2.58
+     "gia2": 2.45
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "hc_h1",
      "moc": 0.25,
      "cua1": "Gil Vicente +0,25 H1",
-     "gia1": 1.318,
+     "gia1": 1.346,
      "cua2": "Arouca -0,25 H1",
-     "gia2": 3.54
+     "gia2": 3.36
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "ml",
      "moc": 0,
      "cua1": "Gil Vicente",
-     "gia1": 2.07,
+     "gia1": 2.19,
      "cua2": "Arouca",
-     "gia2": 4.04,
-     "hoa": 3.34
+     "gia2": 3.82,
+     "hoa": 3.21
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "ml_h1",
      "moc": 0,
      "cua1": "Gil Vicente",
-     "gia1": 2.74,
+     "gia1": 2.82,
      "cua2": "Arouca",
-     "gia2": 4.53,
-     "hoa": 2.2
+     "gia2": 4.29,
+     "hoa": 2.21
     },
     {
      "ky": "H1",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot_h1",
      "moc": 1.0,
      "cua1": "Tài 1 H1",
-     "gia1": 2.04,
+     "gia1": 1.99,
      "cua2": "Xỉu 1 H1",
-     "gia2": 1.806
+     "gia2": 1.847
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot_h1",
      "moc": 0.5,
      "cua1": "Tài 0,5 H1",
-     "gia1": 1.437,
+     "gia1": 1.424,
      "cua2": "Xỉu 0,5 H1",
-     "gia2": 2.83
+     "gia2": 2.88
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot_h1",
      "moc": 0.75,
      "cua1": "Tài 0,75 H1",
-     "gia1": 1.621,
+     "gia1": 1.599,
      "cua2": "Xỉu 0,75 H1",
-     "gia2": 2.32
+     "gia2": 2.37
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot_h1",
      "moc": 1.25,
      "cua1": "Tài 1,25 H1",
-     "gia1": 2.62,
+     "gia1": 2.55,
      "cua2": "Xỉu 1,25 H1",
-     "gia2": 1.5
+     "gia2": 1.524
     },
     {
      "ky": "H1",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tot_h1",
      "moc": 1.5,
      "cua1": "Tài 1,5 H1",
-     "gia1": 3.19,
+     "gia1": 3.1,
      "cua2": "Xỉu 1,5 H1",
-     "gia2": 1.358
+     "gia2": 1.376
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tt_ban_khach",
      "moc": 0.5,
      "cua1": "Tài 0,5",
-     "gia1": 1.518,
+     "gia1": 1.467,
      "cua2": "Xỉu 0,5",
-     "gia2": 2.63
+     "gia2": 2.8
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tt_ban_khach",
      "moc": 1.5,
      "cua1": "Tài 1,5",
-     "gia1": 3.61,
+     "gia1": 3.35,
      "cua2": "Xỉu 1,5",
-     "gia2": 1.291
+     "gia2": 1.327
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tt_ban_nha",
      "moc": 1.5,
      "cua1": "Tài 1,5",
-     "gia1": 2.24,
+     "gia1": 2.27,
      "cua2": "Xỉu 1,5",
-     "gia2": 1.69
+     "gia2": 1.671
     },
     {
      "ky": "FT",
      "loai_moc": "phu",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tt_ban_nha",
      "moc": 0.5,
      "cua1": "Tài 0,5",
-     "gia1": 1.237,
+     "gia1": 1.243,
      "cua2": "Xỉu 0,5",
-     "gia2": 4.12
+     "gia2": 4.06
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tt_goc_khach",
      "moc": 3.5,
      "cua1": "Tài 3,5",
-     "gia1": 1.8,
+     "gia1": 1.893,
      "cua2": "Xỉu 3,5",
-     "gia2": 1.962
+     "gia2": 1.893
     },
     {
      "ky": "FT",
      "loai_moc": "chinh",
      "nha_cai": "Pinnacle",
-     "thoi_diem": "2026-12-28T15:37:38+07:00",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
      "tt": "tt_goc_nha",
      "moc": 5.5,
      "cua1": "Tài 5,5",
-     "gia1": 2.12,
+     "gia1": 2.18,
      "cua2": "Xỉu 5,5",
-     "gia2": 1.676
+     "gia2": 1.645
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "bet365",
+     "thoi_diem": "2026-12-29T01:20:00+07:00",
+     "nguon": "safeoddsfootballtips.com",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.91,
+     "cua2": "BTTS Không",
+     "gia2": 1.91
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Paddy Power",
+     "thoi_diem": "2026-12-29T01:25:00+07:00",
+     "nguon": "paddypower.com",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.8,
+     "cua2": "BTTS Không",
+     "gia2": 1.909
     }
    ],
-   "gia_tham_khao": [],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bet365",
+     "gia": {
+      "Gil Vicente": 2.05,
+      "Hòa": 3.4,
+      "Arouca": 3.6
+     },
+     "thoi_diem": "2026-12-29T01:20:00+07:00",
+     "nguon": "safeoddsfootballtips.com"
+    },
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "William Hill",
+     "gia": {
+      "Gil Vicente": 2.05,
+      "Hòa": 3.2,
+      "Arouca": 3.5
+     },
+     "thoi_diem": "2026-12-29T01:25:00+07:00",
+     "nguon": "matchstat.com / williamhill.com"
+    }
+   ],
    "gia_goi_truoc": [
+    {
+     "goi": "PT_truoc_1537.json",
+     "thu_luc": "2026-12-28T15:37:58+07:00",
+     "gia": [
+      {
+       "ky": "FT",
+       "loai_moc": "chinh",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "chc",
+       "moc": -1.5,
+       "cua1": "Gil Vicente -1,5 góc",
+       "gia1": 1.935,
+       "cua2": "Arouca +1,5 góc",
+       "gia2": 1.833
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "chc",
+       "moc": -2.5,
+       "cua1": "Gil Vicente -2,5 góc",
+       "gia1": 2.39,
+       "cua2": "Arouca +2,5 góc",
+       "gia2": 1.505
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "chc",
+       "moc": -2.0,
+       "cua1": "Gil Vicente -2 góc",
+       "gia1": 2.17,
+       "cua2": "Arouca +2 góc",
+       "gia2": 1.629
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "chc",
+       "moc": -1.0,
+       "cua1": "Gil Vicente -1 góc",
+       "gia1": 1.719,
+       "cua2": "Arouca +1 góc",
+       "gia2": 2.03
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "chc",
+       "moc": -0.5,
+       "cua1": "Gil Vicente -0,5 góc",
+       "gia1": 1.575,
+       "cua2": "Arouca +0,5 góc",
+       "gia2": 2.24
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "chinh",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "cor",
+       "moc": 9.0,
+       "cua1": "Tài 9 góc",
+       "gia1": 1.84,
+       "cua2": "Xỉu 9 góc",
+       "gia2": 1.952
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "cor",
+       "moc": 8.0,
+       "cua1": "Tài 8 góc",
+       "gia1": 1.439,
+       "cua2": "Xỉu 8 góc",
+       "gia2": 2.62
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "cor",
+       "moc": 8.5,
+       "cua1": "Tài 8,5 góc",
+       "gia1": 1.641,
+       "cua2": "Xỉu 8,5 góc",
+       "gia2": 2.19
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "cor",
+       "moc": 9.5,
+       "cua1": "Tài 9,5 góc",
+       "gia1": 2.06,
+       "cua2": "Xỉu 9,5 góc",
+       "gia2": 1.725
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "cor",
+       "moc": 10.0,
+       "cua1": "Tài 10 góc",
+       "gia1": 2.38,
+       "cua2": "Xỉu 10 góc",
+       "gia2": 1.535
+      },
+      {
+       "ky": "H1",
+       "loai_moc": "chinh",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "h1",
+       "moc": 4.0,
+       "cua1": "Tài 4 góc H1",
+       "gia1": 1.752,
+       "cua2": "Xỉu 4 góc H1",
+       "gia2": 2.01
+      },
+      {
+       "ky": "H1",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "h1",
+       "moc": 3.5,
+       "cua1": "Tài 3,5 góc H1",
+       "gia1": 1.538,
+       "cua2": "Xỉu 3,5 góc H1",
+       "gia2": 2.34
+      },
+      {
+       "ky": "H1",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "h1",
+       "moc": 4.5,
+       "cua1": "Tài 4,5 góc H1",
+       "gia1": 2.04,
+       "cua2": "Xỉu 4,5 góc H1",
+       "gia2": 1.714
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "chinh",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": -0.5,
+       "cua1": "Gil Vicente -0,5",
+       "gia1": 2.07,
+       "cua2": "Arouca +0,5",
+       "gia2": 1.847
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": -1.5,
+       "cua1": "Gil Vicente -1,5",
+       "gia1": 4.08,
+       "cua2": "Arouca +1,5",
+       "gia2": 1.265
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": -1.25,
+       "cua1": "Gil Vicente -1,25",
+       "gia1": 3.61,
+       "cua2": "Arouca +1,25",
+       "gia2": 1.317
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": -1.0,
+       "cua1": "Gil Vicente -1",
+       "gia1": 3.15,
+       "cua2": "Arouca +1",
+       "gia2": 1.4
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": -0.75,
+       "cua1": "Gil Vicente -0,75",
+       "gia1": 2.43,
+       "cua2": "Arouca +0,75",
+       "gia2": 1.621
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": -0.25,
+       "cua1": "Gil Vicente -0,25",
+       "gia1": 1.763,
+       "cua2": "Arouca +0,25",
+       "gia2": 2.17
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": 0.0,
+       "cua1": "Gil Vicente 0",
+       "gia1": 1.463,
+       "cua2": "Arouca 0",
+       "gia2": 2.88
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": 0.25,
+       "cua1": "Gil Vicente +0,25",
+       "gia1": 1.344,
+       "cua2": "Arouca -0,25",
+       "gia2": 3.43
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "hc",
+       "moc": 0.5,
+       "cua1": "Gil Vicente +0,5",
+       "gia1": 1.275,
+       "cua2": "Arouca -0,5",
+       "gia2": 3.98
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "chinh",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 2.25,
+       "cua1": "Tài 2,25",
+       "gia1": 1.901,
+       "cua2": "Xỉu 2,25",
+       "gia2": 1.99
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 1.5,
+       "cua1": "Tài 1,5",
+       "gia1": 1.366,
+       "cua2": "Xỉu 1,5",
+       "gia2": 3.24
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 1.75,
+       "cua1": "Tài 1,75",
+       "gia1": 1.461,
+       "cua2": "Xỉu 1,75",
+       "gia2": 2.85
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 2.0,
+       "cua1": "Tài 2",
+       "gia1": 1.606,
+       "cua2": "Xỉu 2",
+       "gia2": 2.43
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 2.5,
+       "cua1": "Tài 2,5",
+       "gia1": 2.17,
+       "cua2": "Xỉu 2,5",
+       "gia2": 1.741
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 2.75,
+       "cua1": "Tài 2,75",
+       "gia1": 2.52,
+       "cua2": "Xỉu 2,75",
+       "gia2": 1.565
+      },
+      {
+       "ky": "FT",
+       "loai_moc": "phu",
+       "nha_cai": "Pinnacle",
+       "thoi_diem": "2026-12-28T15:37:38+07:00",
+       "tt": "tot",
+       "moc": 3.5,
+       "cua1": "Tài 3,5",
+       "gia1": 3.9,
+       "cua2": "Xỉu 3,5",
+       "gia2": 1.275
+      }
+     ]
+    },
     {
      "goi": "PT_truoc_0654.json",
      "thu_luc": "2026-12-27T06:56:04+07:00",
@@ -979,7 +1406,10 @@
      ]
     }
    ],
-   "t20": null,
+   "t20": {
+    "chup_gia_luc": "2026-12-29T01:10:47+07:00",
+    "keo_goc": []
+   },
    "trong_tai": {
     "ten": "João Ferreira",
     "quoc_tich": "Bồ Đào Nha",
@@ -988,22 +1418,20 @@
      "vang_tb": 5.19,
      "tb_giai": 4.97,
      "do": 6,
-     "pen": null,
      "loi_tb": 25.38
     },
     "mau_theo_giai": null,
-    "su_nghiep": "João António Ferreira Gonçalves (>75 trận Primeira Liga): ~5,03–5,37 thẻ/trận, ~32–33% trận có pen",
-    "to_var": "Trợ lý Pedro Ribeiro, Miguel Martins; TT4 Flávio Jesus; VAR Rui Soares; AVAR Márcio Azevedo",
-    "ghi_chu": "FotMob (máy) ghi 'João Ferreira'; danh sách bổ nhiệm chính thức của Conselho de Arbitragem (FPF) cho vòng 16 là João Gonçalves (João António Ferreira Gonçalves, AF Porto), mùa 2026/27 bắt khoảng ~6–9 trận Liga Portugal (~4,50–4,57 vàng/trận, ~0,33 pen/trận, ~26,7 lỗi/trận)"
+    "to_var": "Trợ lý Pedro Ricardo Ferreira Ribeiro, Miguel Martins; TT4 Flávio Duarte de Jesus; VAR Rui Soares; AVAR Márcio Azevedo",
+    "ghi_chu": "Liên đoàn BĐ Bồ Đào Nha (LPFP) phân công chính thức: João Gonçalves (João António Ferreira Gonçalves, AF Porto); FotMob ghi tên João Ferreira"
    },
    "doi_hinh": {
     "trang_thai": "du_kien",
-    "du_kien_cong_bo": "2026-12-29T00:45:00+07:00",
+    "du_kien_cong_bo": "2026-12-29T01:15:00+07:00",
     "nha": {
      "so_do": "4-2-3-1",
      "nguon_du_kien": [
       {
-       "nguon": "FotMob (xi_fotmob)",
+       "nguon": "FotMob (xi_fotmob, dự kiến)",
        "so_do": "4-2-3-1",
        "xi": [
         "Lucão",
@@ -1018,25 +1446,43 @@
         "Agustín Moreira",
         "Walace França"
        ],
-       "khac_biet": "Khác Sports Mole ở 3 vị trí (José Silva, David Moreira, Zé Carlos vs Ricardo Esgaio, Diogo Prioste, Andreas Lausen)"
+       "khac_biet": "So với Futbol24/Ballondor dùng Antonio Espigares thay Weverson; so với Betora dùng Ricardo Esgaio, Antonio Espigares, M. Fernández, A. Bamba, Mateo Flores, Héctor Hernández, Joelson Fernandes (4-3-3)"
       },
       {
-       "nguon": "Sports Mole 28/12",
+       "nguon": "Futbol24 / Ballondor",
        "so_do": "4-2-3-1",
+       "xi": [
+        "Lucão",
+        "José Silva",
+        "Antonio Espigares",
+        "Jonathan Buatu",
+        "David Moreira",
+        "Santi García",
+        "Zé Carlos",
+        "Gil Martins",
+        "Murilo Souza",
+        "Agustín Moreira",
+        "Walace França"
+       ],
+       "khac_biet": "Xếp Antonio Espigares thay Weverson (mâu thuẫn với phát biểu HLV Luís Pinto rằng Espigares chấn thương dài hạn)"
+      },
+      {
+       "nguon": "Betora",
+       "so_do": "4-3-3",
        "xi": [
         "Lucão",
         "Ricardo Esgaio",
         "Jonathan Buatu",
-        "Weverson",
-        "Agustín Moreira",
-        "Diogo Prioste",
-        "Andreas Lausen",
-        "Murilo",
+        "Antonio Espigares",
+        "M. Fernández",
+        "A. Bamba",
+        "Mateo Flores",
         "Santi García",
-        "Gil Martins",
-        "Walace França"
+        "Murilo",
+        "Héctor Hernández",
+        "Joelson Fernandes"
        ],
-       "khac_biet": "Ricardo Esgaio, Diogo Prioste và Andreas Lausen đá chính thay José Silva, David Moreira và Zé Carlos; Agustín Moreira lùi đá hậu vệ"
+       "khac_biet": "Khác nhiều ở hàng thủ, tuyến giữa và hàng công so với FotMob và Futbol24"
       }
      ]
     },
@@ -1044,7 +1490,7 @@
      "so_do": "4-2-3-1",
      "nguon_du_kien": [
       {
-       "nguon": "FotMob (xi_fotmob)",
+       "nguon": "FotMob (xi_fotmob, dự kiến) / Zerozero",
        "so_do": "4-2-3-1",
        "xi": [
         "Ignacio de Arruabarrena",
@@ -1059,10 +1505,10 @@
         "Naïs Djouahra",
         "Barbero"
        ],
-       "khac_biet": "Khác Sports Mole ở cánh trái (Naïs Djouahra vs Gabriel Rukavina)"
+       "khac_biet": "So với Futbol24/Ballondor dùng Gabriel Rukavina thay Naïs Djouahra"
       },
       {
-       "nguon": "Sports Mole 28/12",
+       "nguon": "Futbol24 / Ballondor",
        "so_do": "4-2-3-1",
        "xi": [
         "Ignacio de Arruabarrena",
@@ -1070,19 +1516,55 @@
         "Javi Sánchez",
         "José Fontán",
         "Orest Lebedenko",
-        "Taichi Fukui",
         "Espen van Ee",
+        "Taichi Fukui",
         "Alfonso Trezza",
         "Hyun-Ju Lee",
         "Gabriel Rukavina",
-        "Barbero"
+        "Iván Barbero"
        ],
-       "khac_biet": "Gabriel Rukavina đá chính cánh trái thay Naïs Djouahra"
+       "khac_biet": "Dùng Gabriel Rukavina thay Naïs Djouahra ở cánh"
       }
      ]
     }
    },
    "thieu": [
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có số phạt đền mẫu 12 tháng (37 trận) trên FotMob/nguồn công khai (chỉ có 2 pen tại Liga Portugal 2026/27)"
+    },
+    {
+     "muc": "trong_tai.mau_theo_giai",
+     "ly_do": "Nguồn công khai (Dongqiudi) chỉ nêu khoảng 6–7 trận, 3,17–3,64 vàng/trận, 1 đỏ, 2 pen ở Liga Portugal 2026/27, chưa có số chính xác một nguồn nên không bịa"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "Chưa công bố XI chính thức lúc 01:11+07:00 (xi_fotmob.loai='predicted', báo Bồ Đào Nha chưa xác nhận đủ 11+11 và dự bị; dự kiến công bố ~01:15+07:00)"
+    },
+    {
+     "muc": "gia.card",
+     "ly_do": "Pinnacle không mở kèo thẻ (card không có trong pinnacle_mo); đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, sportsgambler.com, flashscore.com nhưng không có bảng giá hai cửa công khai"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, oddalerts.com nhưng không hiển thị giá hai cửa riêng đội nhà"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, oddalerts.com nhưng không hiển thị giá hai cửa riêng đội khách"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, safeoddsfootballtips.com nhưng không có bảng giá hai cửa chấp châu Á H1"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, predictlix.com (chỉ có 1 cửa Over 0.5=1.44 hoặc Over 1.5=3.20, thiếu giá cửa Xỉu cùng nhà cái)"
+    },
+    {
+     "muc": "t20.keo_goc",
+     "ly_do": "Không có tệp gói truoc trong phạm vi đọc và football/khuon/gia/2026-12-29/nguoi_dung.json không tồn tại nên chưa có moc_goc để đối chiếu; giá mốc chính Pinnacle hiện tại lúc 01:10:47+07:00: hc -0,25 (1.862/2.05), tot 2,25 (1.862/2.03), cor 9 (1.98/1.833), h1 4 (1.806/1.971), chc -1,5 (1.909/1.877), card chưa mở"
+    },
     {
      "muc": "doi_dau.tran.goc_h1",
      "ly_do": "2023-02-06 Gil Vicente–Arouca: FotMob không có goc_h1"
@@ -1186,42 +1668,6 @@
     {
      "muc": "doi_dau.tran.vang",
      "ly_do": "2010-10-24 Gil Vicente–Arouca: FotMob không có vang"
-    },
-    {
-     "muc": "trong_tai.mau_12_thang.pen",
-     "ly_do": "Không có số pen chính xác cho mẫu 37 trận 12 tháng của João Ferreira; FPF bổ nhiệm João Gonçalves (~32–33% trận sự nghiệp có pen)"
-    },
-    {
-     "muc": "trong_tai.mau_theo_giai",
-     "ly_do": "Có sai khác tên giữa FotMob ('João Ferreira') và bổ nhiệm FPF ('João Gonçalves'); các trang thống kê chỉ ghi ước lượng ~6–9 trận, ~4,50–4,57 vàng/trận ở Liga Portugal 2026/27 nên chưa đủ số chính xác"
-    },
-    {
-     "muc": "gia.card",
-     "ly_do": "Pinnacle không mở kèo thẻ trong pinnacle_mo; đã thử oddschecker.com, oddsportal.com, oddspedia.com, bet365, bwin, betano, 1xbet qua tìm kiếm web nhưng không lấy được tỷ lệ 2 cửa chính xác"
-    },
-    {
-     "muc": "gia.nha_cai_khac",
-     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, wincomparator.com, bet365, bwin, betano, 1xbet – chỉ có biên độ/1X2 tóm tắt, không lấy được bảng tỷ lệ 2 cửa thập phân chính xác cùng một nhà cái ngoài Pinnacle"
-    },
-    {
-     "muc": "keo_them.btts",
-     "ly_do": "Đã có dòng Pinnacle máy; đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, wincomparator.com, dailysportpick.com, bet365, bwin, betano, 1xbet nhưng không lấy được tỷ lệ 2 cửa thập phân chính xác cùng một nhà cái ngoài Pinnacle"
-    },
-    {
-     "muc": "keo_them.tt_goc_nha",
-     "ly_do": "Đã có dòng Pinnacle máy; đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, bet365, bwin, betano, 1xbet nhưng không lấy được tỷ lệ 2 cửa tổng góc riêng đội nhà"
-    },
-    {
-     "muc": "keo_them.tt_goc_khach",
-     "ly_do": "Đã có dòng Pinnacle máy; đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, bet365, bwin, betano, 1xbet nhưng không lấy được tỷ lệ 2 cửa tổng góc riêng đội khách"
-    },
-    {
-     "muc": "keo_them.hc_h1",
-     "ly_do": "Đã có dòng Pinnacle máy; đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, bet365, bwin, betano, 1xbet nhưng không lấy được tỷ lệ 2 cửa chấp bàn H1 ngoài Pinnacle"
-    },
-    {
-     "muc": "keo_them.tot_h1",
-     "ly_do": "Đã có dòng Pinnacle máy; đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, bet365, bwin, betano, 1xbet nhưng không lấy được tỷ lệ 2 cửa Tài/Xỉu bàn H1 ngoài Pinnacle"
     }
    ]
   },

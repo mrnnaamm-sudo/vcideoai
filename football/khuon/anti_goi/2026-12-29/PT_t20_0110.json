@@ -1,0 +1,3305 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "t20",
+ "giai": "PT",
+ "ngay": "2026-12-29",
+ "thu_luc": "2026-12-29T01:11:01+07:00",
+ "ghi_chu": "Phần máy dựng sẵn (anti_may); Anti bổ sung phần web.",
+ "tran": [
+  {
+   "nha": "Gil Vicente",
+   "khach": "Arouca",
+   "gio_da": "2026-12-29T01:45+07:00",
+   "ma_fotmob": "5887719",
+   "vong": "Liga Portugal Betclic 2026/27 – Vòng 16",
+   "san": "Estádio Cidade de Barcelos (Barcelos, Bồ Đào Nha – 12.046 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Lucão",
+      "José Silva",
+      "Jonathan Buatu",
+      "David Moreira",
+      "Weverson",
+      "Santi García",
+      "Zé Carlos",
+      "Murilo",
+      "Gil Martins",
+      "Agustín Moreira",
+      "Walace França"
+     ],
+     "vang": [
+      {
+       "ten": "Arthur Tchaptchet",
+       "loai": "injury",
+       "tro_lai": "Day to day"
+      },
+      {
+       "ten": "Marvin Gilbert",
+       "loai": "injury",
+       "tro_lai": "Day to day"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Ignacio de Arruabarrena",
+      "Leo Shahar",
+      "Javi Sánchez",
+      "José Fontán",
+      "Orest Lebedenko",
+      "Espen van Ee",
+      "Taichi Fukui",
+      "Alfonso Trezza",
+      "Hyun-Ju Lee",
+      "Naïs Djouahra",
+      "Barbero"
+     ],
+     "vang": [
+      {
+       "ten": "Pedro Santos",
+       "loai": "injury",
+       "tro_lai": "Day to day"
+      },
+      {
+       "ten": "Miguel Puche",
+       "loai": "injury",
+       "tro_lai": "Day to day"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1585,
+    "khach": 1571,
+    "hang_nha": 375,
+    "hang_khach": 429,
+    "ce": {
+     "nha": 41.1,
+     "hoa": 31.7,
+     "khach": 27.3
+    }
+   },
+   "trong_tai": {
+    "ten": "João Ferreira",
+    "quoc_tich": "Bồ Đào Nha",
+    "mau_12_thang": {
+     "tran": 37,
+     "vang_tb": 5.19,
+     "tb_giai": 4.97,
+     "do": 6,
+     "loi_tb": 25.38
+    },
+    "mau_theo_giai": null,
+    "to_var": "Trợ lý Pedro Ricardo Ferreira Ribeiro, Miguel Martins; TT4 Flávio Duarte de Jesus; VAR Rui Soares; AVAR Márcio Azevedo",
+    "ghi_chu": "Liên đoàn BĐ Bồ Đào Nha (LPFP) phân công chính thức: João Gonçalves (João António Ferreira Gonçalves, AF Porto); FotMob ghi tên João Ferreira"
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#5 Liga Portugal Betclic – 15 trận 7T-3H-5B, 15-14 (+1), 24đ",
+     "vdqg": "#5 Liga Portugal Betclic – 15 trận, 24đ, kém #4 Santa Clara 2đ, bằng điểm #6 Braga, hơn #7 Arouca 1đ",
+     "san": "#8 (8tr: 3T-2H-3B, 8-8, 11đ)",
+     "muc_tieu": "Giữ vị trí top 5 tranh suất dự cúp châu Âu (chỉ hơn Arouca 1đ); cải thiện thành tích sân nhà (chỉ thắng 1/6 trận VĐQG gần nhất tại Barcelos)"
+    },
+    "khach": {
+     "giai_dang_da": "#7 Liga Portugal Betclic – 15 trận 6T-5H-4B, 17-13 (+4), 23đ",
+     "vdqg": "#7 Liga Portugal Betclic – 15 trận, 23đ, kém #5 Gil Vicente và #6 Braga 1đ, kém #4 Santa Clara 3đ",
+     "san": "#11 (8tr: 2T-3H-3B, 7-9, 9đ)",
+     "muc_tieu": "Vượt mặt Gil Vicente để áp sát top 5 dự cúp châu Âu; đã bị loại ở Taça de Portugal nên tập trung hoàn toàn cho VĐQG"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T01:00:00+07:00",
+      "doi_thu": "Alverca",
+      "giai": "Liga Portugal",
+      "san": "Khách",
+      "ty_so": "1-0"
+     },
+     "ngay_nghi": 9.03,
+     "tran_ke": {
+      "thoi_gian": "2027-01-04T01:00:00+07:00",
+      "doi_thu": "SC Braga",
+      "giai": "Taça de Portugal (Vòng 1/8)",
+      "san": "Nhà",
+      "cach_ngay": 5.97
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T03:30:00+07:00",
+      "doi_thu": "Casa Pia AC",
+      "giai": "Liga Portugal",
+      "san": "Nhà",
+      "ty_so": "1-1"
+     },
+     "ngay_nghi": 8.93,
+     "tran_ke": {
+      "thoi_gian": "2027-01-11T01:00:00+07:00",
+      "doi_thu": "Benfica",
+      "giai": "Liga Portugal",
+      "san": "Nhà",
+      "cach_ngay": 12.97
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "du_kien",
+    "du_kien_cong_bo": "2026-12-29T01:15:00+07:00",
+    "nha": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob, dự kiến)",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Lucão",
+        "José Silva",
+        "Jonathan Buatu",
+        "David Moreira",
+        "Weverson",
+        "Santi García",
+        "Zé Carlos",
+        "Murilo",
+        "Gil Martins",
+        "Agustín Moreira",
+        "Walace França"
+       ],
+       "khac_biet": "So với Futbol24/Ballondor dùng Antonio Espigares thay Weverson; so với Betora dùng Ricardo Esgaio, Antonio Espigares, M. Fernández, A. Bamba, Mateo Flores, Héctor Hernández, Joelson Fernandes (4-3-3)"
+      },
+      {
+       "nguon": "Futbol24 / Ballondor",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Lucão",
+        "José Silva",
+        "Antonio Espigares",
+        "Jonathan Buatu",
+        "David Moreira",
+        "Santi García",
+        "Zé Carlos",
+        "Gil Martins",
+        "Murilo Souza",
+        "Agustín Moreira",
+        "Walace França"
+       ],
+       "khac_biet": "Xếp Antonio Espigares thay Weverson (mâu thuẫn với phát biểu HLV Luís Pinto rằng Espigares chấn thương dài hạn)"
+      },
+      {
+       "nguon": "Betora",
+       "so_do": "4-3-3",
+       "xi": [
+        "Lucão",
+        "Ricardo Esgaio",
+        "Jonathan Buatu",
+        "Antonio Espigares",
+        "M. Fernández",
+        "A. Bamba",
+        "Mateo Flores",
+        "Santi García",
+        "Murilo",
+        "Héctor Hernández",
+        "Joelson Fernandes"
+       ],
+       "khac_biet": "Khác nhiều ở hàng thủ, tuyến giữa và hàng công so với FotMob và Futbol24"
+      }
+     ]
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "nguon_du_kien": [
+      {
+       "nguon": "FotMob (xi_fotmob, dự kiến) / Zerozero",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Ignacio de Arruabarrena",
+        "Leo Shahar",
+        "Javi Sánchez",
+        "José Fontán",
+        "Orest Lebedenko",
+        "Espen van Ee",
+        "Taichi Fukui",
+        "Alfonso Trezza",
+        "Hyun-Ju Lee",
+        "Naïs Djouahra",
+        "Barbero"
+       ],
+       "khac_biet": "So với Futbol24/Ballondor dùng Gabriel Rukavina thay Naïs Djouahra"
+      },
+      {
+       "nguon": "Futbol24 / Ballondor",
+       "so_do": "4-2-3-1",
+       "xi": [
+        "Ignacio de Arruabarrena",
+        "Leo Shahar",
+        "Javi Sánchez",
+        "José Fontán",
+        "Orest Lebedenko",
+        "Espen van Ee",
+        "Taichi Fukui",
+        "Alfonso Trezza",
+        "Hyun-Ju Lee",
+        "Gabriel Rukavina",
+        "Iván Barbero"
+       ],
+       "khac_biet": "Dùng Gabriel Rukavina thay Naïs Djouahra ở cánh"
+      }
+     ]
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Arthur Tchaptchet",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương gân kheo",
+      "tap_lai": "Chưa rõ",
+      "mau_thuan": "xi_fotmob ghi 'Day to day'; Sports Mole và Sportsgambler xác nhận vắng",
+      "du_kien_tro_lai": "Day to day (FotMob)"
+     },
+     {
+      "ten": "Marvin Gilbert",
+      "loai": "injury",
+      "trang_thai": "unknown",
+      "ly_do": "Chấn thương cơ (Marvin Elimbi)",
+      "tap_lai": "HLV Luís Pinto xác nhận đã hồi phục",
+      "mau_thuan": "xi_fotmob vẫn ghi vắng ('Day to day'); Sports Mole ghi vắng nhưng Correio do Minho và Sportsgambler ghi trở lại danh sách",
+      "du_kien_tro_lai": "Day to day (FotMob)"
+     },
+     {
+      "ten": "Antonio Espigares",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương đầu gối / vắng dài hạn",
+      "mau_thuan": "Không có trong xi_fotmob.vang; HLV Luís Pinto (Notícias ao Minuto / Correio do Minho) xác nhận vắng dài hạn nhưng Ballondor/Futbol24/Betora vẫn xếp đá chính"
+     },
+     {
+      "ten": "Mohamed Aboubakar Bamba",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương",
+      "mau_thuan": "Không có trong xi_fotmob.vang; Notícias ao Minuto và ToffeeWeb xác nhận vắng do chấn thương trong khi 365Scores/Betora vẫn liệt kê"
+     },
+     {
+      "ten": "Ricardo Esgaio",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hết án treo giò 1 trận (thẻ vàng tích lũy ở Liga Portugal)",
+      "tap_lai": "Sẵn sàng trở lại thi đấu"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Pedro Santos",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương",
+      "mau_thuan": "xi_fotmob ghi 'Day to day'; Sportsgambler và Notícias ao Minuto xác nhận vắng",
+      "du_kien_tro_lai": "Day to day (FotMob)"
+     },
+     {
+      "ten": "Miguel Puche",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương",
+      "mau_thuan": "xi_fotmob ghi 'Day to day'; Sportsgambler và Notícias ao Minuto xác nhận vắng",
+      "du_kien_tro_lai": "Day to day (FotMob)"
+     },
+     {
+      "ten": "Nino Galović",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương",
+      "mau_thuan": "Không có trong xi_fotmob.vang; Notícias ao Minuto và ToffeeWeb xác nhận vắng"
+     },
+     {
+      "ten": "Tiago Esgaio",
+      "loai": "doubt",
+      "trang_thai": "unknown",
+      "ly_do": "Bỏ ngỏ thể lực (đội trưởng)",
+      "mau_thuan": "Không có trong xi_fotmob.vang; Sportsgambler và Dongqiudi ghi nghi ngờ khả năng ra sân"
+     },
+     {
+      "ten": "Ignacio de Arruabarrena",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục thể lực",
+      "tap_lai": "HLV Vítor Severino xác nhận bắt chính trận thứ 100 cho Arouca"
+     }
+    ]
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#5 (15tr: 7T-3H-5B, 15-14, 24đ)",
+      "san_nha": "#8 (8tr: 3T-2H-3B, 8-8, 11đ)",
+      "san_khach": "#5 (7tr: 4T-1H-2B, 7-6, 13đ)"
+     },
+     "muc_tieu_may": "Giữ vị trí top 5 tranh suất châu Âu (chỉ hơn Arouca 1đ); cải thiện thành tích sân nhà (chỉ thắng 1/6 trận VĐQG gần nhất tại Barcelos)",
+     "hang_may": "#5 (24 điểm) (Liga Portugal)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#7 (15tr: 6T-5H-4B, 17-13, 23đ)",
+      "san_nha": "#5 (7tr: 4T-2H-1B, 10-4, 14đ)",
+      "san_khach": "#11 (8tr: 2T-3H-3B, 7-9, 9đ)"
+     },
+     "muc_tieu_may": "Vượt mặt Gil Vicente để áp sát top 5 dự cúp châu Âu; đã bị loại ở Taça de Portugal nên tập trung hoàn toàn cho VĐQG",
+     "hang_may": "#7 (23 điểm) (Liga Portugal)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 9.03,
+     "tran_ke": "Liga Portugal gặp Nacional ngày 10/01 (sau 12 ngày)",
+     "tran_ke_utc": "2027-01-10T15:30:00.000Z"
+    },
+    {
+     "nghi": 8.93,
+     "tran_ke": "Liga Portugal gặp Benfica ngày 11/01 (sau 13 ngày)",
+     "tran_ke_utc": "2027-01-10T18:00:00.000Z"
+    }
+   ],
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-20T01:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Alverca",
+      "ma_tran": "FM-5887708",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       0
+      ],
+      "goc_ft": [
+       6,
+       5
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.47,
+       1.11
+      ],
+      "sut": [
+       10,
+       15
+      ],
+      "trung_dich": [
+       4,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-13T03:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Sporting CP",
+      "ma_tran": "FM-5887702",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       4
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       1,
+       6
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.13,
+       2.59
+      ],
+      "sut": [
+       8,
+       15
+      ],
+      "trung_dich": [
+       2,
+       11
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-06T22:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Estrela da Amadora",
+      "ma_tran": "FM-5887691",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.14,
+       0.26
+      ],
+      "sut": [
+       21,
+       8
+      ],
+      "trung_dich": [
+       4,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-30T01:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Estoril",
+      "ma_tran": "FM-5887684",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       4,
+       1
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.13,
+       1.21
+      ],
+      "sut": [
+       14,
+       11
+      ],
+      "trung_dich": [
+       7,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T22:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Santa Clara",
+      "ma_tran": "FM-5887678",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       9,
+       1
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.11,
+       0.84
+      ],
+      "sut": [
+       20,
+       9
+      ],
+      "trung_dich": [
+       4,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-03T03:15+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Vitória de Guimarães",
+      "ma_tran": "FM-5887667",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       2,
+       3
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.65,
+       0.38
+      ],
+      "sut": [
+       10,
+       11
+      ],
+      "trung_dich": [
+       1,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "FC Porto",
+      "ma_tran": "FM-5887657",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       8
+      ],
+      "goc_ft": [
+       3,
+       8
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       0.37,
+       0.95
+      ],
+      "sut": [
+       10,
+       12
+      ],
+      "trung_dich": [
+       2,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-20T02:15+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Braga",
+      "ma_tran": "FM-5887594",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       1,
+       4
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.62,
+       1.55
+      ],
+      "sut": [
+       10,
+       18
+      ],
+      "trung_dich": [
+       4,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-10T00:45+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Moreirense",
+      "ma_tran": "FM-5887651",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.75,
+       1.62
+      ],
+      "sut": [
+       13,
+       12
+      ],
+      "trung_dich": [
+       3,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T21:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Marítimo",
+      "ma_tran": "FM-5887639",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.32,
+       0.76
+      ],
+      "sut": [
+       19,
+       10
+      ],
+      "trung_dich": [
+       4,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-14T00:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Benfica",
+      "ma_tran": "FM-5887635",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       0,
+       8
+      ],
+      "goc_ft": [
+       0,
+       14
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.24,
+       3.32
+      ],
+      "sut": [
+       4,
+       17
+      ],
+      "trung_dich": [
+       2,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-07T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Académico Viseu",
+      "ma_tran": "FM-5887621",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.88,
+       0.33
+      ],
+      "sut": [
+       33,
+       6
+      ],
+      "trung_dich": [
+       7,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-31T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Famalicão",
+      "ma_tran": "FM-5887614",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.27,
+       0.27
+      ],
+      "sut": [
+       7,
+       7
+      ],
+      "trung_dich": [
+       1,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-25T02:15+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Casa Pia AC",
+      "ma_tran": "FM-5887602",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.75,
+       0.89
+      ],
+      "sut": [
+       8,
+       13
+      ],
+      "trung_dich": [
+       4,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-10T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Rio Ave",
+      "ma_tran": "FM-5887560",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       5,
+       2
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.66,
+       0.19
+      ],
+      "sut": [
+       13,
+       6
+      ],
+      "trung_dich": [
+       5,
+       2
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-20T03:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Casa Pia AC",
+      "ma_tran": "FM-5887710",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       6,
+       0
+      ],
+      "goc_ft": [
+       9,
+       3
+      ],
+      "vang": [
+       0,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.86,
+       1.85
+      ],
+      "sut": [
+       23,
+       13
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-12T03:15+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Académico Viseu",
+      "ma_tran": "FM-5887699",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       5
+      ],
+      "goc_ft": [
+       3,
+       11
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.38,
+       2.25
+      ],
+      "sut": [
+       5,
+       19
+      ],
+      "trung_dich": [
+       3,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-06T03:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Braga",
+      "ma_tran": "FM-5887692",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       3
+      ],
+      "goc_h1": [
+       0,
+       6
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.01,
+       2.08
+      ],
+      "sut": [
+       15,
+       17
+      ],
+      "trung_dich": [
+       3,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T22:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Rio Ave",
+      "ma_tran": "FM-5887682",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       5,
+       4
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.1,
+       0.56
+      ],
+      "sut": [
+       14,
+       11
+      ],
+      "trung_dich": [
+       3,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-07T03:45+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Famalicão",
+      "ma_tran": "FM-5887675",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       0,
+       4
+      ],
+      "goc_ft": [
+       2,
+       9
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.21,
+       0.78
+      ],
+      "sut": [
+       7,
+       14
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-01T22:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Nacional",
+      "ma_tran": "FM-5887664",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.75,
+       0.39
+      ],
+      "sut": [
+       13,
+       5
+      ],
+      "trung_dich": [
+       4,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T00:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Alverca",
+      "ma_tran": "FM-5887654",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       3,
+       3
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.04,
+       0.48
+      ],
+      "sut": [
+       17,
+       10
+      ],
+      "trung_dich": [
+       4,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-12T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Estrela da Amadora",
+      "ma_tran": "FM-5887646",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       4,
+       3
+      ],
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.78,
+       1.43
+      ],
+      "sut": [
+       7,
+       11
+      ],
+      "trung_dich": [
+       3,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-20T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Sporting CP",
+      "ma_tran": "FM-5887643",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       5,
+       4
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.15,
+       1.3
+      ],
+      "sut": [
+       15,
+       10
+      ],
+      "trung_dich": [
+       5,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-14T00:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Santa Clara",
+      "ma_tran": "FM-5887628",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       5,
+       2
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       0.86,
+       1.67
+      ],
+      "sut": [
+       10,
+       12
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-08T02:15+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Estoril",
+      "ma_tran": "FM-5887620",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       2,
+       8
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.19,
+       1.08
+      ],
+      "sut": [
+       12,
+       18
+      ],
+      "trung_dich": [
+       2,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-29T21:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Marítimo",
+      "ma_tran": "FM-5887611",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       2,
+       3
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.55,
+       0.7
+      ],
+      "sut": [
+       17,
+       12
+      ],
+      "trung_dich": [
+       7,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-24T02:30+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "FC Porto",
+      "ma_tran": "FM-5887605",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       0,
+       5
+      ],
+      "goc_ft": [
+       2,
+       12
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.54,
+       2.92
+      ],
+      "sut": [
+       4,
+       23
+      ],
+      "trung_dich": [
+       1,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-17T00:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Moreirense",
+      "ma_tran": "FM-5887593",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       3,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       5,
+       3
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.24,
+       0.5
+      ],
+      "sut": [
+       15,
+       5
+      ],
+      "trung_dich": [
+       6,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-09T00:00+07:00",
+      "giai": "Liga Portugal",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Vitória de Guimarães",
+      "ma_tran": "FM-5887566",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       0.43,
+       2.28
+      ],
+      "sut": [
+       4,
+       24
+      ],
+      "trung_dich": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2026-05-12T02:15+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-4844450",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Cidade de Barcelos"
+     },
+     {
+      "thoi_gian": "2025-12-28T22:30+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-4844297",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       4,
+       8
+      ],
+      "vang": [
+       5,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2025-05-11T02:30+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-4539358",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       4,
+       1
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Cidade de Barcelos"
+     },
+     {
+      "thoi_gian": "2024-12-28T03:15+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-4539420",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       4,
+       5
+      ],
+      "goc_ft": [
+       5,
+       7
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2024-04-27T02:15+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-4233499",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Cidade de Barcelos"
+     },
+     {
+      "thoi_gian": "2023-12-17T01:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-4233389",
+      "ft": [
+       3,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       4,
+       6
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2023-02-06T03:30+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-3937547",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       13,
+       4
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Cidade de Barcelos"
+     },
+     {
+      "thoi_gian": "2022-11-09T01:45+07:00",
+      "giai": "Taca de Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-4050751",
+      "ft": [
+       1,
+       4
+      ],
+      "h1": [
+       1,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       2,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2022-08-16T00:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-3937381",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2022-04-03T00:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-3647238",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       12
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       1,
+       1
+      ],
+      "san": "Estádio Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2021-11-06T02:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-3647085",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       1
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Estádio Cidade de Barcelos"
+     },
+     {
+      "thoi_gian": "2018-03-25T22:00+07:00",
+      "giai": "Segunda Liga",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-2559674",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": null,
+      "do": null
+     },
+     {
+      "thoi_gian": "2017-10-22T17:15+07:00",
+      "giai": "Segunda Liga",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-2559485",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       1,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2015-03-22T23:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-1750705",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2014-11-02T23:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-1748795",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Municipal de Barcelos"
+     },
+     {
+      "thoi_gian": "2014-05-05T00:00+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-1498330",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       8,
+       1
+      ],
+      "do": [
+       2,
+       1
+      ],
+      "san": "Municipal de Arouca"
+     },
+     {
+      "thoi_gian": "2013-12-22T23:15+07:00",
+      "giai": "Liga Portugal",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-1498117",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Municipal de Barcelos"
+     },
+     {
+      "thoi_gian": "2011-03-06T18:15+07:00",
+      "giai": "Segunda Liga",
+      "chu_nha": "Arouca",
+      "khach": "Gil Vicente",
+      "ma_tran": "FM-860049",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": null,
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": null,
+      "do": null
+     },
+     {
+      "thoi_gian": "2010-10-24T17:15+07:00",
+      "giai": "Segunda Liga",
+      "chu_nha": "Gil Vicente",
+      "khach": "Arouca",
+      "ma_tran": "FM-859923",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": null,
+      "do": null,
+      "san": "Municipal de Barcelos"
+     }
+    ],
+    "do_phu": "19 trận chính thức (FotMob), 10/19 có góc FT, 6/19 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Gil Vicente -1,5 góc",
+     "gia1": 1.909,
+     "cua2": "Arouca +1,5 góc",
+     "gia2": 1.877
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Gil Vicente -2,5 góc",
+     "gia1": 2.37,
+     "cua2": "Arouca +2,5 góc",
+     "gia2": 1.524
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Gil Vicente -2 góc",
+     "gia1": 2.14,
+     "cua2": "Arouca +2 góc",
+     "gia2": 1.658
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Gil Vicente -1 góc",
+     "gia1": 1.699,
+     "cua2": "Arouca +1 góc",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Gil Vicente -0,5 góc",
+     "gia1": 1.559,
+     "cua2": "Arouca +0,5 góc",
+     "gia2": 2.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.98,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 1.833
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "cor",
+     "moc": 8.0,
+     "cua1": "Tài 8 góc",
+     "gia1": 1.518,
+     "cua2": "Xỉu 8 góc",
+     "gia2": 2.44
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.752,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.05
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 2.21,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.641
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.57,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.467
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.806,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 1.971
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "h1",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 góc H1",
+     "gia1": 1.578,
+     "cua2": "Xỉu 3,5 góc H1",
+     "gia2": 2.29
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 2.1,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.685
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Gil Vicente -0,25",
+     "gia1": 1.862,
+     "cua2": "Arouca +0,25",
+     "gia2": 2.05
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Gil Vicente -1,25",
+     "gia1": 3.8,
+     "cua2": "Arouca +1,25",
+     "gia2": 1.294
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Gil Vicente -1",
+     "gia1": 3.34,
+     "cua2": "Arouca +1",
+     "gia2": 1.357
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Gil Vicente -0,75",
+     "gia1": 2.58,
+     "cua2": "Arouca +0,75",
+     "gia2": 1.552
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Gil Vicente -0,5",
+     "gia1": 2.18,
+     "cua2": "Arouca +0,5",
+     "gia2": 1.752
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Gil Vicente 0",
+     "gia1": 1.524,
+     "cua2": "Arouca 0",
+     "gia2": 2.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Gil Vicente +0,25",
+     "gia1": 1.385,
+     "cua2": "Arouca -0,25",
+     "gia2": 3.24
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Gil Vicente +0,5",
+     "gia1": 1.298,
+     "cua2": "Arouca -0,5",
+     "gia2": 3.77
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Gil Vicente +0,75",
+     "gia1": 1.2,
+     "cua2": "Arouca -0,75",
+     "gia2": 4.97
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.862,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.345,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.433,
+     "cua2": "Xỉu 1,75",
+     "gia2": 2.96
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.571,
+     "cua2": "Xỉu 2",
+     "gia2": 2.52
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.13,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.769
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.45,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.592
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 3.73,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.293
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 7.7,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.102
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "bet365",
+     "thoi_diem": "2026-12-29T01:20:00+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.1,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.7
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "bet365",
+     "gia": {
+      "Gil Vicente": 2.05,
+      "Hòa": 3.4,
+      "Arouca": 3.6
+     },
+     "thoi_diem": "2026-12-29T01:20:00+07:00",
+     "nguon": "safeoddsfootballtips.com"
+    },
+    {
+     "thi_truong": "1X2",
+     "nha_cai": "William Hill",
+     "gia": {
+      "Gil Vicente": 2.05,
+      "Hòa": 3.2,
+      "Arouca": 3.5
+     },
+     "thoi_diem": "2026-12-29T01:25:00+07:00",
+     "nguon": "matchstat.com / williamhill.com"
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.82,
+     "cua2": "BTTS Không",
+     "gia2": 2.04
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc_h1",
+     "moc": -0.5,
+     "cua1": "Gil Vicente -0,5 góc H1",
+     "gia1": 1.787,
+     "cua2": "Arouca +0,5 góc H1",
+     "gia2": 1.99
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc_h1",
+     "moc": -1.0,
+     "cua1": "Gil Vicente -1 góc H1",
+     "gia1": 2.13,
+     "cua2": "Arouca +1 góc H1",
+     "gia2": 1.667
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Gil Vicente 0 góc H1",
+     "gia1": 1.485,
+     "cua2": "Arouca 0 góc H1",
+     "gia2": 2.49
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Gil Vicente -0,25 H1",
+     "gia1": 2.21,
+     "cua2": "Arouca +0,25 H1",
+     "gia2": 1.719
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc_h1",
+     "moc": -0.75,
+     "cua1": "Gil Vicente -0,75 H1",
+     "gia1": 3.81,
+     "cua2": "Arouca +0,75 H1",
+     "gia2": 1.286
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc_h1",
+     "moc": -0.5,
+     "cua1": "Gil Vicente -0,5 H1",
+     "gia1": 2.81,
+     "cua2": "Arouca +0,5 H1",
+     "gia2": 1.465
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Gil Vicente 0 H1",
+     "gia1": 1.588,
+     "cua2": "Arouca 0 H1",
+     "gia2": 2.45
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Gil Vicente +0,25 H1",
+     "gia1": 1.346,
+     "cua2": "Arouca -0,25 H1",
+     "gia2": 3.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Gil Vicente",
+     "gia1": 2.19,
+     "cua2": "Arouca",
+     "gia2": 3.82,
+     "hoa": 3.21
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Gil Vicente",
+     "gia1": 2.82,
+     "cua2": "Arouca",
+     "gia2": 4.29,
+     "hoa": 2.21
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.99,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 1.847
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot_h1",
+     "moc": 0.5,
+     "cua1": "Tài 0,5 H1",
+     "gia1": 1.424,
+     "cua2": "Xỉu 0,5 H1",
+     "gia2": 2.88
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.599,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 2.37
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 2.55,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.524
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 3.1,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.376
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.467,
+     "cua2": "Xỉu 0,5",
+     "gia2": 2.8
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 3.35,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.327
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.27,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.671
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.243,
+     "cua2": "Xỉu 0,5",
+     "gia2": 4.06
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 1.893,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.893
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2026-12-29T01:10:47+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 2.18,
+     "cua2": "Xỉu 5,5",
+     "gia2": 1.645
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "bet365",
+     "thoi_diem": "2026-12-29T01:20:00+07:00",
+     "nguon": "safeoddsfootballtips.com",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.91,
+     "cua2": "BTTS Không",
+     "gia2": 1.91
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Paddy Power",
+     "thoi_diem": "2026-12-29T01:25:00+07:00",
+     "nguon": "paddypower.com",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.8,
+     "cua2": "BTTS Không",
+     "gia2": 1.909
+    }
+   ],
+   "pinnacle_mo": [
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "chc_h1",
+    "h1",
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "btts"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "7-3-5",
+      "ban": "15-14",
+      "ban_tb": [
+       1.0,
+       0.93
+      ],
+      "h1": "5-5",
+      "xg_tb": [
+       1.23,
+       1.08
+      ],
+      "sut_tb": 13.33,
+      "trung_dich_tb": 3.6,
+      "goc_tb": [
+       3.8,
+       4.53,
+       8.33
+      ],
+      "goc_h1_tb": 4.0,
+      "vang_tb": [
+       1.87,
+       2.13,
+       4.0
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "7-3-5",
+      "ban": "15-14",
+      "ban_tb": [
+       1.0,
+       0.93
+      ],
+      "h1": "5-5",
+      "xg_tb": [
+       1.23,
+       1.08
+      ],
+      "sut_tb": 13.33,
+      "trung_dich_tb": 3.6,
+      "goc_tb": [
+       3.8,
+       4.53,
+       8.33
+      ],
+      "goc_h1_tb": 4.0,
+      "vang_tb": [
+       1.87,
+       2.13,
+       4.0
+      ]
+     },
+     "cung_san": {
+      "so_tran": 8,
+      "t_h_b": "3-2-3",
+      "ban": "8-8",
+      "ban_tb": [
+       1.0,
+       1.0
+      ],
+      "h1": "4-1",
+      "xg_tb": [
+       1.36,
+       0.91
+      ],
+      "sut_tb": 14.38,
+      "trung_dich_tb": 4.0,
+      "goc_tb": [
+       3.5,
+       4.12,
+       7.62
+      ],
+      "goc_h1_tb": 4.12,
+      "vang_tb": [
+       1.12,
+       1.62,
+       2.75
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "6-5-4",
+      "ban": "17-13",
+      "ban_tb": [
+       1.13,
+       0.87
+      ],
+      "h1": "9-8",
+      "xg_tb": [
+       1.27,
+       1.35
+      ],
+      "sut_tb": 11.87,
+      "trung_dich_tb": 3.6,
+      "goc_tb": [
+       3.87,
+       5.47,
+       9.33
+      ],
+      "goc_h1_tb": 4.53,
+      "vang_tb": [
+       2.4,
+       2.6,
+       5.0
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "6-5-4",
+      "ban": "17-13",
+      "ban_tb": [
+       1.13,
+       0.87
+      ],
+      "h1": "9-8",
+      "xg_tb": [
+       1.27,
+       1.35
+      ],
+      "sut_tb": 11.87,
+      "trung_dich_tb": 3.6,
+      "goc_tb": [
+       3.87,
+       5.47,
+       9.33
+      ],
+      "goc_h1_tb": 4.53,
+      "vang_tb": [
+       2.4,
+       2.6,
+       5.0
+      ]
+     },
+     "cung_san": {
+      "so_tran": 8,
+      "t_h_b": "2-3-3",
+      "ban": "7-9",
+      "ban_tb": [
+       0.88,
+       1.12
+      ],
+      "h1": "3-4",
+      "xg_tb": [
+       1.24,
+       1.65
+      ],
+      "sut_tb": 9.88,
+      "trung_dich_tb": 2.88,
+      "goc_tb": [
+       2.38,
+       7.38,
+       9.75
+      ],
+      "goc_h1_tb": 4.62,
+      "vang_tb": [
+       2.38,
+       2.38,
+       4.75
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 19,
+      "doi_nha_t_h_b": "0-9-10",
+      "cung_chu_nha": 10,
+      "ban_tb": 2.74,
+      "goc_ft_tb": 10.2,
+      "co_goc_ft": 10,
+      "goc_h1_tb": 4.5,
+      "co_goc_h1": 6,
+      "the_quy_doi_tb": 5.81,
+      "co_the": 16
+     },
+     "nam_nam": {
+      "so_tran": 10,
+      "doi_nha_t_h_b": "0-5-5",
+      "cung_chu_nha": 5,
+      "ban_tb": 3.0,
+      "goc_ft_tb": 10.33,
+      "co_goc_ft": 9,
+      "goc_h1_tb": 4.5,
+      "co_goc_h1": 6,
+      "the_quy_doi_tb": 4.5,
+      "co_the": 10
+     }
+    }
+   },
+   "t20": {
+    "chup_gia_luc": "2026-12-29T01:10:47+07:00",
+    "keo_goc": []
+   },
+   "thieu": [
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có số phạt đền mẫu 12 tháng (37 trận) trên FotMob/nguồn công khai (chỉ có 2 pen tại Liga Portugal 2026/27)"
+    },
+    {
+     "muc": "trong_tai.mau_theo_giai",
+     "ly_do": "Nguồn công khai (Dongqiudi) chỉ nêu khoảng 6–7 trận, 3,17–3,64 vàng/trận, 1 đỏ, 2 pen ở Liga Portugal 2026/27, chưa có số chính xác một nguồn nên không bịa"
+    },
+    {
+     "muc": "doi_hinh.trang_thai",
+     "ly_do": "Chưa công bố XI chính thức lúc 01:11+07:00 (xi_fotmob.loai='predicted', báo Bồ Đào Nha chưa xác nhận đủ 11+11 và dự bị; dự kiến công bố ~01:15+07:00)"
+    },
+    {
+     "muc": "gia.card",
+     "ly_do": "Pinnacle không mở kèo thẻ (card không có trong pinnacle_mo); đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, sportsgambler.com, flashscore.com nhưng không có bảng giá hai cửa công khai"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, oddalerts.com nhưng không hiển thị giá hai cửa riêng đội nhà"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, oddalerts.com nhưng không hiển thị giá hai cửa riêng đội khách"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, safeoddsfootballtips.com nhưng không có bảng giá hai cửa chấp châu Á H1"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, betexplorer.com, wincomparator.com, williamhill.com, fanduel.com, paddypower.com, betano.pt, predictlix.com (chỉ có 1 cửa Over 0.5=1.44 hoặc Over 1.5=3.20, thiếu giá cửa Xỉu cùng nhà cái)"
+    },
+    {
+     "muc": "t20.keo_goc",
+     "ly_do": "Không có tệp gói truoc trong phạm vi đọc và football/khuon/gia/2026-12-29/nguoi_dung.json không tồn tại nên chưa có moc_goc để đối chiếu; giá mốc chính Pinnacle hiện tại lúc 01:10:47+07:00: hc -0,25 (1.862/2.05), tot 2,25 (1.862/2.03), cor 9 (1.98/1.833), h1 4 (1.806/1.971), chc -1,5 (1.909/1.877), card chưa mở"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-02-06 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-11-09 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2022-11-09 Gil Vicente–Arouca: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-08-16 Arouca–Gil Vicente: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-04-03 Arouca–Gil Vicente: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-11-06 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-03-25 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2018-03-25 Gil Vicente–Arouca: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2018-03-25 Gil Vicente–Arouca: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-10-22 Arouca–Gil Vicente: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2017-10-22 Arouca–Gil Vicente: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-03-22 Arouca–Gil Vicente: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2015-03-22 Arouca–Gil Vicente: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-11-02 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2014-11-02 Gil Vicente–Arouca: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-05-05 Arouca–Gil Vicente: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2014-05-05 Arouca–Gil Vicente: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-12-22 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-12-22 Gil Vicente–Arouca: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.h1",
+     "ly_do": "2011-03-06 Arouca–Gil Vicente: FotMob không có h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-03-06 Arouca–Gil Vicente: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2011-03-06 Arouca–Gil Vicente: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2011-03-06 Arouca–Gil Vicente: FotMob không có vang"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-10-24 Gil Vicente–Arouca: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2010-10-24 Gil Vicente–Arouca: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.vang",
+     "ly_do": "2010-10-24 Gil Vicente–Arouca: FotMob không có vang"
+    }
+   ],
+   "may_luc": "2026-12-29T01:10:47+07:00",
+   "doi_chieu_39": [
+    "C39.2 Gil Vicente–Arouca tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 2.18/1.645)",
+    "C39.2 Gil Vicente–Arouca tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 3.5 1.893/1.893)",
+    "C39.2 Gil Vicente–Arouca hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 2.21/1.719)",
+    "C39.2 Gil Vicente–Arouca tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1 1.99/1.847)"
+   ]
+  }
+ ]
+}
