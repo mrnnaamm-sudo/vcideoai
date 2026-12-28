@@ -15,7 +15,7 @@ from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
 from rules import la_liga_44 as L44
-from rules import co_odds as CO, diem_xi as DXI, doi_tier as DT, phong_do_thu as PDT, quant_b as QB, r_de_xuat as RDX
+from rules import co_odds as CO, diem_xi as DXI, doi_tier as DT, phong_do_thu as PDT, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
 from rules import registry as REG
 from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
@@ -495,4 +495,4 @@ for o in out:   # mục 36: tin báo tách 'Kèo chính (A/B)' và dòng 'Shadow
     if (o.get('shadow') or {}).get('ap'):
         print(f"SHADOW 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]}: {o['shadow']['txt']}")
 if not a.chot:   # QUANT B • CHẠY THỬ (Nam 28/12): mục riêng cuối tin, chỉ trên giấy; lượt chốt do chot.py in
-    print(*QB.muc_tin(out),sep='\n')
+    print(*QB.muc_tin(out),*QB2.muc_tin(out),sep='\n')

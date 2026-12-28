@@ -1,0 +1,718 @@
+"""QUANT B • CHẠY THỬ, PHẦN MỞ RỘNG (Nam 28/12/2026 14:31–15:06; trận từ 29/12/2026 tới hết 28/02/2027 giờ VN) – chạy trên giấy.
+
+CHỈ đo và hiện trong mục 'QUANT B • CHẠY THỬ' cuối tin: KHÔNG đổi tier, R đề xuất, Ưu tiên, kèo trong tin, A1, không gửi app,
+không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy so với giá sát giờ) giữ nguyên luật, đếm riêng.
+Đủ 10 loại kèo, mọi giải kể cả La Liga; bỏ kèo thẻ. Luật khóa 28/12/2026, không chỉnh giữa chừng:
+  • VÀO KÈO lúc chốt T−20, khi đã có đội hình chính thức. Lượt phân tích chỉ hiện bản dự kiến, không vào sổ.
+  • Giá hợp lý (xác suất công bằng) theo từng nhóm:
+      1. chấp bàn, Tài/Xỉu bàn cả trận: giá Pinnacle đã bỏ tiền lời của nhà cái, đúng mốc đó.
+      2. BTTS, chấp bàn hiệp 1, Tài/Xỉu bàn hiệp 1: nửa giá Pinnacle của chính kèo, nửa suy từ giá cả trận (Dixon–Coles,
+         hiệu chỉnh trên 35.448 trận 2019–2026).
+      3. góc cả trận, góc từng đội, chấp góc: nửa giá Pinnacle, nửa mô hình góc (góc và cú sút 15 trận + giá bàn, học trên
+         38.967 trận).
+      4. góc hiệp 1: nửa giá Pinnacle, nửa máy hiện tại, chỉ ở mốc máy đã chấm.
+  • Giá vào: soi MỌI mốc, hai cửa, của Pinnacle, 1xBet, Stake, bet365; lấy giá cao nhất. Mỗi trận mỗi loại tối đa một kèo, EV cao nhất và từ 2%.
+    Chỉ mốc Pinnacle đang mở, giá hợp lý 40–60% (vùng đã thử trên trận cũ). Nhà khác lệch Pinnacle quá 5 điểm ở mốc đó, hoặc mốc đó lạc quá 3 điểm so với
+    các mốc còn lại của chính nhà đó, thì coi là giá cũ chưa sửa, không lấy.
+  • Mỗi kèo 1R trên giấy. Xét mỗi nhóm ĐÚNG MỘT LẦN, khoảng 98,75% vì có bốn nhóm, lấy mẫu lại theo trận, cận dưới trên 0 mới ĐẠT.
+    Nhóm 1: 50 kèo đầu, đo giá vào so với giá hợp lý Pinnacle sát giờ đá (số này ít dao động nên 50 kèo đủ đọc).
+    Nhóm 2–4: 150 kèo đầu, đo bằng lãi lỗ thật; hết hạn chưa đủ thì là chưa đủ bằng chứng.
+Sổ: results/quant_b2.json (nối lúc chấm, kèo khóa từ bản chốt) → commit cùng hồ sơ ngày.
+CLI: python3 -B rules/quant_b2.py            (nối sổ, in tiến độ)
+     python3 -B rules/quant_b2.py soi 2026-12-29 [PL,PT]    (soi thử trên hồ sơ ngày, không ghi gì)
+     python3 -B rules/quant_b2.py tuan <tệp>   (RR tuần, sau quant_b.py tuan: kế hoạch ghi tab 'Quant B mọi loại kèo')
+"""
+import datetime as dt
+import difflib
+import json
+import math
+import random
+import re
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from khuon import chup_gia                                              # noqa: E402
+from khuon.dinh_danh import cung_tran, doi_key, utc                     # noqa: E402
+from khuon.giai import GIAI                                             # noqa: E402
+from rules import do_luong as DL                                        # noqa: E402
+from rules import doi_tier as DT                                        # noqa: E402
+from rules import quant_b as QB                                         # noqa: E402
+
+TU, DEN, EV_MIN = '2026-12-29', '2027-02-28', 0.02
+DU_KEO = {1: 50, 2: 150, 3: 150, 4: 150}
+P_MIN, P_MAX, LECH_MAX, LECH_BANG, THIEU_MAX, PHUT = 0.40, 0.60, 0.05, 0.03, 0.10, 10
+SO = ROOT / 'results' / 'quant_b2.json'
+TAB, SHEET = 'Quant B mọi loại kèo', 212
+VN = dt.timezone(dt.timedelta(hours=7))
+NHOM = {'hc': 1, 'tot': 1, 'btts': 2, 'hc_h1': 2, 'tot_h1': 2, 'cor': 3, 'tgn': 3, 'tgk': 3, 'chc': 3, 'h1': 4}
+TEN_NHOM = {1: 'Chấp bàn, Tài/Xỉu bàn', 2: 'BTTS, kèo bàn hiệp 1', 3: 'Góc cả trận, góc đội, chấp góc', 4: 'Góc hiệp 1'}
+TEN = {'hc': 'chấp bàn', 'tot': 'Tài/Xỉu bàn', 'btts': 'BTTS', 'hc_h1': 'chấp bàn H1', 'tot_h1': 'Tài/Xỉu H1', 'cor': 'góc cả trận',
+       'tgn': 'góc đội nhà', 'tgk': 'góc đội khách', 'chc': 'chấp góc', 'h1': 'góc H1'}
+CHAP = ('hc', 'hc_h1', 'chc')
+
+# ---------- hệ số đã khóa ----------
+RHO, H1 = -0.06, 0.444                  # Dixon–Coles; phần bàn rơi vào hiệp 1
+# p = 1/(1+e^−z), z = b0 + b1·logit(p suy từ giá cả trận) + b2·(T − 2,7) + b3·|s| + b4·s; T tổng bàn, s cách biệt (nhà − khách)
+HIEU_CHINH = {
+    ('btts', 0.5): (0.12968, 0.86858, 0.09176, -0.09996, 0.00694),
+    ('tot_h1', 0.5): (0.06428, 0.98111, 0.12009, 0.02915, -0.01106),
+    ('tot_h1', 0.75): (0.05014, 0.9796, 0.13756, 0.02163, -0.00874),
+    ('tot_h1', 1.0): (0.02198, 0.97009, 0.18809, 0.00573, -0.00448),
+    ('tot_h1', 1.25): (-0.0331, 0.93532, 0.17455, -0.01429, 0.00342),
+    ('tot_h1', 1.5): (-0.07787, 0.91818, 0.17035, -0.02192, 0.00677),
+    ('tot_h1', 1.75): (-0.07736, 0.9608, 0.14802, -0.00913, 0.00503),
+    ('tot_h1', 2.0): (-0.06224, 1.00446, 0.13766, 0.01684, -0.00334),
+    ('hc_h1', -1.0): (0.12581, 1.10363, 0.06815, -0.00949, -0.00693),
+    ('hc_h1', -0.75): (0.11948, 1.09597, 0.01747, -0.00801, -0.00033),
+    ('hc_h1', -0.5): (0.08445, 1.09066, -0.00321, 0.03912, -0.02928),
+    ('hc_h1', -0.25): (0.04618, 1.08715, -0.00981, 0.03394, -0.02993),
+    ('hc_h1', 0.0): (-0.00452, 1.06586, -0.02669, 0.00442, -0.0231),
+    ('hc_h1', 0.25): (-0.02419, 1.01323, -0.04052, 0.00013, 0.04653),
+    ('hc_h1', 0.5): (-0.02856, 1.00635, -0.04727, 0.00294, 0.05664),
+    ('hc_h1', 0.75): (-0.10899, 1.0538, -0.06718, 0.08854, 0.06992),
+    ('hc_h1', 1.0): (0.00546, 1.01815, -0.09606, -0.0053, 0.00548),
+}
+GOC_NHA = (0.7081, 0.19315, 0.14201, 0.00895, 0.09591, 0.18191, -0.03746, 0.04907)
+GOC_KHACH = (0.45119, 0.20343, 0.18222, -0.02002, 0.13361, 0.17464, -0.038, 0.07532)
+R_TONG, R_DOI, R_HIEU = 80, 12, 7.5     # độ phân tán nhị thức âm; hiệu góc rộng hơn vì hai đội tương quan −0,19
+
+
+# ---------- xác suất ----------
+def _logit(p):
+    return math.log(p / (1 - p))
+
+
+def _an(phan_phoi, moc):
+    """Xác suất thắng quy về phần tiền không hoàn, của cửa 'giá trị + mốc > 0'; kèo nửa mốc tách đôi. phan_phoi: {giá trị: p}."""
+    w = lo = 0.0
+    for m in ((moc - .25, moc + .25) if abs(moc * 2 % 1) > .01 else (moc,)):
+        w += sum(p for x, p in phan_phoi.items() if x + m > 1e-9)
+        lo += sum(p for x, p in phan_phoi.items() if x + m < -1e-9)
+    return w / (w + lo)
+
+
+def _ti_so(T, s, phan=1.0, G=13):
+    """{(nhà, khách): p} Dixon–Coles với tổng bàn T, cách biệt s."""
+    a, b = (max((T + s) / 2 * phan, .05), max((T - s) / 2 * phan, .05))
+    P = lambda m: [math.exp(-m) * m ** k / math.factorial(k) for k in range(G)]
+    A, B = P(a), P(b)
+    M = {(i, j): A[i] * B[j] for i in range(G) for j in range(G)}
+    for o, h in {(0, 0): 1 - a * b * RHO, (0, 1): 1 + a * RHO, (1, 0): 1 + b * RHO, (1, 1): 1 - RHO}.items():
+        M[o] *= h
+    t = sum(M.values())
+    return {k: v / t for k, v in M.items()}
+
+
+def _gop(M, f):
+    d = {}
+    for (i, j), p in M.items():
+        d[f(i, j)] = d.get(f(i, j), 0) + p
+    return d
+
+
+def _tim(f, dich, lo, hi):
+    """f tăng dần: chia đôi."""
+    for _ in range(26):
+        g = (lo + hi) / 2
+        lo, hi = (g, hi) if f(g) < dich else (lo, g)
+    return (lo + hi) / 2
+
+
+def suy_ban(hc, tot):
+    """Tổng bàn T và cách biệt s mà giá cả trận đang nói tới. hc, tot: (mốc, xác suất cửa 1)."""
+    T, s = 2.7, 0.0
+    for _ in range(4):
+        T = _tim(lambda t: _an(_gop(_ti_so(t, max(-t + .2, min(t - .2, s))), lambda i, j: i + j), -tot[0]), tot[1], 1.0, 6.5)
+        s = _tim(lambda d: _an(_gop(_ti_so(T, d), lambda i, j: i - j), hc[0]), hc[1], -T + .2, T - .2)
+    return T, s
+
+
+def phu(mk, moc, T, s):
+    """BTTS và kèo bàn hiệp 1 suy từ giá cả trận; mốc không có hệ số thì None."""
+    b = HIEU_CHINH.get((mk, float(moc)))
+    if not b:
+        return None
+    if mk == 'btts':
+        p = sum(v for (i, j), v in _ti_so(T, s).items() if i and j)
+    else:
+        M = _ti_so(T, s, H1)
+        p = _an(_gop(M, lambda i, j: i - j), moc) if mk == 'hc_h1' else _an(_gop(M, lambda i, j: i + j), -moc)
+    z = b[0] + b[1] * _logit(min(max(p, .02), .98)) + b[2] * (T - 2.7) + b[3] * abs(s) + b[4] * s
+    return 1 / (1 + math.exp(-z))
+
+
+def _nb(m, r, n=45):
+    p = r / (r + m)
+    v, ra = p ** r, {}
+    for k in range(n):
+        ra[k] = v
+        v *= (k + r) / (k + 1) * (1 - p)
+    return ra
+
+
+def goc(nha, khach, T, s):
+    """Góc kỳ vọng hai đội. nha, khach: {cf, ca, sf, sa} trung bình 15 trận (góc được, góc chịu, sút, bị sút)."""
+    def m(b, x, y, s):
+        z = (1, math.log(x['cf']), math.log(y['ca']), math.log(x['sf']), math.log(y['sa']), s, abs(s), T)
+        return math.exp(sum(u * v for u, v in zip(b, z)))
+    return m(GOC_NHA, nha, khach, s), m(GOC_KHACH, khach, nha, -s)
+
+
+def goc_p(mk, moc, g):
+    if mk == 'chc':
+        A, B = _nb(g[0], R_HIEU, 40), _nb(g[1], R_HIEU, 40)
+        d = {}
+        for i, p in A.items():
+            for j, q in B.items():
+                d[i - j] = d.get(i - j, 0) + p * q
+        return _an(d, moc)
+    return _an(_nb(sum(g), R_TONG) if mk == 'cor' else _nb(g[mk == 'tgk'], R_DOI), -moc)
+
+
+# ---------- giá các nhà ----------
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'application/json'}
+XBET = {'PL': 88637, 'LL': 127733, 'BL': 96463, 'SA': 110163, 'PT': 3007689, 'NL': 2018750, 'CL': 118587, 'EL': 118593}
+XBET_TEN = {'PL': 'England', 'LL': 'Spain', 'BL': 'Germany', 'SA': 'Italy', 'PT': 'Portugal', 'NL': 'Netherlands', 'CL': 'Champions', 'EL': 'Europa'}
+STAKE = {'PL': ('england', 'premier-league'), 'LL': ('spain', 'la-liga'), 'SA': ('italy', 'serie-a'), 'PT': ('portugal', 'primeira-liga'),
+         'BL': ('germany', 'bundesliga'), 'NL': ('netherlands', 'eredivisie'), 'CL': ('international-clubs', 'uefa-champions-league'),
+         'EL': ('international-clubs', 'uefa-europa-league')}
+BE = {'PL': 'england/premier-league', 'LL': 'spain/laliga', 'BL': 'germany/bundesliga', 'SA': 'italy/serie-a', 'PT': 'portugal/liga-portugal',
+      'NL': 'netherlands/eredivisie', 'CL': 'europe/champions-league', 'EL': 'europe/europa-league', 'J1': 'japan/j1-league'}
+STAKE_MA = {'16': 'hc', '18': 'tot', '29': 'btts', '66': 'hc_h1', '68': 'tot_h1', '166': 'cor', '177': 'h1'}
+
+# Tên đội nhà cái viết khác hẳn FotMob (sau khi qua dinh_danh.doi_key); chữ chung không đủ để coi là cùng đội
+TEN_KHAC = {'internazionale milano': 'inter', 'sporting clube de portugal': 'sporting cp', 'manchester utd': 'manchester united',
+            'ath bilbao': 'athletic club', 'atl madrid': 'atletico madrid', 'dep a coruna': 'deportivo a coruna',
+            'deportivo de a coruna': 'deportivo a coruna', 'hamburger': 'hamburger sv', 'rasenballsport leipzig': 'rb leipzig',
+            'n e c': 'nec nijmegen', 'nijmegen': 'nec nijmegen', 'b monchengladbach': 'borussia monchengladbach', 'g a eagles': 'go ahead eagles',
+            'sittard': 'fortuna sittard', 'psg': 'paris saint germain', 'stade rennais': 'rennes', 'plzen': 'viktoria plzen',
+            'din zagreb': 'dinamo zagreb', 'h beer sheva': 'hapoel be er sheva', 'royale union sg': 'union saint gilloise', 'verdy': 'tokyo verdy'}
+CHU_CHUNG = {'real', 'city', 'united', 'sporting', 'club', 'sc', 'cd', 'de', 'da', 'ac', 'athletic', 'atletico', 'borussia', 'racing',
+             'manchester', 'madrid', 'union', 'sparta', 'dinamo', 'saint', 'fc', 'sv', 'osaka', 'tokyo', 'yokohama', 'milan', 'berlin', 'vitoria'}
+
+
+def _lay(url, body=None):
+    r = urllib.request.Request(url, json.dumps(body).encode() if body else None, dict(UA, **({'Content-Type': 'application/json'} if body else {})))
+    with urllib.request.urlopen(r, timeout=8) as f:
+        return json.loads(f.read())
+
+
+def _ghep(ten, ung_vien):
+    """Khớp một cặp đội với danh sách của nhà cái (tên viết khác nhau): cả hai đội cùng giống và chỉ một trận hợp nhất."""
+    def khoa(n):
+        n = doi_key(n)
+        return TEN_KHAC.get(n, n)
+
+    def giong(a, b):
+        a, b = khoa(a), khoa(b)
+        if a == b:
+            return 1.0
+        x, y = set(a.split()), set(b.split())
+        return .9 if (x <= y or y <= x or (x & y) - CHU_CHUNG) else difflib.SequenceMatcher(None, a, b).ratio()
+    diem = sorted(((min(giong(ten[0], u[0]), giong(ten[1], u[1])), i) for i, u in enumerate(ung_vien)), reverse=True)
+    if not diem or diem[0][0] < .88 or len(diem) > 1 and diem[1][0] == diem[0][0]:
+        return None
+    return diem[0][1]
+
+
+def _them(b, mk, moc, cua, gia):
+    if gia and gia > 1:
+        b.setdefault(mk, {}).setdefault(float(moc) + 0.0, [None, None])[cua] = float(gia)
+
+
+def doc_xbet(v, b, goc_=False, h1=False):
+    """Đọc một bảng GetGameZip của 1xBet vào b = {mã: {mốc: [giá cửa 1, giá cửa 2]}}; mốc chấp ghi theo đội nhà."""
+    tong, chap = (('h1', None) if h1 else ('cor', 'chc')) if goc_ else (('tot_h1', 'hc_h1') if h1 else ('tot', 'hc'))
+    MA = {17: {9: (tong, 0, 1), 10: (tong, 1, 1)}, 99: {3827: (tong, 0, 1), 3828: (tong, 1, 1)},
+          2: {7: (chap, 0, 1), 8: (chap, 1, -1)}, 2854: {3829: (chap, 0, 1), 3830: (chap, 1, -1)}}
+    if goc_ and not h1:
+        MA |= {15: {11: ('tgn', 0, 1), 12: ('tgn', 1, 1)}, 62: {13: ('tgk', 0, 1), 14: ('tgk', 1, 1)}}
+    if not goc_ and not h1:
+        MA[19] = {180: ('btts', 0, 0), 181: ('btts', 1, 0)}
+    for g in v.get('GE') or ():
+        for x in (x for cot in g.get('E') or () for x in cot):
+            mk, cua, dau = MA.get(g['G'], {}).get(x['T'], (None, 0, 0))
+            if mk and not x.get('B'):
+                _them(b, mk, .5 if mk == 'btts' else (x.get('P') or 0) * dau, cua, x.get('C'))
+    return b
+
+
+def gia_xbet(giai, tran):
+    """{i: bảng giá} cho các trận [(nhà, khách, giờ UTC)]; mỗi trận tối đa 4 lần gọi."""
+    G = 'https://1xbet.com/service-api/LineFeed/'
+    ds = _lay(f'{G}Get1x2_VZip?sports=1&champs={XBET[giai]}&count=50&lng=en&mode=4&getEmpty=true').get('Value') or []
+    ds = [x for x in ds if XBET_TEN[giai] in str(x.get('L')) and x.get('O1') and x.get('O2') and not x.get('TG')]
+    ra = {}
+    zip_ = lambda i: _lay(f'{G}GetGameZip?id={i}&lng=en&isSubGames=true&GroupEvents=true&countevents=1000&grMode=4&country=1').get('Value') or {}
+    for i, (nha, khach, kick) in enumerate(tran):
+        gan = [x for x in ds if abs(x['S'] - utc(kick).timestamp()) <= 3 * 3600]
+        k = _ghep((nha, khach), [(x['O1'], x['O2']) for x in gan])
+        if k is None:
+            continue
+        v = zip_(gan[k]['CI'])
+        b = doc_xbet(v, {})
+        for s in v.get('SG') or ():
+            loai, hiep, ten = s.get('TG') or '', s.get('P') or 0, s.get('PN') or ''
+            if loai in ('', 'Corners') and (hiep == 1 or loai and not hiep and not ten):
+                doc_xbet(zip_(s['CI']), b, goc_=bool(loai), h1=hiep == 1)
+        ra[i] = b
+    return ra
+
+
+def gia_stake(giai, tran):
+    q = ('query($c:String!,$t:String!,$g:[String!]!){slugTournament(sport:"soccer",category:$c,tournament:$t){fixtureList(type:active,limit:40)'
+         '{data{... on SportFixtureDataMatch{startTime competitors{name}}} groups(groups:$g,status:[active]){templates(limit:60){extId '
+         'markets(limit:60){status specifiers outcomes{active odds}}}}}}}')
+    c, t = STAKE[giai]
+    d = _lay('https://stake.com/_api/v1/graphql', dict(query=q, variables=dict(c=c, t=t, g=['goals', 'AsianLines', 'CardsCorners'])))
+    return doc_stake(((d.get('data') or {}).get('slugTournament') or {}).get('fixtureList') or [], tran)
+
+
+def doc_stake(ds, tran):
+    ds = [f for f in ds if len((f.get('data') or {}).get('competitors') or ()) == 2]
+    ra = {}
+    for i, (nha, khach, kick) in enumerate(tran):
+        gan = [f for f in ds if abs((parsedate_to_datetime(f['data']['startTime']) - utc(kick)).total_seconds()) <= 3 * 3600]
+        k = _ghep((nha, khach), [tuple(c['name'] for c in f['data']['competitors']) for f in gan])
+        if k is None:
+            continue
+        b = ra[i] = {}
+        for t in (t for g in gan[k]['groups'] for t in g['templates'] if t['extId'] in STAKE_MA):
+            for m in t['markets']:
+                moc = re.fullmatch(r'(?:total|hcp)=(-?[\d.]+)', m.get('specifiers') or '')
+                mk = STAKE_MA[t['extId']]
+                if m['status'] == 'active' and len(m['outcomes']) == 2 and (moc or mk == 'btts'):
+                    for cua, o in enumerate(m['outcomes']):
+                        if o['active']:
+                            _them(b, mk, moc[1] if moc else .5, cua, o['odds'])
+    return ra
+
+
+def doc_365(o, bang_):
+    """Đọc các bảng so giá BetExplorer {'ah'|'ou'|'bts': html} của một trận, lấy cột bet365."""
+    for loai, h in bang_.items():
+        mk = {'ah': 'hc', 'ou': 'tot', 'bts': 'btts'}[loai]
+        for r in re.findall(r'<tr[^>]*data-bid="549"[^>]*>(.*?)</tr>', h or '', re.S):
+            g = re.findall(r'data-odd="([\d.]+)"', r)
+            m = re.search(r'doubleparameter[^>]*>\s*([-+\d., ]+)', r)
+            if len(g) == 2 and (m or mk == 'btts'):
+                moc = [float(x) for x in m[1].split(',')] if m and mk != 'btts' else [.5]
+                for cua in (0, 1):
+                    _them(o, mk, sum(moc) / len(moc), cua, float(g[cua]))
+    return o
+
+
+def gia_365(giai, tran):
+    G = 'https://www.betexplorer.com'
+    lay = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=dict(UA, **{'X-Requested-With': 'XMLHttpRequest'})), timeout=8).read().decode()
+    h = lay(f'{G}/football/{BE[giai]}/fixtures/')
+    ds = [(n, k, i) for i, n, k in re.findall(r'href="/football/[^"]+/([A-Za-z0-9]{8})/"[^>]*>\s*<span>([^<]+)</span>\s*-\s*<span>([^<]+)</span>', h)]
+
+    def mot(x):
+        k = _ghep(x[:2], [d[:2] for d in ds])
+        if k is None:
+            return {}
+        return doc_365({}, {b: json.loads(lay(f'{G}/match-odds/{ds[k][2]}/1/{b}/odds/?lang=en')).get('odds') for b in ('ah', 'ou', 'bts')})
+    with ThreadPoolExecutor(3) as ex:
+        return {i: b for i, b in enumerate(ex.map(mot, tran)) if b}
+
+
+def lay_gia(giai, tran):
+    """Giá ba nhà cho các trận [(nhà, khách, giờ UTC)] của một giải → ([{nhà cái: bảng}], [nhà cái lỗi]). Tổng cộng không quá 45 giây."""
+    def pin():
+        luc = dt.datetime.now(dt.timezone.utc)
+        ds = [t for n in sorted({ngay_vn(k) for *_, k in tran}) for t in chup_gia.anh(giai, n, luc)]
+        ra = {}
+        for i, x in enumerate(tran):
+            t = next((t for t in ds if cung_tran(*x, t['nha'], t['khach'], t['start'])), None)
+            if t:
+                ra[i] = {mk: {float(m[0]): [m[1], m[2]] for m in v} for mk, v in t['gia'].items() if mk in NHOM}
+                ra[i]['chinh'] = {mk: float(m[0]) for mk, v in t['gia'].items() for m in v if m[3]}
+        return ra
+    viec = {'Pinnacle': pin}
+    if giai in XBET:
+        viec['1xBet'] = lambda: gia_xbet(giai, tran)
+    if giai in STAKE:
+        viec['Stake'] = lambda: gia_stake(giai, tran)
+    if giai in BE:
+        viec['bet365'] = lambda: gia_365(giai, tran)
+    ex = ThreadPoolExecutor(len(viec))
+    cho, het, ra, loi = {k: ex.submit(f) for k, f in viec.items()}, time.time() + 45, [{} for _ in tran], []
+    for k, f in cho.items():
+        try:
+            for i, b in f.result(timeout=max(.1, het - time.time())).items():
+                ra[i][k] = b
+        except Exception:
+            loi.append(k)
+    ex.shutdown(wait=False, cancel_futures=True)
+    return ra, loi
+
+
+# ---------- soi kèo ----------
+def ngay_vn(kick):
+    return utc(kick).astimezone(VN).date().isoformat()
+
+
+def phong_do(o, thu_muc=None):
+    """Trung bình góc và cú sút 15 trận của hai đội, đọc tệp phong độ của lượt phân tích; thiếu dưới 5 trận thì None."""
+    n = ngay_vn(o['kick'])
+    f = Path(thu_muc or ROOT / 'results') / f"phong_do_{o['tab']}_{n[8:]}-{n[5:7]}.json"
+    if not f.exists():
+        return None
+    dong, ra = json.loads(f.read_text(encoding='utf-8')), []
+    for doi in o['lab'].replace(' (Khách)', '').split(' (Nhà) – '):
+        x = []
+        for r in dong:
+            sut = re.fullmatch(r'(\d+)–(\d+)', str(r[21])) if len(r) > 21 else None
+            if r[1] == f"{doi} • {o['lab']}" and re.fullmatch(r'\d\d/\d\d/\d{4}', str(r[2])) and sut and all(isinstance(v, (int, float)) for v in r[12:14]):
+                x.append((r[12], r[13], int(sut[1]), int(sut[2])))
+        if len(x) < 5:
+            return None
+        ra.append(dict(zip(('cf', 'ca', 'sf', 'sa'), (max(sum(c) / len(x), .5) for c in zip(*x)))))
+    return ra
+
+
+def _cong_bang(g):
+    return (1 / g[0]) / (1 / g[0] + 1 / g[1]) if g and g[0] and g[1] else None
+
+
+def cong_bang(gia, may_h1=None, pd=None):
+    """{mã: {mốc: (giá hợp lý cửa 1, riêng Pinnacle)}} ở mọi mốc Pinnacle đang mở mà nhóm đó có đủ số liệu."""
+    P = gia.get('Pinnacle') or {}
+    chinh = P.get('chinh') or {}
+    pin = {mk: {m: _cong_bang(g) for m, g in P.get(mk, {}).items() if _cong_bang(g)} for mk in NHOM}
+    T = s = g = None
+    if chinh.get('hc') in pin['hc'] and chinh.get('tot') in pin['tot']:
+        T, s = suy_ban((chinh['hc'], pin['hc'][chinh['hc']]), (chinh['tot'], pin['tot'][chinh['tot']]))
+        g = goc(*pd, T, s) if pd else None
+    ra = {}
+    for mk, moc in pin.items():
+        for m, p in moc.items():
+            if NHOM[mk] == 1:
+                rieng = p
+            elif NHOM[mk] == 2:
+                rieng = phu(mk, m, T, s) if T else None
+            elif NHOM[mk] == 3:
+                rieng = goc_p(mk, m, g) if g else None
+            else:
+                rieng = may_h1[1] if may_h1 and may_h1[0] == m else None
+            if rieng is not None:
+                ra.setdefault(mk, {})[m] = ((p + rieng) / 2, p)
+    return ra
+
+
+def soi(gia, may_h1=None, pd=None):
+    """Soi mọi loại, mọi mốc, mọi nhà: {'chon': [kèo], 'xet': {mã: [mốc chính, giá hợp lý, riêng Pinnacle]}, 'thieu': [mã]}."""
+    cb = cong_bang(gia, may_h1, pd)
+    chinh = (gia.get('Pinnacle') or {}).get('chinh') or {}
+    chon, xet, thieu = [], {}, []
+    for mk in NHOM:
+        if not cb.get(mk):
+            thieu.append(mk)
+            continue
+        m0 = chinh.get(mk) if chinh.get(mk) in cb[mk] else min(cb[mk], key=lambda m: abs(cb[mk][m][1] - .5))
+        xet[mk] = [m0, *(round(x, 5) for x in cb[mk][m0])]
+        lech = {nha: sorted(_cong_bang(g) - cb[mk][m][1] for m, g in b.get(mk, {}).items() if m in cb[mk] and _cong_bang(g)) for nha, b in gia.items()}
+        tot = None
+        for m, (p, pin) in cb[mk].items():
+            for nha, b in gia.items():
+                g = b.get(mk, {}).get(m)
+                rieng = _cong_bang(g)
+                if rieng is None or abs(rieng - pin) > LECH_MAX:        # thiếu một cửa hoặc lệch quá: không tin mốc này của nhà đó
+                    continue
+                if len(lech[nha]) > 2 and abs(rieng - pin - lech[nha][len(lech[nha]) // 2]) > LECH_BANG:      # bậc giá gãy
+                    continue
+                for cua in (0, 1):
+                    q = p if cua == 0 else 1 - p
+                    ev = q * g[cua] - 1
+                    if P_MIN <= q <= P_MAX and ev >= EV_MIN and (tot is None or ev > tot['ev']):
+                        tot = dict(mk=mk, side=cua, line=m, odds=g[cua], nha=nha, p=round(q, 5), pin=round(pin if cua == 0 else 1 - pin, 5), ev=round(ev, 5))
+        if tot:
+            chon.append(tot)
+    return dict(chon=sorted(chon, key=lambda k: -k['ev']), xet=xet, thieu=thieu)
+
+
+def trong_dot(o):
+    return o.get('mk') == 'hc' and o.get('kick') and o.get('mid') and TU <= ngay_vn(o['kick']) <= DEN
+
+
+def quet(keo, lay=lay_gia, thu_muc=None):
+    """Soi mọi trận trong danh sách kèo: {mid: kết quả soi + nhà cái có giá}. Trận đã đá thì bỏ."""
+    luc = dt.datetime.now(dt.timezone.utc)
+    hc = [o for o in keo if trong_dot(o) and (utc(o['kick']) > luc or lay is not lay_gia)]
+    h1 = {}
+    for o in keo:
+        if o.get('mk') == 'h1' and o.get('odds') and o.get('ev') is not None and o.get('line') is not None:
+            p = (1 + o['ev']) / o['odds']
+            h1[o['mid']] = (float(o['line']), p if o['side'] == 0 else 1 - p)
+    ra = {}
+    for giai in sorted({o['tab'] for o in hc}):
+        ds = [o for o in hc if o['tab'] == giai]
+        gia, loi = lay(giai, [(*o['lab'].replace(' (Khách)', '').split(' (Nhà) – '), o['kick']) for o in ds])
+        for o, g in zip(ds, gia):
+            ra[o['mid']] = dict(soi(g, h1.get(o['mid']), phong_do(o, thu_muc)), nha=[k for k in g if g[k]], loi=loi,
+                                luc=f'{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}')
+    return ra
+
+
+def gan(keo, chot=True):
+    """Lượt chốt: gắn kết quả soi vào dòng chấp bàn của từng trận để hồ sơ ngày giữ lại. Lỗi ở đây không được làm hỏng lượt chốt."""
+    try:
+        q = quet(keo)
+        for o in keo:
+            if o.get('mk') == 'hc' and o.get('mid') in q:
+                o['qb2'] = dict(q[o['mid']], chot=chot)
+    except Exception as exc:
+        print(f'Quant B mở rộng: chưa soi được – {exc}', file=sys.stderr)
+
+
+# ---------- mục riêng trong tin ----------
+def _so(v, p=1):
+    return f'{v:+.{p}f}'.replace('.', ',').replace('-', '−')
+
+
+def _gia(v):
+    x = f'{v:.3f}'
+    return (x[:-1] if x.endswith('0') else x).replace('.', ',')
+
+
+def ten_keo(lab, k):
+    return DT.cua(dict(k, lab=lab)).replace(' FT', '') if k['mk'] in ('hc', 'tot') else DT.cua(dict(k, lab=lab))
+
+
+def muc_tin(keo, chot=False, so=None, q=None):
+    """Các dòng nối vào sau mục QUANT B cũ. Lượt phân tích: soi ngay, ghi là dự kiến; lượt chốt: đọc bản đã gắn."""
+    hc = sorted((o for o in keo if trong_dot(o)), key=lambda o: (utc(o['kick']), o['lab']))
+    if not hc:
+        return []
+    try:
+        if q is None:
+            q = {o['mid']: o['qb2'] for o in hc if o.get('qb2')} if chot else quet(keo)
+        ra = ['Quant B, đủ loại kèo, chọn trên giấy theo giá tốt nhất ' + ('(vào lúc T−20, 1R mỗi kèo):' if chot else '(dự kiến, chỉ tính khi chốt T−20):')]
+        khong, thieu, trong, loi = [], [], [], set()
+        for o in hc:
+            tran, r = o['lab'].replace(' (Nhà)', '').replace(' (Khách)', ''), q.get(o['mid'])
+            loi |= set((r or {}).get('loi') or ())
+            if not r or 'Pinnacle' not in r['nha']:
+                trong.append(tran)
+                continue
+            if r['chon']:
+                ra.append(f"• {utc(o['kick']).astimezone(VN):%H:%M} {tran}: " + ', '.join(
+                    f"{ten_keo(o['lab'], k)} @{_gia(k['odds'])} {k['nha']} (giá hợp lý {_gia(1 / k['p'])})" for k in r['chon']))
+            else:
+                khong.append(tran)
+            if r['thieu']:
+                thieu.append(f"{tran} thiếu số {', '.join(TEN[m] for m in r['thieu'])}")
+        if khong:
+            ra.append('• Không có kèo nào đủ lời: ' + ', '.join(khong) + '.')
+        if trong:
+            ra.append('• Chưa có giá để soi: ' + ', '.join(trong) + '.')
+        nha = [n for n in ('Pinnacle', '1xBet', 'Stake', 'bet365') if any(n in (q.get(o['mid']) or {}).get('nha', ()) for o in hc)]
+        if nha:
+            ra.append(f"• Đã soi {len(NHOM)} loại kèo mỗi trận ở {', '.join(nha)}" + ('; ' + '; '.join(thieu) if thieu else '')
+                      + (f"; lỗi lấy giá {', '.join(sorted(loi))}" if loi else '') + '.')
+        if chot:
+            ra.append(tien_do((so if so is not None else doc_so())['keo']))
+        return ra
+    except Exception as exc:
+        return [f'• Quant B, đủ loại kèo: chưa lập được, {exc}']
+
+
+# ---------- sổ, chấm, tổng kết ----------
+def cham(k, az):
+    """(chữ, lãi 1R, số dùng để chấm cửa 1) theo ô kết quả 'H1 1–0 | FT 2–1 | Góc H1 5 | Góc FT 6–4 = 10'; thiếu số thì None."""
+    cap = lambda nhan: (m := re.search(rf'(?:^|\| ){nhan} (\d+)[–-](\d+)', az or '')) and (int(m[1]), int(m[2]))
+    mk = k['mk']
+    if mk == 'h1':
+        m = re.search(r'Góc H1 (\d+)(?:\.0)?(?= |$)', az or '')
+        v = int(m[1]) if m else None
+    else:
+        x = cap('Góc FT' if NHOM[mk] == 3 else 'H1' if mk.endswith('_h1') else 'FT')
+        v = None if not x else x[0] - x[1] if mk in CHAP else x[0] if mk == 'tgn' else x[1] if mk == 'tgk' else int(min(x) > 0) if mk == 'btts' else sum(x)
+    if v is None:
+        return None
+    hieu = (v + k['line'] if mk in CHAP else v - k['line']) * (1 if k['side'] == 0 else -1)
+    phan = [hieu] if abs(hieu * 2 % 1) < .01 else [hieu - .25, hieu + .25]
+    thang = sum((x > 1e-9) - (x < -1e-9) for x in phan) / len(phan)
+    rr = sum(k['odds'] - 1 if x > 1e-9 else -1 if x < -1e-9 else 0 for x in phan) / len(phan)
+    return {1: 'Thắng', .5: 'Thắng nửa', 0: 'Hoàn', -.5: 'Thua nửa', -1: 'Thua'}[thang], rr
+
+
+def gia_dong(r, k, anh):
+    """Giá hợp lý Pinnacle của cửa đã vào ở ảnh cuối trong 10 phút trước giờ đá, đúng mốc."""
+    nha, khach = r['lab'].replace(' (Khách)', '').split(' (Nhà) – ')
+    for a in anh:
+        con = (utc(r['kick']) - utc(a['luc_utc'])).total_seconds()
+        if a['giai'] != r['tab'] or not 0 < con <= 60 * PHUT:
+            continue
+        t = next((t for t in a['tran'] if cung_tran(nha, khach, r['kick'], t['nha'], t['khach'], t['start'])), None)
+        g = next((g for g in (t or {}).get('gia', {}).get(k['mk'], ()) if g[0] == k['line']), None)
+        if g:
+            p = _cong_bang(g[1:3])
+            return round(p if k['side'] == 0 else 1 - p, 5)
+    return None
+
+
+def doc_so():
+    return json.loads(SO.read_text(encoding='utf-8')) if SO.exists() else dict(keo={})
+
+
+def noi(so, dong, anh=()):
+    """Nối các dòng chấp bàn đã chấm (mang qb2 của lượt chốt) vào sổ. Kèo có trong sổ thì khóa, chỉ điền giá đóng và kết quả còn thiếu."""
+    for o in dong:
+        q = o.get('qb2')
+        if not trong_dot(o) or not q or not q.get('chot') or utc(q['luc']) >= utc(o['kick']):
+            continue
+        r = so.setdefault(o['mid'], dict(tab=o['tab'], lab=o['lab'], kick=o['kick'], luc=q['luc'], nha=q['nha'], chon=q['chon'], xet=q['xet']))
+        for k in r['chon']:
+            if 'dong' not in k and (p := gia_dong(r, k, anh)):
+                k['dong'] = p
+            if 'kq' not in k and (c := cham(k, o.get('az'))):
+                k['kq'], k['rr'] = c[0], round(c[1], 4)
+        if 'az' not in r and re.search(r'FT \d', o.get('az') or ''):
+            r['az'] = o['az']
+    return so
+
+
+def nap(thu_muc=None):
+    d = doc_so()
+    cu, dong = json.dumps(d, sort_keys=True), []
+    for f in sorted(Path(thu_muc or ROOT / 'results').glob('ket_qua_*.json')):
+        q = json.loads(f.read_text(encoding='utf-8'))
+        if isinstance(q, dict) and str(q.get('ngay')) >= TU:
+            dong += q.get('keo') or []
+    noi(d['keo'], dong, DL.doc_anh(TU, DEN) if dong else ())
+    if json.dumps(d, sort_keys=True) != cu:
+        SO.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+    return d
+
+
+def khoang(cum, lan=10000):
+    """Khoảng 98,75% của trung bình mỗi kèo, lấy mẫu lại theo trận. cum: [[giá trị các kèo cùng trận]]."""
+    if len(cum) < 10:
+        return None
+    r, c = random.Random(28), [(sum(x), len(x)) for x in cum]
+    tb = sorted((lambda z: sum(a for a, _ in z) / sum(n for _, n in z))(r.choices(c, k=len(c))) for _ in range(lan))
+    return tb[int(lan * .00625)], tb[int(lan * .99375)]
+
+
+def xet(so, nhom, luc=None):
+    """Tiến độ một nhóm: dict(nhan, n, thieu, gia = giá vào so với giá đóng, rr, khoang). Đủ số kèo đo được thì chốt trên đúng số kèo đầu đó."""
+    luc = luc or dt.datetime.now(dt.timezone.utc)
+    do_duoc = 'dong' if nhom == 1 else 'rr'
+    ds, n = [], 0
+    for r in sorted(so.values(), key=lambda r: (utc(r['kick']), r['lab'])):
+        for k in r['chon']:
+            if NHOM[k['mk']] == nhom and n < DU_KEO[nhom] and utc(r['kick']) <= luc:
+                ds.append((r, k))
+                n += do_duoc in k
+    tri = lambda k: k['odds'] * k['dong'] - 1 if nhom == 1 else k['rr']
+    cum = {}
+    for r, k in ds:
+        if do_duoc in k:
+            cum.setdefault((r['kick'], r['lab']), []).append(tri(k))
+    v, thieu, kh = [x for c in cum.values() for x in c], len(ds) - n, khoang(list(cum.values()))
+    if n == DU_KEO[nhom]:
+        nhan = 'KHÔNG KẾT LUẬN, thiếu số quá 10%' if thieu > THIEU_MAX * len(ds) else 'ĐẠT' if kh and kh[0] > 0 else 'CHƯA ĐẠT'
+    else:
+        nhan = 'CHƯA ĐỦ BẰNG CHỨNG' if luc.astimezone(VN).date().isoformat() > DEN else 'ĐANG ĐO'
+    dong = [k['odds'] * k['dong'] - 1 for _, k in ds if 'dong' in k]
+    rr = [k['rr'] for _, k in ds if 'rr' in k]
+    return dict(nhan=nhan, n=n, thieu=thieu, tb=sum(v) / len(v) if v else None, khoang=kh, gia=sum(dong) / len(dong) if dong else None,
+                keo=len(ds), da_cham=len(rr), rr=sum(rr))
+
+
+def tien_do(so, luc=None):
+    """Một dòng: số kèo và lãi lỗ từng nhóm."""
+    ra = []
+    for n in TEN_NHOM:
+        x = xet(so, n, luc)
+        if x['keo']:
+            ra.append(f"{TEN_NHOM[n]} {x['n']}/{DU_KEO[n]} kèo, {_so(x['rr'], 2)}R" + ('' if x['nhan'] == 'ĐANG ĐO' else f" ({x['nhan']})"))
+    return 'Sổ kèo chọn tới nay: ' + ('; '.join(ra) + '.' if ra else 'chưa có kèo nào chấm xong.')
+
+
+# ---------- tab Sheet ----------
+D_NHOM, D_TUAN, D_CT = 6, 14, 30        # dòng đầu của ba bảng
+DAU_NHOM = ['Nhóm kèo', '', '', 'Kèo đã chọn', 'Đo xong', 'Cần đủ', 'Lãi lỗ (1R mỗi kèo)', 'Giá vào so với giá hợp lý sát giờ', 'Xét bằng', 'Trung bình', 'Khoảng 98,75%', 'Đọc']
+DAU_TUAN = ['Tuần', 'Trận đã soi', 'Kèo đã chọn', *(TEN_NHOM[n] for n in TEN_NHOM), 'Lãi lỗ tuần', 'Lãi lỗ cộng dồn', '', '', '']
+DAU_CT = ['Tuần', 'Giờ đá (VN)', 'Giải', 'Trận', 'Kèo vào lúc T−20', 'Nhà cái', 'Giá vào', 'Giá hợp lý lúc vào', 'Lời dự kiến', 'Giá hợp lý sát giờ đá', 'Kết quả', 'RR (1R)']
+
+
+def bang(d, tuan, luc=None):
+    """Toàn bộ chữ của tab: {ô: chữ}. Dựng lại từ sổ mỗi lần nên chạy lại không nhân đôi."""
+    so, tuan, o = d['keo'], sorted(tuan), {}
+    if len(tuan) > QB.SO_TUAN:
+        raise ValueError(f'quá {QB.SO_TUAN} tuần, bảng tuần không đủ chỗ')
+    pt = lambda v: '—' if v is None else _so(100 * v) + '%'
+
+    def dong(r, v):
+        for c in range(12):
+            o[f'{QB.COT[c]}{r}'] = v[c] if c < len(v) else ''
+
+    def lai(ks):
+        v = [k['rr'] for k in ks if 'rr' in k]
+        return f'{_so(sum(v), 2)}R ({len(v)} kèo)' if v else '—'
+    o['A1'] = 'QUANT B • MỌI LOẠI KÈO (chạy thử, chưa áp vào kèo thật)'
+    o['A2'] = ('Chạy trên giấy từ trận 29/12/2026, vào lúc T−20 khi đã có đội hình chính thức. Mỗi loại kèo một cách tính giá hợp lý riêng, rồi mua ở nhà cái '
+               'trả cao nhất trong Pinnacle, 1xBet, Stake, bet365. Không có kèo thẻ. Cập nhật mỗi lần anh bảo tính RR tuần.')
+    o[f'A{D_NHOM - 2}'] = '1. TỪNG NHÓM KÈO'
+    dong(D_NHOM - 1, DAU_NHOM)
+    for i, n in enumerate(TEN_NHOM):
+        x = xet(so, n, luc)
+        dong(D_NHOM + i, [TEN_NHOM[n], '', '', str(x['keo']), str(x['n']), str(DU_KEO[n]), f"{_so(x['rr'], 2)}R" if x['da_cham'] else '—', pt(x['gia']),
+                          'Giá vào' if n == 1 else 'Lãi lỗ', pt(x['tb']), f"{pt(x['khoang'][0])} tới {pt(x['khoang'][1])}" if x['khoang'] else 'Chưa đủ 10 trận',
+                          'Chưa kết luận' if x['nhan'] == 'ĐANG ĐO' else x['nhan']])
+    o[f'A{D_TUAN - 2}'] = '2. TỔNG KẾT TỪNG TUẦN'
+    dong(D_TUAN - 1, DAU_TUAN)
+    for i in range(QB.SO_TUAN):
+        if i >= len(tuan):
+            dong(D_TUAN + i, [])
+            continue
+        t = tuan[i]
+        w = [r for r in so.values() if t[0] <= ngay_vn(r['kick']) <= t[1]]
+        k, cd = [k for r in w for k in r['chon']], [k for r in so.values() if ngay_vn(r['kick']) <= t[1] for k in r['chon']]
+        dong(D_TUAN + i, [QB._ten_tuan(t), str(len(w)), str(len(k)), *(lai([x for x in k if NHOM[x['mk']] == n]) for n in TEN_NHOM), lai(k), lai(cd)])
+    o[f'A{D_CT - 2}'] = '3. CHI TIẾT TỪNG KÈO'
+    dong(D_CT - 1, DAU_CT)
+    ct = [(r, k) for r in sorted(so.values(), key=lambda r: (utc(r['kick']), r['lab'])) for k in r['chon']]
+    for i, (r, k) in enumerate(ct):
+        dong(D_CT + i, [QB._tuan_cua(r, tuan), f"{utc(r['kick']).astimezone(VN):%d/%m %H:%M}", GIAI[r['tab']]['tab'], r['lab'].replace(' (Nhà)', '').replace(' (Khách)', ''),
+                        ten_keo(r['lab'], k), k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), _gia(1 / k['dong']) if 'dong' in k else 'Thiếu giá',
+                        k.get('kq') or 'Chờ', _so(k['rr'], 2) + 'R' if 'rr' in k else '—'])
+    for i in range(len(ct), len(ct) + 5):
+        dong(D_CT + i, [])
+    return o
+
+
+def dung_tab():
+    """Requests tạo tab và định dạng, chỉ dùng một lần. Cùng kiểu với tab 'Quant B chạy thử'."""
+    return QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM)), (D_TUAN, QB.SO_TUAN)],
+                        [(r, 0, 3) for r in range(D_NHOM - 1, D_NHOM + len(TEN_NHOM))])
+
+
+def main(argv):
+    if argv[:1] == ['soi']:
+        E = json.loads((ROOT / f'results/engine_{argv[1][8:]}-{argv[1][5:7]}.json').read_text(encoding='utf-8'))
+        giai = argv[2].split(',') if len(argv) > 2 else list(GIAI)
+        print(*muc_tin([o for o in E if o['tab'] in giai]), sep='\n')
+        return
+    if argv[:1] == ['dung-tab']:
+        Path(argv[1]).write_text(json.dumps([dict(requests=dung_tab())], ensure_ascii=False), encoding='utf-8')
+        return
+    d = nap()
+    if argv[:1] == ['tuan']:                                            # các tuần lấy từ sổ Quant B cũ, chạy sau quant_b.py tuan
+        k = dict(QB.ke_hoach(bang(d, QB.doc_so()['tuan'])), tab=TAB)
+        Path(argv[1]).write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding='utf-8')
+        print(f"Kế hoạch ghi tab '{TAB}': {len(k['changes'])} ô → {argv[1]}")
+    print(tien_do(d['keo']))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

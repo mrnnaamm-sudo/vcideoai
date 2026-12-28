@@ -3952,5 +3952,74 @@ def _ca_quant_b():
 CASES+=[('0','Quant B chạy thử (Nam 28/12) – khóa giá lượt phân tích đầu, đo bằng ảnh Pinnacle sát giờ, xét một lần ở 150 kèo, không đổi tier/R',_ca_quant_b)]
 
 
+def _ca_quant_b2():
+    """Quant B đủ loại kèo (Nam 28/12): giá hợp lý từng nhóm, bỏ giá gãy, một kèo mỗi loại, chỉ vào sổ từ lượt chốt trước giờ đá, chấm đúng 10 loại."""
+    import datetime as dt
+    from rules import quant_b as Q1, quant_b2 as Q
+    U = dt.timezone.utc
+    gan = lambda a, b, e=1e-3: abs(a - b) < e
+    # đọc bảng giá ba nhà; mốc chấp ghi theo đội nhà
+    X = lambda *g: dict(GE=[dict(G=n, E=[[dict(T=t, P=p, C=c) for t, p, c in cot] for cot in e]) for n, e in g])
+    b = Q.doc_xbet(X((17, [[(9, 2.5, 1.9)], [(10, 2.5, 2.0)]]), (2, [[(7, None, 1.8), (7, -1, 3.0)], [(8, None, 2.1), (8, 1, 1.4)]]), (19, [[(180, None, 1.7)], [(181, None, 2.1)]])), {})
+    Q.doc_xbet(X((15, [[(11, 4.5, 1.8)], [(12, 4.5, 2.0)]]), (2854, [[(3829, -0.5, 1.9)], [(3830, 0.5, 1.95)]])), b, goc_=True)
+    Q.doc_xbet(X((99, [[(3827, 4.5, 1.85)], [(3828, 4.5, 1.95)]])), b, goc_=True, h1=True)
+    ok = b == dict(tot={2.5: [1.9, 2.0]}, hc={0.0: [1.8, 2.1], -1.0: [3.0, 1.4]}, btts={0.5: [1.7, 2.1]}, tgn={4.5: [1.8, 2.0]}, chc={-0.5: [1.9, 1.95]}, h1={4.5: [1.85, 1.95]})
+    tran = [('Hull City', 'Leeds United', '2026-12-29T19:30:00Z')]
+    st = [dict(data=dict(startTime='Tue, 29 Dec 2026 19:30:00 GMT', competitors=[dict(name='Hull'), dict(name='Leeds')]), groups=[dict(templates=[
+        dict(extId='16', markets=[dict(status='active', specifiers='hcp=-0.25', outcomes=[dict(active=True, odds=2.1), dict(active=True, odds=1.75)]),
+                                  dict(status='suspended', specifiers='hcp=0', outcomes=[dict(active=True, odds=9), dict(active=True, odds=9)])])])])]
+    ok &= Q.doc_stake(st, tran) == {0: dict(hc={-0.25: [2.1, 1.75]})} and Q.doc_stake(st, [('Hull City', 'Everton', tran[0][2])]) == {}
+    h = ''.join(f'<tr data-bid="{i}"><td class="table-main__doubleparameter">{m}</td><td data-odd="{x}"></td><td data-odd="{y}"></td></tr>'
+                for i, m, x, y in ((549, '0, -0.5', 2.1, 1.7), (549, '+1', 1.5, 2.5), (851, '+1', 9, 9)))
+    ok &= Q.doc_365({}, dict(ah=h)) == dict(hc={-0.25: [2.1, 1.7], 1.0: [1.5, 2.5]})
+    ds = [('Manchester Utd', 'Inter'), ('Manchester City', 'Sporting Clube de Portugal'), ('Home', 'Away')]
+    ok &= [Q._ghep(t, ds) for t in (('Manchester United', 'Internazionale'), ('Manchester City', 'Sporting CP'), ('Manchester City', 'Inter'))] == [0, 1, None]
+    # giá hợp lý: suy ngược rồi tính lại phải ra đúng giá cả trận; hiệu 0 và đối xứng
+    T, s = Q.suy_ban((-0.5, 0.55), (2.5, 0.53))
+    M = Q._ti_so(T, s)
+    ok &= gan(Q._an(Q._gop(M, lambda i, j: i - j), -0.5), 0.55) and gan(Q._an(Q._gop(M, lambda i, j: i + j), -2.5), 0.53) and gan(sum(M.values()), 1, 1e-9)
+    ok &= .4 < Q.phu('btts', .5, T, s) < .65 and Q.phu('tot_h1', 1.0, T, s) > Q.phu('tot_h1', 1.25, T, s) and Q.phu('hc_h1', 2.5, T, s) is None
+    g = Q.goc(dict(cf=6, ca=4, sf=15, sa=10), dict(cf=4, ca=6, sf=10, sa=15), 2.7, 0.5)
+    ok &= g[0] > g[1] and 9 < sum(g) < 12 and Q.goc_p('chc', -1.5, g) < Q.goc_p('chc', 0.0, g) and gan(Q.goc_p('chc', 0.0, (5, 5)), .5) and Q.goc_p('tgn', 4.5, g) > Q.goc_p('tgk', 4.5, g)
+    # soi: nhóm 1 theo giá Pinnacle; bỏ bậc giá gãy, bỏ mốc thiếu một cửa; mỗi loại một kèo
+    P = dict(chinh=dict(hc=-0.5, tot=3.0), hc={-0.5: [1.9, 2.0]}, tot={2.5: [1.541, 2.5], 2.75: [1.667, 2.24], 3.0: [1.862, 1.971], 3.25: [2.11, 1.741]}, h1={4.5: [1.9, 1.9]})
+    b365 = dict(tot={2.5: [1.53, 2.4], 2.75: [1.9, 1.95], 3.0: [1.93, 1.93], 3.25: [2.08, 1.73]}, hc={-0.5: [2.04, None]})
+    r = Q.soi(dict(Pinnacle=P, bet365=b365, Stake=dict(hc={-0.5: [1.98, 1.85]})), (4.5, 0.6))
+    ok &= [(k['mk'], k['side'], k['line'], k['odds'], k['nha']) for k in r['chon']] == [('h1', 0, 4.5, 1.9, 'Pinnacle')] and gan(r['xet']['h1'][1], .55)
+    r = Q.soi(dict(Pinnacle=P, Stake=dict(hc={-0.5: [2.04, 1.85]})))
+    ok &= [(k['mk'], k['side'], k['odds'], k['nha']) for k in r['chon']] == [('hc', 0, 2.04, 'Stake')] and gan(r['chon'][0]['ev'], 2.04 * 2 / 3.9 - 1) and 'h1' in r['thieu'] and 'card' not in Q.NHOM and len(Q.NHOM) == 10
+    # chấm đủ loại
+    az = 'H1 1–0 | FT 2–1 | Góc H1 5.0 | Góc FT 6–4 = 10 | Vàng 1–2'
+    ca = lambda mk, side, line: Q.cham(dict(mk=mk, side=side, line=line, odds=2.0), az)[0]
+    ok &= [ca(*x) for x in (('hc', 0, -1), ('hc', 1, -0.75), ('tot', 0, 2.75), ('btts', 1, .5), ('hc_h1', 0, -.5), ('tot_h1', 1, 1.25), ('cor', 1, 10.5), ('tgn', 0, 5.5),
+                                  ('tgk', 0, 4.5), ('chc', 0, -2.25), ('h1', 0, 5))] == ['Hoàn', 'Thua nửa', 'Thắng nửa', 'Thua', 'Thắng', 'Thắng nửa', 'Thắng', 'Thắng', 'Thua', 'Thua nửa', 'Hoàn']
+    ok &= Q.cham(dict(mk='h1', side=0, line=5, odds=2), 'FT 1–1 | Góc H1 chờ số liệu') is None
+    # sổ: chỉ nhận lượt chốt trước giờ đá, khóa kèo lần đầu, giá đóng đúng mốc trong 10 phút
+    keo = lambda i, luc='2026-12-29T19:12:00Z', chot=True, **kw: dict(mk='hc', tab='PL', mid=f'PL{i}', lab='Hull City (Nhà) – Leeds United (Khách)', kick='2026-12-29T19:30:00Z',
+        az=az, qb2=dict(chot=chot, luc=luc, nha=['Pinnacle', 'Stake'], thieu=['h1'], loi=[], xet={}, chon=[dict(mk='hc', side=0, line=-0.5, odds=2.04, nha='Stake', p=.513, pin=.513, ev=.046, **kw)]))
+    anh = [dict(giai='PL', luc_utc=f'2026-12-29T19:{m}:00Z', tran=[dict(nha='Hull City', khach='Leeds United', start='2026-12-29T19:30:00Z', gia=dict(hc=[[-0.5, *g, True]]))])
+           for m, g in ((31, (5, 1.1)), (29, (1.8, 2.1)), (12, (3, 1.3)))]
+    so = Q.noi({}, [keo(1), keo(2, luc='2026-12-29T19:31:00Z'), keo(3, chot=False), dict(keo(4), qb2=None)], anh)
+    k = so['PL1']['chon'][0]
+    ok &= list(so) == ['PL1'] and gan(k['dong'], 2.1 / 3.9) and (k['kq'], k['rr']) == ('Thắng', 1.04)
+    ok &= Q.noi(dict(so), [dict(keo(1), qb2=dict(keo(1)['qb2'], chon=[]))], anh)['PL1']['chon'][0] is k
+    def day(n, nhom_mk, rr, dong=.5):
+        t0 = dt.datetime(2026, 12, 29, tzinfo=U)
+        return {str(i): dict(tab='PL', lab=f'T{i:03} (Nhà) – X (Khách)', kick=f'{t0 + dt.timedelta(hours=i):%Y-%m-%dT%H:%M:%SZ}', chon=[dict(mk=nhom_mk, side=0, line=0, odds=2.0 + .1 * (i % 2), nha='1xBet',
+                p=.5, ev=.03, rr=rr(i), kq='Thắng', dong=dong)]) for i in range(n)}
+    luc = dt.datetime(2027, 2, 1, tzinfo=U)
+    x = lambda n, mk, nh, rr, l=luc: Q.xet(day(n, mk, rr), nh, l)
+    ok &= x(49, 'hc', 1, lambda i: 1)['nhan'] == 'ĐANG ĐO' and x(60, 'hc', 1, lambda i: -1)['nhan'] == 'ĐẠT' and x(60, 'hc', 1, lambda i: 0)['n'] == 50
+    ok &= x(150, 'cor', 3, lambda i: 1 if i % 2 else -1)['nhan'] == 'CHƯA ĐẠT' and x(150, 'cor', 3, lambda i: 1 if i % 4 else -.9)['nhan'] == 'ĐẠT'
+    ok &= x(20, 'h1', 4, lambda i: 1, dt.datetime(2027, 3, 2, tzinfo=U))['nhan'] == 'CHƯA ĐỦ BẰNG CHỨNG'
+    m = Q.muc_tin([keo(1), dict(keo(5), qb2=None)], chot=True, so=dict(keo=so))
+    ok &= '02:30 Hull City – Leeds United: Hull City -0,5 @2,04 Stake (giá hợp lý 1,949)' in m[1] and 'Chưa có giá để soi' in m[2] and 'thiếu số góc H1' in m[3]
+    ok &= Q.muc_tin([dict(keo(1), kick='2026-12-27T19:30:00Z')]) == [] and 'card' not in ''.join(m)
+    t = Q.bang(dict(keo=so), [['2026-12-29', '2027-01-03']], luc)
+    ok &= t['D6'] == '1' and t['B14'] == '1' and t['E30'] == 'Hull City -0,5' and t['L30'] == '+1,04R' and len(Q1.dung_tab()) > 40 and Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212
+    return bool(ok)
+CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

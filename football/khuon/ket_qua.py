@@ -356,6 +356,8 @@ def main():
     try:   # Quant B chạy thử (trận từ 29/12): nối results/quant_b.json, chỉ đo
         from rules import quant_b
         print(quant_b.TEN_MUC,'•',quant_b.tien_do(quant_b.nap(thu_muc=folder)['keo']))
+        from rules import quant_b2
+        print(quant_b2.tien_do(quant_b2.nap(thu_muc=folder)['keo']))
     except Exception as exc:
         print(f'Quant B: chưa nối được sổ – {exc}',file=sys.stderr)
     for note in thieu_ab:
