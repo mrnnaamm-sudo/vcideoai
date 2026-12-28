@@ -3,70 +3,115 @@
   "2026-12-29": {
    "Gil Vicente": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:58+07:00"
+     "Antigravity t20 2026-12-29T01:11:01+07:00"
     ],
     "players": [
      {
       "name": "Arthur Tchaptchet",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương gân kheo",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương gân kheo; Chưa rõ; xi_fotmob ghi 'Day to day'; Sports Mole và Sportsgambler xác nhận vắng",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T01:11:01+07:00"
      },
      {
       "name": "Marvin Gilbert",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương cơ (tên đầy đủ: Marvin Elimbi Gilbert)",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương cơ (Marvin Elimbi); HLV Luís Pinto xác nhận đã hồi phục; xi_fotmob vẫn ghi vắng ('Day to day'); Sports Mole ghi vắng nhưng Correio do Minho và Sportsgambler ghi trở lại danh sách",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T01:11:01+07:00"
      },
      {
       "name": "Antonio Espigares",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương đầu gối ở trận gặp Alverca; Không có trong xi_fotmob.vang; Sports Mole và FootballPredictions đánh giá nghi ngờ lớn",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương đầu gối / vắng dài hạn; Không có trong xi_fotmob.vang; HLV Luís Pinto (Notícias ao Minuto / Correio do Minho) xác nhận vắng dài hạn nhưng Ballondor/Futbol24/Betora vẫn xếp đá chính",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T01:11:01+07:00"
+     },
+     {
+      "name": "Mohamed Aboubakar Bamba",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương; Không có trong xi_fotmob.vang; Notícias ao Minuto và ToffeeWeb xác nhận vắng do chấn thương trong khi 365Scores/Betora vẫn liệt kê",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T01:11:01+07:00"
+     },
+     {
+      "name": "Ricardo Esgaio",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Hết án treo giò 1 trận (thẻ vàng tích lũy ở Liga Portugal); Sẵn sàng trở lại thi đấu",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T01:11:01+07:00"
      }
     ],
     "suspension": [],
-    "goal": "Giữ vị trí top 5 tranh suất châu Âu (chỉ hơn Arouca 1đ); cải thiện thành tích sân nhà (chỉ thắng 1/6 trận VĐQG gần nhất tại Barcelos)",
+    "goal": "Giữ vị trí top 5 tranh suất dự cúp châu Âu (chỉ hơn Arouca 1đ); cải thiện thành tích sân nhà (chỉ thắng 1/6 trận VĐQG gần nhất tại Barcelos)",
     "pred": "4-2-3-1 • Lucão, José Silva, Jonathan Buatu, David Moreira, Weverson, Santi García, Zé Carlos, Murilo, Gil Martins, Agustín Moreira, Walace França",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
+    "pred_source": "Antigravity t20 2026-12-29T01:11:01+07:00"
    },
    "Arouca": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:58+07:00"
+     "Antigravity t20 2026-12-29T01:11:01+07:00"
     ],
     "players": [
      {
       "name": "Pedro Santos",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương; xi_fotmob ghi 'Day to day'; Sportsgambler và Notícias ao Minuto xác nhận vắng",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T01:11:01+07:00"
      },
      {
       "name": "Miguel Puche",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương; xi_fotmob ghi 'Day to day'; Sportsgambler và Notícias ao Minuto xác nhận vắng",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T01:11:01+07:00"
+     },
+     {
+      "name": "Nino Galović",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Chấn thương; Không có trong xi_fotmob.vang; Notícias ao Minuto và ToffeeWeb xác nhận vắng",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T01:11:01+07:00"
+     },
+     {
+      "name": "Tiago Esgaio",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Bỏ ngỏ thể lực (đội trưởng); Không có trong xi_fotmob.vang; Sportsgambler và Dongqiudi ghi nghi ngờ khả năng ra sân",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T01:11:01+07:00"
+     },
+     {
+      "name": "Ignacio de Arruabarrena",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T01:11:01+07:00",
+      "detail": "Hồi phục thể lực; HLV Vítor Severino xác nhận bắt chính trận thứ 100 cho Arouca",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T01:11:01+07:00"
      }
     ],
     "suspension": [],
     "goal": "Vượt mặt Gil Vicente để áp sát top 5 dự cúp châu Âu; đã bị loại ở Taça de Portugal nên tập trung hoàn toàn cho VĐQG",
     "pred": "4-2-3-1 • Ignacio de Arruabarrena, Leo Shahar, Javi Sánchez, José Fontán, Orest Lebedenko, Espen van Ee, Taichi Fukui, Alfonso Trezza, Hyun-Ju Lee, Naïs Djouahra, Barbero",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
+    "pred_source": "Antigravity t20 2026-12-29T01:11:01+07:00"
    },
    "Marítimo": {
     "sources": [
