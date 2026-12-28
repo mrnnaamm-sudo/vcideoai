@@ -1,14 +1,18 @@
-"""CỜ GIÁ CHẠY NGƯỢC (Nam 28/12/2026 20:56 "nếu nó nhảy vào B trở lên thì phải cảnh báo"; trận từ 29/12/2026 giờ VN) – ĐANG THỬ.
+"""GIÁ CHẠY • CHẠY THỬ (Nam 28/12/2026 20:56 "nếu nó nhảy vào B trở lên thì phải cảnh báo"; 21:01 "Áp dụng 3 cái cho mục chạy thử
+ghi rõ ra nếu có các kèo trùng như này, áp cho 50 kèo trùng rồi báo lại và chỉ áp cho khung T-20"; trận từ 29/12/2026 giờ VN) – ĐANG THỬ.
 
-Chỉ là cảnh báo ở lượt chốt T−20: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay A1. Chỉ xét kèo chấp bàn cả trận (hc).
+CHỈ ở lượt chốt T−20, chỉ theo dõi: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay A1. Chỉ xét kèo chấp bàn cả trận (hc).
 Căn cứ (BAI_HOC_THEO_DOI mục 24): 54 kèo chấp bàn A/B 25/11–28/12 đủ giá mở, tới giá đóng chạy về phía mình 14–2,
 gần yên 13–5, chạy ngược 9–6. Mẫu nhỏ, tìm ra sau khi biết kết quả nên chỉ nhắc soi lại, không tự bỏ kèo.
 
   • Thước đo: giá 1X2 bet365, thiếu thì BetMGM (BetExplorer) lúc mở và lúc chốt, bỏ biên, sức đội nhà = P(thắng) + P(hòa)/2.
     chay = phần đội được chọn tăng thêm, tính bằng điểm %; ≤ −NGUONG là chạy ngược. Ngưỡng cố định trong thời gian thử.
+  • Ba dấu hiệu: 1 giá chạy về phía mình; 2 giá chạy ngược mà số người vắng không giải thích được (gồm thiếu tin lực lượng);
+    3 giá chạy ngược khi đội mình vắng nhiều hơn từ CHENH_VANG người.
   • gan(rows): ghi o['gia_chay']; không lấy được giá thì ghi lý do, không làm hỏng lượt chốt.
-  • tin(o, cua): dòng cảnh báo cho kèo tier B trở lên; kèo C+/C chỉ nằm trong hồ sơ.
-  • bao_cao(): thắng–thua, RR 1R theo chiều giá, từ results/ket_qua_*.json.
+  • muc_tin(rows, cua): mục riêng trong tin chốt, đủ ba dấu hiệu, chỉ kèo tier B trở lên. tin(o, cua): dòng cảnh báo dưới kèo, chỉ dấu hiệu 2.
+  • DU_KEO kèo tier B trở lên trùng dấu hiệu đầu tiên (cả ba gộp lại, theo giờ đá, đã chấm) thì báo Nam NGAY, xét một lần.
+    Kèo C+/C chỉ nằm trong hồ sơ, đếm riêng để tham khảo. So với kèo tier B trở lên giá gần yên cùng thời gian.
 CLI: python3 -B rules/gia_chay.py [--tu 2026-12-29] [--den 2027-01-30]
 """
 import datetime as dt
@@ -31,6 +35,10 @@ NGAY = dt.date(2026, 12, 29)
 NGUONG = 3.0        # điểm %
 CHENH_VANG = 2      # đội mình vắng nhiều hơn từ 2 người thì coi là giá chạy có lý do lực lượng
 HAN = 40            # giây, cả lượt
+DU_KEO = 50
+TEN_MUC = 'GIÁ CHẠY • CHẠY THỬ'
+DAU_HIEU = {1: 'giá chạy VỀ PHÍA MÌNH', 2: 'giá chạy NGƯỢC MÌNH, số người vắng không giải thích được',
+            3: 'giá chạy NGƯỢC MÌNH, đội mình vắng nhiều hơn'}
 NHA_CAI = ('bet365', 'betmgm')      # bet365 trước; thiếu lịch sử giá thì dùng BetMGM
 G = 'https://www.betexplorer.com'
 
@@ -143,60 +151,103 @@ def _so(x, p=2):
     return f'{x:.{p}f}'.replace('.', ',')
 
 
-def chu(o):
-    """Câu cảnh báo; None khi giá không chạy ngược từ NGUONG điểm."""
-    g = o['gia_chay']
-    if 'loi' in g:
-        return 'chưa lấy được giá mở kèo, chưa kiểm được chiều giá'
-    if g['chay'] > -NGUONG:
+def nhom(g):
+    """Dấu hiệu 1, 2, 3 của một kèo; 0 = giá gần yên; None = không có giá mở."""
+    if not g or 'loi' in g:
         return None
-    doi = o['lab'].replace(' (Khách)', '').split(' (Nhà) – ')
-    kia, k = doi[1 - o['side']], 2 if o['side'] == 0 else 0
-    dau = f"giá {kia} thắng từ {'khoảng ' if g['suy'] else ''}{_so(g['mo'][k])} thành {_so(g['nay'][k])}, chạy ngược kèo {_so(-g['chay'], 1)} điểm"
-    if g['vang'] is None:
-        return dau + ' • thiếu tin lực lượng, PHẢI tìm lý do trước khi vào'
-    vang = f" • vắng: {doi[o['side']]} {g['vang'][o['side']]} người, {kia} {g['vang'][1 - o['side']]} người"
-    return dau + vang + (' • đội mình vắng nhiều hơn, giá đã trừ' if g['hon'] >= CHENH_VANG
-                         else ' • số người vắng KHÔNG giải thích được, PHẢI soi ai vắng, mất tuyến nào trước khi vào')
+    if g['chay'] >= NGUONG:
+        return 1
+    if g['chay'] > -NGUONG:
+        return 0
+    return 3 if g['hon'] is not None and g['hon'] >= CHENH_VANG else 2      # thiếu tin lực lượng = chưa tìm ra lý do
+
+
+def _doi(o):
+    return o['lab'].replace(' (Khách)', '').split(' (Nhà) – ')
+
+
+def chu(o):
+    """Giá chạy và số người vắng của một kèo có dấu hiệu, viết cho người đọc; None khi giá gần yên."""
+    g, n = o['gia_chay'], nhom(o['gia_chay'])
+    if n is None:
+        return 'chưa lấy được giá mở kèo, chưa kiểm được'
+    if n == 0:
+        return None
+    doi, cua = _doi(o), o['side'] if n == 1 else 1 - o['side']              # về phía mình: nêu giá đội mình; chạy ngược: giá đội kia
+    k = 2 * cua
+    gia = f"giá {doi[cua]} thắng từ {'khoảng ' if g['suy'] else ''}{_so(g['mo'][k])} thành {_so(g['nay'][k])} ({_so(abs(g['chay']), 1)} điểm)"
+    return gia + (f" • vắng: {doi[o['side']]} {g['vang'][o['side']]} người, {doi[1 - o['side']]} {g['vang'][1 - o['side']]} người"
+                  if g['vang'] else ' • thiếu tin lực lượng')
 
 
 def tin(o, cua):
-    """Dòng tin chốt cho kèo tier B trở lên; kèo khác trả None (chỉ ghi hồ sơ)."""
-    if o.get('t') not in AB or not o.get('gia_chay') or not (c := chu(o)):
+    """Dòng cảnh báo ngay dưới kèo: chỉ dấu hiệu 2, tier B trở lên."""
+    if o.get('t') not in AB or nhom(o.get('gia_chay')) != 2:
         return None
-    return f"CỜ GIÁ CHẠY NGƯỢC (ĐANG THỬ, không đổi tier) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {cua} • tier {o['t']}: {c}"
+    return (f"CỜ GIÁ CHẠY NGƯỢC (ĐANG THỬ, không đổi tier) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {cua} • tier {o['t']}: "
+            f"{chu(o)} • PHẢI soi ai vắng, mất tuyến nào trước khi vào")
+
+
+def muc_tin(rows, cua, thu_muc=None):
+    """Mục riêng của tin chốt T−20: kèo chấp bàn tier B trở lên trùng dấu hiệu, và tiến độ tới DU_KEO kèo."""
+    hc = sorted((o for o in rows if _trong(o) and o.get('t') in AB and o.get('gia_chay')), key=lambda o: (o['kick'], o['tab'], o['row']))
+    if not hc:
+        return []
+    ra = [f'{TEN_MUC} (chấp bàn tier B trở lên, chỉ theo dõi, không đổi tier/R)']
+    for n, ten in DAU_HIEU.items():
+        ds = [o for o in hc if nhom(o['gia_chay']) == n]
+        if ds:
+            ra += [f'Dấu hiệu {n} – {ten}:'] + [f"- {o['time']} {' – '.join(_doi(o))}: {cua(o)} @{_so(o['odds'])}, tier {o['t']} • {chu(o)}" for o in ds]
+    if len(ra) == 1:
+        ra.append('Không có kèo nào trùng dấu hiệu.')
+    ra += [f"Chưa kiểm được (thiếu giá mở): {' – '.join(_doi(o))}, {cua(o)}" for o in hc if nhom(o['gia_chay']) is None]
+    return ra + [tien_do(thu_muc)]
+
+
+def _ket_qua(tu=None, den=None, thu_muc=None):
+    """[(kèo, RR 1R ở giá chốt)] kèo chấp bàn đã chấm có hồ sơ giá chạy, theo giờ đá. Kèo rung không tính."""
+    tu, den, ra = max(str(tu or NGAY), str(NGAY)), str(den or '9999'), []
+    for f in Path(thu_muc or ROOT / 'results').glob('ket_qua_*.json'):
+        d = json.loads(f.read_text(encoding='utf-8'))
+        if isinstance(d, dict) and tu <= str(d.get('ngay')) <= den:
+            ra += [(o, _RR[o['res']](o['odds'])) for o in d['keo'] if o.get('mk') == 'hc' and o.get('gia_chay') and o.get('res') in _RR]
+    return sorted(ra, key=lambda x: (x[0]['kick'], x[0]['tab'], x[0]['row']))
+
+
+def trung(ds):
+    """DU_KEO kèo tier B trở lên trùng dấu hiệu đầu tiên theo giờ đá: xét đúng một lần, kèo sau đó không đổi kết luận."""
+    return [(o, r) for o, r in ds if o.get('t') in AB and nhom(o['gia_chay'])][:DU_KEO]
 
 
 def _tong(ds):
     return (f"{sum(r > 0 for r in ds)}–{sum(r < 0 for r in ds)}, {sum(ds):+.2f}R".replace('.', ',') if ds else 'chưa có kèo')
 
 
+def tien_do(thu_muc=None):
+    ds = trung(_ket_qua(thu_muc=thu_muc))
+    if not ds:
+        return f'Tới nay: 0/{DU_KEO} kèo trùng đã chấm.'
+    dau = f'ĐỦ {DU_KEO} KÈO TRÙNG, BÁO NAM: ' if len(ds) == DU_KEO else f'Tới nay: {len(ds)}/{DU_KEO} kèo trùng đã chấm. '
+    return dau + 'Thắng–thua, 1R mỗi kèo: ' + '; '.join(f"dấu hiệu {n} {_tong([r for o, r in ds if nhom(o['gia_chay']) == n])}" for n in DAU_HIEU) + '.'
+
+
 def bao_cao(tu=None, den=None, thu_muc=None):
-    """Kèo chấp bàn đã chấm theo chiều giá, vốn 1R mỗi kèo ở giá chốt. Kèo rung không tính."""
-    tu, den = max(str(tu or NGAY), str(NGAY)), str(den or '9999')
-    nhom = {t: [] for t in ('Chạy ngược, vắng không giải thích được', 'Chạy ngược, đội mình vắng nhiều hơn', 'Chạy ngược, thiếu tin lực lượng',
-                            'Gần yên', 'Chạy về phía mình')}
-    loi = 0
-    for f in sorted(Path(thu_muc or ROOT / 'results').glob('ket_qua_*.json')):
-        d = json.loads(f.read_text(encoding='utf-8'))
-        if not isinstance(d, dict) or not tu <= str(d.get('ngay')) <= den:
-            continue
-        for o in d['keo']:
-            g = o.get('gia_chay')
-            if o.get('mk') != 'hc' or not g or o.get('res') not in _RR:
-                continue
-            if 'loi' in g:
-                loi += 1
-                continue
-            ten = ('Chạy về phía mình' if g['chay'] >= NGUONG else 'Gần yên' if g['chay'] > -NGUONG else 'Chạy ngược, thiếu tin lực lượng'
-                   if g['hon'] is None else 'Chạy ngược, đội mình vắng nhiều hơn' if g['hon'] >= CHENH_VANG else 'Chạy ngược, vắng không giải thích được')
-            nhom[ten].append((o.get('t') in AB, _RR[o['res']](o['odds'])))
-    dau = f'GIÁ CHẠY NGƯỢC (ĐANG THỬ, chấp bàn cả trận, vốn 1R mỗi kèo, từ {NGAY:%d/%m/%Y})'
-    if not any(nhom.values()):
+    """Bảng theo dấu hiệu, vốn 1R mỗi kèo ở giá chốt: phần tính vào DU_KEO kèo, kèo A/B giá yên cùng thời gian, và C/C+ để tham khảo."""
+    ds = _ket_qua(tu, den, thu_muc)
+    dau = f'{TEN_MUC} (chấp bàn cả trận, lúc chốt T−20, vốn 1R mỗi kèo, từ {NGAY:%d/%m/%Y})'
+    if not ds:
         return dau + ': chưa có kèo nào được chấm'
-    return '\n'.join([dau, '| Giá từ lúc mở tới lúc chốt | Số kèo | Thắng–thua, RR | Riêng A/B |', '|---|---:|---|---|']
-                     + [f"| {t} | {len(x)} | {_tong([r for _, r in x])} | {_tong([r for ab, r in x if ab])} |" for t, x in nhom.items() if x]
-                     + ([f'Không lấy được giá mở: {loi} kèo'] if loi else []))
+    t, het = trung(ds), None
+    if len(t) == DU_KEO:
+        het = t[-1][0]['kick']                                              # nhóm so sánh dừng cùng lúc với kèo thứ DU_KEO
+    trong = [(o, r) for o, r in ds if het is None or o['kick'] <= het]
+    dong = [dau, '| Giá từ lúc mở tới lúc chốt | Tier B trở lên | C+ và C (tham khảo) |', '|---|---|---|']
+    for n, ten in {**DAU_HIEU, 0: 'giá gần yên, để so sánh'}.items():
+        ab = [r for o, r in (t if n else trong) if o.get('t') in AB and nhom(o['gia_chay']) == n]
+        c = [r for o, r in trong if o.get('t') not in AB and nhom(o['gia_chay']) == n]
+        dong.append(f"| {f'{n}. ' if n else ''}{ten} | {len(ab)} kèo: {_tong(ab)} | {len(c)} kèo: {_tong(c)} |")
+    loi = sum(nhom(o['gia_chay']) is None for o, _ in trong)
+    return '\n'.join(dong + ([f'Không lấy được giá mở: {loi} kèo'] if loi else []) + [tien_do(thu_muc)])
 
 
 if __name__ == '__main__':

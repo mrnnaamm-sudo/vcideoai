@@ -206,10 +206,11 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Ghi tab sau mỗi lượt (Nam 28/12 16:00): kèo dự kiến, kèo T−20, kèo rung giờ nghỉ, kết quả, RR ngày, RR tuần, gom qua kho chung /mnt/project-files/quant_b_tab. Kèo rung lấy từ sổ `results/rung` (giá Pinnacle live, giá hợp lý theo mục 45, EV từ 2%, bỏ thẻ), đếm riêng, không tính vào 150 kèo.
 - Một tab (Nam 28/12 16:30): phần đo chấp bàn mục 22 gộp vào tab 'Quant B chạy thử' (sheetId 212), chỉ đổi chỗ hiện; luật, hai sổ và hai mốc 150 kèo vẫn riêng.
 
-## 24. Giá chạy ngược kèo mình (Nam 28/12/2026 12:50–20:56) – ĐANG THỬ từ trận 29/12, chỉ cảnh báo
+## 24. Giá chạy, ba dấu hiệu (Nam 28/12/2026 12:50–21:01) – ĐANG THỬ từ trận 29/12, chỉ lượt chốt T−20, chỉ theo dõi
 - Nam hỏi kèo trùng kịch bản cũ có chặn được cú lừa không, rồi bảo truy ngược: lấy kèo đặc biệt, tra tin trước trận, đối soát với giá và kết quả. Kèo trùng kịch bản (855 cặp) cùng kết quả 50,8%, ngang may rủi, nên không dùng.
 - Giá 1X2 bet365 từ lúc mở tới giờ đá, kèo chấp bàn cả trận 25/11–28/12, vốn 1R mỗi kèo. A/B (54 kèo đủ giá mở): chạy về phía mình từ 3 điểm 14–2 (+9,6R), gần yên 13–5 (+6,8R), chạy ngược 9–6 (+2,5R). Mọi tier: về 35–13, yên 41–43, ngược 38–38.
 - So với số người vắng (trận từ 05/12, mọi tier): chạy ngược mà đội mình vắng nhiều hơn từ 2 người 13–8; chạy ngược mà số vắng không giải thích được 8–17, gần hết là C/C+ (A/B chỉ 2 kèo, 1–1). Đếm đầu người bỏ sót chất lượng: Union Berlin 1–5 Hoffenheim vắng 7–6 nhưng Union mất gần cả hàng thủ.
 - Trang giá không lưu lịch sử của một số ô; ô đó KHÔNG có nghĩa là đứng yên (24/32 ô kiểm chéo với football-data đã đổi giá). Bộ máy suy từ hai cửa kia, thiếu hai cửa thì dùng BetMGM, vẫn thiếu thì báo chưa kiểm được.
 - Trận cũ: 41.170 trận từ 2019/20, đi theo giá từ 8 điểm +2,8% (481 trận), dưới mức đó lỗ cả hai phía; 824 trận 24/11–28/12 ngoài danh sách chỉ huề hoặc lỗ nhẹ. Vì vậy chỉ là dấu hiệu soi lại, không dùng để chọn hay bỏ kèo.
-- Mẫu nhỏ, tìm ra sau khi biết kết quả. Tài/Xỉu và chấp góc không có dấu hiệu này. Hồ sơ, mã: /mnt/project-files/kich_ban_trung_28-12/. Báo 31/01/2027: `python3 -B rules/gia_chay.py --den 2027-01-30`.
+- Mẫu nhỏ, tìm ra sau khi biết kết quả. Tài/Xỉu và chấp góc không có dấu hiệu này. Hồ sơ, mã: /mnt/project-files/kich_ban_trung_28-12/. 
+- Đợt thử (Nam 28/12 21:01): 50 kèo tier B trở lên đầu tiên trùng một trong ba dấu hiệu, xét một lần, rồi báo Nam ngay: `python3 -B rules/gia_chay.py`. Tốc độ cũ: 22 kèo (tính tới T−20) đến 34 kèo (tính tới giờ đá) trong gần 5 tuần, nên 50 kèo khoảng 2 tháng. Dưới 20 kèo mỗi dấu hiệu thì chưa kết luận riêng từng dấu hiệu.

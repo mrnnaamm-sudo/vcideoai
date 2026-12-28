@@ -92,7 +92,7 @@ def main():
     TH36.gan(EN)   # mục 36 (ĐANG THỬ 15/12–30/01): SHADOW, nhãn giá có lô-gíc/nhiễu, lý do đổi tier → hồ sơ dòng + ghi chú C1
     CO.gan(EN)   # CỜ ODDS LẠ (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
     PDT.gan(EN)   # CỜ ĂN MAY (ĐANG THỬ, trận từ 26/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
-    GC.gan(EN)   # CỜ GIÁ CHẠY NGƯỢC (ĐANG THỬ, trận từ 29/12): giá 1X2 mở → lúc chốt, chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
+    GC.gan(EN)   # GIÁ CHẠY • CHẠY THỬ (trận từ 29/12): giá 1X2 mở → lúc chốt, chỉ theo dõi – không đổi tier/R/Ưu tiên/Sheet
     QB2.gan(EN)   # QUANT B đủ loại kèo (Nam 28/12, chỉ trên giấy): soi giá các nhà lúc T−20, giữ trong hồ sơ dòng chấp bàn
     DTIN.gan(EN)   # ĐỘ TIN từng loại kèo (ĐANG THỬ, trận từ 26/12): chỉ hiện thông tin – không đổi tier/R/Ưu tiên/Sheet
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
@@ -184,6 +184,8 @@ def main():
         g=o.get('nhan_gia') or {}
         if g.get('nhan') in ('có lô-gíc','nhiễu'):
             print(f"NHÃN GIÁ 36 (ĐANG THỬ) {o['tab']}{o['row']} {o['lab'][:38]} {DT.cua(o)}: {g['txt']}")
+    if d:=GC.muc_tin(EN,DT.cua):   # GIÁ CHẠY • CHẠY THỬ (Nam 28/12 21:01): mục riêng, đủ ba dấu hiệu, đếm tới 50 kèo
+        print(*d,sep='\n')
     print(*QB.muc_tin(EN,chot=True),*QB2.muc_tin(EN,chot=True),sep='\n')   # QUANT B • CHẠY THỬ (Nam 28/12): mục riêng cuối tin chốt, chỉ trên giấy
     # Nam 22/12: ảnh giá sát giờ chỉ để đo (rules/do_luong.py); tự bắt lỗi, không ảnh hưởng kế hoạch đã xuất
     chup_gia.main(['--ngay',a.ngay,'--giai',','.join(sorted(grouped))])

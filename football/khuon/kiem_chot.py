@@ -92,7 +92,7 @@ def dong_keo(o, anh):
     if (o.get('an_may') or {}).get('co'):
         dong.append(f"      cờ ăn may (ĐANG THỬ, không đổi tier): đội được chọn ăn may hơn {o['an_may']['lech']:.1f} bàn/trận".replace('.', ','))
     if o.get('gia_chay') and (c := GC.chu(o)):
-        dong.append('      giá chạy ngược (ĐANG THỬ, không đổi tier): ' + c)
+        dong.append(f"      giá chạy (ĐANG THỬ, không đổi tier): {GC.DAU_HIEU.get(GC.nhom(o['gia_chay']), 'thiếu số liệu')} • {c}")
     if o.get('do_tin'):
         dong.append('      độ tin (ĐANG THỬ, không đổi tier): ' + DTIN.chu(o))
     if o.get('ly_do_doi_tier'):
