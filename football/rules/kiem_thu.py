@@ -3951,6 +3951,46 @@ def _ca_quant_b():
 CASES+=[('0','Quant B chạy thử (Nam 28/12) – khóa giá lượt phân tích đầu, đo bằng ảnh Pinnacle sát giờ, xét một lần ở 150 kèo, không đổi tier/R',_ca_quant_b)]
 
 
+def _ca_gia_tuoi():
+    """Nam 29/12 02:04: lấy bản Pinnacle mới hơn, giá cũ quá 3 phút lúc chốt thì đợi bản mới, không kịp thì không vào và không tính."""
+    import datetime as dt, json, tempfile, time
+    from pathlib import Path
+    from khuon import chup_gia, gia_tuoi as G
+    from rules import quant_b2 as Q
+    luc = time.time()
+    M = [dict(id=1, type='matchup', startTime='2099-01-01T15:00:00Z', participants=[dict(alignment='home', name='A'), dict(alignment='away', name='B')], units='Regular')]
+    K = lambda gia: [dict(matchupId=1, key='s;0;s;0', type='spread', period=0, prices=[dict(designation='home', points=0, price=gia), dict(designation='away', points=0, price=-110)])]
+    def lay(rieng):
+        return lambda d: (M, luc, luc) if d.endswith('matchups') else (K(100), luc - 600, luc + 305) if d.startswith('leagues') else rieng(d)
+    def hong(d):
+        raise OSError('503')
+    x = [('A', 'B', '2099-01-01T15:00:00Z')]
+    moi, cu, loi = (G.doc('PL', x, lay(f))[1] for f in (lambda d: (K(120), luc - 40, luc + 865), lambda d: (K(120), luc - 800, luc + 105), hong))
+    ok = moi['moc'] == luc - 40 and moi['gia'][0]['gia1'] == 2.2 and cu['moc'] == luc - 600 and cu['gia'][0]['gia1'] == 2.0 and cu['het'] == [luc + 305, luc + 105] and loi['het'] == [luc + 305]
+    ok &= G.lan_moi([cu], luc, luc + 200) == luc + 106 and G.lan_moi([cu], luc, luc + 50) is None and G.lan_moi([moi], luc, luc + 400) == luc + 306
+    kick = f'{dt.datetime.fromtimestamp(luc + 3000, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}'
+    q = lambda tuoi, **kw: dict(luc=kick, nha=['Pinnacle'], thieu=[], loi=[], xet={}, chon=[dict(mk='hc', side=0, line=-0.5, odds=2.04, nha='Stake', p=.513, pin=.513, ev=.046)], tuoi=tuoi, **kw)
+    ok &= Q.loc_cu(q(180))['chon'] != [] and Q.loc_cu(q(181))['chon'] == [] and len(Q.loc_cu(q(181))['bo_cu']) == 1 and not Q.cu({k: v for k, v in q(0).items() if k != 'tuoi'})
+    def chay(kick, doc):                                                # một trận chốt khi giá cũ 10 phút, quét lại thì giá mới 20 giây
+        ngu = []
+        with tempfile.TemporaryDirectory() as d:
+            tep = Path(d) / 'engine_30-12.json'
+            tep.write_text(json.dumps([dict(tab='PL', mk='hc', mid='PL1', lab='A (Nhà) – B (Khách)', kick=kick, tier='B', qb2=dict(Q.loc_cu(q(600)), chot=True))]), encoding='utf-8')
+            hs = Q.cho_gia(tep, ngu=ngu.append, doc=doc, quet_=lambda ds: {'PL1': q(20)})
+        return hs[0], ngu
+    lan = []
+    def doc(giai, tran):                                                # lần đầu còn bản cũ sắp hết hạn, lần sau có bản mới
+        lan.append(1)
+        return {1: dict(nha='A', khach='B', start=tran[0][2], moc=time.time() - (600 if len(lan) == 1 else 5), het=[time.time() + 60])}
+    o, ngu = chay(kick, doc)
+    ok &= len(o['qb2']['chon']) == 1 and o['qb2']['chot'] and o['tier'] == 'B' and len(ngu) == 1 and 55 < ngu[0] < 65
+    o, ngu = chay(f'{dt.datetime.fromtimestamp(luc + 60 * 19, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}',      # bản mới tới sau T−18: thôi, không vào
+                  lambda g, t: {1: dict(nha='A', khach='B', start=t[0][2], moc=time.time() - 600, het=[time.time() + 305])})
+    ok &= o['qb2']['chon'] == [] and o['qb2']['het_cho'] and not ngu and any('Giá Pinnacle cũ'.lower() in d.lower() for d in Q.muc_tin([o], chot=True, so=dict(keo={})))
+    a = chup_gia.anh('PL', '2099-01-01', dt.datetime(2098, 1, 1, tzinfo=dt.timezone.utc), {1: moi})
+    return bool(ok and a[0]['moc'] == f'{dt.datetime.fromtimestamp(luc - 40, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}')
+CASES+=[('0','Quant B, tuổi giá (Nam 29/12) – lấy bản Pinnacle mới hơn, giá cũ quá 3 phút lúc chốt thì đợi, không kịp T−18 thì không vào, không tính',_ca_gia_tuoi)]
+
 def _ca_quant_b2():
     """Quant B đủ loại kèo (Nam 28/12): giá hợp lý từng nhóm, bỏ giá gãy, một kèo mỗi loại, chỉ vào sổ từ lượt chốt trước giờ đá, chấm đúng 10 loại."""
     import datetime as dt

@@ -111,7 +111,8 @@ def gia_dong(r, anh):
         t = next((t for t in a['tran'] if cung_tran(nha, khach, r['kick'], t['nha'], t['khach'], t['start'])), None)
         g = next((g for g in (t or {}).get('gia', {}).get('hc', ()) if g[0] == r['line']), None)
         if g:
-            return dict(odds=g[1 + r['side']], pf=(1 / g[1 + r['side']]) / (1 / g[1] + 1 / g[2]), luc=a['luc_utc'])
+            ra = dict(odds=g[1 + r['side']], pf=(1 / g[1 + r['side']]) / (1 / g[1] + 1 / g[2]), luc=a['luc_utc'])
+            return dict(ra, moc=t['moc']) if t.get('moc') else ra           # moc: lúc Pinnacle ra bản giá, chỉ để biết giá đã cũ bao lâu
     return None
 
 
