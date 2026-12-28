@@ -70,106 +70,134 @@
    },
    "Marítimo": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:58+07:00"
+     "Antigravity t20 2026-12-29T00:26:26+07:00"
     ],
     "players": [
      {
       "name": "Ibrahim Alani",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương (không công bố chi tiết); xi_fotmob ghi 'Day to day'; A Bola và Sports Mole xác nhận vắng mặt / nghi ngờ lớn cuối tháng 12",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Chấn thương (không có tên trong danh sách thi đấu)",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      },
      {
       "name": "Yellu Santiago",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương gân kheo phải / đầu gối (tên khác: Jesús Santiago Pérez); xi_fotmob ghi 'Day to day'; A Bola và Sports Mole xác nhận chấn thương dài hạn chưa trở lại",
-      "expected_return": "Chưa xác định",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Chấn thương (không có tên trong danh sách thi đấu)",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      },
      {
       "name": "Raphael Guzzo",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Vừa bình phục chấn thương và mãn hạn treo giò 2 trận từ derby tháng 11 gặp Nacional; Đã hồi phục thể lực cuối tháng 12, bỏ ngỏ khả năng ra sân; Không có trong xi_fotmob.vang; Sports Mole xếp vào nhóm nghi ngờ lớn",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Hồi phục chấn thương, đã có tên trên ghế dự bị; Tập có điều kiện trước trận và kịp bình phục; Một số bản tin trước trận đặt dấu hỏi (MightyTips/Record); danh sách chính thức xác nhận dự bị (TSF)",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      },
      {
       "name": "Rodrigo Andrade",
       "status": "in",
       "reason": "available",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Hết án treo giò 1 trận do tích lũy thẻ vàng (đã nghỉ trận gặp Estrela da Amadora); Trở lại danh sách lựa chọn của HLV João Pereira; án Liga Portugal (đã thi hành xong)",
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Hết án treo giò 1 trận tại Liga Portugal (đã nghỉ trận gặp Estrela da Amadora), ngồi dự bị",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      }
     ],
     "suspension": [],
     "goal": "Đua trụ hạng; tìm chiến thắng đầu tiên sau chuỗi 12 trận không thắng tại Liga Portugal dưới thời HLV João Pereira",
-    "pred": "4-2-3-1 • Goncalo Tabuaco, Tomás Tavares, Romain Correia, Rafael Fernandes, Nilton Varela, Maxime Dominguez, Vladan Danilović, Simo Bouzaidi, Martín Tejón, Samuel Bamba, Adrián Butzke",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
+    "official": {
+     "players": [
+      "Gonçalo Tabuaço",
+      "Igor Julião",
+      "Romain Correia",
+      "Rafael Fernandes",
+      "Paulo Henrique",
+      "Maxime Dominguez",
+      "Vladan Danilović",
+      "Simo Bouzaidi",
+      "Martín Tejón",
+      "Samuel Bamba",
+      "Adrián Butzke"
+     ],
+     "source": "Antigravity t20 2026-12-29T00:26:26+07:00"
+    }
    },
    "Braga": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:58+07:00"
+     "Antigravity t20 2026-12-29T00:26:26+07:00"
     ],
     "players": [
      {
       "name": "Adrian Barišić",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương từ giữa tháng 12",
-      "expected_return": "Mid January 2027",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Chấn thương sau trận gặp Benfica giữa tháng 12/2026",
+      "expected_return": "Mid January 2027 (FotMob)",
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      },
      {
       "name": "Tomás Marqués",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương (Tommy Marqués)",
-      "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "Early January 2027 (FotMob)",
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      },
      {
       "name": "Jonas Wind",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương",
-      "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
-     },
-     {
-      "name": "Gustaf Lagerbielke",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương",
-      "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Chấn thương từ cuối tháng 11/2026",
+      "expected_return": "Early January 2027 (FotMob)",
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      },
      {
       "name": "Sikou Niakaté",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
-      "detail": "Chấn thương; xi_fotmob ghi 'Day to day'; Sports Mole và báo Bồ Đào Nha xác nhận vắng mặt trận gặp Marítimo",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-28T15:37:58+07:00"
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Chấn thương gân Achilles dài hạn",
+      "expected_return": "Day to day (FotMob)",
+      "checked_utc": "2026-12-29T00:26:26+07:00"
+     },
+     {
+      "name": "Gustaf Lagerbielke",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2026-12-29T00:26:26+07:00",
+      "detail": "Bình phục chấn thương, có tên trên ghế dự bị; Một số nguồn trước công bố đội hình (tufutbolero/dự báo cũ) ghi còn chấn thương; danh sách chính thức xác nhận dự bị (TSF/SportsGambler)",
+      "expected_return": null,
+      "checked_utc": "2026-12-29T00:26:26+07:00"
      }
     ],
     "suspension": [],
-    "goal": "Đua nhóm dự cúp châu Âu; giữ đà hưng phấn sau chiến thắng Académico Viseu 3-2 và vượt qua vòng phân hạng Conference League",
-    "pred": "4-2-3-1 • Bernardo Fontes, Víctor Gómez, Sergio Barcia, Adrian Bajrami, Diogo Travassos, João Moutinho, Jean-Baptiste Gorby, Gabriel Silva, Ricardo Horta, Gabri Martínez, Fran Navarro",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
+    "goal": "Đua nhóm dự cúp châu Âu; giữ đà sau thắng Académico Viseu 3-2 trước khi đá cúp Taça de Portugal và gặp FC Porto",
+    "official": {
+     "players": [
+      "Bernardo Fontes",
+      "Víctor Gómez",
+      "Sergio Barcia",
+      "Adrian Bajrami",
+      "Diogo Travassos",
+      "João Moutinho",
+      "Jean-Baptiste Gorby",
+      "Gabriel Silva",
+      "Ricardo Horta",
+      "Gabri Martínez",
+      "Pau Víctor"
+     ],
+     "source": "Antigravity t20 2026-12-29T00:26:26+07:00"
+    }
    },
    "FC Porto": {
     "sources": [
