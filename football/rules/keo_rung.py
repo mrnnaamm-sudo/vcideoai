@@ -272,6 +272,10 @@ def keo_goc(b, h2, h1):
     d = phan_phoi(mk, h2, h1, ca_tran=True)
     if not d:
         return None
+    if mk not in ('hc', 'chc'):      # số đếm chỉ tăng: qua mốc rồi thì ngã ngũ, không phải 'gần chết'
+        kq = {settle(k - line if side == 0 else line - k) for k, x in d.items() if x > 0}
+        if len(kq) == 1 and abs(max(kq)) == 1:
+            return ('đã ăn' if max(kq) > 0 else 'đã thua', None)
     p = xac_suat(d, line, 2.0, side, mk in ('hc', 'chc'))
     return ('gần chết' if p < .15 else 'đang bất lợi' if p < .45 else 'còn cân' if p < .6 else 'đang thuận', p)
 
