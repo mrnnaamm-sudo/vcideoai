@@ -852,6 +852,14 @@ def bang(tran, luc=None):
     return o
 
 
+def chieu_cao(o):
+    """Requests chỉnh chiều cao dòng, gửi kèm mỗi lần ghi: dòng tiêu đề đủ hai dòng chữ, dòng chi tiết tự giãn theo tên kèo dài."""
+    cuoi = max(int(k[1:]) for k in o)
+    dong = lambda a, b: dict(sheetId=SHEET, dimension='ROWS', startIndex=a - 1, endIndex=b)
+    return [{'updateDimensionProperties': dict(range=dong(r, r), properties=dict(pixelSize=cao), fields='pixelSize')}
+            for r, cao in ((1, 32), (2, 42), *((d - 1, 38) for d in (D_NHOM, D_NGAY, D_TUAN, D_CT)))] + [{'autoResizeDimensions': dict(dimensions=dong(D_CT, cuoi))}]
+
+
 def dung_tab(doi=False):
     """Requests tạo tab và định dạng, chỉ dùng một lần. doi=True: tab đã có, xếp lại bố cục."""
     ra = QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_NGAY, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM) + 2), (D_NGAY, SO_NGAY), (D_TUAN, SO_TUAN)],
@@ -877,7 +885,8 @@ def main(argv):
         return
     if argv[:1] == ['tab']:
         tran = doc_kho()
-        k = dict(QB.ke_hoach(bang(tran)), tab=TAB)
+        o = bang(tran)
+        k = dict(QB.ke_hoach(o), tab=TAB, batch_update_requests=chieu_cao(o))
         Path(argv[1]).write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding='utf-8')
         print(f"Kế hoạch ghi tab '{TAB}': {len(tran)} trận, {len(k['changes'])} ô → {argv[1]}")
         return
