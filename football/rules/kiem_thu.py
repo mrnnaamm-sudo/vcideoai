@@ -4051,6 +4051,48 @@ def _ca_quant_b2():
     return bool(ok)
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
 
+def _ca_gia_chay():
+    """Cờ giá chạy ngược (Nam 28/12): chỉ chấp bàn từ 29/12, chỉ báo tier B trở lên, thiếu lịch sử giá thì không coi là đứng yên; không đổi trường khác."""
+    import copy, json, tempfile
+    from pathlib import Path
+    from rules import gia_chay as C
+    def keo(side,t='B',mk='hc',kick='2026-12-29T19:30:00Z',vang=(2,2)):
+        ll=[dict(du_luc_luong=True,players=dict(out=[dict(name=str(i)) for i in range(n)])) if n is not None else dict(txt='') for n in vang]
+        return dict(tab='PL',mid='PL1',row=600,time='02:30',lab='Hull City (Nhà) – Leeds United (Khách)',kick=kick,mk=mk,side=side,line=0.5,odds=1.9,t=t,luc_luong=ll,rdx=dict(r=1.0))
+    gia=dict(nha_cai='bet365',mo=[2.10,3.40,3.40],nay=[1.75,3.60,4.75],suy=False)
+    def chay(o,lay=lambda g,ds:{0:gia}):
+        goc=copy.deepcopy(o); C.gan([o],lay); r=o.pop('gia_chay',None); ok=o==goc
+        if r: o['gia_chay']=r
+        return o if ok else {}
+    nguoc=chay(keo(1)); ve=chay(keo(0))
+    ok=nguoc['gia_chay']['chay']<-6 and ve['gia_chay']['chay']==-nguoc['gia_chay']['chay'] and C.tin(ve,'x') is None
+    ok&='ĐANG THỬ' in C.tin(nguoc,'x') and 'từ 2,10 thành 1,75' in C.tin(nguoc,'x') and 'KHÔNG giải thích được' in C.tin(nguoc,'x')
+    ok&='giá đã trừ' in C.tin(chay(keo(1,vang=(1,3))),'x') and 'thiếu tin lực lượng' in C.tin(chay(keo(1,vang=(None,3))),'x')
+    ok&=C.tin(chay(keo(1,t='C+')),'x') is None and 'gia_chay' in chay(keo(1,t='C+')) and 'gia_chay' not in chay(keo(1,mk='chc'))
+    ok&='gia_chay' not in chay(keo(1,kick='2026-12-28T16:30:00Z')) and 'gia_chay' in chay(keo(1,kick='2026-12-28T17:30:00Z'))
+    def hong(g,ds): raise OSError('mạng')
+    ok&=all('chưa kiểm được' in C.tin(chay(keo(1),f),'x') for f in (hong,lambda g,ds:{}))
+    # một cửa thiếu lịch sử: suy từ hai cửa kia; thiếu hai cửa: không biết
+    nay=[1.75,3.60,4.75]; mo=C.gia_mo([None,3.40,3.40],nay)
+    ok&=abs(sum(1/x for x in mo)-sum(1/x for x in nay))<.005 and C.gia_mo([None,None,3.4],nay) is None and C.gia_mo([2.1,3.4,3.4],nay)==[2.1,3.4,3.4]
+    def o_(nha,p,odd,oid): return f'<td data-odd="{odd}" data-pos="{p}"" data-bookie="{nha}"'+(f' data-oid="{oid}" data-bid="549"" data-bt="1"" data-sc="2"" data-hcp="E">' if oid else '>')
+    def tai(duong,ref=''):
+        if 'fixtures' in duong: return '<a href="/football/england/premier-league/hull-leeds/ABCD1234/" ><span>Hull</span> - <span>Leeds</span></a>'
+        if 'archive' in duong: return json.dumps([dict(date='28.12. 10:00',odd=9.0),dict(date='20.12. 10:00',odd={'a':3.4,'b':3.4,'c':2.0,'d':3.5,'e':3.5}[duong.split('/')[1]])])
+        return json.dumps(dict(odds=bang))
+    ds=[('Hull City','Leeds United','2026-12-29T19:30:00Z')]
+    bang=o_('bet365.us',1,1.75,'')+o_('bet365.us',0,3.6,'a')+o_('bet365.us',2,4.75,'b')
+    r=C.lay_1x2('PL',ds,tai)[0]; ok&=r['suy'] and r['nha_cai']=='bet365' and r['mo'][1:]==[3.4,3.4] and r['nay']==nay
+    bang=o_('bet365.us',1,1.75,'')+o_('bet365.us',0,3.6,'')+o_('bet365.us',2,4.75,'b')+''.join(o_('betmgm.us',p,x,i) for p,x,i in ((1,1.8,'c'),(0,3.5,'d'),(2,4.5,'e')))
+    r=C.lay_1x2('PL',ds,tai)[0]; ok&=r['nha_cai']=='betmgm' and r['mo']==[2.0,3.5,3.5] and not r['suy']
+    bang=bang[:bang.index('<td data-odd="1.8"')]; ok&=C.lay_1x2('PL',ds,tai)=={}
+    with tempfile.TemporaryDirectory() as td:
+        ds=[dict(nguoc,res='Thua'),dict(ve,res='Thắng',t='C')]
+        (Path(td)/'ket_qua_30-12.json').write_text(json.dumps(dict(ngay='2026-12-30',keo=ds)),encoding='utf-8')
+        bc=C.bao_cao(thu_muc=td)
+    return bool(ok) and '| Chạy ngược, vắng không giải thích được | 1 | 0–1, -1,00R | 0–1, -1,00R |' in bc and '| Chạy về phía mình | 1 | 1–0, +0,90R | chưa có kèo |' in bc
+CASES+=[('0','Cờ giá chạy ngược (ĐANG THỬ, Nam 28/12) – chỉ chấp bàn tier B trở lên từ 29/12, thiếu lịch sử giá không coi là đứng yên, không đổi tier/R',_ca_gia_chay)]
+
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
