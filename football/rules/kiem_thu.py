@@ -3925,7 +3925,7 @@ def _ca_quant_b():
                          pf=0.468, ev=0.149, t='C+', sides=[dict(side=0, odds=2.06), dict(side=1, odds=1.813)], price_src='Pinnacle 2026-12-27'), **kw)
     so = Q.noi({}, [[keo(1), keo(2, tab='LL'), keo(3, ev=0.019), keo(4, price_src='Người dùng'), keo(5, kick='2026-12-28T15:00:00Z'), keo(6, mk='tot'),
                      keo(7, ev=0.03)], [keo(1, odds=1.9, line=0.75, side=1, chot=True, kick='2026-12-30T20:00:00Z')]])
-    ok = set(so) == {'PL1', 'PL2', 'PL3', 'PL4', 'PL7'} and [m for m in sorted(so) if not so[m].get('bo')] == ['PL1', 'PL7']
+    ok = set(so) == {'PL1', 'PL2', 'PL3', 'PL4', 'PL7'} and [m for m in sorted(so) if not so[m].get('bo')] == ['PL1', 'PL2', 'PL7']
     ok &= (so['PL1']['odds'], so['PL1']['line'], so['PL1']['side'], so['PL1']['kick'][11:16]) == (2.06, 1.0, 0, '20:00') and so['PL1']['b'] and not so['PL7']['b']
     A = lambda luc, g: dict(giai='PL', luc_utc=f'2026-12-30T{luc}:00Z', tran=[dict(nha='Fulham', khach='Arsenal', start='2026-12-30T20:00:00Z', gia=dict(hc=g))])
     anh = [A('20:01', [[1.0, 1.1, 9.0, True]]), A('19:59', [[0.75, 1.9, 2.0, True], [1.0, 1.9, 1.98, False]]), A('19:40', [[1.0, 2.5, 1.5, True]])]
@@ -3948,7 +3948,7 @@ def _ca_quant_b():
     m = Q.muc_tin([keo(1, chot=True, line=0.75, pf=0.5), keo(3)], chot=True, so=dict(so), luc=dt.datetime(2026, 12, 30, tzinfo=U))
     ok &= m[0].startswith('QUANT B • CHẠY THỬ') and len(m) == 3 and 'Fulham +1 @2,06 lúc phân tích, mốc nay là Fulham +0,75, thị trường đi về phía máy • Quant B CHỌN' in m[1]
     b = Q.bang(dict(tuan=[['2026-12-29', '2027-01-03']], keo=so), luc)
-    return ok and b['A10'] == '29/12–03/01/2027' and b['D10'] == '2' and b['A42'] == '29/12–03/01/2027' and Q.muc_tin([keo(5, kick='2026-12-28T15:00:00Z')]) == []
+    return ok and b['A10'] == '29/12–03/01/2027' and b['D10'] == '3' and b['A42'] == '29/12–03/01/2027' and Q.muc_tin([keo(5, kick='2026-12-28T15:00:00Z')]) == []
 CASES+=[('0','Quant B chạy thử (Nam 28/12) – khóa giá lượt phân tích đầu, đo bằng ảnh Pinnacle sát giờ, xét một lần ở 150 kèo, không đổi tier/R',_ca_quant_b)]
 
 

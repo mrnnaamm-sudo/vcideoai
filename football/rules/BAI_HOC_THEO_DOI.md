@@ -187,7 +187,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 
 ## 22. Quant B chạy thử (Nam 28/12/2026 "Phần này cho chạy thử trước", "ghi riêng biệt thành Quant B chạy thử") – ĐANG THỬ từ trận 29/12, chỉ trên giấy
 - Vì sao: 148 kèo A/B 25/11–28/12 lãi 18,7R (1R mỗi kèo) nhưng chấp bàn +20,0R, các loại khác −1,3R; giá chấp bàn từ lúc phân tích tới giờ đá dịch về phía máy 1,5% (95% −0,3 … 3,5), thấp hơn 2,1% nhà cái ăn. Chưa chứng minh được lợi thế.
-- Cửa 1: 150 kèo chấp bàn đầu tiên, mọi tier, EV từ 2%, trừ La Liga; giá vào và giá sát giờ đều Pinnacle, cùng mốc. Độ lệch chuẩn 6,8%: giá dịch thật 2% thì khoảng 95% khả năng nhận ra, 1% thì 43%, không có gì thì qua nhầm 2–3%. Hạn 28/02/2027.
+- Cửa 1: 150 kèo chấp bàn đầu tiên, mọi tier, EV từ 2%, đủ 9 tab (Nam 28/12 15:39 thêm La Liga, trước trận đầu tiên của đợt thử); giá vào và giá sát giờ đều Pinnacle, cùng mốc. Độ lệch chuẩn 6,8%: giá dịch thật 2% thì khoảng 95% khả năng nhận ra, 1% thì 43%, không có gì thì qua nhầm 2–3%. Hạn 28/02/2027.
 - Cửa 2: 200 kèo mới sau cửa 1, giá vào tốt hơn giá công bằng sát giờ. Cửa 3: 500 vé thật mức nhỏ. Lãi lỗ không làm điều kiện vì cần khoảng 17.000 kèo mới thấy lợi thế 2%.
 - Bản giấy chọn khi EV từ 2% sau khi chỉ tin máy một nửa phần lệch khỏi giá. Mức một nửa là chọn trước, vì số đo cũ là 52% cho cả máy nhưng dao động rất rộng (−33 … 143) và có thể bằng 0. Áp ngược kèo cũ: 103/195 kèo chấp bàn được chọn, khoảng 13–28 kèo mỗi tuần đủ trận.
 - Thử lại trên 11 trận 26–28/12: chấm khớp kết quả đã lưu 11/11.
