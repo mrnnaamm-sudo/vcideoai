@@ -1,0 +1,695 @@
+[
+ {
+  "mid": "PT5887720",
+  "tran": "Marítimo – Braga",
+  "tab": "PT",
+  "so_lan_tim_nhom": 384,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    2
+   ],
+   "goc_h1": [
+    2,
+    2
+   ],
+   "goc_ft": [
+    4,
+    3
+   ],
+   "the": [
+    4,
+    1
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    2
+   ],
+   "goc_h1": [
+    2,
+    2
+   ],
+   "goc_ft": [
+    4,
+    3
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Maxime Dominguez",
+     "doi": "nha",
+     "phut": 52,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Raphael Guzzo",
+     "doi": "nha",
+     "phut": 65,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Demir Ege Tıknaz",
+     "doi": "khach",
+     "phut": 68,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Romain Correia",
+     "doi": "nha",
+     "phut": 78,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Vladan Danilović",
+     "doi": "nha",
+     "phut": 89,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0vLy6T8i6oc2YzOqYimwPmcQDQ3Z4y1FLEkWUrZ1pi00SScZhphpKHI_U5j-O_sJwhfn3clefnDQfo0XIB4WT41bk5CUZ5fMobwbM6o_Bnar9CGVUaOErp3EYOfzzXn5SEOd1KsNbXA7MpmtGYF-SKLnVentuxF8tjlJXA_FvuL8=",
+     "trich": "Resultado ao Intervalo: 0–0",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ht",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAt3-JY0Htf4NMfx6prmm-NDtgY4C18FAs87br1KEFBUEqJ_spDR4ci028itvcoMTZ3OXO89WnwHleTPhz1WWZK7ysO_QVUycGBw-PquQrR87Rndy6KkNM-BPzdbL_oCC4fQNMQRokb18S9v5oKIxMbTBC158IXDgZb-gyhiH6VObySyJVf36Q6C1h-gYQojpmJE1OmP51o0gb7w==",
+     "trich": "Result / Score: Marítimo 0 – 2 SC Braga (Half-time: 0–0)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ft",
+     "trang": "365scores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF39bkZZ-JA_mEvn3iSLL9dCmRhZGIpk7nZkQOICGfkBgmT3LsC3nsQl9QtpS4S11_K5pUqvZigX3QV995aCrheWFFUj6z24MXDI_glnpUITeDipiwddfrcZs9PjULHNTtsT55AhzMZbNiAXNVPC8eHLaUHsHSRFcAVyPFeUPt9bGdGL9wUSbfL73WJiA==",
+     "trich": "Marítimo 0 – 2 SC Braga (28/12/2026)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ft",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEYVTNrTAnCodSM3FDs0GEgL8B36X-vf0PElo4zNtfjmBCnHKwkB6Bt8xwwFLjuFBm-QYbmJwAn4gjzrzFZ82xt7U6j5_Qk27FDjZ4S45sRQK1yevHNv_gx33R4LU7G-GVmfJo9la-ghzxjJrFqwim0PiG9s1C7SdxTEbhNDQHFWVaZQuSvK4CdVf0OFznTsy8R9U5dNqqAYyQS-6ohnVDuy5U5oEdoxrQfNooXMtc4nM=",
+     "trich": "Full-Time: Marítimo 0–2 SC Braga (53' Gabriel Silva, 58' Gabriel Silva)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHAnjpBkXtz8X9UM6q97d7wkRNuQjl3jcla-UUR13YbynNJCccAmvRKlSVKfs4a9bb461TDCEU-JVCeXAuPu3kwo2Sh8bAJdV5rq06E3Twxxf4DujfQAsLeXSqyQ4LtSlBR7RLyuI1gZCnRYpjkTiIHXZ9xoD04yTF0gZ_iRNO0p7vttY-DFxmp3RmGtULROIofp2yVuhSLqQrcUySB-HA=",
+     "trich": "7': Sporting Braga won a corner after it was conceded by Marítimo's Igor Julião; 51': Sporting Braga won another corner after Igor Julião conceded it.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHW-SPZM0SzKN0OADj4fYeKOBkd6pXm5uzgqVpb7Jm9FuvJsT_AbIKyDiLunidvhfueMUf1hWLnEsoTMFl9IWSTe4Ag3JREXFHKg6nf2mIJt8R9Zff4mgE8sO8cHW1MI72wC_jtmemDVzDHfiRB_EWUKzzbRaja7ju0ZMQcn8JFGPQOGe4IA8JMFa-7w9aplPvd0KxYqEbkZY5eqw==",
+     "trich": "17' — Marítimo wins a corner after Sergio Barcia concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvlvvjMu7dA11r3I_MvnhXhbPLqm-JDK7Vp77fjPIZNxacWj1SmCAFKlmtxMU47XgkVw3c-CHtULt8eDB6QbZKH9QUjzZfOA-F82hkvinTJxo8sNbK8SY33oLJtI6-Kgyt7bCwRLE78jTuYFjAbY5irr6th03Sbl7ZCwhmrotOqpv7LdoLQIDxvOTcF8eGuAoPin0vc5IVICXJaw==",
+     "trich": "26' – Marítimo wins a corner after Diogo Travassos concedes; 32' – Sporting Braga wins a corner after Igor Julião concedes; 45' – The first half ends with Marítimo and Sporting Braga tied at 0-0.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2SQIomJMOv-d4TiWPFjSXE2pB8or-PB7fv98-mzWvWAHuAasKxnN5HTEuvZ4iYQybQaHvHxY-dN4KILVY-OnPh1McbNHHRl2pnihKMOyVrISDg8wyjL7ichCG_HvvXky0Fq6ben534yei6XPVRqnLoXD0BCZ-GzoEfECM2aHlzy_Cbi1Wd_C1dEuo0zwFhXD0ubrR49X4NLWq",
+     "trich": "45' – The fourth official announces 0 minutes of added time, concluding the first half... No corner kicks were recorded during the specific minutes between the 36th and 45th minute mark.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "as.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEl56NmYJn7KESL8ljJJ6aMouwTgzi8MohoTwKQ67WS8Cew385fIiwDoChM-aU6I2aKwqqZErmLCpD8-u5WkUoS9Y7pqDqi1eqRQTivcQt3eHMzK2jdw7TJtsJagfMfpMTwibIsM4KQu9uO8dKadpEm73ebOMRiPX9bEoBo29qRI3STGAnlSR2qcKdCUC7eyQ==",
+     "trich": "Sobre el minuto 66 de la segunda mitad, tras un saque de esquina ejecutado por el Marítimo (cometido inicialmente por Bernardo Fontes)... Poco después, al minuto 68, el Marítimo volvió a forzar otro córner tras una acción defensiva del Braga.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFz4JgMwzpDXBTk0WXSwY6fX1YcGpU8GSnGoS065jHdOu7QFzTCybgWgM8Rud8tkCHVWCl4huxvt3aRc-L6fbMpX9L-udg3C_WyBEVlVhGBzfP52ULLCBf8JAPL1cEd77KGJFPGyLdSw0Rx1a1aJ23xDgCSAgzjxvtfZC8=",
+     "trich": "A aos 18 minutos: Após um pontapé de canto batido para a área, a defensiva do SC Braga conseguiu fazer o alívio parcial.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "record.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYZ307RHYwi6aLfpkSSUBgEqe94y8aTtjl4LIZiO4T1W4KYCYQB1X_K0WtN-Vupk9amq1roH98VAA-sp99aurv8SH-HLYFlRaUx0CjsvbDU0ozLBQIFiaxevLln_ylTqNXmFgOsi_H7WcfcKEripu6T60GGVl28tkkQJlSiwg=",
+     "trich": "canto aos 26' a favor do Marítimo",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmaSXqP8c7p2Mxz50qXfAhxZub3ADiUCjb28-cEkkTfoYKZMp0YnIMA5QOZNEkEGyHRDILGsaACxrHEUMAasbJ01vdfoPLt3UPyrt-klECIfiGoeukqln42hPE2LoS6AYVmzzVHt8bi0C7uYfmdAgltcDhPwMjkjFa4wc3wSl3QkBK",
+     "trich": "Cantos: Marítimo 4 / SC Braga 3",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFWpwewCbVwvGWYc7ZOrRaMUZrowFsLasvqj2bLCXdGbf7MtnFvGyDk4wc_zpMc7zJbdvEINCnKDiS9PDkNIRPw_Ogr3fXhknCh7qcpBOwdYuYg-wNp66s3uhZYTTmy7KlB-fAF1mqmvw2QjiwZDKe64kLXwXKt9ijJLGbnJGej4J5Nqdy--C1ytLuppOw4L9FRz0up12wcLrUTpwKKA==",
+     "trich": "Marítimo Corners: 4; SC Braga Corners: 3; Total Corners: 7",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH39-Osn0kT19gon_2GtVwT0zbsO6TsLtdNe0xpHxbadHHIyRi4lQsDeebzHyIbESYekTcZCLgppyAXAvOM5WO0SK0EsT1vzjgBmniCUNqq8ezSU2WpAuAytQELdJWdeeB-6Ye6enCrgw-TJTXZ5bmhL9IUq05Piv2T5VgbGELfi_8TrOo=",
+     "trich": "Marítimo corners: 4; SC Braga corners: 3",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD09AFzyys365yFCdWJ1QKY-rMWcgKkyZk6RHD1m6XRm_XV6FrS9z-cIEUXL3-HgpgM22GMHoAVlt0sIAvxuvq-BcR5g84N4-GkDoRk-HwjhLKhflH4dRu1TZ3UrEDKpbwwZFg5n1g3fW-H5SbGd9MN0B44UYvfFoRkI7K6hfW0GOxuWHNvDwAGa4pyGfiP89DAs1xHMw=",
+     "trich": "52' Yellow Card: Maxime Dominguez (Marítimo); 65' Yellow Card: Raphael Guzzo (Marítimo); 68' Yellow Card: Demir Ege Tıknaz (SC Braga); 78' Yellow Card: Romain Correia (Marítimo); 89' Yellow Card: Vladan Danilović (Marítimo); Yellow Cards: Marítimo 4 - 1 SC Braga.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "iol.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfu1-2RH8fp3h1n4LmEMW2FTz9xKGpX4MKOBnlFGuYfsrCxTyu_jcZ0r9n56dV8zka5Ok8b7WwlmDvrZj5Qkg8qOxi6avMsAkjMPAPV-053Z2YDNEaPd1eNdRYJYlXr6qCPbdTu8NXW0wksn1wZs-ueENmMN_sAqAt",
+     "trich": "Maxime Dominguez (Marítimo) — 52'; Raphael Guzzo (Marítimo) — 66'; Demir Ege Tıknaz (SC Braga) — 68'; Romain Correia (Marítimo) — 78'; Vladan Danilović (Marítimo) — 90'",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsA099oOMVuCnvYG4yVjgU0NDp0OrrXIJzi-LzKTn2k3wuCEcO9-JL9oraLEFIMydsnEw0J03b7h95G-O8KZsd-e2LDgQdxvQGlS5hajnUuv3a34VZUv7EjNfFCOCrvN9FIiOb3WHS-FtlS1l2uRonMxn713-rrbc=",
+     "trich": "65': Raphael Guzzo (Marítimo) received a yellow card shortly after coming on as a substitute.",
+     "ngay": "2026-12-28"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: Đếm đủ toàn bộ 7 quả phạt góc của trận đấu từ tường thuật từng phút (Hiệp 1: Braga 7', 32' trên futbol24.com; Marítimo 17'/18' trên futbol24.com/abola.pt và 26' trên futbol24.com/record.pt; Hiệp 2: Braga 49'/51' trên skysports.com/futbol24.com, Marítimo 66'/67' và 68' trên as.com/futbol24.com/skysports.com) khớp tổng cả trận 4-3. Trước đó, kqbd.mobi ghi nhầm hiệp 1 là 2-4 (mâu thuẫn tổng góc của Braga là 3) và một tóm tắt skysports.com/365scores.com ghi 0-0 (do Sky Sports không ghi log các góc hiệp 1 trong live text).",
+    "goc_ft: Một lượt tìm site besoccer.com chỉ trích '3 corner kicks for Marítimo', nhưng lượt tìm đầy đủ hơn trên besoccer.com và các nguồn zerozero.pt, 365scores.com, baolamdong.vn, futbol24.com, skysports.com đều xác nhận 4-3.",
+    "the: Raphael Guzzo (nha) được baolamdong.vn và tufutbolero.com ghi phút 65', còn iol.pt ghi phút 66'; Vladan Danilović (nha) được baolamdong.vn, baonghean.vn, skysports.com ghi phút 89', còn iol.pt ghi phút 90'."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PT5887719",
+  "tran": "Gil Vicente – Arouca",
+  "tab": "PT",
+  "so_lan_tim_nhom": 384,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "LỆCH"
+  },
+  "may": {
+   "ht": [
+    1,
+    1
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    3,
+    2
+   ],
+   "goc_ft": [
+    8,
+    4
+   ],
+   "the": [
+    1,
+    3
+   ]
+  },
+  "anti": {
+   "so": 2,
+   "ht": [
+    1,
+    1
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    3,
+    2
+   ],
+   "goc_ft": [
+    8,
+    4
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Luís Pinto",
+     "doi": "nha",
+     "phut": 38,
+     "loai": "vang",
+     "tren_san": false
+    },
+    {
+     "ten": "Walace França",
+     "doi": "nha",
+     "phut": 48,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Lee Hyun-ju",
+     "doi": "khach",
+     "phut": 55,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Pablo Gozálbez",
+     "doi": "khach",
+     "phut": 65,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Leo Shahar",
+     "doi": "khach",
+     "phut": 78,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Iván Barbero",
+     "doi": "khach",
+     "phut": 83,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Vítor Severino",
+     "doi": "khach",
+     "phut": 91,
+     "loai": "vang",
+     "tren_san": false
+    },
+    {
+     "ten": "Vítor Severino",
+     "doi": "khach",
+     "phut": 92,
+     "loai": "do_truc_tiep",
+     "tren_san": false
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbPqmNiseI2FlKGjwCRG8vdQY3_7NLwq1VK5TI7c6-OU3z4mLTPm91yapgLEnhulOgQSLFSr1LFisnB6qBWh9UdXotVQqI8cTUSXVVEGs2biU3WC7TUf8eJOH7ZpWUIRP6ZBYKYdNNZY09qlYv_qFZWNDnSgl1dAGPc64L7hpD865NBdZJnYe6-GPpRvZTnjRqkieuPvTe9Q==",
+     "trich": "Final Score: Gil Vicente 1 – 1 Arouca; Half-time Score: Gil Vicente 1 – 1 Arouca",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ht",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfFwMhZgfrx2Y2k6tlUTy3g2f2qJBF-eQXcFroW2PgyhTv27j6v4CFkwec_IpZP-ZjK8ezJn-r1ifFiuuT49vpvZ2q6vqS7h_CqRSR-M9a-dwAv0EdfPMvJbFRS4EJTE1mQTbNJ3WN6trdKOMX_6bHtiDsFT9yr2Q2FkBcaYn8v_dMfpfNQOFhCTI=",
+     "trich": "Tỷ số hết hiệp 1: Gil Vicente 1 - 1 Arouca (13' Alfonso Trezza, 29' Andreas Lausen)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ft",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHS5scC8MYKO8A6eawGFe1nHDiO5xOJ2gxEF6twlyNVutM_gDIAbpjosF6LbDuSqVEaGEciLOfRJGy6o8x4ySsXAHP9OuzyfFJDQNEHrl4RvopPAOgvEKErLHI8OrxHz0koEl8e5XD4VxCqmYBYBo3lGKK9ja6GwU1YR-CgSRWgakbiTiEnPJXC2BIzQaSMkoH58MEU1GQwYZYKBYsfCbib6w==",
+     "trich": "Gil Vicente e Arouca empataram a 1-1 no Estádio Cidade de Barcelos (28 de dezembro de 2026)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMTsrAso51X5A9VdYHt-OQpxIEzA0uM15T68H1D1-qeOqGEoZW5WeMmfDM4dvIRnkv401sqjpje0XVoxBziOMyykqqtfqDv4xUZfp-GGgmPOnk4Cpc_TLgVWw0KNZPBaEG2ogAaTW1Tj74F2APEysNkdceRk-yGTKQ7EieANyaN0PHalLGvuf6puN_LdLzPSOe0cYHxzavtnTQG7J_X4Q=",
+     "trich": "14' – Gil Vicente wins a corner after Orest Lebedenko concedes; 38' – Gil Vicente wins a corner after Orest Lebedenko concedes; 56' – Gil Vicente wins a corner after Orest Lebedenko concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF85fzTwzZdumRqL7qAyWyoCOKgmG2YIjptUzxj08MS4e68UZXTkdr3-pmVb8p-HzxFUK-ZWQJFRW4hIhQu_gOoo9rnpIW_oNThD8iTUyNqBFZfgpd2LiB4xVb3Mfc5aorDq4Il7FVk5vG_XD-ib9gnM4PhsU597snGBXQVRBZpEyZ7prZZqG3sVrCLLw6p9wqDxpBeKU55F6PkKWnCFi4=",
+     "trich": "44' — Corner awarded to Gil Vicente after a concession by Orest Lebedenko; 42' — Arouca wins a corner after Santi García concedes; 41' — A corner is awarded to Arouca after Jonathan Buatu concedes; 38' — Gil Vicente wins a corner after Orest Lebedenko concedes; 54' — A corner is awarded to Arouca after José Silva concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVxDMxeBMGmIRK3o53vpfZolexONJKxF7zUSlcb9gNnz2SEnekKtinR9H3T_0bKfz3bgWavUyKWxKTNT9j0I_q4nHSokr--xfjVhcGVjRoUUC5QXGhVAOv62XBYNQH6S068NYlUsvgYVZ61NzwrTY1E-Clfjh427Zq4XqiRjNxa34DQPe8ZVu3fNQHEXE8yqsgBQ990ZxeddNIECaAiik=",
+     "trich": "54' – A corner is awarded to Arouca after José Silva concedes; 56' – Gil Vicente wins a corner after Orest Lebedenko concedes; 60' – Gil Vicente is awarded a corner after José Fontán concedes it; 61' – Gil Vicente wins a corner after Naïs Djouahra concedes; 90' – Gil Vicente wins a corner after Ignacio de Arruabarrena concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHFurAA-54nJt7doQ-38-tL3zCH2WaD1EyRr6wf_x01ike_gZR7cobbRn-k_SMVRcBdpBge2XadSVe6A4CzSmBYXMjdyGptmr1s-2qC4CjgryhStpYIvGEdLR8bytL_E4lZUcjKL5d4vRv0kczlSDsp7Y_oJkBFETMNr4LK7TfJpI-bvmow0lgw_Z7IOha8LdVWEYWF9Hqoz1b08Pvmw== ",
+     "trich": "67' – A corner was awarded to Arouca, conceded by Walace França; 77' – A corner was awarded to Gil Vicente after Leo Shahar concedes it.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhpS-O9lZUxSoJ1_JPaqm3B4Q0ctZuAnHjBtF6R-13fFGbtWha8pwIqd8jopSMDhnbd0Pq2Akh5OAboXcDDCtpHgl3qkEMVyjFmIGrJY2EGw3dtM9c-eEd8CqG--Mdh4qZ7CzMwLx1uzIzwSTM3N1_aCulRj6AAbPA8HESsrkDCVwa083q_EcZV2fEB3_TqgPR",
+     "trich": "64': Match statistics noted that Gil Vicente held a corner kick advantage of 6-3 while the score was tied 1-1.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "iol.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH97btDKgPo5vMeOgBCSUQGcpoG05AHWCQLBMcSDxqCjx0pQ_eO2vPgoE6GT1qNm-OTAzilzV5zbB2Z-WUVzb2xLAQzfMikSND9ynYxFpSMDmOfq18v5S2WbKAuN4vkBGjSW4Bus0hNqIbB26BGQKsJ3dxZ18pLmQLsFw==",
+     "trich": "Aos 41 minutos, na sequência de um pontapé de canto batido para a área do Gil Vicente... a mandar novamente a bola para canto",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVR_H4mkk50oPMB5lugkZ7hNUnM5OPZomCyXMlH5JtDklJq8n2-bOoqp8PNTqAGv7zZkdoDD6vEXSlt9clQxJ1rfy_FLC9fqEzlHafqv8wHFmVgzTBd7yIcLUBBS-kJVTwvb3p4DX_7wvyqifGXTVG2KXyMTTFe835AnmqJKSXkzsJT27i4g==",
+     "trich": "Cantos: Gil Vicente 8 – 4 Arouca",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-PwjrgVBuGgTQAEHY4_nYt5_1Mss2CkYQy726DqF0dw2S4yYzZPDcB6aurp3SqpfWYtq1thpfKgBYNdYeaDkRFy7Rxkh2qPUEDHxhQookZz7LlzHV56CS1xfjSyzhwmmCVcyBlkNpN9XZnfnLSsvxVITP2-9dFP0OIB_zgB_eR00ROzxktoIRdCAVRQ7T3AzSBizFA7FO",
+     "trich": "Gil Vicente winning 8 corners and Arouca winning 4 corners, bringing the total match corners to 12",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "163.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaq57ISFQ6T1kbCWRvwYiKOKZy3ma9Nw09_tQ423R0eXmYhTxUByUmRaWnGt675Cx1uGjtpNQshkoViwXvyXY8P4C0l21iTfbG3X-9mopvniDAUBGpOG23fMt1QqWZrG3bEGWqUA4wfXg9qdk=",
+     "trich": "吉尔维森特获得 8个 角球，阿罗卡获得 4个 角球（即吉尔维森特 8-4 阿罗卡）",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8dmW2mPu0UL0sF9uhiF64jt1HBM3bUmqfruZ2i3_85Ji-IbS67awrCjR9nHTNd5ph68Kv6wS22XOiImZheMEzZer6oSHwFxGEhGTZwjb5g5M_vrSwQfl0K2G2bgu2j8-lUxu4bHKAKE-UVarhKe4YAKB5K2Z13GmC7UoEhzKu2BTV8ms1GKUXxdz10z6NtQ==",
+     "trich": "Por volta dos 38 minutos da primeira parte... o técnico gilista Luís Pinto viu um cartão amarelo por parte da equipa de arbitragem, após protestar e pedir uma falta/carga na área adversária sobre o defesa José Silva.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "iol.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEriT_ZZ_7anXDZaxwqrNK1NcZUi8qd4phhAjWPQSma4ntCWKJGNsWXU8A_0B73AdG2v1I3J0R_PEyx82OFhP4904HQs4dpW1UKuJ491BHzlo2fDoRu5PmPEt8WWooJ5Q4RSJ13wH04NE99HsfS6h_BLMSG7SPQwTcoaw==",
+     "trich": "Luís Pinto (treinador do Gil Vicente) viu um cartão amarelo durante a partida (aos 38 minutos, por protestos/pedir uma falta na área).",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGrnGKpidGjH2wCLiaUbYsfvSw9p611TlquHfrQWRnhkg-S6Z4EhcqsXRHDNGm7S_Qb3hCSETarQvT6mkcxj8oL_41FEBb7isCakVxbeaC8XDeLe3-YaSZhC8JN3024IzsbIuRooORZi2UXbSoYjvG3_jENw7gXdPaofxGDF2K2ePAcZc3STNMwImCzGVoGnit2Pj1KyyHaZwcTjx5nskCcig==",
+     "trich": "Total Yellow Cards: 5 (3 for Arouca, 2 for Gil Vicente)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "besoccer.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGAIYqXXFFWB1ihbA8eXl4w9gNFcWpVY7QVLbUuewYLV9kHPTYqWC3gBs-D4XbicfQcIY4W73rl8MMl_86PeDlGxze-6yu6YqWATKUx82WWm4fXvEIB-5k4ONj3Aoo6AFeoux5C47x_rIwUFJ5n5Jm8sw==",
+     "trich": "Hyun-Ju Lee (Arouca) — 55'; Pablo Gozálbez (Arouca) — 65'; Leo Shahar (Arouca) — 78'",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6l4OCK6VALhXFbHRKRbOX615uVFIdlk8w6CeUgAO5eV6h6gskAQ7FKw9uWqJFacodollFunea0BCb0HoFUEdsrSgF2VvF86JzwEg1J3dqYTYKHdM8MTfgrs3As_cTbKIPpje9PwOXZumzL_a4W-SAeYHcZoUEpVQQsdX1oNOolbL2EAXLASjF90z2E5X6DVkB_fJG0WM9VHaz8Jcyyf4=",
+     "trich": "(48') Walace França; Lee Hyun-Ju (Arouca) received a yellow card at the 55th minute; Pablo Gozálbez (Arouca) received a yellow card at the 65th minute; Leo Shahar (Arouca) – Received a yellow card for a foul.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESE8SEUsN9ui-lgg1B2pSHv5PtINWNPUHrQDcK4M2xAfpCbh2Lyka7HMXuXjC3J3J69MOHoAbTvOLVsXB51Ct1Sz9Usad1RMXTNgQWNNKvHAe7TzPiYz8szWeIVz23deOPfvsxLvAU9OO5WMJTm4IOM3Vx_b4yxkdG7J-JAUGkbieIflRuJvQNMI_EHjI-EbBgcQ==",
+     "trich": "Walace França bên phía Gil Vicente ở phút 48, Lee Hyun-ju ở phút 55, Pablo Gozálbez ở phút 65 và Leo Shahar ở phút 78 bên phía Arouca",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "placar.com.br",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHixZiclapOfmTomEBPpa6FhPFsjvdQj4UVzNApnYAlTc0U3UgWsv22z06nDAVBizmLrdIeW1UGMoW4uYPL6HVRCXTZZcGm5m2IjfS1K4dUcvDh70jWFaBZpKBn8QEfhaWqz6JO4qyV35ylMAhl9qGgzjx9A09L02YlpQC8J7Uag_DD3AjXJNBC2G2QKe1Ar1Maa7IXuFymuAAZ7ZTMH0KdEw==",
+     "trich": "Walace França (do Gil Vicente) recebeu um cartão amarelo aos 48 minutos; Iván Barbero (do Arouca) recebeu um cartão amarelo aos 83 minutos da partida.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2bA2bF3NMq5irvWTH0m7ZP8N6q-5us-zYpbB1VUDzxetMSAhI3DvAhQXARPbF5eRWyyVQDUZiqJe7YBsGk1Ybf7jTT8XKkzy5xpKG8uBPMaNV8ghQli9RVZiAprXpFdAs3-CP7WUba55RNhaZtq6Yubrd_9RWzNxivLY=",
+     "trich": "Iván Barbero (Arouca) foi punido com um cartão amarelo aos 83 minutos da partida (antes de ser substituído logo a seguir, aos 85 minutos, por Dylan Nandín).",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "record.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEd3REVtgpsLV8GKyNp78tOIh3kqnrxRcgC1Lzw1i2vVP_JoteiMQR7iO5YiiFo5xoWSp49S-xHoJ4dUz5ZvUabLHZ4MmqUU04JTEB4jfTa2TfOjP653Y47nFz0X-qBEOFPmRCEjgbQzYQ6PjGix1ZOjnH2gdbl4g==",
+     "trich": "Iván Barbero (Arouca) foi punido com um cartão amarelo aos 83 minutos da partida.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "ogol.com.br",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-rg37V1YQrZeZY4QRYnIZF6UAUyasgL9WzeRq9qBTf6z7VCtUvCrsJ7hHgjfQ-GAsutB7-_coPEMbEn2Rw6dQU18BTKUmfy9YWrpQuFbzZYxZzkpm3nlaRSPTCb_Lh2TvgWJIxQND_5Mv4pCfQHHb8I3y4iPZ_TkbZ15XGNIx",
+     "trich": "cartão amarelo mostrado na reta final da partida (aos 90'+1 min) a elementos do banco / Arouca (como Vítor Severino)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "ojogo.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_thd6TQ-PsZxzLp6WZeTz2-720g0SHYsbr8CsFVeng_il-EsT6vunpHTqaDxOp2SilciUwpJ2nm1AfZvk1CjUMTNYWIDqVbQ3WUJndVu8SGB0ddvyFfy06Cd01YgV-aa8fqZ6IbSURAbpfKInwf_5NDYVlWXaxo5Hcm7mh4h6xTTfPQihmFCtidu8Y1qgL1s0fGGodziZ9XTayPr6W_b6zJxARQ2_dKCY-ZbkLYh6nH5AZjTbs0ynuUKpOpsyxUvo",
+     "trich": "o treinador do Arouca, Vítor Severino, foi expulso (aos 90+3 minutos)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "iol.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzC1Yo6Z_u_iOvuattQ-LZv4HzNXBPAdxNIY64ULCthkhu6YLYRooaekjcaofLlZL6-WfraUc7sHRo2laHxXBv-VxxtbmzE1Qey5sPYsZrt19bPqJsRYWY8FVQOM4IoBgx-qQk_ENJfMFaSiq_D1aXVi9N-9EMjVIyBg==",
+     "trich": "90+2': Pouco depois, acabou mesmo por ser expulso (vermelho direto por protestos acumulados)",
+     "ngay": "2026-12-28"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: Đếm đủ toàn bộ 12 quả phạt góc của trận đấu trên futbol24.com (Hiệp 1: Gil Vicente 14', 38', 44' = 3 quả; Arouca 41', 42' = 2 quả -> [3, 2]; Hiệp 2: Gil Vicente 56', 60', 61', 77', 90'/90+1' = 5 quả; Arouca 54', 67' = 2 quả -> [5, 2], khớp mốc 6-3 phút 64' trên baonghean.vn và tổng cả trận 8-4). Một lượt tìm trước đó trên baonghean.vn ghi 'ở phút 25, Arouca tạo được 5 quả phạt góc', nhưng điều này mâu thuẫn với tổng góc cả trận của Arouca chỉ là 4.",
+    "goc_ft: scoreprob.com ghi 6-4; baonghean.vn trong bài live ghi 6-3 (phút 64) và một bài khác ghi 7-4 (trước bù giờ 90+1'); baolamdong.vn ghi 7-4; trong khi zerozero.pt, ogol.com.br, whoscored.com, the-goalpost.com, 163.com đều xác nhận 8-4.",
+    "the: Các trang theo nguồn Opta/thống kê tự động như besoccer.com, futbol24.com, oddspedia.com, sporticos.com, baolamdong.vn, abril.com.br, bongda24h.vn chỉ ghi 4 thẻ vàng cầu thủ (Walace 48', Lee 55', Gozálbez 65', Shahar 78') và 0 thẻ đỏ (chưa tính thẻ phút 83' của Barbero và thẻ của hai HLV). Ngoài ra as.com ghi Walace phút 47' (thay vì 48'); footymetrics.com ghi Walace phút 49'; một trang tóm tắt của whoscored.com ghi tổng 5 thẻ vàng (3 Arouca, 2 Gil Vicente) và nhầm phút thẻ của Walace thành 29'. Báo chí Bồ Đào Nha và Brazil (abola.pt, record.pt, iol.pt, placar.com.br, zerozero.pt, baonghean.vn) xác nhận thêm thẻ vàng HLV Luís Pinto phút 38' (một tin iol.pt ghi phút 40'), Iván Barbero phút 83', và HLV Vítor Severino thẻ vàng 90+1' + thẻ đỏ trực tiếp 90+2' (iol.pt) / 90+3' (abola.pt, ojogo.pt)."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PT5887722",
+  "tran": "FC Porto – Nacional",
+  "tab": "PT",
+  "so_lan_tim_nhom": 384,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    2,
+    1
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    6,
+    1
+   ],
+   "goc_ft": [
+    8,
+    2
+   ],
+   "the": [
+    0,
+    1
+   ]
+  },
+  "anti": {
+   "so": 3,
+   "ht": [
+    2,
+    1
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    6,
+    1
+   ],
+   "goc_ft": [
+    8,
+    2
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Song Min-kyu",
+     "doi": "khach",
+     "phut": 70,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5H0Mk8KeqQzVpYsqsKEiP13avG7Ib9_DJ3EBEZh4iPMFBtPiRVC4iOmfNaQRQPtgoKF5pi-kI3sbSX7TaqbRC0ZmEKU9lsLTNeWfI3N9N0wlDxRbQ6mhY1uEDTio8ctCEwBW10GjfmaPGKpORc6NGIKt3BTm4AmPdi5n1ZzPC2hmc_AEkKIureci8ZqdGq5wcEaMi2vQOyVR7rcXbq70=",
+     "trich": "Full-Time Score: FC Porto 3 – 1 Nacional Madeira; Half-Time Score: FC Porto 2 – 1 Nacional Madeira",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ht",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH02FRU4P51C-doOzJeIZh8k4lbC9mCOf8i_s45_TUn_7rNQo3X0c81r81di3jHTUZdCuyrsnVG1psou8XTT-RRAKNPnLtoxNCZFDXcI09ee81xOSaihgN__zZyqmqkBThCe1fGmquxRfjrH4-mWW1Cyy5iKHeabnpojiRrhh6Ox2i1dHXEwPGYuUuQ7WxPS63IxCui_Uc=",
+     "trich": "FC Porto led CD Nacional 2–1 at half-time (12' Samu Aghehowa, 20' Njoya Abdel, 33' Borja Sainz)",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ft",
+     "trang": "onefootball.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9jETFL6Sms33dCX5Hcj3C_Iza5K74uQIyCnDSy2jHoEv93j-1X881pb7lVL5Uzypj0UoHdmTIU0vf-BnDuReP5nrTdkbPs5840uSLatuyJSgIbm4LsLOj5IiWWCiLuIqU3VBd15riaZ1eWDnGkqiiyefPAiR1DY1lpX_VGs6afmsV60cgfcoXtguIYOLj2l39nI2QdSNv1XO-ckqco4mSqQUWA6hCJQ==",
+     "trich": "FC Porto defeated CD Nacional 3-1 at the Estádio do Dragão on December 28, 2026",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH88SwmoM7q4we-xhv6RuKhV2-wqIwxAocUhYE3UscHeTxwySWvVZWzWQQSQc_OGbrhF0hvj7ilfq8nO5kgE2BMlh8h76S-HNdW8SkGI_LiMHVog4_Ytg4ge-k1zReh8WIFAv4lY21jiX_YxLAHwQYiaY4ifm0eNcNtau7koOFV7BIObw==",
+     "trich": "Em partida realizada em 28 de dezembro de 2026... o FC Porto venceu o Nacional por 3-1",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaVa4tqEPnSbkI7d63IS-7vT8YOTPWGiDMQoNpys7poxjEzPOOfZPUgsu2kOQa27jMdpvRhLNWCZ39Nk7RuGVAvpW_nDxKTQphdyHdl_B9SOhf5zgs9-zk2e9p_nRhWyeMP3y2rDchcfFmlzkf9GtWERfhW9TLg9s4PB3svAMOWzGdeQ_mage_93DTHjxHECQ62yBDb2K6m9ZkNJzif64=",
+     "trich": "20' – CD Nacional wins a corner after Jakub Kiwior concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3zrhXnkzsaftVgY8riN0PijjJnzXWFXyyyanrFzMpHGnMma1t--2irEzgzpL0TxgDFzITJxYu46rPhk8gGQaHUgJJJkJebjJrgeOtk6ReoTBxcPzIc4k8_ZeUskVF_s-eYl0oVxrVofG9lSwpH36nkJ9jei1nqt3YK5cJInuooonSnDVIUeIhXqQwGV-nxhjgiChIYbysjXgerW0BnWM=",
+     "trich": "23' – FC Porto won a corner after Renato Marin conceded; 23' – Jakub Kiwior (FC Porto) missed an attempt with a header... following a cross delivered by Gabri Veiga from the resulting corner; 23' – Shortly after, FC Porto won another corner after José Gomes conceded.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIlyNr5yepTP0GVy105swzxYkIJ_eHthoUfuRm2LtKGTsgFUIqqpyQET1pbtWMur-zPOqgGGXR-7GDwQ6nj0f5KXlFRHfjcWxj5ijLdJKrVKWBpi0Ln6iWg1-hfu0ucXH_4ERg5yOWLnLjnFU-kf5azClni-cATsCHQSGEvAFGGg85729lk8nzZX1ubCTFjsyxJS74Au4M_iVbflLhoYU=",
+     "trich": "31' – FC Porto wins a corner after José Gomes concedes; 37' – FC Porto wins a corner after Deivison concedes; 38' – FC Porto wins a corner after Chiheb Laabidi concedes; 40' – FC Porto wins a corner after Zé Vítor concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHN1G68oqHniy5BltCQWgM7zx877Ulx_tFJu1U5Yy4sQSbfER2tFdMvBt6Aev4LFGr-3tRa5bgyEexrG2Ld5PmUzUDD688gKZh8iOkTEgkX_9yKonqb-6Jpnz8D_Bqwyyt5CKeSAUAsZRx_OZ-ch2Sn6_Tl-JIVIU9M0OfQPuTYg31os0yQRvYrAUrkho-etSiUU2iyH4lf1U3VZDopUO4=",
+     "trich": "45' — The fourth official announced 0 minutes of added time; The first half ended with FC Porto leading CD Nacional 2-1.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElSuBPc3AnGLTgwkY2Vrb8ok2cjso8alZWgMcDmFA7LiTBP45SbugUhrXeMsorDhxqwP4iA_d8D-zjbYfXOkPD1kZRIFP9Lj5_BNeupFkqf75l9z4jGWXcT-rzcuPDlOgUSmZ2GGdDtXF4CAAdIhqF20lJmx9qAP6Uqq6sAEt8MG-2yI03UjSxkWLiXx3Uj6xyRxcihHQXy9O-USkNif0=",
+     "trich": "79' – FC Porto wins a corner after Deivison concedes; 81' – CD Nacional wins a corner after Jakub Kiwior concedes; 84' – FC Porto wins a corner after Deivison concedes.",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "ogol.com.br",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTLQuzr7s7bTZew2rj2gnQlJaucbKA6uLNUFUlFKlBhAx5isXUQr9imO3Yd_i11whUdynZOpE0yYJns4qXRLrEDUQsC1purtXZrzp65Nz34JHJBwb2yeW1ZMauD4A6kjtNc-temF2lXzep8gqhRJkp_gdHC5P2TC9ggA==",
+     "trich": "37' - É pontapé de canto para o FC Porto; 38' - É pontapé de canto para o FC Porto; 40' - É pontapé de canto para o FC Porto",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHu0lpWKzgWAe7kfbZ0b_EBcl64TUtKgOjKaKTPYR_VzuUNyvb3yDaeTQ1aIWBWqCJvTrkCU0ao-blPGPduf4Yo09XWNhlhftqdLYa9K5E9KZ2yVDGKA_g_Fo_z7eThARadzNQXMizE1Bh91ImFr0GXR79Vu1_nR8JVCayTO_8ibpE9zY6uQjTejbT578vLWjRWL9Nvc-niWsp4u893CHr9xMryip_hoQ==",
+     "trich": "o Nacional chegou ao golo do empate (1-1) na primeira parte, aos 20 minutos, exatamente na sequência de um pontapé de canto",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTpGbedc0Ue2q7tT0gFO3PebhPM_lUb8aGBR_6i6CBkTMmxca4j-WxJrvEB9Y85fi4Fq_GutNft2hzKJq1t15UyzNWYMRkn0vcdYZ2bASTV-e9kMu9oYPYmUbmI6T7yMkb1vfQlZtZzE7SI-ZvgQTBilK-C-XpWjnIQE0oPZpoIsnf10ezwnxeJwElz8vM886gn3SfjR729hLMtPYet9zqXa3uh5yHL20CoBbamKuNog==",
+     "trich": "Phút 49 (đầu hiệp 2): Thống kê ghi nhận FC Porto tạo ra sức ép lớn và vượt trội về phạt góc với tỷ số phạt góc lúc này là 6-1",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGS7uMhsvlZy04kq7mX9L8zAN39FuSw2CibUGksvbsg6nfmazauWVuCbAY2OEEO_ML6XiFc9ffPjKKnsI1fMbreAZMmQ0H9qQvCUSovoVZr2Vlk3ON6CNAv7QxqaRXDII9egRbZamOVvOmZritTz7fQ3Cg5mMKUx75f2m0lWXrAAeH_Ngx2kE1c60hoMp4XlopRwqWqfLd29EtfL4hyEmtagZ8=",
+     "trich": "Phạt góc: FC Porto 8 x 2 Nacional (Total: 10 cantos); Cartões Amarelos: FC Porto 0 x 1 Nacional",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTpGbedc0Ue2q7tT0gFO3PebhPM_lUb8aGBR_6i6CBkTMmxca4j-WxJrvEB9Y85fi4Fq_GutNft2hzKJq1t15UyzNWYMRkn0vcdYZ2bASTV-e9kMu9oYPYmUbmI6T7yMkb1vfQlZtZzE7SI-ZvgQTBilK-C-XpWjnIQE0oPZpoIsnf10ezwnxeJwElz8vM886gn3SfjR729hLMtPYet9zqXa3uh5yHL20CoBbamKuNog==",
+     "trich": "Thống kê phạt góc chung cuộc: FC Porto áp đảo với 8 quả phạt góc, trong khi Nacional có 2 quả phạt góc",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "cmjornal.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8pBAKRTk7QVKBKIIIPAEZ7WHQk8sPTt6sO8o_1-Dq5e6Z31HbTyFK3sBbLDZU1xIdtywwrruW5fUQjMwTNo2LvFadxcIYpoGEKExIhN4CKmhqzW5dTFRQShqgjaWfc_MMs4CtA7yxsVOQxNsPcbBISajT-L34jMbdYKydKeolwMUjRZsHcJYqtv5bMPotcuxRLulmY-rrbztvI2yj33w2MwPDGTxp8vkU",
+     "trich": "Song Min-kyu (do Nacional) foi sancionado com um cartão amarelo aos 70 minutos de partida, por travar um contra-ataque conduzido por Borja Sainz",
+     "ngay": "2026-12-28"
+    },
+    {
+     "muc": "the",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4sTv0gIFOQdd29Z9HqRQyU_tLzJ-DkeMfxvCnEAzhE22aZQJAM19Y8_yyoEYYjNvSY7-wlwJrueNtenkPBKavrd_6N8KxCY8kV4Y4ho7fZTmoqpMtbUKI1U0bJTYl8-wzmEmtKB4NISZN91x6Nih-98jYo-Sdwr6ESv_d3XfHD9YDepHpxU-Fg_1XO27jm2DpRXokvP8=",
+     "trich": "cầu thủ Song Min-kyu của Nacional phải nhận thẻ vàng ở phút 70 do một tình huống phạm lỗi",
+     "ngay": "2026-12-28"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: Đếm đủ toàn bộ 10 quả phạt góc của trận đấu trên futbol24.com (Hiệp 1: Nacional 20' = 1 quả; Porto 23' [Renato Marin], 23' [José Gomes], 31', 37', 38', 40' = 6 quả -> [6, 1], khớp mốc 6-1 phút 49' trên baolamdong.vn; Hiệp 2: Porto 79', 84' = 2 quả, Nacional 81' = 1 quả -> [2, 1], khớp tổng cả trận 8-2). Trước đó bongda24h.vn ghi 'Khoảng 2 - 1' trong hiệp 1 là chưa đầy đủ; iol.pt/dn.pt ghi bàn phút 49' của Bednarek xuất phát từ một quả phạt góc trong khi ojogo.pt/portugoal.net/futbol24.com xác nhận từ quả đá phạt (free kick)."
+   ],
+   "thieu": []
+  }
+ }
+]
