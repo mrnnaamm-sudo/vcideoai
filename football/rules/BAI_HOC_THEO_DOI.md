@@ -201,4 +201,5 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Chạy lại luật đã khóa trên 132 trận 25/11–28/12, chỉ giá Pinnacle: góc cả trận 12 kèo +0,37R, chấp góc 14 kèo −0,51R, góc H1 15 kèo +5,92R. Quá ít để kết luận. Góc H1 lấy nửa số của máy hiện tại nên không phải số độc lập.
 - Soi thử 131 trận sắp đá 28/12: 10 kèo chấp bàn, 8 kèo Tài/Xỉu từ 2%, khoảng một phần bảy số trận có kèo; kèo bàn H1 1 kèo, BTTS 0. Góc hiệp 1, BTTS nhiều khả năng không đủ 150 kèo trước 28/02/2027.
 - Lọc giá gãy: bet365 có lúc để sót một mốc chưa sửa (Benfica – Sporting Tài 2,75 @1,90 trong khi Tài 3 @1,88), nhìn như lời 9%; máy bỏ mốc lạc quá 3 điểm so với các mốc khác của chính nhà đó.
+- Điều kiện đi tiếp (Nam 28/12 15:34, đặt trước trận đầu tiên): 150 kèo tự lọc đầu tiên có lời. Lãi lỗ của 150 kèo dao động khoảng ±16% nên có lời vẫn có thể do may; vì vậy luôn báo kèm giá vào so với giá sát giờ. Tốc độ khoảng 0,15–0,25 kèo mỗi trận.
 - Hồ sơ, mã nghiên cứu: /mnt/project-files/quant_28-12/thu_mo_hinh/.

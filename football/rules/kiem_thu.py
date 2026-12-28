@@ -4011,7 +4011,10 @@ def _ca_quant_b2():
     x = lambda n, mk, nh, rr, l=luc: Q.xet(day(n, mk, rr), nh, l)
     ok &= x(49, 'hc', 1, lambda i: 1)['nhan'] == 'ĐANG ĐO' and x(60, 'hc', 1, lambda i: -1)['nhan'] == 'ĐẠT' and x(60, 'hc', 1, lambda i: 0)['n'] == 50
     ok &= x(150, 'cor', 3, lambda i: 1 if i % 2 else -1)['nhan'] == 'CHƯA ĐẠT' and x(150, 'cor', 3, lambda i: 1 if i % 4 else -.9)['nhan'] == 'ĐẠT'
-    ok &= x(20, 'h1', 4, lambda i: 1, dt.datetime(2027, 3, 2, tzinfo=U))['nhan'] == 'CHƯA ĐỦ BẰNG CHỨNG'
+    ok &= x(20, 'h1', 4, lambda i: 1, dt.datetime(2027, 7, 2, tzinfo=U))['nhan'] == 'CHƯA ĐỦ BẰNG CHỨNG'
+    c = lambda n, rr: Q.chung(day(n, 'tot', rr))
+    ok &= c(149, lambda i: 1)['nhan'] == 'ĐANG ĐO' and c(150, lambda i: 1 if i % 2 else -.9)['nhan'].startswith('CÓ LỜI') and c(150, lambda i: 1 if i % 2 else -1)['nhan'].startswith('KHÔNG')
+    ok &= c(300, lambda i: -.1 if i < 150 else 5) == c(150, lambda i: -.1) and 'BÁO NAM' in Q.tien_do(day(150, 'cor', lambda i: .1)) and 'BÁO NAM' not in Q.tien_do(day(149, 'cor', lambda i: .1))
     m = Q.muc_tin([keo(1), dict(keo(5), qb2=None)], chot=True, so=dict(keo=so))
     ok &= '02:30 Hull City – Leeds United: Hull City -0,5 @2,04 Stake (giá hợp lý 1,949)' in m[1] and 'Chưa có giá để soi' in m[2] and 'thiếu số góc H1' in m[3]
     ok &= Q.muc_tin([dict(keo(1), kick='2026-12-27T19:30:00Z')]) == [] and 'card' not in ''.join(m)
