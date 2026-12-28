@@ -1,0 +1,191 @@
+{
+ "tuan": [],
+ "keo": {
+  "PT5887720": {
+   "tab": "PT",
+   "lab": "Marítimo (Nhà) – Braga (Khách)",
+   "kick": "2026-12-28T18:00:00Z",
+   "side": 0,
+   "line": 0.75,
+   "odds": 1.99,
+   "t": "C",
+   "ev": 0.014161247562549883,
+   "bo": "EV dưới 2%"
+  },
+  "PT5887719": {
+   "tab": "PT",
+   "lab": "Gil Vicente (Nhà) – Arouca (Khách)",
+   "kick": "2026-12-28T18:45:00Z",
+   "side": 1,
+   "line": -0.5,
+   "odds": 1.806,
+   "t": "C",
+   "ev": 0.04360025010716995,
+   "pf": 0.5328504914640455,
+   "b": false
+  },
+  "PT5887722": {
+   "tab": "PT",
+   "lab": "FC Porto (Nhà) – Nacional (Khách)",
+   "kick": "2026-12-28T20:45:00Z",
+   "side": 1,
+   "line": -2.5,
+   "odds": 2.02,
+   "t": "C+",
+   "ev": 0.3301625754266755,
+   "pf": 0.4747789911596464,
+   "b": true
+  },
+  "PL5795590": {
+   "tab": "PL",
+   "lab": "Hull City (Nhà) – Leeds United (Khách)",
+   "kick": "2026-12-29T19:30:00Z",
+   "side": 0,
+   "line": 0.5,
+   "odds": 2.03,
+   "t": "A",
+   "ev": 0.12020623142882525,
+   "pf": 0.4745016826300803,
+   "b": true
+  },
+  "PL5795594": {
+   "tab": "PL",
+   "lab": "Tottenham Hotspur (Nhà) – Brighton & Hove Albion (Khách)",
+   "kick": "2026-12-29T19:30:00Z",
+   "side": 1,
+   "line": 0.0,
+   "odds": 1.82,
+   "t": "C",
+   "ev": 0.0016993392270490126,
+   "bo": "EV dưới 2%"
+  },
+  "PL5795588": {
+   "tab": "PL",
+   "lab": "Everton (Nhà) – Manchester City (Khách)",
+   "kick": "2026-12-29T20:15:00Z",
+   "side": 0,
+   "line": 0.75,
+   "odds": 2.03,
+   "t": "C+",
+   "ev": 0.08044897093787395,
+   "pf": 0.4745016826300803,
+   "b": true
+  },
+  "PT5887717": {
+   "tab": "PT",
+   "lab": "Casa Pia AC (Nhà) – Famalicão (Khách)",
+   "kick": "2026-12-29T18:45:00Z",
+   "side": 1,
+   "line": 0.25,
+   "odds": 2.05,
+   "t": "C",
+   "ev": -0.020137182619359817,
+   "bo": "EV dưới 2%"
+  },
+  "PT5887724": {
+   "tab": "PT",
+   "lab": "Benfica (Nhà) – Sporting CP (Khách)",
+   "kick": "2026-12-29T20:45:00Z",
+   "side": 1,
+   "line": -0.75,
+   "odds": 2.0,
+   "t": "C",
+   "ev": 0.02869470790781037,
+   "pf": 0.4821336095287415,
+   "b": false
+  },
+  "PL5795586": {
+   "tab": "PL",
+   "lab": "Coventry City (Nhà) – Brentford (Khách)",
+   "kick": "2026-12-30T19:30:00Z",
+   "side": 0,
+   "line": 0.5,
+   "odds": 2.02,
+   "t": "C",
+   "ev": 0.020575526138455258,
+   "pf": 0.4766839378238342,
+   "b": false
+  },
+  "PL5795587": {
+   "tab": "PL",
+   "lab": "Crystal Palace (Nhà) – AFC Bournemouth (Khách)",
+   "kick": "2026-12-30T19:30:00Z",
+   "side": 1,
+   "line": 0.5,
+   "odds": 1.943,
+   "t": "C",
+   "ev": -0.027952753573701528,
+   "bo": "EV dưới 2%"
+  },
+  "PL5795589": {
+   "tab": "PL",
+   "lab": "Fulham (Nhà) – Arsenal (Khách)",
+   "kick": "2026-12-30T19:30:00Z",
+   "side": 0,
+   "line": 1.0,
+   "odds": 2.06,
+   "t": "C+",
+   "ev": 0.14921023658265375,
+   "pf": 0.46811257423186164,
+   "b": true
+  },
+  "PL5795592": {
+   "tab": "PL",
+   "lab": "Manchester United (Nhà) – Sunderland (Khách)",
+   "kick": "2026-12-30T19:30:00Z",
+   "side": 1,
+   "line": -1.0,
+   "odds": 1.847,
+   "t": "C+",
+   "ev": 0.16573244733521642,
+   "pf": 0.5211304122374903,
+   "b": true
+  },
+  "PL5795593": {
+   "tab": "PL",
+   "lab": "Newcastle United (Nhà) – Nottingham Forest (Khách)",
+   "kick": "2026-12-30T19:30:00Z",
+   "side": 1,
+   "line": -0.25,
+   "odds": 1.98,
+   "t": "C",
+   "ev": 0.004635734073009212,
+   "bo": "EV dưới 2%"
+  },
+  "PL5795585": {
+   "tab": "PL",
+   "lab": "Aston Villa (Nhà) – Liverpool (Khách)",
+   "kick": "2026-12-30T20:15:00Z",
+   "side": 0,
+   "line": 0.0,
+   "odds": 1.98,
+   "t": "C",
+   "ev": -0.006097911352598628,
+   "bo": "EV dưới 2%"
+  },
+  "PL5795591": {
+   "tab": "PL",
+   "lab": "Ipswich Town (Nhà) – Chelsea (Khách)",
+   "kick": "2026-12-30T20:15:00Z",
+   "side": 0,
+   "line": 0.75,
+   "odds": 2.02,
+   "t": "C",
+   "ev": 0.07023214063645034,
+   "pf": 0.4766839378238342,
+   "b": false
+  },
+  "PT5887718": {
+   "tab": "PT",
+   "lab": "Estoril (Nhà) – Alverca (Khách)",
+   "kick": "2026-12-30T20:15:00Z",
+   "side": 1,
+   "line": 0.0,
+   "odds": 1.962,
+   "t": "B",
+   "ev": 0.06035832142325215,
+   "pf": 0.48999220171562247,
+   "b": false
+  }
+ }
+}

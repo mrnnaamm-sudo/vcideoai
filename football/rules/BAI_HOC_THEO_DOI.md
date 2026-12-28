@@ -184,3 +184,11 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - 25/11–27/12, kèo bàn tier A/B lần chốt cuối, giá đóng bet365 đúng mốc: 85/89 kèo, giá vào kém giá đóng (đã bỏ biên) 2,7% (95% −3,8 … −1,6), 19 kèo tốt hơn giá đóng; cửa ngược kém 3,1%; C+/C kém 2,5%. RR 1R của chính các kèo đó +23,7R: hai thước đo trái nhau, chưa đủ mẫu.
 - Bet365 so với trung bình thị trường (104 kèo) và Pinnacle (26 kèo) lệch trung bình 0,1 điểm %. Góc, thẻ không có giá đóng nên từ 29/12 chụp Pinnacle 2 phút và 1 phút trước giờ đá (`khuon/chup_gia.py --gio-da`).
 - Hồ sơ, mã đo: /mnt/project-files/gia_dong_28-12/. Báo 31/01/2027: `python3 -B rules/do_luong.py 2026-12-29 2027-01-30`, mục 4. KHÔNG dùng chọn kèo.
+
+## 22. Quant B chạy thử (Nam 28/12/2026 "Phần này cho chạy thử trước", "ghi riêng biệt thành Quant B chạy thử") – ĐANG THỬ từ trận 29/12, chỉ trên giấy
+- Vì sao: 148 kèo A/B 25/11–28/12 lãi 18,7R (1R mỗi kèo) nhưng chấp bàn +20,0R, các loại khác −1,3R; giá chấp bàn từ lúc phân tích tới giờ đá dịch về phía máy 1,5% (95% −0,3 … 3,5), thấp hơn 2,1% nhà cái ăn. Chưa chứng minh được lợi thế.
+- Cửa 1: 150 kèo chấp bàn đầu tiên, mọi tier, EV từ 2%, trừ La Liga; giá vào và giá sát giờ đều Pinnacle, cùng mốc. Độ lệch chuẩn 6,8%: giá dịch thật 2% thì khoảng 95% khả năng nhận ra, 1% thì 43%, không có gì thì qua nhầm 2–3%. Hạn 28/02/2027.
+- Cửa 2: 200 kèo mới sau cửa 1, giá vào tốt hơn giá công bằng sát giờ. Cửa 3: 500 vé thật mức nhỏ. Lãi lỗ không làm điều kiện vì cần khoảng 17.000 kèo mới thấy lợi thế 2%.
+- Bản giấy chọn khi EV từ 2% sau khi chỉ tin máy một nửa phần lệch khỏi giá. Mức một nửa là chọn trước, vì số đo cũ là 52% cho cả máy nhưng dao động rất rộng (−33 … 143) và có thể bằng 0. Áp ngược kèo cũ: 103/195 kèo chấp bàn được chọn, khoảng 13–28 kèo mỗi tuần đủ trận.
+- Thử lại trên 11 trận 26–28/12: chấm khớp kết quả đã lưu 11/11.
+- Báo cáo: "Phân tích bóng đá A1 theo hướng quant: báo cáo tổng hợp". Hồ sơ, mã: /mnt/project-files/quant_28-12/.
