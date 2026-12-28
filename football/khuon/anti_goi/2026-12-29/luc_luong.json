@@ -3,224 +3,251 @@
   "2026-12-29": {
    "Gil Vicente": {
     "sources": [
-     "Antigravity truoc 2026-12-27T06:56:04+07:00"
+     "Antigravity truoc 2026-12-28T15:37:58+07:00"
     ],
     "players": [
      {
       "name": "Arthur Tchaptchet",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương (vắng mặt)",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương gân kheo",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Marvin Gilbert",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương nhẹ / nghi ngờ khả năng ra sân; FotMob ghi vắng (Day to day); Starting11 vẫn xếp đá chính dự kiến",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương cơ (tên đầy đủ: Marvin Elimbi Gilbert)",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
-      "name": "Marvin Elimbi",
+      "name": "Antonio Espigares",
       "status": "unknown",
       "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương (theo Flashscore); Không có trong xi_fotmob.vang; Flashscore báo chấn thương còn WhoScored xếp đá chính",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương đầu gối ở trận gặp Alverca; Không có trong xi_fotmob.vang; Sports Mole và FootballPredictions đánh giá nghi ngờ lớn",
       "expected_return": null,
-      "checked_utc": "2026-12-27T06:56:04+07:00"
-     },
-     {
-      "name": "M. Bamba",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương chưa rõ ngày trở lại (theo Forebet); Không có trong xi_fotmob.vang; Forebet báo vắng còn WhoScored xếp đá chính",
-      "expected_return": null,
-      "checked_utc": "2026-12-27T06:56:04+07:00"
-     },
-     {
-      "name": "Luís Pinto",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "HLV trưởng hết án cấm chỉ đạo khu kỹ thuật, trở lại băng ghế huấn luyện (Sports Mole)",
-      "expected_return": null,
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      }
     ],
     "suspension": [],
     "goal": "Giữ vị trí top 5 tranh suất châu Âu (chỉ hơn Arouca 1đ); cải thiện thành tích sân nhà (chỉ thắng 1/6 trận VĐQG gần nhất tại Barcelos)",
     "pred": "4-2-3-1 • Lucão, José Silva, Jonathan Buatu, David Moreira, Weverson, Santi García, Zé Carlos, Murilo, Gil Martins, Agustín Moreira, Walace França",
-    "pred_source": "Antigravity truoc 2026-12-27T06:56:04+07:00"
+    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
    },
    "Arouca": {
     "sources": [
-     "Antigravity truoc 2026-12-27T06:56:04+07:00"
+     "Antigravity truoc 2026-12-28T15:37:58+07:00"
     ],
     "players": [
+     {
+      "name": "Pedro Santos",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "Day to day",
+      "checked_utc": "2026-12-28T15:37:58+07:00"
+     },
      {
       "name": "Miguel Puche",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương dây chằng đầu gối (nghỉ dài hạn); FotMob ghi Day to day; Forebet/Flashscore xác nhận chấn thương dây chằng đầu gối dài hạn",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
-     },
-     {
-      "name": "Pedro Santos",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương / nghi ngờ ra sân; FotMob ghi injury (Day to day); Flashscore xếp diện nghi ngờ (em dúvida)",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      }
     ],
     "suspension": [],
     "goal": "Vượt mặt Gil Vicente để áp sát top 5 dự cúp châu Âu; đã bị loại ở Taça de Portugal nên tập trung hoàn toàn cho VĐQG",
     "pred": "4-2-3-1 • Ignacio de Arruabarrena, Leo Shahar, Javi Sánchez, José Fontán, Orest Lebedenko, Espen van Ee, Taichi Fukui, Alfonso Trezza, Hyun-Ju Lee, Naïs Djouahra, Barbero",
-    "pred_source": "Antigravity truoc 2026-12-27T06:56:04+07:00"
+    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
    },
    "Marítimo": {
     "sources": [
-     "Antigravity truoc 2026-12-27T06:56:04+07:00"
+     "Antigravity truoc 2026-12-28T15:37:58+07:00"
     ],
     "players": [
      {
       "name": "Ibrahim Alani",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương (vắng mặt); FotMob ghi Day to day; WhoScored xác nhận vắng mặt",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương (không công bố chi tiết); xi_fotmob ghi 'Day to day'; A Bola và Sports Mole xác nhận vắng mặt / nghi ngờ lớn cuối tháng 12",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Yellu Santiago",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương dài hạn; FotMob ghi Day to day; WhoScored ghi vắng dài hạn",
-      "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương gân kheo phải / đầu gối (tên khác: Jesús Santiago Pérez); xi_fotmob ghi 'Day to day'; A Bola và Sports Mole xác nhận chấn thương dài hạn chưa trở lại",
+      "expected_return": "Chưa xác định",
+      "checked_utc": "2026-12-28T15:37:58+07:00"
+     },
+     {
+      "name": "Raphael Guzzo",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Vừa bình phục chấn thương và mãn hạn treo giò 2 trận từ derby tháng 11 gặp Nacional; Đã hồi phục thể lực cuối tháng 12, bỏ ngỏ khả năng ra sân; Không có trong xi_fotmob.vang; Sports Mole xếp vào nhóm nghi ngờ lớn",
+      "expected_return": null,
+      "checked_utc": "2026-12-28T15:37:58+07:00"
+     },
+     {
+      "name": "Rodrigo Andrade",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Hết án treo giò 1 trận do tích lũy thẻ vàng (đã nghỉ trận gặp Estrela da Amadora); Trở lại danh sách lựa chọn của HLV João Pereira; án Liga Portugal (đã thi hành xong)",
+      "expected_return": null,
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      }
     ],
     "suspension": [],
     "goal": "Đua trụ hạng; tìm chiến thắng đầu tiên sau chuỗi 12 trận không thắng tại Liga Portugal dưới thời HLV João Pereira",
     "pred": "4-2-3-1 • Goncalo Tabuaco, Tomás Tavares, Romain Correia, Rafael Fernandes, Nilton Varela, Maxime Dominguez, Vladan Danilović, Simo Bouzaidi, Martín Tejón, Samuel Bamba, Adrián Butzke",
-    "pred_source": "Antigravity truoc 2026-12-27T06:56:04+07:00"
+    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
    },
    "Braga": {
     "sources": [
-     "Antigravity truoc 2026-12-27T06:56:04+07:00"
+     "Antigravity truoc 2026-12-28T15:37:58+07:00"
     ],
     "players": [
      {
       "name": "Adrian Barišić",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương (đang hồi phục); Forebet vẫn xếp đá chính dự kiến; FotMob và WhoScored xác nhận vắng tới giữa 01/2027",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương từ giữa tháng 12",
       "expected_return": "Mid January 2027",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Tomás Marqués",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương (Tommy Marqués)",
       "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Jonas Wind",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
       "detail": "Chấn thương",
       "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Gustaf Lagerbielke",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương cơ, giai đoạn cuối hồi phục nhưng chưa kịp trận này",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương",
       "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Sikou Niakaté",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương gân Achilles (nghỉ dài hạn); FotMob ghi Day to day; WhoScored và Forebet xác nhận nghỉ dài hạn",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương; xi_fotmob ghi 'Day to day'; Sports Mole và báo Bồ Đào Nha xác nhận vắng mặt trận gặp Marítimo",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      }
     ],
     "suspension": [],
     "goal": "Đua nhóm dự cúp châu Âu; giữ đà hưng phấn sau chiến thắng Académico Viseu 3-2 và vượt qua vòng phân hạng Conference League",
     "pred": "4-2-3-1 • Bernardo Fontes, Víctor Gómez, Sergio Barcia, Adrian Bajrami, Diogo Travassos, João Moutinho, Jean-Baptiste Gorby, Gabriel Silva, Ricardo Horta, Gabri Martínez, Fran Navarro",
-    "pred_source": "Antigravity truoc 2026-12-27T06:56:04+07:00"
+    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
    },
    "FC Porto": {
     "sources": [
-     "Antigravity truoc 2026-12-27T06:56:04+07:00"
+     "Antigravity truoc 2026-12-28T15:37:58+07:00"
     ],
     "players": [
      {
       "name": "Vasco Sousa",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Gãy xương mác / chấn thương cẳng chân (Forebet/Flashscore); FotMob ghi Day to day; Forebet/Flashscore ghi chấn thương gãy xương mác",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương chân",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      },
      {
       "name": "Santiago Giménez",
-      "status": "unknown",
-      "reason": "doubt",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Đụng dập đầu gối trái (từ trận Santa Clara); Đã tập có điều kiện từ giữa 12/2026 (tufutbolero); FotMob ghi nghỉ tới đầu 01/2027; Flashscore ghi còn nghi ngờ/chờ kiểm tra",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Bong gân cổ chân",
       "expected_return": "Early January 2027",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
+     },
+     {
+      "name": "Gabriel Mec",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương cơ đùi trái từ tháng 11, đang hồi phục thể lực thi đấu; Đã tập lại từ đầu tháng 12 nhưng chưa trở lại danh sách thi đấu; Không có trong xi_fotmob.vang; một số trang như tips.gg ghi nhầm là treo giò",
+      "expected_return": null,
+      "checked_utc": "2026-12-28T15:37:58+07:00"
+     },
+     {
+      "name": "Dominik Prpić",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Rời FC Porto sang Levante theo dạng cho mượn ngày 27/12/2026; Không có trong xi_fotmob.vang; một số trang như tips.gg ghi nhầm là treo giò",
+      "expected_return": null,
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      }
     ],
     "suspension": [],
     "goal": "Bảo vệ ngôi đầu bảng và mạch bất bại trước trận bán kết Taça da Liga gặp Benfica (06/01 giờ VN)",
     "pred": "4-3-3 • Diogo Costa, Alberto Costa, Jan Bednarek, Jakub Kiwior, Zaidu Sanusi, Victor Froholdt, Pablo Rosario, Gabriel Veiga, Pepê, Samuel Aghehowa, Borja Sainz",
-    "pred_source": "Antigravity truoc 2026-12-27T06:56:04+07:00"
+    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
    },
    "Nacional": {
     "sources": [
-     "Antigravity truoc 2026-12-27T06:56:04+07:00"
+     "Antigravity truoc 2026-12-28T15:37:58+07:00"
     ],
     "players": [
      {
       "name": "Léo Santos",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-27T06:56:04+07:00",
-      "detail": "Chấn thương (vắng dài ngày)",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Chấn thương đầu gối / dây chằng dài hạn; xi_fotmob ghi 'Day to day'; các nguồn Brazil ghi chấn thương đầu gối dài hạn",
       "expected_return": "Day to day",
-      "checked_utc": "2026-12-27T06:56:04+07:00"
+      "checked_utc": "2026-12-28T15:37:58+07:00"
+     },
+     {
+      "name": "Deivison",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2026-12-28T15:37:58+07:00",
+      "detail": "Footboom1 nêu nghi ngờ nhẹ nhưng Sports Mole, Netflu và xi_fotmob đều xếp đá chính; Footboom1 ghi nghi ngờ; các nguồn khác xác nhận sẵn sàng đá chính",
+      "expected_return": null,
+      "checked_utc": "2026-12-28T15:37:58+07:00"
      }
     ],
     "suspension": [],
     "goal": "Tích lũy điểm trụ hạng (đang hơn nhóm nguy hiểm 6đ); cải thiện hiệu suất ghi bàn trên sân khách",
     "pred": "4-2-3-1 • Renato Marin, Deivison, Francisco Gonçalves, Zé Vítor, William Kokolo, Chiheb Labidi, Matheus Dias, Min-Kyu Song, Matchoi, Markus Gustav Jensen, Njoya Kader",
-    "pred_source": "Antigravity truoc 2026-12-27T06:56:04+07:00"
+    "pred_source": "Antigravity truoc 2026-12-28T15:37:58+07:00"
    }
   }
  },
- "kiem_luc_utc": "2026-12-26T23:56:04+00:00"
+ "kiem_luc_utc": "2026-12-28T08:37:58+00:00"
 }

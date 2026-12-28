@@ -7,19 +7,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:58:25Z",
+    "last_update": "2026-12-28T08:42:55Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Aston Villa",
-        "price": 1.98,
+        "price": 1.971,
         "point": 0.0
        },
        {
         "name": "Liverpool",
-        "price": 1.877,
+        "price": 1.935,
         "point": -0.0
        }
       ]
@@ -29,7 +29,7 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.862,
+        "price": 1.917,
         "point": 3.25
        },
        {
@@ -51,19 +51,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:58:25Z",
+    "last_update": "2026-12-28T08:42:55Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Coventry City",
-        "price": 2.02,
+        "price": 2.1,
         "point": 0.5
        },
        {
         "name": "Brentford",
-        "price": 1.84,
+        "price": 1.826,
         "point": -0.5
        }
       ]
@@ -73,13 +73,57 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.99,
+        "price": 2.03,
         "point": 3.0
        },
        {
         "name": "Under",
-        "price": 1.855,
+        "price": 1.862,
         "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Crystal Palace",
+  "away_team": "AFC Bournemouth",
+  "commence_time": "2026-12-30T19:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-28T08:42:55Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Crystal Palace",
+        "price": 1.847,
+        "point": 0.5
+       },
+       {
+        "name": "AFC Bournemouth",
+        "price": 2.07,
+        "point": -0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.833,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.07,
+        "point": 2.75
        }
       ]
      }
@@ -95,19 +139,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:58:25Z",
+    "last_update": "2026-12-28T08:42:55Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Fulham",
-        "price": 2.06,
+        "price": 2.08,
         "point": 1.0
        },
        {
         "name": "Arsenal",
-        "price": 1.813,
+        "price": 1.84,
         "point": -1.0
        }
       ]
@@ -117,12 +161,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.909,
+        "price": 2.0,
         "point": 2.75
        },
        {
         "name": "Under",
-        "price": 1.926,
+        "price": 1.893,
         "point": 2.75
        }
       ]
@@ -139,64 +183,20 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:58:25Z",
+    "last_update": "2026-12-28T08:42:55Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Ipswich Town",
-        "price": 2.02,
-        "point": 0.75
+        "price": 1.917,
+        "point": 1.0
        },
        {
         "name": "Chelsea",
-        "price": 1.84,
-        "point": -0.75
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.909,
-        "point": 3.0
-       },
-       {
-        "name": "Under",
-        "price": 1.926,
-        "point": 3.0
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "home_team": "Newcastle United",
-  "away_team": "Nottingham Forest",
-  "commence_time": "2026-12-30T19:30:00Z",
-  "nguon": "Pinnacle (gói Anti truoc)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "last_update": "2026-12-26T23:58:25Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "outcomes": [
-       {
-        "name": "Newcastle United",
-        "price": 1.87,
-        "point": -0.25
-       },
-       {
-        "name": "Nottingham Forest",
         "price": 1.98,
-        "point": 0.25
+        "point": -1.0
        }
       ]
      },
@@ -205,57 +205,13 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.806,
-        "point": 2.5
+        "price": 1.885,
+        "point": 3.0
        },
        {
         "name": "Under",
-        "price": 2.04,
-        "point": 2.5
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "home_team": "Crystal Palace",
-  "away_team": "AFC Bournemouth",
-  "commence_time": "2026-12-30T19:30:00Z",
-  "nguon": "Pinnacle (gói Anti truoc)",
-  "bookmakers": [
-   {
-    "key": "pinnacle",
-    "last_update": "2026-12-27T00:30:38Z",
-    "markets": [
-     {
-      "key": "spreads",
-      "outcomes": [
-       {
-        "name": "Crystal Palace",
-        "price": 1.909,
-        "point": 0.5
-       },
-       {
-        "name": "AFC Bournemouth",
-        "price": 1.943,
-        "point": -0.5
-       }
-      ]
-     },
-     {
-      "key": "totals",
-      "outcomes": [
-       {
-        "name": "Over",
-        "price": 1.82,
-        "point": 2.75
-       },
-       {
-        "name": "Under",
-        "price": 2.03,
-        "point": 2.75
+        "price": 2.0,
+        "point": 3.0
        }
       ]
      }
@@ -271,19 +227,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-27T00:30:38Z",
+    "last_update": "2026-12-28T08:42:55Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Manchester United",
-        "price": 2.01,
+        "price": 2.02,
         "point": -1.0
        },
        {
         "name": "Sunderland",
-        "price": 1.847,
+        "price": 1.885,
         "point": 1.0
        }
       ]
@@ -298,8 +254,52 @@
        },
        {
         "name": "Under",
-        "price": 2.01,
+        "price": 2.06,
         "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Newcastle United",
+  "away_team": "Nottingham Forest",
+  "commence_time": "2026-12-30T19:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-28T08:42:55Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Newcastle United",
+        "price": 1.87,
+        "point": -0.25
+       },
+       {
+        "name": "Nottingham Forest",
+        "price": 2.04,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.893,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.99,
+        "point": 2.5
        }
       ]
      }

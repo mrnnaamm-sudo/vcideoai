@@ -7,19 +7,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:54:53Z",
+    "last_update": "2026-12-28T08:37:38Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Gil Vicente",
-        "price": 2.06,
+        "price": 2.07,
         "point": -0.5
        },
        {
         "name": "Arouca",
-        "price": 1.806,
+        "price": 1.847,
         "point": 0.5
        }
       ]
@@ -29,7 +29,7 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.855,
+        "price": 1.901,
         "point": 2.25
        },
        {
@@ -51,19 +51,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:54:53Z",
+    "last_update": "2026-12-28T08:37:38Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Marítimo",
-        "price": 1.99,
+        "price": 2.1,
         "point": 0.75
        },
        {
         "name": "Braga",
-        "price": 1.862,
+        "price": 1.826,
         "point": -0.75
        }
       ]
@@ -73,13 +73,13 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.962,
-        "point": 2.5
+        "price": 2.06,
+        "point": 2.75
        },
        {
         "name": "Under",
-        "price": 1.877,
-        "point": 2.5
+        "price": 1.84,
+        "point": 2.75
        }
       ]
      }
@@ -95,19 +95,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-26T23:54:53Z",
+    "last_update": "2026-12-28T08:37:38Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "FC Porto",
-        "price": 1.826,
+        "price": 1.87,
         "point": -2.5
        },
        {
         "name": "Nacional",
-        "price": 2.02,
+        "price": 2.01,
         "point": 2.5
        }
       ]
@@ -117,12 +117,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.826,
+        "price": 1.885,
         "point": 3.5
        },
        {
         "name": "Under",
-        "price": 2.0,
+        "price": 1.971,
         "point": 3.5
        }
       ]

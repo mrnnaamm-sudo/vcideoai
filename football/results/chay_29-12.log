@@ -1,5 +1,22 @@
-[Anti] 1 gói, 3 trận; giá Pinnacle bàn từ gói: ['PT Gil Vicente – Arouca', 'PT Marítimo – Braga', 'PT FC Porto – Nacional']
+[Anti] 2 gói, 3 trận; giá Pinnacle bàn từ gói: ['PT Gil Vicente – Arouca', 'PT Marítimo – Braga', 'PT FC Porto – Nacional']
 Mục 9(g)/36 ghi chú C1 → 'Liga Portugal'!C1:
+Thay đổi tier/Ưu tiên/TOP ngày 29/12/2026 (mục 9g):
+• Gil Vicente – Arouca: Arouca +0,5 FT – tier C → B; không nhãn → Ưu tiên 1 (EV +6,4%)
+• Gil Vicente – Arouca: BTTS Không – tier C → B; không nhãn → Ưu tiên 2 (EV +5,7%)
+• FC Porto – Nacional: Xỉu 3,5 bàn FT – tier C+ → A; không nhãn → Ưu tiên 1 (EV +12,0%)
+• FC Porto – Nacional: Xỉu 1,5 bàn H1 – giữ tier B; Ưu tiên 1 → Ưu tiên 2 (EV +8,2%)
+
+Thay đổi tier/Ưu tiên/TOP ngày 27/12/2026 (mục 9g):
+• Santa Clara – Estrela da Amadora: Tài 3,5 góc Estrela da Amadora – tier C+ → C (hạ theo mục 8; hạ theo mục 27; Mục 8: ước tính lệch thị trường 11,2 điểm (> 8) → tối đa C+, không Ưu tiên/TOP)
+• Santa Clara – Estrela da Amadora: Estrela da Amadora +2 góc FT – tier C+ → C (hạ theo mục 8; hạ theo mục 27; Mục 8: ước tính lệch thị trường 10,9 điểm (> 8) → tối đa C+, không Ưu tiên/TOP)
+Theo dõi ĐANG THỬ (mục 36: Shadow, nhãn giá, lý do đổi tier – không đổi tier, không vào tiền mặc định) ngày 27/12/2026:
+• Giá Santa Clara – Estrela da Amadora Tài/Xỉu bàn: giá động NHIỄU (không kèm tin cấu trúc; có thể là tiền lớn – chỉ ghi nhận) – Tài 2,5 bàn @2,04 → Tài 2,25 bàn @1,855
+• Giá Santa Clara – Estrela da Amadora Góc FT: giá động CÓ LÔ-GÍC (khớp tin/XI/trọng tài: 37(a)) – Tài 9,5 góc FT @1,943 → Tài 9,5 góc FT @2,01
+• Lý do đổi tier Santa Clara – Estrela da Amadora Chấp góc FT: C+ → C: 8: công thức lúc chốt B (EV +13.8%); 8: lệch thị trường 10.9 điểm > 8; 27: thiếu dữ liệu – xem lý do ở BK • đội hình PHẢN BÁC: Estrela da Amadora; giá động CÓ LÔ-GÍC (khớp tin/XI/trọng tài: 27, 37(a), XI) – Estrela da Amadora +1,5 góc FT @1,971 → Estrela da Amadora +2 góc FT @1,794; đổi cửa/mốc (trước: Estrela da Amadora +1,5 góc FT)
+• Lý do đổi tier Santa Clara – Estrela da Amadora Góc đội khách FT: C+ → C: 8: công thức lúc chốt B (EV +15.1%); 8: lệch thị trường 11.2 điểm > 8; 27: thiếu dữ liệu – xem lý do ở BK • đội hình PHẢN BÁC: Estrela da Amadora; giá động CÓ LÔ-GÍC (khớp tin/XI/trọng tài: 27, XI) – Tài 3,5 góc Estrela da Amadora @1,763 → Tài 3,5 góc Estrela da Amadora @1,847
+• Giá Santa Clara – Estrela da Amadora Chấp bàn H1: giá động NHIỄU (không kèm tin cấu trúc; có thể là tiền lớn – chỉ ghi nhận) – Santa Clara -0,25 H1 @2,04 → Santa Clara -0,25 H1 @2,09
+• Giá Santa Clara – Estrela da Amadora Tài/Xỉu bàn H1: giá động NHIỄU (không kèm tin cấu trúc; có thể là tiền lớn – chỉ ghi nhận) – Xỉu 1 bàn H1 @1,862 → Tài 1 bàn H1 @2,03
+
 Theo dõi ĐANG THỬ (mục 36: Shadow, nhãn giá, lý do đổi tier – không đổi tier, không vào tiền mặc định) ngày 29/12/2026:
 • SHADOW FC Porto – Nacional: Tài/Xỉu bàn Xỉu 3,5 bàn – công thức B → C+ (8: lệch thị trường 8.6 điểm > 8)
 
@@ -36,16 +53,30 @@ Theo dõi ĐANG THỬ (mục 36: Shadow, nhãn giá, lý do đổi tier – khô
 • SHADOW Sporting CP – Estoril: Tài/Xỉu bàn Xỉu 3,5 bàn – công thức B → C+ (8: lệch thị trường 8.2 điểm > 8)
 CỔNG ĐẠT – 0 lỗi • 29/12/2026 • 33 kèo
 Mã quy chuẩn 643d1567c1c1 • 33 kèo • 3 trận • kế hoạch ghi 3163 ô → results/ke_hoach_ghi_29-12.json
-PT 259 03:45 FC Porto (Nhà) – Nacional (Khách) tot_h1 1.917 B 1 
-R ĐỀ XUẤT 46 PT259 03:45 FC Porto (Nhà) – Nacional (Khách) Xỉu 1,5 bàn H1 @1,917 • tier B: 1,5R (15 × EV 9,3% ÷ 0,917)
+PT 190 01:45 Gil Vicente (Nhà) – Arouca (Khách) hc 1.847 B 1 
+PT 195 01:45 Gil Vicente (Nhà) – Arouca (Khách) btts 1.952 B 2 
+PT 251 03:45 FC Porto (Nhà) – Nacional (Khách) tot 1.971 A 1 
+PT 259 03:45 FC Porto (Nhà) – Nacional (Khách) tot_h1 1.877 B 2 
+R ĐỀ XUẤT 46 PT190 01:45 Gil Vicente (Nhà) – Arouca (Khách) Arouca +0,5 @1,847 • tier B: 1,1R (15 × EV 6,4% ÷ 0,847)
+R ĐỀ XUẤT 46 PT195 01:45 Gil Vicente (Nhà) – Arouca (Khách) BTTS Không @1,952 • tier B: 0,9R (15 × EV 5,7% ÷ 0,952)
+R ĐỀ XUẤT 46 PT251 03:45 FC Porto (Nhà) – Nacional (Khách) Xỉu 3,5 bàn @1,971 • tier A: 1,9R (15 × EV 12% ÷ 0,971)
+R ĐỀ XUẤT 46 PT259 03:45 FC Porto (Nhà) – Nacional (Khách) Xỉu 1,5 bàn H1 @1,877 • tier B: 1,4R (15 × EV 8,2% ÷ 0,877)
 BẢNG R KÈO C+ VÀ C
 | Trận | C+ | C |
 |---|---|---|
-| Gil Vicente – Arouca | Xỉu 2,25 bàn @1,99 • 0,3R | Arouca +0,5 @1,806 • 0,2R |
-| FC Porto – Nacional | Nacional +5 góc FT @1,893 • 0,8R; Nacional +2,5 @2,02 • 0,8R; Xỉu 3,5 bàn @2 • 0,8R; BTTS Có @2,45 • 0,8R; Tài 2,5 góc Nacional @2 • 0,8R; Nacional +1,25 H1 @1,735 • 0,8R; Xỉu 7,5 góc FC Porto @1,952 • 0,2R | Không có |
+| Marítimo – Braga | Không có | Marítimo +0,75 @2,1 • 0,2R; Marítimo +2 góc FT @1,813 • 0,1R |
+| Gil Vicente – Arouca | Xỉu 2,25 bàn @1,99 • 0,4R | Không có |
+| FC Porto – Nacional | Nacional +5 góc FT @1,962 • 0,8R; Nacional +2,5 @2,01 • 0,8R; BTTS Có @2,5 • 0,8R; Tài 2,5 góc Nacional @2 • 0,8R; Nacional +1 H1 @2,11 • 0,8R; Xỉu 7,5 góc FC Porto @2,01 • 0,3R | Không có |
 
-Tổng R: C+ 5,3R • C 0,2R
-ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PT180 01:00 Marítimo – Braga: Marítimo mô phỏng 100đ • Braga mô phỏng 97đ (Gustaf Lagerbielke vắng −3,1đ)
-ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PT190 01:45 Gil Vicente – Arouca: Gil Vicente mô phỏng 98đ (Marvin Gilbert nghi ngờ −2,5đ) • Arouca mô phỏng 100đ
+Tổng R: C+ 4,7R • C 0,3R
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PT180 01:00 Marítimo – Braga: Marítimo mô phỏng 99đ (Raphael Guzzo nghi ngờ −1,4đ) • Braga mô phỏng 97đ (Gustaf Lagerbielke vắng −3,1đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PT190 01:45 Gil Vicente – Arouca: Gil Vicente mô phỏng 95đ (Marvin Gilbert vắng −5,0đ) • Arouca mô phỏng 100đ
 ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PT250 03:45 FC Porto – Nacional: FC Porto mô phỏng 100đ • Nacional mô phỏng 100đ
-SHADOW 36 (ĐANG THỬ) PT251 03:45 FC Porto (Nhà) – Nacional (Khách): 👁 SHADOW (ĐANG THỬ – mục 36): Tài/Xỉu bàn Xỉu 3,5 bàn @2 – công thức đạt B, hạ còn C+ chỉ vì 8: lệch thị trường 8.6 điểm > 8 • EV 12,6% • không vào A/B, R đề xuất chỉ ghi trên Sheet, Nam tự quyết vào tiền lẻ hay theo dõi
+QUANT B • CHẠY THỬ (chỉ trên giấy, không phải kèo để vào)
+• 01:45 Gil Vicente – Arouca: Arouca +0,5 @1,806 • Quant B không chọn, chỉ đo giá
+• 03:45 FC Porto – Nacional: Nacional +2,5 @2,02 • Quant B CHỌN
+Tới nay: 0/150 kèo đo xong, chưa có gì để kết luận.
+Quant B, đủ loại kèo, chọn trên giấy theo giá tốt nhất (dự kiến, chỉ tính khi chốt T−20):
+• 01:00 Marítimo – Braga: Xỉu 4 góc H1 @2,03 Pinnacle (giá hợp lý 1,883)
+• Không có kèo nào đủ lời: Gil Vicente – Arouca, FC Porto – Nacional.
+• Đã soi 10 loại kèo mỗi trận ở Pinnacle, 1xBet, Stake, bet365.
