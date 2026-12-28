@@ -4052,7 +4052,7 @@ def _ca_quant_b2():
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
 
 def _ca_gia_chay():
-    """Cờ giá chạy ngược (Nam 28/12): chỉ chấp bàn từ 29/12, chỉ báo tier B trở lên, thiếu lịch sử giá thì không coi là đứng yên; không đổi trường khác."""
+    """Giá chạy (Nam 28/12): ba dấu hiệu, chỉ chấp bàn từ 29/12, chỉ báo tier B trở lên, đếm tới 50 kèo; thiếu lịch sử giá không coi là đứng yên; không đổi trường khác."""
     import copy, json, tempfile
     from pathlib import Path
     from rules import gia_chay as C
@@ -4066,12 +4066,18 @@ def _ca_gia_chay():
         return o if ok else {}
     nguoc=chay(keo(1)); ve=chay(keo(0))
     ok=nguoc['gia_chay']['chay']<-6 and ve['gia_chay']['chay']==-nguoc['gia_chay']['chay'] and C.tin(ve,'x') is None
-    ok&='ĐANG THỬ' in C.tin(nguoc,'x') and 'từ 2,10 thành 1,75' in C.tin(nguoc,'x') and 'KHÔNG giải thích được' in C.tin(nguoc,'x')
-    ok&='giá đã trừ' in C.tin(chay(keo(1,vang=(1,3))),'x') and 'thiếu tin lực lượng' in C.tin(chay(keo(1,vang=(None,3))),'x')
+    thung=chay(keo(1,vang=(1,3))); thieu=chay(keo(1,vang=(None,3))); yen=chay(keo(1),lambda g,ds:{0:dict(gia,nay=gia['mo'])})
+    ok&=[C.nhom(o['gia_chay']) for o in (ve,nguoc,thung,thieu,yen)]==[1,2,3,2,0]
+    ok&='ĐANG THỬ' in C.tin(nguoc,'x') and 'từ 2,10 thành 1,75' in C.tin(nguoc,'x') and 'thiếu tin lực lượng' in C.tin(thieu,'x') and C.tin(thung,'x') is None
     ok&=C.tin(chay(keo(1,t='C+')),'x') is None and 'gia_chay' in chay(keo(1,t='C+')) and 'gia_chay' not in chay(keo(1,mk='chc'))
     ok&='gia_chay' not in chay(keo(1,kick='2026-12-28T16:30:00Z')) and 'gia_chay' in chay(keo(1,kick='2026-12-28T17:30:00Z'))
     def hong(g,ds): raise OSError('mạng')
-    ok&=all('chưa kiểm được' in C.tin(chay(keo(1),f),'x') for f in (hong,lambda g,ds:{}))
+    with tempfile.TemporaryDirectory() as td:
+        muc=lambda *ds: '\n'.join(C.muc_tin(ds,lambda o:'CỬA',td))
+        ok&=all('Chưa kiểm được' in muc(chay(keo(1),f)) and C.tin(chay(keo(1),f),'x') is None for f in (hong,lambda g,ds:{}))
+        m=muc(ve,nguoc,thung,chay(keo(1,t='C+')))
+        ok&=[m.count(f'Dấu hiệu {n}') for n in (1,2,3)]==[1,1,1] and m.count('CỬA')==3 and '0/50' in m and 'Hull City thắng từ 3,40' not in m
+        ok&='Không có kèo nào trùng' in muc(yen) and muc(chay(keo(1,t='C')))==''
     # một cửa thiếu lịch sử: suy từ hai cửa kia; thiếu hai cửa: không biết
     nay=[1.75,3.60,4.75]; mo=C.gia_mo([None,3.40,3.40],nay)
     ok&=abs(sum(1/x for x in mo)-sum(1/x for x in nay))<.005 and C.gia_mo([None,None,3.4],nay) is None and C.gia_mo([2.1,3.4,3.4],nay)==[2.1,3.4,3.4]
@@ -4087,11 +4093,15 @@ def _ca_gia_chay():
     r=C.lay_1x2('PL',ds,tai)[0]; ok&=r['nha_cai']=='betmgm' and r['mo']==[2.0,3.5,3.5] and not r['suy']
     bang=bang[:bang.index('<td data-odd="1.8"')]; ok&=C.lay_1x2('PL',ds,tai)=={}
     with tempfile.TemporaryDirectory() as td:
-        ds=[dict(nguoc,res='Thua'),dict(ve,res='Thắng',t='C')]
-        (Path(td)/'ket_qua_30-12.json').write_text(json.dumps(dict(ngay='2026-12-30',keo=ds)),encoding='utf-8')
-        bc=C.bao_cao(thu_muc=td)
-    return bool(ok) and '| Chạy ngược, vắng không giải thích được | 1 | 0–1, -1,00R | 0–1, -1,00R |' in bc and '| Chạy về phía mình | 1 | 1–0, +0,90R | chưa có kèo |' in bc
-CASES+=[('0','Cờ giá chạy ngược (ĐANG THỬ, Nam 28/12) – chỉ chấp bàn tier B trở lên từ 29/12, thiếu lịch sử giá không coi là đứng yên, không đổi tier/R',_ca_gia_chay)]
+        ghi=lambda ds: (Path(td)/'ket_qua_30-12.json').write_text(json.dumps(dict(ngay='2026-12-30',keo=ds)),encoding='utf-8')
+        ghi([dict(nguoc,res='Thua'),dict(ve,res='Thắng',t='C'),dict(yen,res='Thắng')]); bc=C.bao_cao(thu_muc=td)
+        ok&='không giải thích được | 1 kèo: 0–1, -1,00R | 0 kèo' in bc and 'VỀ PHÍA MÌNH | 0 kèo: chưa có kèo | 1 kèo: 1–0, +0,90R' in bc and 'Tới nay: 1/50' in bc and 'BÁO NAM' not in bc
+        # đủ 50 kèo B trở lên thì báo, kèo thứ 51 không đổi số
+        ghi([dict(ve,res='Thắng',row=600+i) for i in range(49)]+[dict(thung,res='Thua',row=649)]); du=C.tien_do(td)
+        ghi([dict(ve,res='Thắng',row=600+i) for i in range(49)]+[dict(thung,res='Thua',row=649),dict(thung,res='Thua',row=650)])
+        ok&='ĐỦ 50 KÈO TRÙNG, BÁO NAM' in du and 'dấu hiệu 3 0–1' in du and C.tien_do(td)==du
+    return bool(ok)
+CASES+=[('0','Giá chạy, ba dấu hiệu (ĐANG THỬ, Nam 28/12) – chấp bàn tier B trở lên từ 29/12, đủ 50 kèo thì báo, thiếu lịch sử giá không coi là đứng yên, không đổi tier/R',_ca_gia_chay)]
 
 
 if __name__=='__main__':
