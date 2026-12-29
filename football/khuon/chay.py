@@ -15,7 +15,7 @@ from rules.engine import grade,ghi_kiem_du_lieu,rank,pts5,so_mau_15
 from rules import h2h as H2H
 from rules import thu_36 as TH36
 from rules import la_liga_44 as L44
-from rules import co_odds as CO, diem_xi as DXI, doi_tier as DT, gia_toi_thieu as GTT, loai_keo as LK, phong_do_thu as PDT, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
+from rules import co_odds as CO, diem_xi as DXI, doi_tier as DT, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, phong_do_thu as PDT, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
 from rules import registry as REG
 from khuon.giai import GIAI, mau_tran_kick
 from khuon import nguon as NG
@@ -483,10 +483,12 @@ for o in out:   # mục 46: phần kèo chính nêu R đề xuất của tier B 
         print(d)
 if not a.chot:   # bảng nhỏ kèo C+/C có R (Nam 25/12); lượt chốt do chot.py in
     print(*RDX.bang_nho(out,DT.cua),sep='\n')
-if not a.chot: LK.gan(out)
+if not a.chot:
+    LK.gan(out); NR.gan(out)   # nghi bịp/ăn may; R thử, giảm hay giữ (ĐANG THỬ): lượt chốt do chot.py gắn và in
+    print(*NR.tin_c(out,DT.cua),sep='\n')
 _dk=None if a.chot else QB2.du_kien(out,OUT,DK)   # lấy giá bốn nhà một lần cho Quant B và giá tối thiểu; hồ sơ, kế hoạch đã xuất ở trên
 for o in out:   # cờ odds lạ, cờ ăn may, nghi bịp/ăn may, giá tối thiểu (ĐANG THỬ): chỉ báo kèo tier B trở lên
-    for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o)),LK.tin(o,DT.cua(o)),GTT.tin(o,DT.cua(o))):
+    for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o)),LK.tin(o,DT.cua(o)),GTT.tin(o,DT.cua(o)),NR.tin(o,DT.cua(o))):
         if d:
             print(d)
 if not a.chot:   # điểm sức mạnh đội hình mô phỏng (ĐANG THỬ); lượt chốt do chot.py in
