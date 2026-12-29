@@ -2068,6 +2068,18 @@ def _ca32_ay_rut_them():
 CASES+=[('32','C32.2 – AY quá dài (BL 19/12 AY226 thật): rút ≤ 1.100, giữ nguyên cụm Đã kiểm + H2H mục 31 cho cổng (19/12)',_ca32_ay_rut_them)]
 
 
+_AY_PL_3012='Tottenham Hotspur -0,5 góc FT @1,95 • mẫu 57% / hòa vốn 51% • EV +9,4% (mô hình 64%) • kỳ vọng góc 6–4,2 • hạ theo mục 27; hạ theo mục 37(a) • C • không vào • Mục 27: đội hình phản bác (Tottenham Hotspur tấn công 0.94 (ít góc hơn) ≤ 0,90 so với mẫu) → hạ 1 bậc • Mục 23(b): Tottenham Hotspur đá Premier League gặp Man City ngày 03/01 (sau 4 ngày) → NGUY CƠ XOAY TUA • Mục 23(b): Brighton & Hove Albion đá Premier League gặp Man United ngày 02/01 (sau 3 ngày) → nguy cơ xoay tua, cộng cửa đối thủ • Mục 37(a): XI chính thức khớp < 80% – Tottenham Hotspur khớp 7/11 (64%), vắng chủ lực hàng công: James Maddison, Mohammed Kudus, Dominic Solanke (cánh: Mohammed Kudus) → chấp góc về C • Mục 31: H2H 4/10 (40%) • cùng sân 2/5 (40%) • Cờ: KHẮC TINH • Mục 9: đội hình chính thức phản bác (mục 27f) • Mục 27(f): Tottenham Hotspur: khớp 7/11 (64%) • ⚠ lệch 4 trụ cột | Brighton & Hove Albion: khớp 9/11 (82%) • ⚠ lệch 2 trụ cột • Đã kiểm quy chuẩn: 6 ✓; 15 ✓; 16 thiếu dữ liệu; 8 = B; 30(c) ✓; 14(8) ✓; 14(8b) ✓; 14(2) không áp; 27 → C+; 23 ✓; 37(a) → C; 7 ✓; 31 ✓; 34 không áp; 9 đội hình chính thức phản bác (mục 27f).'
+
+def _ca32_ay_ten_giai():
+    """C32.2 (30/12 PL Tottenham – Brighton chấp góc, nguyên văn 1.298 ký tự, rút còn 1.112 bị cổng chặn): tên giải viết tắt ở bước cuối."""
+    from khuon import gon
+    a=_AY_PL_3012; r=gon.rut_gon_ay(a)
+    kiem=a.partition('Đã kiểm quy chuẩn: ')[2].split(' • [',1)[0].removesuffix('.')
+    return len(a)>1100 and len(r)<=1100 and kiem in r and 'Mục 31: H2H 4/10 (40%)' in r and 'Mục 37(a)' in r
+
+CASES+=[('32','C32.2 – AY quá dài có hai câu xoay tua (PL 30/12 thật): viết tắt tên giải, giữ cụm Đã kiểm + H2H (30/12)',_ca32_ay_ten_giai)]
+
+
 def _ca09_luu_ghi_chu():
     """Mục 9(g) giữ lịch sử (19/12 J1 C1 chạm trần): phần vượt trần được lưu nguyên văn vào hồ sơ, không mất."""
     import tempfile

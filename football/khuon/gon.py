@@ -155,6 +155,8 @@ def rut_gon_ay(text, cap=None):
         if len(text) <= cap:   # cuối cùng bỏ ghi chú phụ (dữ kiện bổ sung, không xếp tier); bước kiểm vẫn còn ở cụm 'Đã kiểm'
             break
         text = re.sub(r' • ' + muc + r'(?= • |\.$)', '', text, count=1)
+    if len(text) > cap:   # 30/12 (PL Tottenham – Brighton chấp góc 1.112 ký tự): tên giải trong câu xoay tua viết tắt
+        text = text.replace('Premier League', 'PL')
     return text
 
 
