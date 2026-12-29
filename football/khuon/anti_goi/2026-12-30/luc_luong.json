@@ -3,70 +3,98 @@
   "2026-12-30": {
    "Everton": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:55+07:00"
+     "Antigravity t20 2026-12-30T02:41:01+07:00"
     ],
     "players": [
      {
       "name": "Jack Grealish",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:55+07:00",
-      "detail": "Không đủ điều kiện thi đấu theo luật cho mượn (thuộc biên chế Manchester City); xi_fotmob xếp đá chính nhưng WhoScored/Forebet/ManCitySquare xác nhận vắng do gặp CLB chủ quản; án Premier League (chỉ trận gặp Manchester City)",
+      "source": "Antigravity t20 2026-12-30T02:41:01+07:00",
+      "detail": "Không đủ điều kiện thi đấu theo luật cho mượn (thuộc biên chế Manchester City); Không có tên trong danh sách thi đấu/dự bị chính thức; xi_fotmob không liệt kê ở mục vang; án Premier League (chỉ trận gặp Manchester City)",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:55+07:00"
+      "checked_utc": "2026-12-30T02:41:01+07:00"
      },
      {
       "name": "Christian Nørgaard",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:55+07:00",
-      "detail": "Chấn thương gân Achilles",
-      "expected_return": "Late December 2026",
-      "checked_utc": "2026-12-28T15:37:55+07:00"
+      "source": "Antigravity t20 2026-12-30T02:41:01+07:00",
+      "detail": "Chấn thương gân Achilles (đã phẫu thuật cuối tháng 11, nghỉ dài hạn); xi_fotmob ghi 'Late December 2026' nhưng báo chí Anh (LiveScore, ManCitySquare, Dave.sport) xác nhận nghỉ dài hạn ít nhất tới tháng 4/2027",
+      "expected_return": "Tháng 04/2027",
+      "checked_utc": "2026-12-30T02:41:01+07:00"
      },
      {
       "name": "James Garner",
       "status": "in",
       "reason": "available",
-      "source": "Antigravity truoc 2026-12-28T15:37:55+07:00",
-      "detail": "Hết án treo giò 1 trận (5 thẻ vàng, đã nghỉ trận gặp Sunderland 26/12); án Đã mãn hạn ở Premier League",
+      "source": "Antigravity t20 2026-12-30T02:41:01+07:00",
+      "detail": "Hết án treo giò 1 trận (5 thẻ vàng, đã nghỉ trận gặp Sunderland 26/12); Đá chính trong XI chính thức; án Đã mãn hạn ở Premier League",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:55+07:00"
+      "checked_utc": "2026-12-30T02:41:01+07:00"
      }
     ],
     "suspension": [],
     "goal": "Tích lũy điểm trụ hạng (+5đ trên vùng nguy hiểm) và chặn đà sa sút sau trận thua Sunderland 0-2",
-    "pred": "4-2-3-1 • Jordan Pickford, Merlin Röhl, James Tarkowski, Jarrad Branthwaite, Vitaliy Mykolenko, Harrison Armstrong, Hayden Hackney, Tyler Dibling, Kiernan Dewsbury-Hall, Jack Grealish, Thierno Barry",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:55+07:00"
+    "official": {
+     "players": [
+      "Jordan Pickford",
+      "Jake O'Brien",
+      "James Tarkowski",
+      "Jarrad Branthwaite",
+      "Vitaliy Mykolenko",
+      "Harrison Armstrong",
+      "James Garner",
+      "Brennan Johnson",
+      "Kiernan Dewsbury-Hall",
+      "Tyrique George",
+      "Charly Alcaraz"
+     ],
+     "source": "Antigravity t20 2026-12-30T02:41:01+07:00"
+    }
    },
    "Manchester City": {
     "sources": [
-     "Antigravity truoc 2026-12-28T15:37:55+07:00"
+     "Antigravity t20 2026-12-30T02:41:01+07:00"
     ],
     "players": [
      {
       "name": "Mateo Kovačić",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2026-12-28T15:37:55+07:00",
-      "detail": "Chấn thương cơ, chưa tập đầy đủ cùng đội; Chưa trở lại tập cùng đội",
-      "expected_return": "Late December 2026",
-      "checked_utc": "2026-12-28T15:37:55+07:00"
+      "source": "Antigravity t20 2026-12-30T02:41:01+07:00",
+      "detail": "Chấn thương cẳng chân/gót chân từ trận gặp Brentford 05/12; HLV Enzo Maresca xác nhận chưa trở lại tập cùng đội; xi_fotmob ghi 'Late December 2026' nhưng tin mới nhất 29/12 dự kiến đầu tháng 01/2027 mới có thể trở lại",
+      "expected_return": "Đầu tháng 01/2027",
+      "checked_utc": "2026-12-30T02:41:01+07:00"
      },
      {
-      "name": "Erling Haaland",
+      "name": "Gerónimo Rulli",
       "status": "in",
       "reason": "available",
-      "source": "Antigravity truoc 2026-12-28T15:37:55+07:00",
-      "detail": "HLV Enzo Maresca lưu ý quản lý số phút thi đấu trong lịch dày cuối năm; Thể lực ổn định, dự kiến đá chính",
+      "source": "Antigravity t20 2026-12-30T02:41:01+07:00",
+      "detail": "HLV Enzo Maresca xoay tua vị trí thủ môn (lần đầu bắt chính tại Premier League); Đá chính trong XI chính thức thay Gianluigi Donnarumma (dự bị)",
       "expected_return": null,
-      "checked_utc": "2026-12-28T15:37:55+07:00"
+      "checked_utc": "2026-12-30T02:41:01+07:00"
      }
     ],
     "suspension": [],
     "goal": "Đua vô địch Premier League (kém #1 Arsenal 4đ) và củng cố vị trí top 2 (+1đ so với #3 Brighton)",
-    "pred": "4-2-3-1 • Gianluigi Donnarumma, Abdukodir Khusanov, Rúben Dias, Marc Guéhi, Joško Gvardiol, Enzo Fernández, Elliot Anderson, Iliman Ndiaye, Rayan Cherki, Jérémy Doku, Erling Haaland",
-    "pred_source": "Antigravity truoc 2026-12-28T15:37:55+07:00"
+    "official": {
+     "players": [
+      "Gerónimo Rulli",
+      "Matheus Nunes",
+      "Rúben Dias",
+      "Marc Guéhi",
+      "Nico O'Reilly",
+      "Elliot Anderson",
+      "Ayyoub Bouaddi",
+      "Antoine Semenyo",
+      "Rayan Cherki",
+      "Jérémy Doku",
+      "Erling Haaland"
+     ],
+     "source": "Antigravity t20 2026-12-30T02:41:01+07:00"
+    }
    },
    "Hull City": {
     "sources": [
@@ -449,5 +477,5 @@
    }
   }
  },
- "kiem_luc_utc": "2026-12-28T08:37:55+00:00"
+ "kiem_luc_utc": "2026-12-29T18:56:00+00:00"
 }
