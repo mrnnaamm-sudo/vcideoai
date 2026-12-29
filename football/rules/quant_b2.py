@@ -23,6 +23,8 @@ không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy 
   • ĐIỀU KIỆN ĐI TIẾP (Nam 28/12 15:34): 150 kèo tự lọc đầu tiên của mọi nhóm gộp lại, xét ĐÚNG MỘT LẦN. Lãi lỗ dương → báo Nam và trình
     bước tiếp theo; không dương → báo Nam và dừng, không chạy thêm cho tới khi đẹp. Luôn báo kèm khoảng 95% và giá vào so với giá sát giờ,
     vì 150 kèo có lãi vẫn có thể do may. Kết luận từng nhóm ở trên là số phụ.
+  • KÈO RUNG CŨNG ĐO ĐỦ 150 (Nam 30/12 06:53): 150 kèo rung đầu tiên đã chấm, xét ĐÚNG MỘT LẦN, cùng cách đọc như trên. Hai bộ 150 riêng vì
+    kèo rung tính từ số liệu hiệp 1 và giá live, kèo T−20 tính từ giá các nhà trước trận; gộp thì cách lời che cách lỗ. Bộ nào đủ trước báo trước.
 Sổ: results/quant_b2.json (nối lúc chấm, kèo khóa từ bản chốt) → commit cùng hồ sơ ngày.
 CLI: python3 -B rules/quant_b2.py            (nối sổ, in tiến độ)
      python3 -B rules/quant_b2.py soi 2026-12-29 [PL,PT]    (soi thử trên hồ sơ ngày, không ghi gì)
@@ -31,7 +33,7 @@ CLI: python3 -B rules/quant_b2.py            (nối sổ, in tiến độ)
                                                   kèm ngày thì soi bổ sung bản dự kiến cho hồ sơ cũ chưa có)
      python3 -B rules/quant_b2.py tab <tệp>    (luồng 03: dựng tab 'Quant B chạy thử' từ kho chung → tools/ghi_sheet_sa.py)
 TAB SHEET (Nam 28/12 16:00): ghi sau mỗi lượt, gồm kèo dự kiến, kèo T−20, kèo rung giờ nghỉ, kết quả, RR ngày, RR tuần. Kèo rung lấy từ sổ
-results/rung (giá Pinnacle live, giá hợp lý mục 45, EV từ 2%), đếm riêng, KHÔNG tính vào 150 kèo; kèo dự kiến không tính RR.
+results/rung (giá Pinnacle live, giá hợp lý mục 45, EV từ 2%), có bộ 150 kèo riêng; kèo dự kiến không tính RR.
 MỘT TAB (Nam 28/12 16:30): phần đo chấp bàn của rules/quant_b.py gộp vào đây, một dòng ở bảng 1 và các dòng 'Chỉ đo giá' ở bảng 4, không tính RR.
 """
 import datetime as dt
@@ -736,13 +738,13 @@ def chung(so):
                 nhan='ĐANG ĐO' if n < DU_CHUNG else 'CÓ LỜI, trình bước tiếp theo' if rr > 1e-9 else 'KHÔNG CÓ LỜI, dừng')
 
 
-def tien_do(so, luc=None):
+def tien_do(so, luc=None, ten='Sổ kèo chọn tới nay'):
     """Dòng tổng theo điều kiện 150 kèo, kèm lãi lỗ từng nhóm; đủ 150 kèo thì thêm phần để báo Nam."""
     c = chung(so)
     if not c['n']:
-        return f'Sổ kèo chọn tới nay: 0/{DU_CHUNG} kèo.'
+        return f'{ten}: 0/{DU_CHUNG} kèo.'
     nhom = [f"{TEN_NHOM[n]} {x['da_cham']} kèo {_so(x['rr'], 2)}R" for n in TEN_NHOM if (x := xet(so, n, luc))['da_cham']]
-    ra = f"Sổ kèo chọn tới nay: {c['n']}/{DU_CHUNG} kèo, {_so(c['rr'], 2)}R ({'; '.join(nhom)})."
+    ra = f"{ten}: {c['n']}/{DU_CHUNG} kèo, {_so(c['rr'], 2)}R ({'; '.join(nhom)})."
     if c['n'] == DU_CHUNG:
         pt = lambda v: _so(100 * v) + '%'
         ra += (f" ĐỦ {DU_CHUNG} KÈO, BÁO NAM: {c['nhan']}. Lãi mỗi kèo {pt(c['rr'] / c['n'])}, khoảng 95% từ {pt(c['khoang'][0])} tới {pt(c['khoang'][1])}"
@@ -772,7 +774,18 @@ def rung_chon(t):
     return chon
 
 
-def tin_rung(ds):
+def so_rung(thu_muc=None):
+    """Sổ kèo rung Quant B từ trận 29/12, cùng dạng sổ T−20 để dùng chung cách xét 150 kèo."""
+    return {t['tab'] + str(i): dict(kick=t['kick'], lab=f"{t['nha']} (Nhà) – {t['khach']} (Khách)", chon=rung_chon(t))
+            for f in sorted((Path(thu_muc or ROOT / 'results') / 'rung').glob('*.json')) if f.stem >= TU
+            for i, t in json.loads(f.read_text(encoding='utf-8')).items() if TU <= ngay_vn(t['kick']) <= DEN and t.get('keo')}
+
+
+def tien_do_rung(thu_muc=None):
+    return tien_do(so_rung(thu_muc), ten='Sổ kèo rung tới nay')
+
+
+def tin_rung(ds, thu_muc=None):
     """Mục Quant B trong tin giờ nghỉ (Nam 29/12/2026 06:46: kèo rung Quant B phải có trong tin báo). ds: các trận vừa tính xong của sổ kèo rung."""
     ds = [t for t in ds if TU <= ngay_vn(t['kick']) <= DEN]
     if not ds:
@@ -788,7 +801,7 @@ def tin_rung(ds):
         for k in chon:
             ra.append(f"• {ten}: {k['cua']} @{_gia(k['odds'])} Pinnacle, chỉ vào khi giá từ {_gia(math.ceil(round((1 + EV_MIN) / k['p'] * 100, 6)) / 100)}"
                       + (' (đã có ở kèo rung chính, đừng vào hai lần)' if k['cua'] in vao else ''))
-    return ra
+    return ra + [tien_do_rung(thu_muc)]
 
 
 def _do_day(r):
@@ -889,7 +902,7 @@ def bang(tran, luc=None):
         return f'{sum(x > 0 for x in v)} – {sum(x == 0 for x in v)} – {sum(x < 0 for x in v)}' if v else '—'
     o['A1'] = 'QUANT B • CHẠY THỬ (chưa áp vào kèo thật)'
     o['A2'] = ('Chạy trên giấy từ trận 29/12/2026, đủ 9 tab kèo, không có kèo thẻ, mỗi kèo 1R. Phân tích trước trận: dự kiến, không tính RR. Chốt T−20: kèo vào. '
-               'Kèo rung giờ nghỉ đếm riêng. Dòng "Chỉ đo giá" là kèo chấp bàn máy chọn, chỉ để xem giá có đi theo máy không, không phải kèo để vào. Đủ 150 kèo vào lúc T−20 mà có lời thì mới sang bước tiếp theo. Không cộng vào RR của các tab kèo.')
+               'Dòng "Chỉ đo giá" là kèo chấp bàn máy chọn, chỉ để xem giá có đi theo máy không, không phải kèo để vào. Kèo T−20 và kèo rung mỗi bên đo đủ 150 kèo riêng, bên nào có lời thì bên đó mới sang bước tiếp theo. Không cộng vào RR của các tab kèo.')
     o[f'A{D_NHOM - 2}'] = '1. TỪNG NHÓM KÈO'
     dong(D_NHOM - 1, DAU_NHOM)
     for i, n in enumerate(TEN_NHOM):
@@ -901,9 +914,10 @@ def bang(tran, luc=None):
     dong(D_NHOM + len(TEN_NHOM), ['Tất cả kèo T−20, điều kiện đi tiếp', '', '', str(sum(len(r['chon']) for r in so.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
                                   pt(c['gia']), 'Lãi lỗ dương', pt(c['rr'] / c['n'] if c['n'] else None),
                                   f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
-    kr = [k for v in rung.values() for k in v]
-    lai = [k['rr'] for k in kr if 'rr' in k]
-    dong(D_NHOM + len(TEN_NHOM) + 1, ['Kèo rung giờ nghỉ, đếm riêng', '', '', str(len(kr)), str(len(lai)), '—', rr(kr), '—', 'Chỉ theo dõi', pt(sum(lai) / len(lai) if lai else None), '—', 'Chưa kết luận'])
+    c = chung({i: dict(kick=tran[i]['kick'], lab=tran[i]['lab'], chon=v) for i, v in rung.items()})
+    dong(D_NHOM + len(TEN_NHOM) + 1, ['Kèo rung giờ nghỉ, đủ 150 kèo riêng', '', '', str(sum(map(len, rung.values()))), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
+                                      '—', 'Lãi lỗ dương', pt(c['rr'] / c['n'] if c['n'] else None),
+                                      f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
     do = {i: m['do'] for i, m in tran.items() if 'do' in m}
     nhan, n, _, tb, kh = QB.xet(do, luc)
     dong(D_NHOM + len(TEN_NHOM) + 2, ['Đo riêng chấp bàn: máy có biết trước giá không', '', '', str(len(do)), str(n), str(QB.DU_KEO), 'Không tính', '—', 'Giá đi về phía máy', pt(tb),
@@ -1003,7 +1017,7 @@ def main(argv):
         Path(argv[1]).write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding='utf-8')
         print(f"Kế hoạch ghi tab '{TAB}': {len(tran)} trận, {len(k['changes'])} ô → {argv[1]}")
         return
-    print(tien_do(nap()['keo']))
+    print(tien_do(nap()['keo']), tien_do_rung(), sep='\n')
 
 
 if __name__ == '__main__':

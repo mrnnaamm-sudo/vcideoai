@@ -364,6 +364,7 @@ def main():
         print(quant_b.TEN_MUC,'•',quant_b.tien_do(quant_b.nap(thu_muc=folder)['keo']))
         from rules import quant_b2
         print(quant_b2.tien_do(quant_b2.nap(thu_muc=folder)['keo']))
+        print(quant_b2.tien_do_rung(folder))   # kèo rung có bộ 150 kèo riêng (Nam 30/12); rung.py cham đã chạy trước
     except Exception as exc:
         print(f'Quant B: chưa nối được sổ – {exc}',file=sys.stderr)
     try:   # Biến động giá chạy thử (trận từ 31/12): nhật ký giá từng trận, nối results/bien_dong.json, đủ 150 trận thì báo Nam ngay
