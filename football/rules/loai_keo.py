@@ -3,7 +3,7 @@
 Chỉ đọc hồ sơ ngày và in ra: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay A1, không ghi tệp nào. Chưa nối vào chay.py/chot.py, chờ Nam quyết.
 Chỉ cho chấp bàn và Tài/Xỉu bàn cả trận; các loại kèo khác không có giá cũ để thử nên ghi 'chưa đo được'.
 Luật khóa trước khi xem đợt kiểm: /mnt/project-files/phan_loai_keo_29-12/LUAT_KHOA.md. Ngưỡng cố định, không chỉnh trong thời gian thử.
-  • NGHI BỊP: tỉ lệ ăn kèo 30 lượt gần nhất (ps) cao hơn xác suất theo giá Pinnacle bỏ biên (pf) từ 15 điểm. Đây là dấu hiệu đo được, KHÔNG
+  • NGHI BỊP: tỉ lệ ăn kèo 30 lượt gần nhất (nửa thắng tính thắng) cao hơn xác suất theo giá Pinnacle bỏ biên (pf) từ 15 điểm. Đây là dấu hiệu đo được, KHÔNG
     phải bằng chứng nhà cái cố ý.
   • NGHI ĂN MAY: 10 trận gần nhất, bàn thắng nhiều hơn mức 0,30 bàn mỗi cú sút trúng đích; chấp bàn lệch từ 1,0 bàn, Tài/Xỉu từ 0,6 bàn.
   • LỢI THẾ GIÁ: giá cao nhất ở Pinnacle, 1xBet, Stake, bet365, đúng mốc đó, hơn giá hợp lý từ 2% và không dính hai nhãn trên.
@@ -13,6 +13,7 @@ CLI: python3 -B rules/loai_keo.py 2026-12-31 [PL,PT] [--khong-gia] [--moi-tier] 
 """
 import datetime as dt
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -43,6 +44,19 @@ def do_may(o):
     return (sum(x) / len(x) - NEN_TONG) * (1 - 2 * o['side'])
 
 
+def phong_do(o):
+    """Tỉ lệ ăn đúng mốc theo luật khóa: hoàn bỏ, nửa thắng tính thắng, nửa thua tính thua. Mốc nguyên, mốc nửa thì trùng ps của máy; mốc phần tư
+    (±0,25, ±0,75…) ps của máy thấp hơn cách đếm này nên phải đếm lại từ mẫu trận, không có mẫu → None."""
+    if abs(o['line'] * 2 % 1) < 1e-9:
+        return o['ps']
+    mau = o.get('mau_tran') or ()
+    if len(mau) != 2:
+        return None
+    ds = [(1 if i == 0 or o['mk'] == 'tot' else -1, t) for i, m in enumerate(mau) for t in m if None not in (t.get('gf'), t.get('ga'))]
+    v = [t['gf'] + t['ga'] - o['line'] if o['mk'] == 'tot' else dau * (t['gf'] - t['ga']) + o['line'] for dau, t in ds]
+    return sum((x > 0) == (o['side'] == 0) for x in v) / len(v) if v else None
+
+
 def _p(g):
     return (1 / g[0]) / (1 / g[0] + 1 / g[1]) if g and g[0] and g[1] else None
 
@@ -65,7 +79,10 @@ def xep(o, gia=None):
         return dict(nhan='chua_do')
     if o.get('side') not in (0, 1) or None in (o.get('line'), o.get('odds'), o.get('ps'), o.get('pf')):
         return dict(nhan='thieu')
-    r = dict(lech=o['ps'] - o['pf'], may=do_may(o), gia=gia_tot(o, gia) if gia else None)
+    f = phong_do(o)
+    if f is None:
+        return dict(nhan='thieu')
+    r = dict(f=f, lech=f - o['pf'], may=do_may(o), gia=gia_tot(o, gia) if gia else None)
     if not P_MIN <= o['pf'] <= P_MAX:
         return dict(r, nhan='thieu')
     bip = r['lech'] >= BAY - 1e-9
@@ -84,9 +101,11 @@ def dong(o, r, cua):
     """Một dòng cho một kèo, gồm nhãn và con số đã dùng."""
     s = f"{TEN[r['nhan']]} • {o['time']} {o['lab'].replace(' (Nhà)', '').replace(' (Khách)', '')}: {cua} @{_so(o['odds'])}, tier {o['t']}"
     if 'lech' in r:
-        s += f" • phong độ {o['ps'] * 100:.0f}%, giá {o['pf'] * 100:.0f}%"
+        s += f" • phong độ {r['f'] * 100:.0f}%, giá lúc phân tích {o['pf'] * 100:.1f}%".replace('.', ',')
         s += f" • ăn may {'+' if r['may'] > 0 else ''}{_so(r['may'], 1)} bàn" if r['may'] is not None else ' • thiếu số sút'
-        s += f" • cần giá từ {_so((1 + LOI) * (r['gia'][2] if r['gia'] else 1 / o['pf']))}"
+        ly = r['gia'][2] if r['gia'] else 1 / o['pf']                  # giá hợp lý hiện tại nếu lấy được, không thì theo giá lúc phân tích
+        s += f" • giá Pinnacle hiện tại {100 / ly:.1f}%".replace('.', ',') if r['gia'] else ''
+        s += f" • cần giá từ {_so(math.ceil(100 * (1 + LOI) * ly - 1e-9) / 100)}"
         if r['gia']:
             s += f", cao nhất đang có {_so(r['gia'][0])} {r['gia'][1]}"
     return s
