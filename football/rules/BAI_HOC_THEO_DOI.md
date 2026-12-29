@@ -247,12 +247,14 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Tiêu chuẩn khóa trước, xét một lần ở 150 trận đầu tiên có kèo tính: GIẢM cần từ 30 kèo nhiều điểm xấu (mọi tier), lỗ, may rủi không quá 5%; TĂNG cần từ 30 kèo A/B nhiều điểm tốt, lãi, may rủi không quá 5% (xáo nhãn trong từng ngày). Không đạt thì không đề xuất đổi R theo hướng đó.
 - Hồ sơ, mã đo: /mnt/project-files/quan_ly_rui_ro_29-12/r_thu/.
 
-## 29. Mua ở nhà trả cao hơn, so nhiều nhà (Nam 29–30/12/2026) – ĐANG THỬ từ trận 31/12, chỉ lượt chốt T−20, chỉ trên giấy
-- Đo trên lịch sử giá OddsPapi của 232 trận đã phân tích 25/11–27/12, đúng luật đã khóa (trung vị bảy nhà đổi giá sớm, trừ nhà đang mua; không vào bet365): 129 kèo có kết quả, +17,8R, ROI +13,8% (khoảng 95% −2,3 … +30,0). Giá vào hơn giá hợp lý 1 phút trước giờ đá +3,59% (khoảng 95% +3,06 … +4,15), 91% số kèo hơn. Sau 1 phút còn 123/129 kèo đủ lời. Chủ yếu Tài/Xỉu bàn (76) và chấp bàn (52), hiếm kèo góc; nhà mua nhiều nhất 1xBet (67), Betano (24).
-- Codex và Claude viết hai bộ mã riêng, bản còn bet365 ra trùng 142/142 kèo (+11,5R, ROI +8,1%, khoảng 95% −7,6 … +23,5).
-- Lấy riêng Pinnacle làm gốc: 233 kèo, +18,0R, ROI +7,7% (−5 … +21). Cùng chiều; chọn cách nhiều nhà vì Nam 29/12 dặn không lấy một trang làm gốc.
-- CHƯA chứng minh có lời: mọi khoảng lãi lỗ ở T−20 còn chứa 0; nhóm đối chứng lời dự kiến 0–2% cũng lãi +8,7% ở mẫu này, nên phần lãi có thể do may; cần gần 3.000 kèo để lãi lỗ tự nói lên một lợi thế khoảng 3,8%. Vì vậy số chính là giá vào so với giá sát giờ. Chưa biết có đặt được giá đó, có bị giới hạn tiền cược không.
-- Kiểm nguồn lúc 00:37 30/12, Hull City – Leeds United: OddsPapi khớp giá lấy thẳng Pinnacle 28/28, 1xBet 61/61, Stake 31/31 mốc; bet365 chỉ khớp 12/30 với BetExplorer, nên không vào ở bet365.
-- Giá chạy T−180 tới T−1 không cho tín hiệu thắng thua dùng được trên 1.066 kèo, nên KHÔNG đưa vào luật.
-- Tiêu chuẩn khóa trước, xét một lần ở 150 kèo đầu: khoảng 95% của giá vào so với giá sát giờ nằm trên 0, đủ giá sát giờ từ 90% số kèo. Đạt mới trình Nam bước tiếp theo.
-- Hồ sơ, mã đo: /mnt/project-files/do_gia_29-12/.
+## 29. Biến động giá ảnh hưởng tới kèo ra sao (Nam 30/12/2026 00:43) – ĐANG THỬ từ trận 31/12, chỉ theo dõi
+Đo trên lịch sử giá OddsPapi của 232 trận đã phân tích (24/11–27/12), 1.124 kèo máy, giá trung vị bảy nhà hay đổi giá sớm. Claude và Codex viết hai bộ mã riêng, phần trước trận ra cùng kết quả; phép chấm khớp sổ máy 1.115/1.115 kèo. "Điểm" là điểm % khả năng ăn theo giá.
+- Trước trận, toàn thị trường: giá chạy bao nhiêu thì khả năng ăn nhìn chung đổi gần theo bấy nhiêu, nhưng lúc mình thấy thì giá đã tính vào rồi. Từ 24 tiếng tới T−20, chạy từ 5 điểm: khả năng ăn theo giá 50 lên 57, ăn thật 54,7% (khoảng 95% 44,8–64,9). Vào theo hướng chạy ở giá cuối: −0,020R mỗi kèo (−0,077 … +0,035). Không có ô nào lời rõ.
+- Kèo máy, chấp bàn cả trận, 24 tiếng tới T−20: giá chạy về phía mình +0,205R mỗi kèo (108), chạy ngược −0,073R (117), chênh 0,278R (0,039 … 0,509), cùng chiều ở hai nửa thời gian. Chấp góc cũng chênh 0,340R. Tài/Xỉu bàn, Tài/Xỉu góc, góc H1: chưa thấy. Gộp năm loại còn chứa 0, và khi chỉ giữ kèo có giờ giá không muộn hơn T−20 thì chênh gộp gần bằng 0. Có khoảng 1.400 phép so sánh nên vài khoảng không chứa 0 có thể do may.
+- Giờ nhảy: 58% số lần nhảy của chấp bàn và 45% của Tài/Xỉu bàn trong 3 tiếng cuối rơi vào T−80 tới T−50 (rải đều thì chỉ 17%), trùng lúc thường ra đội hình. Kèo góc nhảy trong 20 phút cuối. Đội vắng nhiều trụ cột hơn thì giá giảm trung bình 0,7 điểm (36 trận).
+- Trong trận (đo lại bằng `rules/bien_dong.py` trên 119 trận): một bàn trong 30 phút đầu đổi giá chấp và giá Tài/Xỉu khoảng 21 điểm, phút 31–60 khoảng 25 điểm; thẻ đỏ khoảng 12–23 điểm nhưng chỉ có 9 lần. Kèo chấp của máy bị thủng lưới trước trong 30 phút đầu: giá còn cho 32%, ăn thật 29% (34 kèo). Codex, đủ 230 trận: bị dẫn trong 15 phút đầu ăn 32,6% (19,8–46,2) trên 50 kèo; Xỉu gặp bàn trong 15 phút đầu ăn 28,6% (48 kèo).
+- Nhảy không có bàn hay thẻ đỏ: CHƯA thấy báo trước bàn trong 10 phút sau (chấp 7,1% so với 11,5% lúc bình thường; Tài/Xỉu 78,7% so với 78,0%); phần lớn là giá Xỉu rơi theo giờ.
+- LƯU Ý khi đọc giá trong trận: nhà cái tính mốc chấp từ tỉ số lúc đó, không từ 0–0. Kèo −0,5 đang dẫn 1–0 phải xem mốc +0,5.
+- Đo tiếp trên trận thật: sổ `results/bien_dong.json`, xét một lần ở 150 trận đầu, tách tier B trở lên với C+/C.
+- Đã gỡ mục NHIỀU NHÀ (so nhà nào trả cao hơn, PR 294): sai ý Nam. Số đo cũ của phần đó vẫn giữ ở /mnt/project-files/do_gia_29-12/lai_lo/.
+- Hồ sơ, mã đo, báo cáo đủ bảng: /mnt/project-files/do_gia_29-12/bien_dong/.
