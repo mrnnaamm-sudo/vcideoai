@@ -4192,6 +4192,67 @@ def _ca_do_qc():
     return bool(ok and o==goc and 'Mốc' not in Q.bao_cao([o]).split('3.')[0])
 CASES+=[('0','Đo theo góp ý QC (Nam 29/12) – điểm sai số theo phần tiền, giá tụt, mốc phần tư, không đổi hồ sơ',_ca_do_qc)]
 
+def _ca_gia_toi_thieu():
+    """Giá tối thiểu (Nam 29/12): chỉ chấp bàn, Tài/Xỉu từ 30/12, chỉ hiện tier B trở lên, đếm 150 trận một lần, mất giá thì không coi là chưa đủ, không đổi trường khác."""
+    import copy, json, tempfile
+    from pathlib import Path
+    from khuon import nguon as NG
+    from rules import gia_toi_thieu as G, quant_b2 as Q
+    def keo(mid='1',t='B',mk='hc',kick='2026-12-30T19:30:00Z',**k):
+        return dict(dict(tab='PL',mid=mid,row=600,time='02:30',lab='A (Nhà) – B (Khách)',kick=kick,mk=mk,side=0,line=-0.5,odds=1.95,pf=.5,t=t),**k)
+    bang=lambda x,tuoi=60: {'1':({'Pinnacle':{'hc':{-0.5:[1.95,1.95]},'tot':{-0.5:[1.95,1.95]}},'1xBet':{'hc':{-0.5:[x,1.85]}}},tuoi)}
+    def chay(o,b):
+        goc=copy.deepcopy(o); G.gan([o],b); r=o.pop('gia_tt',None); ok=o==goc
+        if r: o['gia_tt']=r
+        return o if ok else {}
+    du,thieu=chay(keo(),bang(2.04)),chay(keo(),bang(2.03))
+    ok=du['gia_tt']['dat'] is True and thieu['gia_tt']['dat'] is False and du['gia_tt']['min']==2.04
+    ok&=all(x in G.tin(du,'x') for x in ('ĐANG THỬ','vào từ 2,04','1xBet → ĐỦ GIÁ')) and 'CHƯA ĐỦ GIÁ' in G.tin(thieu,'x') and 'cũ 6 phút' in G.tin(chay(keo(),bang(2.04,310)),'x')
+    ok&=G.tin(chay(keo(t='C+'),bang(2.04)),'x') is None and 'gia_tt' in chay(keo(t='C'),bang(2.04))
+    ok&=not any('gia_tt' in chay(o,bang(2.04)) for o in (keo(mk='cor'),keo(odds=None),keo(pf=None),keo(kick='2026-12-29T16:00:00Z'))) and 'gia_tt' in chay(keo(kick='2026-12-29T17:30:00Z'),bang(2.04))
+    mat=chay(keo(),{}); nam=chay(keo(odds_sources=dict(selected=NG.USER)),bang(2.04))
+    ok&=mat['gia_tt']['dat'] is None and 'chưa so được' in G.tin(mat,'x') and nam['gia_tt']['gia']==1.95 and nam['gia_tt']['dat'] is False
+    hs=[keo(mk='hc')]; goc=Q.quet
+    try:                                                                    # nối qua quant_b2: lỗi mạng không làm hỏng lượt, vẫn có mức tối thiểu
+        def hong(*a,**k): raise OSError('mạng')
+        import contextlib,io
+        Q.quet=hong
+        with contextlib.redirect_stderr(io.StringIO()): Q.gan(hs)
+    finally: Q.quet=goc
+    ok&=hs[0]['gia_tt']['min']==2.04 and hs[0]['gia_tt']['dat'] is None
+    with tempfile.TemporaryDirectory() as td:
+        def ghi(n):
+            ds=[dict(chay(keo(),bang(2.04 if i%2 else 2.0)),mid=str(i),kick=f'2027-01-{1+i//24:02d}T{i%24:02d}:00:00Z',res='Thắng' if i<150 else 'Thua') for i in range(n)]
+            (Path(td)/'ket_qua_01-01.json').write_text(json.dumps(dict(ngay='2027-01-01',keo=ds+[dict(mat,mid='z',res='Thua')])),encoding='utf-8')
+            return G.tien_do(td)
+        ok&='149/150 trận' in ghi(149) and 'BÁO NAM' not in ghi(149)
+        m=ghi(160)
+        ok&='ĐỦ 150 TRẬN GIÁ TỐI THIỂU, BÁO NAM' in m and '75 kèo: 75–0, +78,00R' in m and '–10' not in m and '| Thiếu số liệu |' in m
+        G.ghi_csv(G._ket_qua(td)[0],Path(td)/'x.csv'); ok&=len((Path(td)/'x.csv').read_text(encoding='utf-8-sig').strip().splitlines())==151
+    return bool(ok)
+def _ca_nhan_nghi():
+    """Cảnh báo nghi bịp, nghi ăn may (Nam 29/12 16:38): từ trận 30/12, chỉ hiện tier B trở lên, Tài/Xỉu mượn mẫu của dòng chấp bàn, không đổi trường khác."""
+    import copy
+    from rules import loai_keo as L
+    tran=lambda gf,ga,sf,sa,n=10: [dict(date=f'{i+1:02d}/12/2026',gf=gf,ga=ga,sotf=sf,sota=sa) for i in range(n)]
+    def keo(mk='hc',ps=.5,mau=None,t='B',kick='2026-12-30T19:30:00Z',side=0,line=-0.5):
+        return dict(tab='PL',row=600,mid='1',time='02:30',lab='A (Nhà) – B (Khách)',kick=kick,mk=mk,side=side,line=line,odds=1.95,t=t,ps=ps,pf=.5,mau_tran=mau)
+    def chay(*ds):
+        goc=copy.deepcopy(list(ds)); L.gan(ds); r=[o.pop('loai_keo',None) for o in ds]; ok=list(ds)==goc
+        for o,x in zip(ds,r):
+            if x: o['loai_keo']=x
+        return ds if ok else [{}]*len(ds)
+    thuong,may=[tran(1,1,4,4)]*2,[tran(3,1,4,4),tran(1,1,4,4)]
+    t=lambda *a,**k: L.tin(chay(keo(*a,**k))[0],'x')
+    ok='NGHI BỊP' in t(ps=.7,mau=thuong) and 'phong độ ăn kèo 70%, giá nhà cái chỉ cho 50%' in t(ps=.7,mau=thuong) and 'ĐANG THỬ' in t(ps=.7,mau=thuong)
+    ok&='NGHI ĂN MAY' in t(mau=may) and 'NGHI NẶNG' in t(ps=.7,mau=may) and t(mau=thuong) is None and t(ps=.7,mau=thuong,t='C+') is None
+    ok&=t(ps=.7,mau=thuong,kick='2026-12-29T16:00:00Z') is None and chay(keo(ps=.7,mau=thuong,t='C'))[0]['loai_keo']['nhan']=='bip'
+    hc,tot=chay(keo(mau=[tran(3,1,4,4)]*2),keo('tot',line=2.5))
+    ok&=tot['loai_keo']['nhan']=='may' and 'mau_tran' in tot and tot['mau_tran'] is None and 'nhiều hơn mức cú sút' in L.tin(tot,'x')
+    return bool(ok)
+CASES+=[('0','Cảnh báo nghi bịp, nghi ăn may (ĐANG THỬ, Nam 29/12) – chỉ tier B trở lên từ 30/12, không đổi tier/R',_ca_nhan_nghi)]
+CASES+=[('0','Giá tối thiểu (ĐANG THỬ, Nam 29/12) – mức vào = giá hợp lý +2%, chỉ hiện tier B trở lên, đếm 150 trận một lần, không đổi tier/R',_ca_gia_toi_thieu)]
+
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

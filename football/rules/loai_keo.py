@@ -1,6 +1,8 @@
-"""PHÂN LOẠI KÈO TRƯỚC TRẬN: lợi thế giá, nghi bịp, nghi ăn may, kèo mù (Nam 29/12/2026) – ĐANG THỬ, chạy tay.
+"""PHÂN LOẠI KÈO TRƯỚC TRẬN: lợi thế giá, nghi bịp, nghi ăn may, kèo mù (Nam 29/12/2026) – ĐANG THỬ.
 
-Chỉ đọc hồ sơ ngày và in ra: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay A1, không ghi tệp nào. Chưa nối vào chay.py/chot.py, chờ Nam quyết.
+Chỉ đọc hồ sơ ngày và in ra: KHÔNG đổi tier, R đề xuất, Ưu tiên, Sheet hay A1, không ghi tệp nào.
+Từ trận 30/12/2026 (Nam 29/12 16:38 "Ok ghi vào"): chay.py/chot.py in dòng cảnh báo cho kèo tier B trở lên dính nhãn nghi (gan, tin); hồ sơ lượt chốt giữ o['loai_keo'];
+xét chung 150 trận với rules/gia_toi_thieu.py.
 Chỉ cho chấp bàn và Tài/Xỉu bàn cả trận; các loại kèo khác không có giá cũ để thử nên ghi 'chưa đo được'.
 Luật khóa trước khi xem đợt kiểm: /mnt/project-files/phan_loai_keo_29-12/LUAT_KHOA.md. Ngưỡng cố định, không chỉnh trong thời gian thử.
   • NGHI BỊP: tỉ lệ ăn kèo 30 lượt gần nhất (nửa thắng tính thắng) cao hơn xác suất theo giá Pinnacle bỏ biên (pf) từ 15 điểm. Đây là dấu hiệu đo được, KHÔNG
@@ -19,11 +21,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from rules import phong_do_thu as PDT                                   # noqa: E402
+from rules import phong_do_thu as PDT, r_de_xuat as RDX                 # noqa: E402
 
 BAY, MAY_CHAP, MAY_TONG, NEN_TONG, LOI = 0.15, 1.0, 0.6, 0.1157, 0.02
 P_MIN, P_MAX = 0.40, 0.60                                               # vùng đã thử trên trận cũ
 AB = ('A', 'B')
+NGAY = dt.date(2026, 12, 30)
 
 
 def do_may(o):
@@ -123,6 +126,35 @@ def soi(keo, lay=None):
             except Exception as exc:
                 print(f'Chưa lấy được giá các nhà {giai}: {exc}', file=sys.stderr)
     return [(o, xep(o, bang.get(o['mid']))) for o in ds]
+
+
+def gan(keo):
+    """Khóa nhãn vào o['loai_keo'] của kèo chấp bàn, Tài/Xỉu có giá, trận từ NGAY. Không đụng trường khác, không gọi mạng, không làm hỏng lượt."""
+    for o, b in zip(keo, bu_mau(keo)):
+        o.pop('loai_keo', None)
+        try:
+            if o.get('mk') in ('hc', 'tot') and o.get('odds') and o.get('kick') and RDX.ngay_vn(o['kick']) >= NGAY:
+                o['loai_keo'] = {k: v for k, v in xep(b).items() if k != 'gia'}
+        except Exception as exc:
+            print(f'Phân loại kèo: chưa xếp được {o.get("lab")} – {exc}', file=sys.stderr)
+
+
+def chu(o):
+    r = o['loai_keo']
+    ly = []
+    if r['nhan'] in ('nang', 'bip'):
+        ly.append(f"phong độ ăn kèo {r['f'] * 100:.0f}%, giá nhà cái chỉ cho {o['pf'] * 100:.0f}%")
+    if r['nhan'] in ('nang', 'may'):
+        ly.append(f"10 trận gần nhất hai đội có số bàn {'ít' if o['side'] else 'nhiều'} hơn mức cú sút trúng đích cho thấy {_so(r['may'], 1)} bàn mỗi trận" if o['mk'] == 'tot' else
+                  f"đội được chọn ăn may hơn đối thủ {_so(r['may'], 1)} bàn mỗi trận")
+    return '; '.join(ly)
+
+
+def tin(o, cua):
+    """Dòng cảnh báo ngay dưới kèo: chỉ nhãn nghi, tier B trở lên."""
+    if o.get('t') not in AB or (o.get('loai_keo') or {}).get('nhan') not in ('nang', 'bip', 'may'):
+        return None
+    return f"{TEN[o['loai_keo']['nhan']]} (ĐANG THỬ, không đổi tier/R) {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {cua} • tier {o['t']}: {chu(o)}"
 
 
 def bu_mau(keo):
