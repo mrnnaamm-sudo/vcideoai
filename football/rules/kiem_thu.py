@@ -4288,5 +4288,53 @@ CASES+=[('0','R thử (ĐANG THỬ, Nam 29/12) – ghi thẳng giảm hay giữ 
 CASES+=[('0','Giá tối thiểu (ĐANG THỬ, Nam 29/12) – mức vào = giá hợp lý +2%, chỉ hiện tier B trở lên, đếm 150 trận một lần, không đổi tier/R',_ca_gia_toi_thieu)]
 
 
+def _ca_nhieu_nha():
+    """Nam 30/12: giá hợp lý lấy từ nhiều nhà, không tính nhà đang mua; chỉ trên giấy, lỗi hay hết lượt không hỏng lượt chốt."""
+    import copy, os, tempfile
+    from pathlib import Path
+    from rules import nhieu_nha as N
+    g = lambda a, b: {'hc': {'-0.5': [a, b]}}
+    gia = {'pinnacle': g(1.95, 1.95), 'sbobet': g(1.94, 1.96), 'singbet': g(1.96, 1.94), 'betano': g(2.05, 1.85), 'bet365': g(2.10, 1.80)}
+    c = N.chon(gia)
+    ok = len(c) == 1 and c[0]['nha'] == 'betano' and c[0]['side'] == 0 and abs(c[0]['ev'] - .025) < 1e-4        # bet365 trả cao hơn nhưng không vào
+    ok &= N.chon({k: v for k, v in gia.items() if k != 'singbet'}) == []                                        # chỉ còn hai nhà gốc
+    ok &= N.hop_ly(gia, 'hc', '-0.5', 'pinnacle') is None and N.chon(dict(gia, betano=g(2.60, 1.50))) == []       # không tính nhà đang mua; lệch quá 5 điểm
+    ok &= N.chon({'pinnacle': {'chc': {'1.0': [2, 1.9]}}, 'sbobet': {'chc': {'1.0': [2, 1.9]}}, 'singbet': {'chc': {'1.0': [2, 1.9]}}, 'ladbrokes': {'chc': {'1.0': [2.1, 1.9]}}}) == []
+    gia1 = lambda p, mo=True: {'players': {'0': dict(price=p, active=mo)}}
+    d = {'bookmakerOdds': {'pinnacle': {'markets': {'7': {'outcomes': {'1': gia1(1.9), '2': gia1(2.0)}}, '8': {'outcomes': {'1': gia1(1.9), '2': gia1(2.0, False)}}}},
+                           'stake': {'suspended': True, 'markets': {'7': {'outcomes': {'1': gia1(1.9), '2': gia1(2.0)}}}}}}
+    ok &= N.doc(d, {'7': ['hc', -.5, ['1', '2']], '8': ['tot', 2.5, ['1', '2']]}) == {'pinnacle': {'hc': {'-0.5': [1.9, 2.0]}}}
+    ds = [dict(id='a', nha='Manchester United', khach='Sunderland AFC', kick='2026-12-30T19:30:00Z'), dict(id='b', nha='Newcastle United', khach='Nottingham Forest', kick='2026-12-30T19:30:00Z')]
+    ok &= N.tim(ds, 'Newcastle United', 'Nottingham Forest', '2026-12-30T19:30:00Z') == 'b' and N.tim(ds, 'Fulham', 'Arsenal', '2026-12-30T19:30:00Z') is None
+    keo = lambda i, kick='2099-01-02T19:30:00Z': dict(mk='hc', mid=f'm{i}', tab='PL', lab='Fulham (Nhà) – Arsenal (Khách)', kick=kick, t='B', side=0, line=.5, odds=1.9, rdx=1.0)
+    den, N.DEN = N.DEN, '2099-12-31'
+    try:
+        chot = dict(fid='f', luc='2099-01-02T19:05:00Z', so_nha=17, chon=[dict(mk='tot', side=0, line=2.5, odds=2.05, nha='betano', p=.5, ev=.025)])
+        def hong(*a): raise RuntimeError('OddsPapi không có trận này')
+        for soi, con, dau in ((lambda *a: copy.deepcopy(chot), 100, 'Tài 2,5'), (hong, 100, 'Chưa lấy được giá'), (hong, 3, 'hết lượt miễn phí')):
+            o = keo(1); goc = copy.deepcopy(o); N.gan([o], soi=soi, con_luot=lambda c=con: c); m = '\n'.join(N.muc_tin([o], so={}))
+            r = o.pop('nn'); ok &= o == goc and m.startswith('NHIỀU NHÀ • CHẠY THỬ') and dau in m and '0/150' in m and bool(r)
+        o = keo(1); N.gan([o], soi=hong, con_luot=hong); ok &= 'nn' not in o and N.muc_tin([o]) == []        # không xem được số lượt thì bỏ, không văng lỗi
+        o = dict(keo(1), nn=chot, az='H1 1–0 | FT 2–1 | Góc H1 5 | Góc FT 6–4 = 10'); so = N.noi({}, [o], gia_dong=lambda r: [.52])
+        k = so['m1']['chon'][0]; ok &= k['kq'] == 'Thắng' and abs(k['rr'] - 1.05) < 1e-9 and k['dong'] == .52
+        N.noi(so, [dict(o, nn=dict(chot, chon=[]))], gia_dong=hong); ok &= len(so['m1']['chon']) == 1            # đã vào sổ thì khóa
+        ok &= N.noi({}, [dict(keo(2, '2026-12-29T19:30:00Z'), nn=chot, az=o['az'])], gia_dong=hong) == {}         # trước đợt đo
+        so = {f'm{i}': dict(tab='PL', lab=f'A{i} – B', kick='2027-01-02T19:30:00Z', chon=[dict(odds=2.05, dong=.5 + (i % 3) / 100, rr=1.05 if i % 2 else -1)]) for i in range(160)}
+        m = N.tien_do(so); ok &= 'Tới nay: 150/150' in m and 'BÁO NAM: giá vào ĐẠT' in m and 'BÁO NAM' not in N.tien_do(dict(list(so.items())[:149]))
+        ok &= 'CHƯA ĐẠT' in N.tien_do({k: dict(v, chon=[dict(v['chon'][0], dong=.48)]) for k, v in so.items()})
+    finally:
+        N.DEN = den
+    cu, os.environ['ODDSPAPI_KEY'] = os.environ.get('ODDSPAPI_KEY'), ''
+    try:
+        N.goi('account'); ok = False
+    except RuntimeError as exc:
+        ok &= 'chưa có khóa' in str(exc)
+    finally:
+        os.environ.pop('ODDSPAPI_KEY')
+        if cu is not None: os.environ['ODDSPAPI_KEY'] = cu
+    return bool(ok)
+CASES+=[('0','Nhiều nhà chạy thử (Nam 30/12) – giá hợp lý từ ba nhà trở lên, không tính nhà mua, khóa sổ lúc chốt, xét một lần 150 kèo, không đổi tier/R',_ca_nhieu_nha)]
+
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

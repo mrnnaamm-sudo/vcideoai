@@ -366,6 +366,11 @@ def main():
         print(quant_b2.tien_do(quant_b2.nap(thu_muc=folder)['keo']))
     except Exception as exc:
         print(f'Quant B: chưa nối được sổ – {exc}',file=sys.stderr)
+    try:   # Nhiều nhà chạy thử (trận từ 31/12): nối results/nhieu_nha.json, đủ 150 kèo thì báo Nam ngay
+        from rules import nhieu_nha
+        print(nhieu_nha.TEN_MUC,'•',nhieu_nha.tien_do(nhieu_nha.nap(thu_muc=folder)))
+    except Exception as exc:
+        print(f'Nhiều nhà: chưa nối được sổ – {type(exc).__name__}',file=sys.stderr)
     for note in thieu_ab:
         print('Mục 35 thiếu hồ sơ:',note)
 
