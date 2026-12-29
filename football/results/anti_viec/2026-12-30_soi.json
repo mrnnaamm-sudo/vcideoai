@@ -12,7 +12,9 @@
     "row": 766,
     "tier": "A",
     "odds": 2.06,
-    "ten": "Tài/Xỉu bàn: Xỉu 2,5 bàn"
+    "ten": "Tài/Xỉu bàn: Xỉu 2,5 bàn",
+    "res": "Thắng",
+    "rr_1r": 1.06
    },
    {
     "ma": "K2",
@@ -22,7 +24,9 @@
     "row": 774,
     "tier": "B",
     "odds": 2.14,
-    "ten": "Tài/Xỉu bàn H1: Xỉu 1 bàn H1"
+    "ten": "Tài/Xỉu bàn H1: Xỉu 1 bàn H1",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -176,7 +180,9 @@
     "row": 775,
     "tier": "B",
     "odds": 2.12,
-    "ten": "Chấp bàn: Everton +0,75"
+    "ten": "Chấp bàn: Everton +0,75",
+    "res": "Thắng",
+    "rr_1r": 1.12
    }
   ],
   "anti": {

@@ -1,0 +1,952 @@
+[
+ {
+  "mid": "PT5887717",
+  "tran": "Casa Pia AC – Famalicão",
+  "tab": "PT",
+  "so_lan_tim_nhom": 153,
+  "vong": 2,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    1
+   ],
+   "ft": [
+    2,
+    2
+   ],
+   "goc_h1": [
+    5,
+    0
+   ],
+   "goc_ft": [
+    14,
+    0
+   ],
+   "the": [
+    0,
+    2
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    1,
+    1
+   ],
+   "ft": [
+    2,
+    2
+   ],
+   "goc_h1": [
+    5,
+    0
+   ],
+   "goc_ft": [
+    14,
+    0
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Umar Abubakar",
+     "doi": "khach",
+     "phut": 86,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Thành viên ban huấn luyện Casa Pia (không nêu tên trong tường thuật)",
+     "doi": "nha",
+     "phut": 88,
+     "loai": "do_truc_tiep",
+     "tren_san": false
+    },
+    {
+     "ten": "Pedro Bondo",
+     "doi": "khach",
+     "phut": 91,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMhsNg6UYrxK614aqS7-uj9XB3rYlqzXYR57fyuL6ELcdLy13Ch2zm-mFWA5alObcZv9yma0brSB6aNoQLhoX5-qOjbueUPOryqsH0CWhLNQtf4euKuRE_cXOJhA5ALnGYRkpVa8dqesvBHydwgdj2AhEnU4sLu3_31Dx1",
+     "trich": "Resultado ao intervalo: 1–1 (com golos de Óscar Aranda aos 4' para o Famalicão e Mohamed Salah aos 27' para o Casa Pia)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ht",
+     "trang": "xscores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY0dg8tAT8Ec6BsafsZbn5EVvAhlDpsBL_Vpb_fZpcRnHbcCY_Hp8H2KP4CeHsLilMJSXzebAyuUDgVPqrm_PcBgtIx7CeGA8Co_2bciYIUXnppHQOSm3cMcAKKfgQiaYpos96ccL364M_F5AWozV9LUNtKFTa9ApUHcnaY6MYYNcMAqDxmAtru5jMZ9-r",
+     "trich": "Resultado ao Intervalo (1ª parte): 1–1",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "observador.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGePKKsbfJoE9Mu-amChWEnyXTSUERDi3DbH3S6SU5crcyooNRjgw1OaLWUTUzVGUexJGNNLxdXXBOHP614wfyiNmp3afKMRLe4gVbdjjjf_AuFBxnqsyXLGRw4aQAlWd73xTOOBcxkLAu7XuI5OtoLNrZelz2BFsyxRS-4ThzdZCeTLa9_rPI-fTmuMg==",
+     "trich": "O Casa Pia e o Famalicão empataram a 2-2 a 29 de dezembro de 2026, em jogo a contar para a 16.ª jornada da I Liga",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE73GUr38qyWy4I86LI3jejYX6tSiLZ_5SzVJz8WL3Do2_ur0ovnfspwpn163kgRcDR8piAbbq7TM_OdYK1i-lmQendfAC_QA4kE0daTdvJZuXT22D96BwQsyCKgpNnjbqHwGiu7nCH2WFVcWmQieNVgbcWhraqbTF3ZAN_Tvs90ZiUkyp2Ypht",
+     "trich": "0-1: Óscar Aranda, 4'; 1-1: Mohamed Salah El Boukammiri, 27'; 1-2: Georgios Koutsias, 53' (g.p.); 2-2: Benjamin Pauwels, 90'+5'",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "placardefutebol.com.br",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRkrDe4P5jBsSxgDz186timghkaAwfAQBYOmHFI8u8TMZA5Xv-nmNdK2eAD_AyEhyoAyiU5A1iunU6i-29nxTC0gbI1_bKMK3XbiPo7ho8KzRo8NTuWGmrhfYeCLLydVQFIGLfWpfcr4m0FEaPRp2LJnHDKUKVq4xlsOItNjtY2dsahL-OCQScobj-dSmCkob7",
+     "trich": "Estatísticas específicas da primeira parte: Pontapés de Canto (Escanteios): Casa Pia: 5 cantos; Famalicão: 0 cantos.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFj1YOzyz3boAGHJJcwSqMnpePo6_fcHex0B1Dwm9sgot1zmMwEv5iN88G_lTtTUxdumqlyAa3Zxwz6ZayRS9PudjzE5T8fmfnMBcqu-9vHVBUiGIYve40StIdSgaPTn2Ht0ndqRU38pPBJq9diwqbU5athHZl77FCo_OLvzQv6m-fPFKH3bdl_mROUlxdkv5ANgxEqVfBUSQ==",
+     "trich": "chegando ao descanso com uma vantagem clara de 5–0 em cantos sobre o Famalicão (estatística que viria a subir para 6–0 e 9–0 já no decorrer da segunda parte)",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLR7YtkhI7bBgR1x5D01HWPn7bihjs7TyRh6Wg-8tfj42Ag6FijdpJYmGYzoveGz9sOKOqkWzi6p4P2fCeUA1JiybbP3ssyo32f8Dv58f2ECzU5j2GT35Uc4MXVZJZouSHCOG-PlNk8xuNY4EMGaJ4FEcPiaKI_TzlC_AGAyKdp8VvZTHtqgd2cg==",
+     "trich": "Cantos: Casa Pia 14 – 0 Famalicão",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "flashscore.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHV_1OVH5dYyrf5MZYnHWuv4NcXEGAJAgcbj-PcKRt1WoiGPa0aTwcX0Y8OFcYP7WARnMQK3QxnlwMiYzRCDHoThAP1LPZiFNJpEiAywxFGyKSfROENKfcVKsqN9C5EmF5BTUFKJ2jo5yOw0aKXp8SrwaT4IUYGaYkZVDSeb59c-8k98Qd4GLQvdZggDSeXTs5BqnyS-_VdqctvZKfj0rg=",
+     "trich": "o total de cantos (escanteios) no final da partida foi de 14 (com um claro domínio do Casa Pia nesse capítulo, registando 14 cantos contra 0 do Famalicão)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOIXh7GryEEIn_wjjqn6hteV5YSsJX1L2G9jodx5JUeib6dtEPEUTHCgJb_JoKKdFLPhAmNt-AzrbIcmFQtb075Gh5LRzs06d7h0VXEcLqmBXB6nTHm5O6NmHkAqHa3o7DibWG72KAGWtJEnRN5X_sz-hPhTqp0MEBcjB_",
+     "trich": "86' – Cartão amarelo para Umar Abubakar (Famalicão); 90+1' – Cartão amarelo para Pedro Bondo (Famalicão); cartão vermelho mostrado a um elemento do staff do Casa Pia aos 88'",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "iol.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVcwDjC-tL_KiH-9Ctv1iKDp9g8Csv5VKfbtKqBMSD0etx0pA5QW38gEQsN7Io-OZRAAGSG4JrCx20oE8ZI23R8e9Ji0gZodH67vpk4Z-No_WxL5SwRcZTY1uj1SamQ7CSLUb86mtOHpPJprqKSiWH4eSo3r5f3SoM_Q==",
+     "trich": "Minuto 88: Cartão vermelho para um membro do staff do Casa Pia (sem especificar nominalmente o indivíduo afetado na súmula em tempo real).",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2u3tiuzZQRUP0VgAArx3hHisgTjue10m7-MPrJ5_BlVInDA4L6hh5CSHKE574vQPmOrBJupnL45Qk0VGYfmlZjCkQLzF0lUm9Oa5_OE4P0PMPahHfYMtqi4qyJBN1grO2rDQ6OgbIroI1nBEilX-cW58bzCeSpUNsCgfDAJM1_-F-_k_hAx0G",
+     "trich": "Pedro Bondo: Foi titular e jogou a partida inteira, tendo visto um cartão amarelo aos 90+1'. Umar Abubakar: Começou no banco como suplente e entrou aos 77' (substituindo Georgios Koutsias), tendo visto um cartão amarelo aos 86'.",
+     "ngay": "2026-12-30"
+    }
+   ],
+   "mau_thuan": [
+    "goc_ft: zerozero.pt, flashscore.pt, tufutbolero.com và dongqiudi.com ghi nhận Casa Pia 14 – 0 Famalicão, trong khi livesoccertv.com ghi nhận 11 quả phạt góc cho Casa Pia.",
+    "the (thẻ đỏ phút 88): abola.pt và iol.pt ghi nhận thẻ đỏ trực tiếp phút 88 cho một thành viên ban huấn luyện (staff) Casa Pia (chưa nêu tên), trong khi zerozero.pt và rtp.pt ghi nhận trận đấu không có thẻ đỏ (tính cầu thủ trên sân). Ngoài ra có thẻ vàng cho Pedro Bondo phút 14 bị VAR hủy do việt vị (vsports.pt, zerozero.pt)."
+   ],
+   "thieu": [
+    {
+     "muc": "the (họ tên thành viên ban huấn luyện Casa Pia nhận thẻ đỏ phút 88)",
+     "cau_da_tim": [
+      "\"Casa Pia\" \"Famalicão\" 2026 (\"88'\" OR \"88 minutos\" OR \"banco\" OR \"adjunto\" OR \"treinador\") vermelho OR expulsão",
+      "\"Casa Pia\" \"Famalicão\" \"29 de dezembro\" \"88'\" OR \"adjunto\" OR \"banco\" OR \"médico\" OR \"massagista\" OR \"treinador\" expulsão OR vermelho",
+      "\"Casa Pia\" \"Famalicão\" 2026 \"staff\" \"vermelho\" OR \"expulso\" \"88\" nome OR adjunto OR treinador"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "mid": "PL5795590",
+  "tran": "Hull City – Leeds United",
+  "tab": "PL",
+  "so_lan_tim_nhom": 153,
+  "vong": 2,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    3
+   ],
+   "ft": [
+    0,
+    5
+   ],
+   "goc_h1": [
+    0,
+    7
+   ],
+   "goc_ft": [
+    2,
+    7
+   ],
+   "the": [
+    3,
+    0
+   ]
+  },
+  "anti": {
+   "so": 2,
+   "ht": [
+    0,
+    3
+   ],
+   "ft": [
+    0,
+    5
+   ],
+   "goc_h1": [
+    0,
+    7
+   ],
+   "goc_ft": [
+    2,
+    7
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Sorba Thomas",
+     "doi": "nha",
+     "phut": 25,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Semi Ajayi",
+     "doi": "nha",
+     "phut": 50,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Matt Crooks",
+     "doi": "nha",
+     "phut": 73,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmQpMoVLJjxs5aGPJbwpO8uHVgIZKypEC3b5olf6jXYZ4XTzhbQigV6C0rQfD_7UrghAaBLTsoqAJhrekxk3ub2cjzWyZk_z86v9c0Kg2hTG_Qtg31JEa8KPkLhe-1d_kCx4Qqnc2mQ25bvRUPNoQvWWXR9sYpp_WZ7onV4GCL7mOdIqtqccZq8rcSxZZds4Ae2OBKvc4=",
+     "trich": "Leeds United comfortably defeated Hull City 5-0, securing a 3-0 lead by the interval (Calvert-Lewin 5' pen, James Justin 37', Nico Elvedi 40').",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ht",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnyasv_ipdbQ4diG_MDgOXRSTZD_POK9LLYfZItP1mm3x_pZBB2enzkgEAhchO5-w6EE42L2GgKrscFMZOeXLtoOeRWKS5RuSnSoWzFMBcJVyR6xQkKGdGUDATZ0JkccuKTFCIocMxKc4gyDMAJhmxz3sizz0JZZXU_4Q_Qu2PTiToVHeDsvkSyuO77GZwyNs=",
+     "trich": "Half-Time Score: Hull City 0–3 Leeds United. Half-Time Corner Stats: Leeds United: 7 corners, Hull City: 0 corners.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-dFo27Txdy3ZAMOFDUFWli3DcrSSxuZdDucFAVoOa5Y-0_kyswsq3Cm08vQ_l__2StsNEBLEa_3E6VUIZfyUEp6vns3sUj1N8dIxepvznBHMf3mGBo2r6jySbxVpPZrBQI9O3tdBrUeR6z1a1t7NBmbW15OYtpuoGwuPNf36nlX8yEuqg7kv-OXhrb9CTU934sLc6iHmieFZVJ1xybvfni5Q-hplpBzl8MlUMJmY9ZfdLydH4tsq9RJiC5g8OUp1hppdaHO9SqVHIuDqUTwgZALjY",
+     "trich": "Match Result: Hull City 0 - 5 Leeds United. Date: Tuesday, 29 December 2026.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNUgFikNauvj94Hi9Hun_dS3MUez5WPDMqTb-rTl6FJ3TAXmI8WveOztdoQc6kmzjGqEdlm4z8LGT1l85Gt8Eh1umpnYK7QnF2iAC-hD0qSMLcyCneNqKXlHB4kV0LpINQWz9yDLMvo9pSAOpljGUKJs8ZL-H4qLpd2Z9M7eCq5apjXAk47QmvWljckWI=",
+     "trich": "Hull City 0–5 Leeds United (29 December 2026)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "forebet.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTRmgEIRUks86zrJB4sWzOU7ARUbkpBy9rksBgcmHOOWntcqVnmnHxgwdp3nr53-QGM6NZv3UdrcMqAPmoigpBGSKNknlNrhMCIMjWJNu_9j8rM2Yp_-0cLIhFWADRMwBK5zD2aVwibiP9jz6UqfJTm0gCQk_lkWR2ZRQ1hgty",
+     "trich": "Leeds had earned 7 corners by half-time (HT), while Hull had not won any.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2hB76OntnlEuOfNEcwOi29CVGXkHLMewAb2opmHv4Q_FXtvw97yZtWZhZGdJ_nuMTXcEMFh_OQ656W1f4GauL8vvlOWYZjIAr2ueiMxvfstsYQOcVr5cokjKHd9croGhnLd65l3_X67G81DiWDgNgMun5hYXHcwBtRl3mN77i2nM42PGxwXKZl7yf9bVp6BQ=",
+     "trich": "All 7 of those corners (Leeds' 7) were taken during the first half. Hull did not win any corners prior to the interval, taking both of their 2 corners after half-time.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMk8R0HSKMkR0SwpsGZE0E0brzYkqATMHt70Fgr2Qlz0DF13k0gsYzAMc7Q1W-tWAd5keKXdZ_Dj3rbJpeuXFy7qEGDCcFFzew-dLpEEakFBbac7ss6Xer--4_NVlJfFZiZD2IPjVYkYSo2VgVk7HSv4U6xU96z-RtVlyChHC1fwBwXTRQVzHxUtITcg==",
+     "trich": "Corners: Hull City: 2, Leeds United: 7. Yellow Cards: Hull City: 3, Leeds United: 0.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqOrMKScsG3nUhY4YH5gedsqT0MWMcQSoEVisc5hBUK0TChcf9df8hy2YuzxHwqOtYDlMUCt0W8coqAgoA11ttUipLMwngY5baztK8OKnIJXOO5fV1ufpI-vjz9z4Hirn65i1KeLP8Z0xb1w-sSYOMgIzAKbOAl38ux8JRr8kfTD2dZexTj0pIoWNaT9fMhW-udapFSBmpdSro7Boe0w6loJ_HfQ==",
+     "trich": "Total match corners: 9 corners total (Leeds won 7 corners, and Hull won 2 corners)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "ajel.sa",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgksN8OTS5LrcNa22qQpkCTvM1LSuHqMcyKrnXQAFtI14E6cIWQbByGaiM6pCkArpxwqjHpv-KRSc5xDjX7sTlC0750XFFEcj7gBWGqH4tfytM-cFJZL4E0ZFX6x8=",
+     "trich": "Sorba Thomas: Booked in the 25th minute; Semi Ajayi: Booked in the 50th minute; Matt Crooks: Booked in the 73rd minute.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHCPnSFtkcqMMPxedImUVTz7EKfC091RADS5DLnk8V15QF1q_eaOo6_JPflrFRdX6B9RequxHK2B2FjmdAH2vRQ4L5scDIoiP-ZwXUEwl-kBQWOAYP6iw6Wez81cJtOr-XnCq27VuiNnpSO_qU9Q7Z3wLRy2sy53tfJZYhtQhlWekl2MLR0B5l72UFVKkmbCY1b7xItDJk=",
+     "trich": "Hull City Starting XI: Semi Ajayi, Matt Crooks, Sorba Thomas (subbed off 46' for Charlie Hughes). Hull City players Semi Ajayi, Matt Crooks, and Sorba Thomas received yellow cards during the match.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "101greatgoals.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGihQlwfD9Iaok9HJ2lt62ObASBiT80mRcosX0DJDmLIlRPy-YM-ac4E5YjOxufBH5E16YE-8poT78Eyi4OA9vW39SzoI2wnUgt83E60NYT7UAiTEMc3U0puAj6su4IgPoBXvXAVKkr0FR06QnhF3Ng3wDQdO2a73fMnYJzFvi-59_-faV4GPjSMAVAms-QVqB0",
+     "trich": "Yellow Cards: Hull City: 3 (Sorba Thomas, Semi Ajayi, and Matt Crooks), Leeds United: 0.",
+     "ngay": "2026-12-29"
+    }
+   ],
+   "mau_thuan": [
+    "goc_ft: footystats.org ghi nhận góc cả trận là Hull City 0 – 5 Leeds United, mâu thuẫn với skysports.com, vavel.com, 101greatgoals.com và sofascore.com đều ghi nhận Hull City 2 – 7 Leeds United (và không khớp với góc hiệp 1 vốn đã là 0 – 7)."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795594",
+  "tran": "Tottenham Hotspur – Brighton & Hove Albion",
+  "tab": "PL",
+  "so_lan_tim_nhom": 153,
+  "vong": 2,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    1
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    0,
+    4
+   ],
+   "goc_ft": [
+    3,
+    4
+   ],
+   "the": [
+    4,
+    4
+   ]
+  },
+  "anti": {
+   "so": 3,
+   "ht": [
+    1,
+    1
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    0,
+    4
+   ],
+   "goc_ft": [
+    3,
+    4
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Conor Gallagher",
+     "doi": "nha",
+     "phut": 21,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Omar Marmoush",
+     "doi": "nha",
+     "phut": 38,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ferdi Kadıoğlu",
+     "doi": "khach",
+     "phut": 38,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Charalampos Kostoulas",
+     "doi": "khach",
+     "phut": 40,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Diego Gómez",
+     "doi": "khach",
+     "phut": 52,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "James Maddison",
+     "doi": "nha",
+     "phut": 80,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Pedro Porro",
+     "doi": "nha",
+     "phut": 87,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Mats Wieffer",
+     "doi": "khach",
+     "phut": 92,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "xscores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1_shGFPCQ7WGuK4a1raZiqM9nbXqF0jfa2VCct89BmAEzZh7VBAV5ZaL9CpsoOaPaIF4srhyfX407EIv6YTwx92xJN123ESupo2roBCnLyGTeGD6LhU_JYE3-h_H3XfD3EuiXy6f5vNitYhdoSDpCezpVByPQ8mKB9fe_obZByWFhWLO1gPgjLo4=",
+     "trich": "ended in a 1-1 draw (with the score also being 1-1 at half-time)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ht",
+     "trang": "besoccer.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXC9_LP-epjnmGS5R52BMjsRpYprGdGrHsJkO4mdhGdxHPwhmsedzFHkm7WhHH4Wdx7Rq8Hc876Oc2dX2SjMOzs0ligWFwVBdsvy1dJeba1cTiNTM91Nv0SAfLqD7uApVb5hk0ZWYDs1AA_Hfu58ilpA612at-IgV1UEhxO8wDcpDqWY68nY16IDBeSSNpJCzskVLysOD9qxlsfxlTk_GKQVU4RyZ_tMIud2tDJeuB",
+     "trich": "Omar Marmoush opened the scoring for Tottenham early in the 4th minute, while Charalampos Kostoulas equalized for Brighton in the 33rd minute to round out the 1–1 half-time and full-time scoreline",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "101greatgoals.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUu84lwIp19RU2HViOdJGHjXAc_Jd_-0x7yknePpDtEBYpAFaxNL6XDRYQUQ9t7GrOYr-Al_uzuAsCbNycFFb9avbet0BH2eGsCPZX0M75QExvsWaTKo7Y2XB3UH8TZY3GHgrwu2mSUtUZghj3QcAcZUZBke4FFy0YZxfTM7_EesJPuPTeYZezxOHaN6Q=",
+     "trich": "Tottenham Hotspur 1 – 1 Brighton & Hove Albion (Marmoush 4', Kostoulas 33')",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "tntsports.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDB38IXKnnr-GXTcJNLMyYbLWfdyfJwTG4tp18gyGFkFkKxV1Ime5SxMxAMeP5QvbBbY1lT8Cw_GgvrH10appF_zweRu3AWtlibr2-ZpmMbTnISYZh3Nhxb68kkkeZO-bn-n7kd1_8a-XIVNuvc7JTP03zwUQ7b6h0hBT-Fj9mQTPT1ilk_bTN-Gu14BXI6WyIKbhx_eDsjnE0KvU3-tdOM47ngwvE41OccSmfgd0pHrYu5zpflsThQozDfQ==",
+     "trich": "The match ended in a 1-1 draw.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEosvKgExNodAX9wFV9zUb41LDRDh0vE60DiZdw9cpHd0AH4AZBt7h5YL5zJ7KAEX0wXhkhO2ziHoIQPKS9xTa0EH0xOskWFQXLAOH0xBatZu0TqyoNBzS84Bj8g80IHFmsn8pWj2Y98dSr5yo5tile7tJUKVla6nZ4noKoCxBnk40T2LSEvtv861D5OiDhZKl0UbTHccn_80aJhmej_Qy83j4=",
+     "trich": "First-Half Corners: Brighton won all 4 of the corners recorded in the first half (0 for Tottenham)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFO-yiAdHe0zTabLKjBdhZslF76F0CI1cthZQM4Ug4ocK-0VxYOHqAzNoiCyNs0Jdwr85KYIZG_TK6XIE2waeP8kJ_CikGdRUYXJzpYYTEXSSpg2c6BVcVS5apAPQiTJtWJNHFB1MB9Tmhb3XaXegdnN6bkaQNxiEMm9WQF8CsdS2OUWjeYMuMqIq53UPu2VbUG1hwDWkyAO8XvnUzUMmc=",
+     "trich": "Corners: Tottenham Hotspur: 3, Brighton & Hove Albion: 4",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRaHFfVu5B-Oo2w-8aULwtgOVGZBCJuq15JANpG5jPXVliw-JGaifJnXjmPIqYVpuPrqF-BrQ1vzAPV2PpmaxlYHQaU7eMdDH7-R0QDaSZBg34Lcq-diAz5byipUmThQpiJx1uXO8YWLI8TOSagxt8th9RpGIzh-qkFBM-lQIVWXLfRYrFTq9Pb5JwuTlZNWW8DOeaBA==",
+     "trich": "Corners. Spurs 3 Brighton 4",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "tottenhamhotspur.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxaQQIl2GjOuSlEWI8_otrZdYM2VyJ3h7DFMZ15RYHSCH4xK-RUTeRG9lTtUQRb-Mj-l-O-Ofi-AKXFoWnOan769swYbNni-QMSVLBCrF6hWYnp6Zunc2FNMTU9YdQXvB4UyDNPLFal8yAh7WKq0lL1ZvgDqipciZCJKyoz0IcIzM=",
+     "trich": "Yellow Cards: Tottenham Hotspur (4): Conor Gallagher, Omar Marmoush, James Maddison, Pedro Porro; Brighton & Hove Albion (4): Ferdi Kadıoğlu, Charalampos Kostoulas, Diego Gómez, Mats Wieffer",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "totalfootballanalysis.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHk7VzB2vg-6aYevvS9sd7y0vpI-rJ9vh-i0JICE7dUIRlUKMCEAnU5n2qlJmiG2YvJHPqyHkvWSh7XMB3wkm1gfNeN9Jgh5D7JDE8Lf7FLZV6wHgaRl--_b-wYfL92-efmABDwJoqV9doIAU4ylHT48LcakzcCbM1hvHpwBQUP9qhnmGjgG5qP2ZLtaLVu5f2I_NFBra07Mbbpgj8fo-o7WMZFx41GtEVsMCW9mEpaoPqCPtrHyTLIEw==",
+     "trich": "both Omar Marmoush (Tottenham) and Ferdi Kadıoğlu (Brighton) were shown yellow cards following a heated confrontation in the 38th minute.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXLTtlJbJYZ_wuG5w5TExlGhSirSQ8cORUprecRuKjnvP5b6057ge9spVXmAKDj5KEqLKKIPt-TkfyFrwBM_sm-LhfXlDElatMhKdOW-wTDbZ2dpxKUVJQCm2FENm8eFqT4vFnYMUHPPd-QCFSikmmBLqUoXirchHVaaqaghspyIJzI7arBxVZ5buIdJ98JERGxS9w4u_JAh5LPMcyHofjUHjlwtNp-iGahhsE05VY2BADyhd9YuW0SA==",
+     "trich": "Diego Gómez: 52nd minute",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "tntsports.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtnGo_lckVNF_OditpVwSisx7VjA2iuztagiJwOcPvq-HPv5WfaUjWJXLnKBsCPjy3em6TOKXf67fYA6zxHBH1PZZmJjCjyPzGkHG-tK_JvZhSjppEUPJOD8AklbXiJe9HknIpS4Hv6LMmjR1pBiNJQIoZnUuBMGGcKOdGSl5rQr1g1MJIE3rkMFO8bsZKogcENTqzN1vxfMGuAVhwLdQKNwizX0bn6rEdmpJOyv55p-qQ_ElEsL1sxGDWCmY=",
+     "trich": "James Maddison received a yellow card in the 80th minute",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "playmakerstats.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEegm-Ag_d-OvcWc2HxYNu9z3w8UsWsboIhlcm2vlxtQfKGGC4opFdUD4upVenKNkQF6I2OSwO0o_7bZltLOScl7jkHDovgxdT3CY3lEDbmg1PuPBaYKejTL-ZTswZSqjSYsUpnkC6dPguHU2JsejOFeak1Ki_17UvLGX2j4qfZW8HiNcgV5aOinSr0fA==",
+     "trich": "Mats Wieffer: 90+2nd minute",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "baonghean.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOvmCmxVXgrhGR-gK42SvUX-7QpW6MQvyHPZvhTXZVszUOJARBSyYxZKjUSqR07E_666YNz2nZ127YfKm0tL-r8IGRyfdxwMnzTUt5xGrrEwurFkhU9mMZPbnHiaLgLzH-A_gg_6_NMNNGVya396B1F8uGX0sGHri6HkzH-Ms02UKz5bnH5T8ApkHntGD1M7Q-r5QbwCjZ0eChZ1QuUTcM",
+     "trich": "Conor Gallagher: 21st minute",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "reddit.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFp0-GLgx2fySKhNqo2D_Yk-ZTiFfGpMDtASsQI4qnjkaVJjAVjgocEtMKpVjwW2C5UQyaeGtikGbfk-G2ywFNLab65w9kTBsWQUYygADPzUFjxrfpDvMF1SARvxcaj7StVXA9qsBwiKG94xYWpq2c6OXaye6s183zsioczx6P8N7ZxUxVwgFGkbXRP8BYbsHCA81UuyeqV",
+     "trich": "Ferdi Kadıoğlu: 38th minute; Charalampos Kostoulas: 40th minute; Pedro Porro: 87th minute. Substitutions: 45' Bentancur for Gallagher; 68' Wieffer for De Cuyper; 72' Solanke for Marmoush; 73' Maddison for Bergvall; 77' Costinha for Kadioglu, Minteh for Gomez; 82' Rutter for Kostoulas.",
+     "ngay": "2026-12-29"
+    }
+   ],
+   "mau_thuan": [
+    "the (phút thẻ vàng Omar Marmoush & Ferdi Kadıoğlu): totalfootballanalysis.com, baonghean.vn và reddit.com ghi nhận phút 38, trong khi sina.com.cn ghi nhận phút 37."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795588",
+  "tran": "Everton – Manchester City",
+  "tab": "PL",
+  "so_lan_tim_nhom": 153,
+  "vong": 2,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    0
+   ],
+   "goc_h1": [
+    4,
+    1
+   ],
+   "goc_ft": [
+    4,
+    4
+   ],
+   "the": [
+    0,
+    2
+   ]
+  },
+  "anti": {
+   "so": 4,
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    0
+   ],
+   "goc_h1": [
+    4,
+    1
+   ],
+   "goc_ft": [
+    4,
+    4
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Jérémy Doku",
+     "doi": "khach",
+     "phut": 23,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Enzo Fernández",
+     "doi": "khach",
+     "phut": 84,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFX0omuPvBnq08iCwTModImoXrokmZzKk5fAQKr92YdYp_mDinWC-ScCmdSRJQtRGhQrBIW_YXY_SDNlfDKsXOXDdkuTp6KxozDfekMFQQvr_bZQxy-97505CzmwzQcbGtUwM0B7QiHnW2PJLkVTPUhgho_3qaX3-erhXNTcodQLBh20VXg-Yfu7poU7T9V8oAPSxE8Q9v4_No=",
+     "trich": "Shortly after, the whistle blew for half-time with the score tied at 0–0.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ht",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFc_XHjAUsieEsl27GDLkVyWvU0woNgXRYdgB4h3gnU5bCOeZhn2zPPPk3KAh055Aotp-1jZBteKKy-_sSg_r9dhqyXg-Pv2BC50qJ6zqcJYyjxhuQQ6Y5qSrEHiKFgNAtZBgJ_3bCXMpYqa5cCIk96tHpNAlGm1wTpPBsgPfY8oYrY9aDBpvioTkgxvg==",
+     "trich": "Half-Time Score: 0-0",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "mancity.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG55x0UHC31rwvawH7X2XFt_RmJ3AAhJSSurpLG_1ZFgZdosNWD5SJkAEGIrZj2wy6NMGYy2EppEXW5gpLwKAUZEFvQg64usQwSD1uFww4VH3XjZUfed2dIh_W1Iv_8Ob3vTZPK94znsMhu1aURUUtsc0a9foiUXwnnNvRlijQNaA==",
+     "trich": "Everton 0 - 0 Manchester City",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "premierleague.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHONGzKj2B75oARRFrBi7TDT_YtycxaE91jWgwVsouJwfU4MSQEkKsCPkV3yYDGxhsL_6xb7KVjNjP6xPVq6sDSKpIROeLhyovbopI7xV2oLawbt1cpxMJl3vEhyST6aVWe7lZgfh8lO3ZnCEkXmnkI332g1Y3kbYpmCl7q6cQ=",
+     "trich": "The Premier League match between Everton and Manchester City on December 29, 2026 at the Hill Dickinson Stadium ended in a 0-0 draw",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqhGJOdKOwIEYSnYm5w0JkPnK1LA4QP9Lg_jTW3tTUeupCpH2oTtnuH-UtDzY-WKOJ4AVWhGdQndhbD7AsrG-2R7KU0ncK_Hw-gsjQ3Gc9nKO1B0946QVt3HtgiPwVFTWpDrbGL-eko8l5AjuqKI-BffLAoBL2S3iUupVombj1sHmlu-W-uiilVDc7wFvrBOa5URePNPM-ap2ysWU=",
+     "trich": "Half-Time (HT) Corners: Everton won 4 corners before the interval, while Manchester City won 1 corner, making the half-time corner count 4–1 in favor of Everton",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "jadwallive.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0FpMk96Q00SoamSTmsgoNuRRArqhUkQfroNe62uNjt1B4xASoR1hfsMpIa4KY179kCofK1yjR090BQ_4_deE50OUxJl3SdeMH00muy5cBfkpwxpb7fMwDTpc=",
+     "trich": "First-half corners: At half-time, Everton led the corner count 4-1.",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQaxW0Lm6y6d4t6aXEC6yeBcPLC4zdo2XFBT-2IPWNdPvXCKyGr7odVbplUQoxeErD7m6BcpXXB4UUHmX_JeCmbKtCH2D0Itzx_dkRxUYBfObUV2Yl28aBglQmhEir0uF0CVppdSb9VtaehE_2gbEMyfCNHQ8IuKuWmgRLWb4Z67KrDrnSfNqH11FdqRZy_Vz6FVJLmQ==",
+     "trich": "Second Half Corners: Manchester City won all 3 corners after the break, while Everton added 0 in the second half. Total Match Corners: Both teams finished level with 4 corners each (4-4)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeqabZHu7M55bcuI1KjD76BQGNsnz_2kNl2QwBdZ2EehKj8lfNzT4c-V1HI6PAEOLvzkMSfPW8tQdwl4Xa8LrTCOQU661F9XfkKado9jlaOMqnSX-ZXCvaTGXMg8RAK9M31wm4HbWpTqLNTF4vwYeS0EUPrQpiZzqsYX0YYM188iPV6wG7x_ylEABh4q9ulf5zDJJjq9l3DN36Ppv5Eue9IB-O568ZAo2T_a1OrXmi3vXpTeI2V3h3",
+     "trich": "Corners: Everton 4 – 4 Manchester City; Yellow Cards: Everton 0 – 2 Manchester City",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "si.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHY27g0kNGI-V2vgd-Zq7xed18CILfd3Ep-XZy08kanaa079qhkGobFx24ifYJ_79Y3wCJ7zFS5Gvj03cESgGIMVEMZ0DjwHA7u-P4fsl9T3IXOPcl116n4HUFaWvGEuoKqPZoZS8AvP3pE9sznSn5bj_BiZM5DSrMu20LQI3ESL8ClBDTg_vfBWYT7asmLME01pymunb5oCFh_V8jW",
+     "trich": "Everton Corners: 4, Manchester City Corners: 4, Total Match Corners: 8",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "tufutbolero.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKzoB2DSa9KyjUvokomPGeS0ZDyvWKtt4UMWpiRQkZ1Bq9LFDvilDOMBwbqCBy4RXjB0gREfsAq54aPFqXMjISK1RsrlIyTf6gnZzjAG9C-KShXCwpyayI3riVWsdVgQWoYKn_C4dvLy9Qz9OuHU3si7pFMWABFzfqXoNEI4oYnQKDbmyAvzod1us18jV7BVjT8EFC97w=",
+     "trich": "Jérémy Doku started on the wing for Manchester City and was booked in the 23rd minute before being substituted off in the 64th minute; Enzo Fernández came on as a 64th-minute substitute and received a yellow card (84th minute).",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "si.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEioKMLyvycsbk2Hp9J5pieVuvQ7ftF45jr2Fb_OrAJozUnGR9qsS9xxFQi2mLfLCEvjQLEwWjAcfziMq62PXbDtc8JVXvj-zyMXe2zeIb5f2Oew0bkQU9clbro9BOkJxRdwhIizD_uQ-iH1HP5ZvnfcYQXdXD2vd7K9uAGfU6o5aUb3VG3p5lSVSIYehiD_l0oULOXlhCJnxINmQU=",
+     "trich": "Manchester City's Enzo Fernández was booked with a yellow card in the 84th minute for stopping a counterattack",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCxmoU2ZfSesjzWuKR-XdHHj135pPN6Xa-BiSr-hZHincBrYQv2Xm3qXwu54Cto3UmfbjhKzrebjoAPEqn5jaPiSMlN3VBnVAwEQuHB5Bu0CqrhQ-10b9FknwmL7Fb1JQJlRZ2CVK4uEukufSo-qIqFNBPqgOToivyR8AuYFYlWUscAcaEY6qHeUl2EvTXuvKKx2Prgt0Uoae94hoQ",
+     "trich": "Yellow Cards: Everton 0 – 2 Manchester City (bookings included Jérémy Doku in the 23rd minute)",
+     "ngay": "2026-12-29"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: whoscored.com và jadwallive.com ghi nhận góc hiệp 1 là Everton 4 – 1 Manchester City (khớp với tổng cả trận 4 – 4 trừ đi 3 quả hiệp 2 của Man City mà sofascore.com tự nêu). Ngược lại, bản tổng hợp của sofascore.com và baonghean.vn (cùng một bản trích khác trên jadwallive.com) lại ghi hiệp 1 là 4 – 0 dù sofascore.com đồng thời ghi Man City chỉ có 3 góc ở hiệp 2; ngoài ra một bản tin tường thuật giữa hiệp trên baonghean.vn từng ghi 2 – 1."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PT5887724",
+  "tran": "Benfica – Sporting CP",
+  "tab": "PT",
+  "so_lan_tim_nhom": 54,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    2,
+    1
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    4,
+    0
+   ],
+   "goc_ft": [
+    5,
+    4
+   ],
+   "the": [
+    2,
+    5
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    2,
+    1
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    4,
+    0
+   ],
+   "goc_ft": [
+    5,
+    4
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Luis Suárez",
+     "doi": "khach",
+     "phut": 13,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Rodrigo Zalazar",
+     "doi": "khach",
+     "phut": 23,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Enzo Barrenechea",
+     "doi": "nha",
+     "phut": 28,
+     "loai": "vang",
+     "tren_san": false
+    },
+    {
+     "ten": "Gianluca Prestianni",
+     "doi": "nha",
+     "phut": 45,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Sergi Altimira",
+     "doi": "khach",
+     "phut": 60,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Pedro Lima",
+     "doi": "khach",
+     "phut": 72,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Maximiliano Araújo",
+     "doi": "khach",
+     "phut": 87,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "João Palhinha",
+     "doi": "nha",
+     "phut": 87,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiz8CPo-eLVRwpq6fBdxTyep--QARWoMkTrNIw89SVUUEJu6QEsojQ_eGK3YDGizNbgl19kjhbBO-d6k3SGQ12K1alcZFCUWQ5cBVFW5VmYaPyeD8JPIUJKNyLuE47Yb0iG-_OkDMd4IVpGWDO0n6OBG3OQkfJbXx5DL5wl2SD8pw=",
+     "trich": "Benfica 3 - 1 Sporting (Ao intervalo: 2-1)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ht",
+     "trang": "xscores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbDkD0pnXLv9tEzs3mFeHuKchyHVpcSetPgVm8qOud7-ynXdLRJs_VbvDtMyVDE4vOFLd366DOp4sQZInzy37VxwEGW9pM0Zd625qGRKBqsxS9Lit-wewo0OKSTCTN-CjFxcEmEo1CM48hTN7fOF7LvQqlsAJR8j6zib6DmN8NXRQyEbejJVd18PY1Rg==",
+     "trich": "Half-Time Score: Benfica 2 – 1 Sporting CP",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "slbenfica.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzpSkD-N4QUX7C7r3P-wDA9vmAdOOSK18pYBUAkkBbmM8jkxqwc9rUFRFrIZrothoRpl1FtQzDpNDYMlU7RYrNi3ieavh57ESUYaMYdgS8mOqQYnDcfvvQE8-LJWDghm0ktjIPUi411C03A2nwy4243uA3lzxXPTMvQ9BIWRgvYL0k6mYBxA2NuJIMLzyZGqyE7T7egEuR-54vjZRVYsoddnikfzI9L6K3Xx5Vp9e6ALveNjm5IaQ=",
+     "trich": "No jogo grande da 16.ª jornada da Liga Betclic, realizado a 29 de dezembro de 2026 no Estádio da Luz, o SL Benfica venceu o Sporting CP por 3-1... Resultado final: Benfica 3 – 1 Sporting",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiz8CPo-eLVRwpq6fBdxTyep--QARWoMkTrNIw89SVUUEJu6QEsojQ_eGK3YDGizNbgl19kjhbBO-d6k3SGQ12K1alcZFCUWQ5cBVFW5VmYaPyeD8JPIUJKNyLuE47Yb0iG-_OkDMd4IVpGWDO0n6OBG3OQkfJbXx5DL5wl2SD8pw=",
+     "trich": "No clássico disputado a 29 de dezembro de 2026 entre Benfica e Sporting (a contar para a 16.ª jornada da Liga Portugal Betclic 2026/27, realizado no Estádio da Luz e que terminou com a vitória das águias por 3-1)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "hugogil.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpssIiFzIdz-szRIuHK0CO9biiNAmroapYvt8L-eSoOSG1aUCEL42WvTXrrTMjKfVF-IygGu_-_uJ1LWuwdkMzubGywalFSaTH1r65rS61T_2Za0LWC4wTx3eSmw-AmANpXGPfufUsU6P9sqzBpsZK",
+     "trich": "Cantos Registados na primeira fase do encontro: 1' – Canto para o Benfica; 9' – Canto para o Benfica; 25' – Canto para o Benfica; 45' – Canto para o Benfica; 49' – Canto para o Sporting",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "baodanang.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmvlZLLUtxVp9f6fcYNkr0h9jiGy7fz_XT2oiIl_0a5K0lbidy891OzRQRmFzz9coQvjG3p_zhoELFckGM67E93SlXD0GEkzp-iFSpQand8sZ3f3C_4USl1l7wDvzpq9kbQnLCpj4zG4HIHXOYK9jCm2tJf9VVwGSdrz0XHQ2d4VMUSz8uffX9OZo0B9zBhuDVlrc=",
+     "trich": "Hiệp 1 (phút 37): Benfica tiếp tục duy trì lợi thế phạt góc 3-0",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "iol.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-Pd-hHY6IRz2DMHCkjZ1WrFc4k0rcwSWdkGxm0biQlb5h4fJstgpZwY0_hW5IdMatoinMsm6mxcECnz1-AIPZetxgZojbPLWAtu16EjedgSPqYsvEeq_rkUxRyKoCOKgjgN8Oeivwu7t1q-bHA3ja6p4OOodV-A==",
+     "trich": "Destaque para um corte de cabeça do uruguaio Maxi a ceder canto após cruzamento perigoso de Prestianni pouco antes do intervalo",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "zerozero.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiz8CPo-eLVRwpq6fBdxTyep--QARWoMkTrNIw89SVUUEJu6QEsojQ_eGK3YDGizNbgl19kjhbBO-d6k3SGQ12K1alcZFCUWQ5cBVFW5VmYaPyeD8JPIUJKNyLuE47Yb0iG-_OkDMd4IVpGWDO0n6OBG3OQkfJbXx5DL5wl2SD8pw=",
+     "trich": "Cantos (Pontapés de Canto): Benfica: 5; Sporting: 4",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQdBozE-JZSWnjog_pDP21huhY_y8OoqMOKIFY3UaIk3hI5ePwxyjUr40gVDiNPN_G3gKBlAhzUJUJfiFZB_u8YHunQMjlC9BOYKfhhFryEKt9azOvtQuYoSKhRo9_hTFLoAzDnYayw6Wf3MbLX6LNQAX9GzagulT4SUPhWpOwaWlnVjkYGQPqHG9NY5QCI2BNUhtymg70ZNgJCwyR1Q==",
+     "trich": "Benfica: hưởng 5 quả phạt góc; Sporting CP: hưởng 4 quả phạt góc (Tổng số phạt góc toàn trận: 9 quả)",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "cmjornal.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnbYxfq_4BME3ilSnWOcTZT3NA4414DVWuLVmfc4xQjCTXkJJPOeHdl0cced971vuPhX_2tQA_a_7SIb8A3RtzSCzeW5YmKTJasihhTHOElo01nL0OF7iNxLMx1QWjeaeHdDtI04SRAyn4Dx6SlCvCZ9_HKIjZ7HEcCOe1BmlG9zmo6ysSP--_i5fB4d8D_tOr5Punosh0BF92cu8yHoiPvw==",
+     "trich": "81' – Canto para o Sporting (concedido por João Palhinha). 81' – Novo canto consecutivo para o Sporting. 87' – Pontapé de canto assinalado a favor do Benfica. 90+4' – Pontapé de canto para o Sporting (concedido por Gianluca Prestianni)",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "baolamdong.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQdBozE-JZSWnjog_pDP21huhY_y8OoqMOKIFY3UaIk3hI5ePwxyjUr40gVDiNPN_G3gKBlAhzUJUJfiFZB_u8YHunQMjlC9BOYKfhhFryEKt9azOvtQuYoSKhRo9_hTFLoAzDnYayw6Wf3MbLX6LNQAX9GzagulT4SUPhWpOwaWlnVjkYGQPqHG9NY5QCI2BNUhtymg70ZNgJCwyR1Q==",
+     "trich": "Trọng tài đã rút ra tổng cộng 8 thẻ vàng... Phía Sporting CP nhận 5 thẻ vàng: Phút 13: Luis Suárez; Phút 23: Rodrigo Zalazar; Phút 60: Sergi Altimira; Phút 72: Pedro Lima Barros; Phút 87: Maximiliano Araujo. Phía Benfica nhận 3 thẻ vàng: Phút 28: Enzo Barrenechea; Phút 45: Gianluca Prestianni; Phút 87: João Palhinha",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "cmjornal.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPCydUg0if6bN2HhVckFKIMEG8emQ8yxw8apdXNx1Da3tRlEJ79_Q_g6rPcASX7k_HXKm3mfkq0hPAqCgCVIryNxUSPeJIC1OX8oRBPRzkTyLAmTjJBbdQjl7090HdGpvTwVOAU3iIIRWxzxLqiJ7M36xWYUISsB3eYDUMYK5Jr3yjQ41pLZSnqZnQ9znYgysvothqhS3wJumO7879kEcovA==",
+     "trich": "Principais Cartões Amarelos: Rodrigo Zalazar (Sporting) - 23'; Barrenechea (Benfica) - 27'; Gianluca Prestianni (Benfica) - 45'; Sergi Altimira (Sporting) - 60'; Pedro Lima (Sporting) - 72'; Maxi Araújo (Sporting) - 87'; João Palhinha (Benfica) - 87'",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "noticiasaominuto.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEg0xOQLjSpeJjTyXePPdstNcQbvH_RCv4lxftqw1mKwS13noCp4_jM_pBZDcCm4yb71e7bXAVUbkUjHsbCD4r9l8T6qFBkBm7PUYiuGEc0zwHWz6pYzXCKD2s-ykVOwZNNFtqVohc-pK-e3eGskfKsu3ToP0jxhgGvtCmGKGLRZwuXIUM1sGnbzyXmX_NCBxir4K7clBSKTCs7fH0gNwiKQoaOx-M8zV-cetI=",
+     "trich": "uma desavença entre Gonçalo Inácio e Enzo Barrenechea (que estava no banco de suplentes), resultando num cartão amarelo para o jogador argentino do Benfica",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExVVxKT6PvMjocTiKbAcco9hrsxHvQuHGRrHRsP0jD18Cz8h_YubispmWTdrerudYCdAEV401OO-oSevcWPmr3tafw9PxfqPK9uzY1sLbg2RxSiMBcZ_C-J1bXRh24z-4DUOctOx5Pw0XjmuGv3EooiyVFys79YaZK",
+     "trich": "Pedro Lima: Entrou como substituto aos 68 minutos (rendendo Rodrigo Zalazar). Foi admoestado com um cartão amarelo aos 72 minutos (por falta sobre Alexander Bah).",
+     "ngay": "2026-12-29"
+    },
+    {
+     "muc": "the",
+     "trang": "jadwallive.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwKknmRtaRW1WweeW6uefYeKmh5_a5NXp_1lT3aKW1Cxr6IvosPCk3r8NR6S0eEA6iXooJN4hQUObGsm48PByJoj7Si3wVqufnSpg0lUDFeoLtcE_r3KKeKTI=",
+     "trich": "O encontro, arbitrado por Fábio Veríssimo, ficou marcado por uma intensa batalha em campo que resultou exatamente em 8 cartões amarelos atribuídos ao longo dos 90 minutos",
+     "ngay": "2026-12-29"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "muc": "goc_ft",
+     "chi_tiet": "zerozero.pt và baolamdong.vn ghi nhận phạt góc cả trận là 5-4 (khớp với diễn biến từng phút từ hugogil.pt và cmjornal.pt), trong khi 365scores.com ghi nhận 4-1 (ở một số truy vấn kèm tỉ số 2-1, cho thấy bản ghi chưa cập nhật hết cuối trận) và một tóm tắt khác trích 365scores.com ghi khoảng 7-3."
+    },
+    {
+     "muc": "goc_h1",
+     "chi_tiet": "Đếm từ tường thuật từng phút (hugogil.pt, baodanang.vn, iol.pt) và trừ phạt góc hiệp 2 (hugogil.pt, cmjornal.pt) cho ra phạt góc hiệp 1 là 4-0; ysscores.com ghi 2-0 (mốc sớm phút 13)."
+    },
+    {
+     "muc": "the",
+     "chi_tiet": "Sai lệch 1 phút làm tròn ở một số thẻ: Luis Suárez (13' trên baolamdong.vn/365scores/rtp.pt vs 14' trên iol.pt/canoticias.pt/ojogo.pt), Enzo Barrenechea (28' trên iol.pt/baolamdong.vn vs 27' trên hugogil.pt/cmjornal.pt), Gianluca Prestianni (45' trên iol.pt/baolamdong.vn vs 45+1' trên canoticias.pt), João Palhinha (87' trên cmjornal.pt/baolamdong.vn vs 88' trên abola.pt)."
+    }
+   ],
+   "thieu": []
+  }
+ }
+]
