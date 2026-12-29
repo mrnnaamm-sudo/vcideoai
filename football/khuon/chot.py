@@ -13,7 +13,7 @@ from khuon.giai import GIAI
 from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
+from rules import a1_sync, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -96,6 +96,7 @@ def main():
     LK.gan(EN)   # NGHI BỊP / NGHI ĂN MAY (ĐANG THỬ, trận từ 30/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
     QB2.gan(EN)   # QUANT B đủ loại kèo (Nam 28/12, chỉ trên giấy): soi giá các nhà lúc T−20, giữ trong hồ sơ dòng chấp bàn; kèm giá tối thiểu (Nam 29/12, ĐANG THỬ) ở dòng chấp bàn, Tài/Xỉu
     DTIN.gan(EN)   # ĐỘ TIN từng loại kèo (ĐANG THỬ, trận từ 26/12): chỉ hiện thông tin – không đổi tier/R/Ưu tiên/Sheet
+    NR.gan(EN)   # R THỬ, giảm hay giữ (ĐANG THỬ, trận từ 30/12): khóa vào hồ sơ – không đổi tier/R/Ưu tiên/Sheet
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
     rows={(o['tab'],o['row']) for o in EN}
     def replaced(o):
@@ -164,8 +165,9 @@ def main():
     for o in sorted((o for o in EN if o.get('t') in ('A','B') and o.get('rdx')),key=lambda o:(-o['rdx']['r'],o['time'])):   # mục 46: phần kèo chính nêu R của tier B trở lên
         print(RDX.tin(o,DT.cua(o)))
     print(*RDX.bang_nho(EN,DT.cua),sep='\n')   # bảng nhỏ kèo C+/C có R (Nam 25/12)
+    print(*NR.tin_c(EN,DT.cua),sep='\n')   # R thử của kèo C+/C bị giảm (ĐANG THỬ, Nam 29/12)
     for o in EN:   # cờ odds lạ, cờ ăn may, cờ giá chạy ngược, giá tối thiểu (ĐANG THỬ): chỉ báo kèo tier B trở lên
-        for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o)),GC.tin(o,DT.cua(o)),LK.tin(o,DT.cua(o)),GTT.tin(o,DT.cua(o))):
+        for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o)),GC.tin(o,DT.cua(o)),LK.tin(o,DT.cua(o)),GTT.tin(o,DT.cua(o)),NR.tin(o,DT.cua(o))):
             if d:
                 print(d)
     for o in EN:   # độ tin từng loại kèo (ĐANG THỬ): kèo tier B trở lên

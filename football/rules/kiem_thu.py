@@ -4251,6 +4251,40 @@ def _ca_nhan_nghi():
     ok&=tot['loai_keo']['nhan']=='may' and 'mau_tran' in tot and tot['mau_tran'] is None and 'nhiều hơn mức cú sút' in L.tin(tot,'x')
     return bool(ok)
 CASES+=[('0','Cảnh báo nghi bịp, nghi ăn may (ĐANG THỬ, Nam 29/12) – chỉ tier B trở lên từ 30/12, không đổi tier/R',_ca_nhan_nghi)]
+def _ca_r_thu():
+    """R thử (Nam 29/12 16:49–16:53): ghi thẳng GIẢM còn mấy R hay GIỮ mấy R kèm lý do, không bỏ kèo, không đổi trường khác, trần đêm không nhìn trước, đếm 150 trận một lần."""
+    import copy, json, tempfile
+    from pathlib import Path
+    from rules import nhan_r as N
+    def keo(mid='1',t='B',mk='tot',kick='2026-12-30T19:30:00Z',r=1.2,**k):
+        return dict(dict(tab='PL',mid=mid,row=600,time='02:30',lab='A (Nhà) – B (Khách)',kick=kick,mk=mk,side=0,line=3.0,odds=1.92,pf=.5,pm=.55,psa=.55,ev=.06,t=t,steps=[],rdx=dict(r=r)),**k)
+    def chay(td,o):
+        goc=copy.deepcopy(o); N.gan([o],td); m=o.pop('nhan_r',None); ok=o==goc
+        if m: o['nhan_r']=m
+        return o if ok else {}
+    with tempfile.TemporaryDirectory() as td:
+        ha=[['27','đội hình PHẢN BÁC: X',None]]
+        xau=chay(td,keo(pm=.45,steps=ha,truoc_chot=dict(side=0,line=3.0,odds=1.8)))
+        s=N.tin(xau,'Tài 3')
+        ok=all(x in s for x in ('ĐANG THỬ','GIẢM còn 0,6R (R đề xuất 1,2R)','máy tính chỉ 45%, thấp hơn mức 50% của giá','giá chạy ngược mình từ 1,80 lên 1,92','đội hình bất lợi')) and 'ỔN' not in s.upper().replace('KHÔNG','')
+        giu=chay(td,keo()); ok&='GIỮ 1,2R' in N.tin(giu,'x') and 'Điểm tốt' in N.tin(giu,'x')
+        ok&='tối đa 2R' in N.tin(chay(td,keo(r=2.6)),'x') and chay(td,keo(r=2.6))['nhan_r']['r']==2.0
+        ok&=chay(td,keo(t='C',r=.1,pm=.4,steps=ha))['nhan_r']['r']==.1 and N.tin(chay(td,keo(t='C',r=.4,pm=.4,steps=ha)),'x') is None
+        c=[chay(td,keo(t='C',r=.4,pm=.4,steps=ha)),chay(td,keo(t='C+',r=.4))]; d=N.tin_c(c,lambda o:'x'); ok&=len(d)==2 and 'giảm 1/2 kèo' in d[0] and 'GIẢM còn 0,2R' in d[1]
+        ok&=not any('nhan_r' in chay(td,o) for o in (keo(mk='card'),keo(r=0),keo(odds=None),keo(kick='2026-12-29T16:00:00Z'))) and 'nhan_r' in chay(td,keo(kick='2026-12-29T17:30:00Z'))
+        ok&=chay(td,keo(truoc_chot=dict(side=0,line=2.5,odds=1.5)))['nhan_r']['d']['D2']==0           # khác mốc thì không so giá
+        ds=[dict(o=keo(mid=str(i),r=2.0,kick=f'2026-12-30T{g}:00:00Z'),nhan=n,r=2.0,lai=1.0,d={}) for i,(g,n) in enumerate([('17','thường')]*4+[('19','ổn')]*3+[('19','chưa ổn')])]
+        N.dat_r(ds); ok&=[x['R']['DEM'] for x in ds]==[2.0]*4+[2.0]*3+[1.0] and all(x['R']['NAY']==2.0 for x in ds)
+        def ghi(n,dao=0):                                                          # nhãn đã khóa lúc chốt thì sổ dùng đúng bản đó
+            v=[dict(xau if i%2 else giu,mid=str(i),kick=f'2027-01-{1+i//24:02d}T{i%24:02d}:00:00Z',res='Thua' if (i+dao)%2 else 'Thắng') for i in range(n)]
+            (Path(td)/'ket_qua_01-01.json').write_text(json.dumps(dict(ngay='2027-01-01',keo=v)),encoding='utf-8')
+            return N.tien_do(td)
+        ok&='149/150 trận' in ghi(149) and 'BÁO NAM' not in ghi(149)
+        m=ghi(160); ok&='ĐỦ 150 TRẬN R THỬ, BÁO NAM' in m and '75 kèo: 0–75, -75,0R' in m and 'GIẢM R kèo nhiều điểm xấu: ĐẠT' in m and 'nhiều điểm tốt: ĐẠT' in m
+        m=ghi(160,1); ok&='điểm xấu: CHƯA ĐẠT' in m and 'điểm tốt: CHƯA ĐẠT' in m
+        N.ghi_csv(N.doc(td)[0],Path(td)/'x.csv'); ok&=len((Path(td)/'x.csv').read_text(encoding='utf-8-sig').strip().splitlines())==151
+    return bool(ok)
+CASES+=[('0','R thử (ĐANG THỬ, Nam 29/12) – ghi thẳng giảm hay giữ mấy R kèm lý do, không bỏ kèo, đếm 150 trận một lần, không đổi tier/R',_ca_r_thu)]
 CASES+=[('0','Giá tối thiểu (ĐANG THỬ, Nam 29/12) – mức vào = giá hợp lý +2%, chỉ hiện tier B trở lên, đếm 150 trận một lần, không đổi tier/R',_ca_gia_toi_thieu)]
 
 
