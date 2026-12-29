@@ -246,3 +246,13 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Vì vậy tin chỉ giảm hoặc giữ, KHÔNG tăng R; bản tăng 1/4 cho kèo nhiều điểm tốt và bản thêm trần 15R một đêm chỉ đo trong sổ. Kèo A/B gần đây hiếm khi bị giảm vì điều kiện lên A/B đã lọc phần lớn điểm xấu.
 - Tiêu chuẩn khóa trước, xét một lần ở 150 trận đầu tiên có kèo tính: GIẢM cần từ 30 kèo nhiều điểm xấu (mọi tier), lỗ, may rủi không quá 5%; TĂNG cần từ 30 kèo A/B nhiều điểm tốt, lãi, may rủi không quá 5% (xáo nhãn trong từng ngày). Không đạt thì không đề xuất đổi R theo hướng đó.
 - Hồ sơ, mã đo: /mnt/project-files/quan_ly_rui_ro_29-12/r_thu/.
+
+## 29. Mua ở nhà trả cao hơn, so nhiều nhà (Nam 29–30/12/2026) – ĐANG THỬ từ trận 31/12, chỉ lượt chốt T−20, chỉ trên giấy
+- Đo trên lịch sử giá OddsPapi của 232 trận đã phân tích 25/11–27/12, đúng luật đã khóa (trung vị bảy nhà đổi giá sớm, trừ nhà đang mua; không vào bet365): 129 kèo có kết quả, +17,8R, ROI +13,8% (khoảng 95% −2,3 … +30,0). Giá vào hơn giá hợp lý 1 phút trước giờ đá +3,59% (khoảng 95% +3,06 … +4,15), 91% số kèo hơn. Sau 1 phút còn 123/129 kèo đủ lời. Chủ yếu Tài/Xỉu bàn (76) và chấp bàn (52), hiếm kèo góc; nhà mua nhiều nhất 1xBet (67), Betano (24).
+- Codex và Claude viết hai bộ mã riêng, bản còn bet365 ra trùng 142/142 kèo (+11,5R, ROI +8,1%, khoảng 95% −7,6 … +23,5).
+- Lấy riêng Pinnacle làm gốc: 233 kèo, +18,0R, ROI +7,7% (−5 … +21). Cùng chiều; chọn cách nhiều nhà vì Nam 29/12 dặn không lấy một trang làm gốc.
+- CHƯA chứng minh có lời: mọi khoảng lãi lỗ ở T−20 còn chứa 0; nhóm đối chứng lời dự kiến 0–2% cũng lãi +8,7% ở mẫu này, nên phần lãi có thể do may; cần gần 3.000 kèo để lãi lỗ tự nói lên một lợi thế khoảng 3,8%. Vì vậy số chính là giá vào so với giá sát giờ. Chưa biết có đặt được giá đó, có bị giới hạn tiền cược không.
+- Kiểm nguồn lúc 00:37 30/12, Hull City – Leeds United: OddsPapi khớp giá lấy thẳng Pinnacle 28/28, 1xBet 61/61, Stake 31/31 mốc; bet365 chỉ khớp 12/30 với BetExplorer, nên không vào ở bet365.
+- Giá chạy T−180 tới T−1 không cho tín hiệu thắng thua dùng được trên 1.066 kèo, nên KHÔNG đưa vào luật.
+- Tiêu chuẩn khóa trước, xét một lần ở 150 kèo đầu: khoảng 95% của giá vào so với giá sát giờ nằm trên 0, đủ giá sát giờ từ 90% số kèo. Đạt mới trình Nam bước tiếp theo.
+- Hồ sơ, mã đo: /mnt/project-files/do_gia_29-12/.
