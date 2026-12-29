@@ -258,3 +258,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Đo tiếp trên trận thật: sổ `results/bien_dong.json`, xét một lần ở 150 trận đầu, tách tier B trở lên với C+/C.
 - Đã gỡ mục NHIỀU NHÀ (so nhà nào trả cao hơn, PR 294): sai ý Nam. Số đo cũ của phần đó vẫn giữ ở /mnt/project-files/do_gia_29-12/lai_lo/.
 - Hồ sơ, mã đo, báo cáo đủ bảng: /mnt/project-files/do_gia_29-12/bien_dong/.
+
+## 30. Đội đủ người lại bị coi là "thiếu nguồn lực lượng" (30/12/2026, Benfica – Sporting, lượt chốt) – CHỈ GHI NHẬN, chờ Nam quyết, không đổi quy tắc
+- FotMob bỏ hẳn mục `unavailable` của Benfica (đội không có ai vắng), gói Anti ghi cả ba người từng đau đều trở lại (`in`), không ai `out`. Mục 7 chỉ coi là đủ nguồn khi có danh sách `unavailable`, kể cả danh sách rỗng, nên cả trận về C theo mục 0(l).
+- Hậu quả lượt này: Sporting +2,5 góc @1,826 công thức B xuống C, 0R; Tài 3 bàn @1,917 còn 0R. Theo dõi kết quả hai kèo này và đếm thêm các trận gặp cùng tình huống.
+- Riêng J1 đã có cách "nhóm đã rà không có ai = xác nhận không có" (A1 33(g)). Có nên áp cho các tab khác ở lượt T−20 khi đã có đội hình chính thức hay không là việc Nam quyết.
