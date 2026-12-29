@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from khuon.dinh_danh import doi_key
-from rules import co_odds as CO, do_tin as DTIN, gia_chay as GC, kiem_lech_tt, r_de_xuat as RDX
+from rules import co_odds as CO, do_tin as DTIN, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, kiem_lech_tt, r_de_xuat as RDX
 from rules.doi_tier import cua
 
 GIA_GIAM = 0.03      # giá đang có thấp hơn giá chốt từ 3% thì nhắc
@@ -94,6 +94,10 @@ def dong_keo(o, anh):
     if o.get('gia_chay') and (c := GC.chu(o)):
         n = GC.nhom(o['gia_chay'])
         dong.append(f"      giá chạy (ĐANG THỬ, không đổi tier): {f'{GC.NHAN[n]}, {GC.DAU_HIEU[n]}' if n else 'thiếu số liệu'} • {c}")
+    if (o.get('loai_keo') or {}).get('nhan') in ('nang', 'bip', 'may'):
+        dong.append(f"      {LK.TEN[o['loai_keo']['nhan']].lower()} (ĐANG THỬ, không đổi tier): {LK.chu(o)}")
+    if o.get('gia_tt'):
+        dong.append('      giá tối thiểu (ĐANG THỬ, không đổi tier): ' + GTT.chu(o))
     if o.get('do_tin'):
         dong.append('      độ tin (ĐANG THỬ, không đổi tier): ' + DTIN.chu(o))
     if o.get('ly_do_doi_tier'):

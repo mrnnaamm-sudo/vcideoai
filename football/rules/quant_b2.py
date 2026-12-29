@@ -457,8 +457,8 @@ def trong_dot(o):
     return o.get('mk') == 'hc' and o.get('kick') and o.get('mid') and TU <= ngay_vn(o['kick']) <= DEN
 
 
-def quet(keo, lay=lay_gia, thu_muc=None):
-    """Soi mọi trận trong danh sách kèo: {mid: kết quả soi + nhà cái có giá}. Trận đã đá thì bỏ."""
+def quet(keo, lay=lay_gia, thu_muc=None, bang=None):
+    """Soi mọi trận trong danh sách kèo: {mid: kết quả soi + nhà cái có giá}. Trận đã đá thì bỏ. bang (dict): nhận thêm bảng giá gốc {mid: (giá, tuổi giá Pinnacle)}."""
     luc = dt.datetime.now(dt.timezone.utc)
     hc = [o for o in keo if trong_dot(o) and (utc(o['kick']) > luc or lay is not lay_gia)]
     h1 = {}
@@ -475,6 +475,8 @@ def quet(keo, lay=lay_gia, thu_muc=None):
             ra[o['mid']] = dict(soi(g, h1.get(o['mid']), phong_do(o, thu_muc)), nha=[k for k in g if g[k]], loi=loi, luc=f'{nay:%Y-%m-%dT%H:%M:%SZ}')
             if moc := (g.get('Pinnacle') or {}).get('moc'):
                 ra[o['mid']]['tuoi'] = max(0, round((nay - utc(moc)).total_seconds()))
+            if bang is not None:
+                bang[o['mid']] = (g, ra[o['mid']].get('tuoi'))
     return ra
 
 
@@ -490,13 +492,16 @@ def loc_cu(q):
 
 def gan(keo, chot=True):
     """Gắn kết quả soi vào dòng chấp bàn của từng trận để hồ sơ ngày giữ lại . Lỗi ở đây không được làm hỏng lượt chốt."""
+    from rules import gia_toi_thieu as GTT                              # tệp đó nạp quant_b2 nên chỉ nạp ngược lúc cần
+    bang = {}
     try:
-        q = quet(keo)
+        q = quet(keo, bang=bang)
         for o in keo:
             if o.get('mk') == 'hc' and o.get('mid') in q:
                 o['qb2'] = dict(loc_cu(q[o['mid']]) if chot else q[o['mid']], chot=chot)
     except Exception as exc:
         print(f'Quant B mở rộng: chưa soi được – {exc}', file=sys.stderr)
+    GTT.gan(keo, bang)                                                  # giá tối thiểu (Nam 29/12): dùng lại đúng bảng giá vừa lấy, không gọi mạng thêm
 
 
 def cho_gia(tep, ngu=time.sleep, doc=gia_tuoi.doc, quet_=None):
@@ -538,8 +543,10 @@ def cho_gia(tep, ngu=time.sleep, doc=gia_tuoi.doc, quet_=None):
 
 def du_kien(keo, thu_muc, ma_tep):
     """Lượt phân tích: soi bản dự kiến và giữ ở results/quant_b2_du_kien_<dd-mm>.json để gom() đưa lên tab. None khi chưa soi được."""
+    from rules import gia_toi_thieu as GTT
+    bang = {}
     try:
-        q, f = quet(keo, thu_muc=thu_muc), Path(thu_muc) / f'quant_b2_du_kien_{ma_tep}.json'
+        q, f = quet(keo, thu_muc=thu_muc, bang=bang), Path(thu_muc) / f'quant_b2_du_kien_{ma_tep}.json'
         lab = {o['mid']: {k: o[k] for k in ('tab', 'lab', 'kick')} for o in keo if trong_dot(o)}
         cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
         f.write_text(json.dumps(dict(cu, **{i: dict(v, **lab[i]) for i, v in q.items()}), ensure_ascii=False), encoding='utf-8')
@@ -547,6 +554,8 @@ def du_kien(keo, thu_muc, ma_tep):
     except Exception as exc:
         print(f'Quant B mở rộng: chưa giữ được bản dự kiến – {exc}', file=sys.stderr)
         return None
+    finally:
+        GTT.gan(keo, bang)
 
 
 # ---------- mục riêng trong tin ----------

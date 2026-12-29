@@ -218,7 +218,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Nhãn (Nam 28/12 21:06 "Đáng xem cho tín hiệu tốt còn Cẩn thận cho tín hiệu xấu"): dấu hiệu 1 Đáng xem (35–13, +17,1R), dấu hiệu 2 Cẩn thận (8–17, −9,0R), dấu hiệu 3 Đáng xem (13–8, +4,8R; yếu nhất, A/B mới 2 kèo). Số mọi tier trước 29/12, vốn 1R mỗi kèo; dấu hiệu 2, 3 chỉ tính trận từ 05/12 có danh sách vắng. Nhãn giữ cố định tới khi đủ 50 kèo.
 - Đợt thử (Nam 28/12 21:01): 50 kèo tier B trở lên đầu tiên trùng một trong ba dấu hiệu, xét một lần, rồi báo Nam ngay: `python3 -B rules/gia_chay.py`. Tốc độ cũ: 22 kèo (tính tới T−20) đến 34 kèo (tính tới giờ đá) trong gần 5 tuần, nên 50 kèo khoảng 2 tháng. Dưới 20 kèo mỗi dấu hiệu thì chưa kết luận riêng từng dấu hiệu.
 
-## 25. Phân loại kèo trước trận: lợi thế giá, nghi bịp, nghi ăn may, kèo mù (Nam 29/12/2026) – CHỜ NAM CHỌN, chưa nối vào tin
+## 25. Phân loại kèo trước trận: lợi thế giá, nghi bịp, nghi ăn may, kèo mù (Nam 29/12/2026) – ĐANG THỬ, Nam 29/12 16:38 "Ok ghi vào": hiện nhãn nghi dưới kèo tier B trở lên từ trận 30/12, xét cùng 150 trận ở mục 27
 - Luật khóa trước khi xem đợt kiểm; ngưỡng đặt trên mùa 2019–2023, kiểm trên 2024–12/2026 và 2005–2018, 18 giải, 98.581 trận đủ số liệu. Claude và Codex tính riêng, khớp chiều ở mọi ô, lệch lớn nhất 0,6 điểm % ở các nhóm chính.
 - Lãi lỗ vốn 1R (đặt ngưỡng / kiểm 2024–26 / kiểm 2005–18): không nghi −3,4 / −3,9 / −4,6%; chỉ nghi bịp −5,3 / −5,3 / −4,1%; chỉ nghi ăn may −7,3 / −2,5 / −7,5%; dính cả hai −8,4 / −8,7 / −9,9% (3.546 kèo ở hai đợt kiểm, −9,7%, 95% −12,6 … −6,6).
 - Theo tiêu chuẩn khóa trước, từng nhãn riêng KHÔNG ĐẠT ở cả hai đợt kiểm. Dính cả hai kém hơn hẳn khi gộp hai đợt (−5,3 điểm, 95% −8,3 … −2,3) nhưng đó là phép thử phụ; riêng 2024–26 khoảng 95% còn chứa 0.
@@ -233,3 +233,8 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - MỐC PHẦN TƯ: `model.rate` tính nửa thắng 0,5, nửa thua 0 trên cả lượt nên hai cửa đều bị thấp. 85 kèo chấp bàn: phong độ 55,8% → 61,7% nếu đếm theo tiền thu về, EV 6,5% → 8,3%, 10 kèo tier C vượt mốc EV 5%. 63 kèo có kết quả: đếm lại chưa đoán tốt hơn (+1,1; 95% −1,6 … +4,2). CHƯA sửa bộ máy (khóa quy chuẩn), đo tiếp, 31/01/2027 báo Nam quyết.
 - Phong độ điều chỉnh theo đối thủ, mức chuyển hóa sút riêng từng giải từng mùa: thử trên 18 giải, 2024–26 khoảng 95% đều chứa 0, không hơn cách đang dùng. Không xây.
 - Báo cáo: "Phản biện bản QC: thống kê và phân loại kèo". Hồ sơ, mã: /mnt/project-files/phan_loai_keo_29-12/qc/.
+
+## 27. Giá tối thiểu dưới kèo (Nam 29/12/2026 16:35 "Ok phần này chạy thử trên 150 trận") – ĐANG THỬ từ trận 30/12, chỉ hiện thêm thông tin
+- `rules/gia_toi_thieu.py`: kèo chấp bàn, Tài/Xỉu bàn cả trận. Mức vào = giá Pinnacle bỏ biên × 1,02, làm tròn lên; so với giá cao nhất ở Pinnacle, 1xBet, Stake, bet365. Căn cứ: mục 25, 26 (mua giá cao hơn giá hợp lý là nhóm duy nhất có lãi trên trận cũ).
+- Hiện dưới kèo tier B trở lên ở tin phân tích và tin chốt; hồ sơ lượt chốt giữ `gia_tt` cho mọi tier để chấm. Không đổi tier, R, Ưu tiên.
+- Luật khóa: 150 trận đầu tiên đã chấm có ít nhất một kèo so được giá lúc chốt, xét một lần, lãi lỗ 1R ở giá cao nhất lúc chốt, đủ giá so với chưa đủ giá, tách tier. Thử lúc 16:40 29/12 trên trận 30–31/12: 0/26 kèo đủ giá, nên nhóm đủ giá có thể rất ít sau 150 trận; ít hơn 50 kèo thì không được kết luận lời lỗ, chỉ nêu tỉ lệ kèo đủ giá.
