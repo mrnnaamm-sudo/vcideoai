@@ -4154,6 +4154,44 @@ def _ca_gia_chay():
     return bool(ok)
 CASES+=[('0','Giá chạy, ba dấu hiệu (ĐANG THỬ, Nam 28/12) – chấp bàn tier B trở lên từ 29/12, đủ 50 kèo thì báo, thiếu lịch sử giá không coi là đứng yên, không đổi tier/R',_ca_gia_chay)]
 
+def _ca_loai_keo():
+    """Phân loại kèo trước trận (Nam 29/12): đúng ngưỡng đã khóa, thiếu số thì không đoán, không đổi trường nào của kèo."""
+    import copy
+    from rules import loai_keo as L
+    tran=lambda gf,ga,sf,sa,n=10: [dict(date=f'{i+1:02d}/12/2026',gf=gf,ga=ga,sotf=sf,sota=sa) for i in range(n)]
+    def keo(mk='hc',side=0,ps=.5,pf=.5,mau=None,line=-0.5):
+        return dict(tab='PL',mid='1',time='02:30',lab='A (Nhà) – B (Khách)',kick='2026-12-31T19:30:00Z',mk=mk,side=side,line=line,odds=1.95,t='B',ps=ps,pf=pf,mau_tran=mau or [tran(1,1,4,4)]*2)
+    gia=lambda x: {'Pinnacle':{'hc':{-0.5:[1.95,1.95]}},'1xBet':{'hc':{-0.5:[x,1.85]}}}
+    may=[tran(3,1,4,4),tran(1,1,4,4)]
+    n=lambda o,g=None: L.xep(o,g)['nhan']
+    ok=[n(keo(ps=x)) for x in (.65,.64)]==['bip','mu'] and n(keo(mau=may))=='may' and n(keo(mau=may,side=1))=='mu' and n(keo(ps=.7,mau=may))=='nang'
+    ok&=n(keo('tot',0,mau=[tran(3,1,4,4)]*2,line=2.5))=='may' and n(keo('tot',1,mau=[tran(3,1,4,4)]*2,line=2.5))=='mu'
+    ok&=n(keo(),gia(2.04))=='loi' and n(keo(),gia(2.03))=='mu' and n(keo(ps=.7),gia(2.04))=='bip' and n(keo(),gia(2.6))=='mu' and n(keo(line=-0.75),gia(2.04))=='mu'
+    ok&=n(keo(mau=[tran(1,1,4,4,7)]*2))=='thieu' and n(keo(ps=None))=='thieu' and n(keo(pf=.65))=='thieu' and n(keo('cor',line=9.5))=='chua_do'
+    o=keo(ps=.7); goc=copy.deepcopy(o); r=L.soi([o],lambda g,ds:([gia(2.04)],[]))[0][1]; s=L.dong(o,r,'A -0,5')
+    ok&=o==goc and s.startswith('NGHI BỊP') and 'phong độ 70%, giá lúc phân tích 50,0%' in s and 'giá Pinnacle hiện tại 50,0%' in s and 'cần giá từ 2,04' in s
+    ok&=L.phong_do(keo(line=-0.25,ps=.4,mau=[tran(1,1,4,4),tran(2,1,4,4)]))==0 and L.phong_do(keo(line=0.25,ps=.4,mau=[tran(1,1,4,4),tran(2,1,4,4)]))==.5 and n(dict(keo(line=0.25),mau_tran=None))=='thieu'
+    def hong(g,ds): raise OSError('mạng')
+    import contextlib,io
+    with contextlib.redirect_stderr(io.StringIO()): ok&=L.soi([keo()],hong)[0][1]['nhan']=='mu'
+    return bool(ok)
+CASES+=[('0','Phân loại kèo trước trận (ĐANG THỬ, Nam 29/12) – ngưỡng khóa, thiếu số thì không đoán, không đổi tier/R',_ca_loai_keo)]
+
+def _ca_do_qc():
+    """Đo theo góp ý QC (Nam 29/12): điểm sai số theo phần tiền, EV khi giá tụt, mốc phần tư đếm theo tiền thu về; chỉ đọc."""
+    import copy
+    from rules import do_qc as Q
+    o=dict(ngay='2026-12-29',mk='hc',t='B',side=0,line=0.25,odds=2.0,ps=.25,pf=.5,ev=.06,res='Thắng nửa',
+           mau_tran=[[dict(gf=1,ga=1)],[dict(gf=2,ga=1)]])
+    goc=copy.deepcopy(o)
+    ok=abs(Q.diem(o,.6)-.08)<1e-9 and Q.diem(dict(o,res='Hoàn'),.6)==0 and abs(Q.diem(dict(o,res='Thua'),.6)-.36)<1e-9
+    ok&=abs(Q.hon_gia([o])[0]-1000*((1-.53)**2-.25))<1e-6
+    ok&=Q.giu_ev(o,.01,.05) and not Q.giu_ev(o,.03,.05) and Q.giu_ev(o,.03,.02)
+    ok&=abs(Q.phong_do_tien(o)-(.75+0)/2)<1e-9 and abs(Q.ev_moc(o)-(.06+.15*.125*2))<1e-9      # hòa: thắng nửa; đội kia thắng 1 bàn: thua
+    ok&=Q.phong_do_tien(dict(o,line=0.5)) is None and Q.phong_do_tien(dict(o,ps=.4)) is None and Q.phong_do_tien(dict(o,mau_tran=None)) is None
+    return bool(ok and o==goc and 'Mốc' not in Q.bao_cao([o]).split('3.')[0])
+CASES+=[('0','Đo theo góp ý QC (Nam 29/12) – điểm sai số theo phần tiền, giá tụt, mốc phần tư, không đổi hồ sơ',_ca_do_qc)]
+
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
