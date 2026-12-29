@@ -4288,52 +4288,64 @@ CASES+=[('0','R thử (ĐANG THỬ, Nam 29/12) – ghi thẳng giảm hay giữ 
 CASES+=[('0','Giá tối thiểu (ĐANG THỬ, Nam 29/12) – mức vào = giá hợp lý +2%, chỉ hiện tier B trở lên, đếm 150 trận một lần, không đổi tier/R',_ca_gia_toi_thieu)]
 
 
-def _ca_nhieu_nha():
-    """Nam 30/12: giá hợp lý lấy từ nhiều nhà, không tính nhà đang mua; chỉ trên giấy, lỗi hay hết lượt không hỏng lượt chốt."""
-    import copy, os, tempfile
+def _ca_bien_dong():
+    """Nam 30/12: đo giá chạy ảnh hưởng tới kèo; đúng cửa, đúng mốc, cùng nhà; chỉ theo dõi, lỗi không hỏng lượt, đếm 150 trận một lần."""
+    import copy, json, os, tempfile
+    from datetime import datetime, timedelta, timezone
     from pathlib import Path
-    from rules import nhieu_nha as N
-    g = lambda a, b: {'hc': {'-0.5': [a, b]}}
-    gia = {'pinnacle': g(1.95, 1.95), 'sbobet': g(1.94, 1.96), 'singbet': g(1.96, 1.94), 'betano': g(2.05, 1.85), 'bet365': g(2.10, 1.80)}
-    c = N.chon(gia)
-    ok = len(c) == 1 and c[0]['nha'] == 'betano' and c[0]['side'] == 0 and abs(c[0]['ev'] - .025) < 1e-4        # bet365 trả cao hơn nhưng không vào
-    ok &= N.chon({k: v for k, v in gia.items() if k != 'singbet'}) == []                                        # chỉ còn hai nhà gốc
-    ok &= N.hop_ly(gia, 'hc', '-0.5', 'pinnacle') is None and N.chon(dict(gia, betano=g(2.60, 1.50))) == []       # không tính nhà đang mua; lệch quá 5 điểm
-    ok &= N.chon({'pinnacle': {'chc': {'1.0': [2, 1.9]}}, 'sbobet': {'chc': {'1.0': [2, 1.9]}}, 'singbet': {'chc': {'1.0': [2, 1.9]}}, 'ladbrokes': {'chc': {'1.0': [2.1, 1.9]}}}) == []
-    gia1 = lambda p, mo=True: {'players': {'0': dict(price=p, active=mo)}}
-    d = {'bookmakerOdds': {'pinnacle': {'markets': {'7': {'outcomes': {'1': gia1(1.9), '2': gia1(2.0)}}, '8': {'outcomes': {'1': gia1(1.9), '2': gia1(2.0, False)}}}},
-                           'stake': {'suspended': True, 'markets': {'7': {'outcomes': {'1': gia1(1.9), '2': gia1(2.0)}}}}}}
-    ok &= N.doc(d, {'7': ['hc', -.5, ['1', '2']], '8': ['tot', 2.5, ['1', '2']]}) == {'pinnacle': {'hc': {'-0.5': [1.9, 2.0]}}}
-    ds = [dict(id='a', nha='Manchester United', khach='Sunderland AFC', kick='2026-12-30T19:30:00Z'), dict(id='b', nha='Newcastle United', khach='Nottingham Forest', kick='2026-12-30T19:30:00Z')]
-    ok &= N.tim(ds, 'Newcastle United', 'Nottingham Forest', '2026-12-30T19:30:00Z') == 'b' and N.tim(ds, 'Fulham', 'Arsenal', '2026-12-30T19:30:00Z') is None
-    keo = lambda i, kick='2099-01-02T19:30:00Z': dict(mk='hc', mid=f'm{i}', tab='PL', lab='Fulham (Nhà) – Arsenal (Khách)', kick=kick, t='B', side=0, line=.5, odds=1.9, rdx=1.0)
-    den, N.DEN = N.DEN, '2099-12-31'
+    from rules import bien_dong as B
+    g = lambda *x: {n: {'hc': {'-0.5': list(v)}} for n, v in zip(('Pinnacle', '1xBet', 'Stake'), x)}
+    cu, moi = g((2.0, 1.9), (2.0, 1.9), (2.0, 1.9)), g((1.8, 2.1), (1.85, 2.05), (2.02, 1.88))
+    k = dict(mk='hc', line=-.5, side=0)
+    d, n = B.dich(cu, moi, k), B.dich(cu, moi, dict(k, side=1))
+    ok = d[1:] == (2, 3) and 3 < d[0] < 5 and n[0] == -d[0] and n[1:] == (2, 3) and B.dich(cu, moi, dict(k, line=-.75)) is None
+    ok &= [B.huong(x) for x in (1.49, -1.49, 1.5, -1.5)] == ['yen', 'yen', 've', 'nguoc']
+    keo = lambda i=1, kick='2027-01-02T19:30:00Z', t='B', **o: dict(dict(mk='hc', mid=f'm{i}', tab='PL', lab='Fulham (Nhà) – Arsenal (Khách)', kick=kick, t=t, side=0, line=-.5, odds=1.9, rdx={'r': 1.0}), **o)
+    with tempfile.TemporaryDirectory() as td:
+        kho, o = Path(td), keo()
+        goc = copy.deepcopy(o)
+        B.giu([o], {'m1': (moi, 5)}, 'chot', kho); ok &= o == goc and 'chưa so được' in '\n'.join(B.muc_tin([o], {}))       # chưa có giá lúc phân tích
+        (kho / 'anh/m1.json').unlink(); B.giu([o], {'m1': (cu, 5)}, 'phan_tich', kho); ok &= o == goc
+        B.giu([o], {'m1': (moi, 5)}, 'chot', kho); B.giu([o], {'m1': (moi, 5)}, 'chot', kho)                              # chốt lại vẫn so với lúc phân tích
+        m = '\n'.join(B.muc_tin([o], {})); bd = o.pop('bd')
+        ok &= o == goc and bd['chay'] == d[0] and m.startswith('BIẾN ĐỘNG GIÁ • CHẠY THỬ') and 'chạy về phía mình' in m
+        ok &= '2/3 nhà' in m and '0/150 trận' in m and len(json.loads((kho / 'anh/m1.json').read_text(encoding='utf-8'))) == 3
+        c = keo(t='C', bd=dict(chay=-3.4, cung=3, nha=3, tu='2027-01-02T09:00:00Z'))
+        ok &= 'chạy ngược mình 3,4 điểm' in '\n'.join(B.muc_tin([c], {})) and 'Fulham –' not in '\n'.join(B.muc_tin([dict(c, rdx={'r': 0})], {}))
+        B.giu([o], {}, 'chot', kho); B.giu([o], {'m1': None}, 'chot', kho); ok &= o == goc                                 # lỗi lấy giá không văng ra
+        x = keo(2, '2026-12-29T19:30:00Z'); B.giu([x], {'m2': (cu, 5)}, 'phan_tich', kho); ok &= not (kho / 'anh/m2.json').exists() and B.muc_tin([x]) == []
+        ok &= B.ma_keo(lambda *_: [dict(marketId=i, sportId=10, playerProp=False, period=p, marketName=t, handicap=h, outcomes=[dict(outcomeId=i), dict(outcomeId=i + 1)])
+                                   for i, p, t, h in ((1, 'fulltime', 'Asian Handicap', -.5), (3, 'fulltime', 'Over Under Full Time', 2.5), (5, 'p1', 'Asian Handicap', 0))], kho) == {'1': ['hc', -.5, ['1', '2']], '3': ['tot', 2.5, ['3', '4']]}
+    # một trận dựng sẵn: giá chạy trước trận, đội khách ghi bàn phút 20 (mốc chấp trong trận tính lại từ tỉ số), giá nhảy phút 60 không có việc gì
+    da = datetime(2027, 1, 2, 19, 30, tzinfo=timezone.utc)
+    luc = lambda p: f'{da + timedelta(minutes=p):%Y-%m-%dT%H:%M:%S.000Z}'
+    gia = lambda ds, c: {'players': {'0': [dict(createdAt=luc(p), price=v[c] if v else 0, active=bool(v)) for p, v in ds]}}
+    cho = lambda ds: {'outcomes': {'1': gia(ds, 0), '2': gia(ds, 1)}}
+    tho = {b: {'markets': {'a': cho([(-2000, (2.0, 2.0)), (-65, (1.8, 2.25)), (21, None)]), 'b': cho([(1, (6, 1.12)), (22, (3.0, 1.5)), (74, (2.4, 1.71))])}} for b in ('pinnacle', 'sbobet', 'singbet')}
+    ma = {'a': ['hc', -.5, ['1', '2']], 'b': ['hc', -1.5, ['1', '2']]}
+    gio = lambda p: f'{da + timedelta(minutes=p + 60):%d.%m.%Y %H:%M:%S}'                                                 # giờ địa phương nhanh hơn 1 tiếng
+    tran = dict(header=dict(status=dict(utcTime=luc(0), halfs=dict(firstHalfStarted=gio(1), secondHalfStarted=gio(62), secondHalfEnded=gio(110)))),
+                content=dict(matchFacts=dict(events=dict(events=[dict(type='Goal', time=20, isHome=False), dict(type='Card', card='Yellow', time=30, isHome=True)]))))
+    r = B.nhat_ky([keo(res='Thua')], tho, ma, tran); q = r['keo'][0]
+    ok &= q['q180'] == .5 and abs(q['q20'] - .5556) < 1e-4 and q['chay3'] == 5.56 and q['chay24'] == 5.56 and q['cuoi'] == 0
+    ok &= [(x['phut'], x['mk']) for x in r['truoc']] == [(-66, 'hc')] and len(r['viec']) == 1 and r['viec'][0]['hc'] == round(100 * (1.5 / 4.5 - 2.25 / 4.05), 1)
+    ok &= q['sau'] == [[20, .3333]] and [(x['phut'], x['line']) for x in r['la']] == [(57, -1.5)]
+    dong = keo(res='Thua'); lap = lambda giai, ds: r
+    so = B.noi({}, [dong, keo(3, '2026-12-29T19:30:00Z', res='Thua')], lap); ok &= list(so) == ['m1'] and 'không rõ lý do (phút 57)' in '\n'.join(B.cua_ngay(so, '2027-01-03'))
+    def hong(*_): raise ValueError('x')
+    ok &= B.noi({}, [dong], hong) == {} and B.noi(dict(so), [dong], hong) == so                                            # lỗi thì để lần chấm sau, đã có thì khóa
+    nhieu = {f'm{i}': dict(so['m1'], lab=f'A{i} – B', kick='2027-01-02T19:30:00Z') for i in range(160)}
+    ok &= 'ĐỦ 150 TRẬN BIẾN ĐỘNG GIÁ, BÁO NAM' in B.tien_do(nhieu) and '| 3 tiếng: chạy về phía mình | 0–150, −150,0R | 0 kèo |' in B.tien_do(nhieu) and 'BÁO NAM' not in B.tien_do(dict(list(nhieu.items())[:149]))
+    khoa, os.environ['ODDSPAPI_KEY'] = os.environ.get('ODDSPAPI_KEY'), ''
     try:
-        chot = dict(fid='f', luc='2099-01-02T19:05:00Z', so_nha=17, chon=[dict(mk='tot', side=0, line=2.5, odds=2.05, nha='betano', p=.5, ev=.025)])
-        def hong(*a): raise RuntimeError('OddsPapi không có trận này')
-        for soi, con, dau in ((lambda *a: copy.deepcopy(chot), 100, 'Tài 2,5'), (hong, 100, 'Chưa lấy được giá'), (hong, 3, 'hết lượt miễn phí')):
-            o = keo(1); goc = copy.deepcopy(o); N.gan([o], soi=soi, con_luot=lambda c=con: c); m = '\n'.join(N.muc_tin([o], so={}))
-            r = o.pop('nn'); ok &= o == goc and m.startswith('NHIỀU NHÀ • CHẠY THỬ') and dau in m and '0/150' in m and bool(r)
-        o = keo(1); N.gan([o], soi=hong, con_luot=hong); ok &= 'nn' not in o and N.muc_tin([o]) == []        # không xem được số lượt thì bỏ, không văng lỗi
-        o = dict(keo(1), nn=chot, az='H1 1–0 | FT 2–1 | Góc H1 5 | Góc FT 6–4 = 10'); so = N.noi({}, [o], gia_dong=lambda r: [.52])
-        k = so['m1']['chon'][0]; ok &= k['kq'] == 'Thắng' and abs(k['rr'] - 1.05) < 1e-9 and k['dong'] == .52
-        N.noi(so, [dict(o, nn=dict(chot, chon=[]))], gia_dong=hong); ok &= len(so['m1']['chon']) == 1            # đã vào sổ thì khóa
-        ok &= N.noi({}, [dict(keo(2, '2026-12-29T19:30:00Z'), nn=chot, az=o['az'])], gia_dong=hong) == {}         # trước đợt đo
-        so = {f'm{i}': dict(tab='PL', lab=f'A{i} – B', kick='2027-01-02T19:30:00Z', chon=[dict(odds=2.05, dong=.5 + (i % 3) / 100, rr=1.05 if i % 2 else -1)]) for i in range(160)}
-        m = N.tien_do(so); ok &= 'Tới nay: 150/150' in m and 'BÁO NAM: giá vào ĐẠT' in m and 'BÁO NAM' not in N.tien_do(dict(list(so.items())[:149]))
-        ok &= 'CHƯA ĐẠT' in N.tien_do({k: dict(v, chon=[dict(v['chon'][0], dong=.48)]) for k, v in so.items()})
-    finally:
-        N.DEN = den
-    cu, os.environ['ODDSPAPI_KEY'] = os.environ.get('ODDSPAPI_KEY'), ''
-    try:
-        N.goi('account'); ok = False
+        B.goi('account'); ok = False
     except RuntimeError as exc:
         ok &= 'chưa có khóa' in str(exc)
     finally:
         os.environ.pop('ODDSPAPI_KEY')
-        if cu is not None: os.environ['ODDSPAPI_KEY'] = cu
+        if khoa is not None: os.environ['ODDSPAPI_KEY'] = khoa
     return bool(ok)
-CASES+=[('0','Nhiều nhà chạy thử (Nam 30/12) – giá hợp lý từ ba nhà trở lên, không tính nhà mua, khóa sổ lúc chốt, xét một lần 150 kèo, không đổi tier/R',_ca_nhieu_nha)]
+CASES+=[('0','Biến động giá chạy thử (Nam 30/12) – đúng cửa đúng mốc cùng nhà, bàn thắng tính lại mốc chấp, đếm 150 trận một lần, không đổi tier/R',_ca_bien_dong)]
 
 
 if __name__=='__main__':

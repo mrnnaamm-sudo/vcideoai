@@ -13,7 +13,7 @@ from khuon.giai import GIAI
 from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
-from rules import a1_sync, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, nhieu_nha as NN, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
+from rules import a1_sync, bien_dong as BD, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, r_de_xuat as RDX
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -95,7 +95,6 @@ def main():
     GC.gan(EN)   # GIÁ CHẠY • CHẠY THỬ (trận từ 29/12): giá 1X2 mở → lúc chốt, chỉ theo dõi – không đổi tier/R/Ưu tiên/Sheet
     LK.gan(EN)   # NGHI BỊP / NGHI ĂN MAY (ĐANG THỬ, trận từ 30/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
     QB2.gan(EN)   # QUANT B đủ loại kèo (Nam 28/12, chỉ trên giấy): soi giá các nhà lúc T−20, giữ trong hồ sơ dòng chấp bàn; kèm giá tối thiểu (Nam 29/12, ĐANG THỬ) ở dòng chấp bàn, Tài/Xỉu
-    NN.gan(EN)   # NHIỀU NHÀ • CHẠY THỬ (Nam 30/12, trận từ 31/12, chỉ trên giấy): giá 18 nhà, giữ ở dòng chấp bàn – không đổi tier/R/Ưu tiên/Sheet
     DTIN.gan(EN)   # ĐỘ TIN từng loại kèo (ĐANG THỬ, trận từ 26/12): chỉ hiện thông tin – không đổi tier/R/Ưu tiên/Sheet
     NR.gan(EN)   # R THỬ, giảm hay giữ (ĐANG THỬ, trận từ 30/12): khóa vào hồ sơ – không đổi tier/R/Ưu tiên/Sheet
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
@@ -191,7 +190,7 @@ def main():
     if d:=GC.muc_tin(EN,DT.cua):   # GIÁ CHẠY • CHẠY THỬ (Nam 28/12 21:01): mục riêng, đủ ba dấu hiệu, đếm tới 50 kèo
         print(*d,sep='\n')
     print(*QB.muc_tin(EN,chot=True),*QB2.muc_tin(EN,chot=True),sep='\n')   # QUANT B • CHẠY THỬ (Nam 28/12): mục riêng cuối tin chốt, chỉ trên giấy
-    if d:=NN.muc_tin(EN):   # NHIỀU NHÀ • CHẠY THỬ (Nam 30/12): mục riêng sau Quant B, chỉ trên giấy
+    if d:=BD.muc_tin(EN):   # BIẾN ĐỘNG GIÁ • CHẠY THỬ (Nam 30/12): mục riêng sau Quant B, chỉ theo dõi
         print(*d,sep='\n')
     # Nam 22/12: ảnh giá sát giờ chỉ để đo (rules/do_luong.py); tự bắt lỗi, không ảnh hưởng kế hoạch đã xuất
     chup_gia.main(['--ngay',a.ngay,'--giai',','.join(sorted(grouped))])

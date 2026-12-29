@@ -492,7 +492,7 @@ def loc_cu(q):
 
 def gan(keo, chot=True):
     """Gắn kết quả soi vào dòng chấp bàn của từng trận để hồ sơ ngày giữ lại . Lỗi ở đây không được làm hỏng lượt chốt."""
-    from rules import gia_toi_thieu as GTT                              # tệp đó nạp quant_b2 nên chỉ nạp ngược lúc cần
+    from rules import bien_dong as BD, gia_toi_thieu as GTT             # hai tệp đó nạp quant_b2 nên chỉ nạp ngược lúc cần
     bang = {}
     try:
         q = quet(keo, bang=bang)
@@ -502,6 +502,7 @@ def gan(keo, chot=True):
     except Exception as exc:
         print(f'Quant B mở rộng: chưa soi được – {exc}', file=sys.stderr)
     GTT.gan(keo, bang)                                                  # giá tối thiểu (Nam 29/12): dùng lại đúng bảng giá vừa lấy, không gọi mạng thêm
+    BD.giu(keo, bang, 'chot' if chot else 'phan_tich')                  # biến động giá (Nam 30/12): giữ bảng giá, so với lúc phân tích
 
 
 def cho_gia(tep, ngu=time.sleep, doc=gia_tuoi.doc, quet_=None):
@@ -543,7 +544,7 @@ def cho_gia(tep, ngu=time.sleep, doc=gia_tuoi.doc, quet_=None):
 
 def du_kien(keo, thu_muc, ma_tep):
     """Lượt phân tích: soi bản dự kiến và giữ ở results/quant_b2_du_kien_<dd-mm>.json để gom() đưa lên tab. None khi chưa soi được."""
-    from rules import gia_toi_thieu as GTT
+    from rules import bien_dong as BD, gia_toi_thieu as GTT
     bang = {}
     try:
         q, f = quet(keo, thu_muc=thu_muc, bang=bang), Path(thu_muc) / f'quant_b2_du_kien_{ma_tep}.json'
@@ -556,6 +557,7 @@ def du_kien(keo, thu_muc, ma_tep):
         return None
     finally:
         GTT.gan(keo, bang)
+        BD.giu(keo, bang, 'phan_tich')
 
 
 # ---------- mục riêng trong tin ----------
