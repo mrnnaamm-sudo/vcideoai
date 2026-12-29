@@ -219,7 +219,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Đợt thử (Nam 28/12 21:01): 50 kèo tier B trở lên đầu tiên trùng một trong ba dấu hiệu, xét một lần, rồi báo Nam ngay: `python3 -B rules/gia_chay.py`. Tốc độ cũ: 22 kèo (tính tới T−20) đến 34 kèo (tính tới giờ đá) trong gần 5 tuần, nên 50 kèo khoảng 2 tháng. Dưới 20 kèo mỗi dấu hiệu thì chưa kết luận riêng từng dấu hiệu.
 
 ## 25. Phân loại kèo trước trận: lợi thế giá, nghi bịp, nghi ăn may, kèo mù (Nam 29/12/2026) – CHỜ NAM CHỌN, chưa nối vào tin
-- Luật khóa trước khi xem đợt kiểm; ngưỡng đặt trên mùa 2019–2023, kiểm trên 2024–12/2026 và 2005–2018, 18 giải, 98.571 trận đủ số liệu. Claude và Codex tính riêng, khớp chiều ở mọi ô, lệch lớn nhất 0,6 điểm % ở các nhóm chính.
+- Luật khóa trước khi xem đợt kiểm; ngưỡng đặt trên mùa 2019–2023, kiểm trên 2024–12/2026 và 2005–2018, 18 giải, 98.581 trận đủ số liệu. Claude và Codex tính riêng, khớp chiều ở mọi ô, lệch lớn nhất 0,6 điểm % ở các nhóm chính.
 - Lãi lỗ vốn 1R (đặt ngưỡng / kiểm 2024–26 / kiểm 2005–18): không nghi −3,4 / −3,9 / −4,6%; chỉ nghi bịp −5,3 / −5,3 / −4,1%; chỉ nghi ăn may −7,3 / −2,5 / −7,5%; dính cả hai −8,4 / −8,7 / −9,9% (3.546 kèo ở hai đợt kiểm, −9,7%, 95% −12,6 … −6,6).
 - Theo tiêu chuẩn khóa trước, từng nhãn riêng KHÔNG ĐẠT ở cả hai đợt kiểm. Dính cả hai kém hơn hẳn khi gộp hai đợt (−5,3 điểm, 95% −8,3 … −2,3) nhưng đó là phép thử phụ; riêng 2024–26 khoảng 95% còn chứa 0.
 - Không nghi vẫn lỗ bằng tiền nhà cái ăn: nhãn giúp tránh, không tạo lời. Chỉ mua giá cao hơn giá hợp lý từ 2% có lãi: +4,8% (2.461 kèo 2024–26, 95% 1,0 … 8,5), tách riêng chấp bàn, Tài/Xỉu thì khoảng 95% đều chứa 0; lấy giá cao nhất của nhiều nhà nên thực tế thấp hơn. Bet365 một mình chỉ 0,5% số cửa đạt mức này.
