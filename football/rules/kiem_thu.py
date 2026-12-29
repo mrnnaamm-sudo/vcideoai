@@ -4106,8 +4106,13 @@ def _ca_quant_b2():
         dict(mk='chc', cua='Leeds United +2,5 góc (tính từ hiệp 2)', odds=1.99, p=.537, ev=.069, vao=True), dict(mk='tgn', cua='Xỉu 10 góc Hull City (cả trận)', odds=1.8, p=.5717, ev=.029, vao=False),
         dict(mk='cor', cua='Tài 9 góc (cả trận)', odds=2.0, p=.505, ev=.01, vao=False)])
     r2 = dict(r1, nha='Everton', khach='Manchester City', keo=r1['keo'][2:]); r3 = dict(r2, keo=[], trang_thai='CHỜ GIÁ')
-    m = Q.tin_rung([r1, r2, r3])
-    ok &= len(m) == 5 and '@1,99 Pinnacle, chỉ vào khi giá từ 1,90 (đã có ở kèo rung chính' in m[1] and m[2].endswith('@1,80 Pinnacle, chỉ vào khi giá từ 1,79') \
+    with tempfile.TemporaryDirectory() as d:                             # kèo rung đo đủ 150 kèo riêng (Nam 30/12): chỉ đếm kèo đã chấm, trận từ 29/12
+        (Path(d) / 'rung').mkdir()
+        f = lambda ngay, n: (Path(d) / 'rung' / f'{ngay}.json').write_text(json.dumps({str(i): dict(r1, nha=f'Đội {i}', kick=f'{ngay}T10:00:00Z', keo=[dict(r1['keo'][0], kq=1)]) for i in range(n)}), encoding='utf-8')
+        f('2026-12-28', 5); f('2026-12-30', 149); it = Q.tien_do_rung(d); f('2026-12-30', 151); du = Q.tien_do_rung(d)
+        ok &= it.startswith('Sổ kèo rung tới nay: 149/150 kèo') and 'BÁO NAM' not in it and '150/150 kèo, +148,50R' in du and 'BÁO NAM: CÓ LỜI' in du
+        m = Q.tin_rung([r1, r2, r3], d)
+    ok &= len(m) == 6 and m[5] == du and t['F11'] == '150' and '@1,99 Pinnacle, chỉ vào khi giá từ 1,90 (đã có ở kèo rung chính' in m[1] and m[2].endswith('@1,80 Pinnacle, chỉ vào khi giá từ 1,79') \
         and 'không có kèo nào đủ lời' in m[3] and 'chưa có giá live mới' in m[4] and Q.tin_rung([dict(r1, kick='2026-12-28T10:00:00Z')]) == []
     ok &= Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
     return bool(ok)
