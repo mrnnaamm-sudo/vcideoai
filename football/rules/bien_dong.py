@@ -37,6 +37,7 @@ TU, DEN, DU = '2026-12-31', '2027-06-30', 150
 CO, MANH, NHAY_TRAN = 1.5, 3.0, 4.0                                     # điểm %: có chạy, chạy mạnh, một lần nhảy trong trận
 SO = ROOT / 'results' / 'bien_dong.json'
 KHO = Path('/mnt/project-files/bien_dong_gia')                          # lịch, bảng giá các lượt, dùng chung mọi luồng
+DUNG_IM = 60                                                            # phút
 MA = {'PL': 17, 'LL': 8, 'BL': 35, 'CL': 7, 'EL': 679, 'SA': 23, 'PT': 238, 'NL': 37, 'J1': 196}
 GOC = ('pinnacle', 'sbobet', 'singbet', 'cmd368', 'sabasports', 'mansion88', 'dafabet')
 LOAI = ('hc', 'tot', 'cor', 'chc', 'h1')
@@ -198,8 +199,8 @@ def muc_tin(keo, so=None):
 class Gia:
     """Lịch sử giá một trận: khả năng ăn cửa 1 tại một thời điểm, đúng mốc, cùng tập nhà khi so hai thời điểm."""
 
-    def __init__(self, tho, ma):
-        self.s = {}
+    def __init__(self, tho, ma, da=None):
+        self.s, self.doi, self.da = {}, {}, da
         for b, v in tho.items():
             for i, m in v['markets'].items():
                 if i not in ma:
@@ -212,12 +213,18 @@ class Gia:
                     hai.append(([x[0] for x in ls], [x[1] for x in ls]))
                 if len(hai) == 2 and hai[0][0] and hai[1][0]:
                     self.s.setdefault((mk, float(moc)), {})[b] = hai
+                    self.doi.setdefault(b, set()).update(hai[0][0], hai[1][0])
+        self.doi = {b: sorted(v) for b, v in self.doi.items()}
+
+    def dung_im(self, b, t):
+        """Từ một tiếng trước giờ đá trở đi, nhà nào quá DUNG_IM phút không đổi giá kèo nào thì nguồn đã đứng, không lấy (CMD368 đêm 29/12, BAI_HOC mục 31)."""
+        return self.da is not None and t >= self.da - 3600 and t - self.doi[b][bisect.bisect_right(self.doi[b], t) - 1] > 60 * DUNG_IM
 
     def nha(self, k, t):
         ra = {}
         for b, hai in self.s.get(k, {}).items():
             g = [gia[i] if (i := bisect.bisect_right(luc, t) - 1) >= 0 else None for luc, gia in hai]
-            if all(g):
+            if all(g) and not self.dung_im(b, t):
                 ra[b] = _q(g)
         return ra
 
@@ -304,7 +311,8 @@ def su_kien(tran):
 
 def nhat_ky(ds, tho, ma, tran):
     """Nhật ký một trận. ds: các dòng kèo đã chấm; tho: lịch sử giá các nhà; tran: dữ liệu FotMob."""
-    g, (da, het, sk, phut) = Gia(tho, ma), su_kien(tran)
+    da, het, sk, phut = su_kien(tran)
+    g = Gia(tho, ma, da)
     keo = []
     for o in ds:
         k = (o['mk'], float(o['line']))

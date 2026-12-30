@@ -255,6 +255,7 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Trong trận (đo lại bằng `rules/bien_dong.py` trên 119 trận): một bàn trong 30 phút đầu đổi giá chấp và giá Tài/Xỉu khoảng 21 điểm, phút 31–60 khoảng 25 điểm; thẻ đỏ khoảng 12–23 điểm nhưng chỉ có 9 lần. Kèo chấp của máy bị thủng lưới trước trong 30 phút đầu: giá còn cho 32%, ăn thật 29% (34 kèo). Codex, đủ 230 trận: bị dẫn trong 15 phút đầu ăn 32,6% (19,8–46,2) trên 50 kèo; Xỉu gặp bàn trong 15 phút đầu ăn 28,6% (48 kèo).
 - Nhảy không có bàn hay thẻ đỏ: CHƯA thấy báo trước bàn trong 10 phút sau (chấp 7,1% so với 11,5% lúc bình thường; Tài/Xỉu 78,7% so với 78,0%); phần lớn là giá Xỉu rơi theo giờ.
 - LƯU Ý khi đọc giá trong trận: nhà cái tính mốc chấp từ tỉ số lúc đó, không từ 0–0. Kèo −0,5 đang dẫn 1–0 phải xem mốc +0,5.
+- Nguồn đứng giá (30/12/2026, theo mục 31): từ một tiếng trước giờ đá trở đi, nhà nào quá 60 phút không đổi giá kèo nào thì nhật ký không lấy nhà đó.
 - Đo tiếp trên trận thật: sổ `results/bien_dong.json`, xét một lần ở 150 trận đầu, tách tier B trở lên với C+/C.
 - Đã gỡ mục NHIỀU NHÀ (so nhà nào trả cao hơn, PR 294): sai ý Nam. Số đo cũ của phần đó vẫn giữ ở /mnt/project-files/do_gia_29-12/lai_lo/.
 - Hồ sơ, mã đo, báo cáo đủ bảng: /mnt/project-files/do_gia_29-12/bien_dong/.
