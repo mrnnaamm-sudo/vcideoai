@@ -582,3 +582,9 @@ Quant B, đủ loại kèo, chọn trên giấy theo giá tốt nhất (dự ki�
 • Không có kèo nào đủ lời: Leeds United – Everton, Brighton & Hove Albion – Manchester United, Fiorentina – Lazio, Torino – Venezia, Arsenal – Ipswich Town, Brentford – Crystal Palace, Liverpool – Coventry City, Nottingham Forest – Fulham, Sunderland – Hull City.
 • Đã soi 10 loại kèo mỗi trận ở Pinnacle, 1xBet, Stake; Brighton & Hove Albion – Manchester United thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Arsenal – Ipswich Town thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Brentford – Crystal Palace thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Liverpool – Coventry City thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Nottingham Forest – Fulham thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Sunderland – Hull City thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1.
 ```
+
+## Claude kiểm, 30/12 23:15
+
+- Fiorentina: `lineup.team_report` ghép bằng tên gốc có bí danh (`ten_goc`), nên Valde/Valdepeñas và Pote/Pedro Gonçalves về đúng một cầu thủ (Valde vắng, Pote nghi ngờ). Chỉ số đội hình, tier và R không đổi; chỉ số người vắng ở ô chữ đếm dư. Kế hoạch giữ nguyên.
+- Luồng 03 đã ghi 12.756 ô, 0 ô lệch. Cổng chạy lại trên bản đọc Sheet thật với kế hoạch rỗng: ĐẠT 0 lỗi.
+- Trọng tài, Elo: Anti đối chiếu khớp hết; La Liga chưa công bố trọng tài.
