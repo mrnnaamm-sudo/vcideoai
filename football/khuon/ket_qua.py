@@ -363,10 +363,15 @@ def main():
         from rules import quant_b
         print(quant_b.TEN_MUC,'•',quant_b.tien_do(quant_b.nap(thu_muc=folder)['keo']))
         from rules import quant_b2
-        print(quant_b2.tien_do(quant_b2.nap(thu_muc=folder)['keo']))
+        print(quant_b2.tien_do(quant_b2.nap(thu_muc=folder)['keo'],ten='Sổ cách cũ, ba nhà, ghi ngầm để so (không chép vào tin)'))
         print(quant_b2.tien_do_rung(folder))   # kèo rung có bộ 150 kèo riêng (Nam 30/12); rung.py cham đã chạy trước
     except Exception as exc:
         print(f'Quant B: chưa nối được sổ – {exc}',file=sys.stderr)
+    try:   # Quant B 18 nhà (Nam 30/12, trận từ 31/12): nối results/quant_b3.json, đủ 150 kèo thì báo Nam ngay
+        from rules import quant_b3
+        print(quant_b3.tien_do(quant_b3.nap(thu_muc=folder)['keo']))
+    except Exception as exc:
+        print(f'Quant B 18 nhà: chưa nối được sổ – {type(exc).__name__}',file=sys.stderr)
     try:   # Biến động giá chạy thử (trận từ 31/12): nhật ký giá từng trận, nối results/bien_dong.json, đủ 150 trận thì báo Nam ngay
         from rules import bien_dong as BD
         so=BD.nap(thu_muc=folder)

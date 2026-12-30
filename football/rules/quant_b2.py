@@ -1,5 +1,7 @@
 """QUANT B • CHẠY THỬ, PHẦN MỞ RỘNG (Nam 28/12/2026 14:31–15:06; trận từ 29/12/2026 tới khi đủ 150 kèo, chậm nhất 30/06/2027 giờ VN) – chạy trên giấy.
 
+TỪ TRẬN 31/12/2026 (Nam 30/12 15:11 "ok làm đi"): kèo T−20 trong tin là cách so giá 18 nhà ở rules/quant_b3.py, có sổ 150 kèo riêng. Cách dưới đây giữ
+nguyên luật, ghi SỔ NGẦM để so hai cách, không hiện trong tin chốt, không cộng RR của tab. Bản dự kiến lúc phân tích, kèo rung và tab Sheet vẫn ở tệp này.
 CHỈ đo và hiện trong mục 'QUANT B • CHẠY THỬ' cuối tin: KHÔNG đổi tier, R đề xuất, Ưu tiên, kèo trong tin, A1, không gửi app,
 không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy so với giá sát giờ) giữ nguyên luật, đếm riêng.
 Đủ 10 loại kèo, mọi giải kể cả La Liga; bỏ kèo thẻ. Luật khóa 28/12/2026, không chỉnh giữa chừng:
@@ -760,6 +762,7 @@ def tien_do(so, luc=None, ten='Sổ kèo chọn tới nay'):
 # Các lượt chạy ở nhiều máy khác nhau: mỗi lượt gom phần mình vào kho chung, luồng 03 dựng tab từ kho nên không lượt nào xóa số của lượt khác.
 KHO = Path('/mnt/project-files/quant_b_tab')
 GIU = ('luc', 'nha', 'chon', 'xet', 'tuoi', 'bo_cu')
+MOI = '2026-12-31'                       # từ ngày này kèo T−20 trong tin và trong RR là cách 18 nhà (rules/quant_b3.py); cách ở tệp này ghi sổ ngầm
 
 
 def rung_chon(t):
@@ -829,6 +832,8 @@ def gom(thu_muc=None, kho=None, soi_ngay=()):
             q = o.get('qb2')
             if q and q.get('chot') and utc(q['luc']) < utc(o['kick']):
                 tran(o['mid'], o)['t20'] = {k: q[k] for k in GIU if k in q}
+            if (q := o.get('qb3')) and utc(q['luc']) < utc(o['kick']):
+                tran(o['mid'], o)['t18'] = {k: q[k] for k in (*GIU, 'dung_im', 'loi') if k in q}
         if any(trong_dot(o) and ngay_vn(o['kick']) in soi_ngay for o in hs):
             du_kien(hs, thu_muc, f.stem[7:])
     for f in sorted(thu_muc.glob('quant_b2_du_kien_*.json')):
@@ -842,6 +847,9 @@ def gom(thu_muc=None, kho=None, soi_ngay=()):
     if (f := thu_muc / SO.name).exists():
         for mid, r in json.loads(f.read_text(encoding='utf-8'))['keo'].items():
             tran(mid, r)['so'] = r
+    if (f := thu_muc / 'quant_b3.json').exists():
+        for mid, r in json.loads(f.read_text(encoding='utf-8'))['keo'].items():
+            tran(mid, r)['so18'] = r
     if (f := thu_muc / QB.SO.name).exists():
         for mid, r in json.loads(f.read_text(encoding='utf-8'))['keo'].items():
             if not r.get('bo'):
@@ -851,11 +859,12 @@ def gom(thu_muc=None, kho=None, soi_ngay=()):
         f = kho / ngay_vn(m['kick']) / f'{mid}.json'
         cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
         x = dict(cu, **{k: m[k] for k in ('tab', 'lab', 'kick')})
-        for k in ('du_kien', 't20'):
+        for k in ('du_kien', 't20', 't18'):
             if k in m and (k not in cu or m[k]['luc'] > cu[k]['luc']):
                 x[k] = m[k]
-        if 'so' in m and ('so' not in cu or _do_day(m['so']) > _do_day(cu['so'])):
-            x['so'] = m['so']
+        for k in ('so', 'so18'):
+            if k in m and (k not in cu or _do_day(m[k]) > _do_day(cu[k])):
+                x[k] = m[k]
         if 'do' in m and ('do' not in cu or sum(k in m['do'] for k in ('dong', 'kq')) >= sum(k in cu['do'] for k in ('dong', 'kq'))):
             x['do'] = m['do']
         if 'rung' in m and ('rung' not in cu or sum('kq' in k for k in m['rung']['chon']) >= sum('kq' in k for k in cu['rung']['chon'])):
@@ -881,15 +890,19 @@ DAU_RR = ['Trận đã soi', 'Kèo vào lúc T−20', 'Thắng – hoàn – thu
 DAU_CT = ['Lúc', 'Giờ đá (VN)', 'Giải', 'Trận', 'Kèo', 'Nhà cái', 'Giá', 'Giá hợp lý', 'Lời dự kiến', 'Giá hợp lý sát giờ đá', 'Kết quả', 'RR (1R)']
 
 
-def _t20(m):
-    """Dòng sổ của trận: bản đã chấm nếu có, không thì bản chốt T−20 còn chờ."""
-    return m.get('so') or (dict(m['t20'], tab=m['tab'], lab=m['lab'], kick=m['kick']) if 't20' in m else None)
+def _t20(m, so='so', chot='t20'):
+    """Dòng sổ của trận: bản đã chấm nếu có, không thì bản chốt T−20 còn chờ. so18, t18: cách 18 nhà; trận không lấy được giá thì None."""
+    q = m.get(chot)
+    return m.get(so) or (dict(q, tab=m['tab'], lab=m['lab'], kick=m['kick']) if q and not q.get('loi') else None)
 
 
 def bang(tran, luc=None):
     """Toàn bộ chữ của tab: {ô: chữ}. Dựng lại từ kho mỗi lần nên chạy lại không nhân đôi."""
     luc, o = luc or dt.datetime.now(dt.timezone.utc), {}
-    so = {i: r for i, m in tran.items() if (r := _t20(m))}
+    ngay = {i: ngay_vn(m['kick']) for i, m in tran.items()}
+    so_cu = {i: r for i, m in tran.items() if (r := _t20(m))}
+    so_moi = {i: r for i, m in tran.items() if ngay[i] >= MOI and (r := _t20(m, 'so18', 't18'))}
+    so = {**{i: r for i, r in so_cu.items() if ngay[i] < MOI}, **so_moi}    # kèo T−20 đã báo trong tin: tính RR
     pt = lambda v: '—' if v is None else _so(100 * v) + '%'
     rung = {i: m['rung']['chon'] for i, m in tran.items() if m.get('rung')}
 
@@ -906,16 +919,17 @@ def bang(tran, luc=None):
         return f'{sum(x > 0 for x in v)} – {sum(x == 0 for x in v)} – {sum(x < 0 for x in v)}' if v else '—'
     o['A1'] = 'QUANT B • CHẠY THỬ (chưa áp vào kèo thật)'
     o['A2'] = ('Chạy trên giấy từ trận 29/12/2026, đủ 9 tab kèo, không có kèo thẻ, mỗi kèo 1R. Phân tích trước trận: dự kiến, không tính RR. Chốt T−20: kèo vào. '
+               'Từ 31/12/2026 kèo T−20 chọn theo giá 18 nhà, đếm lại từ 0; dòng "Cách cũ" là cách ba nhà, ghi ngầm để so, từ 31/12 không cộng RR. '
                'Dòng "Chỉ đo giá" là kèo chấp bàn máy chọn, chỉ để xem giá có đi theo máy không, không phải kèo để vào. Kèo T−20 và kèo rung mỗi bên đo đủ 150 kèo riêng, bên nào có lời thì bên đó mới sang bước tiếp theo. Không cộng vào RR của các tab kèo.')
     o[f'A{D_NHOM - 2}'] = '1. TỪNG NHÓM KÈO'
     dong(D_NHOM - 1, DAU_NHOM)
     for i, n in enumerate(TEN_NHOM):
-        x = xet(so, n, luc)
+        x = xet(so_moi, n, luc)
         dong(D_NHOM + i, [TEN_NHOM[n], '', '', str(x['keo']), str(x['n']), str(DU_KEO[n]), f"{_so(x['rr'], 2)}R" if x['da_cham'] else '—', pt(x['gia']),
                           'Giá vào' if n == 1 else 'Lãi lỗ', pt(x['tb']), f"{pt(x['khoang'][0])} tới {pt(x['khoang'][1])}" if x['khoang'] else 'Chưa đủ 10 trận',
                           'Chưa kết luận' if x['nhan'] == 'ĐANG ĐO' else x['nhan']])
-    c = chung(so)
-    dong(D_NHOM + len(TEN_NHOM), ['Tất cả kèo T−20, điều kiện đi tiếp', '', '', str(sum(len(r['chon']) for r in so.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
+    c = chung(so_moi)
+    dong(D_NHOM + len(TEN_NHOM), ['Tất cả kèo T−20, 18 nhà, điều kiện đi tiếp', '', '', str(sum(len(r['chon']) for r in so_moi.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
                                   pt(c['gia']), 'Lãi lỗ dương', pt(c['rr'] / c['n'] if c['n'] else None),
                                   f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
     c = chung({i: dict(kick=tran[i]['kick'], lab=tran[i]['lab'], chon=v) for i, v in rung.items()})
@@ -926,8 +940,10 @@ def bang(tran, luc=None):
     nhan, n, _, tb, kh = QB.xet(do, luc)
     dong(D_NHOM + len(TEN_NHOM) + 2, ['Đo riêng chấp bàn: máy có biết trước giá không', '', '', str(len(do)), str(n), str(QB.DU_KEO), 'Không tính', '—', 'Giá đi về phía máy', pt(tb),
                                       f'{pt(kh[0])} tới {pt(kh[1])} (95%)' if kh else 'Chưa đủ 10 trận', 'Chưa kết luận' if nhan.startswith('ĐANG') else nhan])
-
-    ngay = {i: ngay_vn(m['kick']) for i, m in tran.items()}
+    c = chung(so_cu)
+    dong(D_NHOM + len(TEN_NHOM) + 3, ['Cách cũ, ba nhà, ghi ngầm để so', '', '', str(sum(len(r['chon']) for r in so_cu.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
+                                      pt(c['gia']), 'Lãi lỗ, chỉ để so', pt(c['rr'] / c['n'] if c['n'] else None),
+                                      f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
 
     def bang_rr(d0, so_dong, ky):                                       # ky: ngày → khóa kỳ; mới nhất ở trên
         cac = sorted({ky(ngay[i]) for i in tran if i in so or i in rung}, reverse=True)
@@ -952,18 +968,20 @@ def bang(tran, luc=None):
     r = D_CT
     for i, m in sorted(tran.items(), key=lambda x: (-utc(x[1]['kick']).timestamp(), x[1]['lab'])):
         dau = [f"{utc(m['kick']).astimezone(VN):%d/%m %H:%M}", GIAI[m['tab']]['tab'], m['lab'].replace(' (Nhà)', '').replace(' (Khách)', '')]
-        qua, az = utc(m['kick']) <= luc, (m.get('so') or {}).get('az')
+        qua, az = utc(m['kick']) <= luc, (m.get('so') or m.get('so18') or {}).get('az')
         ds = []
-        for lan, q in (('Dự kiến', m.get('du_kien')), ('Vào T−20', so.get(i))):
+        for lan, q in (('Dự kiến', m.get('du_kien')), ('Vào T−20', so.get(i)), ('Cách cũ, ngầm', so_cu.get(i) if ngay[i] >= MOI else None)):
             for k in (q or {}).get('chon', ()):
                 if lan == 'Dự kiến':
                     kq = cham(k, az) if az else None
                     cuoi = ['—', kq[0] if kq else 'Chờ kết quả' if i in so else 'Không vào, thiếu lượt chốt' if qua else 'Chờ chốt T−20', 'Không tính']
                 else:
-                    cuoi = [_gia(1 / k['dong']) if 'dong' in k else 'Thiếu giá' if 'az' in q else 'Chờ giờ đá', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—']
+                    cuoi = [_gia(1 / k['dong']) if 'dong' in k else 'Thiếu giá' if 'az' in q else 'Chờ giờ đá', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' + (', không cộng' if lan.startswith('Cách') else '') if 'rr' in k else '—']
                 ds.append([lan, *dau, ten_keo(m['lab'], k), k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), *cuoi])
-            if q and not q['chon'] and (lan != 'Dự kiến' or i not in so):
+            if q and not q['chon'] and (lan == 'Vào T−20' or lan == 'Dự kiến' and i not in so):
                 ds.append([lan, *dau, 'Giá Pinnacle cũ, không vào' if lan != 'Dự kiến' and cu(q) else 'Không có kèo đủ lời' if 'Pinnacle' in q['nha'] else 'Chưa có giá để soi'])
+        if (loi := (m.get('t18') or {}).get('loi')) and i not in so:
+            ds.append(['Vào T−20', *dau, f'Không vào, chưa lấy được giá 18 nhà ({loi})'])
         for k in rung.get(i, ()):
             ds.append(['Kèo rung', *dau, k['cua'], k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), '—', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—'])
         if k := m.get('do'):
@@ -988,8 +1006,8 @@ def chieu_cao(o):
 
 def dung_tab(doi=False):
     """Requests tạo tab và định dạng, chỉ dùng một lần. doi=True: tab đã có, xếp lại bố cục."""
-    ra = QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_NGAY, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM) + 3), (D_NGAY, SO_NGAY), (D_TUAN, SO_TUAN)],
-                      [(r, 0, 3) for r in range(D_NHOM - 1, D_NHOM + len(TEN_NHOM) + 3)], HET_DONG)
+    ra = QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_NGAY, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM) + 4), (D_NGAY, SO_NGAY), (D_TUAN, SO_TUAN)],
+                      [(r, 0, 3) for r in range(D_NHOM - 1, D_NHOM + len(TEN_NHOM) + 4)], HET_DONG)
     if doi:
         ca = dict(sheetId=SHEET)
         ten = lambda i, t, **kw: {'updateSheetProperties': dict(properties=dict(sheetId=i, title=t, **kw), fields=','.join(('title', *kw)))}
@@ -1011,8 +1029,12 @@ def main(argv):
         print(f"Quant B: gom {gom(soi_ngay=argv[1].split(',') if len(argv) > 1 else ())} trận có thay đổi vào kho chung")
         return
     if argv[:1] == ['cho-gia']:
-        hs = cho_gia(ROOT / f'results/engine_{argv[1][8:]}-{argv[1][5:7]}.json')
-        print(*muc_tin([o for o in hs if trong_dot(o) and (o.get('qb2') or {}).get('chot') and utc(o['kick']) > dt.datetime.now(dt.timezone.utc)], chot=True), sep='\n')
+        from rules import quant_b3 as QB3
+        tep = ROOT / f'results/engine_{argv[1][8:]}-{argv[1][5:7]}.json'
+        con = lambda hs: [o for o in hs if trong_dot(o) and (o.get('qb2') or {}).get('chot') and utc(o['kick']) > dt.datetime.now(dt.timezone.utc)]
+        if tin := QB3.muc_tin([o for o in QB3.chay(tep) if QB3.da_chot(o)]):                       # 18 nhà (Nam 30/12): in ngay để đưa vào tin, không đợi phần dưới
+            print(*tin, '', '--- XONG PHẦN ĐƯA VÀO TIN. Dưới đây là cách cũ, ghi sổ ngầm, KHÔNG chép vào tin ---', sep='\n', flush=True)
+        print(*muc_tin(con(cho_gia(tep)), chot=True), sep='\n')
         return
     if argv[:1] == ['tab']:
         tran = doc_kho()
