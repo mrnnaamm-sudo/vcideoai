@@ -4419,7 +4419,7 @@ def _ca_bien_dong():
     luc = lambda p: f'{da + timedelta(minutes=p):%Y-%m-%dT%H:%M:%S.000Z}'
     gia = lambda ds, c: {'players': {'0': [dict(createdAt=luc(p), price=v[c] if v else 0, active=bool(v)) for p, v in ds]}}
     cho = lambda ds: {'outcomes': {'1': gia(ds, 0), '2': gia(ds, 1)}}
-    tho = {b: {'markets': {'a': cho([(-2000, (2.0, 2.0)), (-65, (1.8, 2.25)), (21, None)]), 'b': cho([(1, (6, 1.12)), (22, (3.0, 1.5)), (74, (2.4, 1.71))])}} for b in ('pinnacle', 'sbobet', 'singbet')}
+    tho = {b: {'markets': {'a': cho([(-2000, (2.0, 2.0)), (-65, (1.8, 2.25)), (-30, (1.8, 2.25)), (21, None)]), 'b': cho([(1, (6, 1.12)), (22, (3.0, 1.5)), (74, (2.4, 1.71))])}} for b in ('pinnacle', 'sbobet', 'singbet')}
     ma = {'a': ['hc', -.5, ['1', '2']], 'b': ['hc', -1.5, ['1', '2']]}
     gio = lambda p: f'{da + timedelta(minutes=p + 60):%d.%m.%Y %H:%M:%S}'                                                 # giờ địa phương nhanh hơn 1 tiếng
     tran = dict(header=dict(status=dict(utcTime=luc(0), halfs=dict(firstHalfStarted=gio(1), secondHalfStarted=gio(62), secondHalfEnded=gio(110)))),
@@ -4428,6 +4428,9 @@ def _ca_bien_dong():
     ok &= q['q180'] == .5 and abs(q['q20'] - .5556) < 1e-4 and q['chay3'] == 5.56 and q['chay24'] == 5.56 and q['cuoi'] == 0
     ok &= [(x['phut'], x['mk']) for x in r['truoc']] == [(-66, 'hc')] and len(r['viec']) == 1 and r['viec'][0]['hc'] == round(100 * (1.5 / 4.5 - 2.25 / 4.05), 1)
     ok &= q['sau'] == [[20, .3333]] and [(x['phut'], x['line']) for x in r['la']] == [(57, -1.5)]
+    im = dict(tho, cmd368={'markets': {'a': cho([(-2000, (2.0, 2.0)), (-300, (3.0, 1.5))])}})                          # một nhà đứng giá từ T−300 không được kéo lệch số
+    G = B.Gia(im, ma, da.timestamp()); ok &= 'cmd368' in G.nha(('hc', -.5), da.timestamp() - 7200) and 'cmd368' not in G.nha(('hc', -.5), da.timestamp() - 1200)
+    ok &= B.nhat_ky([keo(res='Thua')], im, ma, tran)['keo'][0]['chay3'] == 5.56
     dong = keo(res='Thua'); lap = lambda giai, ds: r
     so = B.noi({}, [dong, keo(3, '2026-12-29T19:30:00Z', res='Thua')], lap); ok &= list(so) == ['m1'] and 'không rõ lý do (phút 57)' in '\n'.join(B.cua_ngay(so, '2027-01-03'))
     def hong(*_): raise ValueError('x')
