@@ -13,6 +13,10 @@ NG=0.08
 COR_10_30_60=dt.datetime(2026,12,11,15,57)   # mục 8 góc FT 10/30/60 áp từ PR 86 (aefaad1, 11/12 15:57 VN); trước đó 40/30/30
 def rr(r,o):
     return {'Thắng':o-1,'Thắng nửa':(o-1)/2,'Hoàn':0,'Thua nửa':-0.5,'Thua':-1}.get(r)
+def ngay_tep(d,mo):
+    """Tên tệp engine_<dd-mm> không ghi năm: mùa 2026/27, tháng 7–12 là 2026, tháng 1–6 là 2027 (lỗi 30/12: ghi cứng 2026)."""
+    return dt.date(2026 if mo>=7 else 2027,mo,d)
+
 def kiem(engine,ngay):
     err=[];rows=[];truoc=0
     for o in engine:
@@ -63,7 +67,7 @@ if __name__=='__main__':
         if not m:
             continue
         d,mo=map(int,m.groups())
-        e,r,n=kiem(json.load(open(f)),dt.date(2026,mo,d))
+        e,r,n=kiem(json.load(open(f)),ngay_tep(d,mo))
         err.extend(e); rows.extend(r); truoc+=n
     sau=[r for r in rows if not r['truoc']]
     print(f"Đã kiểm {len(rows)} kèo có giá hai cửa ({len(sau)} sau khi áp, {truoc} trước khi áp – giữ nguyên).")

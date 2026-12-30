@@ -1848,6 +1848,13 @@ def _ca8_lech_tt_goc_ft():
     ok=lambda r:not KL.kiem([r],_dt.date(2026,12,12))[0]
     return ok(row('cor',(0.1,0.3,0.6))) and ok(row('h1',(0.4,0.3,0.3))) and not ok(row('cor',(0.4,0.3,0.3)))
 
+def _ca8_lech_tt_sang_nam():
+    """Lỗi 30/12: chạy kiem_lech_tt theo tên tệp engine_02-01 bị hiểu là 02/01/2026 (trước mốc 10/30/60) → báo sai góc FT."""
+    from rules import kiem_lech_tt as KL
+    import datetime as _dt
+    return KL.ngay_tep(2,1)==_dt.date(2027,1,2) and KL.ngay_tep(30,6)==_dt.date(2027,6,30) and KL.ngay_tep(31,12)==_dt.date(2026,12,31)
+CASES+=[('8','kiem_lech_tt đọc đúng năm từ tên tệp engine_<dd-mm> khi sang 2027',_ca8_lech_tt_sang_nam)]
+
 def _ca9g_ly_do_ev():
     """Mục 9(g) (11/12): ghi chú C1 luôn có lý do – AY không có câu Mục 8/9 thì lấy EV mới + nhận định sau kỳ vọng."""
     from khuon import ghi_chu_tier as GC

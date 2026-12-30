@@ -1,0 +1,109 @@
+Biến động giá: chưa lập được nhật ký Fulham (Nhà) – Arsenal (Khách) – ValueError
+[mục 44] sổ La Liga thêm 0 trận
+[Anti] 3 gói, 12 trận; giá Pinnacle bàn từ gói: ['LL Levante – Valencia', 'LL Rayo Vallecano – Atlético Madrid', 'PL Arsenal – Ipswich Town', 'PL Brentford – Crystal Palace', 'PL Brighton & Hove Albion – Manchester United', 'PL Leeds United – Everton', 'PL Liverpool – Coventry City', 'PL Nottingham Forest – Fulham', 'PL Sunderland – Hull City', 'SA Cagliari – Genoa', 'SA Fiorentina – Lazio', 'SA Torino – Venezia']
+Biến động giá: chưa lập được nhật ký Fulham (Nhà) – Arsenal (Khách) – ValueError
+Mục 9(g)/36 ghi chú C1 → 'Serie A'!C1:
+Theo dõi ĐANG THỬ (mục 36: Shadow, nhãn giá, lý do đổi tier – không đổi tier, không vào tiền mặc định) ngày 02/01/2027:
+• SHADOW Torino – Venezia: Chấp góc FT Venezia +1 góc FT – công thức B → C+ (8: lệch thị trường 9.4 điểm > 8)
+CỔNG ĐẠT – 0 lỗi • 02/01/2027 • 132 kèo
+Mã quy chuẩn 643d1567c1c1 • 132 kèo • 12 trận • kế hoạch ghi 12756 ô → results/ke_hoach_ghi_02-01.json
+PL 420 03:00 Leeds United (Nhà) – Everton (Khách) chc 1.813 B 1 
+PL 885 22:00 Brentford (Nhà) – Crystal Palace (Khách) hc 2.04 B 1 
+PL 896 22:00 Liverpool (Nhà) – Coventry City (Khách) tot 1.935 B 2 
+PL 903 22:00 Liverpool (Nhà) – Coventry City (Khách) hc_h1 2.02 B 1 
+PL 904 22:00 Liverpool (Nhà) – Coventry City (Khách) tot_h1 1.833 B  
+PL 915 22:00 Sunderland (Nhà) – Hull City (Khách) hc 1.833 B 2 
+PL 924 22:00 Sunderland (Nhà) – Hull City (Khách) tot_h1 2.1 A 1 
+LL 391 20:00 Rayo Vallecano (Nhà) – Atlético Madrid ( tot 1.962 B 1 
+SA 159 18:30 Cagliari (Nhà) – Genoa (Khách) tot_h1 1.781 B 1 
+SA 161 21:00 Fiorentina (Nhà) – Lazio (Khách) tot 2.0 B 1 
+R ĐỀ XUẤT 46 PL420 03:00 Leeds United (Nhà) – Everton (Khách) Everton +2 góc FT @1,813 • tier B: 0,6R (15 × EV 6,8% ÷ 0,813 × 0,5 (chấp góc))
+R ĐỀ XUẤT 46 PL885 22:00 Brentford (Nhà) – Crystal Palace (Khác Crystal Palace +0,75 @2,04 • tier B: 1,1R (15 × EV 7,4% ÷ 1,04)
+R ĐỀ XUẤT 46 PL896 22:00 Liverpool (Nhà) – Coventry City (Khách Xỉu 3,5 bàn @1,935 • tier B: 1,3R (15 × EV 7,9% ÷ 0,935)
+R ĐỀ XUẤT 46 PL903 22:00 Liverpool (Nhà) – Coventry City (Khách Coventry City +0,75 H1 @2,02 • tier B: 1,5R (15 × EV 10,3% ÷ 1,02)
+R ĐỀ XUẤT 46 PL904 22:00 Liverpool (Nhà) – Coventry City (Khách Xỉu 1,5 bàn H1 @1,833 • tier B: 0,9R (15 × EV 5,2% ÷ 0,833)
+R ĐỀ XUẤT 46 PL915 22:00 Sunderland (Nhà) – Hull City (Khách) Hull City +0,5 @1,833 • tier B: 1,5R (15 × EV 8,2% ÷ 0,833)
+R ĐỀ XUẤT 46 PL924 22:00 Sunderland (Nhà) – Hull City (Khách) Tài 1 bàn H1 @2,1 • tier A: 1,4R (15 × EV 10,1% ÷ 1,1)
+R ĐỀ XUẤT 46 LL391 20:00 Rayo Vallecano (Nhà) – Atlético Madrid Tài 2,75 bàn @1,962 • tier B: 0,8R (15 × EV 5,1% ÷ 0,962)
+R ĐỀ XUẤT 46 SA159 18:30 Cagliari (Nhà) – Genoa (Khách) Tài 0,75 bàn H1 @1,781 • tier B: 1,2R (15 × EV 6% ÷ 0,781)
+R ĐỀ XUẤT 46 SA161 21:00 Fiorentina (Nhà) – Lazio (Khách) Tài 3 bàn @2 • tier B: 1,1R (15 × EV 7,5% ÷ 1)
+BẢNG R KÈO C+ VÀ C
+| Trận | C+ | C |
+|---|---|---|
+| Cagliari – Genoa | Tài 4,5 góc Genoa @2,09 • 0,8R; Xỉu 4 góc H1 @1,971 • 0,4R | Genoa +0,5 góc FT @1,877 • 0,2R; Tài 2 bàn @1,893 • 0,1R |
+| Rayo Vallecano – Atlético Madrid | Rayo Vallecano +0,75 @2,01 • 0,8R | Không có |
+| Fiorentina – Lazio | Lazio -0,25 @1,794 • 0,3R | Không có |
+| Torino – Venezia | Venezia +1 góc FT @1,98 • 0,5R | Tài 3,5 góc Venezia @1,704 • 0,4R; Tài 2,5 bàn @2,06 • 0,1R; Torino 0 H1 @1,671 • 0,1R |
+| Arsenal – Ipswich Town | Ipswich Town +2 @1,901 • 0,8R; BTTS Có @2,16 • 0,8R; Ipswich Town +1 H1 @1,735 • 0,8R | Không có |
+| Liverpool – Coventry City | Coventry City +1,75 @1,98 • 0,8R | Không có |
+| Nottingham Forest – Fulham | Fulham +0,5 @1,926 • 0,4R | Không có |
+| Sunderland – Hull City | Không có | BTTS Có @2,02 • 0,2R |
+| Levante – Valencia | Levante 0 @1,909 • 0,4R; Tài 2,5 bàn @2 • 0,4R | BTTS Có @1,763 • 0,2R |
+
+Tổng R: C+ 7,2R • C 1,3R
+R THỬ KÈO C+ VÀ C (ĐANG THỬ, không thay R đề xuất): giảm 6/19 kèo, các kèo còn lại giữ R
+- Cagliari – Genoa, Genoa +0,5 góc FT • C: GIẢM còn 0,1R (R đề xuất 0,2R) • Điểm xấu: kèo chấp góc tier A/B tới nay 4 thắng 15 thua, lỗ 11,2R
+- Rayo Vallecano – Atlético Madrid, Rayo Vallecano +0,75 • C+: GIẢM còn 0,4R (R đề xuất 0,8R) • Điểm xấu: lời dự kiến tới 20%, cao bất thường, dễ là máy tính sai; thuộc nhóm kèo từng thua nhiều: La Liga cầm đội yếu ở chấp bàn • Điểm tốt: kèo chấp bàn tier A/B tới nay 38 thắng 14 thua, lãi 20,0R
+- Torino – Venezia, Venezia +1 góc FT • C+: GIẢM còn 0,3R (R đề xuất 0,5R) • Điểm xấu: thuộc nhóm kèo từng thua nhiều: chấp góc cầm đội yếu, đội mạnh đá sân nhà; kèo chấp góc tier A/B tới nay 4 thắng 15 thua, lỗ 11,2R • Điểm tốt: máy tính 66% và phong độ 15 trận 55%, đều cao hơn mức 48% của giá
+- Arsenal – Ipswich Town, BTTS Có • C+: GIẢM còn 0,4R (R đề xuất 0,8R) • Điểm xấu: lời dự kiến tới 16%, cao bất thường, dễ là máy tính sai; kèo hai đội ghi bàn tier A/B tới nay 0 thắng 3 thua, lỗ 3,0R • Điểm tốt: máy tính 57% và phong độ 15 trận 54%, đều cao hơn mức 44% của giá
+- Sunderland – Hull City, BTTS Có • C: GIẢM còn 0,1R (R đề xuất 0,2R) • Điểm xấu: kèo hai đội ghi bàn tier A/B tới nay 0 thắng 3 thua, lỗ 3,0R
+- Levante – Valencia, BTTS Có • C: GIẢM còn 0,1R (R đề xuất 0,2R) • Điểm xấu: kèo hai đội ghi bàn tier A/B tới nay 0 thắng 3 thua, lỗ 3,0R
+Biến động giá: chưa giữ được giá PL5795600 – OSError
+Biến động giá: chưa giữ được giá PL5795596 – OSError
+Biến động giá: chưa giữ được giá PL5795603 – OSError
+Biến động giá: chưa giữ được giá PL5795604 – OSError
+Biến động giá: chưa giữ được giá LL5868187 – OSError
+Biến động giá: chưa giữ được giá PL5795598 – OSError
+Biến động giá: chưa giữ được giá PL5795601 – OSError
+Biến động giá: chưa giữ được giá SA5749808 – OSError
+Biến động giá: chưa giữ được giá SA5749802 – OSError
+Biến động giá: chưa giữ được giá LL5868184 – OSError
+Biến động giá: chưa giữ được giá PL5795597 – OSError
+Biến động giá: chưa giữ được giá SA5749804 – OSError
+CỜ ODDS LẠ (ĐANG THỬ, không đổi tier) PL420 03:00 Leeds United (Nhà) – Everton (Khách) Everton +2 góc FT • tier B: chấp góc cầm đội yếu, đội mạnh đá sân nhà
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL420 03:00 Leeds United (Nhà) – Everton (Khách) Everton +2 góc FT • tier B: GIẢM còn 0,3R (R đề xuất 0,6R) • Điểm xấu: thuộc nhóm kèo từng thua nhiều: chấp góc cầm đội yếu, đội mạnh đá sân nhà; kèo chấp góc tier A/B tới nay 4 thắng 15 thua, lỗ 11,2R • Điểm tốt: máy tính 60% và phong độ 15 trận 63%, đều cao hơn mức 52% của giá
+GIÁ TỐI THIỂU (ĐANG THỬ, không đổi tier/R) PL885 22:00 Brentford (Nhà) – Crystal Palace (Khác Crystal Palace +0,75 • tier B: vào từ 2,17 • cao nhất đang có 2,10 1xBet → CHƯA ĐỦ GIÁ
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL885 22:00 Brentford (Nhà) – Crystal Palace (Khác Crystal Palace +0,75 • tier B: GIỮ 1,1R • Điểm tốt: máy tính 56% và phong độ 15 trận 54%, đều cao hơn mức 47% của giá; kèo chấp bàn tier A/B tới nay 38 thắng 14 thua, lãi 20,0R
+GIÁ TỐI THIỂU (ĐANG THỬ, không đổi tier/R) PL896 22:00 Liverpool (Nhà) – Coventry City (Khách Xỉu 3,5 bàn • tier B: vào từ 2,07 • cao nhất đang có 1,97 1xBet → CHƯA ĐỦ GIÁ
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL896 22:00 Liverpool (Nhà) – Coventry City (Khách Xỉu 3,5 bàn • tier B: GIỮ 1,3R • Điểm tốt: máy tính 63% và phong độ 15 trận 53%, đều cao hơn mức 49% của giá; kèo Tài/Xỉu bàn tier A/B tới nay 18 thắng 14 thua, lãi 4,5R
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL903 22:00 Liverpool (Nhà) – Coventry City (Khách Coventry City +0,75 H1 • tier B: GIỮ 1,5R • Điểm tốt: máy tính 64% và phong độ 15 trận 50%, đều cao hơn mức 47% của giá • Điểm xấu: 5 trận gần nhất ít ăn cửa này
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL904 22:00 Liverpool (Nhà) – Coventry City (Khách Xỉu 1,5 bàn H1 • tier B: GIỮ 0,9R • Điểm tốt: máy tính 62% và phong độ 15 trận 57%, đều cao hơn mức 51% của giá • Điểm xấu: kèo Tài/Xỉu bàn H1 tier A/B tới nay 1 thắng 2 thua, lỗ 1,6R
+NGHI BỊP (ĐANG THỬ, không đổi tier/R) PL915 22:00 Sunderland (Nhà) – Hull City (Khách) Hull City +0,5 • tier B: phong độ ăn kèo 73%, giá nhà cái chỉ cho 53%
+GIÁ TỐI THIỂU (ĐANG THỬ, không đổi tier/R) PL915 22:00 Sunderland (Nhà) – Hull City (Khách) Hull City +0,5 • tier B: vào từ 1,95 • cao nhất đang có 1,85 bet365 → CHƯA ĐỦ GIÁ
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL915 22:00 Sunderland (Nhà) – Hull City (Khách) Hull City +0,5 • tier B: GIỮ 1,5R • Điểm tốt: máy tính 61% và phong độ 15 trận 63%, đều cao hơn mức 53% của giá; kèo chấp bàn tier A/B tới nay 38 thắng 14 thua, lãi 20,0R
+R THỬ (ĐANG THỬ, không thay R đề xuất) PL924 22:00 Sunderland (Nhà) – Hull City (Khách) Tài 1 bàn H1 • tier A: GIỮ 1,4R • Điểm tốt: máy tính 57% và phong độ 15 trận 55%, đều cao hơn mức 45% của giá • Điểm xấu: kèo Tài/Xỉu bàn H1 tier A/B tới nay 1 thắng 2 thua, lỗ 1,6R
+GIÁ TỐI THIỂU (ĐANG THỬ, không đổi tier/R) LL391 20:00 Rayo Vallecano (Nhà) – Atlético Madrid Tài 2,75 bàn • tier B: vào từ 2,06 • cao nhất đang có 1,97 1xBet → CHƯA ĐỦ GIÁ
+R THỬ (ĐANG THỬ, không thay R đề xuất) LL391 20:00 Rayo Vallecano (Nhà) – Atlético Madrid Tài 2,75 bàn • tier B: GIỮ 0,8R • Điểm tốt: kèo Tài/Xỉu bàn tier A/B tới nay 18 thắng 14 thua, lãi 4,5R • Điểm xấu: phong độ 15 trận chỉ 44%, thấp hơn mức 50% của giá
+R THỬ (ĐANG THỬ, không thay R đề xuất) SA159 18:30 Cagliari (Nhà) – Genoa (Khách) Tài 0,75 bàn H1 • tier B: GIỮ 1,2R • Điểm tốt: máy tính 64% và phong độ 15 trận 58%, đều cao hơn mức 54% của giá • Điểm xấu: kèo Tài/Xỉu bàn H1 tier A/B tới nay 1 thắng 2 thua, lỗ 1,6R
+NGHI BỊP (ĐANG THỬ, không đổi tier/R) SA161 21:00 Fiorentina (Nhà) – Lazio (Khách) Tài 3 bàn • tier B: phong độ ăn kèo 67%, giá nhà cái chỉ cho 49%
+GIÁ TỐI THIỂU (ĐANG THỬ, không đổi tier/R) SA161 21:00 Fiorentina (Nhà) – Lazio (Khách) Tài 3 bàn • tier B: vào từ 2,09 • cao nhất đang có 2,03 1xBet → CHƯA ĐỦ GIÁ
+R THỬ (ĐANG THỬ, không thay R đề xuất) SA161 21:00 Fiorentina (Nhà) – Lazio (Khách) Tài 3 bàn • tier B: GIỮ 1,1R • Điểm tốt: máy tính 55% và phong độ 15 trận 58%, đều cao hơn mức 49% của giá; kèo Tài/Xỉu bàn tier A/B tới nay 18 thắng 14 thua, lãi 4,5R
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL855 03:00 Leeds United – Everton: Leeds United mô phỏng 100đ (Gabriel Gudmundsson nghi ngờ −0,4đ) • Everton mô phỏng 100đ
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL865 19:30 Brighton & Hove Albion – Manchester United: Brighton & Hove Albion mô phỏng 100đ • Manchester United mô phỏng 96đ (Leny Yoro vắng −2,9đ, Matheus Cunha nghi ngờ −1,1đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL875 22:00 Arsenal – Ipswich Town: Arsenal mô phỏng 100đ (Jurriën Timber nghi ngờ −0,3đ) • Ipswich Town mô phỏng 97đ (Exequiel Palacios vắng −1,9đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL885 22:00 Brentford – Crystal Palace: Brentford mô phỏng 100đ • Crystal Palace mô phỏng 97đ (Jean-Philippe Mateta vắng −3,1đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL895 22:00 Liverpool – Coventry City: Liverpool mô phỏng 97đ (Bradley Barcola nghi ngờ −1,4đ, Virgil van Dijk nghi ngờ −1,3đ) • Coventry City mô phỏng 96đ (Jack Rudoni nghi ngờ −3,9đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL905 22:00 Nottingham Forest – Fulham: Nottingham Forest mô phỏng 97đ (Xaver Schlager nghi ngờ −1,6đ, Jair Cunha nghi ngờ −1,4đ) • Fulham mô phỏng 92đ (Joshua King vắng −3,0đ, Oscar Bobb vắng −2,5đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) PL915 22:00 Sunderland – Hull City: Sunderland mô phỏng 98đ (Enzo Le Fée nghi ngờ −2,0đ, Brian Brobbey vắng −0,6đ) • Hull City mô phỏng 94đ (Oli McBurnie vắng −4,2đ, Nobel Mendy nghi ngờ −1,4đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) LL390 20:00 Rayo Vallecano – Atlético Madrid: Rayo Vallecano mô phỏng 100đ (Florian Lejeune nghi ngờ −0,3đ) • Atlético Madrid mô phỏng 98đ (Álex Baena nghi ngờ −1,9đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) LL600 22:15 Levante – Valencia: Levante mô phỏng 96đ (Nacho Pérez vắng −1,3đ, Manuel Sánchez vắng −1,2đ) • Valencia mô phỏng 100đ
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) SA150 18:30 Cagliari – Genoa: Cagliari mô phỏng 100đ • Genoa mô phỏng 98đ (Junior Messias vắng −2,4đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) SA160 21:00 Fiorentina – Lazio: Fiorentina mô phỏng 98đ (João Mário nghi ngờ −0,6đ, Pote nghi ngờ −0,4đ) • Lazio mô phỏng 97đ (Kenneth Taylor nghi ngờ −2,0đ)
+ĐIỂM ĐỘI HÌNH (ĐANG THỬ, không đổi tier) SA170 21:00 Torino – Venezia: Torino mô phỏng 95đ (Ardian Ismajli vắng −2,6đ, Rolando Mandragora vắng −2,6đ) • Venezia mô phỏng 97đ (Juan Jesus vắng −3,2đ)
+SHADOW 36 (ĐANG THỬ) SA202 21:00 Torino (Nhà) – Venezia (Khách): 👁 SHADOW (ĐANG THỬ – mục 36): Chấp góc FT Venezia +1 góc FT @1,98 – công thức đạt B, hạ còn C+ chỉ vì 8: lệch thị trường 9.4 điểm > 8 • EV 13,5% • không vào A/B, R đề xuất chỉ ghi trên Sheet, Nam tự quyết vào tiền lẻ hay theo dõi
+QUANT B • CHẠY THỬ (chỉ trên giấy, không phải kèo để vào)
+• 20:00 Rayo Vallecano – Atlético Madrid: Rayo Vallecano +0,75 @2,01 • Quant B CHỌN
+• 21:00 Fiorentina – Lazio: Lazio -0,25 @1,794 • Quant B không chọn, chỉ đo giá
+• 22:00 Arsenal – Ipswich Town: Ipswich Town +2 @1,901 • Quant B CHỌN
+• 22:00 Brentford – Crystal Palace: Crystal Palace +0,75 @2,04 • Quant B không chọn, chỉ đo giá
+• 22:00 Liverpool – Coventry City: Coventry City +1,75 @1,98 • Quant B CHỌN
+• 22:00 Nottingham Forest – Fulham: Fulham +0,5 @1,926 • Quant B không chọn, chỉ đo giá
+• 22:00 Sunderland – Hull City: Hull City +0,5 @1,833 • Quant B CHỌN
+• 22:15 Levante – Valencia: Levante 0 @1,909 • Quant B không chọn, chỉ đo giá
+Tới nay: 5/150 kèo đo xong, giá dịch về phía máy trung bình −0,0%. Đang đo, chưa kết luận. Kèo Quant B chọn: 2 thắng, 1 thua, 0 hoàn, +1,05R nếu vào 1R mỗi kèo.
+Quant B, đủ loại kèo, chọn trên giấy theo giá tốt nhất (dự kiến, chỉ tính khi chốt T−20):
+• 18:30 Cagliari – Genoa: Xỉu 4 góc H1 @2,06 1xBet (giá hợp lý 1,988), Tài 9 góc FT @1,901 Pinnacle (giá hợp lý 1,847)
+• 20:00 Rayo Vallecano – Atlético Madrid: Xỉu 4,5 góc Rayo Vallecano @1,99 Pinnacle (giá hợp lý 1,912), Atlético Madrid -1 góc FT @2,07 Pinnacle (giá hợp lý 1,99)
+• 22:15 Levante – Valencia: Valencia +1 góc FT @1,99 Pinnacle (giá hợp lý 1,946)
+• Không có kèo nào đủ lời: Leeds United – Everton, Brighton & Hove Albion – Manchester United, Fiorentina – Lazio, Torino – Venezia, Arsenal – Ipswich Town, Brentford – Crystal Palace, Liverpool – Coventry City, Nottingham Forest – Fulham, Sunderland – Hull City.
+• Đã soi 10 loại kèo mỗi trận ở Pinnacle, 1xBet, Stake; Brighton & Hove Albion – Manchester United thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Arsenal – Ipswich Town thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Brentford – Crystal Palace thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Liverpool – Coventry City thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Nottingham Forest – Fulham thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1; Sunderland – Hull City thiếu số góc cả trận, góc đội nhà, góc đội khách, chấp góc, góc H1.
