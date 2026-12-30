@@ -1,0 +1,134 @@
+[
+ {
+  "home_team": "Cagliari",
+  "away_team": "Genoa",
+  "commence_time": "2027-01-02T11:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:37:03Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Cagliari",
+        "price": 1.885,
+        "point": 0.0
+       },
+       {
+        "name": "Genoa",
+        "price": 2.02,
+        "point": -0.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.893,
+        "point": 2.0
+       },
+       {
+        "name": "Under",
+        "price": 2.0,
+        "point": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Fiorentina",
+  "away_team": "Lazio",
+  "commence_time": "2027-01-02T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:37:03Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Fiorentina",
+        "price": 2.15,
+        "point": 0.25
+       },
+       {
+        "name": "Lazio",
+        "price": 1.794,
+        "point": -0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.0,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.893,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Torino",
+  "away_team": "Venezia",
+  "commence_time": "2027-01-02T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:37:03Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Torino",
+        "price": 1.98,
+        "point": -0.25
+       },
+       {
+        "name": "Venezia",
+        "price": 1.926,
+        "point": 0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.06,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.84,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
