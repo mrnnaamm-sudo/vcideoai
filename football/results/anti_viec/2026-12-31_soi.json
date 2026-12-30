@@ -12,7 +12,9 @@
     "row": 413,
     "tier": "A",
     "odds": 1.952,
-    "ten": "Chấp góc FT: Coventry City +1 góc FT"
+    "ten": "Chấp góc FT: Coventry City +1 góc FT",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -153,7 +155,9 @@
     "row": 802,
     "tier": "B",
     "odds": 1.943,
-    "ten": "Góc đội khách FT: Tài 5,5 góc AFC Bournemouth"
+    "ten": "Góc đội khách FT: Tài 5,5 góc AFC Bournemouth",
+    "res": "Thắng",
+    "rr_1r": 0.962
    }
   ],
   "anti": {
@@ -275,7 +279,9 @@
     "row": 812,
     "tier": "B",
     "odds": 1.877,
-    "ten": "Góc đội khách FT: Xỉu 5,5 góc Arsenal"
+    "ten": "Góc đội khách FT: Xỉu 5,5 góc Arsenal",
+    "res": "Thắng",
+    "rr_1r": 0.806
    }
   ],
   "anti": {
@@ -413,7 +419,9 @@
     "row": 818,
     "tier": "B",
     "odds": 1.847,
-    "ten": "Góc H1: Xỉu 4,5 góc H1"
+    "ten": "Góc H1: Xỉu 4,5 góc H1",
+    "res": "Thắng",
+    "rr_1r": 0.877
    },
    {
     "ma": "K2",
@@ -423,7 +431,9 @@
     "row": 823,
     "tier": "B",
     "odds": 1.775,
-    "ten": "Chấp bàn H1: Sunderland +0,5 H1"
+    "ten": "Chấp bàn H1: Sunderland +0,5 H1",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -561,7 +571,9 @@
     "row": 828,
     "tier": "B",
     "odds": 1.893,
-    "ten": "Góc H1: Xỉu 4,5 góc H1"
+    "ten": "Góc H1: Xỉu 4,5 góc H1",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -707,7 +719,9 @@
     "row": 840,
     "tier": "A",
     "odds": 3.04,
-    "ten": "BTTS FT: BTTS Không"
+    "ten": "BTTS FT: BTTS Không",
+    "res": "Thua",
+    "rr_1r": -1.0
    },
    {
     "ma": "K2",
@@ -717,7 +731,9 @@
     "row": 842,
     "tier": "B",
     "odds": 1.971,
-    "ten": "Góc đội khách FT: Tài 5,5 góc Liverpool"
+    "ten": "Góc đội khách FT: Tài 5,5 góc Liverpool",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -858,7 +874,9 @@
     "row": 280,
     "tier": "B",
     "odds": 1.962,
-    "ten": "Chấp bàn: Alverca 0"
+    "ten": "Chấp bàn: Alverca 0",
+    "res": "Hoàn",
+    "rr_1r": 0.0
    },
    {
     "ma": "K2",
@@ -868,7 +886,9 @@
     "row": 289,
     "tier": "B",
     "odds": 2.04,
-    "ten": "Tài/Xỉu bàn H1: Xỉu 1 bàn H1"
+    "ten": "Tài/Xỉu bàn H1: Xỉu 1 bàn H1",
+    "res": "Hoàn",
+    "rr_1r": 0.0
    }
   ],
   "anti": {
