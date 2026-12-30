@@ -4036,8 +4036,9 @@ def _ca_quant_b2():
     ok &= g[0] > g[1] and 9 < sum(g) < 12 and Q.goc_p('chc', -1.5, g) < Q.goc_p('chc', 0.0, g) and gan(Q.goc_p('chc', 0.0, (5, 5)), .5) and Q.goc_p('tgn', 4.5, g) > Q.goc_p('tgk', 4.5, g)
     # soi: nhóm 1 theo giá Pinnacle; bỏ bậc giá gãy, bỏ mốc thiếu một cửa; mỗi loại một kèo
     P = dict(chinh=dict(hc=-0.5, tot=3.0), hc={-0.5: [1.9, 2.0]}, tot={2.5: [1.541, 2.5], 2.75: [1.667, 2.24], 3.0: [1.862, 1.971], 3.25: [2.11, 1.741]}, h1={4.5: [1.9, 1.9]})
-    b365 = dict(tot={2.5: [1.53, 2.4], 2.75: [1.9, 1.95], 3.0: [1.93, 1.93], 3.25: [2.08, 1.73]}, hc={-0.5: [2.04, None]})
-    r = Q.soi(dict(Pinnacle=P, bet365=b365, Stake=dict(hc={-0.5: [1.98, 1.85]})), (4.5, 0.6))
+    gay = dict(tot={2.5: [1.53, 2.4], 2.75: [1.9, 1.95], 3.0: [1.93, 1.93], 3.25: [2.08, 1.73]}, hc={-0.5: [2.04, None]})
+    r = Q.soi({'Pinnacle': P, '1xBet': gay, 'Stake': dict(hc={-0.5: [1.98, 1.85]})}, (4.5, 0.6))
+    ok &= not Q.soi(dict(Pinnacle=P, bet365=dict(hc={-0.5: [2.04, 1.85]})))['chon']        # 30/12: không vào ở bet365
     ok &= [(k['mk'], k['side'], k['line'], k['odds'], k['nha']) for k in r['chon']] == [('h1', 0, 4.5, 1.9, 'Pinnacle')] and gan(r['xet']['h1'][1], .55)
     r = Q.soi(dict(Pinnacle=P, Stake=dict(hc={-0.5: [2.04, 1.85]})))
     ok &= [(k['mk'], k['side'], k['odds'], k['nha']) for k in r['chon']] == [('hc', 0, 2.04, 'Stake')] and gan(r['chon'][0]['ev'], 2.04 * 2 / 3.9 - 1) and 'h1' in r['thieu'] and 'card' not in Q.NHOM and len(Q.NHOM) == 10

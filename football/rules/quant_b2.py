@@ -11,7 +11,8 @@ không ghi 9 tab kèo. Phần cũ (rules/quant_b.py: 150 kèo chấp bàn, máy 
       3. góc cả trận, góc từng đội, chấp góc: nửa giá Pinnacle, nửa mô hình góc (góc và cú sút 15 trận + giá bàn, học trên
          38.967 trận).
       4. góc hiệp 1: nửa giá Pinnacle, nửa máy hiện tại, chỉ ở mốc máy đã chấm.
-  • Giá vào: soi MỌI mốc, hai cửa, của Pinnacle, 1xBet, Stake, bet365; lấy giá cao nhất. Mỗi trận mỗi loại tối đa một kèo, EV cao nhất và từ 2%.
+  • Giá vào: soi MỌI mốc, hai cửa, của Pinnacle, 1xBet, Stake; lấy giá cao nhất. Mỗi trận mỗi loại tối đa một kèo, EV cao nhất và từ 2%.
+    Từ 30/12/2026 không vào ở bet365: nguồn giá ghi tên 'bet365.us' và chỉ khớp 12/30 mốc với nguồn khác. Sổ lúc đó chưa có kèo nào ở nhà này.
     Chỉ mốc Pinnacle đang mở, giá hợp lý 40–60% (vùng đã thử trên trận cũ). Nhà khác lệch Pinnacle quá 5 điểm ở mốc đó, hoặc mốc đó lạc quá 3 điểm so với
     các mốc còn lại của chính nhà đó, thì coi là giá cũ chưa sửa, không lấy.
   • Tuổi giá (Nam 29/12/2026 02:04, từ lượt chốt sau đó): trang Pinnacle công khai có thể cũ tới 15 phút trong khi nhà khác gần như không trễ. Lúc
@@ -61,6 +62,7 @@ from rules import quant_b as QB                                         # noqa: 
 TU, DEN, EV_MIN = '2026-12-29', '2027-06-30', 0.02
 DU_CHUNG = 150                          # Nam 28/12 15:34: đủ 150 kèo tự lọc, có lời thì mới sang bước tiếp theo
 DU_KEO = {1: 50, 2: 150, 3: 150, 4: 150}
+KHONG_MUA = ('bet365',)                  # vẫn lấy giá để so, không chọn kèo ở đây
 TUOI_MAX, HAN_CHO = 180, 18              # giây giá Pinnacle được cũ lúc chốt; phút trước giờ đá thì thôi đợi bản mới
 P_MIN, P_MAX, LECH_MAX, LECH_BANG, THIEU_MAX, PHUT = 0.40, 0.60, 0.05, 0.03, 0.10, 10
 SO = ROOT / 'results' / 'quant_b2.json'
@@ -439,6 +441,8 @@ def soi(gia, may_h1=None, pd=None):
         tot = None
         for m, (p, pin) in cb[mk].items():
             for nha, b in gia.items():
+                if nha in KHONG_MUA:
+                    continue
                 g = b.get(mk, {}).get(m)
                 rieng = _cong_bang(g)
                 if rieng is None or abs(rieng - pin) > LECH_MAX:        # thiếu một cửa hoặc lệch quá: không tin mốc này của nhà đó
@@ -610,7 +614,7 @@ def muc_tin(keo, chot=False, so=None, q=None):
             ra.append('• Không vào vì giá Pinnacle cũ, không kịp làm mới: ' + ', '.join(tre) + '.')
         if trong:
             ra.append('• Chưa có giá để soi: ' + ', '.join(trong) + '.')
-        nha = [n for n in ('Pinnacle', '1xBet', 'Stake', 'bet365') if any(n in (q.get(o['mid']) or {}).get('nha', ()) for o in hc)]
+        nha = [n for n in ('Pinnacle', '1xBet', 'Stake') if any(n in (q.get(o['mid']) or {}).get('nha', ()) for o in hc)]
         if nha:
             ra.append(f"• Đã soi {len(NHOM)} loại kèo mỗi trận ở {', '.join(nha)}" + ('; ' + '; '.join(thieu) if thieu else '')
                       + (f"; lỗi lấy giá {', '.join(sorted(loi))}" if loi else '') + '.')
