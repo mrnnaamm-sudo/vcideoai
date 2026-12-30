@@ -886,7 +886,7 @@ def doc_kho(kho=None):
 D_NHOM, D_NGAY, D_TUAN, D_CT = 6, 16, 33, 48     # dòng đầu của bốn bảng
 SO_NGAY, SO_TUAN, HET_DONG = 14, 12, 3000
 DAU_NHOM = ['Nhóm kèo', '', '', 'Kèo đã chọn', 'Đo xong', 'Cần đủ', 'Lãi lỗ (1R mỗi kèo)', 'Giá vào so với giá hợp lý sát giờ', 'Xét bằng', 'Trung bình', 'Khoảng 98,75%', 'Đọc']
-DAU_RR = ['Trận đã soi', 'Kèo vào lúc T−20', 'Thắng – hoàn – thua', 'RR T−20', 'Kèo rung', 'Thắng – hoàn – thua, kèo rung', 'RR kèo rung', 'RR cộng cả hai', 'RR cộng dồn', 'Còn chờ kết quả', '']
+DAU_RR = ['Trận đã soi', 'Kèo vào lúc T−20', 'Thắng – hoàn – thua', 'RR T−20', 'Kèo rung', 'Thắng – hoàn – thua, kèo rung', 'RR kèo rung', 'RR cộng cả hai', 'RR cộng dồn', 'Còn chờ kết quả', 'Chỉ đo giá, RR tính riêng']
 DAU_CT = ['Lúc', 'Giờ đá (VN)', 'Giải', 'Trận', 'Kèo', 'Nhà cái', 'Giá', 'Giá hợp lý', 'Lời dự kiến', 'Giá hợp lý sát giờ đá', 'Kết quả', 'RR (1R)']
 
 
@@ -920,7 +920,7 @@ def bang(tran, luc=None):
     o['A1'] = 'QUANT B • CHẠY THỬ (chưa áp vào kèo thật)'
     o['A2'] = ('Chạy trên giấy từ trận 29/12/2026, đủ 9 tab kèo, không có kèo thẻ, mỗi kèo 1R. Phân tích trước trận: dự kiến, không tính RR. Chốt T−20: kèo vào. '
                'Từ 31/12/2026 kèo T−20 chọn theo giá 18 nhà, đếm lại từ 0; dòng "Cách cũ" là cách ba nhà, ghi ngầm để so, từ 31/12 không cộng RR. '
-               'Dòng "Chỉ đo giá" là kèo chấp bàn máy chọn, chỉ để xem giá có đi theo máy không, không phải kèo để vào. Kèo T−20 và kèo rung mỗi bên đo đủ 150 kèo riêng, bên nào có lời thì bên đó mới sang bước tiếp theo. Không cộng vào RR của các tab kèo.')
+               'Dòng "Chỉ đo giá" là kèo chấp bàn máy chọn, chỉ để xem giá có đi theo máy không, không phải kèo để vào; có RR 1R mỗi kèo nhưng tính riêng, không cộng vào RR T−20 và kèo rung. Kèo T−20 và kèo rung mỗi bên đo đủ 150 kèo riêng, bên nào có lời thì bên đó mới sang bước tiếp theo. Không cộng vào RR của các tab kèo.')
     o[f'A{D_NHOM - 2}'] = '1. TỪNG NHÓM KÈO'
     dong(D_NHOM - 1, DAU_NHOM)
     for i, n in enumerate(TEN_NHOM):
@@ -938,7 +938,7 @@ def bang(tran, luc=None):
                                       f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
     do = {i: m['do'] for i, m in tran.items() if 'do' in m}
     nhan, n, _, tb, kh = QB.xet(do, luc)
-    dong(D_NHOM + len(TEN_NHOM) + 2, ['Đo riêng chấp bàn: máy có biết trước giá không', '', '', str(len(do)), str(n), str(QB.DU_KEO), 'Không tính', '—', 'Giá đi về phía máy', pt(tb),
+    dong(D_NHOM + len(TEN_NHOM) + 2, ['Đo riêng chấp bàn: máy có biết trước giá không', '', '', str(len(do)), str(n), str(QB.DU_KEO), rr(do.values()), '—', 'Giá đi về phía máy', pt(tb),
                                       f'{pt(kh[0])} tới {pt(kh[1])} (95%)' if kh else 'Chưa đủ 10 trận', 'Chưa kết luận' if nhan.startswith('ĐANG') else nhan])
     c = chung(so_cu)
     dong(D_NHOM + len(TEN_NHOM) + 3, ['Cách cũ, ba nhà, ghi ngầm để so', '', '', str(sum(len(r['chon']) for r in so_cu.values())), str(c['n']), str(DU_CHUNG), f"{_so(c['rr'], 2)}R" if c['n'] else '—',
@@ -946,7 +946,7 @@ def bang(tran, luc=None):
                                       f"{pt(c['khoang'][0])} tới {pt(c['khoang'][1])} (95%)" if c['khoang'] else 'Chưa đủ 10 trận', 'Chưa kết luận' if c['n'] < DU_CHUNG else c['nhan']])
 
     def bang_rr(d0, so_dong, ky):                                       # ky: ngày → khóa kỳ; mới nhất ở trên
-        cac = sorted({ky(ngay[i]) for i in tran if i in so or i in rung}, reverse=True)
+        cac = sorted({ky(ngay[i]) for i in tran if i in so or i in rung or i in do}, reverse=True)
         for j in range(so_dong):
             if j >= len(cac):
                 dong(d0 + j, [])
@@ -955,7 +955,8 @@ def bang(tran, luc=None):
             trong, toi = [i for i in tran if ky(ngay[i]) == k], [i for i in tran if ky(ngay[i]) <= k]
             a, b = [x for i in trong if i in so for x in so[i]['chon']], [x for i in trong for x in rung.get(i, ())]
             cd = [x for i in toi if i in so for x in so[i]['chon']] + [x for i in toi for x in rung.get(i, ())]
-            dong(d0 + j, [k[1], str(sum(i in so for i in trong)), str(len(a)), thb(a), rr(a), str(len(b)), thb(b), rr(b), rr(a + b), rr(cd), str(sum('rr' not in x for x in a + b))])
+            dong(d0 + j, [k[1], str(sum(i in so for i in trong)), str(len(a)), thb(a), rr(a), str(len(b)), thb(b), rr(b), rr(a + b), rr(cd), str(sum('rr' not in x for x in a + b)),
+                          f'{len(d)} kèo, {rr(d)}' if (d := [do[i] for i in trong if i in do and 'rr' in do[i]]) else '—'])
     thu2 = lambda n: dt.date.fromisoformat(n) - dt.timedelta(days=dt.date.fromisoformat(n).weekday())
     o[f'A{D_NGAY - 2}'] = f'2. RR TỪNG NGÀY ({SO_NGAY} ngày gần nhất)'
     dong(D_NGAY - 1, ['Ngày', *DAU_RR])
@@ -986,7 +987,7 @@ def bang(tran, luc=None):
             ds.append(['Kèo rung', *dau, k['cua'], k['nha'], _gia(k['odds']), _gia(1 / k['p']), pt(k['ev']), '—', k.get('kq') or 'Chờ kết quả', _so(k['rr'], 2) + 'R' if 'rr' in k else '—'])
         if k := m.get('do'):
             ds.append(['Chỉ đo giá', *dau, ten_keo(m['lab'], dict(k, mk='hc')), 'Pinnacle', _gia(k['odds']), _gia(1 / k['pf']), '—',
-                       _gia(1 / k['dong']['pf']) if 'dong' in k else 'Thiếu giá' if qua else 'Chờ giờ đá', k.get('kq') or 'Chờ kết quả', 'Không tính'])
+                       _gia(1 / k['dong']['pf']) if 'dong' in k else 'Thiếu giá' if qua else 'Chờ giờ đá', k.get('kq') or 'Chờ kết quả', rr([k])])
         for d in ds:
             if r < HET_DONG:
                 dong(r, d)
@@ -1004,6 +1005,20 @@ def chieu_cao(o):
             for r, cao in ((1, 32), (2, 42), *((d - 1, 38) for d in (D_NHOM, D_NGAY, D_TUAN, D_CT)))] + [{'autoResizeDimensions': dict(dimensions=dong(D_CT, cuoi))}]
 
 
+# Màu bảng chi tiết theo cột 'Lúc' (Nam 30/12/2026 22:28 "làm màu vào để t còn phân biệt"): (màu ô đầu, màu cả dòng)
+MAU = {'Dự kiến': ('D0D5DB', 'F3F4F6'), 'Vào T−20': ('8FD19E', 'E3F5E7'), 'Kèo rung': ('F9BE7C', 'FEF0DD'), 'Chỉ đo giá': ('93C1F0', 'E4F0FC'), 'Cách cũ, ngầm': ('C9B3E6', 'F2ECFA')}
+
+
+def to_mau():
+    """Requests thêm luật tô màu tự động, chỉ gửi MỘT lần cho mỗi tab; dòng mới, dòng đổi chỗ tự có màu. Luật đứng trước thắng nên ô đầu ghi trước."""
+    mau = lambda h: dict(zip(('red', 'green', 'blue'), (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))))
+    luat = [(ten, m[j], cot, j == 0) for j, cot in ((0, 1), (1, 12)) for ten, m in MAU.items()]
+    return [{'addConditionalFormatRule': dict(index=i, rule=dict(
+        ranges=[dict(sheetId=SHEET, startRowIndex=D_CT - 1, endRowIndex=HET_DONG, startColumnIndex=0, endColumnIndex=cot)],
+        booleanRule=dict(condition=dict(type='CUSTOM_FORMULA', values=[dict(userEnteredValue=f'=$A{D_CT}="{ten}"')]),
+                         format=dict(backgroundColor=mau(m), **({'textFormat': dict(bold=True)} if dam else {})))))} for i, (ten, m, cot, dam) in enumerate(luat)]
+
+
 def dung_tab(doi=False):
     """Requests tạo tab và định dạng, chỉ dùng một lần. doi=True: tab đã có, xếp lại bố cục."""
     ra = QB.khung_tab(SHEET, TAB, 12, [D_NHOM, D_NGAY, D_TUAN, D_CT], [(D_NHOM, len(TEN_NHOM) + 4), (D_NGAY, SO_NGAY), (D_TUAN, SO_TUAN)],
@@ -1013,7 +1028,7 @@ def dung_tab(doi=False):
         ten = lambda i, t, **kw: {'updateSheetProperties': dict(properties=dict(sheetId=i, title=t, **kw), fields=','.join(('title', *kw)))}
         ra[:1] = [ten(SHEET_CU, 'Quant B chạy thử (bản cũ)', hidden=True), ten(SHEET, TAB), {'updateSheetProperties': dict(properties=dict(sheetId=SHEET, gridProperties=dict(rowCount=HET_DONG)), fields='gridProperties.rowCount')},
                   {'unmergeCells': dict(range=ca)}, {'updateCells': dict(range=ca, fields='userEnteredFormat')}]
-    return ra
+    return ra if doi else ra + to_mau()                                 # đổi bố cục không xóa luật màu đã có
 
 
 def main(argv):
@@ -1024,6 +1039,9 @@ def main(argv):
         return
     if argv[:1] in (['dung-tab'], ['doi-tab']):
         Path(argv[1]).write_text(json.dumps([dict(requests=dung_tab(argv[0] == 'doi-tab'))], ensure_ascii=False), encoding='utf-8')
+        return
+    if argv[:1] == ['mau']:                                             # mau <tệp>: luật tô màu bảng chi tiết, gửi một lần
+        Path(argv[1]).write_text(json.dumps([dict(requests=to_mau())], ensure_ascii=False), encoding='utf-8')
         return
     if argv[:1] == ['gom']:                                             # gom [ngày cần soi bổ sung,...]
         print(f"Quant B: gom {gom(soi_ngay=argv[1].split(',') if len(argv) > 1 else ())} trận có thay đổi vào kho chung")

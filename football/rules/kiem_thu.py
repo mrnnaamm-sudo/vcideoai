@@ -4095,13 +4095,13 @@ def _ca_quant_b2():
         t = Q.bang(Q.doc_kho(kho), luc)
         ok &= [t[f'{c}16'] for c in 'CDEHIJK'] == ['1', '1 – 0 – 0', '+1,04R', '+0,55R', '+1,59R', '+1,59R', '0'] and t['A33'] == '28/12–03/01/2027' and t['I33'] == '+1,59R'
         ok &= [t[f'{c}49'] for c in 'AKL'] == ['Dự kiến', 'Thắng', 'Không tính'] and [t[f'{c}50'] for c in 'AKL'] == ['Vào T−20', 'Thắng', '+1,04R'] and [t[f'E{i}'] for i in (10, 11, 13)] == ['0', '1', '1']
-        # phần đo chấp bàn (rules/quant_b.py) gộp vào cùng tab (Nam 28/12 16:30): không tính RR, không đổi các số khác
+        # phần đo chấp bàn (rules/quant_b.py) gộp vào cùng tab (Nam 28/12 16:30): RR tính riêng (Nam 30/12 22:28), không đổi các số khác
         do = dict(ten, side=0, line=-0.5, odds=2.0, t='C', ev=.03, pf=.5, b=True, dong=dict(odds=1.9, pf=.51, luc=''), kq='Thắng', rr=1.0)
         ghi(a / 'quant_b.json', dict(keo=dict(PL1=do, PL7=dict(ten, bo='EV dưới 2%'))))
         ok &= Q.gom(a, kho) == 1 and Q.gom(a, kho) == 0
         t2 = Q.bang(Q.doc_kho(kho), luc)
-        ok &= [t2[f'{c}12'] for c in 'DEFGJL'] == ['1', '1', '150', 'Không tính', '+2,0%', 'Chưa kết luận'] and [t2[f'{c}52'] for c in 'AEHJKL'] == \
-            ['Chỉ đo giá', 'Hull City -0,5', '2,00', '1,961', 'Thắng', 'Không tính'] and all(t[k] == t2[k] for k in t if int(k[1:]) != 12 and int(k[1:]) < 52)
+        ok &= [t2[f'{c}12'] for c in 'DEFGJL'] == ['1', '1', '150', '+1,00R', '+2,0%', 'Chưa kết luận'] and [t2[f'{c}52'] for c in 'AEHJKL'] == \
+            ['Chỉ đo giá', 'Hull City -0,5', '2,00', '1,961', 'Thắng', '+1,00R'] and [t[f'L{i}'] for i in (16, 33)] == ['—'] * 2 and [t2[f'L{i}'] for i in (16, 33)] == ['1 kèo, +1,00R'] * 2 and all(t[k] == t2[k] for k in t if int(k[1:]) != 12 and int(k[1:]) < 52 and k not in ('L16', 'L33'))
     # kèo rung Quant B có mặt trong tin giờ nghỉ (Nam 29/12 06:46): kèo, giá, giá tối thiểu, nhắc trùng kèo rung chính, không có thì nói rõ
     r1 = dict(tab='PL', nha='Hull City', khach='Leeds United', kick='2026-12-29T19:30:00Z', trang_thai='ĐỦ GIÁ', keo=[
         dict(mk='chc', cua='Leeds United +2,5 góc (tính từ hiệp 2)', odds=1.99, p=.537, ev=.069, vao=True), dict(mk='tgn', cua='Xỉu 10 góc Hull City (cả trận)', odds=1.8, p=.5717, ev=.029, vao=False),
@@ -4115,6 +4115,9 @@ def _ca_quant_b2():
         m = Q.tin_rung([r1, r2, r3], d)
     ok &= len(m) == 6 and m[5] == du and t['F11'] == '150' and '@1,99 Pinnacle, chỉ vào khi giá từ 1,90 (đã có ở kèo rung chính' in m[1] and m[2].endswith('@1,80 Pinnacle, chỉ vào khi giá từ 1,79') \
         and 'không có kèo nào đủ lời' in m[3] and 'chưa có giá live mới' in m[4] and Q.tin_rung([dict(r1, kick='2026-12-28T10:00:00Z')]) == []
+    m = [r['addConditionalFormatRule'] for r in Q.to_mau()]              # màu bảng chi tiết (Nam 30/12 22:28): mỗi loại dòng một màu, ô đầu đậm hơn đứng trước
+    ok &= [x['index'] for x in m] == list(range(10)) and all(f'=$A48="{t[f"A{i}"]}"' in str(m) for i in range(48, 52)) and 'addConditionalFormatRule' not in str(Q.dung_tab(True))
+    ok &= {x['rule']['ranges'][0]['sheetId'] for x in m} == {212} and len({str(x['rule']['booleanRule']['format']['backgroundColor']) for x in m}) == 10
     ok &= Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
     return bool(ok)
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
