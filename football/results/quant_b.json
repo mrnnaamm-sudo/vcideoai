@@ -136,19 +136,27 @@
   "PL5795586": {
    "tab": "PL",
    "lab": "Coventry City (Nhà) – Brentford (Khách)",
-   "kick": "2026-12-30T19:30:00Z",
+   "kick": "2026-12-30T19:30:00.000Z",
    "side": 0,
    "line": 0.5,
    "odds": 2.02,
    "t": "C",
    "ev": 0.020575526138455258,
    "pf": 0.4766839378238342,
-   "b": false
+   "b": false,
+   "dong": {
+    "odds": 2.12,
+    "pf": 0.4600101884870097,
+    "luc": "2026-12-30T19:29:38Z",
+    "moc": "2026-12-30T19:29:36Z"
+   },
+   "kq": "Thua",
+   "rr": -1.0
   },
   "PL5795587": {
    "tab": "PL",
    "lab": "Crystal Palace (Nhà) – AFC Bournemouth (Khách)",
-   "kick": "2026-12-30T19:30:00Z",
+   "kick": "2026-12-30T19:30:00.000Z",
    "side": 1,
    "line": 0.5,
    "odds": 1.943,
@@ -159,31 +167,47 @@
   "PL5795589": {
    "tab": "PL",
    "lab": "Fulham (Nhà) – Arsenal (Khách)",
-   "kick": "2026-12-30T19:30:00Z",
+   "kick": "2026-12-30T19:30:00.000Z",
    "side": 0,
    "line": 1.0,
    "odds": 2.06,
    "t": "C+",
    "ev": 0.14921023658265375,
    "pf": 0.46811257423186164,
-   "b": true
+   "b": true,
+   "dong": {
+    "odds": 1.952,
+    "pf": 0.5024216161101198,
+    "luc": "2026-12-30T19:29:38Z",
+    "moc": "2026-12-30T19:29:36Z"
+   },
+   "kq": "Hoàn",
+   "rr": 0.0
   },
   "PL5795592": {
    "tab": "PL",
    "lab": "Manchester United (Nhà) – Sunderland (Khách)",
-   "kick": "2026-12-30T19:30:00Z",
+   "kick": "2026-12-30T19:30:00.000Z",
    "side": 1,
    "line": -1.0,
    "odds": 1.847,
    "t": "C+",
    "ev": 0.16573244733521642,
    "pf": 0.5211304122374903,
-   "b": true
+   "b": true,
+   "dong": {
+    "odds": 2.12,
+    "pf": 0.46274708565636086,
+    "luc": "2026-12-30T19:29:38Z",
+    "moc": "2026-12-30T19:29:36Z"
+   },
+   "kq": "Thua",
+   "rr": -1.0
   },
   "PL5795593": {
    "tab": "PL",
    "lab": "Newcastle United (Nhà) – Nottingham Forest (Khách)",
-   "kick": "2026-12-30T19:30:00Z",
+   "kick": "2026-12-30T19:30:00.000Z",
    "side": 1,
    "line": -0.25,
    "odds": 1.98,
@@ -194,7 +218,7 @@
   "PL5795585": {
    "tab": "PL",
    "lab": "Aston Villa (Nhà) – Liverpool (Khách)",
-   "kick": "2026-12-30T20:15:00Z",
+   "kick": "2026-12-30T20:15:00.000Z",
    "side": 0,
    "line": 0.0,
    "odds": 1.98,
@@ -205,26 +229,182 @@
   "PL5795591": {
    "tab": "PL",
    "lab": "Ipswich Town (Nhà) – Chelsea (Khách)",
-   "kick": "2026-12-30T20:15:00Z",
+   "kick": "2026-12-30T20:15:00.000Z",
    "side": 0,
    "line": 0.75,
    "odds": 2.02,
    "t": "C",
    "ev": 0.07023214063645034,
    "pf": 0.4766839378238342,
-   "b": false
+   "b": false,
+   "dong": {
+    "odds": 1.99,
+    "pf": 0.4929936305732484,
+    "luc": "2026-12-30T20:14:02Z",
+    "moc": "2026-12-30T20:10:49Z"
+   },
+   "kq": "Thua",
+   "rr": -1.0
   },
   "PT5887718": {
    "tab": "PT",
    "lab": "Estoril (Nhà) – Alverca (Khách)",
-   "kick": "2026-12-30T20:15:00Z",
+   "kick": "2026-12-30T20:15:00.000Z",
    "side": 1,
    "line": 0.0,
    "odds": 1.962,
    "t": "B",
    "ev": 0.06035832142325215,
    "pf": 0.48999220171562247,
+   "b": false,
+   "dong": {
+    "odds": 1.82,
+    "pf": 0.5368956743002545,
+    "luc": "2026-12-30T20:14:08Z",
+    "moc": "2026-12-30T20:11:52Z"
+   },
+   "kq": "Hoàn",
+   "rr": 0.0
+  },
+  "PL5795600": {
+   "tab": "PL",
+   "lab": "Leeds United (Nhà) – Everton (Khách)",
+   "kick": "2027-01-01T20:00:00Z",
+   "side": 1,
+   "line": -0.5,
+   "odds": 2.08,
+   "t": "C",
+   "ev": -0.009999452766694228,
+   "bo": "EV dưới 2%"
+  },
+  "PL5795598": {
+   "tab": "PL",
+   "lab": "Brighton & Hove Albion (Nhà) – Manchester United (Khách)",
+   "kick": "2027-01-02T12:30:00Z",
+   "side": 0,
+   "line": -0.75,
+   "odds": 1.84,
+   "t": "C",
+   "ev": -0.03266142216425627,
+   "bo": "EV dưới 2%"
+  },
+  "PL5795596": {
+   "tab": "PL",
+   "lab": "Arsenal (Nhà) – Ipswich Town (Khách)",
+   "kick": "2027-01-02T15:00:00Z",
+   "side": 1,
+   "line": -2.0,
+   "odds": 1.901,
+   "t": "C+",
+   "ev": 0.23496929048265325,
+   "pf": 0.5044316996871742,
+   "b": true
+  },
+  "PL5795597": {
+   "tab": "PL",
+   "lab": "Brentford (Nhà) – Crystal Palace (Khách)",
+   "kick": "2027-01-02T15:00:00Z",
+   "side": 1,
+   "line": -0.75,
+   "odds": 2.04,
+   "t": "B",
+   "ev": 0.07376059134894808,
+   "pf": 0.4715025906735752,
    "b": false
+  },
+  "PL5795601": {
+   "tab": "PL",
+   "lab": "Liverpool (Nhà) – Coventry City (Khách)",
+   "kick": "2027-01-02T15:00:00Z",
+   "side": 1,
+   "line": -1.75,
+   "odds": 1.98,
+   "t": "C+",
+   "ev": 0.16106863900053203,
+   "pf": 0.4837027379400261,
+   "b": true
+  },
+  "PL5795603": {
+   "tab": "PL",
+   "lab": "Nottingham Forest (Nhà) – Fulham (Khách)",
+   "kick": "2027-01-02T15:00:00Z",
+   "side": 1,
+   "line": -0.5,
+   "odds": 1.926,
+   "t": "C+",
+   "ev": 0.052464609348807256,
+   "pf": 0.5,
+   "b": false
+  },
+  "PL5795604": {
+   "tab": "PL",
+   "lab": "Sunderland (Nhà) – Hull City (Khách)",
+   "kick": "2027-01-02T15:00:00Z",
+   "side": 1,
+   "line": -0.5,
+   "odds": 1.833,
+   "t": "B",
+   "ev": 0.08229547922190772,
+   "pf": 0.5254983173699197,
+   "b": true
+  },
+  "LL5868187": {
+   "tab": "LL",
+   "lab": "Rayo Vallecano (Nhà) – Atlético Madrid (Khách)",
+   "kick": "2027-01-02T13:00:00Z",
+   "side": 0,
+   "line": 0.75,
+   "odds": 2.01,
+   "t": "C+",
+   "ev": 0.20142065342531623,
+   "pf": 0.48606494502684733,
+   "b": true
+  },
+  "LL5868184": {
+   "tab": "LL",
+   "lab": "Levante (Nhà) – Valencia (Khách)",
+   "kick": "2027-01-02T15:15:00Z",
+   "side": 0,
+   "line": 0.0,
+   "odds": 1.909,
+   "t": "C+",
+   "ev": 0.045404151636552204,
+   "pf": 0.5116398055768739,
+   "b": false
+  },
+  "SA5749802": {
+   "tab": "SA",
+   "lab": "Cagliari (Nhà) – Genoa (Khách)",
+   "kick": "2027-01-02T11:30:00Z",
+   "side": 1,
+   "line": 0.0,
+   "odds": 2.02,
+   "t": "C",
+   "ev": -0.015125125811530138,
+   "bo": "EV dưới 2%"
+  },
+  "SA5749804": {
+   "tab": "SA",
+   "lab": "Fiorentina (Nhà) – Lazio (Khách)",
+   "kick": "2027-01-02T14:00:00Z",
+   "side": 1,
+   "line": 0.25,
+   "odds": 1.794,
+   "t": "C+",
+   "ev": 0.03654766247327612,
+   "pf": 0.545131845841785,
+   "b": false
+  },
+  "SA5749808": {
+   "tab": "SA",
+   "lab": "Torino (Nhà) – Venezia (Khách)",
+   "kick": "2027-01-02T14:00:00Z",
+   "side": 0,
+   "line": -0.25,
+   "odds": 1.98,
+   "t": "C",
+   "ev": -0.007963543810034612,
+   "bo": "EV dưới 2%"
   }
  }
 }

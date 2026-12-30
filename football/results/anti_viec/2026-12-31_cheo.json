@@ -1,0 +1,1467 @@
+[
+ {
+  "mid": "PL5795586",
+  "tran": "Coventry City – Brentford",
+  "tab": "PL",
+  "so_lan_tim_nhom": 278,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    2
+   ],
+   "ft": [
+    1,
+    3
+   ],
+   "goc_h1": [
+    0,
+    7
+   ],
+   "goc_ft": [
+    2,
+    9
+   ],
+   "the": [
+    4,
+    1
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    1,
+    2
+   ],
+   "ft": [
+    1,
+    3
+   ],
+   "goc_h1": [
+    0,
+    7
+   ],
+   "goc_ft": [
+    2,
+    9
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Frank Onyeka",
+     "doi": "nha",
+     "phut": 10,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Frank Onyeka",
+     "doi": "nha",
+     "phut": 66,
+     "loai": "vang_thu_hai",
+     "tren_san": true
+    },
+    {
+     "ten": "Stephen Mfuni",
+     "doi": "nha",
+     "phut": 76,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Michael Kayode",
+     "doi": "khach",
+     "phut": 83,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyXvYuwiUxUk9XmBWAarDnVZlUxi8D52xZ67JK65DG-92vvFGBTW-oz9qTckjjjZPjAt3_CC75iT5YqOq5qQSyFYUryJiRd-LfOdrr5UaxFFyTJt_ZP4pqZS9Qv580Nv4dTFWNDDgYynMwDjFJPE2KBUqP8zs1GIHFZcSVrEa0PshjAQBHpX2rTNXgoQN3i_IFmn_Z4keTrLDKd2z7uZhoRH2som02ZfLpGu3o7pQ212nQMMa3pxbMxhe0FIaa",
+     "trich": "Coventry City 1-3 Brentford; Half-time score: 1-2.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXsZau50RTocA_y4p1An1RLYCH3H96AAGoB05qAC9AUq4H50XtRN-VFPK6FQj5nNNSE2DCtJAaJZUUeDc0CHSx_zedkaMuWL1cUsr7uKFYlUu3G_xiXMRodhGHkbw9HQfCnOVX4fLLHVbZqKBavswJH9uM3mfRFZ8Y2GvBByUG4jpY9x16cd8V2uxmbA8o-mMNmVmzrw==",
+     "trich": "Ty so sau hiep 1: Coventry 1 - 2 Brentford.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "ft",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyXvYuwiUxUk9XmBWAarDnVZlUxi8D52xZ67JK65DG-92vvFGBTW-oz9qTckjjjZPjAt3_CC75iT5YqOq5qQSyFYUryJiRd-LfOdrr5UaxFFyTJt_ZP4pqZS9Qv580Nv4dTFWNDDgYynMwDjFJPE2KBUqP8zs1GIHFZcSVrEa0PshjAQBHpX2rTNXgoQN3i_IFmn_Z4keTrLDKd2z7uZhoRH2som02ZfLpGu3o7pQ212nQMMa3pxbMxhe0FIaa",
+     "trich": "Coventry City 1-3 Brentford; Jaidon Anthony (5'), Jack Rudoni (27'), Igor Thiago (45' pen.), Fabio Carvalho (87').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY3CqYFO99_be892fqlrOrPMWZtio4OdSn47KUO-u6fdmdq1ptWFMWDdfXlLYym1pYuKQiPNgSZH5WjTFNwe15zCx8H3ZpfK_Tuf1GVOS4Rp948L0LMjWNyjicQsvTcwXLJEVoINRcvf0C1_KEl1B_8cOfibOwU3hXLKDkPmiiTRzlzDq4-Q4Q-w0iS5WZmD61LsbU",
+     "trich": "On 30 December 2026, Brentford defeated Coventry City 3-1 at the Coventry Building Society Arena.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Sofascore",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEV5BsXLafQgip2C74k6eC3EgIeidJCXHrlyZjEvQFKGQLXt9SkBfL4lJujPizUmSqqc1T1RAL3293LJYZBEIYnGoo_aySGvUAGpky-bRlEpWR-rWGLXRF-8nHM3tytMRGp8CM9TGPd9U9kFkdBOH596TS1yNQjnhI-YIOOp_fJRx_g6jDjzVIgmvaPBCRmq75_wrITjcpB",
+     "trich": "At half-time of Coventry City vs. Brentford on December 30, 2026, Brentford had won 7 first-half corners while Coventry had 0 (half-time corner count 7-0 in favor of Brentford).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXsZau50RTocA_y4p1An1RLYCH3H96AAGoB05qAC9AUq4H50XtRN-VFPK6FQj5nNNSE2DCtJAaJZUUeDc0CHSx_zedkaMuWL1cUsr7uKFYlUu3G_xiXMRodhGHkbw9HQfCnOVX4fLLHVbZqKBavswJH9uM3mfRFZ8Y2GvBByUG4jpY9x16cd8V2uxmbA8o-mMNmVmzrw==",
+     "trich": "Phat goc trong hiep 1: Brentford duoc huong 7 qua phat goc, Coventry chua duoc huong qua phat goc nao (tinh den phut 39 truoc khi khep lai hiep 1).",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwGy0QmoxCTqW7yqrWcwAvxs7e3n-f_6AMmlh-qDWrQTvvVxXgGecc2DpVMctQZb5DxZanGWx1CtRlhxmwTq0Uh0g1wa6INk9LTYneIbPiZH7c1h2X54dKRkzCjnJ6sMm2c5jX9ud3SKKuhutaH4a2NFTBc9yX3kLQxWiqmuzTvVaV6lASOQQamr7QiZ8pjNC3ls1s-wumLZqwgXjXlz7FV2VFzf0eCFRnSlbIVd8-lj5crjfAPuFTwgUX4O0z",
+     "trich": "Corners: Brentford 9-2 Coventry City.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHqbA6aMBBDRkg7Uw52vnl7eJER_CI7TwdAWI4zVGRW2xMuITb1gCEphyKR5bZad1A2BZy0P2SGrLnaBfB0z4XMsoJOPMxUcu7jTn1CDUdp8ad2XbFhBr8qOHYDoHBglo80KWxP0-8ZIQRQS-3QKb3MwVwXfyoyZAWZpCsb_-5cnweNtGkjNe4GUNF2BaJtAQYeJaZw1A==",
+     "trich": "The corner kick statistics finished with Coventry City 2, Brentford 9.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Sofascore",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhmrjn3VHkzsedZFxVbEMnpvckmfwOzkPeQ2K2zLrWA3k3pXnvug6c480ikdN7hvi6RP07QS65OpevjNcDraGrwRGzQrKMSq1A7JmW8DR1bQyTOnXN3Mwzo1eqtMXYvxwgUl1DHZrrThtEpZUOqXeKYsoCaw318JOAyb37-9T8vKs9aObbKgcgq1fDWh-AI8G6YWnp1sT2",
+     "trich": "Frank Onyeka (Coventry City): booked in 10th minute (handball), second yellow / red card in 66th minute (foul).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Sports Mole",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwiq2jbno26Wvk_c8Jm1He-gfwAd_9kRZF8BVm43BHujr1ZMp71-4e6pcoSxfIo-Nul4H4g5Yxd6fNYjfRp_-lST2dQWiGuNPVpUGC7SWSdkqrdNautqTigLKBVwgt5RuBNyWnMz_OLlJ1pd2_UqQDUOLZtYFJxxSroIviaoidgOjPbZWtC4FeJ5HMRwpaPsGh1I26FSRYiSuhMmblZvc4zKTHy8oi20O4rOrK1wydabWIoMNVpKohSl8vRqZTgk22Sbg=",
+     "trich": "10' Frank Onyeka yellow card; 66' Frank Onyeka second yellow/red card; 76' Stephen Mfuni (Coventry City) booked; 83' Michael Kayode (Brentford) yellow-carded.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGAwFB_tolbwldXZ6b_rjSewQAJdBpbWsfc_1EMb52cC79LSPUNwlMTCPDYvUE2SXNR3QKnW1P3tWAexll_HYCmBz826U9qotCoq19ujXjWw4IFewjdELaRChLjQ25o77FeQd9RbU6ehavYPzq9_gJuoSFz8utZY6G5FcChyFhh307FX2K6JNDihIMSARjQqT-MrXl_",
+     "trich": "Stephen Mfuni (Coventry City) received a yellow card in the 76th minute (played full 90 minutes); Michael Kayode (Brentford) yellow card in the 83rd minute for time-wasting.",
+     "ngay": "2026-12-31"
+    }
+   ],
+   "mau_thuan": [
+    "ft: 365scores.com ghi ty so Coventry City 1-1 Brentford, trong khi VAVEL, Sofascore, The Guardian, Sports Mole, Bao Nghe An va Bao Lam Dong deu ghi 1-3.",
+    "the: BrentfordFC.com ghi Frank Onyeka nhan the vang thu hai o phut 67, con Sofascore va Sports Mole ghi phut 66; Sports Mole cung ghi nham doi cua Onyeka la Brentford o dong the phat du thuc te Onyeka da cho Coventry City."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795587",
+  "tran": "Crystal Palace – AFC Bournemouth",
+  "tab": "PL",
+  "so_lan_tim_nhom": 278,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "Anti thiếu",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    2
+   ],
+   "goc_h1": [
+    1,
+    3
+   ],
+   "goc_ft": [
+    3,
+    7
+   ],
+   "the": [
+    4,
+    2
+   ]
+  },
+  "anti": {
+   "so": 2,
+   "ht": [
+    0,
+    0
+   ],
+   "ft": [
+    0,
+    2
+   ],
+   "goc_h1": null,
+   "goc_ft": [
+    3,
+    7
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "James Hill",
+     "doi": "khach",
+     "phut": 5,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Axel Disasi",
+     "doi": "nha",
+     "phut": 13,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Daichi Kamada",
+     "doi": "nha",
+     "phut": 26,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ryan Christie",
+     "doi": "khach",
+     "phut": 45,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Dean Henderson",
+     "doi": "nha",
+     "phut": 93,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Chris Richards",
+     "doi": "nha",
+     "phut": 95,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "WhoScored",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1F95NGl-6jXPCogXGBP-vMlc42mjK75OiD5LN5umdaCHMIznTwrjgJO5aZgU1pD9ZxOIeSg-SqvxmKUnnMunGZNFcVEXZ7RH-QixD_ohyebCMLGLpLUQ7zBHOgbxYQGgF4Zi7Yu_YboZDONXSrwEZOmIf5ccTRu0kmK6OCFHtI38FVE9P2f9qjdiI_BGYNQk89Y5pRqh1o45TwkGIC4c=",
+     "trich": "Crystal Palace 0-2 Bournemouth (December 30, 2026), Half-time: 0-0.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "Sofascore",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJo4ttG2CzGTFsPFU57b6EBDJsykzYcILB4X4MIKVFPW2mn-pQiwBUon-FEdKGIys7dMqqTfD5hilXyb9eZjIYBN4ftpmuloUiZ17UtM_dArsVbvSaHz2L21PJdX3VXnng2ocf1kDGif9Db1kVFc8y48jXgtLVXPo6JYAP3dEfvqzjJyDw_CPcnHIAUCR8mdHxuxFDEh8=",
+     "trich": "Half-Time Score: 0-0.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "Crystal Palace FC",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCkbX-pF31PgLJadtNzsTmyS6CctiMOK9hjQtilimlgs4rMCpMejJZqkm3uf0D33JZwd8Wy-G-8wIDXD3_lNYHSb7AoUi0uleII7TiJ9azbWXm7PVlOsEJQ6N_gBJHDkTBMN16UMtelYHp8wPfuPFDacbJQcRVCQOkkmY=",
+     "trich": "Crystal Palace wrapped up 2026 with a 2-0 defeat to AFC Bournemouth at Selhurst Park on December 30, 2026 (David Brooks 72', Justin Kluivert stoppage-time penalty).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDkr02wSddrWkfUcnISkwUdQkStkwsvMiavf1pFcJSHjoMLHNgfk8V0mLrPu60CDi18hm-xTpCs30hiXAfEbOa2y4RKYymjCol4d7nNB-pwvHIk6IcOm2wv8mRu1IihEy4jvHL2D4MQtIcxXou5VR0bkuJpITwmPYqc3gfHv1sdhaY5DwvkU5ACbp78vV-xVEGOx53CvGJ3DyCUZEX--Gmbgaj7VO2GQXhCgQW_EYkUddU-Hj4VonCc6I0aATMxTPoZUln9AovbJnOWETyZLr3OEB_MWgDDcOcIKNnIY_MYw==",
+     "trich": "Crystal Palace 0-2 Bournemouth; Wednesday, 30 December 2026.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEtsvw0guHzKmlaVXvzUfaOxQoBHwwhVBIkIrEgGQcWJFZc8tURTZbiYyubpb4kYuSwAa5pBCuqdpT6dYTlng6QvDr4T9brHbSClEeXuyhbeSIMndzjDxbe9ek1NCSsB3iqUo9sEcTXboP_PCGrQOMvD8BfGUw_Oa5s5USK3G7a5TzCVOWmgqyqmoADzlm_3dq6GlP4S-_Pw8bWMWy0",
+     "trich": "Corner kick statistics: Crystal Palace 3 corners, AFC Bournemouth 7 corners.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZZxQ5Ti5RfcX1XkyPafO3LqD7xA1X1sjcBZvO5h1Gm-mzpHhfBl1p6nJleibTofSi1HYYCyaBkLcR0IFmYJU0xa40M3Ig-tEefd8_o7Y61fU1E_fUwbpyrcSPEjvvQSuwQm9XFLJLhEErXPh_kpLKRlx-yK3jI2wXHCDfTKJq49yIZarOE5s2Vw==",
+     "trich": "Corner Kicks: Crystal Palace 3 - 7 Bournemouth.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "TuFutbolero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3WYCxmzg8Z7QTtnkoCVdwJNov9ILPNl364aBdZAkdYzgMsnbC4dAFjFa1NyAjkxIEfYWD296lfFDxy4tv2dULerPapBZSszaLmSZt6FJS6qkqmQ1-u26RQV55MGUEaKtQdx1AAmQvG_j7swix2x4NsE2oGtYh__jWtJD7XlVcRq2HQfZmlgOm73UpuYsEzkM8Y2Q_QQ==",
+     "trich": "Crystal Palace 3 corners, Bournemouth 7 corners (total 10).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Qiumiwu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsLXmNIQjIaXy_2Es3Ij_McMQjqI4vckC55Lwnrn1oOo8mjWXL4P01dsFlg0bvtGIpZ_2-2Hs0FLQyBAyMQKM1R6yt6v5JSCIRdcTtBdXOwItzAL_Y-92GL-wN0npUsQ==",
+     "trich": "Quang cao / thong ke ca tran: Crystal Palace 3 - 7 Bournemouth (tong 10 qua phat goc).",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhIxsD6FlLkLDY8pMzbP_XrM1j-Z-leJBmXqqFWcFPOMRn55I053ZcWa5OeTTQ7TCBq0O_Bo5n6bqjg3lM4Q8UU_u4LJAzvK9RB9zeENRsBzMAGsDDZiZhtmrivS1eqBfY5djDSF12yxODh7fmN6_eexVOJYK92pMmBZbs1vtvu98KkODZ8ceQuPTSRvUKzYiyx7rJiLg=",
+     "trich": "James Hill (5', Bournemouth, subbed off at half-time); Axel Disasi (13', Crystal Palace); Daichi Kamada (26', Crystal Palace); Ryan Christie (45+4', Bournemouth); Dean Henderson (90+3', Crystal Palace); Chris Richards (90+5', Crystal Palace).",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Sohu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVjvWYhixfCKkg-JfSz9OgnP1KdBVskr-HeaW8La9lKLSQtVJ11-yLm0tpJBc6Ot--t_P1pKKeFOwvol5H1SeJ1U1j7TQm-2xbDC6nWhYQz0dh1b4XmrbMdagXYmoQH-LcvxVApHK3gQjWjkJ6cvryeW00VCl3wX16iPa6tr6BZDGxlFWiCw==",
+     "trich": "13' Disasi yellow; 26' Kamada yellow; 45+5' Christie yellow; 90+2' Richards handball penalty (yellow 90+5') & Dean Henderson yellow.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7YcIX0IJznMj9gKhiEebZrb8uwDcA-IFMcuGXRDy9LsP-6Lzzb10R5KMaX-y44FEOubmmiJQRKRq253Hx7AT8m5IDK1hQ9CNu1pkOPtSkLQojx00qerW1fABC8Y9Xtt5QH_WK6tfHMq-umhNo0Ii70BWIwMFtNv0UDLElmmpg_xNyUIzwuHyipC4MTc-3ZFnVeQNousKNjnzeOx80x4RuUACVDnJEeyOcWUWNjT18O89EsoXUrloUEnDUBMgHL41K",
+     "trich": "26' Daichi Kamada yellow card; 90+5' Chris Richards yellow card.",
+     "ngay": "2026-12-30"
+    }
+   ],
+   "mau_thuan": [
+    "ft: Sports Mole ghi nham ket qua 0-1 (bo sot qua phat den 90+2' cua Kluivert), trong khi Crystal Palace FC, Sky Sports, The Guardian, Sofascore, WhoScored va Bao Nghe An deu xac nhan 0-2.",
+    "goc_h1: Sky Sports va VAVEL co moc thong ke 0-3 (trung voi moc phut 13 ma Bao Nghe An, Bao Lam Dong va Bao Da Nang ghi Bournemouth dan 3-0 phat goc), tuy nhien trang chu Crystal Palace FC (cpfc.co.uk) ghi nhan them phat goc cho Bournemouth o phut 27 (Henderson day bong het duong bien ngang) va cho Crystal Palace o phut 35 (Dario Osorio da phat goc, Axel Disasi danh dau chech cot). Cac tuong thuat khong liet ke du tung phut toan bo so phat goc hiep 1 (khi ca tran la 3-7 va hiep 2 da thay 49' Bournemouth, 55' Bournemouth, 74' Palace, 86' Palace, con 1 qua cua Bournemouth khong ro nam o cuoi hiep 1 hay hiep 2), nen goc_h1 giu null de khong bia so.",
+    "goc_ft: Crystal Palace FC (cpfc.co.uk) ghi 1-6, ZeroZero.pt ghi 3-3 va mot ban tin VAVEL ghi 0-3, trong khi The Guardian, Total Football Analysis, TuFutbolero, WhoScored, Qiumiwu va AroundPrague deu ghi Crystal Palace 3 - 7 Bournemouth.",
+    "the: Ajel.sa ghi so the vang la 3-3 trong khi thong ke reddit.com va danh sach chi tiet ghi nhan 4 the cho Crystal Palace (Disasi, Kamada, Henderson, Richards) va 2 the cho Bournemouth (Hill, Christie). Ngoai ra, mot bang tong hop tren Bao Lam Dong/reddit.com ghi 2 the Bournemouth la James Hill va Marcos Senesi, trong khi Bao Nghe An, Bao Da Nang, cpfc.co.uk, Sohu va RotoWire deu xac nhan the thu hai la Ryan Christie (phut 45+4' theo Bao Nghe An/cpfc.co.uk/RotoWire, 45+5' theo Sohu); phut the vang cua Daichi Kamada la 24' theo cpfc.co.uk va 26' theo Bao Nghe An/VAVEL/Sohu."
+   ],
+   "thieu": [
+    {
+     "muc": "goc_h1",
+     "cau_da_tim": [
+      "\"Crystal Palace\" \"Bournemouth\" \"December 30, 2026\" OR \"30 Dec 2026\" corners half time -site:fotmob.com",
+      "site:totalcorner.com Crystal Palace Bournemouth 2026 -site:fotmob.com",
+      "\"Crystal Palace\" OR \"水晶宫\" \"Bournemouth\" OR \"伯恩茅斯\" \"角球\" 2026 12月 -site:fotmob.com",
+      "site:vavel.com \"Crystal Palace\" \"Bournemouth\" 2026 corners cards -site:fotmob.com",
+      "site:baonghean.vn Crystal Palace Bournemouth 2026 -site:fotmob.com",
+      "site:qiumiwu.com 水晶宫 OR \"Crystal Palace\" 伯恩茅斯 OR Bournemouth 2026 -site:fotmob.com",
+      "site:365scores.com Crystal Palace Bournemouth 2026 -site:fotmob.com",
+      "site:sofascore.com \"Crystal Palace\" \"Bournemouth\" \"corner\" OR \"yellow card\" \"30 Dec\" OR \"30/12\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"phạt góc\" hiệp 1 OR cả trận 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"phút 45\" OR \"hiệp 1\" \"phạt góc\" 2026 -site:fotmob.com",
+      "site:baonghean.vn \"Crystal Palace\" \"Bournemouth\" \"hiệp 1\" OR \"phạt góc\" 2026 -site:fotmob.com",
+      "site:cpfc.co.uk \"Bournemouth\" \"corner\" \"1'\" OR \"5'\" OR \"10'\" OR \"15'\" OR \"20'\" OR \"25'\" OR \"30'\" OR \"35'\" OR \"40'\" 2026 -site:fotmob.com",
+      "site:cpfc.co.uk \"Bournemouth\" \"Half-time\" OR \"HT\" OR \"first half\" \"corners\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"corner\" \"1st half\" OR \"first half\" OR \"HT\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"half-time\" \"corners\" OR \"corner kicks\" \"30 Dec 2026\" -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"half time\" stats shots corners 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"半场\" \"角球\" 2026 12月 -site:fotmob.com",
+      "\"水晶宫\" \"伯恩茅斯\" \"第1个角球\" OR \"上半场角球\" OR \"半场数据\" 2026 -site:fotmob.com",
+      "site:marca.com \"Crystal Palace\" \"Bournemouth\" \"30\" \"diciembre\" OR \"2026\" -site:fotmob.com",
+      "site:as.com \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"saques de esquina\" OR \"córners\" OR \"Ecken\" OR \"calci d'angolo\" OR \"cantos\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"First Half\" \"corners\" \"0-0\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"half-time\" \"corners\" site:skysports.com OR site:theguardian.com OR site:bbc.co.uk 2026 -site:fotmob.com",
+      "site:aiscore.com \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "site:betsapi.com OR site:azscore.com OR site:corner-stats.com \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "site:163.com \"水晶宫\" \"伯恩茅斯\" \"角球\" \"上半场\" OR \"第\" 2026 -site:fotmob.com",
+      "site:sohu.com \"水晶宫\" \"伯恩茅斯\" \"上半场\" \"角球\" 2026 -site:fotmob.com",
+      "site:dszuqiu.com OR site:leisu.com OR site:titan007.com OR site:nowgoal.com \"Crystal Palace\" OR \"水晶宫\" \"Bournemouth\" OR \"伯恩茅斯\" 2026 -site:fotmob.com",
+      "site:bournemouthecho.co.uk \"Crystal Palace\" \"Bournemouth\" \"corner\" OR \"half-time\" \"30 December 2026\" OR \"December 30, 2026\" -site:fotmob.com",
+      "site:football.london OR site:standard.co.uk \"Crystal Palace\" \"Bournemouth\" \"corner\" \"30 December 2026\" -site:fotmob.com",
+      "\"Corner, Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "\"Corner, AFC Bournemouth\" OR \"Corner, Bournemouth\" \"Crystal Palace\" 2026 -site:fotmob.com",
+      "\"First Half ends, Crystal Palace 0\" \"Bournemouth 0\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"Conceded by\" \"corner\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"1st Half\" \"Corners\" 2026 -site:fotmob.com",
+      "\"水晶宫\" \"伯恩茅斯\" \"开出角球\" OR \"获得角球\" OR \"右侧角球\" OR \"左侧角球\" 2026 -site:fotmob.com",
+      "\"水晶宫\" \"伯恩茅斯\" \"第13分钟\" OR \"第20分钟\" OR \"第35分钟\" OR \"第45分钟\" \"角球\" 2026 -site:fotmob.com",
+      "site:qiumiwu.com \"水晶宫\" \"伯恩茅斯\" \"角球\" OR \"第1个角球\" OR \"半场\" 2026 -site:fotmob.com",
+      "site:qiumiwu.com \"水晶宫\" \"伯恩茅斯\" \"第1个角球\" OR \"半场角球\" -site:fotmob.com",
+      "site:qiumiwu.com \"水晶宫\" \"伯恩茅斯\" \"比赛事件\" OR \"技术统计\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"3'\" \"27'\" \"35'\" \"corner\" OR \"corners\" 2026 -site:fotmob.com",
+      "site:cpfc.co.uk \"Bournemouth\" \"corners\" \"Half-Time\" OR \"Interval\" OR \"45+7\" 2026 -site:fotmob.com",
+      "site:sohu.com \"水晶宫\" \"伯恩茅斯\" \"半场数据\" OR \"半场统计\" OR \"半场角球\" 2026 -site:fotmob.com",
+      "site:baonghean.vn \"Crystal Palace\" \"Bournemouth\" \"14'\" OR \"15'\" OR \"20'\" OR \"30'\" OR \"40'\" OR \"45'\" 2026 -site:fotmob.com",
+      "site:baodanang.vn \"Crystal Palace\" \"Bournemouth\" \"phạt góc\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"Half-Time\" \"Corners\" \"Shots\" 2026 -site:fotmob.com",
+      "site:premierleague.com \"Crystal Palace\" \"Bournemouth\" \"30 Dec 2026\" OR \"30 December 2026\" -site:fotmob.com",
+      "site:sofascore.com \"Crystal Palace\" \"Bournemouth\" \"1st half\" \"Corner kicks\" OR \"Corners\" 2026 -site:fotmob.com",
+      "site:zerozero.pt OR site:flashscore.pt OR site:flashscore.es OR site:flashscore.fr \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "site:diretta.it OR site:flashscore.pl OR site:livesport.cz OR site:eredivisie.nl \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"cantos\" \"intervalo\" OR \"1ª parte\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"córners\" \"descanso\" OR \"primera parte\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"Ecken\" \"Halbzeit\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"calci d'angolo\" \"primo tempo\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"corners\" \"mi-temps\" OR \"1re mi-temps\" 2026 -site:fotmob.com",
+      "\"premierleague.com/match/116262\" OR \"match/116262\" \"corner\" OR \"corners\" -site:fotmob.com",
+      "site:ogol.com.br \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "site:vnexpress.net OR site:dantri.com.vn OR site:24h.com.vn OR site:bongda24h.vn \"Crystal Palace\" \"Bournemouth\" 2026 -site:fotmob.com",
+      "site:sportskeeda.com OR site:dailymail.co.uk OR site:mirror.co.uk OR site:express.co.uk \"Crystal Palace\" \"Bournemouth\" \"30 December 2026\" -site:fotmob.com",
+      "site:hupu.com \"水晶宫\" \"伯恩茅斯\" 2026 12月 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"phạt góc\" \"14'\" OR \"18'\" OR \"22'\" OR \"27'\" OR \"32'\" OR \"35'\" OR \"42'\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"Corner\" \"1st Half\" \"30.12.2026\" OR \"30/12/2026\" -site:fotmob.com",
+      "site:footystats.org \"Crystal Palace\" \"Bournemouth\" \"30\" \"2026\" \"corners\" -site:fotmob.com",
+      "\"Thống kê trận đấu Crystal Palace 0-2 Bournemouth\" -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"hiệp 1\" \"trúng đích\" \"phạt góc\" 2026 -site:fotmob.com",
+      "\"Crystal Palace\" \"Bournemouth\" \"60'\" OR \"65'\" OR \"70'\" OR \"75'\" OR \"80'\" OR \"88'\" OR \"90'\" \"phạt góc\" 2026 -site:fotmob.com",
+      "\"水晶宫\" \"伯恩茅斯\" \"第15分钟\" OR \"第25分钟\" OR \"第30分钟\" OR \"第38分钟\" OR \"第40分钟\" OR \"第42分钟\" OR \"第44分钟\" \"角球\" 2026 -site:fotmob.com",
+      "site:bongda24h.vn \"Crystal Palace\" \"Bournemouth\" \"0-2\" 2026 -site:fotmob.com",
+      "site:bbc.co.uk \"Crystal Palace\" \"Bournemouth\" \"Brooks\" \"Kluivert\" 2026 -site:fotmob.com",
+      "site:skysports.com \"Crystal Palace\" \"Bournemouth\" \"Brooks\" \"Kluivert\" 2026 -site:fotmob.com",
+      "site:espn.com \"Crystal Palace\" \"Bournemouth\" \"Brooks\" \"Kluivert\" 2026 -site:fotmob.com",
+      "site:flashscore.com \"Crystal Palace\" \"Bournemouth\" \"0-2\" 2026 -site:fotmob.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "mid": "PL5795589",
+  "tran": "Fulham – Arsenal",
+  "tab": "PL",
+  "so_lan_tim_nhom": 278,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    2
+   ],
+   "ft": [
+    1,
+    2
+   ],
+   "goc_h1": [
+    1,
+    4
+   ],
+   "goc_ft": [
+    1,
+    5
+   ],
+   "the": [
+    1,
+    1
+   ]
+  },
+  "anti": {
+   "so": 3,
+   "ht": [
+    1,
+    2
+   ],
+   "ft": [
+    1,
+    2
+   ],
+   "goc_h1": [
+    1,
+    4
+   ],
+   "goc_ft": [
+    1,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Antonee Robinson",
+     "doi": "nha",
+     "phut": 83,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Jurriën Timber",
+     "doi": "khach",
+     "phut": 86,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRmwKoikE1xnJs37lOWqdvT_6L4rSdxu3m_hu33cr9sjXTCwHdUh2skWvxo7zFBzazKeQFMpp2gSboy_nt5e7gjZjWfKq5B5fyMzvNXrqroYcrue7n85sN8fcK1qw14qVeWqpS_-pl3eGdUP0rHarlVy6AZITSJ2lAcGN_I68MQq8_Q8B9SqFdZv_MZ07Etw==",
+     "trich": "Ket thuc hiep 1: Arsenal tam dan truoc Fulham voi ty so 2-1 ngay tren san khach Craven Cottage (Calvin Bassey 12', Piero Hincapie 20', Christos Tzolis 41').",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "ht",
+     "trang": "Reddit",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnPr-uqjwfMCbShtrolVkuI_nR2vlQQQEkQyCFmMAybBGNmBAuqXbNwwfyynFWRKLoYOW3Jtv_KGdP6XcXGDaqLpEHh7mlTo7ktm8vN1TpxD0HakKMlDhC7YW_cPbRaEYB1gK_VfeyVLZvXAMps7MmX2bwQFisNNS-sLJ86J3LbR1Paqg3Br1ocdCOJwhdXm8H2ZOwaQxz_Irn",
+     "trich": "45'+3' First Half ends, Fulham 1, Arsenal 2.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "101 Great Goals",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4IuvC-FxUgoBVDt3Q9uEgjha4EMsrSHMDzM2JnPGDsHp1QbIRobmFFT6RTQsyYFHzgjRpRKaetSskUMfnG3lsNLN2HyZX-aRbAH1tlqRIpGebtWVEpIpNXu7nJIpNRGFXGq5YRHhc4zdkdA4AA0tuQmeSNPDFUlmDJ5iChyJKR7yOgt5ngod8YUrDObF6Qe7W6a08DNOM",
+     "trich": "Full-time score: Fulham 1 - 2 Arsenal.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "TNT Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDYeirpSdsRjtL2YG9HiOQPOxBF4PEldtyrFTmjXABf7mtifXeXG_M9-ynHNOg71PqR1m190WaamhO3fpV--UnwgJFUkjlRfXIgz_bOGMxPGUrFkGn6ponUILwJRx1Vik2W5pN1FxQBQQtkyBhkAwhWnDvy-5zlPNR2B8qa9NUGZQd1MUpYdCEoNXmgJQNT9SpFVYuVK2XOftuWcf_4AoGnKIraA==",
+     "trich": "In the Premier League match played on December 30, 2026, at Craven Cottage, Arsenal secured a 2-1 away victory over Fulham.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHl12tps1XudAhd2n8qWvLAaet_4iUkD2s43meL0pVOWF3DxUtcOpD2O5QMUrLou1idat0yvzekDwquiKjzpdimB70y2S9mZxuqfwoVHzf6GqsaQ40LvZKxzOPbUAoy5Ok-7zGNoNQLjVMVyAwipVCsM1-r1LKTTZmeDsQLRoRNZaRVWa5F1AmsTSdEHJS0Vw==",
+     "trich": "Thong ke tinh den het hiep 1: Fulham co 1 qua phat goc, Arsenal gianh duoc 4 qua phat goc.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Bao Lam Dong",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHDFHYm9NBzVelJjfVK_YdX2jUDox3wNbsKMwKlMzKbSsx6PBNugq7lqpifLqhAaaFBP2cLlh2YMd0S4IFdQ74tE1l8Zir8xFDtP6Q4jN_oPjt9w3bE0_-dHdXWcbeIwkKGyMM3FtljfAjqkXz3657DMVZyyKDzWvxCioPGEIIp74bvk80jS9HJnGmiODy-",
+     "trich": "Thong ke tinh den het hiep 1: Fulham co 1 qua phat goc, Arsenal co 4 qua phat goc.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "101 Great Goals",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4IuvC-FxUgoBVDt3Q9uEgjha4EMsrSHMDzM2JnPGDsHp1QbIRobmFFT6RTQsyYFHzgjRpRKaetSskUMfnG3lsNLN2HyZX-aRbAH1tlqRIpGebtWVEpIpNXu7nJIpNRGFXGq5YRHhc4zdkdA4AA0tuQmeSNPDFUlmDJ5iChyJKR7yOgt5ngod8YUrDObF6Qe7W6a08DNOM",
+     "trich": "Corner Kicks: Fulham 1, Arsenal 5.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOlbNjCYPGruhPgJabOc2MR9vawpvrpAmVMluTMdIb2M-QxVi-D6_eqx9H363Gk_ygcIYTVi5t_c_y1uRWJNSQfErNpJ9-rm5pNom6xAkNrZE0C9NYgcVpaJXr5_71IEMILrFGkt63c-9Q3tQbu_qOr5a02n-nLmUawaHwtLYkTVW2_51z99jTuDUVKiewStfDmRZ8xJI_pmKEhao=",
+     "trich": "Corners: Fulham 1, Arsenal 5 (Total Corners: 6).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Bongdaplus",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsQDyVPQE7CeyeV5b0NZH070n-iiSw3v7UOsGiusjWDWJ8P0wDVp4Brjlni_IujXHkCPF_24Ez2JTU6Hk2ynyQHNcIIHhMuGCRqlB1_ZFoPX__55x6PlmiHACVR1buxF-Oy5lwmmlXhmzkGD5gVrG5KuKUZ15yA6D1YeGSUsZbTkA7xTySDgGQfW6JuyfK53td1oT95Q==",
+     "trich": "Tong so qua phat goc ca tran: 6 qua (Fulham huong 1 qua, Arsenal huong 5 qua).",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Dave.Sport",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDW0wvR32pwAv_XYguuEsSb-Ae1OMrHVgSlo46umnUTE-0G4YS5GBm0jOTXs5q4EaYvH0YZvx-GLOdrFON5dRgiwTO6q_EEHUbEmbtONiUkWPXs14qTbzn5eKCk-P3I8GThDtc8YVXcSKf2S9V",
+     "trich": "Antonee Robinson (Fulham) booked in the 83rd minute; Jurrien Timber (Arsenal) received a yellow card in the 86th minute.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGT7Zbq-GkllXjaEv-U8R8isrl1Lt88vPVVc1hcsSXGG6wpS4BfgxxkzbJPhSrxQpSbW4KmikzesLUA5dfhonaiEi_PdXet1nUVxyuq18Uw0fnu0M775NXQ3gtP-aMCE645cpuukbAYtssN1xYGFQsqmSURr7zcL9lsrRuUpYdCJRj0MupPuia6YjgFEXglpADW9zbtw4Ly3pe8",
+     "trich": "Antonee Robinson (Fulham) nhan the vang phut 83 (choi du 90 phut theo Irish Examiner); Jurrien Timber (Arsenal) nhan the vang phut 86.",
+     "ngay": "2026-12-31"
+    }
+   ],
+   "mau_thuan": [
+    "goc_ft/the: Mot trang du lieu tu dong (nerdytips.com) ghi phat goc 3-6 va the vang 3-2, khac voi toan bo cac nguon chinh (101 Great Goals, VAVEL, Bongdaplus, Sohu, Qiumiwu, Reddit, Dave.Sport, Bao Nghe An, Bao Lam Dong) xac nhan phat goc 1-5 va the vang 1-1.",
+    "ht: Playmakerstats trong mot tom tat ghi Calvin Bassey ghi ban o phut 1 va Piero Hincapie o phut 12, trong khi 101 Great Goals, Bao Nghe An, Sofascore va West London Sport xac nhan Bassey 12', Hincapie 20', Tzolis 41'."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795592",
+  "tran": "Manchester United – Sunderland",
+  "tab": "PL",
+  "so_lan_tim_nhom": 278,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    2,
+    0
+   ],
+   "goc_h1": [
+    0,
+    2
+   ],
+   "goc_ft": [
+    1,
+    5
+   ],
+   "the": [
+    5,
+    2
+   ]
+  },
+  "anti": {
+   "so": 4,
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    2,
+    0
+   ],
+   "goc_h1": [
+    0,
+    2
+   ],
+   "goc_ft": [
+    1,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Bryan Mbeumo",
+     "doi": "nha",
+     "phut": 26,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Djiamgone Jocelin Ta Bi",
+     "doi": "khach",
+     "phut": 32,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Luke Shaw",
+     "doi": "nha",
+     "phut": 34,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Andrey Santos",
+     "doi": "nha",
+     "phut": 58,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Luke O'Nien",
+     "doi": "khach",
+     "phut": 64,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Amad Diallo",
+     "doi": "nha",
+     "phut": 69,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Patrick Dorgu",
+     "doi": "nha",
+     "phut": 83,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEk1aDLgqGInWXcRkhmNO7QvXvBYHQpltVQyhKPFb1cPNcdXW_IlTrNLS69N4CxA6oSJ5tiKXEVK6B7R0D_bRRunZaB6v9nVEExhgkGRHfdkg_DNzdPtEQgu7pQlAdY76u5aZzum3KkjUSokQIxlChHpaCw5KWJPW7fo_jtzxWMLRuM4Xt56xcj1lyYeg3PHcnm5pcd4zjmgi8dJkpNCcmYhw6QiOjAig24XYzDKFahdjKGkQ0hItqKWmzmHSwyZ_BSLtA=",
+     "trich": "Manchester United 2-0 Sunderland with half-time score 1-0 (Marcus Rashford 2').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "Bao Lam Dong",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1gFW6frz1GdpkdAB20oiaLbjTIE23LP2k6zG_WARpNJia2LJOUBjdFZgWw6Z7HiAa6SJAK046n1h6vg_14jWHgeZ0EFRGz1NB9Ge3hT-5Xitc28MdWInRliDxGCk8GPoozb-AJ4naHMbhROTegpDCDR7AXOVEfqSA8QWXxrYuh5rO3Qcs0u8L5YrNnHopMZQzZZZqmsshkXSJFH0O5e-UOMe7gsWx",
+     "trich": "Ket thuc hiep 1: Manchester United tam giu loi the dan truoc 1-0 khi buoc vao gio nghi.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "ft",
+     "trang": "Manchester United",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIR-G_g7FKyX7GCC05AHFg5AJwf4Sze7o_I42QFzcWhArPBcnpSOj14hMV3adYfM14qtByqZveyw8U06qCEDKZQQJVF4-49SqaDuEFid3KNnhPo3mSunIG2eQtzCgoVmHM2nPmvydOLjpruKrbIkbv0SOjjPGmUwUP1M8JElxdrQ0YrutAHZpXK-fnw4h9g0JrHPnUo-7new==",
+     "trich": "Manchester United 2-0 Sunderland, 30 December 2026, Old Trafford; Marcus Rashford (2'), Bruno Fernandes (67').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "101 Great Goals",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYaWt256by4Jr_phzNoIdui80XQxXlnFoK0zPNfBaIhUlNR14qwd9BRestNgx5BGNwsSEEP10TABYiTCxiSMyQW-APeUpkzdbfy7keUSO8_OC_r8onlmr8wDoS9zPEln_ka9KiDfC85w4bVPp0xH8k7UoXcro6CRVGPNU-XkyZpHrWDhBq95ZCqvVR6qC-eErnTH2RahNg",
+     "trich": "Goals Scored: Manchester United 2, Sunderland 0.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSiocn4D6hEDhgLCtkw_ehBHZR3g5f5RjlxCJMkEvHa5WSU4_Pt1cvoIiznbfzZFIrf0ac5XW_Xes5N2fpjekmmN5CZKsHU8w974IHqpkzo0Gvf_iZIHXsEa0qZ80U2GgXoGce2TBf6e_1tbKAyccnBQ_VBJnjlbGSz7_ZIDijCPAJeQu4_Vasi8kPBKxEjiM95g==",
+     "trich": "First-half corners: Manchester United 0, Sunderland 2 (Total at the break: 2 corners).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "101 Great Goals",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYaWt256by4Jr_phzNoIdui80XQxXlnFoK0zPNfBaIhUlNR14qwd9BRestNgx5BGNwsSEEP10TABYiTCxiSMyQW-APeUpkzdbfy7keUSO8_OC_r8onlmr8wDoS9zPEln_ka9KiDfC85w4bVPp0xH8k7UoXcro6CRVGPNU-XkyZpHrWDhBq95ZCqvVR6qC-eErnTH2RahNg",
+     "trich": "Corner Kicks: Manchester United 1, Sunderland 5; Yellow Cards: Manchester United 5, Sunderland 2.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhf1UYMjIdtLfOF3asPk7foEJzD9r_q-Bnfclbnh5HwqUeCP9FhksCSV_NPC9UCmyw1DgVYP2KskY4kQ8HBP8cYnIyFaCRIzNt9ZepyLx_fDzUBCqDP9hbES9HcT4er246pSIw4CRQ6UqzObQlCTS8VV8XhGBUveJrFlY-KV0lomHZFd67CvDq0mIkQ32GCCZC6NXwpKc5SyrQrmMTKF8=",
+     "trich": "Corner count statistics: Manchester United 1, Sunderland 5.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Sohu",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGkLyb66I92dB1IYaSM3XfZmFKPwZhPdKd-f7bYRC5Lv64cw6JoXd5D94NK1XJdwhRwXLD5TLla9OJpuPG3MuOsb-A2viPc5yMk_zn8ZEVQtwY-CSZK-W_8LHpKoIqqlzGsDv8kFidt-HVqJVPhiISgIvui7Ad7FPkG5s2zTUCAJ2MnUm_VOg==",
+     "trich": "Manchester United 1 corner, Sunderland 5 corners.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Bao Nghe An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFF2J9YUshTg0i0Ynm5qEwmT0iLeVa9EqshTGRvojf8t0qzirbWamESpFRT5o3gEQjTrxPpnhzZCl_nbK4-nmah9v_4F6lQf_0n7dcHd8hB0-3KPN1xFUXShkiHdFuTKGlo4co0dMWWnKk19mXG4-S7x-cNeXa7E5_S8YUdLvPTUN5K7AWT1eozn4HwuVMB",
+     "trich": "The vang: Bryan Mbeumo (26'), Djiamgone Jocelin Ta Bi (32'), Luke Shaw (34').",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Bao Lam Dong",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiiqdNHNmz2d-29Aku-ZEj6mtLeehXvQc2TItZ9-HIEQpfJPleiJgBi-CS11yqqPZIssHgZk-HfqLoGQiaQB2C10KjgYvNtMWPDNuSKkYMLiBD1lxsWjxtshLwAIFq0GSDOQn9ZZDXPQAD3o5Jp1LLKrcY4OOR7kg2p74NaHR5c_7GXfY_EROcJMICPpDhkTUt4ojsgeE6qd2gxeRDmEpjfFTRu9tliru85Z3Py_NcJ5w9_eVqRojUJHETUxcyjLQ-6O-s5BlS",
+     "trich": "Andrey Santos (Manchester United) received a yellow card in the 58th minute.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Forza Football",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMJwo5f1fpAHVYBPergEKtRHHXAsNPDKktxnt0rzK6fF5GYIifwW8sQr1FozIddbEGIerac63bpJJsgEs1M33Q11hUC25m4Hm9S7yyzk3OOnxHYGFZOqfP9Eljk-1RGyRZjjZmdwGqaFwBljDQMmU2jjK7QI2GJQBALou4fA==",
+     "trich": "Jocelin Ta Bi (32', subbed off 71'), Luke O'Nien (64', full match); Amad Diallo came on as substitute at 67' (booked at 69' per TNT Sports / Khel Now).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "TNT Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmo4Su_Oai9zlUXWk6kaPACZ0deptCda2H4tvZpk2sgkw216y0u7PBd_TjiCVZjXzPDtQhjYP95ah8XReRFvJLB0K7-GNLlX4Ags24Yzx6WVXaPGbHuQYoWS1TFvfj0_MMCWv0dt7JcVGShAoXKvnDNVOICncRKZ4CfHZ-ZrDXKZGxo9wW9CVXepyEBUUd2tetk0LMJPlcIXOBs3KdG99W1EbqVZuWQMbt19PaK7oHrTWk",
+     "trich": "Amad Diallo received a yellow card in the 69th minute after coming on as a substitute at 67'.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "TeleFootball",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENnDdSc8NWsn6VTiJBni92d5Tk2MJXMBRf8nPPJX03L25vlSFPnLkFrAhrLVzPpjWe6p6AbTGDIEnKO4LPE6aNKfKL39-UUvMax7XnBhYmgwP-5jRibT5IqgQXpieDeDMWN2DFP2IR0mD2Ko3HWcoa9qGV2A2kLZ6XW4Lemrxice3_2NhZp24L",
+     "trich": "Patrick Dorgu (Manchester United) received a yellow card in the 83rd minute.",
+     "ngay": "2026-12-30"
+    }
+   ],
+   "mau_thuan": [],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795593",
+  "tran": "Newcastle United – Nottingham Forest",
+  "tab": "PL",
+  "so_lan_tim_nhom": 224,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "Anti thiếu",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    2,
+    0
+   ],
+   "ft": [
+    2,
+    2
+   ],
+   "goc_h1": [
+    6,
+    4
+   ],
+   "goc_ft": [
+    10,
+    9
+   ],
+   "the": [
+    4,
+    2
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    2,
+    0
+   ],
+   "ft": [
+    2,
+    2
+   ],
+   "goc_h1": null,
+   "goc_ft": [
+    10,
+    9
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Liam Delap",
+     "doi": "khach",
+     "phut": 23,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Malick Thiaw",
+     "doi": "nha",
+     "phut": 39,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Nikola Milenković",
+     "doi": "khach",
+     "phut": 72,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Dan Burn",
+     "doi": "nha",
+     "phut": 90,
+     "loai": "do_truc_tiep",
+     "tren_san": true
+    },
+    {
+     "ten": "Joelinton",
+     "doi": "nha",
+     "phut": 90,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESdCSPjhbuutnW6SI7Rt8ZghWfvKoI8Rr92UOvoC4XUq_0dMnaMk7KMtdWoi_Yeq08hEGFLtJnSQVR0XdqTQkdtSKwDJEgIm8i_Uleo58pgLQioqaiQoQw_7zmZDeNFgqqW8qNba42Uude_6LFgXBteC-fteifxPsuAIxu4FqfeyzakoK3WFvQTlSsd5GlNj7Dq7LqUjJIytcC6VV5vso9ooBUKRH1-Ek4Z4SKQFcr3i03k6H_UHpRqNnoHWrNvc9Y_33UbYiB8hY=",
+     "trich": "Newcastle led 2-0 at half-time (courtesy of two goals from Harvey Barnes in the 10th and 20th minutes).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "Báo Nghệ An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgFDB4RUV9zloM7_Gy-RzW85TCWSWSR7eksDGdNkujdQ4naJs3KW6qeWqL3bma8-II4p-prRulbzK9L9VnB7_gV3HzRkNlT2YDYNANVE59UzITHJwdYgTeVFV58JHrCqDlMWOsJ8NzcAH-OX3OryfAAiRcOKtJHW-2wjraBj1yc0j3oW7fO8jWEfiS36VmTThp8Kl8Wyr3Ytzzbr5POg==",
+     "trich": "Kết thúc hiệp 1, Newcastle đang tạm dẫn trước Nottingham Forest với tỷ số 2-0 nhờ cú đúp của Harvey Barnes (phút thứ 10 và phút thứ 20).",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEhI8JYVE_sPYEXLJJBZf-Ve4ES0IWyu8Aq8-GIEEcxw9xisn6ja6OVccnyUvTk5B2FbFZFoqaWSn-1k1DJPVYOgnuo9DGr_8dsXFIM0uvYaI7t-zHGsF4fheKWfXC6txFiLOoKk7Old0o8r6R6NEAEVLqemhXmhMhdJX6CYg5HxEBaJq_RuxRT6wbIMRjEQ0XblaXfnn0fE1Uo6SDUWsxF8j92Co=",
+     "trich": "Newcastle United and Nottingham Forest drew 2-2 at St James' Park; Barnes (10', 20'), Delap (49'), Gibbs-White (62').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "Sofascore",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERDZk5b6ZKjCzXOZABkRnWBEKHidjH5e_sM1CPYa95eNMB5O-bnHxdMVHzg0fa9v2ywKJC2FsMKrQocQjaDMmKqhUKYy8Mx8BSD-036e3CiEsghsfGbktir8bc4010D4mJ8o07ipm8msLaP43vMrdHwnG75TbBFIrKr3125Vs7yB18oI-N-bke0PTie6dFDNkNM4FYuqqy9UGRnN8Bj0o4_woy",
+     "trich": "Newcastle United and Nottingham Forest played out an entertaining 2-2 draw at St James' Park on December 30, 2026.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEM2gCuNw8JZXvPDdMpLAmD3gYFcbXU3IFiNXuqSNlhqKVJpEG5ro_wWXNfA65Pct3y8nUWKBFuS61L5eYPWenL1KcV2tK8ioWkoQFj5wixMw6BqSBXvoab05mgpTyLyFeXrEgSCxE9PPXZ0tMiHI6tOhchPcQudsDPL0i7FeUuX__DZIrouucJVDY7sAqKX0k2oU60Uesi37ycdfHYiotMyS64P-I=",
+     "trich": "Corners: Newcastle United 10 | Nottingham Forest 9.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYhvtF9m1j51XaDN58bssPQvTAgvbHTQbjBFp3ulRuiXb2f2eXqlBKUphgLaW6kAlGD2iOKLX3RWHIv6TxQrre_wREwLml8iKMQImVwP5Gx_Ldd36DtqB9qCVBltvctlVSqduasY1VzqFUwSmof43VGhhsTOf2K_SJ0Cm6eSPKkeLOiQi3QZdm2jY=",
+     "trich": "Tổng cộng có 19 quả phạt góc được thực hiện trong suốt trận đấu (Newcastle hưởng 10 góc - Nottingham Forest hưởng 9 góc).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGc92x6YnLXee1MEuLFzW5-g3e0-L6RPrIfRfgJB5geJhPbq92LS3W8dXjhBozxqDpqfxgOeqqyOQ3PoUomffuTBVMXOe4j3JDznSW6M8gCZazE_I1CFmSp78x65obpAhwEtVIFK6tBxipm_CGQ-bHOBLyAvru8Rc-hLlRLFKuDwtTfjZy9bd9jkuQ=",
+     "trich": "Yellow Cards: Newcastle United 2 (Malick Thiaw 39', Joelinton 90+3'), Nottingham Forest 2 (Liam Delap 23', Nikola Milenković 72'); Dan Burn straight red card 90+3'.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Báo Nghệ An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXt7Cy73G8bXMU-JgcYiS4NK4SgPBaaGBzJd56zsp_L5E9d-EtneygEEteJyrW-D_sHSFOU1ZhMVCw469SCl-5SSB-xyICnm1UGL3d0tGaaKr6t90x9scQhc-vHSkddo7lHZf_nTMl3oM4gumZ6BYuCTAD1nXdfLRSyTyc-mxhKcph1JWmHdSLqs19v3NE1ADJIAY_SJ7JBH1Rvj6isg==",
+     "trich": "Phút 23: Liam Delap thẻ vàng; Phút 39: Malick Thiaw thẻ vàng; Phút 72: Nikola Milenković thẻ vàng; Phút 90+3: Dan Burn nhận thẻ đỏ và Joelinton nhận thẻ vàng.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwwm6QC9ASvWTjqzdtyyZK4hamS6dOmshQmzc_CRew0OLJqsiAtHLNJ-AtXV8DJHcU3tl2RNPRjEwEk-GCP-2v-g1Lj_xIlR17emvewezgvv8gou0s023-dO5qfXSRdgt5UwtZ0hvkYZ-IaptUArGsOMsbDY2nIJ1hxwIah_XmU_JAgx5_RLg-gdp3itKmR5QGZAGyjBAG5cnwPOUy_tXfH-JB7mtfT-ydNzDd8toXFlQ_-MXFx_UCpIzB1qOTlhEBQHhXVQqe8aDq5jVRb9iCZyLio5C_Een44ZE=",
+     "trich": "Dan Burn was initially given a yellow card for a high challenge on Ryan Yates, upgraded via VAR to a straight red card; teammate Joelinton was also shown a yellow card during stoppage time.",
+     "ngay": "2026-12-30"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: Các nguồn mâu thuẫn nhau và không đủ tường thuật từng phút trọn vẹn hiệp 1 để đếm hết từng quả: TotalCorner ghi [4, 1] ở một truy vấn (và tổng 10 góc ở truy vấn khác), Qiumiwu ghi [3, 0], Báo Đà Nẵng / Báo Nghệ An ghi [6, 3], VAVEL ghi Nottingham Forest có 3 góc hiệp 1 (không nêu số của Newcastle), còn The Mag và ChronicleLive chỉ ghi nhận các tình huống lẻ (Newcastle có 1 quả phút 1 và 3 quả trong 3 phút đầu).",
+    "goc_ft: The Guardian, Total Football Analysis, Sporty, Báo Lâm Đồng và VAVEL (bài tổng hợp) ghi nhận [10, 9], nhưng một bản tin khác của VAVEL ghi [10, 8], còn Soccermag ghi [1, 2] (dữ liệu cập nhật dở dang giữa trận).",
+    "the: Báo Lâm Đồng và một bản tin VAVEL liệt kê Dan Burn nhận thẻ vàng phút 90+1 rồi thẻ đỏ phút 90+3, trong khi The Guardian, Sky Sports và Total Football Analysis xác nhận trọng tài Simon Hooper rút thẻ vàng ban đầu cho Dan Burn ở phút 90+1 rồi VAR nâng lên thẻ đỏ trực tiếp (hủy thẻ vàng) ở phút 90+3, và 2 thẻ vàng của Newcastle là Malick Thiaw (39') cùng Joelinton (90+3')."
+   ],
+   "thieu": [
+    {
+     "muc": "goc_h1",
+     "cau_da_tim": [
+      "\"Corner, Newcastle United\" OR \"Corner, Nottingham Forest\" 30 December 2026 -fotmob",
+      "site:theguardian.com \"Newcastle\" \"Nottingham Forest\" \"min\" \"corner\" 30 December 2026",
+      "site:premierleague.com Newcastle United Nottingham Forest 30 December 2026 \"Corner,\" OR \"half-time\" OR \"corners\"",
+      "site:nottinghamforest.co.uk Newcastle Nottingham Forest 30 December 2026 corners half-time commentary",
+      "site:as.com \"Newcastle\" \"Nottingham Forest\" \"córner\" OR \"saque de esquina\" \"descanso\" OR \"minuto\" 30 diciembre 2026",
+      "site:kicker.de \"Newcastle\" \"Nottingham\" \"Ecke\" OR \"Halbzeit\" 30 Dezember 2026",
+      "site:lequipe.fr Newcastle Nottingham Forest 30 decembre 2026 corner mi-temps",
+      "site:24h.com.vn Newcastle Nottingham Forest 2-2 \"phạt góc\" \"phút\" 31/12/2026",
+      "site:dongqiudi.com \"纽卡斯尔\" \"诺丁汉森林\" \"角球\" \"分钟\" 2026年12月31日",
+      "site:chroniclelive.co.uk \"Newcastle\" \"Nottingham Forest\" \"corner\" \"15'\" OR \"25'\" OR \"35'\" OR \"45'\" OR \"half-time\" 30 December 2026",
+      "site:totalcorner.com \"Newcastle\" \"Nottingham\" \"4 - 1\" OR \"4-1\" corners 2026",
+      "site:qiumiwu.com \"半场角球\" \"纽卡斯尔\" OR \"阿斯顿维拉\" OR \"伊普斯维奇\" OR \"埃斯托里尔\" 2026",
+      "site:reddit.com \"Newcastle\" \"Nottingham Forest\" \"Match Thread\" \"Corner\" OR \"corners\" December 2026",
+      "site:sofascore.com \"Newcastle United\" \"Nottingham Forest\" \"1st half\" \"Corners\" 2026",
+      "site:flashscore.co.uk Newcastle Nottingham Aston Villa Liverpool Ipswich Chelsea 30 December 2026 \"1st Half\" corners",
+      "\"Newcastle\" \"Nottingham Forest\" \"BBC Sport\" \"half-time\" corners 30 December 2026 -fotmob",
+      "site:themag.co.uk Newcastle Nottingham Forest 30 December 2026 corners half-time",
+      "site:thenorthernecho.co.uk Newcastle Nottingham Forest 30 December 2026 corners half-time",
+      "site:nottinghampost.com Newcastle Nottingham Forest 30 December 2026 corners half-time",
+      "site:onefootball.com Newcastle Nottingham Forest 30 December 2026 corners half-time",
+      "\"Newcastle\" \"Nottingham Forest\" \"corners\" \"at half-time\" OR \"at halftime\" OR \"by half-time\" 30 December 2026 -fotmob"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "mid": "PL5795585",
+  "tran": "Aston Villa – Liverpool",
+  "tab": "PL",
+  "so_lan_tim_nhom": 224,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    2,
+    1
+   ],
+   "ft": [
+    2,
+    5
+   ],
+   "goc_h1": [
+    6,
+    2
+   ],
+   "goc_ft": [
+    9,
+    5
+   ],
+   "the": [
+    4,
+    2
+   ]
+  },
+  "anti": {
+   "so": 2,
+   "ht": [
+    2,
+    1
+   ],
+   "ft": [
+    2,
+    5
+   ],
+   "goc_h1": [
+    6,
+    2
+   ],
+   "goc_ft": [
+    9,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Tyrone Mings",
+     "doi": "nha",
+     "phut": 40,
+     "loai": "do_truc_tiep",
+     "tren_san": true
+    },
+    {
+     "ten": "Johan Manzambi",
+     "doi": "nha",
+     "phut": 45,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ronald Araujo",
+     "doi": "khach",
+     "phut": 56,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Alexis Mac Allister",
+     "doi": "khach",
+     "phut": 71,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Taylor Harwood-Bellis",
+     "doi": "nha",
+     "phut": 85,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "This Is Anfield",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEr1Bv92uC_feqhDoG0Z8GYhfsQO1ecJd0fX9T3NTfpEp4MFbVJbkQdB3cGYktR8lYPN9lrAAETC2qxTbFvyreBPlYT2GcVNqcNdthQrkAQ8imotxHiUdB_ILwGY0VZi7qXwKoH0sCxlxOlCLJNPTPz6UUloWcCgpqPkTkOIwBF_hMN6PAgI_r0PQsMe4eg7gr07ilOepoMWBVNGwNN",
+     "trich": "Half-Time: Aston Villa 2-1 Liverpool (Pau Torres 21', John McGinn 26' pen, Tyrone Mings red 40', Trey Nyoni 45+8').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "24h.com.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaMU2dyieTPIaiGEf1HDIAtGqSNFSU4KBgle5y0DAZKXoUVgWT74hyhpjtqsCbjVNb8BuqBnK7Ff8---W1W5znKFIfMo7vEV-KITW1ibdGtnSC6VEb1WT_ukADnbKplpqKr600xAlCWWYKx3okIJL29J3h-_9DzprLUAaLBpJcrz9efOKjL_3Bm-cGH2xvbYSPUgeufQZNvuDMoq0x4FsNzd92qINhLtklGk64ZLk-5gwHOco=",
+     "trich": "Tỷ số Hiệp 1: Aston Villa 2 - 1 Liverpool.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "ft",
+     "trang": "Liverpool FC",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfrAO5eZ5eOwpl2w7D-L4M6k6MqtVV90H52zK7H5bW9qyjkSgKJqcQJWbJ6RSCyJ6n2Jug_s49L2O93gYE_XBG3fHbIySdPJJtu_PKXyTIyIFTaLIV43iAx1Q32AYvK4Of_Rya29UH4QXFFfiX5W_aqGGhLw9KUM2IlZ-ZdxFq__ftkKXifv-SZ-cVgeEr3xKXchnNYPQDNpiV5g==",
+     "trich": "Match Result: Aston Villa 2-5 Liverpool, Wednesday 30 December 2026, Villa Park.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "Sky Sports",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGyHNLAY6crudznmmwTorEK6gScbmZuPY5UAJ20ULFgxdlqoItaASvoTJSjTqOpJskOdmUup60hntJt0oxTQXdpuGiXWSPpEkMe-TA_a96cdkkmAH48K7dS614rCNdNdMgE8giU_7lvJ2HQqsJhcMMSsr7Q-M9GtjiO8y5xvzFM",
+     "trich": "Aston Villa 2-5 Liverpool (Played Wednesday, December 30, 2026 at Villa Park).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmid9BDdy0Z4tq-c-tRbDFRkB4_mWYsZJzlKWhnc2iPphTwGG3n5ITV3-jVe0CNGtTIuDI88wCENNX06heHHFGST-7K22aebaaWCIDOZctH8RggHVGPDYWGsGp9GqNf8Av08NxjGPWz9qSxt4OdwyKpFYn2SGC9rSWX2ntnEXwaNPCpbFBC0FjEmhIP1Dr86cTUozydhH_bmQGfQhg_DJ3NB-iCp8-bPx1g9kGF4A8u7zSFDEhlHZP_VuCvp8=",
+     "trich": "Aston Villa (1st Half Corners): 6, Liverpool (1st Half Corners): 2, Total 1st Half Corners: 8 (with Aston Villa leading 6-2 at halftime alongside a 2-1 scoreline).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvYQNt3G5KVJhni0rVAh1ksABSQXq8dr3b-in2gsYRfXie-hHpYf5Uhldr4VEi1lqTM92s2kVjCcb1XLaHbcSehh5JE_wG8f307ZMIKfhrR5D4dXcBVpHotF2aDFhYfVGkBL5BTbe9hsg17YZ4iKT66JI_arTagTDauj7DSuH6l9WkxH9HZQHx5bS2aaAGA79Ff-3X7P4Xb5vXzRd5PyctbxlAxKEoedGgmYStH2BjkzvJFrjC87y91yjilw==",
+     "trich": "Corners: Aston Villa 9 - 5 Liverpool; Yellow Cards: Aston Villa 2 - 2 Liverpool; Red Cards: Aston Villa 1 (Tyrone Mings 40') - 0 Liverpool.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "101 Great Goals",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEur2j0ksEI0l9BRZtkjL8_sEQFkNx3orZsG0sFZ5S9Xh6btZ78GY9WYy98vAsbh5xOluKv1e0IM0ARZrPoP4JtdrziiobMewamD5q1bXmZDyoYaZ57fNSauEfSXzQhzj_qa5j24gVX1bWNcOa5iHcH69ZVrOkszWGzZMPEBCqVay3-Vx69Wx4vSkIzGODjrA==",
+     "trich": "Aston Villa 9 córners, Liverpool 5 córners (Total: 14); Tarjetas amarillas: 2 para Aston Villa y 2 para Liverpool; roja directa a Tyrone Mings (40').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Báo Lâm Đồng",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9mp3Jh8-cX0Zwe34lBW14O1PT9JjRtTN4qYhBYC9Xs1TlxstF1UeKdN4NMkjDUezKyQfKJu4gUp6ysvCUHRhYKkF3bD8kf1GTc4TOnuMWR2s7vFK_53upH_peWBtarnyUY8EWePCPu5T1evZHaqeYhDGgvcS5Vvo-JwgoonduM40Nk6VzYoAe4mO3galrFKjJn3TLwygKy-oLRw==",
+     "trich": "Phút 38-40: Tyrone Mings thẻ đỏ trực tiếp (VAR nâng từ thẻ vàng); Phút 45+5: Johan Manzambi thẻ vàng; Phút 56: Ronald Araujo thẻ vàng; Phút 71: Alexis Mac Allister thẻ vàng; Phút 85: Taylor Harwood-Bellis thẻ vàng.",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "the",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEr6djN7yviy95CsoyLLhq33BaijbF5d2CGIhLxkatjkGciUqXryqVqviZtdOgPp-0VcMEyVBzqv-ZcRGVIuyE8OYIdG2_EVkf_lqiXUF5tahN2gV3UU6MjKWTaHRaeColmYyoBITzrS-jfpCkEQgx0TWUyJ47pDlFt2vauvsZATv8FvW8=",
+     "trich": "Johan Manzambi received a yellow card in the 45+5' minute; Alexis Mac Allister in the 71' minute; Taylor Harwood-Bellis at the 85' minute.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Báo Nghệ An",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdwSO0qRdwDOiC4ooQnQxSwOsz1Ogf0si8fXSWw-J5OaEsukAjNwWSsZ7Objti3QwQcbpk_jdS433tfN0OTNCGrqBUobHWDXu0JlSbM68TSbIt23JXVt3ArczuDGVpvSDvj5vXVny--teDv4FMHB8VMeBv5D1LnO4TalqYN73OSZiF0ZhJMyiidnanimARJoZb1SZL7LyFTrDiL0nP889f",
+     "trich": "Liverpool: Ronald Araujo (56') nhận thẻ vàng.",
+     "ngay": "2026-12-31"
+    }
+   ],
+   "mau_thuan": [
+    "the: Báo Lâm Đồng ghi VAR nâng thẻ vàng của Tyrone Mings lên thẻ đỏ trực tiếp trong khoảng phút 38-40, trong khi các nguồn Anh (Sky Sports, This Is Anfield, 101 Great Goals) ghi nhận phút 40 (hoặc 39' trên TNT Sports).",
+    "goc_h1: VAVEL ghi nhận phạt góc hiệp 1 là [6, 2] (tổng 8 quả; cùng thống kê với dữ liệu Sofascore được trích dẫn), trong khi Báo Nghệ An ghi nhận [6, 1] (hai nguồn trùng Aston Villa = 6, lệch Liverpool 2 vs 1).",
+    "goc_ft: VAVEL, 101 Great Goals, Sofascore, The Guardian, Báo Lâm Đồng và Total Football Analysis ghi [9, 5], nhưng một bản tóm tắt kết hợp Express/PremierLeague.com ghi ngược thành 4 cho Villa và 9 cho Liverpool."
+   ],
+   "thieu": []
+  }
+ },
+ {
+  "mid": "PL5795591",
+  "tran": "Ipswich Town – Chelsea",
+  "tab": "PL",
+  "so_lan_tim_nhom": 224,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "Anti thiếu",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    0,
+    4
+   ],
+   "goc_h1": [
+    1,
+    4
+   ],
+   "goc_ft": [
+    1,
+    8
+   ],
+   "the": [
+    2,
+    2
+   ]
+  },
+  "anti": {
+   "so": 3,
+   "ht": [
+    0,
+    1
+   ],
+   "ft": [
+    0,
+    4
+   ],
+   "goc_h1": null,
+   "goc_ft": [
+    1,
+    8
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Pep Chavarría",
+     "doi": "khach",
+     "phut": 31,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Moisés Caicedo",
+     "doi": "khach",
+     "phut": 53,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Abdul Fatawu Issahaku",
+     "doi": "nha",
+     "phut": 82,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Marcelino Núñez",
+     "doi": "nha",
+     "phut": 90,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "Chelsea FC",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-PhUp5sQgCP3AGxZU11Lyj_d8a4I6GqUIwDn75KTYvA2YWB36zdicxKzmpJj73vbEiNsTBg05tvCm-EZh5nMnkx3viWQLtjrMadtAXXhaHZ7MR67Ofnp500D2ywVlk8w8p0oLtVysOEAzQRFvBtTW-QJwqwhyhGlLY6objTb-zDL89bbi",
+     "trich": "Chelsea led Ipswich Town 1-0 at half-time (thanks to a 37th-minute header by Moisés Caicedo).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "Dongqiudi",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWlsKe8LuH4ve_LbE_zeCmXZ7Jv_vAjjwbmqX8HRS9jjiyoIF-y0CNt_w1ZkEK8iQTmjrKk8tXWm6T146sID6YrdjTLa8iqSbH2pNZC2uiXYK9iT6Q-zjcfU2WyC0wXfXMHA==",
+     "trich": "切尔西在上半场结束后以 1-0 领先伊普斯维奇（凯塞多在第37分钟头球破门）。",
+     "ngay": "2026-12-31"
+    },
+    {
+     "muc": "ft",
+     "trang": "VAVEL",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4l3xacw6AOYHhXHxiaVD3Utrx5AJiV4fpiE7_z2kYsKpNYhwyJ1FVS-ZktbQ-eMF--V8fPNhCMwj9n_rSb6s6wzdxGt8YL6Hhxlp5mNZ_ve8JHOaaCf28dEakV9-Eo-1B_sl-9CpIsC_EcEhFwpj28JAA6R_vWw-vBt5bzFVxJ-F7xwUdJ0pkvCUrp7m3F5WG9zTXgiA-12toGl3jU2EWIrA=",
+     "trich": "Final Score: Ipswich Town 0-4 Chelsea. Corner Kicks: Ipswich 1, Chelsea 8. Yellow Cards: Ipswich 2, Chelsea 2.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "Chelsea FC",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNkkOjgUAbGNHWyStvV0Bk6M8snSOQzD2HJie7KHaiyCvfCB5qfsqPqvQ48fCq3VZOvjBRTW6ZpaKgglMEZ4_E-enjEaMffoXL9D4GjCP8wADO1Y_Hp3FwYUmtm1ubTf-0fdMOaTb-AYVlXdDTnWFPjOuGjRESDmD-gxkFgE4I52zHjm9T",
+     "trich": "Ipswich Town 0-4 Chelsea, Wednesday, December 30, 2026; Moisés Caicedo brace, Morgan Rogers and João Pedro scored.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "The Guardian",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYy3ArcoOLStyaiq2fgM-lnXST3GxQwlcgaQ97X9F24P0KMuB8yeZzTZzeDMr6Xhot29vqKfqg5_yrzqHMRZ5QNFMc3K5In40RFIuQopDXlP0W9Lnr6OtpfvIIRac0BRjxFzYXBrIpV1LecpfEzIIi-uK7r6CZc4c81VCvAOajHeA7yFA63Mx4NYAK7PhsgR7wig==",
+     "trich": "Full-time corners: Ipswich Town 1 - 8 Chelsea (Total: 9).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "Sofascore",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF8p6BT1G1ZeQQipBHRDcGJxuK0uzu9A8ljemPCtAoRlIveLtNeGXYTG1zFmYBM1nOiC0LMfnG0RqsO8u3bhMDqVqO3XGXbRJZmWcnCXfBx7xOzZmrU-M0HIsV1cxb1AP-6K3aE_STWSxsEuYX6zLjOqa-azBWnihlqMXBGgYZvxZEfK9RZT1uQUs=",
+     "trich": "Full-Time Corners: Chelsea won 8 corners to Ipswich Town's 1 corner (total of 9 corners for the match).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Chelsea FC",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHCWbrHirxXJc-fUHYBKS2BW0LXLtR0EPxn_sGW02PLchNeHCtACX0JM4hw_Ry4Ozm9vFq871AMf7VM3jZvhhwZwQ7HFOh-Tgb6K1ZDmBsZupgNTAeLzgFfQCrReKcQL89IWfJ95IHiLpsbb2t26-0ZefPXVCKzlhjK_CKhw1UQxuSm4-I=",
+     "trich": "Pep Chavarría (Chelsea) 31st minute; Moisés Caicedo (Chelsea) 53rd minute; Abdul Fatawu (Ipswich) 82nd minute; Marcelino Núñez (Ipswich) 90th minute.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Báo Lâm Đồng",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnFFM-nXo8rxp2wwUpUP92o5R_bXFyG_iII7kXBkOrNoedGmlfnlSwx_LVQtuhpFhQ8Kh-8E0OJvhuGmfxHYFPtvzvo9_JG8tUqB7NH8VeeB-AyNidb1VeIp3AMPm-sk3ueuIZGXaGB_0xWTQMP-19_6jWX_ZWvWZpzvap3CEVp_JcSu0sISkSSfDbpkG9KW-Cwgrf5AsDdXGV8A==",
+     "trich": "Chelsea (2 thẻ): Pep Chavarría (Phút 31), Moises Caicedo (Phút 53); Ipswich Town (2 thẻ): Abdul Fatawu Issahaku (Phút 82), Marcelino Núñez (Phút 90).",
+     "ngay": "2026-12-31"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: Báo Nghệ An tự mâu thuẫn giữa hai truy vấn (hai lần trả về Ipswich 1 - 2 Chelsea, một lần trả về Ipswich 2 - 1 Chelsea vốn mâu thuẫn với tổng cả trận Ipswich chỉ có 1 góc) và hoàn toàn không có nguồn độc lập thứ hai hay tường thuật từng phút trọn vẹn hiệp 1 nào xác nhận số phạt góc hiệp 1.",
+    "goc_ft: VAVEL, The Guardian, Sofascore, 101 Great Goals, Mundo Deportivo và Bóng Đá Plus đều ghi [1, 8], nhưng một đoạn trên chelseafc.com (và SuperSport trích lại) ghi [1, 5] và một bản tin Báo Lâm Đồng ghi [1, 9].",
+    "the: Báo Mới / Bóng Đá Plus nêu nhầm Malo Gusto (Chelsea) và Pep Chavarría (Ipswich) nhận thẻ vàng phút 31, trong khi Chelsea FC, Báo Lâm Đồng, Báo Nghệ An và WhoScored xác nhận Pep Chavarría đá cho Chelsea và nhận thẻ phút 31 còn Malo Gusto không nhận thẻ."
+   ],
+   "thieu": [
+    {
+     "muc": "goc_h1",
+     "cau_da_tim": [
+      "\"Corner, Ipswich Town\" OR \"Corner, Chelsea\" 30 December 2026 -fotmob",
+      "site:football.london Ipswich Town Chelsea 30 December 2026 live commentary corners half-time",
+      "site:football.london \"Ipswich\" \"Chelsea\" \"corner\" \"15'\" OR \"25'\" OR \"35'\" OR \"45'\" OR \"half-time\" 30 December 2026",
+      "site:standard.co.uk Ipswich Chelsea Aston Villa Liverpool Newcastle Nottingham 30 December 2026 corners half-time",
+      "site:dailymail.co.uk Newcastle Nottingham Aston Villa Liverpool Ipswich Chelsea 30 December 2026 corners half-time",
+      "site:mirror.co.uk Newcastle Nottingham Aston Villa Liverpool Ipswich Chelsea 30 December 2026 corners half-time",
+      "site:totalcorner.com \"Ipswich\" \"Chelsea\" \"corners\" \"half\" \"2026-12-30\" OR \"30/12\"",
+      "site:reddit.com \"Ipswich\" \"Chelsea\" \"Match Thread\" \"Corner\" OR \"corners\" December 2026",
+      "site:sofascore.com \"Ipswich Town\" \"Chelsea\" \"1st half\" \"Corners\" 2026",
+      "\"Ipswich\" \"Chelsea\" \"BBC Sport\" \"half-time\" corners 30 December 2026 -fotmob",
+      "site:talkchelsea.net Ipswich Town Chelsea 30 December 2026 corners half-time",
+      "site:westlondonsport.com Ipswich Town Chelsea 30 December 2026 corners half-time",
+      "site:onefootball.com Ipswich Town Chelsea 30 December 2026 corners half-time",
+      "\"Ipswich\" \"Chelsea\" \"1-2\" OR \"2-1\" \"corners\" \"half-time\" OR \"halftime\" OR \"1st half\" 30 December 2026 -fotmob"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "mid": "PT5887718",
+  "tran": "Estoril – Alverca",
+  "tab": "PT",
+  "so_lan_tim_nhom": 224,
+  "vong": 3,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "Anti thiếu",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": [
+    3,
+    2
+   ],
+   "goc_ft": [
+    5,
+    5
+   ],
+   "the": [
+    1,
+    1
+   ]
+  },
+  "anti": {
+   "so": 4,
+   "ht": [
+    1,
+    0
+   ],
+   "ft": [
+    1,
+    1
+   ],
+   "goc_h1": null,
+   "goc_ft": [
+    5,
+    5
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Antef Tsoungui",
+     "doi": "nha",
+     "phut": 10,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Ian Luccas",
+     "doi": "khach",
+     "phut": 25,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "ZeroZero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3IFBRfKfALXFeodcw9QqNdEjJBLPI87Fxtx-lmDhRpCXFYFEVp4Bk0HZllXyUdlA-IphUkZaUp6KfOjOXQ-d5Td3_xK0l8jHY7tJFTFlPM1vvfrlodywwK0UKykVpYZH2F1RxGmdmm4D51Q4Ueh-GFTtYXYUcxo1w-cqLuz8o36EjEok11oTMtA==",
+     "trich": "Resultado ao intervalo: Estoril Praia 1-0 FC Alverca (Yanis Begraoui 3').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ht",
+     "trang": "Xscores",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwnvC6QwIj9CDcwshxBj4B_NsV9ELzadXx_3c8SWjQMhQPROMmnfYL7_Ii7S2xldlCzTW-oupm-V5Y1WfYpUEPRf2CavnyzioGKaDOhcQW6uWcMFxs-epfnwW9Pul5_9onumxbHnhhWxfeZsdN7wa1nTPX1aQICc-8mhUJZ6FqOlTBW7Vv2CmV",
+     "trich": "Estoril led 1-0 at half-time (with Yanis Begraoui scoring in the 3rd minute).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "ZeroZero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGHVTWuZKRWYsV76yUSCIamt8LQBRQmGLoYfZe-sIDNZQYXtlp7tF85DEhsBgtXuHF6ZdpJs7Sj8NLfiMstOfMGQ6WGfNvZ2E5TiyezWagvyrlYUU-Uk4eeIRr9N3ChaEUob9jZgWILHM4urjIPndVMpd59mV8IZAU2mjnI09nM1GBjvzdzGsFcNr0=",
+     "trich": "Resultado final: Estoril Praia 1-1 FC Alverca (Yanis Begraoui 3'; Steven Baseya 60').",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "ft",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHe9aQlJo-WbTUtz5lB1PDx10uzH1_nk415VCvzAPqBgnk22EVsxhkQCi_dlqfLPURC7uhM0xM0lTkMq6bIGpgjSZ88g-YIBuk7GqYeXyC0zh9L8Dnxaf4aQerD6gEUnpvh4P5rkryWsz207ijcw_o3SrtJ3mZ6Y6vU1NTQpw==",
+     "trich": "Estoril 1 - 1 Alverca (Full time); Begraoui 3', Baseya 60'.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "PredictStats",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIEslA4Skvp_gINOSsxqYOuTKopLxGs2W0wvBzoR7IUaaPepigB8NEAe0zmabBZ1SB39oUHvEbSzV7_2oEt6W5Xv4t8Iquq9aoNnFFZZSvIJwAzECw93kSmqqW__M4YjaMiG8sNp7vMB67LNXW1tLS3bk=",
+     "trich": "Total de saques de esquina: 5 - 5 (10 córners en total en el partido).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "ZeroZero",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGiKukVBstwCLYn_PodEjpsCp9ZX46h1104vQ9yGZ8ZJiSyZ178LX69HRlzpqUPMAQm5zd0fXmwxyKDhTvb2C5ztvQxnC-O4_8cBouB7uzDrkC1y2Frf9MOhvcXrWYyKmlP6vucGQ4WSYQci4x33hfZ5JvmYwJNw3qdiN9tNoXS0xjpJk01Axyi",
+     "trich": "Escanteios (Cantos): Estoril 5 x 5 Alverca (Total de 10 escanteios na partida).",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "A Bola",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPfVpjOBAlTyvYJ340GPsVLCzf5O1JcduqHkBf4B-QmI2P0nfrXr_DVtE8IfR7sWfJD2Ompz1rZL0emZldP5_ffOwKJJcRm_wppuHDUSAZcevSYMpHBGYbRALYOsETisAD4cF0S-DmGx9Kg28PdfEXarAxp_CB7fnQ",
+     "trich": "Antef Tsoungui (Estoril) viu o cartão amarelo logo aos 10 minutos; Ian Luccas (Alverca) foi sancionado com cartão amarelo aos 25 minutos.",
+     "ngay": "2026-12-30"
+    },
+    {
+     "muc": "the",
+     "trang": "Total Football Analysis",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlGA8qjcsnCc-4WHAAcnd6p7r1B8ASRVf8kxOzlcK88FqNuUuHs-D4gp-09VUbEbiEtqQX5L1YktgMq9JtHLJY8eZCZNLQtoA3cy2sIV_4glKhI543PAlZeOXdF_HNdU0foVuAJFgRt7Pe3fRFEfGNm5AN6Q-hND4-Me5jqqU=",
+     "trich": "Yellow Cards: Estoril Praia 1 (Antef Tsoungui 10'), FC Alverca 1 (Ian Luccas 25'). Total Yellow Cards: 2.",
+     "ngay": "2026-12-30"
+    }
+   ],
+   "mau_thuan": [
+    "goc_h1: Báo Nghệ An và Báo Đà Nẵng ghi Estoril dẫn 2 - 0 về phạt góc hết hiệp 1, nhưng Báo Nghệ An ở một kết quả tìm khác lại ghi tỷ số phạt góc gần cuối hiệp 1 là 2 - 2; không có nguồn Bồ Đào Nha, Tây Ban Nha, Anh hay Trung Quốc nào xác nhận số phạt góc hiệp 1 (Qiumiwu chỉ ghi nhận quả phạt góc đầu tiên ở phút 13 thuộc về Estoril).",
+    "goc_ft: ZeroZero (tiếng Bồ, Tây Ban Nha, Bồ-Brazil) và PredictStats đều ghi nhận [5, 5] (tổng 10 quả), trong khi Total Football Analysis, Báo Lâm Đồng và Báo Đà Nẵng (bài tổng hợp) ghi nhận [5, 6] (tổng 11 quả), còn Báo Nghệ An và một đoạn tóm tắt Flashscore.vn ghi [4, 4].",
+    "the: A Bola, Báo Nghệ An và Total Football Analysis ghi Antef Tsoungui nhận thẻ vàng ở phút 10, còn IOL.pt ghi phút 11 (và một bản tóm tắt tìm kiếm Xscores ghi nhầm sang phút 3 — phút ghi bàn của Begraoui). Ngoài ra, Báo Lâm Đồng/A Bola ghi Tsoungui bị thay ra ở phút 71/72, trong khi Total Football Analysis nhầm chiều thay người phút 71; cả hai trường hợp ở phút 10 anh đều đang đá chính trên sân (tren_san=true)."
+   ],
+   "thieu": [
+    {
+     "muc": "goc_h1",
+     "cau_da_tim": [
+      "site:abola.pt \"Estoril\" \"Alverca\" \"canto\" \"minuto\" OR \"intervalo\" 30 dezembro 2026",
+      "site:record.pt \"Estoril\" \"Alverca\" \"canto\" \"minuto\" OR \"intervalo\" 30 dezembro 2026",
+      "site:ojogo.pt \"Estoril\" \"Alverca\" \"canto\" \"minuto\" OR \"intervalo\" 30 dezembro 2026",
+      "site:maisfutebol.iol.pt \"Estoril\" \"Alverca\" \"canto\" \"minuto\" OR \"intervalo\" 30 dezembro 2026",
+      "site:abola.pt \"Estoril\" \"Alverca\" \"canto\" \"13'\" OR \"20'\" OR \"30'\" OR \"40'\" OR \"45'\" 2026",
+      "site:totalcorner.com \"Estoril\" \"Alverca\" \"corners\" \"half\" \"2026-12-30\" OR \"30/12\"",
+      "site:sofascore.com \"Estoril\" \"Alverca\" \"1st half\" \"Corners\" 2026",
+      "site:zerozero.pt \"Estoril\" \"Alverca\" \"ao intervalo\" \"cantos\" 30 dezembro 2026",
+      "site:abola.pt \"Estoril\" \"Alverca\" \"ao intervalo\" \"cantos\" 30 dezembro 2026",
+      "site:onefootball.com Estoril Alverca 30 December 2026 corners half-time",
+      "\"Estoril\" \"Alverca\" \"corners\" OR \"cantos\" \"at half-time\" OR \"at halftime\" OR \"ao intervalo\" 30 December 2026 -fotmob"
+     ]
+    }
+   ]
+  }
+ }
+]
