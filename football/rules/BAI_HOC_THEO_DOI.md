@@ -274,3 +274,9 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Chạy lại 8 trận 28–29/12: cách cũ vào 3 kèo, thắng cả 3, +2,92R; 18 nhà 5 kèo, 3 thắng 2 thua, +1,83R. Quá ít để so. Hai kèo góc của cách cũ do mô hình góc chọn, giá Pinnacle không ủng hộ, nên cách mới không có hai kèo này.
 - Cách cũ ghi sổ ngầm tiếp từ 3/150 (`results/quant_b2.json`) để so hai cách trên cùng các trận. Nhiều kèo cùng một trận thì thắng thua đi theo nhau, nên khoảng tin cậy luôn lấy mẫu theo trận.
 - Mã đo: /mnt/project-files/quant_b_18/do_30-12/. Dữ liệu: /mnt/project-files/do_gia_29-12/tho/.
+
+## 32. LỖI MÁY 31/12: KHUNG CHỐT SAU SO NHẦM GIÁ CỦA KHUNG TRƯỚC (đã sửa)
+- Mỗi lượt chốt lấy giá Pinnacle mới cho CẢ giải và ghi đè, nên trận khung sau cùng giải bị mất giá lúc phân tích: 03:15 31/12, Villa – Liverpool bị so với giá 02:04 thay vì giá lúc phân tích. Mục 14(1) vì vậy có thể bỏ sót kèo bị giá đi ngược.
+- 31/12 đã trả lại giá lúc phân tích và chạy lại trước khi báo Nam, không kèo nào đổi tier.
+- Sửa: `khuon/chot.py` giữ giá đang có của trận ngoài khung; ca kiểm mục 14. Chỉ sửa lỗi máy, không đổi quy tắc, A1.
+- Các ngày trước 31/12 có hai khung chốt cùng giải CHƯA rà lại.

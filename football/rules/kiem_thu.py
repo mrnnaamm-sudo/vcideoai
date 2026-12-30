@@ -2087,6 +2087,23 @@ def _ca32_ay_ten_giai():
 CASES+=[('32','C32.2 – AY quá dài có hai câu xoay tua (PL 30/12 thật): viết tắt tên giải, giữ cụm Đã kiểm + H2H (30/12)',_ca32_ay_ten_giai)]
 
 
+def _ca14_giu_gia_khung_sau():
+    """Mục 14(1) (31/12): chốt khung 02:30 không được ghi đè giá lúc phân tích của trận 03:15 cùng giải."""
+    import json as _js, tempfile
+    from pathlib import Path
+    from khuon import chot as CH
+    ev=lambda h,a,k,g:dict(home_team=h,away_team=a,commence_time=k,gia=g)
+    k1,k2,k3='2026-12-30T19:30:00Z','2026-12-30T20:15:00Z','2027-01-02T17:30:00Z'
+    with tempfile.TemporaryDirectory() as tmp:
+        t,c=Path(tmp)/'p.json',Path(tmp)/'p_truoc.json'
+        c.write_text(_js.dumps([ev('AFC Bournemouth','Fulham',k1,1),ev('Aston Villa','Liverpool',k2,1)]))
+        t.write_text(_js.dumps([ev('Bournemouth','Fulham',k1,2),ev('Aston Villa','Liverpool',k2,2),ev('Bournemouth','Aston Villa',k3,2)]))
+        n=CH.giu_gia_khung_sau(t,c,[('AFC Bournemouth','Fulham','2026-12-30T19:30:00.000Z')])
+        return n==1 and [e['gia'] for e in _js.loads(t.read_text())]==[2,1,2]
+
+CASES+=[('14','Mục 14(1) – chốt khung trước giữ giá lúc phân tích của trận khung sau cùng giải (31/12)',_ca14_giu_gia_khung_sau)]
+
+
 def _ca09_luu_ghi_chu():
     """Mục 9(g) giữ lịch sử (19/12 J1 C1 chạm trần): phần vượt trần được lưu nguyên văn vào hồ sơ, không mất."""
     import tempfile
