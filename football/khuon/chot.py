@@ -5,7 +5,7 @@ python3 -B khuon/chot.py --ngay <YYYY-MM-DD> --tran PL:Everton,LL:Valencia --so-
 3) gộp: chỉ thay các dòng của trận được chốt trong engine_/sheet_engine_<dd-mm>.json, giữ nguyên ke_hoach_ghi gốc;
 4) qua cổng rồi ghi results/ke_hoach_ghi_chot_<dd-mm>_<hhmm>.json = mảng {cell, value} chỉ gồm các ô thay đổi + in thay đổi tier/TOP/Ưu tiên.
 Đọc lại các ô theo cấu hình tab sau khi áp kế hoạch và chạy audit.py + kiem_lech_tt.py."""
-import os,sys,shutil,argparse,subprocess,datetime as dt
+import json,os,sys,shutil,argparse,subprocess,datetime as dt
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -13,6 +13,7 @@ from khuon.giai import GIAI
 from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
+from khuon.dinh_danh import cung_tran
 from rules import a1_sync, bien_dong as BD, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, quant_b3 as QB3, r_de_xuat as RDX
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
@@ -31,6 +32,25 @@ def tran_cung_khung(base,requests):
             fid=match_id(trace)
             group.add(fid or r['lab'].split(' (Nhà)',1)[0])
     return selected
+
+
+def giu_gia_khung_sau(tep,truoc,trong):
+    """Mục 14(1): pinnacle_web ghi đè giá CẢ GIẢI; trận ngoài khung này phải giữ giá đang có (giá lúc phân tích),
+    nếu không khung sau cùng ngày sẽ so với giá của khung trước (31/12: Villa 03:15 bị so với giá 02:04).
+    trong = [(đội nhà, đội khách, giờ đá)] các trận của khung."""
+    try:
+        moi,cu=(json.loads(Path(f).read_text(encoding='utf-8')) for f in (tep,truoc))
+    except (OSError,ValueError):
+        return 0
+    if not isinstance(moi,list) or not isinstance(cu,list):
+        return 0
+    k=lambda e:(e.get('home_team',''),e.get('away_team',''),e.get('commence_time'))
+    giu=[e for e in cu if not any(cung_tran(*t,*k(e)) for t in trong)]
+    ra=[next((c for c in giu if cung_tran(*k(c),*k(e))),e) for e in moi]
+    n=sum(a is not b for a,b in zip(ra,moi))
+    if n:
+        cong_chan.ghi(str(tep),ra)
+    return n
 
 
 def main():
@@ -61,6 +81,9 @@ def main():
                 print(f'[giá] {ma}: lấy giá mới lỗi, chay sẽ thử chuỗi giá • {r.stderr.strip()}',file=sys.stderr)
             else:
                 print('[giá]',ma,(r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
+                trong=[(*x['lab'].removesuffix(' (Khách)').split(' (Nhà) – ',1),x['kick']) for x in BK['engine'] if x['tab']==ma and x['mk']=='hc'
+                       and (match_id((x.get('fotmob') or {}).get('url','')) or x['lab'].split(' (Nhà)',1)[0]) in grouped[ma]]
+                giu_gia_khung_sau(o,o.replace('.json','_truoc.json'),trong)
     NEW={}
     env=dict(os.environ,KHUON_GIA_NGUON=a.nguon)
     with TemporaryDirectory(prefix='chot-') as scratch:
