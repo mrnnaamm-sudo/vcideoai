@@ -4094,7 +4094,7 @@ def _ca_quant_b2():
         ok &= Q.gom(b, kho) == 1 and Q.gom(b, kho) == 0 and Q.gom(a, kho) == 0                  # máy có hồ sơ cũ hơn không xóa số của máy kia
         t = Q.bang(Q.doc_kho(kho), luc)
         ok &= [t[f'{c}16'] for c in 'CDEHIJK'] == ['1', '1 – 0 – 0', '+1,04R', '+0,55R', '+1,59R', '+1,59R', '0'] and t['A33'] == '28/12–03/01/2027' and t['I33'] == '+1,59R'
-        ok &= [t[f'{c}49'] for c in 'AKL'] == ['Dự kiến', 'Thắng', 'Không tính'] and [t[f'{c}50'] for c in 'AKL'] == ['Vào T−20', 'Thắng', '+1,04R'] and t['E10'] == '1' and t['E11'] == '1'
+        ok &= [t[f'{c}49'] for c in 'AKL'] == ['Dự kiến', 'Thắng', 'Không tính'] and [t[f'{c}50'] for c in 'AKL'] == ['Vào T−20', 'Thắng', '+1,04R'] and [t[f'E{i}'] for i in (10, 11, 13)] == ['0', '1', '1']
         # phần đo chấp bàn (rules/quant_b.py) gộp vào cùng tab (Nam 28/12 16:30): không tính RR, không đổi các số khác
         do = dict(ten, side=0, line=-0.5, odds=2.0, t='C', ev=.03, pf=.5, b=True, dong=dict(odds=1.9, pf=.51, luc=''), kq='Thắng', rr=1.0)
         ghi(a / 'quant_b.json', dict(keo=dict(PL1=do, PL7=dict(ten, bo='EV dưới 2%'))))
@@ -4118,6 +4118,86 @@ def _ca_quant_b2():
     ok &= Q.dung_tab()[0]['addSheet']['properties']['sheetId'] == 212 and 'addSheet' not in str(Q.dung_tab(True)) and {r[k].get('range', r[k].get('dimensions'))['sheetId'] for r in Q.chieu_cao(t) for k in r} == {212}
     return bool(ok)
 CASES+=[('0','Quant B đủ loại kèo (Nam 28/12) – giá hợp lý từng nhóm, giá tốt nhất bốn nhà, khóa ở lượt chốt, chấm 10 loại, không đổi tier/R',_ca_quant_b2)]
+
+def _ca_quant_b3():
+    """Quant B 18 nhà (Nam 30/12): bỏ nhà để giá đứng im, hai số cùng đồng ý, một lượt mỗi trận, hết lượt thì không vào, cách cũ thành sổ ngầm."""
+    import contextlib, datetime as dt, io, json, tempfile
+    from pathlib import Path
+    from rules import quant_b2 as B, quant_b3 as Q
+    Z = lambda t: f'{t:%Y-%m-%dT%H:%M:%SZ}'
+    dm = [dict(marketId=i, sportId=10, playerProp=False, marketName=t, period=p, handicap=h, outcomes=[dict(outcomeId=10 * i), dict(outcomeId=10 * i + 1)])
+          for i, (t, p, h) in enumerate((('Asian Handicap', 'fulltime', -.5), ('Corners - Over Under Full Time', 'fulltime', 9.5), ('Both Teams To Score', 'fulltime', 0), ('Asian Handicap', 'p1', 0)), 1)]
+    ok = len(Q.DANH_MUC) == 10 and set(Q.DANH_MUC.values()) == set(Q.LOAI) and len(Q.TEN) == 18 and set(Q.GOC) < set(Q.TEN)
+    # luật chọn
+    g = {b: dict(hc={'-0.5': [1.95, 1.95]}) for b in Q.GOC[:4]}
+    c = lambda **k: [(x['mk'], x['side'], x['odds'], x['nha']) for x in Q.chon({**g, **k})]
+    ok &= c(betano=dict(hc={'-0.5': [2.05, 1.8]})) == [('hc', 0, 2.05, 'Betano')] and c(betano=dict(hc={'-0.5': [2.03, 1.8]})) == [] and c(bet365=dict(hc={'-0.5': [2.05, 1.8]})) == []
+    ok &= c(betano=dict(hc={'-0.5': [2.05, 1.8]}), pinnacle=dict(hc={'-0.5': [2.05, 1.85]})) == []         # Pinnacle không đồng ý
+    ok &= c(betano=dict(hc={'-0.5': [2.6, 1.5]})) == [] and c(cmd368=dict(hc={'-0.5': [2.06, 1.85]})) == [('hc', 0, 2.06, 'CMD368')]
+    ok &= Q.chon({b: g[b] for b in Q.GOC[1:4]} | dict(betano=dict(hc={'-0.5': [2.05, 1.8]}))) == [] and Q.chon({b: g[b] for b in Q.GOC[:2]} | dict(betano=dict(hc={'-0.5': [2.05, 1.8]}))) == []
+    goc = dict(pinnacle=dict(cor={'9.5': [1.9, 1.9]}, chc={'0.0': [1.9, 1.9]}))
+    ok &= [(k['mk'], k['side'], k['nha'], k['p']) for k in Q.chon(dict(goc, fonbet=dict(cor={'9.5': [1.8, 2.05]}), ladbrokes=dict(chc={'0.0': [2.05, 1.8]})))] == [('cor', 1, 'Fonbet', .5)]
+    with tempfile.TemporaryDirectory() as thu, contextlib.redirect_stderr(io.StringIO()):
+        kho, nay = Path(thu) / 'k', dt.datetime.now(dt.timezone.utc)
+        kick, so_goi = Z(nay + dt.timedelta(minutes=30)), []
+        def bk(gia, phut, **kw):
+            return dict(bookmakerIsActive=True, suspended=False, markets={'1': dict(marketActive=True, outcomes={str(10 + j): dict(players={'0': dict(active=True, price=x, changedAt=Z(nay - dt.timedelta(minutes=phut)))}) for j, x in enumerate(gia)})}, **kw)
+        gia = dict({b: bk((1.95, 1.95), 3) for b in Q.GOC[:4]}, betano=bk((2.06, 1.8), 5), dafabet=bk((2.3, 1.7), 200), unibet=dict(bk((2.4, 1.6), 1), suspended=True))
+        def goi(d, **p):
+            so_goi.append(d)
+            return dm if d == 'markets' else dict(bookmakerOdds=gia) if d == 'odds' else dict(subscriptions=[dict(request_limit=250, request_count=244)])
+        lich = lambda giai, moi=False: [dict(id='id1', nha='Hull', khach='Leeds', kick=kick)]
+        lay = lambda k=kick, **kw: Q.soi('PL', 'Hull City', 'Leeds United', k, goi=goi, kho=kho, lich=lich, **kw)
+        def loi(f):
+            try: f()
+            except RuntimeError as e: return str(e)
+        ok &= 'hết lượt' in loi(lambda: lay(con=5)) and 'chưa tới giờ' in loi(lambda: lay(con=50, luc=nay - dt.timedelta(hours=2))) and 'odds' not in so_goi
+        r, r2 = lay(), lay(con=0)                                        # lần sau đọc bản lưu, không tốn lượt
+        ok &= r == r2 and so_goi.count('odds') == 1 and r['dung_im'] == ['Dafabet'] and [(k['odds'], k['nha']) for k in r['chon']] == [(2.06, 'Betano')] and 'Unibet' not in r['nha']
+        ok &= Q.ma_keo(goi, kho) == {'1': ['hc', -.5, ['10', '11']], '2': ['cor', 9.5, ['20', '21']], '3': ['btts', .5, ['30', '31']]}
+        # hồ sơ ngày: chỉ trận đã chốt, một trận lỗi không làm hỏng trận khác, không đổi trường nào khác
+        o = lambda i, **kw: dict(dict(mk='hc', tab='PL', mid=f'PL{i}', lab='Hull City (Nhà) – Leeds United (Khách)', kick=kick, t='C', truoc_chot=None), **kw)
+        tep, cu = Path(thu) / 'engine.json', Q.TU
+        Q.TU = B.ngay_vn(kick)
+        try:
+            hs = [o(1), o(2, lab='X (Nhà) – Y (Khách)'), {k: v for k, v in o(3).items() if k != 'truoc_chot'}, o(4, mk='tot')]
+            tep.write_text(json.dumps(hs), encoding='utf-8')
+            def soi_(giai, nha, *a, **kw):
+                if nha == 'X': raise RuntimeError('OddsPapi không có trận này')
+                return r
+            sau = Q.chay(tep, soi=soi_, con_luot=lambda: 100)
+            ok &= [('qb3' in x) for x in sau] == [True, True, False, False] and [{k: v for k, v in x.items() if k != 'qb3'} for x in sau] == hs and json.loads(tep.read_text(encoding='utf-8')) == sau
+            m = Q.muc_tin(sau, dict())
+            ok &= 'Hull City -0,5 @2,06 Betano (giá hợp lý 2,00, chỉ vào khi giá từ 2,04)' in m[1] and 'Dafabet' in m[2] and 'X – Y (OddsPapi không có trận này)' in m[3] and 'cho-gia' in m[4] and m[5] == 'Sổ kèo 18 nhà tới nay: 0/150 kèo.'
+            hong = Q.chay(tep, soi=lambda *a, **k: 1 / 0, con_luot=lambda: 1 / 0)
+            ok &= hong[0]['qb3']['chon'] == r['chon'] and hong[1]['qb3']['loi'] == 'ZeroDivisionError'
+            # sổ và tab: 18 nhà tính RR, cách cũ ghi ngầm, trận lỗi giá không tính
+            az = 'H1 1–0 | FT 2–1 | Góc H1 5.0 | Góc FT 6–4 = 10'
+            so = Q.noi({}, [dict(sau[0], az=az), dict(sau[1], az=az)], gia_dong=lambda r: [.52])
+            k = so['PL1']['chon'][0]
+            ok &= list(so) == ['PL1'] and (k['kq'], k['rr'], k['dong']) == ('Thắng', 1.06, .52) and Q.noi({}, [dict(sau[0], az=az)], gia_dong=lambda r: 1 / 0)['PL1']['chon'][0]['rr'] == 1.06
+            res = Path(thu) / 'results'; res.mkdir()
+            cu2 = dict(luc=Z(nay), chot=True, nha=['Pinnacle'], xet={}, chon=[dict(mk='hc', side=1, line=-.5, odds=2.0, nha='Stake', p=.52, pin=.52, ev=.04)])
+            (res / 'engine_30-12.json').write_text(json.dumps([dict(sau[0], qb2=cu2), sau[1]]), encoding='utf-8'); (res / 'quant_b3.json').write_text(json.dumps(dict(keo=so)), encoding='utf-8')
+            moi, B.MOI = B.MOI, Q.TU
+            try:
+                ok &= B.gom(res, Path(thu) / 'tab') == 2 and B.gom(res, Path(thu) / 'tab') == 0
+                t = B.bang(B.doc_kho(Path(thu) / 'tab'), nay + dt.timedelta(hours=5))
+            finally:
+                B.MOI = moi
+            dong = {t[f'A{i}']: [t[f'{c}{i}'] for c in 'EFL'] for i in range(48, 52)}
+            ok &= t['A10'].startswith('Tất cả kèo T−20, 18 nhà') and [t[f'{c}10'] for c in 'DEG'] == ['1', '1', '+1,06R'] and [t[f'{c}13'] for c in 'DE'] == ['1', '0']
+            ok &= [t[f'{c}16'] for c in 'BCE'] == ['1', '1', '+1,06R'] and dong['Cách cũ, ngầm'] == ['Leeds United +0,5', 'Stake', '—'] and any('chưa lấy được giá 18 nhà' in v[0] for v in dong.values())
+        finally:
+            Q.TU = cu
+        # giá sát giờ: hai số lấy số xấu hơn, chỉ bản trước giờ đá 1 phút
+        ls = lambda x: [dict(createdAt=Z(utc_ - dt.timedelta(minutes=9)), price=x, active=True), dict(createdAt=Z(utc_), price=9, active=True)]
+        utc_ = B.utc(kick)
+        his = lambda d, fixtureId, bookmakers: dict(bookmakers={b: dict(markets={'1': dict(outcomes={'10': dict(players={'0': ls(1.9 if b == 'pinnacle' else 1.8)}), '11': dict(players={'0': ls(1.9)})})}) for b in bookmakers.split(',')})
+        ok &= Q.gia_dong(dict(fid='id1', kick=kick, chon=[dict(mk='hc', side=0, line=-.5, nha='Betano')]), his, kho) == [.5]
+    ok &= B.ngay_vn('2026-12-30T19:30:00Z') == Q.TU == B.MOI and Q.muc_tin([dict(mk='hc', mid='1', kick='2026-12-30T10:00:00Z')]) == []
+    return bool(ok)
+CASES+=[('0','Quant B 18 nhà (Nam 30/12) – bỏ nhà để giá đứng im, Pinnacle và giá giữa cùng đồng ý, một lượt mỗi trận, hết lượt thì không vào, cách cũ ghi ngầm, không đổi tier/R',_ca_quant_b3)]
 
 def _ca_gia_chay():
     """Giá chạy (Nam 28/12): ba dấu hiệu, chỉ chấp bàn từ 29/12, chỉ báo tier B trở lên, đếm tới 50 kèo; thiếu lịch sử giá không coi là đứng yên; không đổi trường khác."""
