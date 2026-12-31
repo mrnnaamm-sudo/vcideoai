@@ -280,3 +280,15 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - 31/12 đã trả lại giá lúc phân tích và chạy lại trước khi báo Nam, không kèo nào đổi tier.
 - Sửa: `khuon/chot.py` giữ giá đang có của trận ngoài khung; ca kiểm mục 14. Chỉ sửa lỗi máy, không đổi quy tắc, A1.
 - Các ngày trước 31/12 có hai khung chốt cùng giải CHƯA rà lại.
+
+## 34. Liquidity và ý "odds đẹp là odds kết liễu người vào" (Nam 01/01/2027 00:10–00:24) – ĐANG THỬ phần độ dày giá từ trận 01/01/2027, chỉ cảnh báo và đo
+- Luật kiểm khóa trước khi xem số; Claude và Codex tính riêng. Trận cũ: 142.882 trận 18 giải (2005–18 / 2019–23 / 2024–12/2026), 1R mỗi kèo, chấp bàn và Tài/Xỉu ở giá 40–60%.
+- Đẹp so với phong độ (ăn kèo cao hơn giá từ 15 điểm): thắng ít hơn kèo khác 0,8 / 1,3 / 1,0 điểm (Codex 1,2 / 1,2 / 0,5; đợt cuối khoảng 95% chứa 0). Bẫy nhẹ, từ 2024 chưa chắc còn. Đây chính là nhãn NGHI BỊP mục 25.
+- Đẹp so với nhà cái khác (trả gần bằng giá hợp lý trở lên): +0,2 / +1,0% so với −6,0 / −5,8% ở nhà trả kém, hai người tính cùng kết luận. Đẹp thật, không phải bẫy. Odds dài ra từ lúc mở, odds tròn 2,00: không thấy gì.
+- Odds càng cao càng lỗ: trên 10,00 lỗ 24–37%, 5–10 lỗ 13–20%, tới 1,50 lỗ 1–2% (thắng hòa thua, bet365).
+- Độ dày giá = các nhà ra giá lệch nhau ít hay nhiều. Kèo mỏng kém kèo dày 2,2 / 1,5 / 1,6% (Codex 3,8 / 2,5 / 2,2%, cả ba đợt khoảng 95% dưới 0). Phong độ đẹp mà mỏng: −6,6 / −6,9 / −8,8% (tìm ra sau khi xem số).
+- Kèo máy 232 trận 24/11–27/12: năm loại kèo của phần thử, mỏng −0,032R, dày +0,064R, chênh −0,096R (95% −0,235 … +0,043); Codex tính cả thẻ −0,022R tới −0,035R; riêng A/B chưa thấy chênh. CHƯA đủ để hạ tier hay giảm R.
+- Đã thử và KHÔNG dùng: quét đỉnh đáy kiểu SMC (58 lần, +0,005R, thua giá sát giờ 1,7%); chờ giá hồi sau cú nhảy (giá Pinnacle đi tiếp 8–17% cú nhảy chứ không hồi); mức cược tối đa Pinnacle (đi theo giải và giờ, hai cửa luôn bằng nhau).
+- Tiền chờ trên sàn Betfair, Tài/Xỉu 2,5, 125 trận (chỉ tải được một phần): lệch một bên thì giá Pinnacle nhích đúng hướng 0,4 điểm trong 20 phút cuối (95% −0,1 … +1,0), Betfair không chạy trước Pinnacle, trận ít hay nhiều tiền chờ kèo máy không khác. KHÔNG dùng.
+- `rules/do_day.py`: đọc lại bản giá 18 nhà của lượt chốt, không tốn lượt. Kèo tier B trở lên bị mỏng có dòng `KÈO MỎNG` dưới kèo. Xét một lần ở 150 trận đầu: riêng 150 trận mới mỏng phải kém dày, và gộp 232 trận cũ khoảng 95% nằm hẳn dưới 0; không đạt thì dừng. Riêng 150 trận khó đủ sức kết luận vì phần chênh nhỏ, nên mới có điều kiện gộp.
+- Báo cáo: "Liquidity áp dụng vào mô hình phân tích bóng đá". Luật, mã, số liệu: /mnt/project-files/liquidity_01-01/.

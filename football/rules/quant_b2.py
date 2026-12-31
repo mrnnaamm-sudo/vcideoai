@@ -1047,11 +1047,13 @@ def main(argv):
         print(f"Quant B: gom {gom(soi_ngay=argv[1].split(',') if len(argv) > 1 else ())} trận có thay đổi vào kho chung")
         return
     if argv[:1] == ['cho-gia']:
-        from rules import quant_b3 as QB3
+        from rules import do_day as DD, quant_b3 as QB3
         tep = ROOT / f'results/engine_{argv[1][8:]}-{argv[1][5:7]}.json'
         con = lambda hs: [o for o in hs if trong_dot(o) and (o.get('qb2') or {}).get('chot') and utc(o['kick']) > dt.datetime.now(dt.timezone.utc)]
-        if tin := QB3.muc_tin([o for o in QB3.chay(tep) if QB3.da_chot(o)]):                       # 18 nhà (Nam 30/12): in ngay để đưa vào tin, không đợi phần dưới
-            print(*tin, '', '--- XONG PHẦN ĐƯA VÀO TIN. Dưới đây là cách cũ, ghi sổ ngầm, KHÔNG chép vào tin ---', sep='\n', flush=True)
+        hs = QB3.chay(tep)
+        if tin := QB3.muc_tin([o for o in hs if QB3.da_chot(o)]):                                   # 18 nhà (Nam 30/12): in ngay để đưa vào tin, không đợi phần dưới
+            chua = {o['mid'] for o in hs if QB3.da_chot(o)}                                         # độ dày giá (Nam 01/01): dòng KÈO MỎNG chép ngay dưới kèo, không gọi mạng thêm
+            print(*tin, *DD.tin([o for o in hs if o.get('mid') in chua]), '', '--- XONG PHẦN ĐƯA VÀO TIN. Dưới đây là cách cũ, ghi sổ ngầm, KHÔNG chép vào tin ---', sep='\n', flush=True)
         print(*muc_tin(con(cho_gia(tep)), chot=True), sep='\n')
         return
     if argv[:1] == ['tab']:
