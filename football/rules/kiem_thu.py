@@ -4477,44 +4477,6 @@ CASES+=[('0','Biến động giá chạy thử (Nam 30/12) – đúng cửa đú
 
 
 
-def _ca_do_day():
-    """Nam 01/01/2027: độ dày giá; nhà đứng im không tính, dưới 4 nhà thì không xếp, chỉ cảnh báo tier B trở lên, đếm 150 trận một lần, không sửa kèo."""
-    import copy, gzip, json, tempfile
-    from pathlib import Path
-    from rules import do_day as D
-    kick, moc = '2027-01-02T19:30:00Z', '2027-01-02T19:05:00Z'
-    nha = ('pinnacle', 'sbobet', 'singbet', 'stake', '1xbet')
-    gia = lambda *g: {b: dict(luc='2027-01-02T19:00:00Z', hc={'-0.5': list(x)}, cor={'9.5': [1.9, 1.9]}) for b, x in zip(nha, g)}
-    sat, xa = gia(*[(2.0, 1.9)] * 5), gia((2.0, 1.9), (2.1, 1.8), (1.9, 2.0), (2.15, 1.75), (1.85, 2.05))
-    ok = D.phan_tan(sat, 'hc', -.5) == (0.0, 5) and 2 < D.phan_tan(xa, 'hc', -.5)[0] < 4 and D.phan_tan(xa, 'hc', -.75) is None
-    ok &= D.phan_tan({b: v for b, v in sat.items() if b in nha[:3]}, 'hc', -.5) is None
-    ok &= [D.nhom('hc', x) for x in (.55, .56, .81, .82)] == ['day', 'vua', 'vua', 'mong'] and all(a < b for a, b in D.NGUONG.values()) and 'card' not in D.NGUONG
-    keo = lambda i=1, mk='hc', t='B', kick=kick, **o: dict(dict(mk=mk, mid=f'm{i}', tab='PL', row=600 + i, time='02:30', lab='Fulham (Nhà) – Arsenal (Khách)', kick=kick, t=t, side=0,
-                                                              line=-.5 if mk == 'hc' else 9.5, odds=1.9, loai_keo={'nhan': 'bip'} if mk == 'hc' else None, qb3={'fid': f'f{i}'} if mk == 'hc' else None), **o)
-    with tempfile.TemporaryDirectory() as td:
-        kho = Path(td)
-        def luu(i, g, luc=moc, ngay='2027-01-03'):
-            f = kho / 'anh' / ngay / f'f{i}.json.gz'; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(gzip.compress(json.dumps(dict(luc=luc, gia=g)).encode()))
-        luu(1, xa); luu(2, sat); luu(3, xa, luc='2027-01-02T19:31:00Z')
-        ds = [keo(), keo(mk='cor', t='C'), keo(2), keo(3), keo(4), keo(5, kick='2026-12-30T19:30:00Z')]
-        goc = copy.deepcopy(ds); m = D.tin(ds, kho)
-        ok &= ds == goc and len(m) == 1 and m[0].startswith('KÈO MỎNG (ĐANG THỬ, không đổi tier/R) PL601') and 'phong độ lại đẹp hơn giá' in m[0]
-        ok &= D.tin([keo(t='C')], kho) == [] and [r['nhom'] for _, r in D.soi(ds, kho)] == ['mong', 'day', 'day']            # có bản giá sau giờ đá, thiếu bản giá, trận trước đợt thử: bỏ
-        luu(1, dict(xa, stake=dict(xa['stake'], luc='2027-01-02T17:00:00Z'), **{'1xbet': dict(xa['1xbet'], luc='2027-01-02T17:00:00Z')}))
-        ok &= D.tin(ds, kho) == []                                                                                            # hai nhà đứng im, còn ba nhà
-        luu(1, xa)
-        cham = [dict(o, res='Thua') for o in ds]
-        so = D.noi({}, cham, kho); lai = D.noi(copy.deepcopy(so), [dict(o, res='Thắng') for o in ds], kho)
-        ok &= so == lai and list(so) == ['m1', 'm2'] and [k['rr'] for k in so['m1']['keo']] == [-1.0, -1.0] and D.noi({}, ds, kho) == {}
-        (kho / 'anh/2027-01-03/f1.json.gz').write_bytes(b'x'); ok &= D.tin(ds, kho) == []                                     # bản giá hỏng không làm hỏng lượt
-    k_ = lambda nhom, rr: dict(mk='hc', t='B', nhom=nhom, rr=rr, dep=False)
-    so = {f'm{i:03}': dict(lab=str(i), kick=kick, keo=[k_('mong', -1), k_('day', .9)] if i % 3 else [k_('mong', .9), k_('day', -1)]) for i in range(160)}
-    ok &= 'BÁO NAM' not in D.tien_do(dict(list(so.items())[:149])) and '149/150' in D.tien_do(dict(list(so.items())[:149]))
-    ok &= 'BÁO NAM' in D.tien_do(so) and '| Mỏng | 150 kèo' in D.tien_do(so) and '\nĐẠT:' in D.tien_do(so)
-    nguoc = {i: dict(v, keo=[dict(k, nhom='day' if k['nhom'] == 'mong' else 'mong') for k in v['keo']]) for i, v in so.items()}
-    ok &= 'KHÔNG ĐẠT' in D.tien_do(nguoc)
-    return bool(ok)
-CASES+=[('0','Độ dày giá chạy thử (Nam 01/01/2027) – đúng mốc, bỏ nhà đứng im, từ 4 nhà, chỉ cảnh báo tier B trở lên, xét một lần ở 150 trận, không đổi tier/R',_ca_do_day)]
 def _ca_pha_vo():
     """Phá vỡ giá (Nam 01/01/2027): chỉ ghi sổ sau trận, đúng cửa đúng mốc, bỏ giá chết, một kèo mỗi loại, đếm 150 kèo một lần, lỗi không hỏng lượt chấm."""
     import copy
@@ -4555,6 +4517,48 @@ def _ca_pha_vo():
     return bool(ok)
 CASES+=[('0','Phá vỡ giá chạy thử (Nam 01/01/2027) – chỉ ghi sổ sau trận, đúng cửa đúng mốc, bỏ giá chết, đếm 150 kèo một lần, không đổi tier/R',_ca_pha_vo)]
 
+
+def _ca_do_day():
+    """Nam 01/01/2027: độ dày giá; nhà đứng im không tính, dưới 4 nhà thì không xếp, chỉ cảnh báo tier B trở lên, đếm 150 trận một lần, không sửa kèo."""
+    import copy, gzip, json, tempfile
+    from pathlib import Path
+    from rules import do_day as D
+    kick, moc = '2027-01-02T19:30:00Z', '2027-01-02T19:05:00Z'
+    nha = ('pinnacle', 'sbobet', 'singbet', 'stake', '1xbet')
+    gia = lambda *g: {b: dict(luc='2027-01-02T19:00:00Z', hc={'-0.5': list(x)}, cor={'9.5': [1.9, 1.9]}) for b, x in zip(nha, g)}
+    sat, xa = gia(*[(2.0, 1.9)] * 5), gia((2.0, 1.9), (2.1, 1.8), (1.9, 2.0), (2.15, 1.75), (1.85, 2.05))
+    ok = D.phan_tan(sat, 'hc', -.5) == (0.0, 5) and 2 < D.phan_tan(xa, 'hc', -.5)[0] < 4 and D.phan_tan(xa, 'hc', -.75) is None
+    ok &= D.phan_tan({b: v for b, v in sat.items() if b in nha[:3]}, 'hc', -.5) is None
+    ok &= [D.nhom('hc', x) for x in (.55, .56, .81, .82)] == ['day', 'vua', 'vua', 'mong'] and all(a < b for a, b in D.NGUONG.values()) and 'card' not in D.NGUONG
+    keo = lambda i=1, mk='hc', t='B', kick=kick, **o: dict(dict(mk=mk, mid=f'm{i}', tab='PL', row=600 + i, time='02:30', lab='Fulham (Nhà) – Arsenal (Khách)', kick=kick, t=t, side=0,
+                                                              line=-.5 if mk == 'hc' else 9.5, odds=1.9, loai_keo={'nhan': 'bip'} if mk == 'hc' else None, qb3={'fid': f'f{i}'} if mk == 'hc' else None), **o)
+    with tempfile.TemporaryDirectory() as td:
+        kho = Path(td)
+        def luu(i, g, luc=moc, ngay='2027-01-03'):
+            f = kho / 'anh' / ngay / f'f{i}.json.gz'; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(gzip.compress(json.dumps(dict(luc=luc, gia=g)).encode()))
+        luu(1, xa); luu(2, sat); luu(3, xa, luc='2027-01-02T19:31:00Z')
+        ds = [keo(), keo(mk='cor', t='C'), keo(2), keo(3), keo(4), keo(5, kick='2026-12-30T19:30:00Z')]
+        goc = copy.deepcopy(ds); m = D.tin(ds, kho)
+        ok &= ds == goc and len(m) == 4 and m[0].startswith('ĐỘ DÀY GIÁ (ĐANG THỬ, không đổi tier/R) PL601') and [next(x for x in ('ĐẸP MÀ MỎNG', 'DÀY (', 'CHƯA ĐO ĐƯỢC') if x in y) for y in m] == ['ĐẸP MÀ MỎNG', 'DÀY (', 'CHƯA ĐO ĐƯỢC', 'CHƯA ĐO ĐƯỢC']
+        ok &= '🟠 MỎNG' in D.tin([keo(loai_keo=None)], kho)[0] and 'CHƯA ĐO ĐƯỢC' in D.tin([keo(), keo(mk='card')], kho)[1]
+        phu = {b: dict(v, btts={'0.5': [1.9, 1.9]}) for b, v in sat.items()}; luu(6, phu); b_ = [keo(6), keo(6, mk='btts', line=.5)]
+        ok &= '🟢 DÀY' in D.tin(b_, kho)[1] and 'chưa kiểm lãi lỗ' in D.tin(b_, kho)[1] and [o['mk'] for o, _ in D.soi(b_, kho)] == ['hc']   # loại phụ chỉ hiện nhãn, không vào sổ
+        ok &= D.tin([keo(t='C')], kho) == [] and [r['nhom'] for _, r in D.soi(ds, kho)] == ['mong', 'day', 'day']            # có bản giá sau giờ đá, thiếu bản giá, trận trước đợt thử: bỏ
+        luu(1, dict(xa, stake=dict(xa['stake'], luc='2027-01-02T17:00:00Z'), **{'1xbet': dict(xa['1xbet'], luc='2027-01-02T17:00:00Z')}))
+        ok &= 'CHƯA ĐO ĐƯỢC' in D.tin(ds, kho)[0]                                                                             # hai nhà đứng im, còn ba nhà
+        luu(1, xa)
+        cham = [dict(o, res='Thua') for o in ds]
+        so = D.noi({}, cham, kho); lai = D.noi(copy.deepcopy(so), [dict(o, res='Thắng') for o in ds], kho)
+        ok &= so == lai and list(so) == ['m1', 'm2'] and [k['rr'] for k in so['m1']['keo']] == [-1.0, -1.0] and D.noi({}, ds, kho) == {}
+        (kho / 'anh/2027-01-03/f1.json.gz').write_bytes(b'x'); ok &= D.tin(ds, kho) == []                                     # bản giá hỏng không làm hỏng lượt
+    k_ = lambda nhom, rr: dict(mk='hc', t='B', nhom=nhom, rr=rr, dep=False)
+    so = {f'm{i:03}': dict(lab=str(i), kick=kick, keo=[k_('mong', -1), k_('day', .9)] if i % 3 else [k_('mong', .9), k_('day', -1)]) for i in range(160)}
+    ok &= 'BÁO NAM' not in D.tien_do(dict(list(so.items())[:149])) and '149/150' in D.tien_do(dict(list(so.items())[:149]))
+    ok &= 'BÁO NAM' in D.tien_do(so) and '| Mỏng | 150 kèo' in D.tien_do(so) and '\nĐẠT:' in D.tien_do(so)
+    nguoc = {i: dict(v, keo=[dict(k, nhom='day' if k['nhom'] == 'mong' else 'mong') for k in v['keo']]) for i, v in so.items()}
+    ok &= 'KHÔNG ĐẠT' in D.tien_do(nguoc)
+    return bool(ok)
+CASES+=[('0','Độ dày giá chạy thử (Nam 01/01/2027) – đúng mốc, bỏ nhà đứng im, từ 4 nhà, mỗi kèo tier B trở lên một dòng rõ nghĩa, xét một lần ở 150 trận, không đổi tier/R',_ca_do_day)]
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
