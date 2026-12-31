@@ -7,7 +7,7 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:37:03Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
@@ -19,7 +19,7 @@
        },
        {
         "name": "Genoa",
-        "price": 2.02,
+        "price": 2.03,
         "point": -0.0
        }
       ]
@@ -51,20 +51,20 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:37:03Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Fiorentina",
-        "price": 2.15,
-        "point": 0.25
+        "price": 1.935,
+        "point": 0.5
        },
        {
         "name": "Lazio",
-        "price": 1.794,
-        "point": -0.25
+        "price": 1.971,
+        "point": -0.5
        }
       ]
      },
@@ -73,12 +73,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 2.0,
+        "price": 1.971,
         "point": 3.0
        },
        {
         "name": "Under",
-        "price": 1.893,
+        "price": 1.917,
         "point": 3.0
        }
       ]
@@ -95,7 +95,7 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:37:03Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
@@ -107,7 +107,7 @@
        },
        {
         "name": "Venezia",
-        "price": 1.926,
+        "price": 1.917,
         "point": 0.25
        }
       ]

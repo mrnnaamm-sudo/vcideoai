@@ -7,19 +7,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Arsenal",
-        "price": 1.935,
+        "price": 1.82,
         "point": -2.0
        },
        {
         "name": "Ipswich Town",
-        "price": 1.901,
+        "price": 2.08,
         "point": 2.0
        }
       ]
@@ -29,12 +29,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.926,
+        "price": 1.885,
         "point": 3.25
        },
        {
         "name": "Under",
-        "price": 1.893,
+        "price": 1.99,
         "point": 3.25
        }
       ]
@@ -51,20 +51,20 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Brentford",
-        "price": 1.82,
-        "point": -0.75
+        "price": 2.01,
+        "point": -1.0
        },
        {
         "name": "Crystal Palace",
-        "price": 2.04,
-        "point": 0.75
+        "price": 1.901,
+        "point": 1.0
        }
       ]
      },
@@ -73,12 +73,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.917,
+        "price": 1.926,
         "point": 3.0
        },
        {
         "name": "Under",
-        "price": 1.917,
+        "price": 1.962,
         "point": 3.0
        }
       ]
@@ -95,19 +95,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Brighton & Hove Albion",
-        "price": 1.84,
+        "price": 2.02,
         "point": -0.75
        },
        {
         "name": "Manchester United",
-        "price": 2.02,
+        "price": 1.885,
         "point": 0.75
        }
       ]
@@ -117,12 +117,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.787,
+        "price": 1.82,
         "point": 3.0
        },
        {
         "name": "Under",
-        "price": 2.07,
+        "price": 2.09,
         "point": 3.0
        }
       ]
@@ -139,19 +139,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Leeds United",
-        "price": 1.794,
+        "price": 1.826,
         "point": -0.5
        },
        {
         "name": "Everton",
-        "price": 2.08,
+        "price": 2.09,
         "point": 0.5
        }
       ]
@@ -161,12 +161,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.826,
+        "price": 1.862,
         "point": 2.25
        },
        {
         "name": "Under",
-        "price": 2.02,
+        "price": 2.03,
         "point": 2.25
        }
       ]
@@ -183,19 +183,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Liverpool",
-        "price": 1.855,
+        "price": 1.833,
         "point": -1.75
        },
        {
         "name": "Coventry City",
-        "price": 1.98,
+        "price": 2.07,
         "point": 1.75
        }
       ]
@@ -205,12 +205,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.885,
+        "price": 1.901,
         "point": 3.5
        },
        {
         "name": "Under",
-        "price": 1.935,
+        "price": 1.962,
         "point": 3.5
        }
       ]
@@ -227,19 +227,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Nottingham Forest",
-        "price": 1.926,
+        "price": 1.893,
         "point": -0.5
        },
        {
         "name": "Fulham",
-        "price": 1.926,
+        "price": 2.01,
         "point": 0.5
        }
       ]
@@ -249,12 +249,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 2.07,
+        "price": 2.04,
         "point": 2.5
        },
        {
         "name": "Under",
-        "price": 1.787,
+        "price": 1.855,
         "point": 2.5
        }
       ]
@@ -271,7 +271,7 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:44:44Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
@@ -283,7 +283,7 @@
        },
        {
         "name": "Hull City",
-        "price": 1.833,
+        "price": 1.885,
         "point": 0.5
        }
       ]
@@ -293,12 +293,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 2.0,
+        "price": 2.02,
         "point": 2.25
        },
        {
         "name": "Under",
-        "price": 1.847,
+        "price": 1.877,
         "point": 2.25
        }
       ]
