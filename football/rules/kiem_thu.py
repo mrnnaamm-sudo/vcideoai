@@ -4560,5 +4560,26 @@ def _ca_do_day():
     return bool(ok)
 CASES+=[('0','Độ dày giá chạy thử (Nam 01/01/2027) – đúng mốc, bỏ nhà đứng im, từ 4 nhà, mỗi kèo tier B trở lên một dòng rõ nghĩa, xét một lần ở 150 trận, không đổi tier/R',_ca_do_day)]
 
+def _ca_so_ghi():
+    """Nam 01/01/2027 01:09: mọi mục đang ghi sổ phải hiện ở tin chốt; đúng màu tốt xấu, không sửa hồ sơ, mục hỏng không làm hỏng khối."""
+    import contextlib, copy, io
+    from rules import so_ghi as S
+    ok = [S.doi_dau(dict(h2h=x))[0] for x in ('Mục 31: H2H 7/9 (78%) • cùng sân', 'H2H 2/5 (40%)', 'H2H 4/8 (50%)', 'H2H 1/1 (100%)', None)] == ['🟢', '🔴', '🟡', '⚪', '⚪']
+    ok &= [S.gia_tut(dict(mk='hc', odds=2.0, ev=e))[0] for e in (.09, .06, .03)] == ['🟢', '🟡', '🔴'] and S.gia_tut(dict(mk='card', odds=2.0, ev=.09)) is None
+    ok &= [S.ly_gia(dict(nhan_gia={'nhan': n}))[0] for n in ('ổn định', 'có lô-gíc', 'nhiễu')] == ['🟢', '🟡', '🔴'] and S.ly_gia({}) is None
+    ok &= S.kem_may(dict(mk='hc', an_may=dict(lech=-.7, co=False)))[0] == '🟢' and S.kem_may(dict(mk='hc', an_may=dict(lech=.7, co=True))) is None
+    k = lambda ma, side: dict(ma=ma, mk='tot', side=side, line=2.5, ten='Tài/Xỉu bàn: ' + ('Xỉu' if side else 'Tài') + ' 2,5 bàn')
+    so = [dict(mid='m1', keo=[k('K1', 0), k('K2', 1)], anti=dict(nguy_nhat='K1', vi_sao_chon='K1 dễ thua'))]
+    o = dict(mid='m1', tab='J1', mk='tot', side=0, line=2.5, odds=2.0, ev=.09, t='B', time='17:00', lab='X (Nhà) – Y (Khách)', chot=True, kick='2027-01-02T10:00:00Z')
+    ok &= S.anti_soi(o, so)[0] == '🔴' and 'Tài 2,5 bàn dễ thua' in S.anti_soi(o, so)[1] and S.anti_soi(dict(o, side=1), so)[0] == '🟢' and S.anti_soi(dict(o, line=3.0), so)[0] == '⚪'
+    ds = [o, dict(o, t='C', mk='hc', line=0), dict(o, time='19:00', mid='m2'), dict(o, chot=False, mid='m3')]; goc = copy.deepcopy(ds)
+    ra = S.bao(ds, '2027-01-02', ['17:00'], False, so)
+    ok &= ds == goc and ra[0].startswith('MỤC GHI SỔ (ĐANG THỬ, không đổi tier/R): 1 kèo') and sum(x.startswith('KÈO ') for x in ra) == 1 and ra[-1] == '--- XONG MỤC GHI SỔ ---'
+    ok &= all(x.strip()[0] in '🟢🟡🔴⚪' for x in ra[2:-1] if x.startswith('  '))
+    with contextlib.redirect_stderr(io.StringIO()):
+        ok &= any('⚪ Anti tìm lý do thua: chưa tính được' == x for x in S.dong_keo(o, [o], soi=[{}]))
+    return bool(ok)
+CASES+=[('0','Mục ghi sổ trong tin chốt (Nam 01/01/2027) – mỗi mục một dòng tốt hay xấu, chỉ kèo B trở lên của khung đã chốt, không sửa hồ sơ, mục hỏng thành ⚪',_ca_so_ghi)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))

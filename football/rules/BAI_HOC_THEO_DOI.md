@@ -303,3 +303,9 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Tiền chờ trên sàn Betfair, Tài/Xỉu 2,5, 125 trận (chỉ tải được một phần): lệch một bên thì giá Pinnacle nhích đúng hướng 0,4 điểm trong 20 phút cuối (95% −0,1 … +1,0), Betfair không chạy trước Pinnacle, trận ít hay nhiều tiền chờ kèo máy không khác. KHÔNG dùng.
 - `rules/do_day.py`: đọc lại bản giá 18 nhà của lượt chốt, không tốn lượt. Mọi kèo tier B trở lên có dòng `ĐỘ DÀY GIÁ` dưới kèo: nhãn, con số, nghĩa và cách làm (Nam 01/01 00:58). Xét một lần ở 150 trận đầu: riêng 150 trận mới mỏng phải kém dày, và gộp 232 trận cũ khoảng 95% nằm hẳn dưới 0; không đạt thì dừng. Riêng 150 trận khó đủ sức kết luận vì phần chênh nhỏ, nên mới có điều kiện gộp.
 - Báo cáo: "Liquidity áp dụng vào mô hình phân tích bóng đá". Luật, mã, số liệu: /mnt/project-files/liquidity_01-01/.
+
+## 35. Mục ghi sổ hiện trong tin chốt (Nam 01/01/2027 01:09 "Ghi cái gì cũng phải báo hết ra khi báo tin T-20") – ĐANG THỬ từ trận 02/01/2027, chỉ hiện để Nam đọc
+- `rules/so_ghi.py` chỉ đọc hồ sơ ngày và in, không ghi gì. Mỗi dòng là một phần thử đang đo: mục 31 (đối đầu), mục 36(b) (giá có tin hay không), 42(c) (góc từng đội), 43 (hai mục La Liga), BAI_HOC 15 (vận may, góc 30 trận, đội trội), 16 (đổi cách tính, kèo bị hạ), 20 (Tài dễ câm), 23 và 31 (Quant B cách cũ), 24 (giá chạy C+/C), 26 (giá tụt, đếm theo tiền), soi ngược của Anti.
+- Ngưỡng tô màu đặt cho dễ đọc, KHÔNG phải kết quả đo: đối đầu từ 60% xanh, tới 40% đỏ, dưới 4 trận trắng; giá tụt 0,05 mà EV còn từ 5% xanh, từ 2% vàng; góc 30 trận sát mốc dưới 0,25 góc vàng.
+- Chưa mục nào có số liệu chứng minh giúp chọn kèo. Riêng cách soi Tài dễ câm trên trận cũ nghi gần như đều cả kèo câm lẫn kèo thắng (68% và 64%, mục 20), nên dòng đó ghi kèm câu nhắc.
+- Không hiện được trước giờ đá: giá đóng, kèo rung (có tin riêng giờ nghỉ).
