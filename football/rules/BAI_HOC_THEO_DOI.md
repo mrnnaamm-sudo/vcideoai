@@ -310,3 +310,4 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Ngưỡng tô màu đặt cho dễ đọc, KHÔNG phải kết quả đo: đối đầu từ 60% xanh, tới 40% đỏ, dưới 4 trận trắng; giá tụt 0,05 mà EV còn từ 5% xanh, từ 2% vàng; góc 30 trận sát mốc dưới 0,25 góc vàng.
 - Chưa mục nào có số liệu chứng minh giúp chọn kèo. Riêng cách soi Tài dễ câm trên trận cũ nghi gần như đều cả kèo câm lẫn kèo thắng (68% và 64%, mục 20), nên dòng đó ghi kèm câu nhắc.
 - Không hiện được trước giờ đá: giá đóng, kèo rung (có tin riêng giờ nghỉ).
+- Gộp cách báo (Nam 01/01/2027 01:19 "nhiều quá có phần nào gộp đc gộp lại 1 chỗ nhìn cho dễ", "Ko phải kiểu phần nào tựa nhau có thể gộp lại 1 chỗ thôi"): `rules/the_keo.py` xếp mọi dấu hiệu vào bốn nhóm; năm phần nói hướng giá (R thử, nhãn giá, biến động, giá chạy, đường giá) thành một ý, trái chiều nhau thì ghi "lên xuống không rõ hướng". Chỉ là cách báo, từng phần thử vẫn đo riêng.
