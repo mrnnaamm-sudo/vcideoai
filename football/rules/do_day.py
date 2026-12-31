@@ -5,7 +5,7 @@ KHÔNG đổi tier, R đề xuất, Ưu tiên, kèo, Sheet, A1, Quant B; không 
 Luật khóa 01/01/2027, trước kèo đầu tiên:
   • Độ phân tán = độ lệch chuẩn, tính bằng điểm %, của khả năng ăn (đã bỏ tiền lời nhà cái) ở đúng loại kèo, đúng mốc, giữa các nhà còn đổi giá trong
     60 phút; cần từ 4 nhà. Các nhà càng lệch nhau thì kèo càng MỎNG, càng gần nhau thì càng DÀY.
-  • Hai ngưỡng của từng loại kèo (NGUONG) chia ba phần bằng nhau trên 232 trận 24/11–27/12. Loại chưa đủ số cũ (BTTS, góc từng đội, kèo hiệp 1 bàn): không xếp.
+  • Hai ngưỡng của từng loại kèo (NGUONG) chia ba phần bằng nhau trên 232 trận 24/11–27/12. Loại chưa đủ số cũ (BTTS, góc từng đội, kèo hiệp 1 bàn): chỉ hiện nhãn, không vào sổ.
   • Đẹp mà mỏng: kèo MỎNG đồng thời có nhãn NGHI BỊP hay NGHI NẶNG của rules/loai_keo.py (phong độ đẹp hơn giá từ 15 điểm). Đây là nhóm lỗ nhiều nhất trên
     142.882 trận cũ, chỉ đếm riêng.
   • Xét ĐÚNG MỘT LẦN ở 150 trận đầu tiên có kèo xếp được, 1R mỗi kèo ở giá máy chốt, mọi tier: chỉ đề xuất với Nam khi kèo mỏng kém kèo dày ở riêng 150 trận
@@ -29,8 +29,11 @@ from rules.phong_do_thu import _RR                                       # noqa:
 
 TU, DU_TRAN, IT_NHA = '2027-01-01', 150, 4
 NGUONG = {'hc': (0.55, 0.81), 'tot': (0.65, 0.87), 'cor': (0.98, 1.33), 'chc': (0.62, 1.11), 'h1': (1.31, 1.57)}
+# loại chưa đủ kèo máy cũ: chỉ hiện nhãn cho Nam đọc (Nam 01/01 00:58), KHÔNG vào sổ 150 trận; ngưỡng lấy ở mốc cân nhất của 232 trận cũ
+NGUONG_PHU = {'btts': (0.87, 1.13), 'tgn': (1.43, 1.85), 'tgk': (1.58, 1.97), 'hc_h1': (0.6, 0.86), 'tot_h1': (0.77, 1.02)}
+MOC = {**NGUONG, **NGUONG_PHU}
 AB = ('A', 'B')
-TEN = 'KÈO MỎNG (ĐANG THỬ, không đổi tier/R)'
+TEN = 'ĐỘ DÀY GIÁ (ĐANG THỬ, không đổi tier/R)'
 TEN_SO = 'Độ dày giá (ĐANG THỬ)'
 SO, NEN = ROOT / 'results' / 'do_day.json', ROOT / 'results' / 'do_day_nen.json'
 
@@ -42,7 +45,7 @@ def phan_tan(gia, mk, moc):
 
 
 def nhom(mk, d):
-    a, b = NGUONG[mk]
+    a, b = MOC[mk]
     return 'day' if d <= a else 'mong' if d > b else 'vua'
 
 
@@ -59,28 +62,40 @@ def anh(o, kho=QB3.KHO):
     return {b: v for b, v in x['gia'].items() if b not in cu}
 
 
-def soi(keo, kho=QB3.KHO):
+def soi(keo, kho=QB3.KHO, loai=NGUONG):
     """[(kèo, hồ sơ độ dày)] cho kèo có giá của các trận trong đợt thử; không sửa kèo."""
     bang, ra = {}, []
     for o in keo:
         if QB3.trong_dot(o) and QB2.ngay_vn(o['kick']) >= TU and (g := anh(o, kho)):
             bang[o['mid']] = g
     for o in keo:
-        if o.get('mid') in bang and o.get('mk') in NGUONG and o.get('odds') and o.get('side') in (0, 1) and o.get('line') is not None:
+        if o.get('mid') in bang and o.get('mk') in loai and o.get('odds') and o.get('side') in (0, 1) and o.get('line') is not None:
             if d := phan_tan(bang[o['mid']], o['mk'], o['line']):
                 ra.append((o, dict(d=round(d[0], 2), nha=d[1], nhom=nhom(o['mk'], d[0]), dep=(o.get('loai_keo') or {}).get('nhan') in ('bip', 'nang'))))
     return ra
 
 
+CHU = {'day': ('🟢 DÀY', 'các nhà ra giá gần như nhau, giá đáng tin. Không có cảnh báo, vào theo tier và R như thường (dày không có nghĩa là chắc thắng)'),
+       'vua': ('🟡 VỪA', 'các nhà lệch nhau ở mức bình thường. Vào theo tier và R như thường'),
+       'mong': ('🟠 MỎNG', 'các nhà chưa thống nhất giá, loại này lỗ nhiều hơn trên trận cũ. Xem lại kèo, đừng tăng tiền, có vào thì lấy nhà trả cao nhất'),
+       'dep': ('🔴 ĐẸP MÀ MỎNG', 'phong độ đẹp hơn giá nhiều mà các nhà chưa thống nhất giá, đúng kiểu odds đẹp dễ chết. Nên bỏ qua hoặc vào nhẹ'),
+       None: ('⚪ CHƯA ĐO ĐƯỢC', 'không đủ giá các nhà ở kèo này. Đừng coi là an toàn, cũng không phải kèo xấu')}
+
+
 def tin(keo, kho=QB3.KHO):
-    """Dòng cảnh báo cho kèo tier B trở lên bị mỏng, chép ngay dưới kèo; không có kèo nào thì danh sách rỗng."""
+    """Một dòng cho MỖI kèo tier B trở lên, chép ngay dưới kèo: nhãn, con số, nghĩa là gì và nên làm gì (Nam 01/01/2027 00:58 "phải giải thích rõ ra để … biết kèo đó ổn không")."""
     ra = []
     try:
-        for o, r in soi(keo, kho):
-            if o.get('t') in AB and r['nhom'] == 'mong':
-                ra.append(f"{TEN} {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)} • tier {o['t']}: {r['nha']} nhà ra giá lệch nhau "
-                          f"{LK._so(r['d'], 1)} điểm, loại kèo này trên {LK._so(NGUONG[o['mk']][1], 1)} điểm là mỏng"
-                          + ('; phong độ lại đẹp hơn giá nhiều, kiểu kèo lỗ nặng nhất trên trận cũ' if r['dep'] else ''))
+        do = {id(o): r for o, r in soi(keo, kho, MOC)}
+        for o in keo:
+            if o.get('t') not in AB or not o.get('odds') or not o.get('kick') or QB2.ngay_vn(o['kick']) < TU:
+                continue
+            r = do.get(id(o))
+            nhan, nghia = CHU['dep' if r and r['nhom'] == 'mong' and r['dep'] else r and r['nhom']]
+            if o.get('mk') not in NGUONG:
+                nghia = nghia.replace(', loại này lỗ nhiều hơn trên trận cũ', '')
+            so = f" ({r['nha']} nhà lệch nhau {LK._so(r['d'])} điểm; loại kèo này tới {LK._so(MOC[o['mk']][0])} là dày, trên {LK._so(MOC[o['mk']][1])} là mỏng{'' if o['mk'] in NGUONG else ', chưa kiểm lãi lỗ ở loại này'})" if r else ''
+            ra.append(f"{TEN} {o['tab']}{o['row']} {o['time']} {o['lab'][:38]} {DT.cua(o)} • tier {o['t']}: {nhan}{so}: {nghia}.")
     except Exception as exc:
         print(f'Độ dày giá: chưa soi được – {type(exc).__name__}', file=sys.stderr)
     return ra
@@ -152,6 +167,6 @@ def tien_do(so):
 if __name__ == '__main__':
     if sys.argv[1:]:
         hs = json.loads((ROOT / 'results' / f'engine_{sys.argv[1][8:]}-{sys.argv[1][5:7]}.json').read_text(encoding='utf-8'))
-        print(*(tin(hs) or ['Không có kèo mỏng nào từ tier B trở lên.']), sep='\n')
+        print(*(tin(hs) or ['Không có kèo nào từ tier B trở lên.']), sep='\n')
     else:
         print(tien_do(nap()))

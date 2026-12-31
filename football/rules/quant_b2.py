@@ -1052,7 +1052,7 @@ def main(argv):
         con = lambda hs: [o for o in hs if trong_dot(o) and (o.get('qb2') or {}).get('chot') and utc(o['kick']) > dt.datetime.now(dt.timezone.utc)]
         hs = QB3.chay(tep)
         if tin := QB3.muc_tin([o for o in hs if QB3.da_chot(o)]):                                   # 18 nhà (Nam 30/12): in ngay để đưa vào tin, không đợi phần dưới
-            chua = {o['mid'] for o in hs if QB3.da_chot(o)}                                         # độ dày giá (Nam 01/01): dòng KÈO MỎNG chép ngay dưới kèo, không gọi mạng thêm
+            chua = {o['mid'] for o in hs if QB3.da_chot(o)}                                         # độ dày giá (Nam 01/01): dòng ĐỘ DÀY GIÁ của mỗi kèo B trở lên chép ngay dưới kèo, không gọi mạng thêm
             print(*tin, *DD.tin([o for o in hs if o.get('mid') in chua]), '', '--- XONG PHẦN ĐƯA VÀO TIN. Dưới đây là cách cũ, ghi sổ ngầm, KHÔNG chép vào tin ---', sep='\n', flush=True)
         print(*muc_tin(con(cho_gia(tep)), chot=True), sep='\n')
         return
