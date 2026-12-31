@@ -378,6 +378,11 @@ def main():
         print(BD.TEN_MUC,*BD.cua_ngay(so,a.ngay),BD.tien_do(so),sep='\n')
     except Exception as exc:
         print(f'Biến động giá: chưa nối được sổ – {type(exc).__name__}',file=sys.stderr)
+    try:   # Độ dày giá chạy thử (Nam 01/01, trận từ 01/01/2027): nối results/do_day.json, đủ 150 trận thì báo Nam ngay
+        from rules import do_day
+        print(do_day.tien_do(do_day.nap(thu_muc=folder)))
+    except Exception as exc:
+        print(f'Độ dày giá: chưa nối được sổ – {type(exc).__name__}',file=sys.stderr)
     for note in thieu_ab:
         print('Mục 35 thiếu hồ sơ:',note)
 
