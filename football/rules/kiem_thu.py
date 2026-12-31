@@ -4620,5 +4620,24 @@ def _ca_so_ghi():
     return bool(ok)
 CASES+=[('0','Mục ghi sổ trong tin chốt (Nam 01/01/2027) – mỗi mục một dòng tốt hay xấu, chỉ kèo B trở lên của khung đã chốt, không sửa hồ sơ, mục hỏng thành ⚪',_ca_so_ghi)]
 
+def _ca_the_keo():
+    """Nam 01/01/2027 01:19: phần giống nhau gộp một chỗ, không bỏ mục nào, không sửa hồ sơ; mục lỗi không làm hỏng thẻ."""
+    import contextlib, copy, io, tempfile
+    from pathlib import Path
+    from rules import the_keo as T
+    o = dict(mid='m1', tab='J1', row=600, mk='hc', side=0, line=-.5, odds=1.90, ev=.09, pf=.5, t='B', time='17:00', lab='X (Nhà) – Y (Khách)', chot=True, kick='2027-01-02T10:00:00Z',
+             truoc_chot=dict(t='C', side=0, line=-.5, odds=2.0), rdx=dict(r=1.5), nhan_r=dict(r=.8, n='chưa ổn', d=dict(D1=1, D2=1, D3=0, D4=0, D5=0, D6=0, D7=1), lk=[3, 1, 1.0], cl=[]),
+             do_tin=dict(muc='CAO', n=52, thang=38, thua=14, rieng=False), loai_keo=dict(nhan='bip', f=.7), gia_tt=dict(min=2.0, gia=1.9, nha='Stake', dat=False, tuoi=10), bd=dict(chay=2.0, cung=3, nha=3, tu='2027-01-01T10:00:00Z'))
+    ds = [o, dict(o, mid='m2', t='C'), dict(o, mid='m3', time='19:00'), dict(o, mid='m4', chot=False)]; goc = copy.deepcopy(ds)
+    with tempfile.TemporaryDirectory() as td, contextlib.redirect_stderr(io.StringIO()):
+        ra = T.bao(ds, '2027-01-02', ['17:00'], False, None, Path(td)); hong = T.bao([dict(o, do_tin={'n': 1}, gia_chay=5)], '2027-01-02', ['17:00'], False, None, Path(td))
+    m = '\n'.join(ra)
+    ok = ds == goc and ra[0].startswith('KÈO CHÍNH: 1 kèo A/B') and m.count('Lý do:') == 1 and '(C → B)' in m and ra[-1] == '--- XONG THẺ KÈO ---'
+    ok &= all(f'**{n}:**' in m for n in T.NHOM) and m.count('giá chạy về phía mình') == 1 and '🔴 nghi bịp' in m and '🔴 chưa đủ giá' in m and '38 thắng 14 thua' in m and '⚪ độ dày giá' in m
+    ok &= '👉 R thử: GIẢM còn 0,8R • nên lấy giá từ 2' in m and hong[-1] == ra[-1] and '⚪ thắng thua loại kèo' in '\n'.join(hong)
+    ok &= T.huong_gia(dict(o, bd=dict(o['bd'], chay=-3.0)))[0] == '🟡' and T.huong_gia(dict(o, odds=2.1, bd=None))[0] == '🔴' and T.huong_gia({'mk': 'cor', 'side': 0, 'line': 9})[0] == '⚪'
+    return bool(ok)
+CASES+=[('0','Thẻ kèo trong tin chốt (Nam 01/01/2027) – phần giống nhau gộp theo nhóm, hướng giá chỉ nói một lần, chỉ kèo B trở lên của khung đã chốt, không sửa hồ sơ',_ca_the_keo)]
+
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
