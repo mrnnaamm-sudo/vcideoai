@@ -4498,10 +4498,13 @@ def _ca_do_day():
         luu(1, xa); luu(2, sat); luu(3, xa, luc='2027-01-02T19:31:00Z')
         ds = [keo(), keo(mk='cor', t='C'), keo(2), keo(3), keo(4), keo(5, kick='2026-12-30T19:30:00Z')]
         goc = copy.deepcopy(ds); m = D.tin(ds, kho)
-        ok &= ds == goc and len(m) == 1 and m[0].startswith('KÈO MỎNG (ĐANG THỬ, không đổi tier/R) PL601') and 'phong độ lại đẹp hơn giá' in m[0]
+        ok &= ds == goc and len(m) == 4 and m[0].startswith('ĐỘ DÀY GIÁ (ĐANG THỬ, không đổi tier/R) PL601') and [next(x for x in ('ĐẸP MÀ MỎNG', 'DÀY (', 'CHƯA ĐO ĐƯỢC') if x in y) for y in m] == ['ĐẸP MÀ MỎNG', 'DÀY (', 'CHƯA ĐO ĐƯỢC', 'CHƯA ĐO ĐƯỢC']
+        ok &= '🟠 MỎNG' in D.tin([keo(loai_keo=None)], kho)[0] and 'CHƯA ĐO ĐƯỢC' in D.tin([keo(), keo(mk='card')], kho)[1]
+        phu = {b: dict(v, btts={'0.5': [1.9, 1.9]}) for b, v in sat.items()}; luu(6, phu); b_ = [keo(6), keo(6, mk='btts', line=.5)]
+        ok &= '🟢 DÀY' in D.tin(b_, kho)[1] and 'chưa kiểm lãi lỗ' in D.tin(b_, kho)[1] and [o['mk'] for o, _ in D.soi(b_, kho)] == ['hc']   # loại phụ chỉ hiện nhãn, không vào sổ
         ok &= D.tin([keo(t='C')], kho) == [] and [r['nhom'] for _, r in D.soi(ds, kho)] == ['mong', 'day', 'day']            # có bản giá sau giờ đá, thiếu bản giá, trận trước đợt thử: bỏ
         luu(1, dict(xa, stake=dict(xa['stake'], luc='2027-01-02T17:00:00Z'), **{'1xbet': dict(xa['1xbet'], luc='2027-01-02T17:00:00Z')}))
-        ok &= D.tin(ds, kho) == []                                                                                            # hai nhà đứng im, còn ba nhà
+        ok &= 'CHƯA ĐO ĐƯỢC' in D.tin(ds, kho)[0]                                                                             # hai nhà đứng im, còn ba nhà
         luu(1, xa)
         cham = [dict(o, res='Thua') for o in ds]
         so = D.noi({}, cham, kho); lai = D.noi(copy.deepcopy(so), [dict(o, res='Thắng') for o in ds], kho)
@@ -4514,7 +4517,7 @@ def _ca_do_day():
     nguoc = {i: dict(v, keo=[dict(k, nhom='day' if k['nhom'] == 'mong' else 'mong') for k in v['keo']]) for i, v in so.items()}
     ok &= 'KHÔNG ĐẠT' in D.tien_do(nguoc)
     return bool(ok)
-CASES+=[('0','Độ dày giá chạy thử (Nam 01/01/2027) – đúng mốc, bỏ nhà đứng im, từ 4 nhà, chỉ cảnh báo tier B trở lên, xét một lần ở 150 trận, không đổi tier/R',_ca_do_day)]
+CASES+=[('0','Độ dày giá chạy thử (Nam 01/01/2027) – đúng mốc, bỏ nhà đứng im, từ 4 nhà, mỗi kèo tier B trở lên một dòng rõ nghĩa, xét một lần ở 150 trận, không đổi tier/R',_ca_do_day)]
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
