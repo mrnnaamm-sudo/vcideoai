@@ -4518,6 +4518,45 @@ def _ca_pha_vo():
 CASES+=[('0','Phá vỡ giá chạy thử (Nam 01/01/2027) – chỉ ghi sổ sau trận, đúng cửa đúng mốc, bỏ giá chết, đếm 150 kèo một lần, không đổi tier/R',_ca_pha_vo)]
 
 
+def _ca_duong_gia():
+    """Đường giá trong tin chốt (Nam 01/01/2027 01:07, 01:09): đủ mọi kèo tier B trở lên, đúng chiều theo cửa, đúng giờ Trung Âu, không đổi trường khác, lỗi mạng không hỏng lượt chốt."""
+    import copy, datetime as dt, json, tempfile
+    from pathlib import Path
+    from rules import pha_vo as V
+    kick, nay = '2027-01-02T19:30:00Z', V.utc('2027-01-02T19:10:00Z').timestamp()
+    td = lambda moc, pos, gia, gio: f'<td data-odd="{gia}" data-created="02,01,2027,{gio}"" data-pos="{pos}"" data-bookie="bet365.us"data-oid="o{pos}" data-bid="549"" data-bt="5"" data-sc="2"" data-hcp="E-5-2-0-{moc}-0">'
+    b = V.doc_bx(td('-0.5', 1, '1.80', '19,40') + td('-0.5', 2, '2.05', '19,40') + td('-1', 1, '2.4', '19,40'), 'bet365')
+    ok = list(b) == [-.5]
+    x = V.chuoi_bx(b[-.5][0], [dict(date='02.01. 19:35', odd='1.90'), dict(date='31.12. 20:30', odd='1.95')], V.utc(kick))
+    ok &= x == ([-2880.0, -55.0, -50.0], [1.95, 1.90, 1.80])                                              # giờ Trung Âu trừ một tiếng, qua năm mới vẫn đúng ngày
+    ve = [([-1500, -65], [2.0, 1.8]), ([-1500, -65], [1.9, 2.1])]
+    r = V.xet_duong(ve, -20); ok &= (r['n'], r['phut'], r['nhay']) == ('ve', -65, 5.1) and V.xet_duong(ve[::-1], -20)['n'] == 'nguoc'
+    ok &= V.xet_duong([([-1500, -65, -45], [2.0, 1.8, 2.0]), ([-1500, -65, -45], [1.9, 2.1, 1.9])], -20)['n'] == 'quay'
+    ok &= V.xet_duong([([-1500], [2.0]), ([-1500], [1.9])], -20)['n'] == 'yen' and V.xet_duong([([-1500, -300], [2.0, 1.8]), ([-1500, -300], [1.9, 2.1])], -20)['troi']
+    o = lambda **k: dict(dict(mk='hc', mid='m1', tab='PL', row=600, time='02:30', lab='Fulham (Nhà) – Arsenal (Khách)', kick=kick, t='B', side=0, line=-.5, odds=1.9), **k)
+    ds = [o(), o(side=1, line=-.5), o(mk='hc_h1', line=-.25), o(mk='btts', line=.5), o(mk='cor', line=9.5, bd=dict(chay=-2.0, cung=3, nha=4, tu=kick)), o(t='C'), o(gia_tt=dict(min=1.98, gia=2.02, nha='1xBet', dat=True)), o(gia_tt=dict(min=1.98, gia=1.9, nha='1xBet', dat=False))]
+    goc = copy.deepcopy(ds)
+    V.gan(ds, lay=lambda v: {('m1', 'hc'): (-.5, ve)}, nay=nay)
+    ok &= [{k: v for k, v in d.items() if k != 'duong_gia'} for d in ds] == goc
+    m = V.tin(ds)
+    dau = ('🟡 VỀ PHÍA MÌNH:', '🟠 NGƯỢC', '🟡 VỀ PHÍA MÌNH:', '⚪ CHƯA ĐO', '🟠 NGƯỢC', '🟢 VỀ PHÍA MÌNH, CÒN GIÁ', '🟡 VỀ PHÍA MÌNH, ĐÃ TRỄ GIÁ')
+    ok &= len(m) == 7 and all(d in x and 'Nên làm: ' in x and 'ĐANG THỬ' in x for d, x in zip(dau, m)) and 'lúc 01:25' in m[0]
+    with tempfile.TemporaryDirectory() as t:
+        f = Path(t) / 'anh' / 'm1.json'; f.parent.mkdir()
+        gia = lambda g: f.write_text(json.dumps([dict(luc=kick, luot='chot', gia={'Pinnacle': {'hc': {'-0.5': [1.8, 2.1]}}, '1xBet': {'hc': {'-0.5': [g, 1.85]}}, 'bet365': {'hc': {'-0.5': [2.5, 1.5]}}})]), encoding='utf-8')
+        gia(2.0); ok &= V.gia_cham(ds[0], Path(t)) == (2.0, '1xBet', 1.9) and V.gia_cham(ds[1], Path(t)) == (2.0, '1xBet', 1.9)
+        ok &= 'Còn nhà chậm giá: 1xBet trả 2,00, vào từ 1,90' in '\n'.join(V.muc_tin(ds[:1], {}, Path(t)))
+        gia(1.85); ok &= 'là trễ' in '\n'.join(V.muc_tin(ds[:1], {}, Path(t)))
+
+    def hong(*_): raise OSError
+    e = [o()]; V.gan(e, lay=hong, nay=nay); ok &= e == [o()] and 'CHƯA ĐO ĐƯỢC' in V.tin(e)[0] and 'Chưa có lịch sử giá' in '\n'.join(V.muc_tin(e, {}))
+    ma = (Path(V.__file__).parents[1] / 'khuon' / 'chot.py').read_text(encoding='utf-8')
+    return ok and all(k in ma for k in ('PV.gan(EN)', 'PV.tin(EN)', 'PV.muc_tin(EN)')), f'{m[0]}'
+
+
+CASES+=[('0','Đường giá trong tin chốt T−20 (Nam 01/01/2027) – mỗi kèo tier B trở lên một dòng nhãn, nghĩa, nên làm gì; không đổi tier/R',_ca_duong_gia)]
+
+
 def _ca_do_day():
     """Nam 01/01/2027: độ dày giá; nhà đứng im không tính, dưới 4 nhà thì không xếp, chỉ cảnh báo tier B trở lên, đếm 150 trận một lần, không sửa kèo."""
     import copy, gzip, json, tempfile

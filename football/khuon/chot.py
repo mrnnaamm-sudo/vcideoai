@@ -14,7 +14,7 @@ from khuon import chup_gia
 from khuon.nap import norm
 from khuon.fotmob import match_id
 from khuon.dinh_danh import cung_tran
-from rules import a1_sync, bien_dong as BD, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, quant_b3 as QB3, r_de_xuat as RDX
+from rules import a1_sync, bien_dong as BD, co_odds as CO, cong_chan, diem_xi as DXI, do_tin as DTIN, doi_tier as DT, gia_chay as GC, gia_toi_thieu as GTT, loai_keo as LK, nhan_r as NR, pha_vo as PV, phong_do_thu as PDT, thu_36 as TH36, doi_chot as DC, quant_b as QB, quant_b2 as QB2, quant_b3 as QB3, r_de_xuat as RDX
 from khuon.ke_hoach import dia_chi
 def tran_cung_khung(base,requests):
     """Một yêu cầu chốt đưa vào toàn bộ trận cùng khung của tab đó."""
@@ -118,6 +118,7 @@ def main():
     GC.gan(EN)   # GIÁ CHẠY • CHẠY THỬ (trận từ 29/12): giá 1X2 mở → lúc chốt, chỉ theo dõi – không đổi tier/R/Ưu tiên/Sheet
     LK.gan(EN)   # NGHI BỊP / NGHI ĂN MAY (ĐANG THỬ, trận từ 30/12): chỉ cảnh báo – không đổi tier/R/Ưu tiên/Sheet
     QB2.gan(EN)   # QUANT B đủ loại kèo (Nam 28/12, chỉ trên giấy): soi giá các nhà lúc T−20, giữ trong hồ sơ dòng chấp bàn; kèm giá tối thiểu (Nam 29/12, ĐANG THỬ) ở dòng chấp bàn, Tài/Xỉu
+    PV.gan(EN)   # ĐƯỜNG GIÁ, phá vỡ giá (Nam 01/01/2027, ĐANG THỬ): lịch sử giá từng phút trước giờ đá – chỉ hiện thông tin, không đổi tier/R/Ưu tiên/Sheet
     DTIN.gan(EN)   # ĐỘ TIN từng loại kèo (ĐANG THỬ, trận từ 26/12): chỉ hiện thông tin – không đổi tier/R/Ưu tiên/Sheet
     NR.gan(EN)   # R THỬ, giảm hay giữ (ĐANG THỬ, trận từ 30/12): khóa vào hồ sơ – không đổi tier/R/Ưu tiên/Sheet
     keys={tuple(o['identity']) for o in EN if o.get('identity')}
@@ -193,6 +194,7 @@ def main():
         for d in (CO.tin(o,DT.cua(o)),PDT.tin(o,DT.cua(o)),GC.tin(o,DT.cua(o)),LK.tin(o,DT.cua(o)),GTT.tin(o,DT.cua(o)),NR.tin(o,DT.cua(o))):
             if d:
                 print(d)
+    print(*PV.tin(EN),sep='\n')   # ĐƯỜNG GIÁ (Nam 01/01/2027): một dòng cho mỗi kèo tier B trở lên, chép ngay dưới kèo
     for o in EN:   # độ tin từng loại kèo (ĐANG THỬ): kèo tier B trở lên
         if d:=DTIN.tin(o,DT.cua(o)):
             print(d)
@@ -214,6 +216,8 @@ def main():
         print(*d,sep='\n')
     print(*QB.muc_tin(EN,chot=True),*(QB3.muc_tin(EN) or QB2.muc_tin(EN,chot=True)),sep='\n')   # QUANT B • CHẠY THỬ (Nam 28/12): mục riêng cuối tin chốt, chỉ trên giấy; trận từ 31/12 so giá 18 nhà (Nam 30/12), kết quả do quant_b2.py cho-gia in
     if d:=BD.muc_tin(EN):   # BIẾN ĐỘNG GIÁ • CHẠY THỬ (Nam 30/12): mục riêng sau Quant B, chỉ theo dõi
+        print(*d,sep='\n')
+    if d:=PV.muc_tin(EN):   # PHÁ VỠ GIÁ • CHẠY THỬ (Nam 01/01/2027 01:09): mục riêng sau Biến động giá, đủ mọi trận trong lượt
         print(*d,sep='\n')
     # Nam 22/12: ảnh giá sát giờ chỉ để đo (rules/do_luong.py); tự bắt lỗi, không ảnh hưởng kế hoạch đã xuất
     chup_gia.main(['--ngay',a.ngay,'--giai',','.join(sorted(grouped))])
