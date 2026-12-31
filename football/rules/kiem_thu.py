@@ -4515,6 +4515,46 @@ def _ca_do_day():
     ok &= 'KHÔNG ĐẠT' in D.tien_do(nguoc)
     return bool(ok)
 CASES+=[('0','Độ dày giá chạy thử (Nam 01/01/2027) – đúng mốc, bỏ nhà đứng im, từ 4 nhà, chỉ cảnh báo tier B trở lên, xét một lần ở 150 trận, không đổi tier/R',_ca_do_day)]
+def _ca_pha_vo():
+    """Phá vỡ giá (Nam 01/01/2027): chỉ ghi sổ sau trận, đúng cửa đúng mốc, bỏ giá chết, một kèo mỗi loại, đếm 150 kèo một lần, lỗi không hỏng lượt chấm."""
+    import copy
+    from rules import pha_vo as V
+    pin = [([-1500, -65], [2.0, 1.8]), ([-1500, -65], [1.9, 2.1])]                                        # T−65 cửa 1 tăng từ 48,7% lên 53,8%
+    nha = lambda *g: [([z for z, _ in x], [v for _, v in x]) for x in g]
+    cham_gia = nha([(-1400, 2.0), (-80, 2.02), (-55, 1.8)], [(-1400, 1.85), (-55, 2.0)])
+    x = V.keo_pha_vo({-.5: {'pinnacle': pin, '1xbet': cham_gia}})
+    ok = x['side'] == 0 and x['line'] == -.5 and x['odds'] == 2.02 and x['nha'] == '1xbet' and x['phut'] == -64 and x['ha'] and x['loi'] == x['dong'] == round(100 * (2.02 * 2.1 / 3.9 - 1), 2)
+    dao = {.5: {n: d[::-1] for n, d in {'pinnacle': pin, '1xbet': cham_gia}.items()}}
+    ok &= V.keo_pha_vo(dao)['side'] == 1                                                                  # đảo cửa thì chọn cửa kia
+    chet = nha([(-1400, 2.0), (-200, 2.02)], [(-1400, 1.85)])
+    khoa = nha([(-1400, 2.0), (-80, 2.02), (-66, None)], [(-1400, 1.85)])
+    ok &= all(V.keo_pha_vo({-.5: {'pinnacle': pin, 'stake': g}}) is None for g in (chet, khoa))            # giá đứng quá 60 phút, giá đang khóa
+    ok &= V.keo_pha_vo({-.5: {'pinnacle': pin, 'bet365': cham_gia}}) is None and V.keo_pha_vo({-.5: {'1xbet': cham_gia}}) is None
+    yen = [([-1500, -65], [2.0, 1.96]), ([-1500, -65], [1.9, 1.94])]
+    ok &= V.keo_pha_vo({-.5: {'pinnacle': yen, '1xbet': cham_gia}}) is None                               # dịch dưới 1,5 điểm
+    ok &= [V.cham('hc', -.75, 0, (1, 0)), V.cham('hc', -.75, 1, (1, 0)), V.cham('tot', 2.5, 0, (1, 1)), V.cham('hc', 0, 0, (1, 1)), V.cham('hc', .25, 0, (0, 0))] == [.5, -.5, -1, 0, .5]
+    ok &= V.lai(.5, 2.0) == .5 and V.lai(-.5, 2.0) == -.5
+    gia = lambda qs: {-.5: {'pinnacle': [([-1500 + 100 * i for i in range(len(qs))], [100 / q for q in qs]), ([-1500 + 100 * i for i in range(len(qs))], [100 / (100 - q) for q in qs])]}}
+    len_, xuong = [50, 53, 51, 55, 53, 56], [50, 47, 49, 45, 47, 44]
+    ok &= [V.cau_truc(gia(len_), -.5, 0), V.cau_truc(gia(len_), -.5, 1), V.cau_truc(gia(xuong), -.5, 0), V.cau_truc(gia([50, 50.5]), -.5, 0), V.cau_truc(gia(len_), -1.5, 0)] == [1, -1, -1, 0, None]   # hai đỉnh, hai đáy cao dần hay thấp dần
+    ma = {'a': ['hc', -.5, ['1', '2']], 'b': ['cor', 9.5, ['1', '2']]}
+    p = lambda *g: {'players': {'0': [dict(createdAt=t, price=v, active=bool(v)) for t, v in g]}}
+    tho = {'pinnacle': {'markets': {k: {'outcomes': {'1': p(('2027-01-02T18:30:00.000Z', 1.9), ('2027-01-02T19:40:00.000Z', 1.2)), '2': p(('2027-01-02T18:30:00.000Z', 2.0))}} for k in 'ab'}}}
+    ok &= V.doc_gia(tho, ma, '2027-01-02T19:30:00Z') == {'hc': {-.5: {'pinnacle': [([-60.0], [1.9]), ([-60.0], [2.0])]}}}
+    o = dict(mk='hc', mid='m1', tab='PL', lab='Fulham (Nhà) – Arsenal (Khách)', kick='2027-01-02T19:30:00Z', t='B', side=0, line=-.5, odds=1.9, res='Thắng', rdx={'r': 1.0})
+    goc = copy.deepcopy(o)
+    r = V.mot_tran([o], {'hc': {-.5: {'pinnacle': pin, '1xbet': cham_gia}}}, (2, 0))
+    ok &= o == goc and r['giay'][0]['lai'] == 1.02 and r['may'][0]['ct'] == 0
+    so = V.noi({}, [o, dict(o, mid='m2', kick='2027-01-01T10:00:00Z')], lambda *_: r); ok &= list(so) == ['m1']
+
+    def hong(*_): raise ValueError('x')
+    ok &= V.noi({}, [o], hong) == {} and V.noi(dict(so), [o], hong) == so
+    nhieu = lambda n, lai: {f'm{i}': dict(so['m1'], lab=f'A{i}', giay=[dict(r['giay'][0], lai=lai)]) for i in range(n)}
+    ok &= '149/150' in V.tien_do(nhieu(149, 1.0)) and 'BÁO NAM' not in V.tien_do(nhieu(149, 1.0))
+    ok &= 'ĐỦ 150 KÈO PHÁ VỠ GIÁ, BÁO NAM' in V.tien_do(nhieu(160, 1.0)) and '\nĐẠT' in V.tien_do(nhieu(160, 1.0)) and 'CHƯA ĐẠT' in V.tien_do(nhieu(160, -1.0))
+    return bool(ok)
+CASES+=[('0','Phá vỡ giá chạy thử (Nam 01/01/2027) – chỉ ghi sổ sau trận, đúng cửa đúng mốc, bỏ giá chết, đếm 150 kèo một lần, không đổi tier/R',_ca_pha_vo)]
+
 
 if __name__=='__main__':
     n,e=run(); print(f"{n} ca kiểm ý nghĩa –",'ĐẠT' if not e else 'LỖI'); [print(' -',x) for x in e]; sys.exit(bool(e))
