@@ -281,6 +281,17 @@ Hiệu bàn và hiệu góc của máy thấp hơn thực tế khi hai đội l�
 - Sửa: `khuon/chot.py` giữ giá đang có của trận ngoài khung; ca kiểm mục 14. Chỉ sửa lỗi máy, không đổi quy tắc, A1.
 - Các ngày trước 31/12 có hai khung chốt cùng giải CHƯA rà lại.
 
+## 33. Price action áp vào giá kèo (Nam 01/01/2027 00:00–00:24) – ĐANG THỬ phần phá vỡ giá từ trận 02/01/2027, chỉ ghi sổ sau trận
+- Luật khóa trước khi đo. Đợt 1: 232 trận đã phân tích (24/11–26/12/2026). Đợt 2: 400 trận khác bốc ngẫu nhiên từ PL, LL, BL, SA, PT, NL (01/01–23/11/2026), xét một lần. Chấp bàn và Tài/Xỉu bàn cả trận, giá đổi sang khả năng ăn đã bỏ biên. Codex viết mã riêng, các số chính trùng.
+- Chín mẫu kinh điển (xu hướng đỉnh đáy, phá vỡ, phá vỡ giả, hỗ trợ kháng cự, pin bar, nhấn chìm, hồi trong xu hướng, cao trào, quán tính): giá vào ở Pinnacle đều kém giá sát giờ 1,9–3,2% ở cả hai đợt. Xu hướng đỉnh đáy +0,172R đợt 1 còn +0,013R (−0,083 … +0,113) đợt 2. KHÔNG dùng.
+- Phá vỡ vùng đi ngang 6 giờ (cao tối đa 3 điểm) đi tiếp 56,7% / 55,3% (khoảng 95% đợt 2 52,0–58,6), đồng xu 48,3 / 50,9%; trong T−90 tới T−40 là 63,7 / 58,9%. SBOBET, SingBet đều không theo: 53,0 / 51,5%; cả hai theo: 57,4 / 60,8%. Ngược câu "80% phá vỡ thất bại" của Al Brooks.
+- Hỗ trợ kháng cự, Fibonacci, hai nhịp bằng nhau: không khác mức ngẫu nhiên ở cả hai đợt. Chờ giá hồi 0,03 từ T−60 không hơn vào ngay (−0,05%, 232 trận).
+- Kèo máy có cấu trúc giá thuận lúc T−20 +0,224R (97), ngược −0,021R (72), chênh 0,245R (−0,007 … +0,500), 232 trận: CHƯA đủ để dùng, ghi sổ tiếp, cần khoảng 350 kèo mỗi nhóm.
+- Phần ĐẠT: Pinnacle nhảy từ 1,5 điểm trong 15 phút (T−90 tới T−40) mà một trong năm nhà 1xBet, Stake, SBOBET, SingBet, Betano còn giá cao hơn giá hợp lý từ 2%. Giá vào so với giá sát giờ: đợt 1 +4,85% (3,77 … 5,96), 86 kèo, +0,195R; đợt 2 (250 trận) +4,58% (3,12 … 6,35), 65 kèo, +0,264R (0,033 … 0,484). Nhà đó hạ giá trong 15 phút sau: 83% / 91%. Codex tính riêng đợt 2 ra cùng 65 kèo, +4,58%; tính cả 7 kèo thiếu giá sát giờ thì lãi +0,242R (0,013 … 0,459); chỉ lấy giá mới đổi trong 10 phút +4,71%, vào trễ 5 phút +5,45%, bỏ SingBet và SBOBET +3,97%.
+- LƯU Ý: đối chứng cùng luật giá nhưng Pinnacle KHÔNG nhảy cũng +3,47% / +3,75%, lãi +0,037R / +0,180R. Gộp hai đợt, phá vỡ hơn đối chứng 1,1 điểm (−0,2 … +2,5): lợi thế chủ yếu đến từ việc so giá nhiều nhà, cú phá vỡ chỉ có thể thêm chút ít. Số này là giá trong lịch sử, chưa chắc bấm vào được.
+- Đo tiếp: `rules/pha_vo.py`, sổ `results/pha_vo.json`, xét một lần ở 150 kèo giấy đầu (ĐẠT khi khoảng 95% của giá vào so với giá sát giờ nằm hẳn trên 0 và lãi trung bình dương). Đạt mới trình bước bắt giá thật lúc ra đội hình.
+- Báo cáo: "Price action áp dụng vào odds bóng đá". Luật, mã, số liệu: /mnt/project-files/price_action_01-01/.
+
 ## 34. Liquidity và ý "odds đẹp là odds kết liễu người vào" (Nam 01/01/2027 00:10–00:24) – ĐANG THỬ phần độ dày giá từ trận 01/01/2027, chỉ cảnh báo và đo
 - Luật kiểm khóa trước khi xem số; Claude và Codex tính riêng. Trận cũ: 142.882 trận 18 giải (2005–18 / 2019–23 / 2024–12/2026), 1R mỗi kèo, chấp bàn và Tài/Xỉu ở giá 40–60%.
 - Đẹp so với phong độ (ăn kèo cao hơn giá từ 15 điểm): thắng ít hơn kèo khác 0,8 / 1,3 / 1,0 điểm (Codex 1,2 / 1,2 / 0,5; đợt cuối khoảng 95% chứa 0). Bẫy nhẹ, từ 2024 chưa chắc còn. Đây chính là nhãn NGHI BỊP mục 25.

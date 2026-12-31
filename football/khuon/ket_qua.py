@@ -383,6 +383,11 @@ def main():
         print(do_day.tien_do(do_day.nap(thu_muc=folder)))
     except Exception as exc:
         print(f'Độ dày giá: chưa nối được sổ – {type(exc).__name__}',file=sys.stderr)
+    try:   # Phá vỡ giá chạy thử (Nam 01/01/2027, trận từ 02/01): kèo giấy từ lịch sử giá, nối results/pha_vo.json, đủ 150 kèo thì báo Nam ngay
+        from rules import pha_vo
+        print(pha_vo.TEN,pha_vo.tien_do(pha_vo.nap(thu_muc=folder)),sep='\n')
+    except Exception as exc:
+        print(f'Phá vỡ giá: chưa nối được sổ – {type(exc).__name__}',file=sys.stderr)
     for note in thieu_ab:
         print('Mục 35 thiếu hồ sơ:',note)
 
