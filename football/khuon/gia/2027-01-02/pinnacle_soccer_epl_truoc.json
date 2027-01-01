@@ -1,0 +1,310 @@
+[
+ {
+  "home_team": "Arsenal",
+  "away_team": "Ipswich Town",
+  "commence_time": "2027-01-02T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Arsenal",
+        "price": 1.935,
+        "point": -2.0
+       },
+       {
+        "name": "Ipswich Town",
+        "price": 1.901,
+        "point": 2.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.926,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.893,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Brentford",
+  "away_team": "Crystal Palace",
+  "commence_time": "2027-01-02T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Brentford",
+        "price": 1.82,
+        "point": -0.75
+       },
+       {
+        "name": "Crystal Palace",
+        "price": 2.04,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.917,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 1.917,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Brighton & Hove Albion",
+  "away_team": "Manchester United",
+  "commence_time": "2027-01-02T12:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Brighton & Hove Albion",
+        "price": 1.84,
+        "point": -0.75
+       },
+       {
+        "name": "Manchester United",
+        "price": 2.02,
+        "point": 0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.787,
+        "point": 3.0
+       },
+       {
+        "name": "Under",
+        "price": 2.07,
+        "point": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Leeds United",
+  "away_team": "Everton",
+  "commence_time": "2027-01-01T20:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Leeds United",
+        "price": 1.794,
+        "point": -0.5
+       },
+       {
+        "name": "Everton",
+        "price": 2.08,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.826,
+        "point": 2.25
+       },
+       {
+        "name": "Under",
+        "price": 2.02,
+        "point": 2.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Liverpool",
+  "away_team": "Coventry City",
+  "commence_time": "2027-01-02T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Liverpool",
+        "price": 1.855,
+        "point": -1.75
+       },
+       {
+        "name": "Coventry City",
+        "price": 1.98,
+        "point": 1.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.885,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 1.935,
+        "point": 3.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Nottingham Forest",
+  "away_team": "Fulham",
+  "commence_time": "2027-01-02T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Nottingham Forest",
+        "price": 1.926,
+        "point": -0.5
+       },
+       {
+        "name": "Fulham",
+        "price": 1.926,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.07,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.787,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Sunderland",
+  "away_team": "Hull City",
+  "commence_time": "2027-01-02T15:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2026-12-30T15:44:44Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Sunderland",
+        "price": 2.03,
+        "point": -0.5
+       },
+       {
+        "name": "Hull City",
+        "price": 1.833,
+        "point": 0.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.0,
+        "point": 2.25
+       },
+       {
+        "name": "Under",
+        "price": 1.847,
+        "point": 2.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
