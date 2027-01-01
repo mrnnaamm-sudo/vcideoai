@@ -12,7 +12,9 @@
     "row": 885,
     "tier": "B",
     "odds": 2.04,
-    "ten": "Chấp bàn: Crystal Palace +0,75"
+    "ten": "Chấp bàn: Crystal Palace +0,75",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -115,7 +117,9 @@
     "row": 391,
     "tier": "B",
     "odds": 1.962,
-    "ten": "Tài/Xỉu bàn: Tài 2,75 bàn"
+    "ten": "Tài/Xỉu bàn: Tài 2,75 bàn",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -269,7 +273,9 @@
     "row": 420,
     "tier": "B",
     "odds": 1.99,
-    "ten": "Chấp góc FT: Everton +1,5 góc FT"
+    "ten": "Chấp góc FT: Everton +1,5 góc FT",
+    "res": "Thua",
+    "rr_1r": -1.0
    }
   ],
   "anti": {
@@ -393,7 +399,9 @@
     "row": 421,
     "tier": "B",
     "odds": 1.99,
-    "ten": "Chấp góc FT: Manchester United +1 góc FT"
+    "ten": "Chấp góc FT: Manchester United +1 góc FT",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -502,7 +510,9 @@
     "row": 903,
     "tier": "B",
     "odds": 2.08,
-    "ten": "Chấp bàn H1: Coventry City +0,75 H1"
+    "ten": "Chấp bàn H1: Coventry City +0,75 H1",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -650,7 +660,9 @@
     "row": 905,
     "tier": "B",
     "odds": 2.01,
-    "ten": "Chấp bàn: Fulham +0,5"
+    "ten": "Chấp bàn: Fulham +0,5",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -781,7 +793,9 @@
     "row": 915,
     "tier": "A",
     "odds": 1.885,
-    "ten": "Chấp bàn: Hull City +0,5"
+    "ten": "Chấp bàn: Hull City +0,5",
+    "res": null,
+    "rr_1r": null
    },
    {
     "ma": "K2",
@@ -791,7 +805,9 @@
     "row": 924,
     "tier": "A",
     "odds": 2.13,
-    "ten": "Tài/Xỉu bàn H1: Tài 1 bàn H1"
+    "ten": "Tài/Xỉu bàn H1: Tài 1 bàn H1",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -954,7 +970,9 @@
     "row": 601,
     "tier": "B",
     "odds": 2.07,
-    "ten": "Tài/Xỉu bàn: Tài 2,5 bàn"
+    "ten": "Tài/Xỉu bàn: Tài 2,5 bàn",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -1077,7 +1095,9 @@
     "row": 159,
     "tier": "B",
     "odds": 1.775,
-    "ten": "Tài/Xỉu bàn H1: Tài 0,75 bàn H1"
+    "ten": "Tài/Xỉu bàn H1: Tài 0,75 bàn H1",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {
@@ -1196,7 +1216,9 @@
     "row": 161,
     "tier": "B",
     "odds": 1.971,
-    "ten": "Tài/Xỉu bàn: Tài 3 bàn"
+    "ten": "Tài/Xỉu bàn: Tài 3 bàn",
+    "res": null,
+    "rr_1r": null
    }
   ],
   "anti": {

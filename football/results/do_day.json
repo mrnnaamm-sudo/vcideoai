@@ -1,0 +1,74 @@
+{
+ "PL5795600": {
+  "tab": "PL",
+  "lab": "Leeds United (Nhà) – Everton (Khách)",
+  "kick": "2027-01-01T20:00:00.000Z",
+  "keo": [
+   {
+    "mk": "hc",
+    "line": -0.5,
+    "side": 1,
+    "odds": 2.1,
+    "t": "C",
+    "kq": "Thua",
+    "rr": -1.0,
+    "d": 0.98,
+    "nha": 12,
+    "nhom": "mong",
+    "dep": false
+   },
+   {
+    "mk": "tot",
+    "line": 2.25,
+    "side": 0,
+    "odds": 2.05,
+    "t": "C",
+    "kq": "Thắng",
+    "rr": 1.05,
+    "d": 1.14,
+    "nha": 12,
+    "nhom": "mong",
+    "dep": false
+   },
+   {
+    "mk": "cor",
+    "line": 9.5,
+    "side": 1,
+    "odds": 1.893,
+    "t": "C",
+    "kq": "Thua",
+    "rr": -1.0,
+    "d": 1.17,
+    "nha": 14,
+    "nhom": "vua",
+    "dep": false
+   },
+   {
+    "mk": "h1",
+    "line": 4.5,
+    "side": 0,
+    "odds": 1.926,
+    "t": "C",
+    "kq": "Thắng",
+    "rr": 0.926,
+    "d": 1.27,
+    "nha": 14,
+    "nhom": "day",
+    "dep": false
+   },
+   {
+    "mk": "chc",
+    "line": -2.0,
+    "side": 1,
+    "odds": 1.84,
+    "t": "C",
+    "kq": "Thua",
+    "rr": -1.0,
+    "d": 0.89,
+    "nha": 4,
+    "nhom": "vua",
+    "dep": false
+   }
+  ]
+ }
+}
