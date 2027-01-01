@@ -1,0 +1,195 @@
+[
+ {
+  "mid": "PL5795600",
+  "tran": "Leeds United – Everton",
+  "tab": "PL",
+  "so_lan_tim_nhom": 160,
+  "vong": 1,
+  "so_sanh": {
+   "ht": "khớp",
+   "ft": "khớp",
+   "goc_h1": "khớp",
+   "goc_ft": "khớp",
+   "the": "khớp"
+  },
+  "may": {
+   "ht": [
+    3,
+    0
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    5,
+    1
+   ],
+   "goc_ft": [
+    9,
+    1
+   ],
+   "the": [
+    1,
+    3
+   ]
+  },
+  "anti": {
+   "so": 1,
+   "ht": [
+    3,
+    0
+   ],
+   "ft": [
+    3,
+    1
+   ],
+   "goc_h1": [
+    5,
+    1
+   ],
+   "goc_ft": [
+    9,
+    1
+   ],
+   "co_the": true,
+   "the": [
+    {
+     "ten": "Vitaliy Mykolenko",
+     "doi": "khach",
+     "phut": 46,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Jayden Bogle",
+     "doi": "nha",
+     "phut": 76,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "Harrison Armstrong",
+     "doi": "khach",
+     "phut": 88,
+     "loai": "vang",
+     "tren_san": true
+    },
+    {
+     "ten": "James Garner",
+     "doi": "khach",
+     "phut": 90,
+     "loai": "vang",
+     "tren_san": true
+    }
+   ],
+   "nguon": [
+    {
+     "muc": "ht",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6V26T7PLXEzBPogtozJMV9tUH2L2OfWNV-WxfBeRWe3QBjNpfpbsTwLMzJHPNCj6ERJ7ynwoGLUENWCgp-q7Emn9Qe2GflFgVdO7BDPsCmkZda8oR2pIGJ20S_CW_GAuv7C1pnObEs9e4I09Bly9m-aOEzTYpEdDeyPDM0mfBbRkoMA0j9myTTnus-3fN4lUKRd0-MBPKEH6DMINmQg==",
+     "trich": "Half-Time Score: Leeds United 3–0 Everton",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "ht",
+     "trang": "qiumiwu.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMXVww2Fwy-ydpI4EkKOqY0I4zbCl-uopt0Anz04ANjlZPE_vSxExIN4QE-WckzBEKyMACMk3YDtJL1pLw4bH59DclDAHA-h-gxa6Bivw8YrXseNx9sp_S53x3i4q2FA==",
+     "trich": "利兹联主场 3-1 战胜埃弗顿（半场比分3-0）",
+     "ngay": "2027-01-02"
+    },
+    {
+     "muc": "ft",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrhDfyI5fnCjim_ZbSsPx44i5Nrftt3ALoKrmua5ACrwYnXX8rXun5nK6zE1_fkZayfmpY3oHAAk5ws91XVu2UFn6_ecnEb56YUIYotG6LqFvEDpHUAe35EFSFmyhJjtxYR25x6KX6kXTt9RytMxOMgu3DC1JuO6M80G9ye9-fugC50e6Mq_f_CoIphdka_5nv8bNtUPoBn6pCnAvWKV8=",
+     "trich": "Final Score: Leeds United 3 – 1 Everton",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "ft",
+     "trang": "vavel.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxj4p-ODRp1afRBv1VcmgT0G_YmMkixHJgq7lqP9CxtspJsQotr5fPvdVSLHX260LqntSS6ykHp8V-O-c3gGwZk17rTCfmCy3RjPVJLigjwg6CZu9JtUcVvyTZQnEYVaXxcSHqr1r-OVYIYMrNr7zjAuC7Th0wrcXKr2KOcuNIm67ZRAR7Qjz6LyYB5hkGmUr8rnqpZTq8orJBsrbtDAagthne-hWhiYrj-tnVZ_6zL_w-rrZR_a8P5EU=",
+     "trich": "In the Premier League fixture at Elland Road, Leeds United defeated Everton 3–1.",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHY0MywrnceC2mEuEudzZ8XXo9oJfstGKBgxu_mtjz-qEvS78fwK0QLdAsJhXqb78iF7A_cqGzyfYoBr-20CjiKHyeujbmDuEGJEtVrVZxovZdYW6f_O02xpHEa-RY3uSz57Tud-tBVQzdwl4fFrX0pZIAOulxUylynSRbq3fV_Nn82DvaUf_fdmMMI14ruFtopqyVLCAZIQzLHPP-F5OpkJhi2",
+     "trich": "6' Everton wins a corner after James Justin concedes. 7' Leeds United win a corner, conceded by Jarrad Branthwaite. 15' Leeds United win a corner after Jake O'Brien concedes.",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGyzbm54Ulv7_nmhsNau8UbxHJlU25fpRmgFWgB8Qc6ndwpZCr5jvhhwZiTAISSbXigReX3FkneASo084iNuqPU2Kwr_nAZHDjfXgMU62mSJ9JAxl-m3Eu640Q8bsbCE5YBwjGgX9avyHIls2ZUE5JcHojq5dtjHdcQ1koYHR5a7F6IVrFNxWtIuqzcUIEAaLj4xt-NLA==",
+     "trich": "31'. Corner. Corner, Leeds United. Conceded by Merlin Röhl. 33'. Corner. Corner, Leeds United. Conceded by Jordan Pickford. 33'. Corner. Corner, Leeds United. Conceded by Brennan Johnson.",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdyBvS8WL3NAAVaiJu_fjrhx5OHcR8QxfaO8OjOp4XmbOLUZRlrpZRGOKCjpHFHOKoL6dbY9TsWX-zZ0LPGL_6wwC3nrmcrqH7MiHkNT4ZR3xV7dXEW7IkZQ9fCnjCxqnHQz225MNmWnaOEbC6uT7IM7FKh9RfV0FHMfMBlTWCk7Av4aG7pdEBiH6nUyL6k2jGmQE985nuwCoQk0vo5fjPvPHchA==",
+     "trich": "33' Leeds United win a corner after Brennan Johnson concedes. 33' Leeds United win a corner after Jordan Pickford concedes.",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "goc_h1",
+     "trang": "futbol24.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTiqSqs7nEXneRLxQQlf0x5MzfBrn7KRWhopTxePRUZqchkRS5ywa9Cf4qZ2eMzNr6RlC7TvgUECCyP5cpFbPNIpBQbXYZElyhaJO-_vcGcKrVIWsnTKB00K-OWFv0gJboWEWaJ4Y-MLBTvFrA2B1Anab8ETrDm_CKwkkXn1ITDPTXSkVHrKZGZA50PdbngJWnMLL5zvUr72-gpMW7zw802UO-yA==",
+     "trich": "47' Leeds United win a corner after Vitalii Mykolenko concedes. 48' Leeds United win a corner after Harrison Armstrong concedes. 71' Leeds United win a corner after Charly Alcaraz concedes.",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEe6y5HdWquZAK2elexizxcQmrb4TpXxwFypIUER1peCSPmNQDT7E5qARWlFVRjcoES0r_8BL8TceXsTA5ldbyL4A7BY4Ca76lyVr5fEdDc_DX81BVlByaJnd5wd3XVFPCU4ZSsETZP9pNYf3JeioKZAYbyncxdVkRCwuEHGCRHy9M=",
+     "trich": "the corner count for the match was: Leeds United: 9, Everton: 1",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "goc_ft",
+     "trang": "qiumiwu.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGc64mmz2xGRdy6EXBc5nSlfEBnH6WiZQUOyAzY5-mwHwBx14p5JYTov33Pn5Nsl5JFy9zfKa0W9X8k9PIDU3jLRM_04GXgcIw7xvkXqugcWBKCjqfxIvLbBlB2TKboJ84=",
+     "trich": "全场角球数：利兹联 vs 埃弗顿为 9 - 1",
+     "ngay": "2027-01-02"
+    },
+    {
+     "muc": "the",
+     "trang": "leedsunited.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEk2bEA6mhd9YL__zdB0hC_1-uZG4Tch6d0L35qeU4IeWDl4EfsaCecWiyp7Z5GD1dNw5MVsZgyh2_rx1V4NkgA2wOKf-Sx6NmAMPtxMPZT48hyGzVtFroWzEtIRcwoxfBTJ8K42wqpiuSdot00QLA5W4AThNd8OK9_sXY1UTPtwPYOPboJufiV_Yy331H2pxu9HpGKRR1IERBd4Z55OxmZa-E=",
+     "trich": "Jayden Bogle (Leeds United) – Yellow card; Vitaliy Mykolenko (Everton) – Yellow card; Harrison Armstrong (Everton) – Yellow card; James Garner (Everton) – Yellow card",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "the",
+     "trang": "besoccer.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTLEiEJyhf4O_JRjAu8bM5Z6vtvxr13st6EnGT5sDxzwsu2gYEeNMMKhh1F6AfFSQqLHtLCv08wF1gV7t1llCTTjHDX009nL1UYPuAFZFHvv4M6fNLYqJIqBbNOKdke0df9N1xKx6gCLE4VjXGkng4rZghmkn0anwz6g==",
+     "trich": "Vitaliy Mykolenko (booked in the 46th minute); Harrison Armstrong (booked in the 88th minute); James Garner (booked in the 90th minute)",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "the",
+     "trang": "totalfootballanalysis.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOSNWxkc5R_G_8h9dmNQrzbY_g596JAcTC1Vy6fRJVkLKIfFyIYfs9tTqkohkFc_009hhxCgwNrx0tgg2SnroiDaE63ulzkt7RtDTKlu1aZGltFGeLFx5UQUZD6PrYdxRxM4BW_vfULMpyAKKSKDKQZAuUInegNrj2EcaW",
+     "trich": "46' – Vitaliy Mykolenko (Everton) shown a yellow card; 76' – Jayden Bogle (Leeds United) shown a yellow card; 88' – Harrison Armstrong (Everton) shown a yellow card; 90' – James Garner (Everton) shown a yellow card",
+     "ngay": "2027-01-01"
+    },
+    {
+     "muc": "the",
+     "trang": "bongda24h.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRn2UDJf-d1002l29_YuSZrzkSvIaChMtW4o_siZIega8ARLGvWON9HwTzCxbdplCq1xDO8701rC-nMqjB1Lela5NYHEyAyss3DpN-iCGV_IRq-vUiaTl2ql0E58edynOnyuCIsClLKypLafmQpNOBcQfXprenGtZtrFTa5OxTkw==",
+     "trich": "88' – Harrison Armstrong (Everton) shown a yellow card; 90' – James Garner (Everton) shown a yellow card",
+     "ngay": "2027-01-02"
+    }
+   ],
+   "mau_thuan": [
+    "goc_ft & the: Mot ket qua tom tat tren skysports.com hien thi thong so giua tran chua cap nhat du (Corners 1-1, Yellow Cards 0-0), trai voi thong so chung cuoc duoc theguardian.com, sofascore.com, futbol24.com, qiumiwu.com, leedsunited.com xac nhan (goc_ft 9-1, 4 the vang).",
+    "the (Jayden Bogle): totalfootballanalysis.com, vi.nl va canligaste.com ghi phut 76, trong khi oddspedia.com ghi phut 77 va tntsports.co.uk ghi phut 74.",
+    "the (Harrison Armstrong): besoccer.com, dongqiudi.com, bongda24h.vn va totalfootballanalysis.com ghi phut 88, trong khi futbol24.com ghi pham loi phut 88 va the vang phut 89.",
+    "the (Vitaliy Mykolenko): leedsunited.com, irishexaminer.com, futbol24.com va independent.co.uk xac nhan Mykolenko da tiep hiep 2 (da ca tran) va nhan the vang phut 46, trong khi vi.nl ghi nham bi thay ra sau hiep 1."
+   ],
+   "thieu": []
+  }
+ }
+]
