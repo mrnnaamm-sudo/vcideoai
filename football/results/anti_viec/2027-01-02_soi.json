@@ -1,108 +1,5 @@
 [
  {
-  "mid": "PL5795600",
-  "tab": "PL",
-  "tran": "Leeds United – Everton",
-  "keo": [
-   {
-    "ma": "K1",
-    "mk": "chc",
-    "side": 1,
-    "line": -2.0,
-    "row": 420,
-    "tier": "B",
-    "odds": 1.813,
-    "ten": "Chấp góc FT: Everton +2 góc FT"
-   }
-  ],
-  "anti": {
-   "so": 1,
-   "bang_chung": [
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Leeds United áp đảo phạt góc ở các trận thắng gần đây và trận đối đầu tại Elland Road mùa trước: thắng Hull City 7-2 góc (cả 7 góc đều trong hiệp 1) ngày 29/12/2026, thắng Fulham 5-1 góc trên sân nhà ngày 19/12/2026, và thắng Everton 7-2 góc tại Elland Road ngày 18/08/2025.",
-     "vi_sao_thua": "Nếu Leeds tái lập thế trận ép sân biên như khi thắng Hull (7-2), Fulham (5-1) hay chính Everton mùa trước (7-2), chênh lệch phạt góc >= 3 sẽ khiến Everton +2 góc FT thua đủ.",
-     "nang": "cao",
-     "trang": "leedsunited.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpHaVVcwaOgQ2uTwPXIy4aAtBQW9SnaTanWDXDe5I9Omlh8XwiyTeZJdiUi3Jkc5YBI-BIDU_SZupmxS8yvBcRjrRZh3-NB4hpYmdjHcAOM2KKx5GixJEaED6d0gEtLYZkjcJl_1swmhEd3GETOl3KsH2RTMPGfbCjYAK-XSL9GsfolC-ta8LeudS3nwDMFN6RqohC-ai-",
-     "ngay": "2026-12-29",
-     "trich": "Leeds United Corners: 7 (All earned in the first half); Hull City Corners: 2 (Both earned in the second half)",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Everton chịu trung bình 5,3 đến 6,0 quả phạt góc mỗi trận mùa 2026/27, từng thua chênh 3 góc trên sân Aston Villa (6-9 ngày 02/12) và chỉ kiếm được 3 góc (3-4) tại Nottingham Forest ngày 20/12, 4 góc (4-4) trước Man City ngày 29/12.",
-     "vi_sao_thua": "Khi làm khách trước đội bóng có nhịp độ cao và phải co cụm bảo vệ vòng cấm, khả năng phản công kiếm góc của Everton sụt giảm mạnh trong khi số góc phải chịu tăng cao.",
-     "nang": "vua",
-     "trang": "statz.ai",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-6xuVnkW-2BQg71E6AiPB6VaXkkURK6dSfnDHnW5G_iCcXwO2LsH9WwR1IJSB4sOcyFEm7z0Lx8UxDcmpO96kPoCqkzFwg4FkuADqLHD2wNCzEGdscG_VV7cd",
-     "ngay": "2026-12-29",
-     "trich": "Aston Villa vs Everton (Dec 2): Everton won 6 corners, Aston Villa won 9 (Total: 15); Nottingham Forest vs Everton (Dec 20): Everton won 3 corners, Forest won 4 (Total: 7)",
-     "so_nguon": 2
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Everton khủng hoảng chiều sâu đội hình: tiền vệ Christian Nørgaard nghỉ dài hạn tới sớm nhất tháng 4 vì chấn thương gân Achilles; tiền đạo Thierno Barry bị đau vai (cần phẫu thuật) và mắt cá phải ngồi dự bị ở trận Man City ngày 29/12. HLV David Moyes thừa nhận ưu tiên kết quả hơn lối chơi.",
-     "vi_sao_thua": "Đội hình mỏng khiến Everton khó duy trì áp lực biên trên sân khách, dễ lùi sâu tử thủ như trận hòa 0-0 Man City và nhường quyền kiểm soát góc cho Leeds.",
-     "nang": "vua",
-     "trang": "beinsports.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHu5OAFGP0TYCiTL_ESSH4e9Q2AxHjg2ByDRxIPWsKzQ-OHtOOkcLrbVTXu3E8HvzYLVwXiFWDBJ6dBI_f-Ymeg56EKBuSfQB2UTbHkIndqwD1_66RO9KCZB6QuMisDgU29Abf4o5sSte8Q6fgA78xH0ItqwN3pDHp8-sImXEF608u_GMeh3zVkNH2J2OZENn14neg2lk9Nx8_J5RhMfu4kRgQ8XXADpsx03Ce4Pf3Z2i7YL7NaOJsG69rs",
-     "ngay": "2026-12-29",
-     "trich": "I know my job, and you have to win games. Style, the way you play, matters greatly, but not as much as winning, and that's what we need to do.",
-     "so_nguon": 2
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Leeds vừa đón Anton Stach (vào sân phút 61 và lập cú đúp ngày 29/12) và Gabriel Gudmundsson (vào sân phút 67) trở lại, bất bại tại Elland Road mùa này (30 điểm, top 4), và được nghỉ 5 ngày trước trận kế tiếp gặp Man City (06/01), trong khi Everton phải đá Aston Villa (05/01), Wolves ở FA Cup (08/01) và bán kết Cúp Liên đoàn với Man City (12-13/01).",
-     "vi_sao_thua": "Leeds có hỏa lực cánh/tuyến hai sung mãn hơn (Stach, Gudmundsson nhiều khả năng tăng thời lượng hoặc đá chính) và ít áp lực xoay tua hơn Everton; HLV Daniel Farke khẳng định đội vẫn khát điểm để sớm chạm mốc 40 điểm trụ hạng.",
-     "nang": "vua",
-     "trang": "betimate.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGGWNCTDl8uEM5-svQ2TfR3xM8lefjbgyuGkCWxRd5vr2En-7aQbwJbcdZABal3Cbmdg7W4M9APCffEI7L0tMVoki3-exifW4pTIaPxaFLs9NfJaEPijpaAilSSVINhR_Y98lAO-T32x_qfiI8OMXaSI2vX1T8LJ1Hx8E8zI3rDuKKIMcGVeIMTkRYmgq_znY=",
-     "ngay": "2026-12-29",
-     "trich": "We are on 30 points. We want to win 40 points to make sure we stay in this league... I’m not stupid, I can read the table and we’re on 30 points after eight home games and 10 away games.",
-     "so_nguon": 3
-    }
-   ],
-   "trai_chieu": [
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Trung bình cả mùa Leeds chỉ kiếm 4,50-4,60 góc/trận (chỉ được 3 góc trước Ipswich ngày 05/12 và 3 góc tại Liverpool ngày 12/12), còn Everton kiếm trung bình 5,00 góc/trận sân khách và từng giành 11 góc trước Sunderland (26/12) và 11 góc trước Fulham (06/12).",
-     "trang": "statmuse.com",
-     "ngay": "2026-12-29",
-     "trich": "Everton averages 5.00 corners per match when playing away from home (based on their first 9 away fixtures of the season)"
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Jack Grealish không chấn thương, chỉ vắng trận Man City (29/12) do điều khoản cho mượn nên hoàn toàn sung sức để đá chính trở lại trước Leeds; Thierno Barry cũng được David Moyes cho nghỉ bớt từ ghế dự bị trận Man City nên đủ thể lực cho ngày 01/01.",
-     "trang": "theguardian.com",
-     "ngay": "2026-12-29",
-     "trich": "Thierno Barry has done fantastic for us. I felt it was time to give him a little bit of a rest."
-    }
-   ],
-   "kha_nang_thua": {
-    "K1": 48
-   },
-   "nguy_nhat": "K1",
-   "vi_sao_chon": "Trận chỉ có 1 kèo K1 (Everton +2 góc FT): rủi ro thua đến từ việc Leeds vừa thắng góc áp đảo 7-2 trước Hull (29/12), 5-1 trước Fulham (19/12) và 7-2 trước chính Everton tại Elland Road mùa trước, trong khi Everton thiếu Nørgaard và có xu hướng đá thấp cầu toàn trên sân khách."
-  },
-  "so_lan_tim_nhom": 90,
-  "vong": 1,
-  "con_loi": [],
-  "luc": "2026-12-30T23:14+07:00"
- },
- {
   "mid": "PL5795597",
   "tab": "PL",
   "tran": "Brentford – Crystal Palace",
@@ -199,276 +96,6 @@
    },
    "nguy_nhat": "K1",
    "vi_sao_chon": "Trận chỉ có 1 kèo K1 (Crystal Palace +0,75): kèo đối mặt rủi ro cao vì Palace đứng thứ 19, thua 5/9 trận sân khách (thủng 21 bàn), vắng Mateta, Sarr, Timber, Chilwell, Riad và phải đá nối tiếp sau trận Bournemouth đêm 30/12 trước đối thủ hạng 7 Brentford có Kelleher trở lại."
-  },
-  "so_lan_tim_nhom": 90,
-  "vong": 1,
-  "con_loi": [],
-  "luc": "2026-12-30T23:14+07:00"
- },
- {
-  "mid": "PL5795601",
-  "tab": "PL",
-  "tran": "Liverpool – Coventry City",
-  "keo": [
-   {
-    "ma": "K1",
-    "mk": "tot",
-    "side": 1,
-    "line": 3.5,
-    "row": 896,
-    "tier": "B",
-    "odds": 1.935,
-    "ten": "Tài/Xỉu bàn: Xỉu 3,5 bàn"
-   },
-   {
-    "ma": "K2",
-    "mk": "hc_h1",
-    "side": 1,
-    "line": -0.75,
-    "row": 903,
-    "tier": "B",
-    "odds": 2.02,
-    "ten": "Chấp bàn H1: Coventry City +0,75 H1"
-   },
-   {
-    "ma": "K3",
-    "mk": "tot_h1",
-    "side": 1,
-    "line": 1.5,
-    "row": 904,
-    "tier": "B",
-    "odds": 1.833,
-    "ten": "Tài/Xỉu bàn H1: Xỉu 1,5 bàn H1"
-   }
-  ],
-  "anti": {
-   "so": 3,
-   "bang_chung": [
-    {
-     "keo": [
-      "K1",
-      "K2",
-      "K3"
-     ],
-     "noi_dung": "Hàng thủ Coventry City thủng lưới nhiều nhất giải với 37 bàn thua sau 17 trận Ngoại hạng Anh, và thua ngay trong hiệp 1 ở 4 trận liên tiếp gần đây trong tháng 12: thua Man Utd 1-3 (HT 0-3), thua Aston Villa 0-6 (HT 0-2), hòa Bournemouth 1-1 (HT 0-1) và thua Chelsea 1-3 (HT 0-1); có tới 3/4 trận đó chạm mốc từ 4 bàn trở lên.",
-     "vi_sao_thua": "Coventry thường xuyên vỡ trận sớm trước các đội có chất lượng hàng công cao: dẫn trước ở hiệp 1 khiến K2 (+0,75 H1) thua nửa hoặc thua đủ, nếu thủng 2 bàn sớm khiến cả K3 (Xỉu 1,5 H1) lẫn K1 (Xỉu 3,5 FT) cùng gặp nguy.",
-     "nang": "cao",
-     "trang": "theguardian.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1p69OZVcGCF2iGZ96d0xmxnUiF3kmPLrqldyzgGA9iPBmtnQmJM4YEUaW6qy6O9ZB6m7FKU8hsimdSzTQJ_Z3UtpS_ElGk3oluCo_0mTF0Jk06CXCUe0Ud7XoIqO6_pJmJGIJoIwg58H9Agx60lr9E3UDSv7iFwgJV00h_lObu0CSOR_TkK1wbqesRepcllz3GbsWGKQB84bT9b3J6gMf4hwaeA4_xwHGSuyU3SbFScZhhjjvoLdCkjt1k_qN9E9R830=",
-     "ngay": "2026-12-27",
-     "trich": "December 5, 2026: Manchester United 3–1 Coventry City (Half-time score: 3–0); December 13, 2026: Coventry City 0–6 Aston Villa (Half-time score: 0–2); December 19, 2026: AFC Bournemouth 1–1 Coventry City (Half-time score: 1–0); December 27, 2026: Coventry City 1–3 Chelsea (Half-time score: 0–1)",
-     "so_nguon": 4
-    },
-    {
-     "keo": [
-      "K1",
-      "K2",
-      "K3"
-     ],
-     "noi_dung": "HLV Frank Lampard thừa nhận các hậu vệ Coventry đang bị choáng ngợp trước đẳng cấp tiền đạo Ngoại hạng Anh sau các trận thua nặng, đồng thời xác nhận Jack Rudoni đau vai bỏ ngỏ khả năng đá chính, Haji Wright thiếu cảm giác thi đấu (không có trận U21), còn Coventry lại phải đá trận gặp Brentford đêm 30/12 trước khi làm khách Anfield sau chưa đầy 68 giờ.",
-     "vi_sao_thua": "Khủng hoảng niềm tin và thể lực ở hàng thủ đội hạng 16 khiến Coventry khó đứng vững trong 45 phút đầu tại Anfield.",
-     "nang": "cao",
-     "trang": "coventrytelegraph.net",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHR-4j6I4xwgZ7DNg-Nl9hT0GfOf1RbmtOlmln0wvUJ-nwlWxEXx8BXHLEwmcDhamQarzlhQZbJL7Q3V52d_IfpiqKkCIkMqKtTY3_iETlPmQcAJkUe3sSsxKiGW9vZw9lKEwHp4coKAck1R0sJBRcC1uD5UByWpctida_eRjDI-YEt74TTlL8RmgAyDH7baaxY4u-AaSSlNFp8T_w6c5fpo_km",
-     "ngay": "2026-12-29",
-     "trich": "We're still assessing Jack Rudoni because he's got some pain still with his shoulder, so we'll see over the next 24 hours whether he's fit to start.",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K2",
-      "K3"
-     ],
-     "noi_dung": "Liverpool dẫn trước 1-0 ngay trong hiệp 1 ở cả 2 vòng Ngoại hạng Anh gần nhất (thắng Spurs 2-1 ngày 19/12 với HT 1-0 và hòa Hull 1-1 ngày 26/12 với HT 0-1), đón Ronald Araujo trở lại sau án treo giò, còn Milos Kerkez nghỉ trận Villa (30/12) vì thẻ phạt nên hoàn toàn sung sức cho trận Coventry (02/01); Cody Gakpo và Bradley Barcola cũng có 72 giờ để hồi phục sau cúm.",
-     "vi_sao_thua": "Chỉ cần Liverpool dẫn 1-0 ở hiệp 1 là K2 (Coventry +0,75 H1) đã thua nửa tiền, dẫn 2-0 là thua đủ và đánh sập luôn K3 (Xỉu 1,5 H1).",
-     "nang": "vua",
-     "trang": "nbcsports.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEydYAQGup4miiyObmKQfLkdjtho3b781wx8wQv-srZ1-XcKiIt1_BkNLdld5ZsS68jcg2mm-ya2fGncVreS3mnwPY__RArHZJYmYhetVOYulI8hf_XRdpx7pofGPUpSy0I6sxLFAmFUa9MvUB_m-WTNNKyM1N6uICzlpl0dGrLOO5WX36UkRh9KUukkgDG6bd77yWVPIIO8UgY_ZT-8YprTBJVkc61CB__1Eab6Ar7PGhQk5M=",
-     "ngay": "2026-12-19",
-     "trich": "Half-time score: Liverpool 1–0 Tottenham Hotspur; First-half goalscorer: Cody Gakpo (Liverpool) – 37'",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K1",
-      "K2"
-     ],
-     "noi_dung": "HLV Andoni Iraola thúc giục hàng công cải thiện khả năng dứt điểm vòng cấm sau trận hòa Hull 1-1, trong khi Coventry từng chịu tới 14 quả phạt góc trên sân Bournemouth (19/12) và thừa nhận từ chính Lampard rằng các cầu thủ tuyến dưới đang vất vả thích nghi.",
-     "vi_sao_thua": "Sự áp đảo thế trận tại Anfield cộng với hàng thủ non kinh nghiệm của Coventry tạo điều kiện cho Liverpool tạo nhiều cơ hội dứt điểm ngay từ hiệp 1.",
-     "nang": "vua",
-     "trang": "liverpoolfc.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDDLrN23yM9bpmxvVv6TYZQaZgkjg5TeJllhNNYDHlEdFkE9ILMfBPp6m-wjfgtDg5R9d0PuiWamRp0Tr7N1UJ9MnDygm3-WAYpOdUY9W6mIZaT6cM_E5WkM9zlbxzQ7V5G5_AZN6PsRMcqpPcUFAnYsw2QjT8SqnyWnw7OGjy23wjPDgdL-WJxubyyN-fOadZkNQCFeJRhJZeVAjnOHdcnbpMTA==",
-     "ngay": "2026-12-30",
-     "trich": "I trust our offensive players, they are very good players. For me, we have to keep creating the chances... and try to change some approaches in the last third: how we are attacking the box.",
-     "so_nguon": 2
-    }
-   ],
-   "trai_chieu": [
-    {
-     "keo": [
-      "K1",
-      "K2",
-      "K3"
-     ],
-     "noi_dung": "Liverpool đang bị dịch cúm/sốt hoành hành trong đội hình cùng loạt ca chấn thương dài hạn (Hugo Ekitike, Conor Bradley, Wataru Endo) và nghi ngờ lớn từ Virgil van Dijk (đầu gối), Ryan Gravenberch (gót chân), lại phải làm khách Aston Villa đêm 30/12 trước khi tiếp Coventry chưa đầy 68 giờ sau.",
-     "trang": "liverpoolfc.com",
-     "ngay": "2026-12-30",
-     "trich": "We are in a situation where some of them will recover... but I don't know if someone else will get ill because we are now losing almost every day, it has been someone new coming with a temperature."
-    },
-    {
-     "keo": [
-      "K1",
-      "K3"
-     ],
-     "noi_dung": "Hiệu suất ghi bàn của Liverpool mùa này không cao: mới ghi 24 bàn sau 17 trận (11 bàn hiệp 1, trung bình 0,65 bàn H1/trận); cả 5 trận Ngoại hạng Anh tháng 12 của Liverpool đều về Xỉu 3,5 cả trận và 4/5 trận chỉ có tối đa 1 bàn trong hiệp 1 (0-0 HT trước Leeds, 1-0 trước Spurs, 0-1 trước Chelsea và Hull).",
-     "trang": "thisisanfield.com",
-     "ngay": "2026-12-30",
-     "trich": "Matches Played: 17; Goals Scored (GF): 24; Goals Conceded (GA): 17; Total First-Half Goals Scored: 11 (0.65 first-half goals scored per match)"
-    },
-    {
-     "keo": [
-      "K2"
-     ],
-     "noi_dung": "Tiền vệ đánh chặn Caleb Yirenkyi bị treo giò ở trận gặp Brentford (30/12) nên sẽ hết án và kịp trở lại tăng cường tuyến giữa cho Coventry trong chuyến làm khách tại Anfield.",
-     "trang": "coventrytelegraph.net",
-     "ngay": "2026-12-29",
-     "trich": "He's a ball-winning style of player. Does he have to be a bit careful and refine some tackles or contacts? Yeah... it's just a shame to miss him now."
-    }
-   ],
-   "mau_thuan": [
-    {
-     "noi_dung": "beinsports.com (29/12/2026) dẫn số liệu Coventry thủng lưới 37 bàn sau 17 trận, trong khi timelinefootball.com ghi 34 bàn thua sau 16 trận (do bảng của timelinefootball.com chưa cộng 3 bàn thua ở trận gặp Chelsea 1-3 ngày 27/12/2026)."
-    }
-   ],
-   "kha_nang_thua": {
-    "K1": 39,
-    "K2": 63,
-    "K3": 45
-   },
-   "nguy_nhat": "K2",
-   "vi_sao_chon": "Trong 3 kèo của trận 3, K2 (Coventry +0,75 H1) nguy hiểm nhất: Coventry đã thua ngay trong hiệp 1 ở cả 4 vòng Ngoại hạng Anh gần nhất (0-3 Man Utd, 0-2 Villa, 0-1 Bournemouth, 0-1 Chelsea), còn Liverpool dẫn 1-0 HT ở 2 vòng gần nhất. Ngay cả khi Liverpool chỉ thắng tối thiểu 1-0 H1 (giúp K1 Xỉu 3,5 và K3 Xỉu 1,5 H1 vẫn sống), K2 vẫn đã thua nửa hoặc thua đủ."
-  },
-  "so_lan_tim_nhom": 90,
-  "vong": 1,
-  "con_loi": [],
-  "luc": "2026-12-30T23:14+07:00"
- },
- {
-  "mid": "PL5795604",
-  "tab": "PL",
-  "tran": "Sunderland – Hull City",
-  "keo": [
-   {
-    "ma": "K1",
-    "mk": "hc",
-    "side": 1,
-    "line": -0.5,
-    "row": 915,
-    "tier": "B",
-    "odds": 1.833,
-    "ten": "Chấp bàn: Hull City +0,5"
-   },
-   {
-    "ma": "K2",
-    "mk": "tot_h1",
-    "side": 0,
-    "line": 1.0,
-    "row": 924,
-    "tier": "A",
-    "odds": 2.1,
-    "ten": "Tài/Xỉu bàn H1: Tài 1 bàn H1"
-   }
-  ],
-  "anti": {
-   "so": 4,
-   "bang_chung": [
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Hull City vừa thảm bại 0-5 ngay trên sân nhà trước Leeds United ngày 29/12/2026 (bị dẫn 0-3 ngay trong hiệp 1), trận đấu mà HLV Sergej Jakirović mất tới 11 cầu thủ đội một và mất thêm bản hợp đồng kỷ lục Nobel Mendy (rách gân kheo trận gặp Liverpool, nghỉ ít nhất 1 tháng) cùng Oliver McBurnie (đùi) và Hidemasa Morita.",
-     "vi_sao_thua": "Tâm lý rệu rã và thiếu hụt nhân sự nặng nề ở cả hàng thủ lẫn hàng công khiến Hull dễ tiếp tục sụp đổ khi làm khách Sunderland.",
-     "nang": "cao",
-     "trang": "hulldailymail.co.uk",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4SVy91Yps3nSS2tXole9stI_n-9dIYRAHausfx1lCJSOzaZhOyI6TG8LwfAeXnOfeBFIcUQiJcVGHKxTpTJ42ClMEkNDvbwd1-S-RyjkipBezEe1UtlhRPdXk-aKRVEaykmZtHssUQqR39Tw7kY36LesNlSV9AsNV1TZEkbzoie96e4P-aGPSZG43iHwEAKk5PUBubVxy-m-RxetB",
-     "ngay": "2026-12-29",
-     "trich": "We were very far from Premier League level. This is reality tonight. And also we have to analyse this game... In every aspect of football, they were better today.",
-     "so_nguon": 3
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Sunderland bất bại 4 vòng Ngoại hạng Anh liên tiếp (mới thắng Everton 2-0 ngày 26/12), từng thắng Hull 1-0 tại Stadium of Light ở Cúp Liên đoàn (08/09/2026), và đón cầu thủ ghi bàn ở trận Everton là Nilson Angulo trở lại sung sức sau khi thụ án treo giò 1 trận trước Man Utd (30/12). Hull cũng chịu trung bình 6,5-6,6 phạt góc/trận và chỉ kiếm ~4,0-4,1 góc/trận.",
-     "vi_sao_thua": "Điểm tựa sân nhà cùng sự trở lại của mũi nhọn Angulo giúp Sunderland đủ sức giành trọn 3 điểm để đánh bại kèo Hull +0,5.",
-     "nang": "vua",
-     "trang": "rotowire.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHINnPPA3G6g19xRNaQgDj3AobbztzLoT9UG9bVRkMqNN9SS2hQ8Mc0I4a-twaTBWtOW9DTmoR3uLi7iOUDpVZ-03tpw5w3GCGWlKAMAARmhk_8NIEDMt2hVRvU38MCrl3ScRXW70RQerw4CZFogrRRlAq1AZNeKEuNzsUCtqDTdiEpVzDXIayVY47xpAx3ST63NqNKR-Dd9us=",
-     "ngay": "2026-12-30",
-     "trich": "Nilson Angulo: He is available to return for the Hull City match. He missed the match against Manchester United due to a one-match suspension after picking up his fifth yellow card of the Premier League season during the Boxing Day win over Everton.",
-     "so_nguon": 2
-    },
-    {
-     "keo": [
-      "K2"
-     ],
-     "noi_dung": "Lần chạm trán gần nhất giữa hai đội tại Stadium of Light (EFL Cup ngày 08/09/2026) kết thúc hiệp 1 với tỷ số 0-0 trước khi Sunderland thắng chung cuộc 1-0; đồng thời Sunderland kiếm ít phạt góc top 3 giải (trung bình chỉ ~3,5 góc/trận).",
-     "vi_sao_thua": "Nếu hiệp 1 lặp lại thế trận bế tắc 0-0 như cuộc đối đầu hồi tháng 9, kèo Tài 1 bàn H1 thua đủ.",
-     "nang": "vua",
-     "trang": "365scores.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqxJKgi2vR3k3ZfpCtPfO94DHX7oQYAYzUZxDws4dv_RkFXVZcK9cLlq8MSLcMbcFGxed9Xh7zYuB_fLyYOaAafb5cnEISzyYNAgG4yRPhje1xs5JvyY3206KS2khx21EYXebk4__hnOP0oiNdvjvkmitMO_max4UYmtPi5zl-bZtC8nzyJg==",
-     "ngay": "2026-09-08",
-     "trich": "Earlier in the 2026–27 campaign, they met in the EFL Cup on September 8, 2026, which was scoreless at half-time before Sunderland won 1-0",
-     "so_nguon": 2
-    },
-    {
-     "keo": [
-      "K2"
-     ],
-     "noi_dung": "Cả hai đội đều sứt mẻ tuyến giữa và hàng công: Sunderland vắng đội trưởng Granit Xhaka (bắp chân), tiền đạo Brian Brobbey (tái phát chấn thương), Chemsdine Talbi, Romaine Mundle, Alan Browne, Chris Rigg, Enzo Le Fée còn bỏ ngỏ (\"For Enzo, it's a maybe\") và phải làm khách Man Utd đêm 30/12 (< 68 giờ nghỉ); Hull City mất McBurnie, Morita, Mendy nhưng đón 3 nhân tố phòng ngự/tuyến giữa Brooke Norton-Cuffy, Lucas Gourna-Douath (hết án treo giò) và đội trưởng Lewie Coyle (hoàn tất quy trình chấn động não 12 ngày) trở lại, buộc phải siết chặt hiệp 1 sau trận thua 0-3 HT trước Leeds.",
-     "vi_sao_thua": "Sunderland mệt mỏi và thiếu nhiều nhạc trưởng/tiền đạo chủ lực, còn Hull nhiều khả năng đá thực dụng cầu hòa 0-0 trong 45 phút đầu.",
-     "nang": "vua",
-     "trang": "shieldsgazette.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1HhfweRJCjGXkimmLyEfiAdkpChLtiejf40YyAZoSUxLCtOsRt_wISvYCTyQ4SuA7sVIDjKMltjTkYoSljvIHsV4XjjbBOPRMPWI-2F2YDixWcVfgVjEFPUcAKyqh6FDfxU1Zm3sNFNABFtlmyl3LKKp-ZrJ4Sj6w_LOwYwWdaXBrK9cxeQS2YkCqE3VFGx-A37dsOk8AQIG6xdV-c3NJtuvV9tl8-hQv",
-     "ngay": "2026-12-29",
-     "trich": "I don't think [Thomas Meunier] will be available. For Enzo, it's a maybe. For Riggy [Chris Rigg] we think it [timeframe] will be a little bit short, but we'll see.",
-     "so_nguon": 3
-    }
-   ],
-   "trai_chieu": [
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Trên BXH Hull City đang đứng thứ 9 (25 điểm, hiệu số +6) vượt trội Sunderland hạng 15 (17 điểm); Hull được nghỉ nhiều hơn 24 giờ (đá ngày 29/12 so với Sunderland làm khách Man Utd ngày 30/12), Sunderland chưa thắng trận sân nhà nào trong tháng 12 (hòa Forest 2-2, hòa Palace 2-2) và vắng tới 10 cầu thủ, còn Hull đón Norton-Cuffy, Gourna-Douath (đủ thể lực đá chính sau án treo giò) và khả năng có đội trưởng Lewie Coyle trở lại.",
-     "trang": "sporty.com",
-     "ngay": "2026-12-29",
-     "trich": "Credit to the players because they never surrender... We will analyse this game. We are in a good position - we have 25 points."
-    },
-    {
-     "keo": [
-      "K2"
-     ],
-     "noi_dung": "Trong tháng 12/2026, cả 4 trận Ngoại hạng Anh của Sunderland (1-1 HT Liverpool, 1-1 HT Forest, 0-2 HT Palace, 0-1 HT Everton) và cả 5 trận của Hull City (1-1 HT Forest, 0-1 HT Bournemouth, 1-0 HT Man City, 0-1 HT Liverpool, 0-3 HT Leeds) đều có ít nhất 1 bàn trong hiệp 1 (không có trận nào 0-0 HT, nghĩa là ít nhất hòa tiền kèo Tài 1 bàn H1).",
-     "trang": "dazn.com",
-     "ngay": "2026-12-26",
-     "trich": "It was a great first half... We reacted well. Now, the lads are growing up through the difficult experiences."
-    }
-   ],
-   "mau_thuan": [
-    {
-     "noi_dung": "hullcitynews.co.uk liệt kê Ryan Giles chấn thương bắp chân trong danh sách vắng mặt dài hạn, nhưng đội hình ra sân chính thức trên leedsunited.com ngày 29/12/2026 cho thấy Ryan Giles đã đá chính ở hàng thủ Hull City trước Leeds."
-    },
-    {
-     "noi_dung": "Một bản tổng hợp trận Sunderland vs Nottingham Forest ngày 13/12/2026 nêu tỷ số hòa 2-2 nhưng liệt kê 4 cầu thủ Forest ghi bàn; dữ liệu chính thức từ premierleague.com xác nhận tỷ số đúng là hiệp 1 hòa 1-1 và chung cuộc 2-2."
-    }
-   ],
-   "kha_nang_thua": {
-    "K1": 43,
-    "K2": 32
-   },
-   "nguy_nhat": "K1",
-   "vi_sao_chon": "Trong 2 kèo của trận 4, K1 (Hull City +0,5) có xác suất thua cao hơn K2 (Tài 1 bàn H1): K2 được bảo hiểm hòa tiền nếu hiệp 1 có đúng 1 bàn (điều xảy ra ở 9/9 trận NHA tháng 12 của hai đội, chưa có trận nào 0-0 HT), trong khi K1 thua ngay nếu Sunderland thắng sân nhà trước một Hull City vừa thảm bại 0-5 (29/12), tự thừa nhận cạn năng lượng và mất trung vệ kỷ lục Nobel Mendy cùng McBurnie."
   },
   "so_lan_tim_nhom": 90,
   "vong": 1,
@@ -630,6 +257,814 @@
   "luc": "2026-12-30T23:17+07:00"
  },
  {
+  "mid": "PL5795600",
+  "tab": "PL",
+  "tran": "Leeds United – Everton",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "chc",
+    "side": 1,
+    "line": -1.5,
+    "row": 420,
+    "tier": "B",
+    "odds": 1.99,
+    "ten": "Chấp góc FT: Everton +1,5 góc FT"
+   }
+  ],
+  "anti": {
+   "so": 1,
+   "tran_dau": "Leeds United - Everton",
+   "gio_vn": "2027-01-02 03:00",
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Leeds United bất bại tại Elland Road mùa này (5 thắng, 3 hòa, mới lọt lưới 4 bàn sân nhà), đứng hạng 5 (30 điểm) và vừa thắng Hull City 5-0 ngày 29/12 với tỷ số góc 7-2.",
+     "vi_sao_thua": "Khi Leeds ép sân vượt trội và dồn bóng hai biên ở Elland Road, họ đủ khả năng thắng kèo góc cách biệt từ 2 quả trở lên (Everton +1,5 góc FT thua khi Leeds hơn >= 2 góc).",
+     "nang": "cao",
+     "trang": "theguardian.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFPtVvyy7NPTIrnSPSommOuvhMWA8QOvZ389X2GWrcdek4tqg4DmaQ2H5-fgVVfdFQk50LxLM4x3Zfj4QUTCETDzAV7ZbyxW_QxxXk0zMAhjDqgMXg2mCTo518cUj74LO6Unn698soAF-UUNhorDqgkhe-x2igYfj3VkBxdYpELzYm3uuNIOG9nFP0d1Q==",
+     "ngay": "2026-12-29",
+     "trich": "Hull City Corners: 2; Leeds United Corners: 7 (0-5, December 29, 2026); Leeds remains undefeated at Elland Road in the league this season (5 wins, 3 draws), only 4 goals conceded at Elland Road all season.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Trên sân nhà gần nhất ngày 19/12/2026, Leeds United thắng Fulham 3-0 và vượt trội phạt góc 5-1 (nguồn khác ghi 7-3).",
+     "vi_sao_thua": "Cả hai nguồn đều cho thấy Leeds thắng cách biệt tối thiểu +4 góc trên sân nhà trước đội nửa dưới, đủ làm kèo Everton +1,5 góc FT thua.",
+     "nang": "cao",
+     "trang": "foxsports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJmI7K9siBCZJLK1c35U4AoOpQfmIHLeBSLfvNiVrNbshS1PLwdFudzFqqSA2XgwGg3opHy_uf1ZDqGjNEuj10qW8ChcU2k5rDpb85T35nRaoFrBgjPc1QDjJBeT2fA5HKerNAeW1Xhxq--NI8sDTsBCQRP9rwyV2To09DmIKI1BR9Il_caDtsgZXHOrd8zu5a2KPJ9vKMV_SESpG1YPtl7jywJ-hCDvdZ",
+     "ngay": "2026-12-19",
+     "trich": "Leeds United vs. Fulham (December 19, 2026): Won 3–0; Leeds United: 5 corners, Fulham: 1 corner.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Everton không thắng cả 6 trận Ngoại hạng Anh trong tháng 12/2026 (0 thắng, 2 hòa, 4 thua) và tụt xuống hạng 14 (19 điểm); HLV David Moyes thừa nhận đội phải chơi phòng ngự chặt hơn khi làm khách vì thiếu kinh nghiệm của Idrissa Gana Gueye.",
+     "vi_sao_thua": "Nếu Everton co cụm phòng ngự lùi sâu tại Elland Road để kiếm điểm như trận hòa 0-0 Man City, thế trận một chiều dễ giúp Leeds cày góc áp đảo và thắng kèo chấp -1,5 góc.",
+     "nang": "vua",
+     "trang": "liverpoolecho.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtzKog_VT3tP-I_YJA2fNzVSJyCFwBPkbn5UU6fP6j3nSvARGwuGSfGbA__5ABTIzQAOeSkF-zlsuyW_njTAaR6EV27jx45iJfqeUaFEWyTYawCvb-cox4arpe3dUQbhBHwr5TvKVb-CXMF1pVHlHq11b-GR3HnVXBacUp2tYfzWDAJ63uQvW4p5NANOR_gnEvEMKFBvCZHobcr3-w",
+     "ngay": "2026-12-31",
+     "trich": "Maybe a bit more tighter defensively away from home. Maybe missing the experience of say Idrissa Gana Gueye, who did a brilliant job for us, in away games.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Động thái nhân sự và lịch thi đấu: Everton chỉ vắng dài hạn Christian Nørgaard (phẫu thuật gân Achilles, nghỉ tới tháng 4), đón Jack Grealish trở lại sau án không đủ điều kiện gặp CLB chủ quản Man City (chưa chắc đá chính ngay vì Moyes cân nhắc giữ khung 0-0 City). Phía Leeds vắng Mateo Joseph và Brenden Aaronson nhưng Gabriel Gudmundsson, Anton Stach đã trở lại và Dominic Calvert-Lewin (11 bàn) sẵn sàng đá chính; lịch kế tiếp Leeds gặp Man City (6/1) rồi Crystal Palace ở FA Cup (9/1), Everton gặp Aston Villa (5/1), Wolves ở FA Cup (8/1) và bán kết lượt đi EFL Cup gặp Man City (12/1).",
+     "vi_sao_thua": "Everton phải tính toán giữ sức cho lịch dày 3 đấu trường (PL, FA Cup, bán kết EFL Cup), dễ ưu tiên phòng ngự thực dụng tại Elland Road trước hàng công sung mãn của Calvert-Lewin.",
+     "nang": "thap",
+     "trang": "yorkshireeveningpost.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFe8ZBEkb_8hAF02EWK9X-zC42zb5EFpcuOpJ5LaO0Lf1nodVYQoo7VLGpso3wsofuKoKIzIvRZDceZ0FjqzBbg0tcIjzy-1HBWBLqBW-KGkatBgJK7UbcREzJet_XH6oL36vGbGV8vHb5SoT8dQ48CmdlRROuJU5IwR_k01e4F7Jk6PKXNAYfIUWQ7WhUZ9xLXUk-JxnzqtY0L2Tl8eRTCf8sP2_-e",
+     "ngay": "2026-12-31",
+     "trich": "Grealish has no fitness issues and is expected to return straight back into the matchday squad against Leeds... Christian Nørgaard remains a long-term absentee... not expected to return to action until April.",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Daniel Farke ngày 30/12 cảnh báo lịch xoay vòng gấp gáp khiến Leeds có dấu hỏi thể lực với Noah Okafor, Joe Rodon và phải cho Anton Stach nghỉ tập hôm thứ Tư để phòng ngừa, chưa chắc đá chính.",
+     "trang": "leedsunited.com",
+     "ngay": "2026-12-30",
+     "trich": "Like always, when you have such a quick turnaround, you have to make some late decisions with who is in the squad and who will be in the starting lineup... Similar with Anton Stach, so the next two weeks we have to look a bit after him... out of precautionary reasons, the medical department said we would rather he doesn't train with us today."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Everton kiếm góc rất tốt trong tháng 12: hòa góc 4-4 trước Man City (dẫn 4-1 hiệp 1), thắng góc 6-1 trên sân Brighton (13/12), thắng góc 11-5 vs Fulham (6/12) và 11-4 vs Sunderland (26/12); trong khi Leeds chỉ hơn góc 3-2 trước Ipswich (5/12) và hòa góc 5-5 trên sân Aston Villa (26/12).",
+     "trang": "statz.ai",
+     "ngay": "2026-12-29",
+     "trich": "Everton December corners: vs Fulham 11-5, vs Brighton 6-1, vs Sunderland 11-4, vs Manchester City 4-4 (leading 4-1 at halftime)."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV David Moyes đánh giá cao lối chơi của Leeds (\"He's come across a really good way of playing and I think they're doing really well\"), nhưng Jack Grealish trở lại giúp Everton có thêm khả năng giữ bóng và kiếm phạt góc cánh trái.",
+     "trang": "liverpoolecho.co.uk",
+     "ngay": "2026-12-31",
+     "trich": "He's come across a really good way of playing and I think they're doing really well."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "chi_tiet": "Số phạt góc trận Leeds United 3-0 Fulham (19/12/2026): foxsports.com ghi Leeds 5 - Fulham 1, còn soccermag.com ghi Leeds 7 - Fulham 3 (nhưng cả hai đều cho Leeds thắng cách biệt đúng +4 góc).",
+     "nguon": [
+      "foxsports.com",
+      "soccermag.com"
+     ]
+    }
+   ],
+   "thieu": [],
+   "kha_nang_thua": {
+    "K1": 52
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Trận chỉ có 1 kèo K1 (Everton +1,5 góc FT); Leeds áp đảo góc trước Hull (7-2) và Fulham (5-1) nhưng Everton thắng góc sân Brighton (6-1) và cầm hòa góc Man City (4-4) nên xác suất thua dừng ở mức trung bình 52%."
+  },
+  "so_lan_tim_nhom": 92,
+  "vong": 2,
+  "con_loi": [],
+  "luc": "2027-01-01T06:52+07:00"
+ },
+ {
+  "mid": "PL5795598",
+  "tab": "PL",
+  "tran": "Brighton & Hove Albion – Manchester United",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "chc",
+    "side": 1,
+    "line": -1.0,
+    "row": 421,
+    "tier": "B",
+    "odds": 1.99,
+    "ten": "Chấp góc FT: Manchester United +1 góc FT"
+   }
+  ],
+  "anti": {
+   "so": 2,
+   "tran_dau": "Brighton & Hove Albion - Manchester United",
+   "gio_vn": "2027-01-02 19:30",
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Brighton rất mạnh trên sân nhà Amex (6 thắng, 1 hòa, 1 thua) và tạo cơn mưa phạt góc khi áp đặt thế trận: thắng góc 12-1 trước Ipswich (4-0, 20/12) và 11-4 trên sân Fulham (4-0, 26/12).",
+     "vi_sao_thua": "Nếu Brighton kiểm soát hoàn toàn thế trận tại Amex như trước Ipswich hoặc Fulham, cách biệt góc từ >= 2 quả trở lên sẽ khiến kèo Man Utd +1 góc FT thua thẳng.",
+     "nang": "cao",
+     "trang": "statmuse.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMpnuO4L6xTkrAEy1PVyHl12qzxx0D8sV7cl5F6QPzdQl3C7avvikj77hozetoHu2r0yDFhPTPXDdH7CgvUj_epbLhlceen_rtStiI29Qs4LUqBHbHwjJrztGXFWjSZHcWNPd5vXZRVulwt_AiFkJ48gE1EqwEnZ4QUMQ=",
+     "ngay": "2026-12-20",
+     "trich": "Brighton & Hove Albion vs. Ipswich Town (December 20, 2026): Won, 4–0; Brighton Corners Taken: 12 (Ipswich 1); Fulham vs Brighton (December 26, 2026): Brighton Corners 11, Fulham 4.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Manchester United vừa thắng Sunderland 2-0 hôm 30/12 nhưng chỉ kiếm được đúng 1 quả phạt góc cả trận (thua góc 1-5), đồng thời mất cả Andrey Santos (treo giò vì thẻ vàng thứ 5) lẫn Mason Mount (chấn thương vài tuần), bên cạnh Carlos Baleba và Matheus Cunha vắng mặt.",
+     "vi_sao_thua": "Mất Santos và Mount làm tuyến giữa Man Utd mỏng đi (Tielemans phải lùi sâu), dễ bị Brighton ép sân và lặp lại kịch bản chỉ kiếm 1-3 góc như các trận gặp Sunderland (1-5) hay Newcastle (3-4).",
+     "nang": "vua",
+     "trang": "skysports.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEa3qzCdf1tsgYFvYyA6-nr2eDN_u3VP891cvhiAhlbO_c2B-C_QfFRxtfUnLBLkEiaOjPnmFXzSSRKhPWFVS7fF8HEh8EL7G9M4BXuMcokm4rmFYY8UJNB9qCYM69p5yP_FdJ5BDngpOeyDxfTEdss3y7nvnJnCeBlK51PUr1UL3dSXgMjLvli",
+     "ngay": "2026-12-30",
+     "trich": "Manchester United 2–0 Sunderland (December 30, 2026): Manchester United: 1 corner, Sunderland: 5 corners.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Mauricio Pochettino công khai than phiền lịch hồi phục bất lợi khi Man Utd có ít hơn 1 ngày nghỉ so với trận thắng Sunderland trước chuyến làm khách đến sân Brighton.",
+     "vi_sao_thua": "Thể lực suy giảm khi đá sân khách với đội hình sứt mẻ khiến Man Utd khó duy trì cường độ phản công biên để kiếm phạt góc, dễ thua kèo góc khi Brighton dồn ép.",
+     "nang": "vua",
+     "trang": "roundtable.io",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEX5a4uZAcuxxTM5vhWYfmX_xgBYvYRL2FxgWWlTtGjFGLSkGAjMD_5RZ5rejMvhugJFFsKA-rRqU41MdhAPvA2XPFDcx9gBti4MCGKcRtcl6-mLyQ3AJqmEIBEBaQpDWThA5XuBPNeh7h8MDRci_GIkRJkG7flRD7G8zp0orJdfXfRDbs00ZJKZdn_N0fWuJoHut7jZKMvA5pDJHTRhZ9Hnk5Y13khthVnM7ZGs-q8rVpU9j2mvsBqD9z5X0DvH1X00_h1TLaV56ACbtRb8BEeLzaE3WS5FyygTjPyo7kECK8=",
+     "ngay": "2026-12-30",
+     "trich": "But in three days, we have another massive game at Brighton, and we need to recover. We need to make the effort to recover and then play again, with one day less to recover than we had against Sunderland today.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Tình hình nhân sự Brighton và lịch kế tiếp: Brighton vắng đội trưởng Lewis Dunk, Kaoru Mitoma (mới trở lại tập nhưng chưa sẵn sàng vào danh sách thi đấu), Evan Ferguson; hậu vệ Olivier Boscagli bình phục chấn thương nhẹ và sẵn sàng trở lại (cạnh tranh suất đá chính với Jaouen Hadjam). Cả hai đội đều có trận PL giữa tuần và FA Cup ngay sau đó (Brighton gặp Bournemouth 5/1, FA Cup gặp Fulham 9/1; Man Utd gặp Newcastle 7/1, FA Cup gặp Chelsea 10/1).",
+     "vi_sao_thua": "Sự trở lại của Boscagli giúp Brighton giữ chất lượng triển khai bóng từ tuyến dưới để kiểm soát bóng và dồn ép Man Utd, dù khả năng xoay nhẹ giữa các trận ngày 2/1 và 5/1 cần theo dõi.",
+     "nang": "thap",
+     "trang": "brightonandhovealbion.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETvKZP0KnI8PXGbFkF4aidHO6eSLdyzBPFxk1Coy057-jjucznCqtMhYUbKUxtENaQz-wfVg2g3X-XZQ9trTYUHrj418K93AUdA8HxE_eFRpv_H6ghc2zfQMvLq8B0JyCMFQ3ZB87QeLJG0A4KHtVtE0QAkARiFY2uM6YNvwhEBVISUZ0PXF9c2fjcF6bHgYS53N9Ywb6bWsezhAmJgyNqR657Qu_0lH_21RqqtD5N7SY=",
+     "ngay": "2026-12-31",
+     "trich": "Olivier Boscagli is available after recovering from a minor issue... Lewis Dunk remains out... Kaoru Mitoma is back in training, not expected back in the matchday squad for another week or two.",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Fabian Hürzeler ngày 31/12/2026 dành sự tôn trọng lớn cho Man Utd và khẳng định thứ hạng hiện tại chưa phản ánh đúng chất lượng lẫn thông số của đối thủ.",
+     "trang": "brightonandhovealbion.com",
+     "ngay": "2026-12-31",
+     "trich": "They definitely should be in a better position in the table regarding how they play, their quality, and the stats... We expect a really tough opponent with high individual quality and a great coach."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Thông số góc sân khách của Man Utd trong tháng 12 khá cao: thắng góc Crystal Palace 10-0 (13/12) và Arsenal 6-4 (20/12), trung bình sân khách mùa 2026/27 kiếm 6,2 góc/trận; trong khi Brighton có những trận ít góc như thắng Everton 2-1 tại Amex nhưng thua góc 1-6 (13/12) và hòa Spurs 1-1 với chỉ 4-3 góc (29/12). Ngoài ra kèo +1 góc được hoàn tiền nếu Brighton chỉ hơn đúng 1 góc.",
+     "trang": "tntsports.co.uk",
+     "ngay": "2026-12-20",
+     "trich": "Crystal Palace 2-1 Manchester United (Dec 13): Corners 0-10; Arsenal 3-2 Manchester United (Dec 20): Corners 4-6; Brighton 2-1 Everton (Dec 13): Brighton 1 corner, Everton 6."
+    }
+   ],
+   "mau_thuan": [],
+   "thieu": [
+    "Không tìm thấy thêm phát biểu mới hơn của Mauricio Pochettino tách biệt sau họp báo ngày 30/12 (trước ngày 01/01/2027 06:48 ICT); đã dùng trích dẫn xác nhận của Pochettino về trận Brighton và tin chấn thương Mount/án treo giò Santos từ manutd.com."
+   ],
+   "kha_nang_thua": {
+    "K1": 44
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Trận chỉ có 1 kèo K1 (Manchester United +1 góc FT); Man Utd thiếu Santos và Mount nhưng đá sân khách kiếm góc khá đều (10 góc vs Palace, 6 góc vs Arsenal) và được hoàn tiền nếu thua đúng 1 góc, nên xác suất thua chỉ ở mức 44% (thấp nhất trong 4 trận)."
+  },
+  "so_lan_tim_nhom": 92,
+  "vong": 2,
+  "con_loi": [],
+  "luc": "2027-01-01T06:52+07:00"
+ },
+ {
+  "mid": "PL5795601",
+  "tab": "PL",
+  "tran": "Liverpool – Coventry City",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc_h1",
+    "side": 1,
+    "line": -0.75,
+    "row": 903,
+    "tier": "B",
+    "odds": 2.08,
+    "ten": "Chấp bàn H1: Coventry City +0,75 H1"
+   }
+  ],
+  "anti": {
+   "so": 3,
+   "tran_dau": "Liverpool - Coventry City",
+   "gio_vn": "2027-01-02 22:00",
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Phong độ hiệp 1 và số bàn/góc gần đây: Coventry City toàn thua cả 5 hiệp 1 gần nhất tại Ngoại hạng Anh trong tháng 12/2026 (0 thắng, 0 hòa, 5 thua): bị dẫn H1 trước Brentford 1-2 (30/12, góc 2-9), Chelsea 0-1 (27/12, góc 5-1), Bournemouth 0-1 (19/12), Aston Villa 0-2 (13/12) và Man Utd 0-3 (5/12).",
+     "vi_sao_thua": "Kèo Coventry +0,75 H1 sẽ thua nửa tiền nếu Liverpool dẫn đúng 1 bàn sau 45 phút đầu, và thua đủ nếu Liverpool dẫn từ 2 bàn trở lên ngay trong hiệp 1 — kịch bản đã xảy ra liên tiếp 5 trận gần nhất của Coventry.",
+     "nang": "cao",
+     "trang": "sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBGbUNnnUb21RAXrcilRbiZrHwUaDk7wkENaFPHqXh7q4-FiFrUM8HSGu9P12fIUXe35NTEkdvh_27xq8Z9-cA6_P1VJQtAJ98duDe-AWPY9TY-A9W2MNkij5NXj5QuCYFJDxFaN5CNR5-04_KyCnMixnPHALxaiLHNTgsIdlTuNIWbTGUVJBj4jPsd7vc69o7Xvhcz_cG",
+     "ngay": "2026-12-30",
+     "trich": "Coventry City vs. Brentford (Dec 30): Half-Time Score 1-2 (Corners 2-9); Coventry vs Chelsea (Dec 27): HT 0-1 (Corners 5-1); Bournemouth vs Coventry (Dec 19): HT 1-0; Coventry vs Aston Villa (Dec 13): HT 0-2; Man Utd vs Coventry (Dec 5): HT 3-0.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Động lực và phong độ hai đội: Liverpool đứng hạng 4 (33 điểm/18 trận) cần thắng để giữ vững nhóm dự Champions League, vừa ngược dòng thắng Aston Villa 5-2 và dẫn H1 ở 2/3 trận PL gần nhất (1-0 Hull City 26/12; 1-0 Tottenham 19/12, góc 7-5) cùng trận Leeds (0-0 H1, góc 9-3) và 2-0 H1 trước Bournemouth (16/12 EFL Cup). Coventry đứng hạng 17 (16 điểm/18 trận: 5 thắng, 1 hòa, 12 thua), chưa có điểm nào và thủng lưới tới 15 bàn trong 5 trận gần nhất gặp nhóm Top 6.",
+     "vi_sao_thua": "Sự chênh lệch động lực và đẳng cấp rất lớn tại Anfield: hàng công Wirtz - Isak của Liverpool áp đảo toàn diện trước hàng thủ Coventry vốn dễ vỡ vụn ngay khi gặp các đội Top 6.",
+     "nang": "cao",
+     "trang": "voh.com.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEkyd8r5Ln7W8fmUEt343TRpmmlgHwg2bN_fGU34WNVqa-rUlxg2PMXDXg6HllcQjJOFtDxvOBzNKX5yOYWjaTuie3OeOrxKh-iGuZxfpMU5X-kNwE2SO3KKasAVp1JatskAexCDPHUcnUiSzO76D-51MOQUQ82yBD173fYncM6JFFNdgoaNbt6V99hTBjCfLyV8cXSmOiSrw43B9TyL6r8k_kP-QNBhS3DKqAO",
+     "ngay": "2027-01-01",
+     "trich": "Liverpool đang đứng ở vị trí thứ 4 trên bảng xếp hạng với 33 điểm sau 18 trận... Coventry chưa có điểm nào trong 5 trận gần nhất đối đầu các đội trong Top 6... thủng lưới tới 15 bàn chỉ trong 5 trận gần nhất gặp nhóm Top 6.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Lực lượng trong 72 giờ và khả năng đá chính: Hậu vệ trái Milos Kerkez hết án treo giò 1 trận và dự kiến trở lại đá chính ngay cho Liverpool; Trey Nyoni có thể đá cặp Mac Allister khi Endo (bắp chân) và Gravenberch (gót chân) vắng mặt, còn Van Dijk (gối), Barcola (đau chân), Gakpo và Víctor Muñoz (ốm) bỏ ngỏ. Ngược lại Coventry mất tiền vệ trụ cột Frank Onyeka vì án treo giò, Taiwo Awoniyi nghỉ tới tháng 2 (mắt cá) và Haji Wright, Josh Eccles, Amara Nallo bỏ ngỏ.",
+     "vi_sao_thua": "Kerkez trở lại tăng hỏa lực leo biên trái cho Liverpool, trong khi Coventry mất máy quét Onyeka ở tuyến giữa và thiếu nhân sự phản công (Awoniyi/Wright/Eccles), rất khó đứng vững trong hiệp 1.",
+     "nang": "vua",
+     "trang": "standard.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJe5JdIv1kPjrrPJcWrHS-3XYqNJMgtsQe_L0tzqk3jEc8vCtCo-Z-oATGm3KZnGOx-xOFPTE1Ogq_6FTFZw0KppigrttWjTQK5QMGg1lF1_JvSOr_c42xD71k8lYYTld6WaYm1bGkaoXzRk-35x_X7cpnxFxe2_JwQR5YkhfbKMJAweOxC8Ji-zpDCvk8B6Pxd8R5m5PIMbJWHTUVD1MQ9fLXutDc9Sot3wuUQz9lDap81dcKQ_of7oSp8hvHfXB6SMm_bBWRCe0Gf2edTFZdJw==",
+     "ngay": "2026-12-31",
+     "trich": "Milos Kerkez is set to return directly to the starting lineup after serving a one-match suspension... Frank Onyeka is suspended for the trip to Anfield; Taiwo Awoniyi, Haji Wright, Josh Eccles remain doubtful.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Xoay tua và lịch kế tiếp: Tháng 1/2027 Liverpool đá tới 9 trận trong 29 ngày trên 4 đấu trường, nhưng sau trận gặp Coventry ngày 2/1 họ có trọn 7 ngày nghỉ trước vòng 3 FA Cup làm khách Nottingham Forest (9/1) và bán kết lượt đi EFL Cup gặp Crystal Palace (13/1); Coventry đá FA Cup gặp Barrow (10/1) rồi trận cầu 6 điểm trụ hạng gặp Everton (16/1).",
+     "vi_sao_thua": "Vì có khoảng nghỉ 7 ngày tới trận FA Cup (9/1) nên HLV Andoni Iraola không cần xoay tua cất trụ cột như Wirtz, Isak, Mac Allister ở trận sân nhà gặp Coventry, tạo sức ép tối đa ngay từ đầu trận.",
+     "nang": "vua",
+     "trang": "love-liverpool.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHKWFanoG2uWgtwFfEsWgvgkSrBsTf-NjwpbrGaQwh6ppVgLd7R2ZGSIut1PEtYtxODQsdgM4HGx71H2YzA5is9RX4dtSYi2B9lzb-rSyMWGZvk4lAE0FQBTqJeiXd78zD9jWt0t5vk5NcitX_83KYNNiFZtaqUnFPUdw7Lpvfy5DzlUFsDeskO93N88PNhBq2YIw=",
+     "ngay": "2026-12-31",
+     "trich": "FA Cup (Third Round): Nottingham Forest vs. Liverpool, Saturday, January 9, 2027; EFL Cup (Semi-Final - First Leg): Liverpool vs. Crystal Palace, Wednesday, January 13, 2027; 9 matches across 4 different competitions within 29 days.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Họp báo hai HLV gần nhất: HLV Frank Lampard từng thừa nhận Coventry chơi lép vế và tặng bàn thắng sớm ngay hiệp 1 trước đội lớn (\"We were by far the lesser team in the first half and gave them exactly what they wanted, which was goals early in the game\"); phía Liverpool, HLV Andoni Iraola ca ngợi bàn gỡ cuối hiệp 1 của Trey Nyoni trước Villa giúp đội lấy lại niềm tin để bùng nổ.",
+     "vi_sao_thua": "Coventry thường xuyên bộc lộ khoảng trống ngay trong hiệp 1 khi đối đầu các đội mạnh, đúng như thừa nhận của chính Lampard.",
+     "nang": "vua",
+     "trang": "sporty.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1osFh2FadDzEPeapBhZ-DlF8EWFblqjP_5Sqp7y2KAfTV4w2TOd2kpMcJxaZDwsW_VaRaw07FPV5-bWfMpYLVwe9QxhhAMp54rWkEf5bS2jbHR1_ej0_slkdbSVoytamQ6ALplZ1Z_CHb0UmuYJK-XecVJDVI6UikQQ7UxWssAhoGmMFI-S3Cc49Qzgk5rnvrGQFB75V4WWoWsVKD2JZhkhqL7u69IQ4ddeLbmaxUbPNKaDlto1FqOYsb3Q==",
+     "ngay": "2026-12-30",
+     "trich": "We were by far the lesser team in the first half and gave them exactly what they wanted, which was goals early in the game. We gave all the spaces they want, which made the game very difficult for us.",
+     "so_nguon": 2
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Andoni Iraola thẳng thắn chỉ trích sự mất bình tĩnh của Liverpool ở đầu trận thua ngược/ngược dòng (\"We concede a goal from the corner, I think we panicked and we lost composure... It has happened twice in a row\"); thực tế Liverpool mới bị Aston Villa dẫn 2-1 ở H1 hôm 30/12 và hòa 0-0 H1 trước Leeds ngày 12/12.",
+     "trang": "liverpoolfc.com",
+     "ngay": "2026-12-31",
+     "trich": "We concede a goal from the corner, I think we panicked and we lost composure... It has happened twice in a row. [These are] things that we need to improve as a team to be a more reliable team."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Danh sách chấn thương Liverpool còn dài và lịch tháng 1/2027 siêu dày (9 trận trong 29 ngày trên 4 đấu trường, gồm FA Cup gặp Nottingham Forest 9/1): Bradley Barcola đau bắp chân/chuột rút phút 67 trận Villa bỏ ngỏ khả năng được nghỉ, Virgil van Dijk (gối) bỏ ngỏ, Ryan Gravenberch, Wataru Endo, Hugo Ekitike, Conor Bradley vắng mặt, Cody Gakpo và Victor Munoz ốm.",
+     "trang": "dave.sport",
+     "ngay": "2026-12-31",
+     "trich": "Barcola limped off in the 67th minute... suffered severe cramp, though he remains a doubt or could be handled cautiously against Coventry... Virgil van Dijk remains a major doubt... Gravenberch, Endo, Ekitike, Bradley remain unavailable."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Frank Lampard tỏ ra bức xúc sau trận thua Brentford 1-3 vì quả phạt đền VAR cuối hiệp 1 (phút 45) làm thay đổi cục diện, cho thấy Coventry đã chơi sòng phẳng được tới gần cuối hiệp 1 (từng gỡ 1-1 phút 27).",
+     "trang": "peeblesshirenews.com",
+     "ngay": "2026-12-30",
+     "trich": "The human side of VAR is really having a bad time of it, in my opinion. It's not good enough for us. We are getting into a game, playing well and then that changes the whole thing."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "chi_tiet": "Thống kê hiệp 1 của Coventry City: betmines.com ghi Coventry trung bình \"0 goals scored\" trong hiệp 1 tháng 12, nhưng aroundprague.cz, sofascore.com và youtube.com xác nhận Jack Rudoni ghi bàn phút 27 trong trận Coventry 1-3 Brentford (HT 1-2) ngày 30/12/2026.",
+     "nguon": [
+      "betmines.com",
+      "sofascore.com",
+      "aroundprague.cz"
+     ]
+    },
+    {
+     "chi_tiet": "Tỷ số hiệp 1 trận Hull City 1-1 Liverpool (26/12/2026): aiscore.com ghi 0-0 HT, nhưng theguardian.com, lfchistory.net và liverpoolfc.com xác nhận Liverpool dẫn 1-0 H1 nhờ cú đánh đầu của Alexis Mac Allister phút 45+1'.",
+     "nguon": [
+      "aiscore.com",
+      "liverpoolfc.com",
+      "lfchistory.net"
+     ]
+    }
+   ],
+   "thieu": [
+    "Tính đến 06:48 ngày 01/01/2027 giờ VN (23:48 UTC 31/12), bản ghi nguyên văn buổi họp báo riêng trước trận gặp Coventry/Liverpool của Andoni Iraola và Frank Lampard chưa được đăng tải đầy đủ trên liverpoolfc.com / liverpoolecho / ccfc.co.uk; các câu tìm đã thử: \"Andoni Iraola quote press conference Coventry Liverpool liverpoolfc.com OR liverpoolecho\", \"Andoni Iraola Coventry Liverpool January 2027 press conference quote\", \"Frank Lampard quote press conference Liverpool Coventry City ccfc.co.uk OR coventrytelegraph\", \"Frank Lampard Coventry City Liverpool January 2027 press conference quote\", \"Frank Lampard Liverpool Coventry January 2027 Anfield press conference\"."
+   ],
+   "kha_nang_thua": {
+    "K1": 74
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Coventry đã thua hiệp 1 ở 5/5 trận Ngoại hạng Anh gần nhất (bị dẫn từ 1 đến 3 bàn trước giờ nghỉ) và mất Frank Onyeka vì treo giò khi hành quân tới Anfield; chỉ cần Liverpool dẫn 1 bàn H1 là K1 (+0,75 H1) đã thua nửa tiền, dẫn 2+ bàn là thua đủ — mức rủi ro cao nhất (74%) trong cả 4 trận."
+  },
+  "so_lan_tim_nhom": 92,
+  "vong": 2,
+  "con_loi": [],
+  "luc": "2027-01-01T06:52+07:00"
+ },
+ {
+  "mid": "PL5795603",
+  "tab": "PL",
+  "tran": "Nottingham Forest – Fulham",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -0.5,
+    "row": 905,
+    "tier": "B",
+    "odds": 2.01,
+    "ten": "Chấp bàn: Fulham +0,5"
+   }
+  ],
+  "anti": {
+   "so": 4,
+   "tran_dau": "Nottingham Forest - Fulham",
+   "gio_vn": "2027-01-02 22:00",
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Nottingham Forest (hạng 13, 19 điểm) chỉ thua 1/7 trận gần nhất, bất bại 4 trận sân nhà liên tiếp tại City Ground (từng thắng Man City 3-1, Chelsea 3-2 và Everton 2-1) và chưa đội khách nào ghi được bàn trong hiệp 1 tại City Ground sau 8 trận mùa 2026/27.",
+     "vi_sao_thua": "Kèo Fulham +0,5 FT thua trọn nếu Nottingham Forest thắng trận; ưu thế sân nhà rất vững và đà tâm lý sau trận gỡ hòa 2-2 tại Newcastle (22 cú sút, 10 trúng đích, 9 góc) đặt Forest ở cửa thắng rất sáng.",
+     "nang": "cao",
+     "trang": "footballwhispers.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaTAEFXQy7NOYPwjXHwdP_m9UwJO3sNEeYv5Jv7_khBb2cEvsE_-1OaHemQk5NWlBF9Vh_7jf2tijfO4-4r19DHXZFrbGIFLL-TmUnhm7sp7ItROiso8_a6v_CXNraay79WsNl183Vb6fjZazRk5fYEpEQcfF1doqUGznexc56okDC5BkCCkwAbA==",
+     "ngay": "2026-12-31",
+     "trich": "none of the eight visiting sides have managed to score a first-half goal in Nottingham during the 2026/27 campaign... boasting a strong four-match unbeaten run at the City Ground in the league (including notable wins over Manchester City, Chelsea, and Everton).",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Fulham (hạng 18, 13 điểm) đang trải qua chuỗi 4 trận thua liên tiếp tại Ngoại hạng Anh (lọt lưới 11 bàn trong 4 trận đó, mới nhất thua Brighton 0-4 và thua Arsenal 1-2 hôm 30/12 với chỉ 1 cú sút trúng đích, 1 phạt góc) và trải qua 10 trận liên tiếp không thắng từ tháng 10.",
+     "vi_sao_thua": "Hàng thủ lỏng lẻo (nhận gần 3 bàn/trận trong 4 vòng gần đây) và hàng công bế tắc khiến Fulham rất dễ gục ngã trên sân City Ground.",
+     "nang": "cao",
+     "trang": "thestatszone.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWZ5vC6XXBiPMf0nH7nxjCk1YHqvd__QkAC0paeqSoe6kxMKhEfJslRaG1LLOTuGc5asEpI_9npvMCvD3qYcDeSf1zhYi_h6bQZ-9r59POq2vKpxq9HOp1d8SE8Ioz93subA-kjZ0HPjZsE0wjYFSZ2FZj7N9TOr5IHbQs4VSlkthsGbqz8S0WY6McSINCwfXzpw==",
+     "ngay": "2026-12-31",
+     "trich": "Sitting 18th with 13 points... That loss marked their fourth consecutive defeat and extended a winless streak in the league to 10 matches... conceding 11 goals across their last four losses.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Oliver Glasner ngày 31/12 khẳng định toàn đội tập trung tối đa cho trận Fulham và gạt sang một bên trận gặp Hull hay FA Cup gặp Liverpool (9/1), không hề chủ quan vì vị trí của đối thủ.",
+     "vi_sao_thua": "Forest không có tâm lý giữ chân cho FA Cup (9/1) mà dồn toàn lực thắng Fulham để bứt hẳn khỏi nhóm cuối bảng.",
+     "nang": "vua",
+     "trang": "nottinghampost.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2K3857i44-h_aR6LjbiQxQU146-ht332ggi_L48XYfrpLCmbMiIZxKtNojtDtkvuFmGOaiu-5RNhDBawEUzJ1OTZUU-66yxZmg2ZZLiLtX-d2kzrxZd0CXIeqZhcqpHs9rD7BSU9M3C0ZVKAfwkMKkgHJy-7v7Nncd4OeH6pY3KPeqkmLW6zlXCest3LeoDagzh4hyOx3F0VxOVfrV5iGrqM=",
+     "ngay": "2026-12-31",
+     "trich": "We have huge respect for Fulham now. It doesn't make sense talking about Hull and then Liverpool in the FA Cup, it's really now focusing on Fulham... We know about their situation but it doesn't mean anything.",
+     "so_nguon": 1
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Nhân sự trong 72 giờ: Phía Fulham vẫn vắng Ryan Sessegnon (gân kheo), Josh King (mắt cá), Oscar Bobb (phẫu thuật háng) và thủ môn Benjamin Lecomte (Achilles). Phía Forest đón Ousmane Diomande trở lại sau cơn ốm và trung vệ Nikola Milenkovic (đã nén đau đá trọn trận Newcastle dù lật cổ chân lúc khởi động) được kỳ vọng đủ sức đá chính.",
+     "vi_sao_thua": "Fulham tiếp tục thiếu các mũi khoan tốc độ (Bobb, Sessegnon, King), trong khi Forest lấy lại Diomande để củng cố hàng phòng ngự.",
+     "nang": "vua",
+     "trang": "sportsmole.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFde5wFK3XONb4ctYwI-H-RZjPHI2FzLZOlcCju4c2DOLSSNltPh7nQshE6oxC__KNy3lx0k4h2knbqmxnGIeCFLUr1rPzycevejFBvBEv3jKQ1b7fbg9IuOGmPsSPA4oZw3i4RpELWQbrcRtL6tdkHY4s1iMyzQ0uAUJ6sHpsDmBcL0MQHP71Um3r7VESKdiBPrkyEBZQ8EQrsNaXA0VJC5k-lN9Wot8SKSDnT0qzA2KsxGI16YDiBL02Ej3Lz",
+     "ngay": "2026-12-31",
+     "trich": "Ryan Sessegnon: Out with a hamstring injury... Josh King: remains unavailable... Oscar Bobb: Sidelined following groin surgery... Benjamin Lecomte remains out.",
+     "so_nguon": 2
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Álvaro Arbeloa khẳng định vẫn giữ vững niềm tin và tinh thần chiến đấu cùng tập thể Fulham sau trận thua sát nút 1-2 trước đội đầu bảng Arsenal (trận mà Antonee Robinson và Shea Charles đã hết án treo giò và đá chính trở lại).",
+     "trang": "westlondonsport.com",
+     "ngay": "2026-12-31",
+     "trich": "Yes, of course. I will be here until the last day. I'm a fighter. I believe in this group... I'm really proud of what I see every day, every game, every training session. There are a lot of points to play for."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Nottingham Forest mất Dan Ndoye (chấn thương hông ở hiệp 1 trận Newcastle, nghỉ vài trận) cùng Chris Wood (gân kheo) và Nicolò Savona; ngoài ra 4 lần đối đầu gần nhất Fulham bất bại trước Forest (3 thắng, 1 hòa: 1-0, 2-1, 1-0, 0-0).",
+     "trang": "nottinghampost.com",
+     "ngay": "2026-12-31",
+     "trich": "Dan Ndoye: expected to be sidelined for a couple of games after picking up a hip injury during the first half of the draw against Newcastle United... Chris Wood remains sidelined with a hamstring injury."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "chi_tiet": "Trạng thái của Chris Wood: footballwhispers.com viết Wood \"named on the bench in midweek\" và sắp đá chính, nhưng futbol24.com, nottinghampost.com và rotowire.com xác nhận Wood vắng mặt vì chấn thương gân kheo.",
+     "nguon": [
+      "footballwhispers.com",
+      "nottinghampost.com",
+      "futbol24.com"
+     ]
+    },
+    {
+     "chi_tiet": "Thời điểm trở lại của Antonee Robinson và Shea Charles: forebet.com liệt kê cả hai trở lại sau án treo giò ở trận gặp Nottingham Forest, nhưng foxsports.com và fc-arsenal.com cho thấy họ đã thi hành án xong ở trận thua Brighton 0-4 (26/12) và đã đá chính trận gặp Arsenal (30/12).",
+     "nguon": [
+      "forebet.com",
+      "foxsports.com",
+      "fc-arsenal.com"
+     ]
+    },
+    {
+     "chi_tiet": "Chấn thương của Dan Ndoye: nottinghampost.com ghi chấn thương hông (hip injury, nghỉ vài trận), trong khi footballwhispers.com ghi vấn đề ở đùi (thigh issue, bỏ ngỏ).",
+     "nguon": [
+      "nottinghampost.com",
+      "footballwhispers.com"
+     ]
+    }
+   ],
+   "thieu": [],
+   "kha_nang_thua": {
+    "K1": 64
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Trận chỉ có 1 kèo K1 (Fulham +0,5 FT); Fulham thua 4 trận liên tiếp, thủng 11 bàn và 10 vòng không thắng đối đầu Forest bất bại 4 trận sân nhà liên tiếp (từng hạ Man City, Chelsea, Everton), nên nguy cơ Forest thắng thẳng khiến Fulham +0,5 FT gãy kèo lên tới 64%."
+  },
+  "so_lan_tim_nhom": 92,
+  "vong": 2,
+  "con_loi": [],
+  "luc": "2027-01-01T06:52+07:00"
+ },
+ {
+  "mid": "PL5795604",
+  "tab": "PL",
+  "tran": "Sunderland – Hull City",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -0.5,
+    "row": 915,
+    "tier": "A",
+    "odds": 1.885,
+    "ten": "Chấp bàn: Hull City +0,5"
+   },
+   {
+    "ma": "K2",
+    "mk": "tot_h1",
+    "side": 0,
+    "line": 1.0,
+    "row": 924,
+    "tier": "A",
+    "odds": 2.13,
+    "ten": "Tài/Xỉu bàn H1: Tài 1 bàn H1"
+   }
+  ],
+  "anti": {
+   "so": 1,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Sau trận thua thảm 0-5 trước Leeds United ngày 29/12/2026 (H1 đã thua 0-3), HLV Sergej Jakirović thừa nhận Hull City thiếu hụt lực lượng trầm trọng theo từng vị trí, không thể xoay tua. Danh sách vắng mặt của Hull gồm trung vệ Nobel Mendy (gân kheo, nghỉ ~4 tuần), Oli McBurnie (cơ), Hidemasa Morita (bắp chân), Matt Targett (mắt cá), Elliot Stroud, cùng các ca dài hạn Eliot Matazo (ACL) và Tim Iroegbunam (gân kheo).",
+     "vi_sao_thua": "Hull chấp +0,5 sẽ thua ngay nếu Sunderland thắng. Một đội hình rách nát, không có người xoay tua vừa sụp đổ 0-5 trên sân nhà chỉ 4 ngày trước rất dễ thua tiếp khi làm khách tại Stadium of Light.",
+     "nang": "cao",
+     "trang": "hulldailymail.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbR4zigvELjL_c3i7BHg2Q6vr8MWwalUnV6SnPVVWyspSMRpGlfk44XJ1AVrFMZhMVOKhvGmios9qgLud9fxnx30bNLUPI5lhUNYa_xvhn6Do1bcgnDJGOJ76-7UXyP6CkhwFsz1KvqZ2z3Nfo_keuQgUzru-2hE29mVZo3yZyJ7KW4iXbeHfOhVbnMJL8W1cM3tVlnsIu1ynR1Xhq",
+     "ngay": "2026-12-29",
+     "trich": "When you are short with positions, you know that you cannot play your best, what can you do? It's not about numbers we are missing, it's about positions. You see from start, it's very low-energy and intensity. Against Leeds this is very dangerous.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Ở trận gần nhất gặp Leeds (29/12/2026), Hull City bị thủng lưới ngay phút 5 (Dominic Calvert-Lewin phạt đền), thua 0-7 phạt góc ngay hiệp 1 (chung cuộc 2-7) và chỉ tạo 0,14 xG trước khi thua 0-5. Trên sân khách mùa 2026/27, Hull cũng đã thủng lưới 3 bàn trong 15 phút đầu (0 bàn ghi được) và chịu trung bình 7,33 phạt góc/trận.",
+     "vi_sao_thua": "Nếu Hull tiếp tục nhập cuộc mong manh và chịu nhiều tình huống cố định/phạt góc trên sân khách, Sunderland có thể ghi bàn dẫn trước và giữ thắng lợi tối thiểu, làm kèo Hull +0,5 thua.",
+     "nang": "vua",
+     "trang": "statmuse.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHu0sza95EX5ZqqbKLnlc2w5jItZf5_TsqvwHrFap22KesVtaqByYad6GeIJWB2usx8u9z2Qt_S7diBUk1ncTMEYx3iAnaUTI6bXW9Mn6VfDVyVV0RQ2hEcoHGmF5l1NbyzliIDcM5KXjcIjL00oE26cLiptQ==",
+     "ngay": "2026-12-29",
+     "trich": "Possession: Hull City 29% – 71% Leeds United; Shots (On Target): Hull City 2 (2) – 15 (6) Leeds United; Corners: Hull City 2 – 7 Leeds United; Expected Goals (xG): Hull City 0.14 – 2.32 Leeds United",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Sunderland đón cầu thủ chạy cánh Nilson Angulo trở lại sau án treo giò 1 trận (vắng ở trận thua Man Utd 0-2 ngày 30/12, từng ghi bàn mở tỉ số trước Everton ngày 26/12) và tiền đạo Wilson Isidor đã hồi phục chấn thương gân kheo để cạnh tranh suất đá chính thay Brian Brobbey. Cả hai đội đều đá vòng kế tiếp vào 05/01/2027 (Sunderland tiếp Liverpool, Hull làm khách Nottingham Forest), nên Sunderland (hạng 16, 17đ) buộc phải dồn lực kiếm 3 điểm trên sân nhà.",
+     "vi_sao_thua": "Sự trở lại của mũi tấn công giàu tốc độ Angulo và trung phong Isidor giúp Sunderland tăng khả năng dứt điểm trước hàng thủ Hull vừa thủng 5 bàn, qua đó đe dọa trực tiếp cửa Hull +0,5.",
+     "nang": "vua",
+     "trang": "sunderlandecho.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9qYk-UFzLJXAv3YHDsmjAStcio5AT9Uk32bWIwWGVjvTy4CjMkGwzaig1Q2L7SmK0mw_seRwbxCN_5bu_b-u4u6DBWP8SOfO1Fd-JNpZ5lGncq9XIdcl5RIeonHRLfYNSeqG5kOEi_kbM68SkGfY17aaOOVdF44qymcpkJBoHLuDpt6-Lr41jhCFWBn2WxqfPCj-H1Tri_E87JGMH4ybys3f3y6fbDA20bffJ",
+     "ngay": "2026-12-31",
+     "trich": "After picking up his fifth yellow card of the season during Sunderland's 2-0 Boxing Day victory over Everton (a match where he also scored), Angulo was forced to serve a one-match suspension during Sunderland's clash against Manchester United on December 30. Having served that ban, he returns to contention ahead of their upcoming matches, such as their fixture against Hull City.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Hàng công sân nhà của Sunderland cực kỳ yếu: bước vào vòng 19 mới ghi đúng 6 bàn trên sân nhà sau 8 trận (ít nhất giải, 0,75 bàn/trận) và chỉ có 2 bàn trong Hiệp 1 (tịt ngòi H1 khoảng 75% số trận sân nhà). Sunderland cũng hòa hiệp 1 tới 56% số trận toàn mùa (9/16 trận theo FootyStats; mô hình Sports Mole đánh giá khả năng hòa H1 lên tới 45,33%).",
+     "vi_sao_thua": "Kèo Tài 1 bàn H1 (giá 2.13) thua sạch tiền nếu H1 hòa 0-0 và chỉ hòa tiền nếu có 1 bàn. Tỉ lệ tịt ngòi H1 sân nhà ~75% của Sunderland khiến kịch bản 0-0 H1 rất dễ xảy ra.",
+     "nang": "cao",
+     "trang": "thestatszone.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3oT9xmWCwKx4trAJTEY0xoXHrXtpu-AmbU9i1R2ordwb3V2FkQRkziCrlcABVcsb1PQmAj3igjmP8GiTJKnhPmftZSjNQohmsC94pfeE1A1IupzetW09JRaebcnINR_cQkIjxzOZ2SF6f36G_jGHKlHJke-LuDqTycfe6fjdBIf8bcfqZKSOh",
+     "ngay": "2026-12-31",
+     "trich": "Sunderland come into Matchweek 19 having scored only six home goals, which stands as the fewest in the division. Their overall total of 16 goals is also joint-lowest in the Premier League.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2",
+      "K1"
+     ],
+     "noi_dung": "Đối đầu trực tiếp giữa hai đội có xu hướng cực ít bàn và nhập cuộc kín kẽ: lần gặp gần nhất tại Stadium of Light (Carabao Cup 08/09/2026) hòa 0-0 ở hiệp 1 và Sunderland thắng 1-0 phút 71 (phạt góc 7-12, H1 khoảng 2-3); 5 lần chạm trán gần nhất mọi đấu trường đều kết thúc 1-0.",
+     "vi_sao_thua": "Kịch bản lặp lại thế trận bế tắc 0-0 trong 45 phút đầu làm Tài 1 H1 thua đủ, và nếu Sunderland lại thắng sát nút 1-0 thì cả Hull +0,5 cũng thua.",
+     "nang": "vua",
+     "trang": "whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGalq5mlv1nX9BWpHYXlk-Gt3Y86xkyOyhh6wXDBIE3xF5Y16fUd2z4eYo4ZjpNvuahwcNzpykYA8ZT2kIiChEZrZt9elhRDLZqi2rebSEyDY2Hn80MR1I5B2LFEodnFuofSO9jiJvtMr5uKPmrScBP48C9uqMHZ2kU1iOAIhdnPAO0OetkoZ14SQ372dMyzXc7",
+     "ngay": "2026-09-08",
+     "trich": "Half-Time Score: 0–0 (Full-Time score was 1–0 to Sunderland, courtesy of a 71st-minute goal by Chemsdine Talbi).",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Tại họp báo quanh trận Man Utd ngày 30/12/2026, HLV Régis Le Bris xác nhận đội trưởng Granit Xhaka (chấn thương bắp chân điều trị ở Đức) và trung phong Brian Brobbey (tái phát chấn thương nặng trên sân tập) đều lỡ trận gặp Hull City, cộng thêm Habib Diarra ('probably not' kịp bình phục), Chemsdine Talbi, Romaine Mundle. Phía Hull vừa thảm bại 0-5 Leeds nhưng đón 3 nhân tố phòng ngự/tiền vệ đánh chặn trở lại (Brooke Norton-Cuffy, Lucas Gourna-Douath hết án treo giò; đội trưởng Lewie Coyle trở lại tập thứ Năm sau giao thức chấn động não, cộng Charlie Hughes bình phục).",
+     "vi_sao_thua": "Sunderland thiếu bộ khung sáng tạo và dứt điểm tốt nhất nên khó tạo nhịp độ tấn công dồn dập trong 45 phút đầu, còn Hull buộc phải siết chặt khối phòng ngự đầu trận bằng sự trở lại của Norton-Cuffy, Gourna-Douath và có thể cả Coyle.",
+     "nang": "cao",
+     "trang": "goal.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgEdJTkuEi3ZP3tjlqBO4Xz_lQaCI4coH_uXPJkfb7RuR6_sTVzjd29GFLJ6F_0LDZQtRHjpHEINZrGWYIeQLnHaVQy0KNBFH8rsKhsXaMeRuCN9bpCPSZK96c9LbSQm3QQIqGjb7YwJXj68OG-H8Xw9PdwBFLZOFxulEMqzIBG75A4ql39aAkgKGf1KXLyxKFy9B8KSOhtewptOHsQ0GQpIWh77Y=",
+     "ngay": "2026-12-30",
+     "trich": "Le Bris officially confirmed that captain Granit Xhaka (recovering from a calf injury in Germany) and striker Brian Brobbey (who suffered a significant training ground setback after returning briefly from injury) would miss the upcoming fixtures against Everton, Manchester United, and Hull City",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Sunderland cũng khủng hoảng ~10–12 ca chấn thương (vắng Xhaka, Brobbey, Diarra, Meunier, Mundle, Talbi), vừa đứt mạch 5 trận bất bại bằng thất bại 0-2 trước Man Utd (30/12, góc 1-5) và mới ghi 6 bàn sau 8 trận sân nhà; Hull lại đón Brooke Norton-Cuffy và Lucas Gourna-Douath hết án treo giò để đá chính trở lại, kèm Charlie Hughes vừa tái xuất.",
+     "trang": "goal.com",
+     "ngay": "2026-12-30",
+     "trich": "It's sad for Brian. It's sad because he's worked so hard to be back with the squad... Just as a reminder, he played against Chelsea in a dangerous situation, he took risks for us and he was absolutely fantastic.",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIidVVFXhr7Yfy5x_EVXp-o2uBHM1efsyIM_xOvaJZwQRtJGCqT8ZM-9yQ8r_7g_oiAvn7uuBYdlcBs13HelVjA9sYWtDr4ydGC7eu_utSzxXubYObTdXmZ6FrXr0O3_N6NfdvXklF_lxZZUvJ8xHLuL3x44oDPkKs0WivzWqqpxEd_Y6o7aqimycXgtzoHE3GqSvVJ5O_1m5ViUzMrpTAWKToadE="
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "2 trận sân nhà gần nhất của Sunderland đều có ít nhất 2 bàn ngay trong hiệp 1: hòa Crystal Palace 2-2 (H1 0-2, góc 7-2, ngày 20/12/2026) và hòa Nottingham Forest 2-2 (H1 1-1, góc 3-2, ngày 13/12/2026). Ngoài ra, cả 5 trận tháng 12 của Hull City đều có bàn ở hiệp 1 (0-3 HT vs Leeds, 0-1 HT vs Man City, 2-0 HT vs Tottenham, 1-0 HT vs Bournemouth).",
+     "trang": "sofascore.com",
+     "ngay": "2026-12-20",
+     "trich": "December 20, 2026: Sunderland 2–2 Crystal Palace (Half-Time Score: 0–2)",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJRORei9ni7qsNIgNNPLBltI_H4ZGYYmgXk7KEklUdFtharENAHRwDdlAsKNpuGpSSwxeqd6uuC9sB5wtvsxpiAldl4OVuVT-Aodar4o91KrTw3FTpTiJEUuI93Sir0XTsspLGw6AxoL0qRv2WgTF3_5NI4sgeyz2Xn32PAjnJKeDkoggSHrg36qk0KzSnPfP1mBV_Y6OwGk47w_hWWwb4"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Một số trang tổng hợp (toffeeweb.com, squawka.com) ghi Brooke Norton-Cuffy và Lucas Gourna-Douath bị treo giò ở trận gặp Sunderland, nhưng báo địa phương Anh (sunderlandecho.com, hulldailymail.co.uk, thenorthernecho.co.uk) xác nhận cả hai đã thụ án treo giò 1 trận ở trận thua Leeds 0-5 (29/12/2026) và trở lại đội hình chính gặp Sunderland.",
+     "nguon_1": "toffeeweb.com / squawka.com",
+     "nguon_2": "sunderlandecho.com / hulldailymail.co.uk"
+    },
+    {
+     "noi_dung": "whoscored.com liệt kê Eliot Matazo và Tim Iroegbunam vào danh sách chấn thương của Sunderland ở bản tin trước trận, nhưng kiểm tra chéo với hulldailymail.co.uk, wikipedia.org và bản cập nhật khác của chính whoscored.com xác nhận cả hai là cầu thủ của Hull City.",
+     "nguon_1": "whoscored.com (preview 1)",
+     "nguon_2": "hulldailymail.co.uk / whoscored.com (squad)"
+    },
+    {
+     "noi_dung": "safcstats.co.uk nhầm lịch tháng 12/2025 sang tháng 12/2026 (ghi Brighton 0-0 Sunderland ngày 20/12 và Sunderland 1-0 Newcastle ngày 14/12), trong khi premierleague.com, sofascore.com, timelinefootball.com xác nhận ngày 06/12 là Newcastle 0-1 Sunderland (H1 0-1 phút 45+5, góc 16-0), 13/12 là Sunderland 2-2 Nottingham Forest (H1 1-1, góc 3-2) và 20/12 là Sunderland 2-2 Crystal Palace (H1 0-2, góc 7-2).",
+     "nguon_1": "safcstats.co.uk",
+     "nguon_2": "sofascore.com / timelinefootball.com / skysports.com"
+    }
+   ],
+   "thieu": [
+    {
+     "muc": "Số phạt góc riêng hiệp 1 của Everton 0-2 Sunderland (26/12), Man Utd 2-0 Sunderland (30/12), Sunderland 2-2 Palace (20/12), Sunderland 2-2 Forest (13/12), Man City 2-1 Hull (19/12), Hull 2-0 Tottenham (14/12), Bournemouth 0-2 Hull (05/12)",
+     "da_thu_tim": [
+      "Sunderland December 2026 Premier League results Manchester United Everton half time corners",
+      "Sunderland AFC Premier League home results November December 2026 half time corners",
+      "Hull City December 2026 Premier League results Manchester City half time corners",
+      "Hull City 2-0 Tottenham Bournemouth 0-2 Hull City December 2026 half time score corners stats",
+      "Brighton 0-0 Sunderland Sunderland 1-0 Newcastle December 2026 half time score corners stats"
+     ],
+     "ghi_chu": "Đã có đầy đủ số phạt góc cả trận và tỉ số hiệp 1 của các trận nêu trên; chỉ chưa tách riêng góc H1 trên các bảng thống kê công khai (ngoại trừ Hull 0-5 Leeds có 0-7 góc H1 và Carabao Cup 08/09 có ~3-2 góc H1)."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 52,
+    "K2": 38
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "K1 (Hull +0,5) không có cửa hòa tiền: Hull vừa vỡ trận 0-5 trước Leeds, Jakirović công khai thừa nhận không còn người xoay tua, thủng lưới 3 bàn ở phút 0–15 sân khách và chịu 7,33 góc/trận, trong khi Sunderland đón Angulo trở lại và có Isidor đá chính. K2 (Tài 1 H1) có cửa hòa tiền nếu H1 đúng 1 bàn (xác suất thua trắng 0-0 H1 khoảng 38% vì chuỗi 5 trận tháng 12 của Hull đều có bàn H1 và 2 trận sân nhà gần nhất của Sunderland đều nổ từ 2 bàn H1)."
+  },
+  "so_lan_tim_nhom": 140,
+  "vong": 2,
+  "con_loi": [],
+  "luc": "2027-01-01T06:58+07:00"
+ },
+ {
+  "mid": "LL5868184",
+  "tab": "LL",
+  "tran": "Levante – Valencia",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "tot",
+    "side": 0,
+    "line": 2.5,
+    "row": 601,
+    "tier": "B",
+    "odds": 2.07,
+    "ten": "Tài/Xỉu bàn: Tài 2,5 bàn"
+   }
+  ],
+  "anti": {
+   "so": 2,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Valencia sở hữu hàng công rất cùn tại La Liga 2026/27: mới ghi 15 bàn sau 17 trận (trung bình 0,88 bàn/trận theo statmuse.com), tổng bàn thắng trung bình mỗi trận của Valencia chỉ đạt 2,35 bàn và chỉ có 40%–50% số trận nổ Tài 2,5. Ở vòng gần nhất (19/12/2026), Valencia thua trắng 0-2 trên sân nhà trước Espanyol dù cầm bóng 51% và dứt điểm 15 lần (phạt góc 7-7 = 14, toàn bộ 7 góc của Valencia đến ở hiệp 2).",
+     "vi_sao_thua": "Tài 2,5 bàn cần ít nhất 3 bàn thắng. Một đội chỉ ghi 0,88 bàn/trận như Valencia khó đóng góp nhiều vào tổng tỉ số khi đá sân khách (nơi họ cũng chỉ tạo 3,38 phạt góc/trận).",
+     "nang": "cao",
+     "trang": "eurosport.es",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5jQ6QSM3IRzQ6g_2oi3lfmX0MiTbyHsIy9t-ZWpSkAfdUde6kOybLGAKtLkPfvsDD3W8QH4F8i5TzRiicRFqw4rpjL_5whs5Vh012gwPxb03IKB0peXp7cg5FQ8ki117N7foid-D3CkzBiUwUBwzkncINEznaLfFDFKZfVsf8vT-yTjaaiahP48Soj-t6VWOwoe9qVVUmQSUYBdjVIt5Yt2RW4FYggP-RMV5WqT9pmoiF",
+     "ngay": "2026-12-31",
+     "trich": "El Valencia afronta el choque lastrado por su falta de colmillo a domicilio y un registro de 15 goles anotados en sus primeros 17 partidos ligueros de la temporada.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Lịch sử đối đầu trực tiếp (H2H) tại La Liga nghiêng mạnh về Xỉu 2,5: 4/5 trận derby gần nhất có từ 2 bàn trở xuống và đều có số góc thấp (15/02/2026: Levante 0-2 Valencia, H1 0-0, 5 góc 3-2; 21/11/2025: Valencia 1-0 Levante, H1 0-0, 7 góc 7-0; 30/04/2022: Valencia 1-1 Levante, H1 1-0, 8 góc 1-7; 12/03/2021: Levante 1-0 Valencia, H1 1-0, 6 góc 3-3).",
+     "vi_sao_thua": "Trận derby xứ Valencia có xu hướng chặt chẽ, hay hòa 0-0 ở hiệp 1 và rất hiếm khi vượt mốc 2,5 bàn.",
+     "nang": "cao",
+     "trang": "totalcorner.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0wOgKaRRr8SBvh-nfLUynWmZ0QL4es4GlK56u4lb6_8C8cqUQdlr6hEkeIN08tdHsETPhstXuctvwieVXD0NSSP5WBOf7HBs5x9Ckan4MOFLkH9YqgTPbdccv1hH_hHgUYA7rvaabPjQ==",
+     "ngay": "2026-02-15",
+     "trich": "Levante 0 – 2 Valencia (15 de Febrero de 2026): Resultado al Descanso: 0 – 0... Córners: 5 en total (3 para el Levante, 2 para el Valencia)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Ở họp báo trước trận ngày 31/12/2026, HLV Luís Castro yêu cầu cầu thủ Levante phải giữ cái đầu lạnh sau khi từng trả giá vì quá hưng phấn ở các trận derby trước. Trận gần nhất ở La Liga (thua Getafe 0-1 ngày 20/12/2026, H1 0-0, thua phạt đền phút 90+1), Levante chỉ tạo đúng 0,20 xG, 5 cú sút (2 trúng đích) và 2 phạt góc (tổng 6 góc: 4-2).",
+     "vi_sao_thua": "Nếu Levante tiếp tục bế tắc như trận gặp Getafe và chủ động đá thận trọng, giữ cự ly đội hình để tránh sai lầm cảm tính trong trận cầu sinh tử (hạng 18, 13đ), trận đấu rất khó chạm mốc 3 bàn.",
+     "nang": "cao",
+     "trang": "lasprovincias.es",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7KVhFB1UD1chsnGTJz0bhcU3IQ7oDwZVTBjKCMKoa4SyiPZBm-nSeaRni_hNJ4CfFOuL3BVTGSqsaQgkdUIPhztkZCN6JRm5CUFBeQblHXPWBo42hCW8LZ_QHpEfsrnc_oce2qfA_A3cDlAnGE1kc5VtjhEsc_6elm-h0yTD5NlitI95PpoF9RD3E",
+     "ngay": "2026-12-31",
+     "trich": "Se habla tanto del derbi que los jugadores van más calientes de lo que toca, pero hay que tener la cabeza fría. Hay que estar con el corazón al 100% para darlo todo",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Cả hai đội thiếu hụt nhân sự tấn công và phải giữ sức cho lịch kế tiếp: ở họp báo ngày 31/12/2026, HLV Luís Castro xác nhận Oriol Rey và Jeremy Toljan vừa trở lại tập nhưng không đủ thể lực đá trọn 90 phút, trong khi Levante mất Manu Sánchez (ACL) và Nacho Pérez (treo giò). Phía Valencia mất dài hạn Diego López (ACL), vắng Jesús Vázquez, Aliou Dieng, tân binh Ilias Akhomach chờ kịp đăng ký, và ngay ngày 07/01/2027 Valencia phải đá vòng 1/8 Copa del Rey gặp Alavés rồi 10/01 gặp Málaga.",
+     "vi_sao_thua": "Thiếu các mũi khoan biên (Diego López, Manu Sánchez), cầu thủ trở lại không đá trọn 90 phút và Valencia có lịch Copa del Rey sau 5 ngày làm giảm cường độ tấn công và khả năng bùng nổ bàn thắng.",
+     "nang": "vua",
+     "trang": "jornadaperfecta.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHx95hgZ1UZuFdNSI5CILhaq6iiJFjxJjMpppnFAH81p7i0a4WnUp1CC9K6AtDTyVUVAue9-nBwaSExJbr5rbRuSUvJ2EYkj-WJKuuXyEThrSUAwxxAr94NJ-pWIhnum-HGZJQsIyIrcqv5oAPP2P_9jW75b_y-15bsOsfOT5oIn9Oiu5R6mwIgxg==",
+     "ngay": "2026-12-31",
+     "trich": "Si están, seguro que no van a estar para todo el partido",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Hàng thủ Levante để lọt lưới 31 bàn sau 17 trận (1,82 bàn/trận), khiến 58,8% số trận mùa này nổ Tài 2,5 (gồm trận hòa 3-3 Alavés ngày 12/12, H1 2-0, 4 góc và thua Rayo 1-2 ngày 05/12, H1 1-0, 16 góc). Phía Valencia đón Arnaut Danjuma và David Otorbi bình phục hoàn toàn, cùng phát biểu thận trọng của HLV Javier Aguirre đánh giá cao sức tấn công của Levante.",
+     "trang": "lasprovincias.es",
+     "ngay": "2026-12-30",
+     "trich": "El Levante tiene menos puntos de los que merece. Han trabajado bien, es el mismo entrenador, juegan bien y en un derbi no debemos bajar la guardia",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBrPftoM9S757tZfZneMgcP10n7Bp8vbamHFOzod9uMUlOXcemojzILefQZlvnzSCaBeVObTtn2Ht7IB72iDXC1CSK5vTbT9vkyVAEaXh86DKDyB65iDZrC01JYWfLIRr3TnCex7k-mhA2bG3CCst8Rz-MjhIGN9Z4ud609-6a6EGsfW7vQxCx8ri1G8zF41B1lhKeuufkHKfzlsuHDqCwwJjxkgPs4VrZTVf89bWctpg="
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Luís Castro cũng cảnh báo sự nguy hiểm của Valencia khi đá sân khách với các pha chuyển trạng thái (ở La Liga tháng 12, Valencia từng thắng Getafe 3-0 trên sân khách ngày 06/12 và hòa Atlético Madrid 2-2 tại Metropolitano ngày 13/12, H1 2-2, 5 góc).",
+     "trang": "semprevalencia.com",
+     "ngay": "2026-12-31",
+     "trich": "El Valencia ha mejorado con su nuevo técnico, juega con más confianza y tiene mucha calidad individual",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcr67u1a0vsm53FyGIfxVJpBdqvY4PxwBMpP7OujgMXGi69te_pQkriITnqmp2H9CX7si7GqMhXq_xha0IaeVQDWg7XprUOpR36D_r1r-Kf0fIWQkvxgWPSBRWlkjPhe_1sUDw-OO2T4gKso0eyGbgp7UGgQ13yE0ZVodpJPyAsGMgQdVD-DY="
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Một số bản tin sớm (superdeporte.es / valenciaplaza.com qua tổng hợp) nêu trung vệ José Copete bị treo giò ở trận derby, nhưng kiểm tra chéo từ sportsgambler.com và besoccer.com (dựa trên đội hình dự kiến) xác nhận Copete KHÔNG bị treo giò (chỉ đá phản lưới nhà trận thua Espanyol 0-2 ngày 19/12) và dự kiến đá chính.",
+     "nguon_1": "superdeporte.es / valenciaplaza.com",
+     "nguon_2": "sportsgambler.com / besoccer.com"
+    }
+   ],
+   "thieu": [
+    {
+     "muc": "Số phạt góc chi tiết của Getafe 0-3 Valencia (06/12/2026) và chia phạt góc từng đội trong Atlético 2-2 Valencia (13/12/2026)",
+     "da_thu_tim": [
+      "Valencia CF diciembre 2026 La Liga resultados descanso goles corners estadisticas",
+      "Valencia 0-2 Espanyol diciembre 2026 saques de esquina corners estadisticas Atletico 2-2 corners",
+      "Getafe 1-0 Levante diciembre 2026 saques de esquina corners estadisticas Levante partidos diciembre 2026"
+     ],
+     "ghi_chu": "Đã có tổng góc Atlético 2-2 Valencia (5 góc) và đầy đủ góc các trận Levante (6, 4, 16) cùng Valencia 0-2 Espanyol (14 góc: 7-7); chỉ thiếu chi tiết góc của trận Getafe 0-3 Valencia."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 58
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Trận chỉ có một kèo Tài 2,5 (giá 2.07): Valencia mới ghi 0,88 bàn/trận (tổng bàn TB trận 2,35), mất Diego López, đá Copa del Rey 5 ngày sau; Levante mới tạo 0,20 xG trận gần nhất, HLV kêu gọi 'cái đầu lạnh' và 4/5 H2H gần nhất đều về Xỉu 2,5."
+  },
+  "so_lan_tim_nhom": 140,
+  "vong": 2,
+  "con_loi": [],
+  "luc": "2027-01-01T06:58+07:00"
+ },
+ {
   "mid": "SA5749802",
   "tab": "SA",
   "tran": "Cagliari – Genoa",
@@ -641,77 +1076,64 @@
     "line": 0.75,
     "row": 159,
     "tier": "B",
-    "odds": 1.781,
+    "odds": 1.775,
     "ten": "Tài/Xỉu bàn H1: Tài 0,75 bàn H1"
    }
   ],
   "anti": {
-   "so": 2,
+   "so": 3,
    "bang_chung": [
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Nhóm 1 (Chấn thương 72h & họp báo De Rossi 30/12): Genoa mất tiền đạo cánh trụ cột Junior Messias vì tổn thương bắp chân mức độ trung bình trong buổi tập cuối tháng 12 (sẽ chụp MRI lại ngày 5–6/1, nghỉ đến cuối tháng 2/đầu tháng 3/2027), cùng tiền đạo Lorenzo Colombo nghỉ hết mùa vì đứt dây chằng chéo trước. Ngược lại, trung vệ Leo Østigård đã hồi phục vấn đề hạ áp lực dịch não tủy và được triệu tập trở lại.",
-     "vi_sao_thua": "Kèo Tài 0,75 bàn H1 thua toàn bộ nếu hiệp 1 hòa 0-0. Mất Messias và Colombo làm suy giảm nghiêm trọng khả năng tạo đột biến đầu trận của Genoa, trong khi Østigård trở lại củng cố trung tâm hàng thủ.",
+     "noi_dung": "Cả hai đội đều rơi vào khủng hoảng ghi bàn và chuỗi không thắng tại Serie A: Cagliari mới kiếm đúng 1 điểm và ghi 1 bàn trong 5 vòng gần nhất (tịt ngòi trước Venezia 0-0 ngày 12/12 và Torino 0-1 ngày 20/12; trung bình chỉ ghi 0,44 bàn H1 trên sân nhà theo superpronostici.it). Genoa cũng chỉ kiếm 1 điểm trong 4 vòng gần nhất và tịt ngòi liên tiếp trước Atalanta (0-3, H1 0-1) và Udinese (0-2, H1 0-0, góc 3-4=7).",
+     "vi_sao_thua": "Tài 0,75 H1 thua toàn bộ tiền nếu Hiệp 1 hòa 0-0. Với chuỗi tịt ngòi kéo dài của cả hai hàng công và Cagliari chỉ ghi 0,44 bàn H1 sân nhà, nguy cơ 0-0 sau 45 phút đầu rất đáng kể.",
      "nang": "cao",
-     "trang": "tuttocagliari.net / sky.it / calciomercato.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBSswt57pcuj7eZSsz1b12UWvbwiOWE5D-VnIBjs3f378406Gg4kPCFsBVHybUE6Fo0LIGAbXfsgMT-i57jQ2-IO2EdJrvqn3-NQvshQgInzFIQuj3jYgTz37YcMeHjzRl-VJfvvFZS1ACLsqbyvmkHqys8ppBbQA0T7SPy_wcot4TvvNVcs43mBynDd61AChrENJ2A1r7",
-     "ngay": "2026-12-30",
-     "trich": "Le prime diagnosi erano un po' più preoccupanti, ma a livello clinico non sente troppo dolore. Farà una nuova risonanza tra il 5 e il 6 gennaio per capire a che punto siamo, ma perdiamo un giocatore fondamentale",
-     "so_nguon": 4
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Nhóm 1 (Kiểm tra khả năng đá chính cầu thủ mới/trở lại): Tân binh Lorenzo Lucca (mượn từ Napoli) dù có thể hoàn tất thủ tục đăng ký khi thị trường chuyển nhượng Ý đã mở sớm từ 28/12/2026, nhưng chính HLV Daniele De Rossi ngày 30/12 nói về việc tung Lucca đá chính cùng Osmajić phải từ trận gặp Monza (05/01), không phải ngay trận Cagliari. Bên phía Cagliari, hai tiền đạo M'Bala Nzola và Kevin Carlos (cũng có đau cơ gập) bị gạt khỏi kế hoạch, tập riêng chờ bán tháng 1/2027.",
-     "vi_sao_thua": "Hàng công hai đội bước vào trận ngày 02/01 trong tình trạng chắp vá: Genoa chưa sẵn sàng dùng ngay cặp Lucca-Osmajić từ đầu, còn Cagliari gạt Nzola và Kevin Carlos.",
-     "nang": "cao",
-     "trang": "sky.it / calciocasteddu.it / lanuovasardegna.it",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXZUAF1-6rZBtmSoV2uyy27Lc9wB8Lo7M-Bi3G-X6bQVWxdf6lDj-XvSJY7Qgp626TSNF-eEveSCKTiab1mjbVEucARnK4UqRPBDEurOTrVhJ6WsE9S662cOU8NijWyTC-j4Out6WcVjlovQBmFdYoZ0Df_g9feCEr2dLzh75DsIicmZYhLcYTz2Jm93M=",
-     "ngay": "2026-12-30",
-     "trich": "Quando prendi giocatori forti devi iniziare a farli giocare insieme. Già dal match contro il Monza potremmo iniziare a buttarli subito insieme dal primo minuto, ci serviva più presenza in area",
-     "so_nguon": 4
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Nhóm 2 (Xoay tua và lịch kế tiếp + giờ đấu sớm): Trận Cagliari – Genoa đá khung giờ trưa sớm 12:30 CET ngày thứ Bảy 02/01/2027 (18:30 giờ VN). Chỉ 3 ngày sau (thứ Ba 05/01 lúc 18:30), Genoa phải tiếp Monza ở vòng 18 Serie A, còn Cagliari làm khách trên sân Napoli ngày 07/01. Cả hai đội đều đã bị loại khỏi Coppa Italia nên dồn toàn lực cho 2 trận Serie A cách nhau 72–120 giờ.",
-     "vi_sao_thua": "Khung giờ trưa 12:30 CET đầu năm mới cộng lịch đấu giữa tuần 05/01 khiến hai đội dễ nhập cuộc chậm rãi, giữ sức trong 45 phút đầu.",
-     "nang": "vua",
-     "trang": "cagliaricalcio.com / sky.it",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqzan4EetH-zb1jgrdjRqr16NJfr3HdJPjAi8cnkvsboMj_CJrIedS3hdBxLwgoSaQcvcVfCCNh3jJMcpcxmxw4jYYiw3kHQrO9subU9l318vqaleNBTm8bh0=",
-     "ngay": "2026-12-30",
-     "trich": "La partita Cagliari-Genoa, valida per la 17ª giornata della Serie A 2026/2027, si gioca sabato 2 gennaio 2027 alle ore 12:30 allo stadio Unipol Domus di Cagliari",
+     "trang": "superscommesse.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmwZsywiyz8Rw2w_cZwZIW-Y2dwlA62U7QYRadE0vwLnVYMvG2oMQW37mU1WX9cdCkqVVta9et-CY8JH7OLagJdKrtKpqnjjFu0jTIIxBw6vklnItJ8P19oquz6Z5NSg6CtomZfwsaDs01LubXQZAWk_vFL43cux51cm9STS6GxJHksSAJBwyotoevamzlZMfU_PaFU7qM",
+     "ngay": "2026-12-31",
+     "trich": "I sardi hanno conquistato un solo punto nelle ultime cinque giornate di campionato, realizzando appena una rete nello stesso parziale. Dal canto loro, i liguri sono reduci da un bilancio analogo di appena un punto raccolto nelle ultime quattro partite (rimanendo a secco negli impegni contro Atalanta e Udinese)",
      "so_nguon": 3
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Nhóm 3 (Họp báo hai HLV): Ngày 30/12/2026, HLV De Rossi nhấn mạnh sự dè chừng với Cagliari trong cuộc đua trụ hạng, còn HLV Fabio Pisacane (sau trận thua Torino 1-0 ngày 20/12) thẳng thắn thừa nhận sự cùn mòn hàng công và thiếu chiều sâu đội hình. Buổi họp báo chính thức trước trận của Pisacane chưa diễn ra tính đến 30/12 (đội mới tập thể lực và sút cầu môn tại Assemini ngày 30/12).",
-     "vi_sao_thua": "Cả hai HLV đều coi đây là trận chiến trực tiếp không được phép thua ('chung kết ngược' cùng 17 điểm), dẫn tới cách tiếp cận thận trọng, ưu tiên khóa chặt 45 phút đầu.",
-     "nang": "vua",
-     "trang": "napolimagazine.com / unionesarda.it",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQED0QCu_tn4y-8JMMlTKmFhlOrJlHVmMOTauuf4YM2srwTL9MsHtCNVBH7l36kqSW5Qz8JiVDjtGqGuHkht0RVGzeSercllMMwxYds7eEoS1BWsJvbdN5Mwvn8RMLapVEeIlLWpT3V4pYEiJmiMYCUc95AZASE1SJuhvnaReJWiQgAaNwAewv7e5TMv7CHGY9LsEVkARUS-NW6n_9snZQIRicMvq2H7g5zUwU_Qzbd6MMQ4UgLSPR_Il0ZdMYq57EwT_NDQqkS8Ww==",
+     "noi_dung": "Genoa mất hai mũi tấn công quan trọng nhất là Lorenzo Colombo (đứt dây chằng chéo trước gối phải, nghỉ hết mùa) và Junior Messias (chấn thương mới, nghỉ vài tuần). Tiền đạo mới mượn từ Napoli là Lorenzo Lucca dự kiến chỉ ngồi dự bị (HLV Daniele De Rossi ám chỉ đến trận gặp Monza ngày 05/01 mới cho đá chính từ đầu cùng Osmajić), còn trung vệ Leo Østigård mới tập lại nhưng chưa chắc đủ thể lực đá trọn trận.",
+     "vi_sao_thua": "Thiếu cả Colombo lẫn Messias và Lucca chưa đá chính khiến hỏa lực của Genoa trong hiệp 1 suy giảm mạnh.",
+     "nang": "cao",
+     "trang": "mediaset.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDYNodQRPkw0ZiSroQ9pg4aPE0EXz-BuXyDBMqdJKQVt0QVayC6wLENJcpMVdbCt_mSoXM34FJXeVrHgjnZlR1NurbOQZzVALRpMaBVf1CAJQqrfWisYpqor5AXxn5TC4dWWG7I2Osa6407iTYiXUOf8uB6L9vVABEOIiuIddvZx3O8D3dM964PrT2vlQO81YbB7a1Kz8tRe_UcHNlnHAXFPOYKNQAXpc5UPkxRmU06Gtv_4i-",
      "ngay": "2026-12-30",
-     "trich": "Un avversario da rispettare, difficile e scomodo. Vengono da un filotto di partite non proprio positive, ma il campionato loro è simile al nostro e non c'è un momento in cui possano considerarsi salvi o tranquilli.",
+     "trich": "Purtroppo starà fuori qualche settimana... Perdiamo un giocatore che per noi in questo primo pezzo di campionato è stato fondamentale",
      "so_nguon": 3
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Nhóm 4 (Động lực, phong độ, tỉ số H1 và số góc): Hai đội cùng có 17 điểm (hạng 13 và 14, thành tích 5T-2H-9B) và cùng trải qua chuỗi 5 trận không thắng (1H-4B). Cagliari chỉ ghi trung bình 0,5 bàn/trận cả mùa (0,4 bàn ở hiệp 1) và Genoa tịt ngòi 3 trận sân khách gần nhất trên mọi đấu trường, đồng thời giữ sạch lưới hiệp 1 ở ~40% số trận. Gần đây: Cagliari 0-0 Venezia (12/12, HT 0-0, góc 6-6), Genoa 0-2 Udinese (20/12, HT 0-0, tổng góc 7: 3-4), Torino 1-0 Cagliari (20/12, Cagliari chỉ có 1 góc ở H1: 4-1, cả trận 6-6; bàn thắng duy nhất từ phạt đền phút 31). Trung bình góc mùa này thấp: Cagliari sân nhà 4,00 góc/trận, Genoa sân khách 3,71 góc/trận.",
-     "vi_sao_thua": "Dữ liệu hiệp 1 cực khan hiếm bàn thắng: Cagliari vừa hòa 0-0 ở H1 trước Venezia, Genoa cũng hòa 0-0 ở H1 trước Udinese, hàng công hai đội thiếu sắc bén và ít tạo phạt góc đầu trận.",
+     "noi_dung": "Cagliari xáo trộn nặng nề nhân sự tấn công và hàng thủ dưới thời chủ sở hữu mới Prashant Gupta: Yerry Mina (chấn thương cơ dép + rao bán), Kevin Carlos (đau cơ gập đùi, sắp rời đội), M'Bala Nzola (bị gạt khỏi kế hoạch/tập riêng chờ chuyển nhượng), Mattia Felici (ACL) và Raphael Kofler (mổ gối) đều vắng hoặc không đảm bảo. Sau trận thua Torino 0-1 (20/12), HLV Fabio Pisacane thừa nhận thẳng đội thiếu bàn thắng.",
+     "vi_sao_thua": "Mất hàng loạt tiền đạo dày dạn (Kevin Carlos, Nzola) và phải dùng đội hình trẻ nhất giải đang cạn bàn thắng làm giảm mạnh khả năng Cagliari tự mở tỉ số trong 45 phút đầu.",
      "nang": "cao",
-     "trang": "statbolt.app / flashscore.com / tipmantips.com / xpertstats.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBek38XXDhfeloywz1CnWAjmSP8IX61jDQufC1KiJD3CtHM_ZB30rmaQPorWTo9hVX0R0w7DnKVmxal0U4sbvY1fB1b7YvBf7ijmJbCieJKZN_2Pb-jAyZXgoEeH_awWHK6CAlx4jVtLSDpvMT4gR9R9oXDJ5FTWz0rSUQtL0AJPXY8A==",
+     "trang": "tuttomercatoweb.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqHXaf1p2Xkk-7PUEwQc-CQeaTsdJqRqIIE4XECVZmu7DjD53P4vRXqB3uzKGLp9EFINOFaiKDH5jCahFzwTOsTb6fdWP-t41JJGzN65SzBu7COE-CgH8SEZmSVi1OnxdBRxXwfEVgvXRaMWol_9lqO2Zzct7lyhYDXYmj1XdbXHcnrUlSI4YeenfndYXBxc0w2Vl5Aa_OFyUpHy9a",
+     "ngay": "2026-12-20",
+     "trich": "La squadra ha la media età più giovane del campionato, ma ci mancano numeri e gol, questo è sotto gli occhi di tutti",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Tính chất chung kết ngược (cùng 17 điểm) vào khung giờ sớm 12:30 Ý và lịch đá dày chỉ 3 ngày sau (Genoa tiếp Monza 05/01; Cagliari làm khách Napoli 07/01): chính HLV De Rossi dự báo Cagliari sẽ nhập cuộc cực kỳ thận trọng và bám sát thế trận.",
+     "vi_sao_thua": "Hai đội đồng cảnh ngộ đều ưu tiên không thủng lưới trước, dễ tạo ra hiệp 1 thăm dò ít cơ hội (như trận Cagliari 0-0 Venezia ngày 12/12, H1 0-0).",
+     "nang": "vua",
+     "trang": "unionesarda.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbEMosbhTFEIqU3PkvnUBdcFaZOHRaKep44dNp7H49i5M6E9IX1mpzjS5vlP-jaSiWp7BqGdlTvJMAfez-yu1gY_-4CGRLs4KwtOowN-gF60vjoq-B_Jxbs3cg7fQUM2-G9kdEeUMd45Lq1kK3BEoBYXZA0pKYwwbUMS5trMAEZxXUZn7UOeScAoZDFx36LorQzM5-EiaR8NfBeA==",
      "ngay": "2026-12-30",
-     "trich": "Cagliari averaged roughly 0.4 first-half goals scored and conceded 0.9 first-half goals per match, while Genoa averaged about 0.8 first-half goals scored with tighter first-half defensive resistance. Genoa historically held a strong 1H clean-sheet rate (roughly 40% of matches keeping opponents scoreless in the first half)",
-     "so_nguon": 6
+     "trich": "Saranno molto attenti e molto attaccati a questo risultato perché arrivano da un periodo non proprio positivo, ma per loro vale lo stesso discorso nostro",
+     "so_nguon": 2
     }
    ],
    "trai_chieu": [
@@ -719,56 +1141,47 @@
      "keo": [
       "K1"
      ],
-     "noi_dung": "Cagliari thủng ở trung vệ khi mất Yerry Mina (chấn thương cơ dép chân trái) và Raphael Kofler (phẫu thuật đầu gối), nhận trung bình 0,69–0,9 bàn trong hiệp 1. Tiền đạo Paul Mendy cũng hết án treo giò 2 trận (sau thẻ đỏ trận Fiorentina) để trở lại hàng công.",
-     "trang": "goal.com / violanews.com / unionesarda.it",
-     "ngay": "2026-12-30",
-     "trich": "A seguito del cartellino rosso diretto ricevuto nel finale della partita contro la Fiorentina, l'attaccante del Cagliari Paul Mendy è stato punito dal Giudice Sportivo con due giornate di squalifica... rientro in campo previsto per Cagliari-Genoa del 2 gennaio 2027"
+     "noi_dung": "4 lần đối đầu gần nhất giữa Cagliari và Genoa đều có bàn thắng ngay trong Hiệp 1 (12/01/2026: Genoa-Cagliari H1 1-0, FT 3-0; 22/11/2025: H1 2-2, FT 3-3; 07/03/2025: H1 1-0, FT 1-1; 24/11/2024: H1 1-1, FT 2-2). Mô hình FootyStats ước tính Over 0,5 H1 đạt ~79% (xác suất 0-0 H1 khoảng 21%–28%). Ngoài ra Cagliari chịu trung bình 6,38 phạt góc/trận (cao hàng đầu Serie A), còn Genoa thua Atalanta 0-3 (H1 0-1) ngày 14/12.",
+     "trang": "sportsmole.co.uk",
+     "ngay": "2026-01-12",
+     "trich": "Genoa-Cagliari (12/01/2026): Primo tempo 1-0 (finita 3-0). Cagliari-Genoa (22/11/2025): Primo tempo 2-2 (finita 3-3).",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJn0l_uNoG1x1augLtDCpr4BJvJyzT-OxbyuODyLyvifax7-uKv1WTPJMhdr7rBLUdCc36guXJRlzbdq0Fz9X8gR6f0n6cNLq7A2XWhHojEfHodhblh1__YxjS9v7Yo-ll4rj9tIVBkP9oYXFCsB1DQq_KKS4Tva7jvAdQwmZHDobAXBpsXw=="
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Một số trận tháng 11–12 của hai đội vẫn có bàn trong H1: Fiorentina 3-1 Cagliari (07/12, HT 2-1, góc 8-3), Atalanta 3-0 Genoa (14/12, HT 1-0 phút 28', góc 5-3), Genoa 2-2 Torino (06/12, HT 1-1, góc 5-2), Inter 4-0 Genoa (28/11, HT 3-0), Sassuolo 0-2 Genoa (22/11, HT 0-2). H2H lịch sử hai đội trung bình ~3,00 bàn/trận.",
-     "trang": "scoutpicks.app / sky.it / predictstats.com",
-     "ngay": "2026-12-14",
-     "trich": "Atalanta - Genoa 3-0 (1-0 alla fine del primo tempo grazie al gol di Eljif Elmas al 28'); Genoa - Torino 2-2 (1-1 alla fine del primo tempo)"
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Lời HLV De Rossi về Østigård (câu ngược ý): De Rossi thừa nhận trung vệ mới trở lại chưa chắc đá đủ thể lực cả trận.",
-     "trang": "sky.it / napolimagazine.com",
+     "noi_dung": "Trong phát biểu về tân binh Lorenzo Lucca và cặp tiền đạo với Osmajić, De Rossi dù nhắm đá chính từ trận Monza vẫn thể hiện tư duy tấn công khi có cầu thủ giỏi.",
+     "trang": "sky.it",
      "ngay": "2026-12-30",
-     "trich": "Si sta allenando. Non sappiamo quanti minuti abbia nelle gambe o nei polmoni, ma l'abbiamo visto abbastanza bene, con grande voglia di rientrare. Sarà convocato"
+     "trich": "Penso che già dal Monza potremmo iniziare a buttarli subito insieme dal primo minuto. Quando prendi i giocatori forti devi iniziare a farli giocare insieme",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGaJnHic2VuodbIj3cZkEoertmFxhu8BKqq9R7RPQRo_DK8EZ5PjGzBwR73Gwe4fwwwHufCHgS8J2i6rheBrTw515ESfYhMpXlzKood-7TE79B18Vamkld2HNMp_aCtB9ZJJFNPQ4gRAYUYGy0AcyX-EUnRnqUyU-cZBBdJr7vaQ_NweTaE_wZ8_QqyJo="
     }
    ],
-   "mau_thuan": [
-    {
-     "noi_dung": "Khả năng ra sân của Junior Messias: bet365.it xếp Messias đá chính hộ công (trequartista) trong đội hình dự kiến, trong khi HLV Daniele De Rossi ngày 30/12 (sky.it, tuttocagliari.net) và calciomercato.com khẳng định Messias chấn thương bắp chân mức độ trung bình và phải chụp MRI lại ngày 5–6/1.",
-     "nguon_1": "bet365.it",
-     "nguon_2": "tuttocagliari.net / sky.it / calciomercato.com"
-    },
-    {
-     "noi_dung": "Khả năng đá chính của tân binh Lorenzo Lucca ngày 02/01: tuttosport.com và cronachedellacampania.it cho biết Genoa gấp rút hoàn tất thủ tục để Lucca kịp ra sân ở trận Cagliari, còn De Rossi ngày 30/12 nói kế hoạch ghép Lucca đá chính cùng Osmajić bắt đầu từ trận Monza (05/01).",
-     "nguon_1": "tuttosport.com",
-     "nguon_2": "sky.it / calciocasteddu.it"
-    }
-   ],
+   "mau_thuan": [],
    "thieu": [
-    "Họp báo trước trận chính thức của HLV Fabio Pisacane chưa diễn ra tính đến 23:14 30/12/2026 giờ VN (câu tìm đã thử: 'Cagliari Genoa Fabio Pisacane 30 dicembre 2026 31 dicembre 2026 conferenza stampa').",
-    "Số phạt góc tách riêng chỉ cho Hiệp 1 của các trận Genoa-Udinese 0-2, Atalanta-Genoa 3-0, Genoa-Torino 2-2, Fiorentina-Cagliari 3-1 không tách biệt trong số liệu công khai, chỉ có tổng góc cả trận và các tình huống phạt góc H1 qua tường thuật trực tiếp (các câu tìm đã thử: 'Genoa Udinese 0-2 20 dicembre 2026 primo tempo calci d angolo', 'Atalanta Genoa 3-0 Genoa Torino 2-2 dicembre 2026 primo tempo risultato calci d angolo', 'Fiorentina Cagliari 3-1 7 dicembre 2026 Cagliari calcio d angolo primo tempo', 'Cagliari Venezia 0-0 12 dicembre 2026 primo tempo calci d angolo')."
+    {
+     "muc": "Nội dung họp báo trước trận của HLV Fabio Pisacane (được lên lịch 16:00 giờ Ý ngày 01/01/2027, tức 22:00 giờ Việt Nam cùng ngày — chưa diễn ra tại thời điểm 06:52 01/01/2027 giờ Việt Nam) và số phạt góc riêng hiệp 1 của các trận Genoa 0-2 Udinese, Atalanta 3-0 Genoa, Genoa 2-2 Torino, Cagliari 0-0 Venezia, Fiorentina 3-1 Cagliari",
+     "da_thu_tim": [
+      "\"Fabio Pisacane\" Cagliari Genoa conferenza stampa 1 gennaio 2027 dichiarazioni",
+      "\"Fabio Pisacane\" OR \"Gennaro Gattuso\" conferenza stampa 1 gennaio 2027 Cagliari Genoa Fiorentina Lazio",
+      "Atalanta 3-0 Genoa Genoa 0-2 Udinese dicembre 2026 primo tempo calci d'angolo statistiche",
+      "Genoa 2-2 Torino 6 dicembre 2026 calci d'angolo corner statistiche dirette",
+      "Fiorentina 3-1 Cagliari 7 dicembre 2026 totale calci d'angolo corner statistica"
+     ],
+     "ghi_chu": "Đã lấy được phát biểu gần nhất của Pisacane sau trận Torino 20/12 và đầy đủ tổng góc cả trận (Udinese 7, Atalanta 8, Torino 7, Venezia 12, Torino-Cagliari 12 gồm 4-1 H1, Fiorentina 11)."
+    }
    ],
    "kha_nang_thua": {
-    "K1": 46
+    "K1": 38
    },
    "nguy_nhat": "K1",
-   "vi_sao_chon": "Trận 2 chỉ có 1 kèo K1 (Tài 0,75 bàn H1, giá 1.781). Khả năng thua toàn phần (0-0 hết H1) ở mức 46% – cao hơn nhiều so với mức giá 1.781 hàm ý – do Cagliari chỉ ghi 0,5 bàn/trận (hòa 0-0 trước Venezia gần nhất), Genoa tịt ngòi 3 trận sân khách gần đây và mất Messias lẫn Colombo, Lucca khó đá chính ngay trước trận Monza (05/01), cộng giờ đá sớm 12:30 CET trong trận chung kết trụ hạng 17 điểm. Mức 46% thấp hơn mức 54% của Trận 1 vì kèo 0,75 H1 chỉ thua trọn vẹn khi 0-0 (có 1 bàn H1 vẫn ăn nửa) và Cagliari vắng trung vệ Mina."
+   "vi_sao_chon": "Trận chỉ có một kèo Tài 0,75 H1 (giá 1.775): chỉ thua trọn tiền khi H1 0-0 (1 bàn đã ăn nửa tiền). Dù cả hai mất Colombo, Messias, Kevin Carlos, Nzola và Cagliari chỉ ghi 0,44 bàn H1 sân nhà, lịch sử 4 H2H gần nhất đều có bàn H1 khiến xác suất thua trắng ở mức 38%."
   },
-  "so_lan_tim_nhom": 92,
-  "vong": 1,
+  "so_lan_tim_nhom": 140,
+  "vong": 2,
   "con_loi": [],
-  "luc": "2026-12-30T23:17+07:00"
+  "luc": "2027-01-01T06:58+07:00"
  },
  {
   "mid": "SA5749804",
@@ -782,77 +1195,90 @@
     "line": 3.0,
     "row": 161,
     "tier": "B",
-    "odds": 2.0,
+    "odds": 1.971,
     "ten": "Tài/Xỉu bàn: Tài 3 bàn"
    }
   ],
   "anti": {
-   "so": 3,
+   "so": 4,
    "bang_chung": [
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Nhóm 1 (Chấn thương/treo giò/trở lại 72h): Fiorentina mất tiền vệ trụ cột Christ Inao Oulaï (treo giò, người từng ghi bàn trước Cagliari), hậu vệ Victor Valdepeñas (chấn thương gân cơ đùi phải nghỉ đến giữa tháng 1–2/2027), và đặc biệt tiền đạo/hộ công Pedro Gonçalves bị đau cổ chân từ đầu trận Bologna (phải tập riêng, bỏ ngỏ), Joao Mário cũng đau nhẹ. Điểm sáng cho hàng thủ Fiorentina là trung vệ Marin Pongračić đã bình phục hoàn toàn chấn thương đùi và trở lại tập nhóm; tiền đạo Alieu Njie cũng đã hồi phục nhưng độ sắc bén hàng công bị ảnh hưởng vì rắc rối nội bộ của Franco Mastantuono (bất mãn phút thi đấu trước Giáng sinh).",
-     "vi_sao_thua": "Kèo Tài 3 bàn đòi hỏi trận đấu phải có từ 4 bàn thắng trở lên mới ăn kèo (3 bàn hòa tiền, <=2 bàn thua kèo). Fiorentina mất Oulaï, nghi ngờ Pedro Gonçalves và xáo trộn tâm lý quanh Mastantuono trong khi đón lại trung vệ Pongračić, làm giảm hỏa lực ghi bàn và tăng xu hướng siết đội hình.",
+     "noi_dung": "Động lực & phong độ: Fiorentina đang đứng thứ 17 (12 điểm sau 16 trận, ghi 21 bàn, thua 4/5 trận gần nhất gồm Parma 0-1 ngày 13/12 góc 4-3=7 và Bologna 1-3 ngày 20/12 góc 5-5=10). Với kèo Tài 3 bàn (cần >=4 bàn mới thắng, 3 bàn hòa tiền), ngay cả nhà cái Eurobet cuối tháng 12/2026 cũng ra giá Over 3.5 tới 2.45 (so với Over 2.5 là 1.60), còn thống kê Lazio mùa này chỉ vượt 3,5 bàn ở 27%–31% số trận.",
+     "vi_sao_thua": "Ngưỡng 3,0 bàn đòi hỏi ít nhất 4 bàn thắng để thắng kèo; Fiorentina đang khát điểm trụ hạng nên dễ ưu tiên bịt kín hàng thủ trước đội đầu bảng, khiến tổng bàn khó vượt mốc 3.",
      "nang": "cao",
-     "trang": "dazn.com / tuttomercatoweb.com / sosfanta.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfaVo6_05hVrCPEx1Ukt_Q8YczG9ATjJ2Cy_RRBbmNI6jnQQGx63RzSNXpnmqf0erM35NMHVd6MZqmbIrI14NokjLXcyfK5Snca2m2m9dWCmzqb7394tMsL0S2Sch0QC290zGz0GUUZwfJeH3yVSvYTMzXmqkqrF_0E--ZYVAApuoUa3-AL-It3EIn81VJqf_mY1FaDvNaLIDu8QBS",
-     "ngay": "2026-12-30",
-     "trich": "Christ Inao Oulaï: Il centrocampista ivoriano è squalificato per un turno e salterà la prima partita del nuovo anno solare. Marin Pongracic: ha smaltito il lungo infortunio alla coscia ed è pienamente recuperato",
-     "so_nguon": 4
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Nhóm 1 & 2 (Chấn thương Lazio + Lịch kế tiếp cực nặng ngày 05–06/01/2027): Lazio mất hai trung vệ Danilho Doekhi (đau cơ dép bắp chân, nghỉ tới tháng 2) và Josip Šutalo (mới hướng tới ngày tái xuất gặp Inter), đồng thời Nicolò Rovella (quá tải cơ) và Matteo Cancellieri (chấn thương va chạm) gặp vấn đề trong các ngày 30–31/12; Kenneth Taylor vừa hồi phục chấn thương từ chung kết Siêu cúp. Quan trọng nhất: chỉ 4 ngày sau trận gặp Fiorentina, đội đầu bảng Lazio (42 điểm) phải đá đại chiến với Inter trên sân Olimpico ngày 06/01/2027, còn Fiorentina (hạng 17, 12 điểm) phải làm khách trước AC Milan tại San Siro ngày 05/01/2027 (3 ngày sau).",
-     "vi_sao_thua": "Nếu Lazio dẫn 1-0 hoặc 2-0 trên sân khách, Gattuso có động lực rất lớn để giảm nhịp, giữ chân trụ cột và tránh mất người (như thẻ phạt của nhóm cầu thủ đang dính án treo, ví dụ Provstgaard) cho đại chiến Inter ngày 06/01, khiến kịch bản dừng ở 2 hoặc 3 bàn rất dễ xảy ra.",
-     "nang": "cao",
-     "trang": "lalaziosiamonoi.it / inter.it / acmilan.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWT2xN22DlL7sSKeM8omUSHJCbQ0KjKtsVIzUnFV9-i5PYUkemMjKVNdyKOQVNARNwhF2fnIl575l5kWey6kHVelf_kiemc41txR4UM6Xp90qcqfGzVcn7q8Pfx7-wzuJsNoNrqv3MNweLfKolpX1gc5JvYSBZzIu-rgK0UOd6hkMBSU1TW1XLyOyiTSBP6U_68yBUtk0xlFJylYP6vmcTHTBegg==",
-     "ngay": "2026-12-30",
-     "trich": "Lazio-Inter | Mercoledì 6 gennaio 2027, ore 20:45 (Stadio Olimpico di Roma); Milan - Fiorentina | Martedì 5 gennaio 2027, ore 20:45",
-     "so_nguon": 4
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Nhóm 3 (Họp báo/phát biểu hai HLV): Trong buổi tập kín ngày 30–31/12 tại Formello, HLV Gennaro Gattuso liên tục hò hét dìm sự hưng phấn sau chức vô địch Siêu cúp Ý ('Chúng ta chưa làm được gì cả'), nối tiếp thông điệp thực dụng trước đó. Phía Fiorentina, HLV Paolo Vanoli và GĐTT Fabio Paratici cũng siết kỷ luật phòng thay đồ trước án khủng hoảng Mastantuono, khẳng định không ai đứng trên CLB.",
-     "vi_sao_thua": "Thông điệp kỷ luật sắt của cả Gattuso lẫn Vanoli báo hiệu trận đấu chặt chẽ về chiến thuật chứ không phải màn rượt đuổi tỉ số phóng khoáng.",
-     "nang": "vua",
-     "trang": "sololalazio.it / gianlucadimarzio.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLlhUn_umXHAFGfDw87YYd8trX3OIhUuvCmmNnzXUXaWIp7j-tlwjHFaJX7ZJrfL0QZLkru_sM27OiHabyBcWEzVCaZ0l4IqElDnxa43Je0rxooyzhoU0vymlk_GVeSakYh_UN36qJXwrLGppD2H2Gv0D7k2jK1hXB_cDQMre3viVKM4XxCha2WKVsLbkioM2i-Q7xjGsFYgpH-A==",
-     "ngay": "2026-12-30",
-     "trich": "Non abbiamo ancora fatto niente",
-     "so_nguon": 2
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Nhóm 3 (Phát biểu Vanoli về nội bộ Fiorentina và sức mạnh Lazio): Vanoli nhấn mạnh tinh thần trách nhiệm tập thể và ca ngợi Lazio là đội đầu bảng đầy kỷ luật dưới tay Gattuso.",
-     "vi_sao_thua": "Đang đứng thứ 17 (12 điểm) và tiếp đội đầu bảng bất bại 16 trận, Fiorentina buộc phải ưu tiên bịt kín khoảng trống trước tiên như trận gặp Parma (thua 1-0, hiệp 1: 1-0, chỉ 7 phạt góc: 4-3).",
-     "nang": "vua",
-     "trang": "gianlucadimarzio.com / areanapoli.it",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8SOWyHHpIe6vH2sHvOrk6ZklO0b7FG90zCAQYUZehV_6OKpi423HbYtxqEczW5LXCAmQkcJ410oFE-Vbm8ktIUVe6DqjlJF2PKp5aNo_eOv4e4wCXeLwKqpRonCgy7eZHeUjdtsqYZ3T7Ksns2R7HUGkEyYA72bMzlG5LalQ-WHdVdJ54uO4fmJYAOXzwo0Ed9Y2FUVGE3KuNgSWDIQ8h7z5n6w==",
-     "ngay": "2026-12-30",
-     "trich": "Dobbiamo prenderci tutti le responsabilità e andare più forte. Nessuno è al di sopra della Fiorentina, questa è la cosa più importante",
+     "trang": "violanews.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCCT8ti1bJg-6uOg1UcNpjhkJ8xQpNafyr1os00j5QAO0AGxpoWKCO7F8je8y-sZMiCIjeAeJ47AbreaQSwBGe84zhIOYX1oCQZF5CdP0DQ_k2qUyVUo51v2f22TqG3DaZAiETvhkMVBjWlzlKpC30P3irY4SXf15nXpL-pTy17M9687fIch6o5voCGu5lkSj7_0leLbil",
+     "ngay": "2026-12-31",
+     "trich": "I viola chiudono il 2026 con un trend difensivo molto fragile (34 gol subiti in 16 partite) e reduci da due sconfitte consecutive in campionato (0-1 contro il Parma e 1-3 in casa contro il Bologna)",
      "so_nguon": 3
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Nhóm 4 (Đối đầu tại Franchi, phong độ bàn thắng & phạt góc): Lần gần nhất Fiorentina tiếp Lazio tại Artemio Franchi (13/04/2026) kết thúc với tỉ số 1-0 (Gosens phút 28'). Cả 3 lần gặp gần nhất ở Firenze tại Serie A đều dưới 4 bàn (1-0, 2-1, 2-1); trung bình đối đầu chỉ 2,8 bàn/trận và hơn 70–75% mô hình dữ liệu nghiêng về Xỉu 3,5 (dự đoán phổ biến 1-1, 1-2 hoặc 0-2). Chưa có cặp đấu nào trong 8 lần gặp gần nhất ở giải VĐQG mà cả hai đội cùng ghi bàn ngay trong hiệp 1. Ngoài trận đột biến thắng Frosinone 2-6 (18/12, HT 0-2, góc 5-4), Lazio trước đó chơi chặt chẽ khi làm khách hoặc đá cúp: hòa Napoli 1-1 (08/11, HT 0-1, góc 6-6), thắng Torino 1-2 (28/11, HT 0-2, góc 3-8), thắng Inter 1-2 ở Siêu cúp (22/12, HT 0-1, góc 7-4) và thắng Roma 2-1 (13/12, HT 1-1, góc 2-13). Fiorentina ở Coppa Italia hòa Napoli 1-1 trong 90 phút (16/12, HT 0-1, góc 10-4) và thua Parma 1-0 (13/12, góc 4-3).",
-     "vi_sao_thua": "Mốc Tài 3,0 bàn cực cao: các tỉ số thực tế mà cả dữ liệu lẫn đối đầu hướng tới (1-0, 1-1, 0-2, 1-2, 2-1) đều làm kèo Tài 3,0 thua trọn vẹn (<=2 bàn) hoặc chỉ hòa tiền (3 bàn), chưa thể thắng kèo.",
+     "noi_dung": "Đối đầu trực tiếp tại Artemio Franchi: lần chạm trán gần nhất ở Florence ngày 13/04/2026 kết thúc Fiorentina 1-0 Lazio (H1 1-0, phạt góc 5-6 = 11). Xét 6 H2H gần nhất tại Serie A, chỉ đúng 1 trận có 4 bàn (2-2 ngày 07/01/2026), còn lại 2 trận thua kèo Tài 3 hoàn toàn (1-0) và 3 trận dừng ở đúng 3 bàn (hòa tiền: 2-1, 2-1, 1-2).",
+     "vi_sao_thua": "Lịch sử đối đầu tại Franchi cho thấy cặp đấu này thường giằng co chiến thuật và hiếm khi chạm ngưỡng >=4 bàn thắng.",
      "nang": "cao",
-     "trang": "fbref.com / sky.it / copascore.ai / footboom1.com / dongqiudi.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFPCgIO3mAF78kgjvN9Utu91muSuzt1nKU9E9WydU_B8vluntDIn5AuX_ZiqM3x4cWaufHAiW5AHFA6_u-qqc67Q7wOk2aMm1Wbcv1Gkr0gghyu5DMkjtZtID-2ajLTWFO9fSlHCmmlfai2dRDu8yUDb-kB_XxUfuAYsKd5sw==",
+     "trang": "footballcritic.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHb1to-_JwFFImpYaZ81rrY2lxOBJwn0ca_lYjxahwWmOglhaROba7wwPpZX-9H23_thPt94o8KMinCMfypZYc9jxdKaFBUHmeqRCrOYNEh0I02Eg5OiB9ncaiZlmeYGpJTrvKdiU591laguN_dXops1k0_uaem5ozwYrYAI80JDYICidP_2pQ=",
+     "ngay": "2026-04-13",
+     "trich": "Full-Time Score: Fiorentina 1 – 0 Lazio; Half-Time Score: Fiorentina 1 – 0 Lazio; Corners: Fiorentina 5, Lazio 6 (Total Corners: 11)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Lực lượng Fiorentina (cập nhật 30–31/12/2026): mất tiền vệ Christ Inao Oulaï (treo giò sau thẻ đỏ trận Bologna 20/12), hậu vệ Víctor Valdepeñas (chấn thương cơ đùi sau), tiền đạo cánh Pedro Gonçalves (đau mắt cá, tập riêng và nguy cơ vắng mặt cao), còn tân binh Franco Mastantuono dự kiến ngồi dự bị.",
+     "vi_sao_thua": "Fiorentina mất người ghi bàn/điều phối Oulaï, nguy cơ thiếu mũi nhọn Pedro Gonçalves và chưa dùng ngay Mastantuono từ đầu, làm giảm đáng kể khả năng đóng góp bàn thắng của đội chủ nhà.",
+     "nang": "vua",
+     "trang": "365scores.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH6PmFExvYd8O92KO0xOukLu_942QuMmbSNmHYWHe3OH3SCGROmZFAFF851QgatbC-dpKaKtom-J9WwiOL3gBDPMUVIzVQuGXTh3AqOWtpopJw6uNYQIPM12wF1cRgcd5uZErXb8vsbhzyKuuf49r6xhGkn7DESAyzcudP500iCOq9y2DwkVv1ttQG5Sn_fjB2PHrK1Q_ErKdNK4Xp117dl8xw=",
+     "ngay": "2026-12-31",
+     "trich": "Christ Inao Oulaï (o Oulai): Il centrocampista è squalificato (fermato per un turno dal Giudice Sportivo) e salterà sicuramente il match contro i biancocelesti. Víctor Valdepeñas (Valdepenas): Il difensore è indisponibile... Pedro Gonçalves (Pedro Goncalves): L'esterno portoghese è alle prese con un problema alla caviglia ed è fortemente a rischio forfait",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Lực lượng Lazio (cập nhật 30–31/12/2026): mất cả hai trung vệ Danilho Doekhi (bắp chân) và Josip Šutalo (cơ gập, nhắm trở lại ở trận Inter), cộng Matteo Cancellieri bỏ ngỏ vì chấn thương đụng dập; Lazio chỉ còn đúng hai trung vệ thuần túy Diogo Leite và Oliver Provstgaard cho chuyến làm khách Florence.",
+     "vi_sao_thua": "Hàng thủ Lazio thiếu chiều sâu trung vệ và Cancellieri đau nhẹ khiến HLV Gattuso phải giữ cự ly đội hình an toàn hơn, hạn chế dâng cao mạo hiểm để tránh lộ khoảng trống.",
+     "nang": "vua",
+     "trang": "lalaziosiamonoi.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfQ9AdF9uZpGMHR6-G-vh5tA0DcWJ80HcpDbXbxLaJOEYucBwFIGxj2_LIqUEdoBbLQiUbOo2MOAV8UOAfchY7CFdOdFlfAEjanugkiV7bQsKvqEh23OeyFVBkdc8V7t_n8vXCEhRAYikSrQsHiLUNe_wiofeaZOkiJlFzJJjqVDVrLAaTdzaT8eS5vHW70BCJlSZ16DiV_aSTFW38UTxxteLTLA==",
+     "ngay": "2026-12-31",
+     "trich": "A causa delle defezioni di Doekhi e Šutalo, la Lazio si ritrova con i soli Diogo Leite e Oliver Provstgaard come ruoli naturali di difensori centrali arruolabili per la partita contro i viola.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Xoay tua & lịch kế tiếp: Lazio vừa dốc sức thắng Inter 2-1 ở chung kết Supercoppa Italiana ngày 22/12/2026 (chỉ cầm 38% bóng, chịu 20 cú sút và 7 phạt góc), và chỉ 4 ngày sau trận Fiorentina (02/01) cả hai đội đều bước vào đại chiến vòng 18 ngày 06/01/2027 (20:45): Lazio – Inter và Milan – Fiorentina.",
+     "vi_sao_thua": "Nếu Lazio sớm dẫn 1-0 hoặc 2-0, áp lực đại chiến Inter ngày 06/01 khiến họ dễ giảm nhịp, giữ sức thay vì đá đôi công tới 4 bàn.",
+     "nang": "vua",
+     "trang": "soccerway.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUdw6AwLoDSToC6VLipyp4KGR7SSJBneq_m0OO6qzWOaSuNw5wuy5EA9tukwsGghs4yVHWrXaTKved5zm-jx0ci66KfMroPAzFFYaDpqZlRbQnHAWCUOjKpbwHAKnK_lvKROTGpc0AcvIlBcQvgv9iWKhE9yb0aSC-29qsXIgRLnuQF4hT6BpyS_1C",
+     "ngay": "2026-12-22",
+     "trich": "Possesso Palla: Inter 62% – Lazio 38%; Tiri Totali: Inter 20 – Lazio 17; Calci d'angolo (Corner): Inter 7 – 4 Lazio",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Họp báo HLV: ngày 30/12/2026, HLV Paolo Vanoli lên tiếng siết kỷ luật phòng thay đồ Fiorentina sau chuỗi thua và biến động nội bộ (ca Mastantuono), yêu cầu toàn đội cùng chịu trách nhiệm. Phía Lazio, HLV Gennaro Gattuso nhắc toàn đội tinh thần lao động nghiêm túc (họp báo 12:45 ngày 01/01 chưa diễn ra tại thời điểm báo cáo).",
+     "vi_sao_thua": "Thông điệp siết kỷ luật của Vanoli hướng tới việc bịt lỗ hổng phòng ngự của Fiorentina thay vì đá tự do cởi mở.",
+     "nang": "thap",
+     "trang": "tuttomercatoweb.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIvmIeM0qgl3HBQV0Yrj2T9fyinSgXA6XlvxjHxYOeXq82fzYrjo5fFDZlNQdzEoIcBsCNu5JzbKlZ22MBrvzKc23JsgkMyJTf5liELDCjqp8bhDLmnNWJyk6XNogeCeWB2yJc_n-9-nBIMc1dGkgI5WCuWbxk_XS1Kc4yuLmXsb0ai6DfaiGxocCiyUpFJdgMqSTaKaUGeBAnyA2veN68aH8=",
      "ngay": "2026-12-30",
-     "trich": "Recent meetings between these two sides tend to be competitive and tightly contested, historically averaging roughly 2.8 goals per match",
-     "so_nguon": 5
+     "trich": "Credo che l'intervista del nostro direttore sportivo [Fabio Paratici, ndr] sia stata incisiva. Ci dobbiamo prendere tutti le responsabilità di questo momento tutti assieme. Andiamo più forte e nessuno è al di sopra della Fiorentina. Questa è la cosa più importante.",
+     "so_nguon": 3
     }
    ],
    "trai_chieu": [
@@ -860,55 +1286,57 @@
      "keo": [
       "K1"
      ],
-     "noi_dung": "Fiorentina thủng lưới rất nhiều mùa này: trung bình nhận 2,07–2,12 bàn/trận (đã thủng 17 bàn trên sân nhà), mới thua Bologna 1-3 (20/12, HT 1-0, góc 5-5) và thắng Cagliari 3-1 (07/12, HT 2-1, góc 8-3).",
-     "trang": "soccerway.com / apwin.com / acffiorentina.com",
-     "ngay": "2026-12-20",
-     "trich": "Fiorentina Goal Stats: Average roughly 1.33 goals scored per match while conceding heavily at around 2.07 to 2.12 goals per match"
+     "noi_dung": "Fiorentina phòng ngự rất tệ (thủng lưới 34 bàn/16 trận, TB 2,13 bàn thua/trận), 70%–81% số trận của Fiorentina nổ Over 2,5 và đón Marin Pongračić cùng Alieu Njie trở lại, trong khi Mateo Pellegrino có 7 bàn/16 trận. Lazio dẫn đầu bảng với 40 bàn/16 trận (vừa thắng Frosinone 6-2 ngày 18/12, góc 5-4=9; Roma 2-1 ngày 13/12, góc 2-13=15; hòa Atalanta 2-2 ngày 06/12, góc 8-3=11) và đón Kenneth Taylor, Nicolò Rovella bình phục. Vanoli cũng tuyên bố tin đội có thể chơi một trận lớn.",
+     "trang": "tuttomercatoweb.com",
+     "ngay": "2026-12-30",
+     "trich": "La Supercoppa è la ciliegina sulla torta e gli ha dato una spinta ulteriore di autostima. Una squadra forte, ma sappiamo che nel calcio tutto è possibile e che volere è potere. Possiamo fare una grande partita",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8Vh-cchHCyHcrD4n3Ub9swt3X_dbTFv3uhkTszMiyh_PD2G1nAepO6MONEkVs0MJhjZHZSM-YN--VT_eNubk1Mect154C1HSXBwHmCC84hzCWR9VZ8f-MLuCCzD27JXHyp1EC9H6SCOZowApyGKNQ_JukGQIbEo0MghNRZqghotq5zYVS1_UYBrprloaK2JFacAGQocd0y_RyddijADEn0N8="
     },
     {
      "keo": [
       "K1"
      ],
-     "noi_dung": "Lazio đang dẫn đầu Serie A (42 điểm, 13T-3H-0B), ghi trung bình hơn 2,2 bàn/trận và vừa vùi dập Frosinone 2-6 (18/12) cũng như hòa Atalanta 2-2 (06/12, HT 1-2, góc 8-3). Mô hình apwin.com đánh giá 76% khả năng Over 2.5 và BTTS.",
-     "trang": "statz.ai / apwin.com / sololalazio.it",
-     "ngay": "2026-12-30",
-     "trich": "Pre-match analytics heavily favored high-scoring indicators for their matchups, with historical and current season metrics pointing to roughly a 76% chance of Over 2.5 Goals and a 76% probability for Both Teams to Score (BTTS)"
-    },
-    {
-     "keo": [
-      "K1"
-     ],
-     "noi_dung": "Họp báo Paolo Vanoli (câu ngược ý): Vanoli khẳng định Fiorentina vẫn có thể chơi sòng phẳng tạo bất ngờ dù gặp đội đầu bảng.",
-     "trang": "firenzedintorni.it",
-     "ngay": "2026-12-30",
-     "trich": "nel calcio tutto è possibile, volere è potere; possiamo fare una grande partita"
+     "noi_dung": "Trước trận thắng Inter 2-1 ở Supercoppa, HLV Gennaro Gattuso từng nhấn mạnh Lazio không chơi co cụm bị động mà chủ động đẩy đối thủ lùi sâu.",
+     "trang": "fcinternews.it",
+     "ngay": "2026-12-22",
+     "trich": "Se ti metti nel capanno, ti fanno male ugualmente. Speriamo di fare soffrire e far correre all'indietro i giocatori dell'Inter",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw0dSt0kXLySSXEk-eHseJ2ichofCu7uvAqZ5cWRGoF6S6GjtMQy2N8fWWjLZpDTMzDq6KBNu0GzqrdwyEnO23Kdz1GdLDODDFfVCttYBfReyEwEgHIGzI8fl_4K8cuaL3SnvH9R5xIIWzlDfx-BuO12zMeetXzEub8iU5iGaCElFQdeQYy1s1QuUGzCWLe6cxyA=="
     }
    ],
    "mau_thuan": [
     {
-     "noi_dung": "Tình trạng Marin Pongračić: lazionews.eu và fantapazz.com vẫn liệt kê Pongračić trong nhóm chấn thương vắng mặt (indisponibili), nhưng sosfanta.com, tufutbolero.com và xác nhận của HLV Paolo Vanoli cho biết trung vệ Croatia đã bình phục hoàn toàn và tập lại bình thường cùng đội.",
-     "nguon_1": "lazionews.eu / fantapazz.com",
-     "nguon_2": "sosfanta.com / tufutbolero.com"
+     "noi_dung": "sky.it viết tên trung vệ chấn thương của Lazio là 'Matěj Šutalo', trong khi laziopress.it và tufutbolero.com ghi đúng là Josip Šutalo.",
+     "nguon_1": "sky.it",
+     "nguon_2": "laziopress.it / tufutbolero.com"
     },
     {
-     "noi_dung": "Giờ thi đấu ngày 02/01/2027: acffiorentina.com, goal.com và assopoker.com ghi 15:00 CET (21:00 giờ VN), trong khi lịch tháng 1 trên laziopress.it ghi 14:00 CET.",
-     "nguon_1": "acffiorentina.com / goal.com",
-     "nguon_2": "laziopress.it"
+     "noi_dung": "eaglepredict.com vẫn nhắc tên Moise Kean như mũi nhọn của Fiorentina, nhưng dữ liệu đội hình và thống kê Serie A 2026/27 (wikipedia.org, soccerway.com, statz.ai) xác nhận Moise Kean đã rời sang CLB khác (như Como) và Mateo Pellegrino là trung phong chủ lực của Fiorentina.",
+     "nguon_1": "eaglepredict.com",
+     "nguon_2": "wikipedia.org / soccerway.com / fotmob.com"
     }
    ],
    "thieu": [
-    "Họp báo chính thức ngày 30/12 của Gennaro Gattuso chưa diễn ra (câu tìm đã thử: 'Gennaro Gattuso Fiorentina Lazio conferenza stampa 30 dicembre 31 dicembre 2026').",
-    "Số phạt góc tách riêng chỉ cho Hiệp 1 của các trận Fiorentina-Cagliari 3-1, Fiorentina-Bologna 1-3, Parma-Fiorentina 1-0, Napoli-Fiorentina 1-1, Frosinone-Lazio 2-6, Lazio-Roma 2-1, Lazio-Atalanta 2-2, Inter-Lazio 1-2, Torino-Lazio 1-2 không tách công khai trên bảng thống kê phổ thông, chỉ có tổng góc cả trận (các câu tìm đã thử: 'Fiorentina Cagliari 3-1 Fiorentina Bologna 1-3 dicembre 2026 primo tempo calci d angolo', 'Parma Fiorentina 1-0 13 dicembre 2026 primo tempo calci d angolo', 'Fiorentina Napoli Coppa Italia dicembre 2026 risultato primo tempo calci d angolo', 'Frosinone Lazio 2-6 Lazio Roma 2-1 Inter Lazio 1-2 dicembre 2026 primo tempo calci d angolo', 'Lazio Atalanta 2-2 6 dicembre 2026 primo tempo calci d angolo', 'Torino Lazio 1-2 28 novembre 2026 primo tempo calci d angolo', 'Napoli Lazio 1-1 8 novembre 2026 primo tempo calci d angolo')."
+    {
+     "muc": "Nội dung họp báo trước trận của HLV Gennaro Gattuso (được lên lịch 12:45 giờ Ý ngày 01/01/2027, tức 18:45 giờ Việt Nam — chưa diễn ra tại thời điểm 06:52 01/01/2027 giờ Việt Nam) và số phạt góc riêng hiệp 1 của các trận Lazio/Fiorentina tháng 12",
+     "da_thu_tim": [
+      "\"Gennaro Gattuso\" Lazio Fiorentina conferenza stampa dichiarazioni dicembre 2026 OR gennaio 2027",
+      "Lazio Fiorentina 2026 2027 Gennaro Gattuso conferenza stampa 1 gennaio 2027 OR vigilia",
+      "\"Gennaro Gattuso\" Lazio Inter Supercoppa 22 dicembre 2026 dichiarazioni stanchezza infortuni Fiorentina",
+      "Frosinone 2-6 Lazio Lazio 2-1 Roma Lazio 2-2 Atalanta dicembre 2026 primo tempo calci d'angolo",
+      "Fiorentina 1-3 Bologna 20 dicembre 2026 calci d'angolo corner statistiche tabellino"
+     ],
+     "ghi_chu": "Đã lấy được lịch họp báo Gattuso 12:45 01/01/2027, phát biểu gần nhất của Gattuso ngày 22/12/2026 và đầy đủ số phạt góc cả trận của các trận tháng 12 (Frosinone 9, Roma 15, Atalanta 11, Inter 11, Bologna 10, Parma 7, Cagliari 11)."
+    }
    ],
    "kha_nang_thua": {
-    "K1": 41
+    "K1": 45
    },
    "nguy_nhat": "K1",
-   "vi_sao_chon": "Trận 3 chỉ có 1 kèo K1 (Tài 3 bàn, giá 2.0). Xác suất thua hẳn (<=2 bàn) ở mức 41%: sở dĩ thấp hơn Trận 1 (54%) và Trận 2 (46%) là vì mốc 3,0 bàn được hoàn tiền nếu trận có đúng 3 bàn (ví dụ 1-2 hoặc 2-1) và Lazio đang ghi >2,2 bàn/trận trước một Fiorentina thủng >2 bàn/trận. Tuy nhiên rủi ro mất trắng tiền vẫn rất đáng kể do Fiorentina mất Oulaï, nghi ngờ Pedro Gonçalves, lục đục vụ Mastantuono, đón lại Pongračić, còn Lazio hướng tâm trí về đại chiến Inter ngày 06/01 và từng thua 1-0 tại Franchi hồi tháng 4/2026."
+   "vi_sao_chon": "Trận chỉ có một kèo Tài 3 bàn (giá 1.971): dù Lazio ghi 40 bàn/16 trận và Fiorentina thủng 34 bàn/16 trận, mốc 3,0 buộc phải có từ 4 bàn mới thắng (3 bàn chỉ hòa tiền), trong khi tỉ lệ Over 3,5 của Lazio chỉ 27%–31%, 5/6 H2H gần nhất không vượt 3 bàn, Fiorentina mất Oulaï và cả hai chuẩn bị đại chiến Inter / Milan ngày 06/01."
   },
-  "so_lan_tim_nhom": 92,
-  "vong": 1,
+  "so_lan_tim_nhom": 140,
+  "vong": 2,
   "con_loi": [],
-  "luc": "2026-12-30T23:17+07:00"
+  "luc": "2027-01-01T06:58+07:00"
  }
 ]
