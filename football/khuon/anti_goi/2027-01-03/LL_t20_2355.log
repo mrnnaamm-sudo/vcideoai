@@ -1,0 +1,11 @@
+
+Lệch Anti↔máy: C39.2 Real Sociedad–Osasuna btts: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.5 1.667/2.3); C39.2 Real Sociedad–Osasuna tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 6.5 1.877/1.901); C39.2 Real Sociedad–Osasuna tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 3.5 1.87/1.909); C39.2 Real Sociedad–Osasuna hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 1.82/2.08); C39.2 Real Sociedad–Osasuna tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 2.04/1.826)
+=== vòng 1 rc=0
+Đã hoàn thiện gói T−20 cho trận **Real Sociedad – Osasuna** trong [LL_t20_2355.json](file:///home/user/vcideoai/football/khuon/anti_goi/2027-01-03/LL_t20_2355.json), giữ nguyên toàn bộ phần máy dựng sẵn và đối chiếu mốc gốc từ [LL_truoc_1028.json](file:///home/user/vcideoai/football/khuon/anti_goi/2027-01-03/LL_truoc_1028.json):
+
+- **Đội hình chính thức (`chinh_thuc`)**: đủ 11 đá chính + 12 dự bị cho cả hai đội (Real Sociedad: Igor Zubeldia và Takefusa Kubo đá chính thay Mamadou Sarr và Gonçalo Guedes so với `xi_fotmob`; Osasuna: khớp 11 cái tên với `xi_fotmob`, Diego Rico đá hậu vệ trái).
+- **Trọng tài / VAR, BXH, lịch & lực lượng**: bổ sung đầy đủ tổ trọng tài/VAR (VAR Raúl Martín González Francés, AVAR Juan Luis Pulido Santana), ClubElo (#61–62 vs #114–115; xác suất ~53% / ~27–28% / ~19%), trận kế của Real Sociedad gặp Antequera CF ở Copa del Rey (06/01) và Osasuna gặp Barcelona ở LaLiga (11/01, đã bị loại khỏi Copa del Rey), cùng tin vắng mặt/hồi phục chi tiết.
+- **So sánh T−20 (`t20.keo_goc`)**: Tài/Xỉu bàn FT giảm từ `3.0` xuống `2.75` (`−0,25 bàn`), Tài/Xỉu góc H1 tăng từ `4.5` lên `5.0` (`+0,50 góc`); 4 thị trường còn lại (`chc -2.5`, `hc -0.75`, `cor 10.5`, `card 5.0`) giữ nguyên mốc.
+
+1 trận, 33 mục thiếu, [football/khuon/anti_goi/2027-01-03/LL_t20_2355.json](file:///home/user/vcideoai/football/khuon/anti_goi/2027-01-03/LL_t20_2355.json)
+
