@@ -24,6 +24,13 @@ TRUNG = ('Giá từ lúc phân tích', 'Vận may', 'Anti tìm lý do thua')    
 
 
 def huong_gia(o):
+    """Hướng giá kèm chữ Nam chọn 28/12 21:06 cho GIÁ CHẠY: Đáng xem (dấu hiệu 1, 3), Cẩn thận (dấu hiệu 2). Dấu hiệu 3 không phải tin xấu nên không tô đỏ."""
+    mau, chu = _huong_gia(o)
+    n = GC.nhom(o.get('gia_chay'))
+    return (VUA if n == 3 and mau == XAU else mau), (f'**{GC.NHAN[n]}:** ' if n in GC.NHAN else '') + chu
+
+
+def _huong_gia(o):
     """Gộp giá từ lúc phân tích, biến động bốn nhà, giá chạy từ lúc mở, đường giá trong ngày và nhãn có tin hay không."""
     t, d = o.get('truoc_chot') or {}, []
     dau = lambda x, nguong: d.append(1 if x >= nguong else -1 if x <= -nguong else 0)

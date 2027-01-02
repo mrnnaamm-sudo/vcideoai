@@ -4635,6 +4635,8 @@ def _ca_the_keo():
     ok = ds == goc and ra[0].startswith('KÈO CHÍNH: 1 kèo A/B') and m.count('Lý do:') == 1 and '(C → B)' in m and ra[-1] == '--- XONG THẺ KÈO ---'
     ok &= all(f'**{n}:**' in m for n in T.NHOM) and m.count('giá chạy về phía mình') == 1 and '🔴 nghi bịp' in m and '🔴 chưa đủ giá' in m and '38 thắng 14 thua' in m and '⚪ độ dày giá' in m
     ok &= '👉 R thử: GIẢM còn 0,8R • nên lấy giá từ 2' in m and hong[-1] == ra[-1] and '⚪ thắng thua loại kèo' in '\n'.join(hong)
+    gc = lambda chay, hon: T.huong_gia(dict(o, odds=2.1, bd=None, gia_chay=dict(chay=chay, hon=hon)))
+    ok &= [(x[0], x[1].split(':')[0]) for x in (gc(-4, 3), gc(-4, 0), gc(4, 0))] == [('🟡', '**Đáng xem'), ('🔴', '**Cẩn thận'), ('🟡', '**Đáng xem')]
     ok &= T.huong_gia(dict(o, bd=dict(o['bd'], chay=-3.0)))[0] == '🟡' and T.huong_gia(dict(o, odds=2.1, bd=None))[0] == '🔴' and T.huong_gia({'mk': 'cor', 'side': 0, 'line': 9})[0] == '⚪'
     return bool(ok)
 CASES+=[('0','Thẻ kèo trong tin chốt (Nam 01/01/2027) – phần giống nhau gộp theo nhóm, hướng giá chỉ nói một lần, chỉ kèo B trở lên của khung đã chốt, không sửa hồ sơ',_ca_the_keo)]
