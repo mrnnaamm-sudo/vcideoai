@@ -1,0 +1,6945 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "t20",
+ "giai": "SA",
+ "ngay": "2027-01-02",
+ "thu_luc": "2027-01-02T20:26:24+07:00",
+ "ghi_chu": "Phần máy dựng sẵn (anti_may); Anti bổ sung phần web.",
+ "tran": [
+  {
+   "nha": "Fiorentina",
+   "khach": "Lazio",
+   "gio_da": "2027-01-02T21:00+07:00",
+   "ma_fotmob": "5749804",
+   "vong": "Serie A 2026/27 – Vòng 17",
+   "san": "Stadio Artemio Franchi (Florence, Ý – 43.147 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "4-3-3",
+     "xi": [
+      "David de Gea",
+      "Dodô",
+      "Radu Drăgușin",
+      "Luca Ranieri",
+      "Álex Jiménez",
+      "Cher Ndour",
+      "Nicolò Fagioli",
+      "Arthur Atta",
+      "Wilfried Gnonto",
+      "Mateo Pellegrino",
+      "Alieu Njie"
+     ],
+     "vang": [
+      {
+       "ten": "Pote",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Valde",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Christ Inao Oulaï",
+       "loai": "suspension",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Fabiano Parisi",
+       "loai": "injury",
+       "tro_lai": "Late January 2027"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "4-3-3",
+     "xi": [
+      "Christos Mandas",
+      "Romano Floriani",
+      "Diogo Leite",
+      "Oliver Provstgaard",
+      "Nuno Tavares",
+      "Davide Frattesi",
+      "Reda Belahyane",
+      "Kenneth Taylor",
+      "Gustav Isaksen",
+      "Tijjani Noslin",
+      "Mattia Zaccagni"
+     ],
+     "vang": [
+      {
+       "ten": "Alessio Furlanetto",
+       "loai": "injury",
+       "tro_lai": "Unknown"
+      },
+      {
+       "ten": "Danilho Doekhi",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Josip Šutalo",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Nicolò Rovella",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1698,
+    "khach": 1832,
+    "hang_nha": 124,
+    "hang_khach": 30,
+    "ce": {
+     "ghi_chu": "ClubElo hiển thị khoảng xác suất 23,6–25,7% (nhà) / 29,7–30,3% (hòa) / 44,6–46,2% (khách)"
+    }
+   },
+   "trong_tai": {
+    "ten": "Luca Pairetto",
+    "quoc_tich": "Ý",
+    "mau_12_thang": {
+     "tran": 25,
+     "vang_tb": 4.4,
+     "tb_giai": 3.64,
+     "do": 5,
+     "pen": null,
+     "loi_tb": 24.08
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Serie A 2026/27",
+      "tran": 6,
+      "vang_tb": 3.17,
+      "do": 0,
+      "pen": 0,
+      "loi_tb": 19.6
+     },
+     {
+      "pham_vi": "Serie B 2026/27",
+      "tran": 1,
+      "vang_tb": 5.0,
+      "do": 0,
+      "pen": 0,
+      "loi_tb": 22.0
+     }
+    ],
+    "su_nghiep": "250+ trận: ~0,45–0,47 pen/trận (118–120 pen)",
+    "to_var": "Trợ lý Imperiale, Lo Cicero; TT4 Zufferli; VAR Matteo Gariglio; AVAR Alberto Ghersini",
+    "ghi_chu": "Chi hội Nichelino (AIA công bố chính thức vòng 17 Serie A)"
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#17 (16tr: 3T-3H-10B, 21-34, 12đ)",
+      "san_nha": "#18 (8tr: 1T-3H-4B, 11-17, 6đ)",
+      "san_khach": "#16 (8tr: 2T-0H-6B, 10-17, 6đ)"
+     },
+     "muc_tieu_may": "cạnh tranh trụ hạng (suy từ BXH: kém đầu bảng 30 điểm, -21 điểm so với mốc suất đi tiếp/châu lục, +0 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#17 (12 điểm) (Serie A)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#1 (16tr: 13T-3H-0B, 40-15, 42đ)",
+      "san_nha": "#2 (8tr: 6T-2H-0B, 17-8, 20đ)",
+      "san_khach": "#1 (8tr: 7T-1H-0B, 23-7, 22đ)"
+     },
+     "muc_tieu_may": "giữ vị trí dẫn đầu và cạnh tranh chức vô địch (suy từ BXH: kém đầu bảng 0 điểm, +9 điểm so với mốc suất đi tiếp/châu lục, +30 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#1 (42 điểm) (Serie A)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 13.1,
+     "tran_ke": "Serie A gặp Milan ngày 06/01 (sau 4 ngày)",
+     "tran_ke_utc": "2027-01-05T19:45:00.000Z"
+    },
+    {
+     "nghi": 14.85,
+     "tran_ke": "Serie A gặp Inter ngày 07/01 (sau 5 ngày)",
+     "tran_ke_utc": "2027-01-06T19:45:00.000Z"
+    }
+   ],
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#17 Serie A – 16 trận 3T-3H-10B, 21-34 (-13), 12đ",
+     "vdqg": "#17 Serie A – 16 trận, 12đ, bằng điểm nhóm xuống hạng (#18 Udinese 12đ, hơn hiệu số -13 so với -15)",
+     "san": "#18 (8tr: 1T-3H-4B, 11-17, 6đ)",
+     "muc_tieu": "Đua trụ hạng khốc liệt dưới thời HLV Paolo Vanoli; cần điểm trước đội đầu bảng để thoát nhóm nguy hiểm (chưa giữ sạch lưới trận nào ở Serie A mùa này)"
+    },
+    "khach": {
+     "giai_dang_da": "#1 Serie A – 16 trận 13T-3H-0B, 40-15 (+25), 42đ",
+     "vdqg": "#1 Serie A – 16 trận, 42đ, hơn #2 Inter 5đ (37đ)",
+     "san": "#1 (8tr: 7T-1H-0B, 23-7, 22đ)",
+     "muc_tieu": "Bảo vệ ngôi đầu Serie A và duy trì mạch bất bại dưới thời HLV Gennaro Gattuso sau chức vô địch Siêu cúp Ý; bộ đôi trung vệ Diogo Leite & Provstgaard đều đang dính 4 thẻ vàng (nguy cơ treo giò trận gặp Inter vòng sau)"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T18:30:00+07:00",
+      "doi_thu": "Bologna",
+      "giai": "Serie A",
+      "san": "Nhà",
+      "ty_so": "1-3"
+     },
+     "ngay_nghi": 13.1,
+     "tran_ke": {
+      "thoi_gian": "2027-01-06T02:45:00+07:00",
+      "doi_thu": "Milan",
+      "giai": "Serie A",
+      "san": "Khách",
+      "cach_ngay": 3.24,
+      "ghi_chu": "Đã bị loại khỏi Coppa Italia vòng 1/8 (thua Napoli tháng 12/2026)"
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-23T03:00:00+07:00",
+      "doi_thu": "Inter",
+      "giai": "Supercoppa Italiana – Chung kết",
+      "san": "Khách",
+      "ty_so": "2-1"
+     },
+     "ngay_nghi": 10.75,
+     "tran_ke": {
+      "thoi_gian": "2027-01-07T02:45:00+07:00",
+      "doi_thu": "Inter",
+      "giai": "Serie A",
+      "san": "Nhà",
+      "cach_ngay": 4.24,
+      "ghi_chu": "Lazio đá chung kết Siêu cúp Ý ngày 22/12/2026 21:00 CET (03:00 23/12 giờ VN) nên nghỉ thực tế 10,75 ngày (lich_may chỉ tính Serie A gặp Frosinone 19/12 là 14,85 ngày); không có trận Coppa Italia tháng 01/2027"
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "chinh_thuc",
+    "nha": {
+     "so_do": "4-3-3",
+     "xi": [
+      "David de Gea",
+      "Dodô",
+      "Radu Drăgușin",
+      "Viery",
+      "Álex Jiménez",
+      "Marco Brescianini",
+      "Nicolò Fagioli",
+      "Arthur Atta",
+      "Wilfried Gnonto",
+      "Mateo Pellegrino",
+      "Alieu Njie"
+     ],
+     "du_bi": [
+      "Luca Lezzerini",
+      "Oliver Christensen",
+      "Marin Pongračić",
+      "Luca Ranieri",
+      "Beto",
+      "Cher Ndour",
+      "Pote",
+      "Franco Mastantuono",
+      "Brando Mazzeo"
+     ],
+     "ghi_chu": "Chính thức (WhoScored, FirenzeViola, Violanews, Di Marzio): so với xi_fotmob dự kiến có 2 thay đổi trong XI – Viery đá thay Luca Ranieri (dự bị) và Marco Brescianini đá thay Cher Ndour (dự bị); đặc biệt Pote (Pedro Gonçalves) bình phục kịp thời để ngồi dự bị dù xi_fotmob.vang vẫn ghi vắng tới giữa 01/2027"
+    },
+    "khach": {
+     "so_do": "4-3-3",
+     "xi": [
+      "Christos Mandas",
+      "Romano Floriani",
+      "Diogo Leite",
+      "Oliver Provstgaard",
+      "Nuno Tavares",
+      "Davide Frattesi",
+      "Reda Belahyane",
+      "Kenneth Taylor",
+      "Gustav Isaksen",
+      "Tijjani Noslin",
+      "Mattia Zaccagni"
+     ],
+     "du_bi": [
+      "Edoardo Motta",
+      "Davide Renzetti",
+      "Luca Pellegrini",
+      "Fisayo Dele-Bashiru",
+      "Andrea Pinamonti",
+      "Matteo Cancellieri",
+      "Alfonso Pedraza",
+      "Adrian Przyborek",
+      "Manuel Lazzari",
+      "Danilo Cataldi",
+      "Ricardo Bordon",
+      "Federico Serra",
+      "Valerio Farcomeni",
+      "Adam Marušić",
+      "Albert Guðmundsson"
+     ],
+     "ghi_chu": "Chính thức (WhoScored, LaLazioSiamoNoi, Di Marzio, FirenzeViola): trùng 11/11 với xi_fotmob bản T−20; Nicolò Rovella (mỏi cơ) vắng mặt hoàn toàn khỏi danh sách thi đấu"
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Christ Inao Oulaï",
+      "loai": "suspension",
+      "trang_thai": "out",
+      "ly_do": "Án treo giò do thẻ vàng",
+      "ap_dung_giai": "Serie A"
+     },
+     {
+      "ten": "Fabiano Parisi",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương dây chằng chéo trước (ACL)",
+      "du_kien_tro_lai": "Cuối 01/2027"
+     },
+     {
+      "ten": "Valde",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi (Víctor Valdepeñas)",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Pote",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục chấn thương cổ chân/cơ (Pedro Gonçalves)",
+      "tap_lai": "Có tên trên ghế dự bị trận đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob.vang vẫn liệt kê vắng tới giữa 01/2027 nhưng đã kịp góp mặt trên băng ghế dự bị chính thức"
+     },
+     {
+      "ten": "Marin Pongračić",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục chấn thương cơ đùi",
+      "tap_lai": "Có tên trên ghế dự bị trận đấu ngày 02/01"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Danilho Doekhi",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ dép / bắp chân (soleus)",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Josip Šutalo",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi trái",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Alessio Furlanetto",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương đầu gối",
+      "du_kien_tro_lai": "Chưa xác định"
+     },
+     {
+      "ten": "Nicolò Rovella",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương / mỏi cơ gặp trong buổi tập trước trận, vắng mặt khỏi danh sách đăng ký thi đấu ngày 02/01",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Kenneth Taylor",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Đau cơ nhẹ ở Siêu cúp Ý",
+      "tap_lai": "Hồi phục hoàn toàn, đá chính từ đầu trận đấu ngày 02/01"
+     }
+    ]
+   },
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-20T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Bologna",
+      "ma_tran": "FM-5749793",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       5,
+       5
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       0.97,
+       1.84
+      ],
+      "sut": [
+       13,
+       12
+      ],
+      "trung_dich": [
+       7,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-14T00:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Parma",
+      "ma_tran": "FM-5749788",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       2,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.1,
+       0.63
+      ],
+      "sut": [
+       21,
+       13
+      ],
+      "trung_dich": [
+       3,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-08T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Cagliari",
+      "ma_tran": "FM-5749772",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       1
+      ],
+      "ft": [
+       3,
+       1
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       3.2,
+       0.23
+      ],
+      "sut": [
+       27,
+       5
+      ],
+      "trung_dich": [
+       11,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-29T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Udinese",
+      "ma_tran": "FM-5749768",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.47,
+       0.77
+      ],
+      "sut": [
+       7,
+       14
+      ],
+      "trung_dich": [
+       3,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-24T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Monza",
+      "ma_tran": "FM-5749756",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       3
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       7,
+       3
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.77,
+       1.62
+      ],
+      "sut": [
+       17,
+       13
+      ],
+      "trung_dich": [
+       8,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-09T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Juventus",
+      "ma_tran": "FM-5749742",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       1,
+       8
+      ],
+      "goc_ft": [
+       5,
+       12
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.1,
+       2.44
+      ],
+      "sut": [
+       22,
+       18
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-03T00:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Sassuolo",
+      "ma_tran": "FM-5749738",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       4,
+       2
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.39,
+       0.98
+      ],
+      "sut": [
+       15,
+       7
+      ],
+      "trung_dich": [
+       6,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-30T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Atalanta",
+      "ma_tran": "FM-5749722",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       5,
+       0
+      ],
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.51,
+       1.01
+      ],
+      "sut": [
+       26,
+       10
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Inter",
+      "ma_tran": "FM-5749714",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       1,
+       6
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.24,
+       3.14
+      ],
+      "sut": [
+       7,
+       33
+      ],
+      "trung_dich": [
+       2,
+       11
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-18T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Como",
+      "ma_tran": "FM-5749703",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       3,
+       4
+      ],
+      "goc_ft": [
+       11,
+       5
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.11,
+       1.59
+      ],
+      "sut": [
+       19,
+       16
+      ],
+      "trung_dich": [
+       7,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-10T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Genoa",
+      "ma_tran": "FM-5749693",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       3,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.82,
+       1.46
+      ],
+      "sut": [
+       13,
+       10
+      ],
+      "trung_dich": [
+       3,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-20T17:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Napoli",
+      "ma_tran": "FM-5749683",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.14,
+       1.4
+      ],
+      "sut": [
+       17,
+       13
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-12T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Venezia",
+      "ma_tran": "FM-5749679",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       1
+      ],
+      "ft": [
+       4,
+       2
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       4,
+       2
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.31,
+       0.49
+      ],
+      "sut": [
+       19,
+       10
+      ],
+      "trung_dich": [
+       10,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-05T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Torino",
+      "ma_tran": "FM-5749663",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.67,
+       0.58
+      ],
+      "sut": [
+       14,
+       7
+      ],
+      "trung_dich": [
+       6,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-29T23:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Frosinone",
+      "ma_tran": "FM-5749653",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       3
+      ],
+      "goc_h1": [
+       4,
+       2
+      ],
+      "goc_ft": [
+       8,
+       5
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.13,
+       1.11
+      ],
+      "sut": [
+       25,
+       12
+      ],
+      "trung_dich": [
+       4,
+       6
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-19T00:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Frosinone",
+      "ma_tran": "FM-5749794",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       6,
+       2
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.18,
+       2.68
+      ],
+      "sut": [
+       17,
+       21
+      ],
+      "trung_dich": [
+       10,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-13T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Roma",
+      "ma_tran": "FM-5749785",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       2,
+       13
+      ],
+      "vang": [
+       4,
+       6
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.14,
+       1.75
+      ],
+      "sut": [
+       6,
+       18
+      ],
+      "trung_dich": [
+       2,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-06T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Atalanta",
+      "ma_tran": "FM-5749776",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.1,
+       1.98
+      ],
+      "sut": [
+       15,
+       14
+      ],
+      "trung_dich": [
+       5,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-29T00:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Torino",
+      "ma_tran": "FM-5749767",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       4,
+       2
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.43,
+       1.1
+      ],
+      "sut": [
+       20,
+       12
+      ],
+      "trung_dich": [
+       4,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-21T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Lecce",
+      "ma_tran": "FM-5749755",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       9,
+       3
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.14,
+       0.78
+      ],
+      "sut": [
+       10,
+       10
+      ],
+      "trung_dich": [
+       6,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Napoli",
+      "ma_tran": "FM-5749746",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       5,
+       2
+      ],
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.86,
+       2.32
+      ],
+      "sut": [
+       15,
+       15
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-01T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Cagliari",
+      "ma_tran": "FM-5749736",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       0,
+       0
+      ],
+      "goc_ft": [
+       2,
+       2
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.02,
+       0.99
+      ],
+      "sut": [
+       11,
+       9
+      ],
+      "trung_dich": [
+       4,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-28T00:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Sassuolo",
+      "ma_tran": "FM-5749727",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       4,
+       2
+      ],
+      "ft": [
+       6,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       1,
+       2
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       3.57,
+       0.76
+      ],
+      "sut": [
+       16,
+       9
+      ],
+      "trung_dich": [
+       8,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Parma",
+      "ma_tran": "FM-5749715",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       5,
+       2
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.74,
+       0.81
+      ],
+      "sut": [
+       21,
+       10
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-19T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Juventus",
+      "ma_tran": "FM-5749705",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       7,
+       5
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.57,
+       0.75
+      ],
+      "sut": [
+       9,
+       9
+      ],
+      "trung_dich": [
+       3,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-11T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Monza",
+      "ma_tran": "FM-5749695",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       3,
+       1
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       7,
+       6
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.84,
+       1.76
+      ],
+      "sut": [
+       17,
+       14
+      ],
+      "trung_dich": [
+       7,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-20T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Venezia",
+      "ma_tran": "FM-5749689",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       1,
+       5
+      ],
+      "goc_ft": [
+       2,
+       7
+      ],
+      "vang": [
+       0,
+       6
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.64,
+       1.92
+      ],
+      "sut": [
+       12,
+       17
+      ],
+      "trung_dich": [
+       2,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-12T23:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Milan",
+      "ma_tran": "FM-5749674",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.01,
+       1.25
+      ],
+      "sut": [
+       8,
+       16
+      ],
+      "trung_dich": [
+       6,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-08T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Udinese",
+      "ma_tran": "FM-5749669",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       1,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.83,
+       0.85
+      ],
+      "sut": [
+       19,
+       10
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-31T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Genoa",
+      "ma_tran": "FM-5749655",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       4,
+       2
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.62,
+       0.42
+      ],
+      "sut": [
+       15,
+       8
+      ],
+      "trung_dich": [
+       2,
+       1
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2026-04-14T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-4803352",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2026-01-08T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-4803220",
+      "ft": [
+       2,
+       2
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       7,
+       0
+      ],
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       3,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2025-01-27T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-4535333",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       14,
+       2
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2024-09-22T17:30+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-4535292",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       5
+      ],
+      "goc_ft": [
+       3,
+       10
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2024-02-27T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-4230786",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       11,
+       2
+      ],
+      "goc_ft": [
+       13,
+       2
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2023-10-31T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-4230628",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       0,
+       2
+      ],
+      "goc_ft": [
+       0,
+       4
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2023-01-30T00:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-3919244",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2022-10-11T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-3919171",
+      "ft": [
+       0,
+       4
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       9,
+       2
+      ],
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2022-02-06T02:50+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-3657245",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       2,
+       5
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2021-10-28T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-3657087",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2021-05-09T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-3428860",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       7
+      ],
+      "vang": [
+       4,
+       7
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2021-01-06T21:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-3428850",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       9
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2020-06-28T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-3135736",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       5,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2019-10-28T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-3135509",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       3
+      ],
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2019-03-11T02:30+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-2847756",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       7
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Artemio Franchi"
+     },
+     {
+      "thoi_gian": "2018-10-07T20:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-2846916",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       5,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico"
+     },
+     {
+      "thoi_gian": "2018-04-19T01:50+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-2588650",
+      "ft": [
+       3,
+       4
+      ],
+      "h1": [
+       2,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       0,
+       8
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       1
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2017-12-27T03:00+07:00",
+      "giai": "Coppa Italia",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-2682271",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       7
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2017-11-27T00:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-2588454",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       5
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2017-05-13T23:05+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-2320030",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       6
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2016-12-19T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-2320020",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       5
+      ],
+      "vang": [
+       1,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2016-05-16T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-2060639",
+      "ft": [
+       2,
+       4
+      ],
+      "h1": [
+       1,
+       3
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       4
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2016-01-10T00:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-2060629",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2015-03-10T01:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-1786263",
+      "ft": [
+       4,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2014-10-19T17:30+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-1786034",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       4
+      ],
+      "vang": [
+       1,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2014-03-03T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-1536775",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       6
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2013-10-07T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-1536585",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       1
+      ],
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2013-03-11T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-1287239",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2012-10-28T21:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-1287049",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       2
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2012-02-27T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-1083388",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2011-10-02T20:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-1083002",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       3
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Artemio Franchi, Firenze"
+     },
+     {
+      "thoi_gian": "2011-01-30T00:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Lazio",
+      "khach": "Fiorentina",
+      "ma_tran": "FM-888377",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       2
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico, Rome"
+     },
+     {
+      "thoi_gian": "2010-09-18T23:00+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Fiorentina",
+      "khach": "Lazio",
+      "ma_tran": "FM-888186",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Artemio Franchi, Firenze"
+     }
+    ],
+    "do_phu": "33 trận chính thức (FotMob), 31/33 có góc FT, 6/33 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 1.935,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.885
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.386,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 2.9
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 1.645,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 2.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 thẻ",
+     "gia1": 2.29,
+     "cua2": "Xỉu 5,5 thẻ",
+     "gia2": 1.613
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 6.0,
+     "cua1": "Tài 6 thẻ",
+     "gia1": 3.05,
+     "cua2": "Xỉu 6 thẻ",
+     "gia2": 1.355
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": 0.5,
+     "cua1": "Fiorentina +0,5 góc",
+     "gia1": 1.952,
+     "cua2": "Lazio -0,5 góc",
+     "gia2": 1.862
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Fiorentina -0,5 góc",
+     "gia1": 2.38,
+     "cua2": "Lazio +0,5 góc",
+     "gia2": 1.546
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": 0.0,
+     "cua1": "Fiorentina 0 góc",
+     "gia1": 2.17,
+     "cua2": "Lazio 0 góc",
+     "gia2": 1.667
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": 1.0,
+     "cua1": "Fiorentina +1 góc",
+     "gia1": 1.73,
+     "cua2": "Lazio -1 góc",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": 1.5,
+     "cua1": "Fiorentina +1,5 góc",
+     "gia1": 1.578,
+     "cua2": "Lazio -1,5 góc",
+     "gia2": 2.3
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.833,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.01
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.481,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.6
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.606,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.32
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.04,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.794
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.26,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.629
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.917,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.862
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.617,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.21
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.26,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.592
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Fiorentina +0,5",
+     "gia1": 1.901,
+     "cua2": "Lazio -0,5",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Fiorentina -0,5",
+     "gia1": 3.59,
+     "cua2": "Lazio +0,5",
+     "gia2": 1.329
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Fiorentina -0,25",
+     "gia1": 3.16,
+     "cua2": "Lazio +0,25",
+     "gia2": 1.398
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Fiorentina 0",
+     "gia1": 2.72,
+     "cua2": "Lazio 0",
+     "gia2": 1.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Fiorentina +0,25",
+     "gia1": 2.18,
+     "cua2": "Lazio -0,25",
+     "gia2": 1.763
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Fiorentina +0,75",
+     "gia1": 1.685,
+     "cua2": "Lazio -0,75",
+     "gia2": 2.31
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Fiorentina +1",
+     "gia1": 1.478,
+     "cua2": "Lazio -1",
+     "gia2": 2.83
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 1.25,
+     "cua1": "Fiorentina +1,25",
+     "gia1": 1.391,
+     "cua2": "Lazio -1,25",
+     "gia2": 3.2
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 1.5,
+     "cua1": "Fiorentina +1,5",
+     "gia1": 1.331,
+     "cua2": "Lazio -1,5",
+     "gia2": 3.57
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 1.826,
+     "cua2": "Xỉu 3",
+     "gia2": 2.09
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.221,
+     "cua2": "Xỉu 2",
+     "gia2": 4.61
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.376,
+     "cua2": "Xỉu 2,25",
+     "gia2": 3.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.535,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.62
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.649,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.06,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.833
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.29,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.676
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 2.64,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.521
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 4.0,
+     "cua1": "Tài 4",
+     "gia1": 3.25,
+     "cua2": "Xỉu 4",
+     "gia2": 1.372
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.478,
+     "cua2": "BTTS Không",
+     "gia2": 2.79
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_hc",
+     "moc": -0.5,
+     "cua1": "Fiorentina -0,5 thẻ",
+     "gia1": 2.02,
+     "cua2": "Lazio +0,5 thẻ",
+     "gia2": 1.741
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_hc",
+     "moc": -1.0,
+     "cua1": "Fiorentina -1 thẻ",
+     "gia1": 2.55,
+     "cua2": "Lazio +1 thẻ",
+     "gia2": 1.457
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Fiorentina 0 thẻ",
+     "gia1": 1.581,
+     "cua2": "Lazio 0 thẻ",
+     "gia2": 2.24
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Fiorentina",
+     "gia1": 2.02,
+     "cua2": "Lazio",
+     "gia2": 2.85,
+     "hoa": 4.22
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Fiorentina 0 góc H1",
+     "gia1": 2.0,
+     "cua2": "Lazio 0 góc H1",
+     "gia2": 1.775
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc_h1",
+     "moc": -0.5,
+     "cua1": "Fiorentina -0,5 góc H1",
+     "gia1": 2.35,
+     "cua2": "Lazio +0,5 góc H1",
+     "gia2": 1.543
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc_h1",
+     "moc": 0.5,
+     "cua1": "Fiorentina +0,5 góc H1",
+     "gia1": 1.685,
+     "cua2": "Lazio -0,5 góc H1",
+     "gia2": 2.1
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Fiorentina +0,25 H1",
+     "gia1": 1.84,
+     "cua2": "Lazio -0,25 H1",
+     "gia2": 2.06
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Fiorentina -0,25 H1",
+     "gia1": 3.17,
+     "cua2": "Lazio +0,25 H1",
+     "gia2": 1.382
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Fiorentina 0 H1",
+     "gia1": 2.48,
+     "cua2": "Lazio 0 H1",
+     "gia2": 1.581
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.5,
+     "cua1": "Fiorentina +0,5 H1",
+     "gia1": 1.571,
+     "cua2": "Lazio -0,5 H1",
+     "gia2": 2.5
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.75,
+     "cua1": "Fiorentina +0,75 H1",
+     "gia1": 1.373,
+     "cua2": "Lazio -0,75 H1",
+     "gia2": 3.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Fiorentina",
+     "gia1": 3.65,
+     "cua2": "Lazio",
+     "gia2": 2.03,
+     "hoa": 3.91
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Fiorentina",
+     "gia1": 3.91,
+     "cua2": "Lazio",
+     "gia2": 2.52,
+     "hoa": 2.63
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 1.862,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 2.0
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.328,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 3.4
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.472,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 2.73
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 2.23,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.676
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.75,
+     "cua1": "Tài 1,75 H1",
+     "gia1": 2.73,
+     "cua2": "Xỉu 1,75 H1",
+     "gia2": 1.467
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.699,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.22
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 3.19,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.361
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.37,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.617
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.27,
+     "cua2": "Xỉu 0,5",
+     "gia2": 3.86
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 1.676,
+     "cua2": "Xỉu 4,5",
+     "gia2": 2.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 1.893,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.893
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_the_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.2,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.625
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_the_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.806,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.935
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "FanDuel",
+     "thoi_diem": "2027-01-02T20:26:00+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.51,
+     "cua2": "BTTS Không",
+     "gia2": 2.52,
+     "nguon": "fanduel.com (-196 / +152 quy đổi thập phân)"
+    }
+   ],
+   "t20": {
+    "chup_gia_luc": "2027-01-02T20:25:43+07:00",
+    "keo_goc": [
+     {
+      "tt": "hc",
+      "moc_goc": 0.5,
+      "gia_moc_goc": [
+       1.901,
+       2.03
+      ],
+      "moc_chinh_hien_tai": 0.5,
+      "gia_moc_chinh": [
+       1.901,
+       2.03
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "tot",
+      "moc_goc": 3.0,
+      "gia_moc_goc": [
+       1.826,
+       2.09
+      ],
+      "moc_chinh_hien_tai": 3.0,
+      "gia_moc_chinh": [
+       1.826,
+       2.09
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "cor",
+      "moc_goc": 10.0,
+      "gia_moc_goc": [
+       2.04,
+       1.794
+      ],
+      "moc_chinh_hien_tai": 9.5,
+      "gia_moc_chinh": [
+       1.833,
+       2.01
+      ],
+      "lech": "−0,50 góc"
+     },
+     {
+      "tt": "h1",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       1.917,
+       1.862
+      ],
+      "moc_chinh_hien_tai": 4.5,
+      "gia_moc_chinh": [
+       1.917,
+       1.862
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "card",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       1.645,
+       2.23
+      ],
+      "moc_chinh_hien_tai": 5.0,
+      "gia_moc_chinh": [
+       1.935,
+       1.885
+      ],
+      "lech": "+0,50 thẻ"
+     },
+     {
+      "tt": "chc",
+      "moc_goc": 0.0,
+      "gia_moc_goc": [
+       2.17,
+       1.667
+      ],
+      "moc_chinh_hien_tai": 0.5,
+      "gia_moc_chinh": [
+       1.952,
+       1.862
+      ],
+      "lech": "+0,50 góc"
+     }
+    ]
+   },
+   "pinnacle_mo": [
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "chc_h1",
+    "h1",
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "btts"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "3-3-9",
+      "ban": "21-30",
+      "ban_tb": [
+       1.4,
+       2.0
+      ],
+      "h1": "8-15",
+      "xg_tb": [
+       1.73,
+       1.29
+      ],
+      "sut_tb": 17.47,
+      "trung_dich_tb": 5.6,
+      "goc_tb": [
+       5.2,
+       4.53,
+       9.73
+      ],
+      "goc_h1_tb": 4.2,
+      "vang_tb": [
+       2.0,
+       2.13,
+       4.13
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "3-3-9",
+      "ban": "21-30",
+      "ban_tb": [
+       1.4,
+       2.0
+      ],
+      "h1": "8-15",
+      "xg_tb": [
+       1.73,
+       1.29
+      ],
+      "sut_tb": 17.47,
+      "trung_dich_tb": 5.6,
+      "goc_tb": [
+       5.2,
+       4.53,
+       9.73
+      ],
+      "goc_h1_tb": 4.2,
+      "vang_tb": [
+       2.0,
+       2.13,
+       4.13
+      ]
+     },
+     "cung_san": {
+      "so_tran": 8,
+      "t_h_b": "1-3-4",
+      "ban": "11-17",
+      "ban_tb": [
+       1.38,
+       2.12
+      ],
+      "h1": "5-8",
+      "xg_tb": [
+       1.85,
+       1.27
+      ],
+      "sut_tb": 20.38,
+      "trung_dich_tb": 6.12,
+      "goc_tb": [
+       6.5,
+       5.25,
+       11.75
+      ],
+      "goc_h1_tb": 5.12,
+      "vang_tb": [
+       1.88,
+       2.12,
+       4.0
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "12-3-0",
+      "ban": "39-15",
+      "ban_tb": [
+       2.6,
+       1.0
+      ],
+      "h1": "19-6",
+      "xg_tb": [
+       1.78,
+       1.34
+      ],
+      "sut_tb": 14.07,
+      "trung_dich_tb": 5.07,
+      "goc_tb": [
+       5.2,
+       4.47,
+       9.67
+      ],
+      "goc_h1_tb": 4.53,
+      "vang_tb": [
+       1.47,
+       2.67,
+       4.13
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "12-3-0",
+      "ban": "39-15",
+      "ban_tb": [
+       2.6,
+       1.0
+      ],
+      "h1": "19-6",
+      "xg_tb": [
+       1.78,
+       1.34
+      ],
+      "sut_tb": 14.07,
+      "trung_dich_tb": 5.07,
+      "goc_tb": [
+       5.2,
+       4.47,
+       9.67
+      ],
+      "goc_h1_tb": 4.53,
+      "vang_tb": [
+       1.47,
+       2.67,
+       4.13
+      ]
+     },
+     "cung_san": {
+      "so_tran": 7,
+      "t_h_b": "6-1-0",
+      "ban": "22-7",
+      "ban_tb": [
+       3.14,
+       1.0
+      ],
+      "h1": "10-2",
+      "xg_tb": [
+       2.01,
+       1.48
+      ],
+      "sut_tb": 15.43,
+      "trung_dich_tb": 5.57,
+      "goc_tb": [
+       5.14,
+       4.29,
+       9.43
+      ],
+      "goc_h1_tb": 5.0,
+      "vang_tb": [
+       1.14,
+       2.57,
+       3.71
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 33,
+      "doi_nha_t_h_b": "9-5-19",
+      "cung_chu_nha": 16,
+      "ban_tb": 2.67,
+      "goc_ft_tb": 9.77,
+      "co_goc_ft": 31,
+      "goc_h1_tb": 6.0,
+      "co_goc_h1": 6,
+      "the_quy_doi_tb": 5.91,
+      "co_the": 33
+     },
+     "nam_nam": {
+      "so_tran": 9,
+      "doi_nha_t_h_b": "4-2-3",
+      "cung_chu_nha": 5,
+      "ban_tb": 2.67,
+      "goc_ft_tb": 10.44,
+      "co_goc_ft": 9,
+      "goc_h1_tb": 6.0,
+      "co_goc_h1": 6,
+      "the_quy_doi_tb": 5.89,
+      "co_the": 9
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2023-01-30 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-10-11 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-02-06 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-10-28 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-05-09 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-01-06 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-06-28 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-10-28 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-03-11 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-10-07 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-04-19 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-12-27 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-11-27 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-05-13 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-12-19 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-05-16 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-01-10 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-03-10 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-10-19 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-03-03 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-10-07 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-03-11 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-03-11 Lazio–Fiorentina: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-10-28 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-10-28 Fiorentina–Lazio: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-02-27 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-10-02 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-01-30 Lazio–Fiorentina: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2010-09-18 Fiorentina–Lazio: FotMob không có goc_h1"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có số phạt đền cho đúng cửa sổ 25 trận 12 tháng của Luca Pairetto trên nguồn công khai (mùa 2026/27: Serie A 0 pen/6tr, Serie B 0 pen/1tr; sự nghiệp ~0,45–0,47 pen/trận)"
+    },
+    {
+     "muc": "keo_them.btts",
+     "ly_do": "Chỉ tìm được 1 nhà cái ngoài Pinnacle có đủ 2 cửa thập phân rõ ràng lúc T−20 là FanDuel (1.51/2.52); đã thử oddschecker.com, oddsportal.com, oddspedia.com, bet365, stoiximan.gr, yesplay.bet, sportsgambler.com nhưng chưa đủ nhà cái thứ 2 có bảng giá 2 cửa thập phân công khai (đã có giá máy Pinnacle)"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Không lấy được giá đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Không lấy được giá đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Không lấy được bảng giá chấp châu Á H1 đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Không lấy được bảng giá Tài/Xỉu bàn H1 đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    }
+   ],
+   "may_luc": "2027-01-02T20:25:43+07:00",
+   "doi_chieu_39": [
+    "C39.2 Fiorentina–Lazio btts: FanDuel 1.51/2.52 lệch Pinnacle 1.478/2.79 > 0,15",
+    "C39.2 Fiorentina–Lazio tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 1.893/1.893)",
+    "C39.2 Fiorentina–Lazio tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 1.676/2.13)",
+    "C39.2 Fiorentina–Lazio hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.25 1.84/2.06)",
+    "C39.2 Fiorentina–Lazio tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 1.862/2.0)"
+   ]
+  },
+  {
+   "nha": "Torino",
+   "khach": "Venezia",
+   "gio_da": "2027-01-02T21:00+07:00",
+   "ma_fotmob": "5749808",
+   "vong": "Serie A 2026/27 – Vòng 17",
+   "san": "Stadio Olimpico Grande Torino (Turin, Ý – 28.177 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "3-5-2",
+     "xi": [
+      "Lucas Perri",
+      "Saúl Coco",
+      "Eray Cömert",
+      "Pietro Comuzzo",
+      "Nathan Patterson",
+      "Gvidas Gineitis",
+      "Daniel Bragança",
+      "Cesare Casadei",
+      "Alessio Cacciamani",
+      "Ché Adams",
+      "Giovanni Simeone"
+     ],
+     "vang": [
+      {
+       "ten": "Duván Zapata",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Ardian Ismajli",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Rafik Belghali",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Rolando Mandragora",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "3-5-2",
+     "xi": [
+      "Filip Stanković",
+      "Redouane Halhal",
+      "Armel Bella-Kotchap",
+      "Matías Moreno",
+      "Antoine Hainaut",
+      "Kike Pérez",
+      "Simon Sohm",
+      "Gianluca Busio",
+      "Ridgeciano Haps",
+      "Akor Adams",
+      "John Yeboah"
+     ],
+     "vang": [
+      {
+       "ten": "Marin Šverko",
+       "loai": "injury",
+       "tro_lai": "Unknown"
+      },
+      {
+       "ten": "Bartol Franjić",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Juan Jesus",
+       "loai": "suspension",
+       "tro_lai": "Early January 2027"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1692,
+    "khach": 1647,
+    "hang_nha": 139,
+    "hang_khach": 221,
+    "ce": {
+     "thang_nha": 49.1,
+     "hoa": 29.3,
+     "thang_khach": 21.7
+    }
+   },
+   "trong_tai": {
+    "ten": "Claudio Giuseppe Allegretta",
+    "quoc_tich": "Ý",
+    "mau_12_thang": {
+     "tran": 23,
+     "vang_tb": 4.22,
+     "tb_giai": 4.44,
+     "do": 3,
+     "pen": null,
+     "loi_tb": 26.61
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Serie A 2026/27",
+      "tran": 2,
+      "vang_tb": 3.5,
+      "do": 0,
+      "pen": 0,
+      "loi_tb": 19.5
+     },
+     {
+      "pham_vi": "Serie B 2026/27",
+      "tran": 6,
+      "vang_tb": 3.83,
+      "do": 2,
+      "loi_tb": 26.3
+     },
+     {
+      "pham_vi": "Coppa Italia 2026/27",
+      "tran": 2,
+      "vang_tb": 3.5,
+      "do": 0,
+      "loi_tb": 24.5
+     }
+    ],
+    "su_nghiep": "Tỷ lệ phạt đền mùa 2026/27 khoảng 0,09–0,14 pen/trận (mùa 2025/26 ~0,15–0,25 pen/trận)",
+    "to_var": "Trợ lý Colarossi, Politi; TT4 Davide Massa; VAR Silvio Mazzoleni; AVAR Eugenio Di Paolo",
+    "ghi_chu": "Chi hội Molfetta (AIA công bố chính thức vòng 17 Serie A)"
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#11 (16tr: 5T-4H-7B, 22-25, 19đ)",
+      "san_nha": "#13 (8tr: 3T-1H-4B, 10-13, 10đ)",
+      "san_khach": "#10 (8tr: 2T-3H-3B, 12-12, 9đ)"
+     },
+     "muc_tieu_may": "cải thiện vị trí trên BXH (suy từ BXH: kém đầu bảng 23 điểm, -14 điểm so với mốc suất đi tiếp/châu lục, +7 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#11 (19 điểm) (Serie A)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#19 (16tr: 3T-2H-11B, 11-28, 11đ)",
+      "san_nha": "#14 (9tr: 3T-1H-5B, 8-14, 10đ)",
+      "san_khach": "#20 (7tr: 0T-1H-6B, 3-14, 1đ)"
+     },
+     "muc_tieu_may": "cạnh tranh trụ hạng (suy từ BXH: kém đầu bảng 31 điểm, -22 điểm so với mốc suất đi tiếp/châu lục, -1 điểm so với mốc xuống hạng, còn 22 trận theo lịch mùa)",
+     "hang_may": "#19 (11 điểm) (Serie A)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 13.0,
+     "tran_ke": "Serie A gặp Juventus ngày 06/01 (sau 4 ngày)",
+     "tran_ke_utc": "2027-01-06T11:30:00.000Z"
+    },
+    {
+     "nghi": 13.0,
+     "tran_ke": "Serie A gặp Roma ngày 06/01 (sau 4 ngày)",
+     "tran_ke_utc": "2027-01-05T17:30:00.000Z"
+    }
+   ],
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#11 Serie A – 16 trận 5T-4H-7B, 22-25 (-3), 19đ",
+     "vdqg": "#11 Serie A – 16 trận, 19đ, hơn nhóm xuống hạng (#18 Udinese 12đ) 7đ, kém top 6 (#6 Juventus 27đ) 8đ",
+     "san": "#13 (8tr: 3T-1H-4B, 10-13, 10đ)",
+     "muc_tieu": "Củng cố vị trí giữa BXH dưới thời HLV Ignazio Abate và hướng tới nửa trên trước trận Derby della Mole gặp Juventus vòng 18 (06/01); nhắm giữ sạch lưới 2 trận liên tiếp"
+    },
+    "khach": {
+     "giai_dang_da": "#19 Serie A – 16 trận 3T-2H-11B, 11-28 (-17), 11đ",
+     "vdqg": "#19 Serie A – 16 trận, 11đ, kém vị trí an toàn (#17 Fiorentina 12đ) 1đ",
+     "san": "#20 (7tr: 0T-1H-6B, 3-14, 1đ)",
+     "muc_tieu": "Trụ hạng cấp bách dưới thời HLV Davide Nicola; tìm kiếm chiến thắng sân khách đầu tiên từ đầu mùa (0T-1H-6B, mới ghi 3 bàn sân khách và tịt ngòi 4 trận sân khách gần nhất)"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T21:00:00+07:00",
+      "doi_thu": "Cagliari",
+      "giai": "Serie A",
+      "san": "Nhà",
+      "ty_so": "1-0"
+     },
+     "ngay_nghi": 13.0,
+     "tran_ke": {
+      "thoi_gian": "2027-01-06T18:30:00+07:00",
+      "doi_thu": "Juventus",
+      "giai": "Serie A",
+      "san": "Khách",
+      "cach_ngay": 3.9,
+      "ghi_chu": "Derby della Mole sau 3,9 ngày; không có trận Coppa Italia tháng 01/2027"
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T21:00:00+07:00",
+      "doi_thu": "Monza",
+      "giai": "Serie A",
+      "san": "Nhà",
+      "ty_so": "1-2"
+     },
+     "ngay_nghi": 13.0,
+     "tran_ke": {
+      "thoi_gian": "2027-01-06T00:30:00+07:00",
+      "doi_thu": "Roma",
+      "giai": "Serie A",
+      "san": "Nhà",
+      "cach_ngay": 3.15,
+      "ghi_chu": "Không có trận Coppa Italia tháng 01/2027"
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "chinh_thuc",
+    "nha": {
+     "so_do": "3-5-2",
+     "xi": [
+      "Lucas Perri",
+      "Pietro Comuzzo",
+      "Saúl Coco",
+      "Gvidas Gineitis",
+      "Nathan Patterson",
+      "Daniel Bragança",
+      "Emirhan İlkhan",
+      "Cesare Casadei",
+      "Alessio Cacciamani",
+      "Ché Adams",
+      "Pietro Pellegri"
+     ],
+     "du_bi": [
+      "Lapo Siviero",
+      "Diego Mascardi",
+      "Cristiano Biraghi",
+      "Niccolò Fortini",
+      "Manuel Carrascosa",
+      "Kian Fitz-Jim",
+      "Nikola Vlašić",
+      "Gaetano Oristanio",
+      "Zakaria Aboukhlal",
+      "Sandro Kulenovic",
+      "Giovanni Simeone"
+     ],
+     "ghi_chu": "Chính thức (WhoScored, Sky Sport Italia, Di Marzio): so với xi_fotmob dự kiến có 2 thay đổi – Emirhan İlkhan đá thay Eray Cömert (loại khỏi danh sách vì kỷ luật nội bộ) và Pietro Pellegri đá chính thay Giovanni Simeone (ngồi dự bị)"
+    },
+    "khach": {
+     "so_do": "3-5-2",
+     "xi": [
+      "Filip Stanković",
+      "Redouane Halhal",
+      "Matías Moreno",
+      "Armel Bella-Kotchap",
+      "Antoine Hainaut",
+      "Toma Bašić",
+      "Matteo Dagasso",
+      "Kike Pérez",
+      "Pasquale Mazzocchi",
+      "John Yeboah",
+      "Akor Adams"
+     ],
+     "du_bi": [
+      "Lorenzo Montipò",
+      "Ale Gomes",
+      "Joël Schingtienne",
+      "Bartol Franjić",
+      "Thierry Correia",
+      "Rufai Mohammed",
+      "Ridgeciano Haps",
+      "Lamine Fanne",
+      "Gianluca Busio",
+      "Thórir Helgason",
+      "Toni Fernández",
+      "Andrea Adorante",
+      "Albion Rrahmani",
+      "Lion Lauberbach"
+     ],
+     "ghi_chu": "Chính thức (WhoScored, TuttoMercatoWeb, Alfredo Pedullà, Di Marzio): so với xi_fotmob dự kiến có 3 thay đổi – Matteo Dagasso, Toma Bašić và Pasquale Mazzocchi đá chính thay Simon Sohm (mỏi cơ, không đăng ký), Gianluca Busio và Ridgeciano Haps (cùng ngồi dự bị); Bartol Franjić bình phục ngồi dự bị"
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Ardian Ismajli",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương gân kheo / cơ đùi (gặp ở trận Cagliari)",
+      "tap_lai": "Đang tập riêng",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Rafik Belghali",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương vai",
+      "du_kien_tro_lai": "02/2027"
+     },
+     {
+      "ten": "Rolando Mandragora",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Căng cơ đùi / gân kheo (gặp ở trận Cagliari)",
+      "tap_lai": "Đang tập riêng",
+      "du_kien_tro_lai": "Giữa 01/2027"
+     },
+     {
+      "ten": "Duván Zapata",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương giãn cơ, vắng mặt hoàn toàn khỏi danh sách thi đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob.vang ghi Doubtful nhưng không kịp hồi phục và bị loại khỏi danh sách trận"
+     },
+     {
+      "ten": "Eray Cömert",
+      "loai": "other",
+      "trang_thai": "out",
+      "ly_do": "Án kỷ luật nội bộ CLB (bị phạt và loại khỏi danh sách trận gặp Venezia sau phát biểu chỉ trích HLV)",
+      "mau_thuan": "xi_fotmob vẫn xếp đá chính nhưng bị loại khỏi danh sách thi đấu chính thức vì kỷ luật nội bộ",
+      "du_kien_tro_lai": "Trận derby gặp Juventus (06/01/2027)"
+     },
+     {
+      "ten": "Pietro Comuzzo",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hết án treo giò 1 trận",
+      "tap_lai": "Đá chính từ đầu trận đấu ngày 02/01",
+      "ap_dung_giai": "Serie A (đã chấp hành xong)"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Juan Jesus",
+      "loai": "suspension",
+      "trang_thai": "out",
+      "ly_do": "Tích lũy đủ thẻ vàng (án treo giò 1 trận)",
+      "ap_dung_giai": "Serie A"
+     },
+     {
+      "ten": "Marin Šverko",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi / hông dài hạn",
+      "du_kien_tro_lai": "Chưa xác định"
+     },
+     {
+      "ten": "Simon Sohm",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Mỏi cơ (affaticamento muscolare), không được triệu tập vào danh sách thi đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob vẫn xếp đá chính và không đưa vào danh sách vắng nhưng vắng mặt khỏi danh sách đăng ký thi đấu"
+     },
+     {
+      "ten": "Bartol Franjić",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục chấn thương vai",
+      "tap_lai": "Vượt qua kiểm tra thể lực, có tên trên ghế dự bị trận đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob.vang ghi Doubtful nhưng đã kịp góp mặt trên băng ghế dự bị chính thức"
+     },
+     {
+      "ten": "Kike Pérez",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục thể lực",
+      "tap_lai": "Đá chính từ đầu trận đấu ngày 02/01"
+     },
+     {
+      "ten": "John Yeboah",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hồi phục thể lực",
+      "tap_lai": "Đá chính từ đầu trận đấu ngày 02/01"
+     }
+    ]
+   },
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-20T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Cagliari",
+      "ma_tran": "FM-5749798",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.34,
+       1.0
+      ],
+      "sut": [
+       13,
+       12
+      ],
+      "trung_dich": [
+       5,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-13T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Inter",
+      "ma_tran": "FM-5749783",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       1
+      ],
+      "ft": [
+       3,
+       3
+      ],
+      "goc_h1": [
+       4,
+       3
+      ],
+      "goc_ft": [
+       6,
+       9
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.11,
+       2.81
+      ],
+      "sut": [
+       12,
+       24
+      ],
+      "trung_dich": [
+       5,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-06T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Genoa",
+      "ma_tran": "FM-5749774",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.43,
+       0.84
+      ],
+      "sut": [
+       15,
+       12
+      ],
+      "trung_dich": [
+       4,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-29T00:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Lazio",
+      "ma_tran": "FM-5749767",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       3,
+       8
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.1,
+       2.43
+      ],
+      "sut": [
+       12,
+       20
+      ],
+      "trung_dich": [
+       7,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Napoli",
+      "ma_tran": "FM-5749757",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       5,
+       8
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.53,
+       1.74
+      ],
+      "sut": [
+       12,
+       22
+      ],
+      "trung_dich": [
+       2,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-07T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Lecce",
+      "ma_tran": "FM-5749748",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.86,
+       0.25
+      ],
+      "sut": [
+       9,
+       6
+      ],
+      "trung_dich": [
+       2,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-01T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Frosinone",
+      "ma_tran": "FM-5749734",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       5,
+       3
+      ],
+      "goc_ft": [
+       7,
+       7
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.51,
+       1.73
+      ],
+      "sut": [
+       12,
+       20
+      ],
+      "trung_dich": [
+       3,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-28T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Como",
+      "ma_tran": "FM-5749728",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.13,
+       2.26
+      ],
+      "sut": [
+       11,
+       18
+      ],
+      "trung_dich": [
+       5,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-24T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Monza",
+      "ma_tran": "FM-5749718",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.36,
+       0.65
+      ],
+      "sut": [
+       17,
+       7
+      ],
+      "trung_dich": [
+       7,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-20T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Parma",
+      "ma_tran": "FM-5749707",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       2,
+       6
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.56,
+       1.57
+      ],
+      "sut": [
+       9,
+       25
+      ],
+      "trung_dich": [
+       3,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-13T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Udinese",
+      "ma_tran": "FM-5749699",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.62,
+       0.76
+      ],
+      "sut": [
+       12,
+       15
+      ],
+      "trung_dich": [
+       4,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Bologna",
+      "ma_tran": "FM-5749682",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       6,
+       1
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.14,
+       0.92
+      ],
+      "sut": [
+       14,
+       11
+      ],
+      "trung_dich": [
+       3,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-14T23:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Roma",
+      "ma_tran": "FM-5749678",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       1,
+       8
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.86,
+       1.85
+      ],
+      "sut": [
+       8,
+       14
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-05T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Fiorentina",
+      "ma_tran": "FM-5749663",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       5,
+       3
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.58,
+       1.67
+      ],
+      "sut": [
+       7,
+       14
+      ],
+      "trung_dich": [
+       4,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-29T23:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Sassuolo",
+      "ma_tran": "FM-5749659",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.26,
+       1.85
+      ],
+      "sut": [
+       10,
+       19
+      ],
+      "trung_dich": [
+       4,
+       7
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-20T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Monza",
+      "ma_tran": "FM-5749799",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       0,
+       0
+      ],
+      "goc_ft": [
+       2,
+       3
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.26,
+       1.52
+      ],
+      "sut": [
+       6,
+       17
+      ],
+      "trung_dich": [
+       3,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-12T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Cagliari",
+      "ma_tran": "FM-5749781",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       4,
+       4
+      ],
+      "goc_ft": [
+       6,
+       6
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.44,
+       1.15
+      ],
+      "sut": [
+       11,
+       16
+      ],
+      "trung_dich": [
+       1,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-08T00:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Sassuolo",
+      "ma_tran": "FM-5749779",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       5,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       3.54,
+       0.76
+      ],
+      "sut": [
+       30,
+       10
+      ],
+      "trung_dich": [
+       8,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Bologna",
+      "ma_tran": "FM-5749769",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.25,
+       0.97
+      ],
+      "sut": [
+       14,
+       13
+      ],
+      "trung_dich": [
+       5,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Juventus",
+      "ma_tran": "FM-5749754",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       4
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.88,
+       1.84
+      ],
+      "sut": [
+       13,
+       12
+      ],
+      "trung_dich": [
+       1,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-07T02:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Udinese",
+      "ma_tran": "FM-5749749",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       0
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.52,
+       1.03
+      ],
+      "sut": [
+       15,
+       13
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-01T18:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Como",
+      "ma_tran": "FM-5749733",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       0,
+       5
+      ],
+      "goc_ft": [
+       1,
+       8
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.19,
+       1.63
+      ],
+      "sut": [
+       7,
+       19
+      ],
+      "trung_dich": [
+       1,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-29T00:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Inter",
+      "ma_tran": "FM-5749729",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.59,
+       2.33
+      ],
+      "sut": [
+       12,
+       16
+      ],
+      "trung_dich": [
+       4,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T21:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Genoa",
+      "ma_tran": "FM-5749713",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       10,
+       2
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.98,
+       0.34
+      ],
+      "sut": [
+       19,
+       7
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-17T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Napoli",
+      "ma_tran": "FM-5749709",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       0,
+       5
+      ],
+      "goc_ft": [
+       0,
+       12
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.98,
+       2.36
+      ],
+      "sut": [
+       9,
+       29
+      ],
+      "trung_dich": [
+       4,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-12T23:30+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Atalanta",
+      "ma_tran": "FM-5749690",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       3
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "goc_h1": [
+       3,
+       5
+      ],
+      "goc_ft": [
+       7,
+       8
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.48,
+       2.19
+      ],
+      "sut": [
+       19,
+       22
+      ],
+      "trung_dich": [
+       4,
+       11
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-20T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Lazio",
+      "ma_tran": "FM-5749689",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       7,
+       2
+      ],
+      "vang": [
+       6,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.92,
+       1.64
+      ],
+      "sut": [
+       17,
+       12
+      ],
+      "trung_dich": [
+       6,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-12T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Fiorentina",
+      "ma_tran": "FM-5749679",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       4
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.49,
+       3.31
+      ],
+      "sut": [
+       10,
+       19
+      ],
+      "trung_dich": [
+       3,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-06T20:00+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Frosinone",
+      "ma_tran": "FM-5749664",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       2,
+       3
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.17,
+       1.9
+      ],
+      "sut": [
+       15,
+       13
+      ],
+      "trung_dich": [
+       4,
+       8
+      ]
+     },
+     {
+      "thoi_gian": "2026-08-29T01:45+07:00",
+      "giai": "Serie A",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Milan",
+      "ma_tran": "FM-5749650",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       3,
+       2
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.8,
+       2.21
+      ],
+      "sut": [
+       9,
+       16
+      ],
+      "trung_dich": [
+       2,
+       5
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2025-05-03T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Torino",
+      "khach": "Venezia",
+      "ma_tran": "FM-4535621",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       0,
+       0
+      ],
+      "goc_ft": [
+       5,
+       1
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Olimpico Grande Torino"
+     },
+     {
+      "thoi_gian": "2024-08-30T23:30+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Venezia",
+      "khach": "Torino",
+      "ma_tran": "FM-4535279",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       3,
+       3
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Stadio Pier Luigi Penzo"
+     },
+     {
+      "thoi_gian": "2022-02-13T02:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Torino",
+      "khach": "Venezia",
+      "ma_tran": "FM-3657262",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       4
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Stadio Olimpico Grande Torino"
+     },
+     {
+      "thoi_gian": "2021-09-28T01:45+07:00",
+      "giai": "Serie A",
+      "chu_nha": "Venezia",
+      "khach": "Torino",
+      "ma_tran": "FM-3657062",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       1
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Stadio Pierluigi Penzo"
+     }
+    ],
+    "do_phu": "4 trận chính thức (FotMob), 4/4 có góc FT, 2/4 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 3.0,
+     "cua1": "Tài 3 thẻ",
+     "gia1": 1.855,
+     "cua2": "Xỉu 3 thẻ",
+     "gia2": 1.971
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 2.0,
+     "cua1": "Tài 2 thẻ",
+     "gia1": 1.229,
+     "cua2": "Xỉu 2 thẻ",
+     "gia2": 3.96
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 2.5,
+     "cua1": "Tài 2,5 thẻ",
+     "gia1": 1.543,
+     "cua2": "Xỉu 2,5 thẻ",
+     "gia2": 2.44
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 2.3,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 1.606
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 3.24,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 1.321
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Torino -1,5 góc",
+     "gia1": 1.99,
+     "cua2": "Venezia +1,5 góc",
+     "gia2": 1.82
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Torino -2,5 góc",
+     "gia1": 2.48,
+     "cua2": "Venezia +2,5 góc",
+     "gia2": 1.5
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Torino -2 góc",
+     "gia1": 2.25,
+     "cua2": "Venezia +2 góc",
+     "gia2": 1.621
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Torino -1 góc",
+     "gia1": 1.775,
+     "cua2": "Venezia +1 góc",
+     "gia2": 2.02
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Torino -0,5 góc",
+     "gia1": 1.621,
+     "cua2": "Venezia +0,5 góc",
+     "gia2": 2.23
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.806,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.04
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 8.0,
+     "cua1": "Tài 8 góc",
+     "gia1": 1.427,
+     "cua2": "Xỉu 8 góc",
+     "gia2": 2.77
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.625,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.29
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 2.04,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 1.794
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.33,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.592
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 2.03,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.752
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.725,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.04
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.44,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.505
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Torino -0,25",
+     "gia1": 2.05,
+     "cua2": "Venezia +0,25",
+     "gia2": 1.877
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Torino -1,25",
+     "gia1": 4.42,
+     "cua2": "Venezia +1,25",
+     "gia2": 1.243
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Torino -1",
+     "gia1": 3.91,
+     "cua2": "Venezia +1",
+     "gia2": 1.29
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Torino -0,75",
+     "gia1": 2.89,
+     "cua2": "Venezia +0,75",
+     "gia2": 1.469
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Torino -0,5",
+     "gia1": 2.39,
+     "cua2": "Venezia +0,5",
+     "gia2": 1.649
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Torino 0",
+     "gia1": 1.685,
+     "cua2": "Venezia 0",
+     "gia2": 2.32
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Torino +0,25",
+     "gia1": 1.493,
+     "cua2": "Venezia -0,25",
+     "gia2": 2.8
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Torino +0,5",
+     "gia1": 1.38,
+     "cua2": "Venezia -0,5",
+     "gia2": 3.26
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Torino +0,75",
+     "gia1": 1.263,
+     "cua2": "Venezia -0,75",
+     "gia2": 4.19
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.07,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.847
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.323,
+     "cua2": "Xỉu 1,5",
+     "gia2": 3.56
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.397,
+     "cua2": "Xỉu 1,75",
+     "gia2": 3.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.518,
+     "cua2": "Xỉu 2",
+     "gia2": 2.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.787,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 2.36,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.649
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.9,
+     "cua2": "Xỉu 3",
+     "gia2": 1.457
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 3.25,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.373
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 3.61,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.317
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "YesPlay",
+     "thoi_diem": "2027-01-02T20:26:00+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.0,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.85,
+     "nguon": "yesplay.bet"
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.781,
+     "cua2": "BTTS Không",
+     "gia2": 2.12
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_hc",
+     "moc": 0.5,
+     "cua1": "Torino +0,5 thẻ",
+     "gia1": 1.847,
+     "cua2": "Venezia -0,5 thẻ",
+     "gia2": 1.893
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Torino 0 thẻ",
+     "gia1": 2.67,
+     "cua2": "Venezia 0 thẻ",
+     "gia2": 1.422
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_hc",
+     "moc": 1.0,
+     "cua1": "Torino +1 thẻ",
+     "gia1": 1.461,
+     "cua2": "Venezia -1 thẻ",
+     "gia2": 2.54
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Torino",
+     "gia1": 3.51,
+     "cua2": "Venezia",
+     "gia2": 1.893,
+     "hoa": 3.68
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc_h1",
+     "moc": -0.5,
+     "cua1": "Torino -0,5 góc H1",
+     "gia1": 1.862,
+     "cua2": "Venezia +0,5 góc H1",
+     "gia2": 1.917
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc_h1",
+     "moc": -1.0,
+     "cua1": "Torino -1 góc H1",
+     "gia1": 2.23,
+     "cua2": "Venezia +1 góc H1",
+     "gia2": 1.61
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Torino 0 góc H1",
+     "gia1": 1.541,
+     "cua2": "Venezia 0 góc H1",
+     "gia2": 2.36
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Torino 0 H1",
+     "gia1": 1.73,
+     "cua2": "Venezia 0 H1",
+     "gia2": 2.22
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": -0.5,
+     "cua1": "Torino -0,5 H1",
+     "gia1": 3.04,
+     "cua2": "Venezia +0,5 H1",
+     "gia2": 1.415
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Torino -0,25 H1",
+     "gia1": 2.39,
+     "cua2": "Venezia +0,25 H1",
+     "gia2": 1.625
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Torino +0,25 H1",
+     "gia1": 1.415,
+     "cua2": "Venezia -0,25 H1",
+     "gia2": 3.06
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "hc_h1",
+     "moc": 0.5,
+     "cua1": "Torino +0,5 H1",
+     "gia1": 1.287,
+     "cua2": "Venezia -0,5 H1",
+     "gia2": 3.87
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Torino",
+     "gia1": 2.4,
+     "cua2": "Venezia",
+     "gia2": 3.3,
+     "hoa": 3.28
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Torino",
+     "gia1": 3.06,
+     "cua2": "Venezia",
+     "gia2": 3.91,
+     "hoa": 2.22
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 2.0,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 1.862
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 0.5,
+     "cua1": "Tài 0,5 H1",
+     "gia1": 1.427,
+     "cua2": "Xỉu 0,5 H1",
+     "gia2": 2.9
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.602,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 2.38
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 2.56,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.532
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 3.11,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.382
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.96,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.426
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.373,
+     "cua2": "Xỉu 0,5",
+     "gia2": 3.13
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.37,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.621
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.262,
+     "cua2": "Xỉu 0,5",
+     "gia2": 3.93
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 1.741,
+     "cua2": "Xỉu 3,5",
+     "gia2": 2.04
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 2.13,
+     "cua2": "Xỉu 5,5",
+     "gia2": 1.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_the_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.694,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.08
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T20:25:43+07:00",
+     "tt": "tt_the_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.28,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.585
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "FanDuel",
+     "thoi_diem": "2027-01-02T20:26:00+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.725,
+     "cua2": "BTTS Không",
+     "gia2": 2.08,
+     "nguon": "fanduel.com (-138 / +108 quy đổi thập phân)"
+    }
+   ],
+   "t20": {
+    "chup_gia_luc": "2027-01-02T20:25:43+07:00",
+    "keo_goc": [
+     {
+      "tt": "hc",
+      "moc_goc": -0.25,
+      "gia_moc_goc": [
+       2.05,
+       1.877
+      ],
+      "moc_chinh_hien_tai": -0.25,
+      "gia_moc_chinh": [
+       2.05,
+       1.877
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "tot",
+      "moc_goc": 2.5,
+      "gia_moc_goc": [
+       2.07,
+       1.847
+      ],
+      "moc_chinh_hien_tai": 2.5,
+      "gia_moc_chinh": [
+       2.07,
+       1.847
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "cor",
+      "moc_goc": 9.5,
+      "gia_moc_goc": [
+       2.04,
+       1.794
+      ],
+      "moc_chinh_hien_tai": 9.0,
+      "gia_moc_chinh": [
+       1.806,
+       2.04
+      ],
+      "lech": "−0,50 góc"
+     },
+     {
+      "tt": "h1",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       2.03,
+       1.752
+      ],
+      "moc_chinh_hien_tai": 4.5,
+      "gia_moc_chinh": [
+       2.03,
+       1.752
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "card",
+      "moc_goc": 3.0,
+      "gia_moc_goc": [
+       1.855,
+       1.971
+      ],
+      "moc_chinh_hien_tai": 3.0,
+      "gia_moc_chinh": [
+       1.855,
+       1.971
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "chc",
+      "moc_goc": -1.0,
+      "gia_moc_goc": [
+       1.775,
+       2.02
+      ],
+      "moc_chinh_hien_tai": -1.5,
+      "gia_moc_chinh": [
+       1.99,
+       1.82
+      ],
+      "lech": "−0,50 góc"
+     }
+    ]
+   },
+   "pinnacle_mo": [
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "chc_h1",
+    "h1",
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card",
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "btts"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "5-4-6",
+      "ban": "21-23",
+      "ban_tb": [
+       1.4,
+       1.53
+      ],
+      "h1": "10-8",
+      "xg_tb": [
+       1.16,
+       1.49
+      ],
+      "sut_tb": 11.53,
+      "trung_dich_tb": 4.07,
+      "goc_tb": [
+       4.13,
+       5.53,
+       9.67
+      ],
+      "goc_h1_tb": 4.8,
+      "vang_tb": [
+       1.4,
+       1.13,
+       2.53
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "5-4-6",
+      "ban": "21-23",
+      "ban_tb": [
+       1.4,
+       1.53
+      ],
+      "h1": "10-8",
+      "xg_tb": [
+       1.16,
+       1.49
+      ],
+      "sut_tb": 11.53,
+      "trung_dich_tb": 4.07,
+      "goc_tb": [
+       4.13,
+       5.53,
+       9.67
+      ],
+      "goc_h1_tb": 4.8,
+      "vang_tb": [
+       1.4,
+       1.13,
+       2.53
+      ]
+     },
+     "cung_san": {
+      "so_tran": 7,
+      "t_h_b": "3-1-3",
+      "ban": "9-11",
+      "ban_tb": [
+       1.29,
+       1.57
+      ],
+      "h1": "4-4",
+      "xg_tb": [
+       1.32,
+       1.31
+      ],
+      "sut_tb": 11.71,
+      "trung_dich_tb": 4.71,
+      "goc_tb": [
+       3.71,
+       5.71,
+       9.43
+      ],
+      "goc_h1_tb": 5.14,
+      "vang_tb": [
+       1.0,
+       0.86,
+       1.86
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "3-2-10",
+      "ban": "11-26",
+      "ban_tb": [
+       0.73,
+       1.73
+      ],
+      "h1": "3-11",
+      "xg_tb": [
+       1.43,
+       1.68
+      ],
+      "sut_tb": 13.73,
+      "trung_dich_tb": 3.67,
+      "goc_tb": [
+       3.93,
+       5.27,
+       9.2
+      ],
+      "goc_h1_tb": 3.93,
+      "vang_tb": [
+       2.4,
+       1.13,
+       3.53
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "3-2-10",
+      "ban": "11-26",
+      "ban_tb": [
+       0.73,
+       1.73
+      ],
+      "h1": "3-11",
+      "xg_tb": [
+       1.43,
+       1.68
+      ],
+      "sut_tb": 13.73,
+      "trung_dich_tb": 3.67,
+      "goc_tb": [
+       3.93,
+       5.27,
+       9.2
+      ],
+      "goc_h1_tb": 3.93,
+      "vang_tb": [
+       2.4,
+       1.13,
+       3.53
+      ]
+     },
+     "cung_san": {
+      "so_tran": 7,
+      "t_h_b": "0-1-6",
+      "ban": "3-14",
+      "ban_tb": [
+       0.43,
+       2.0
+      ],
+      "h1": "1-7",
+      "xg_tb": [
+       1.28,
+       1.61
+      ],
+      "sut_tb": 13.29,
+      "trung_dich_tb": 2.57,
+      "goc_tb": [
+       4.43,
+       5.14,
+       9.57
+      ],
+      "goc_h1_tb": 4.86,
+      "vang_tb": [
+       1.86,
+       0.86,
+       2.71
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 4,
+      "doi_nha_t_h_b": "1-2-1",
+      "cung_chu_nha": 2,
+      "ban_tb": 2.0,
+      "goc_ft_tb": 7.25,
+      "co_goc_ft": 4,
+      "goc_h1_tb": 1.0,
+      "co_goc_h1": 2,
+      "the_quy_doi_tb": 5.0,
+      "co_the": 4
+     },
+     "nam_nam": {
+      "so_tran": 3,
+      "doi_nha_t_h_b": "1-1-1",
+      "cung_chu_nha": 2,
+      "ban_tb": 2.0,
+      "goc_ft_tb": 8.0,
+      "co_goc_ft": 3,
+      "goc_h1_tb": 1.0,
+      "co_goc_h1": 2,
+      "the_quy_doi_tb": 4.67,
+      "co_the": 3
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-02-13 Torino–Venezia: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-09-28 Venezia–Torino: FotMob không có goc_h1"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "Không có số phạt đền cho đúng cửa sổ 23 trận 12 tháng của Claudio Giuseppe Allegretta trên nguồn công khai (mùa 2026/27: Serie A 0 pen/2tr; tỷ lệ mùa ~0,09–0,14 pen/trận)"
+    },
+    {
+     "muc": "keo_them.btts",
+     "ly_do": "Chỉ tìm được 1 nhà cái ngoài Pinnacle có đủ 2 cửa thập phân rõ ràng lúc T−20 là FanDuel (1.725/2.08); đã thử oddschecker.com, oddsportal.com, oddspedia.com, bet365, stoiximan.gr, yesplay.bet, sportsgambler.com nhưng chưa đủ nhà cái thứ 2 có bảng giá 2 cửa thập phân công khai (đã có giá máy Pinnacle)"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Không lấy được giá đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Không lấy được giá đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Không lấy được bảng giá chấp châu Á H1 đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Không lấy được bảng giá Tài/Xỉu bàn H1 đủ 2 cửa ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, fanduel.com, draftkings, bet365, yesplay.bet, stoiximan.gr, sportsgambler.com)"
+    }
+   ],
+   "may_luc": "2027-01-02T20:25:43+07:00",
+   "doi_chieu_39": [
+    "C39.2 Torino–Venezia tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 2.13/1.68)",
+    "C39.2 Torino–Venezia tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 3.5 1.741/2.04)",
+    "C39.2 Torino–Venezia hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0 1.73/2.22)",
+    "C39.2 Torino–Venezia tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1 2.0/1.862)"
+   ]
+  }
+ ]
+}
