@@ -1,0 +1,3724 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "t20",
+ "giai": "LL",
+ "ngay": "2027-01-02",
+ "thu_luc": "2027-01-02T19:25:56+07:00",
+ "ghi_chu": "Phần máy dựng sẵn (anti_may); Anti bổ sung phần web.",
+ "tran": [
+  {
+   "nha": "Rayo Vallecano",
+   "khach": "Atlético Madrid",
+   "gio_da": "2027-01-02T20:00+07:00",
+   "ma_fotmob": "5868187",
+   "vong": "LaLiga EA Sports 2026/27 – vòng 18",
+   "san": "Estadio de Vallecas (Madrid, Tây Ban Nha – 14.708 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Emil Audero",
+      "Andrei Rațiu",
+      "Mujaid Sadick",
+      "Pathé Ciss",
+      "Adrià Pedrosa",
+      "Óscar Valentín",
+      "Unai López",
+      "Jorge de Frutos",
+      "Isi Palazón",
+      "Álvaro García",
+      "Sergio Camello"
+     ],
+     "vang": [
+      {
+       "ten": "Fran Pérez",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Luiz Felipe",
+       "loai": "injury",
+       "tro_lai": "Out for season"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "4-3-3",
+     "xi": [
+      "Jan Oblak",
+      "Marcos Llorente",
+      "Marc Pubill",
+      "Cristian Romero",
+      "Alejandro Grimaldo",
+      "Pablo Barrios",
+      "Koke",
+      "Johnny Cardoso",
+      "Giuliano Simeone",
+      "Jonathan David",
+      "Julián Álvarez"
+     ],
+     "vang": [
+      {
+       "ten": "Dávid Hancko",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Ademola Lookman",
+       "loai": "injury",
+       "tro_lai": "Back in training"
+      },
+      {
+       "ten": "Álex Baena",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Morten Hjulmand",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Alexander Sørloth",
+       "loai": "injury",
+       "tro_lai": "Back in training"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1726,
+    "khach": 1910,
+    "hang_nha": 81,
+    "hang_khach": 9,
+    "ce": {
+     "nha": 0.1782,
+     "hoa": 0.2753,
+     "khach": 0.5476
+    }
+   },
+   "trong_tai": {
+    "ten": "Carlos Muñiz Muñoz",
+    "quoc_tich": "Tây Ban Nha",
+    "mau_12_thang": {
+     "tran": 8,
+     "vang_tb": 3.75,
+     "tb_giai": 4.44,
+     "do": 0,
+     "pen": 1,
+     "loi_tb": 23.75
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "LaLiga 2026/27",
+      "tran": 8,
+      "vang_tb": 3.75,
+      "do": 0,
+      "pen": 1,
+      "loi_tb": 23.75
+     },
+     {
+      "pham_vi": "Copa del Rey 2026/27",
+      "tran": 3,
+      "vang_tb": 3.33,
+      "do": 0,
+      "pen": 0
+     },
+     {
+      "pham_vi": "LaLiga 2 2025/26",
+      "tran": 23,
+      "vang_tb": 3.83,
+      "do": 4,
+      "loi_tb": 23.87
+     },
+     {
+      "pham_vi": "LaLiga 2 2024/25",
+      "tran": 20,
+      "vang_tb": 3.3,
+      "do": 4,
+      "loi_tb": 25.85
+     }
+    ],
+    "to_var": "Trợ lý Fernando Estela Bravo, Javier Martínez Nicolás; VAR José Antonio López Toca; AVAR Guillermo Cuadra Fernández; TT4 Álvaro Cánovas García-Villarrubia"
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#11 LaLiga – 17 trận 6T-3H-8B, 21-32 (-11), 21đ",
+     "vdqg": "#11 LaLiga – 17 trận, 21đ (kém #1 Barcelona 30đ, hơn #18 Levante 8đ)",
+     "san": "#6 (9tr: 5T-1H-3B, 14-16, 16đ)",
+     "muc_tieu": "Giữ điểm tựa sân nhà Vallecas (16/21đ kiếm tại sân nhà), duy trì khoảng cách an toàn với nhóm xuống hạng (+8đ trên #18 Levante) và hướng tới nửa trên BXH; đã bị loại khỏi Copa del Rey (thua CE Europa trên chấm 11m ngày 01/12/2026)"
+    },
+    "khach": {
+     "giai_dang_da": "#3 LaLiga – 18 trận 12T-2H-4B, 39-22 (+17), 38đ",
+     "vdqg": "#3 LaLiga – 18 trận, 38đ (kém #1 Barcelona 13đ, kém #2 Real Madrid 5đ)",
+     "san": "#2 (10tr: 8T-0H-2B, 20-9, 24đ)",
+     "muc_tieu": "Bảo vệ vững chắc top 3-4 dự UCL (+9đ trên mốc suất châu lục) và bám đuổi Real Madrid/Barcelona; lưu ý đá vòng 1/8 Copa del Rey gặp Rayo Majadahonda sau đó 3 ngày (03:00 06/01 giờ VN) – có khả năng tính toán xoay tua"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T20:00:00+07:00",
+      "doi_thu": "Málaga",
+      "giai": "LaLiga",
+      "san": "Nhà",
+      "ty_so": "3-2"
+     },
+     "ngay_nghi": 13.0,
+     "tran_ke": {
+      "thoi_gian": "2027-01-09T22:15:00+07:00",
+      "doi_thu": "Deportivo A Coruña",
+      "giai": "LaLiga",
+      "san": "Khách",
+      "cach_ngay": 7.09
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-20T22:15:00+07:00",
+      "doi_thu": "Celta Vigo",
+      "giai": "LaLiga",
+      "san": "Khách",
+      "ty_so": "2-0"
+     },
+     "ngay_nghi": 12.91,
+     "tran_ke": {
+      "thoi_gian": "2027-01-06T03:00:00+07:00",
+      "doi_thu": "Rayo Majadahonda",
+      "giai": "Copa del Rey (Vòng 1/8)",
+      "san": "Khách",
+      "cach_ngay": 3.29
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "chinh_thuc",
+    "nha": {
+     "so_do": "4-3-3",
+     "xi": [
+      "Emil Audero",
+      "Andrei Rațiu",
+      "Marash Kumbulla",
+      "Pathé Ciss",
+      "Adrià Pedrosa",
+      "Óscar Valentín",
+      "Unai López",
+      "Isi Palazón",
+      "Jorge de Frutos",
+      "Sergio Camello",
+      "Álvaro García"
+     ],
+     "du_bi": [
+      "Dani Cárdenas",
+      "Iván Balliu",
+      "Florian Lejeune",
+      "Mujaid Sadick",
+      "Jozhua Vertrouwd",
+      "Pelayo Fernández",
+      "Pedro Díaz",
+      "Rayane Belaid",
+      "Giorgi Tsitaishvili",
+      "Randy Nteka",
+      "Alemão",
+      "Gnangoro Bouaré"
+     ],
+     "ghi_chu": "Chính thức (WhoScored, Bolavip, Oddschecker, OneFootball): 1 thay đổi so với xi_fotmob dự kiến (Marash Kumbulla đá chính thay Mujaid Sadick ngồi dự bị; sơ đồ 4-3-3 thay vì 4-2-3-1)"
+    },
+    "khach": {
+     "so_do": "4-4-2",
+     "xi": [
+      "Jan Oblak",
+      "Marcos Llorente",
+      "Marc Pubill",
+      "Cristian Romero",
+      "Alejandro Grimaldo",
+      "Giuliano Simeone",
+      "Pablo Barrios",
+      "Johnny Cardoso",
+      "Koke",
+      "Julián Álvarez",
+      "Jonathan David"
+     ],
+     "du_bi": [
+      "Juan Musso",
+      "Salvi Esquivel",
+      "Dávid Hancko",
+      "Robin Le Normand",
+      "Lee Kang-in",
+      "Obed Vargas",
+      "Rodrigo Mendoza",
+      "Jorge Castillo",
+      "Arnau Ortiz",
+      "Dani Martinez",
+      "Jorge Domínguez"
+     ],
+     "ghi_chu": "Chính thức (WhoScored, Bolavip): trùng 11 cầu thủ với xi_fotmob bản mới nhất lúc T−20 (sơ đồ 4-4-2 trên WhoScored vs 4-3-3 trên FotMob); Dávid Hancko và Juan Musso bình phục ngồi dự bị"
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Luiz Felipe",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Đứt dây chằng chéo trước (ACL)",
+      "du_kien_tro_lai": "Hết mùa"
+     },
+     {
+      "ten": "Augusto Batalla",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương bắp chân / phục hồi sau chấn thương chân phải",
+      "tap_lai": "Vắng mặt danh sách đăng ký thi đấu ngày 02/01",
+      "mau_thuan": "Không nằm trong xi_fotmob.vang lúc T−20 nhưng vắng mặt ở đội hình đăng ký thi đấu"
+     },
+     {
+      "ten": "Fran Pérez",
+      "loai": "illness",
+      "trang_thai": "out",
+      "ly_do": "Ốm, không kịp hồi phục cho trận gặp Atlético Madrid",
+      "mau_thuan": "xi_fotmob.vang ghi Doubtful; xác nhận vắng mặt (không có tên trong XI và 12 dự bị)"
+     },
+     {
+      "ten": "Florian Lejeune",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Đã bình phục chấn thương cơ/bầm nhẹ đùi trái",
+      "tap_lai": "Có tên trên ghế dự bị trận đấu ngày 02/01"
+     },
+     {
+      "ten": "Pedro Díaz",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Hết án treo giò 1 trận (thẻ đỏ gián tiếp trận gặp Villarreal 12/12)",
+      "ap_dung_giai": "LaLiga (đã thi hành xong)",
+      "tap_lai": "Có tên trên ghế dự bị trận đấu ngày 02/01"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Alexander Sørloth",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương bắp chân",
+      "tap_lai": "Vắng mặt danh sách đăng ký thi đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob.vang ghi 'Back in training' nhưng không kịp góp mặt danh sách thi đấu"
+     },
+     {
+      "ten": "Ademola Lookman",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương đầu gối (jumper's knee)",
+      "tap_lai": "Vắng mặt danh sách đăng ký thi đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob.vang ghi 'Back in training' nhưng không có tên trong danh sách đăng ký thi đấu"
+     },
+     {
+      "ten": "Álex Baena",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ háng/đùi trái",
+      "tap_lai": "Vắng mặt danh sách thi đấu ngày 02/01"
+     },
+     {
+      "ten": "Morten Hjulmand",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cơ đùi",
+      "tap_lai": "Vắng mặt danh sách thi đấu ngày 02/01"
+     },
+     {
+      "ten": "Dávid Hancko",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Đã vượt qua bài kiểm tra thể lực",
+      "tap_lai": "Có tên trên ghế dự bị trận đấu ngày 02/01",
+      "mau_thuan": "xi_fotmob.vang liệt kê Doubtful nhưng đã góp mặt trên ghế dự bị"
+     },
+     {
+      "ten": "Julián Álvarez",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Bình phục hoàn toàn vấn đề nhẹ ở bàn chân",
+      "tap_lai": "Đá chính từ đầu trận đấu ngày 02/01"
+     }
+    ]
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#11 (17tr: 6T-3H-8B, 21-32, 21đ)",
+      "san_nha": "#6 (9tr: 5T-1H-3B, 14-16, 16đ)",
+      "san_khach": "#16 (8tr: 1T-2H-5B, 7-16, 5đ)"
+     },
+     "muc_tieu_may": "cải thiện vị trí trên BXH (suy từ BXH: kém đầu bảng 30 điểm, -8 điểm so với mốc suất đi tiếp/châu lục, +8 điểm so với mốc xuống hạng, còn 21 trận theo lịch mùa)",
+     "hang_may": "#11 (21 điểm) (LaLiga)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#3 (18tr: 12T-2H-4B, 39-22, 38đ)",
+      "san_nha": "#11 (8tr: 4T-2H-2B, 19-13, 14đ)",
+      "san_khach": "#2 (10tr: 8T-0H-2B, 20-9, 24đ)"
+     },
+     "muc_tieu_may": "cạnh tranh/giữ suất châu lục hoặc đi tiếp (suy từ BXH: kém đầu bảng 13 điểm, +9 điểm so với mốc suất đi tiếp/châu lục, +25 điểm so với mốc xuống hạng, còn 20 trận theo lịch mùa)",
+     "hang_may": "#3 (38 điểm) (LaLiga)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 13.0,
+     "tran_ke": "LaLiga gặp Deportivo A Coruña ngày 09/01 (sau 7 ngày)",
+     "tran_ke_utc": "2027-01-09T15:15:00.000Z"
+    },
+    {
+     "nghi": 12.91,
+     "tran_ke": "LaLiga gặp Racing Santander ngày 09/01 (sau 7 ngày)",
+     "tran_ke_utc": "2027-01-09T13:00:00.000Z"
+    }
+   ],
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-20T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Málaga",
+      "ma_tran": "FM-5868178",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       4,
+       2
+      ],
+      "goc_ft": [
+       12,
+       7
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.52,
+       2.16
+      ],
+      "sut": [
+       17,
+       17
+      ],
+      "trung_dich": [
+       8,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-12T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Villarreal",
+      "ma_tran": "FM-5868170",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       3,
+       5
+      ],
+      "goc_ft": [
+       5,
+       9
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.53,
+       1.93
+      ],
+      "sut": [
+       13,
+       23
+      ],
+      "trung_dich": [
+       2,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-10T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Athletic Club",
+      "ma_tran": "FM-5868088",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       5
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       3,
+       7
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.84,
+       1.85
+      ],
+      "sut": [
+       15,
+       9
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-05T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Levante",
+      "ma_tran": "FM-5868158",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       10,
+       6
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.85,
+       0.92
+      ],
+      "sut": [
+       24,
+       14
+      ],
+      "trung_dich": [
+       7,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Real Betis",
+      "ma_tran": "FM-5868141",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       2,
+       9
+      ],
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.99,
+       0.71
+      ],
+      "sut": [
+       13,
+       14
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-21T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Valencia",
+      "ma_tran": "FM-5868138",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       6,
+       3
+      ],
+      "goc_ft": [
+       8,
+       5
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.74,
+       0.66
+      ],
+      "sut": [
+       21,
+       11
+      ],
+      "trung_dich": [
+       5,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Real Sociedad",
+      "ma_tran": "FM-5868127",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       2,
+       3
+      ],
+      "goc_ft": [
+       6,
+       7
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.42,
+       1.62
+      ],
+      "sut": [
+       11,
+       17
+      ],
+      "trung_dich": [
+       3,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Celta Vigo",
+      "ma_tran": "FM-5868119",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.09,
+       1.39
+      ],
+      "sut": [
+       14,
+       11
+      ],
+      "trung_dich": [
+       8,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-24T19:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Elche",
+      "ma_tran": "FM-5868107",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       3
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       3,
+       3
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.52,
+       2.52
+      ],
+      "sut": [
+       18,
+       16
+      ],
+      "trung_dich": [
+       5,
+       9
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-20T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Getafe",
+      "ma_tran": "FM-5868095",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       5
+      ],
+      "goc_ft": [
+       8,
+       8
+      ],
+      "vang": [
+       3,
+       6
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.25,
+       0.57
+      ],
+      "sut": [
+       21,
+       12
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T19:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Osasuna",
+      "ma_tran": "FM-5868077",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       4,
+       2
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.01,
+       0.53
+      ],
+      "sut": [
+       19,
+       10
+      ],
+      "trung_dich": [
+       2,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-16T00:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Espanyol",
+      "ma_tran": "FM-5868069",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       2,
+       2
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       5,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.71,
+       1.65
+      ],
+      "sut": [
+       16,
+       19
+      ],
+      "trung_dich": [
+       2,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-13T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Real Madrid",
+      "ma_tran": "FM-5868057",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       3
+      ],
+      "ft": [
+       1,
+       4
+      ],
+      "goc_h1": [
+       2,
+       4
+      ],
+      "goc_ft": [
+       5,
+       11
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.21,
+       2.62
+      ],
+      "sut": [
+       18,
+       24
+      ],
+      "trung_dich": [
+       7,
+       11
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-05T23:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Racing Santander",
+      "ma_tran": "FM-5868048",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       2
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       9,
+       6
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.61,
+       0.48
+      ],
+      "sut": [
+       16,
+       9
+      ],
+      "trung_dich": [
+       10,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-01T02:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Barcelona",
+      "ma_tran": "FM-5868034",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       5
+      ],
+      "goc_h1": [
+       1,
+       9
+      ],
+      "goc_ft": [
+       5,
+       9
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.21,
+       3.04
+      ],
+      "sut": [
+       11,
+       26
+      ],
+      "trung_dich": [
+       5,
+       9
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-20T22:15+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Celta Vigo",
+      "ma_tran": "FM-5868173",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       5,
+       2
+      ],
+      "goc_ft": [
+       8,
+       6
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.96,
+       0.58
+      ],
+      "sut": [
+       17,
+       13
+      ],
+      "trung_dich": [
+       6,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-13T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Valencia",
+      "ma_tran": "FM-5868161",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       2
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       3,
+       2
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       0.63,
+       1.12
+      ],
+      "sut": [
+       12,
+       4
+      ],
+      "trung_dich": [
+       2,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-10T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Khách",
+      "doi_thu": "PSV Eindhoven",
+      "ma_tran": "FM-6106302",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.09,
+       0.86
+      ],
+      "sut": [
+       15,
+       9
+      ],
+      "trung_dich": [
+       5,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-07T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Real Betis",
+      "ma_tran": "FM-5868153",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       1
+      ],
+      "ft": [
+       5,
+       6
+      ],
+      "goc_h1": [
+       3,
+       2
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.35,
+       1.84
+      ],
+      "sut": [
+       15,
+       13
+      ],
+      "trung_dich": [
+       7,
+       9
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-03T03:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Barcelona",
+      "ma_tran": "FM-5868237",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       5,
+       4
+      ],
+      "goc_ft": [
+       7,
+       5
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.57,
+       2.56
+      ],
+      "sut": [
+       10,
+       13
+      ],
+      "trung_dich": [
+       5,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-29T00:30+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Elche",
+      "ma_tran": "FM-5868144",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       3,
+       1
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       1,
+       5
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.32,
+       0.81
+      ],
+      "sut": [
+       14,
+       10
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-26T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "Viking",
+      "ma_tran": "FM-6106269",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       4,
+       0
+      ],
+      "goc_ft": [
+       6,
+       1
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.92,
+       0.46
+      ],
+      "sut": [
+       20,
+       9
+      ],
+      "trung_dich": [
+       9,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-23T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Getafe",
+      "ma_tran": "FM-5868134",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       7,
+       2
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       4.13,
+       0.5
+      ],
+      "sut": [
+       20,
+       11
+      ],
+      "trung_dich": [
+       10,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-09T03:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Barcelona",
+      "ma_tran": "FM-5868121",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       4,
+       2
+      ],
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.67,
+       1.61
+      ],
+      "sut": [
+       9,
+       19
+      ],
+      "trung_dich": [
+       4,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-04T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "Bayern München",
+      "ma_tran": "FM-6106266",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.02,
+       1.91
+      ],
+      "sut": [
+       9,
+       19
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T20:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Levante",
+      "ma_tran": "FM-5868117",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.7,
+       1.4
+      ],
+      "sut": [
+       11,
+       20
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T02:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Deportivo A Coruña",
+      "ma_tran": "FM-5868103",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.41,
+       1.67
+      ],
+      "sut": [
+       20,
+       15
+      ],
+      "trung_dich": [
+       4,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-21T02:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Khách",
+      "doi_thu": "VfB Stuttgart",
+      "ma_tran": "FM-6106397",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       3,
+       4
+      ],
+      "goc_ft": [
+       4,
+       9
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       0.9,
+       1.59
+      ],
+      "sut": [
+       10,
+       18
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-17T19:00+07:00",
+      "giai": "LaLiga",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Espanyol",
+      "ma_tran": "FM-5868094",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       7,
+       1
+      ],
+      "goc_ft": [
+       12,
+       4
+      ],
+      "vang": [
+       5,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.47,
+       0.53
+      ],
+      "sut": [
+       19,
+       10
+      ],
+      "trung_dich": [
+       6,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-14T02:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "Manchester United",
+      "ma_tran": "FM-6106267",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       1.47,
+       0.98
+      ],
+      "sut": [
+       11,
+       9
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2026-02-15T22:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-4837346",
+      "ft": [
+       3,
+       0
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       4,
+       8
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Ontime Butarque"
+     },
+     {
+      "thoi_gian": "2025-09-25T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-4837161",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       4,
+       4
+      ],
+      "goc_ft": [
+       8,
+       6
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Riyadh Air Metropolitano"
+     },
+     {
+      "thoi_gian": "2025-04-25T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-4507077",
+      "ft": [
+       3,
+       0
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       4,
+       0
+      ],
+      "goc_ft": [
+       6,
+       3
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Riyadh Air Metropolitano"
+     },
+     {
+      "thoi_gian": "2024-09-23T02:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-4506801",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio de Vallecas"
+     },
+     {
+      "thoi_gian": "2024-02-01T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-4205535",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       3,
+       4
+      ],
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       0,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estádio Cívitas Metropolitano"
+     },
+     {
+      "thoi_gian": "2023-08-29T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-4205368",
+      "ft": [
+       0,
+       7
+      ],
+      "h1": [
+       0,
+       3
+      ],
+      "goc_h1": [
+       5,
+       1
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio de Vallecas"
+     },
+     {
+      "thoi_gian": "2023-04-10T02:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-3918214",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       6,
+       2
+      ],
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Estadio de Vallecas"
+     },
+     {
+      "thoi_gian": "2022-10-19T02:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-3918028",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Wanda Metropolitano"
+     },
+     {
+      "thoi_gian": "2022-03-20T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-3629382",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       6
+      ],
+      "vang": [
+       3,
+       5
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Estadio de Vallecas"
+     },
+     {
+      "thoi_gian": "2022-01-02T22:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-3629275",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       2
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Wanda Metropolitano"
+     },
+     {
+      "thoi_gian": "2019-02-16T22:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-2844809",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       6
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio del Rayo Vallecano (de Vallecas "
+     },
+     {
+      "thoi_gian": "2018-08-26T01:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-2844471",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Wanda Metropolitano"
+     },
+     {
+      "thoi_gian": "2016-04-30T23:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-2030517",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       7
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Vicente Calderon"
+     },
+     {
+      "thoi_gian": "2016-01-15T02:30+07:00",
+      "giai": "Copa del Rey",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-2150379",
+      "ft": [
+       3,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2016-01-07T04:05+07:00",
+      "giai": "Copa del Rey",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-2150371",
+      "ft": [
+       1,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       2,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2015-12-31T00:15+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-2030252",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       8
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Campo de Futbol de Vallecas"
+     },
+     {
+      "thoi_gian": "2015-01-25T02:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-1778229",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Vicente Calderon"
+     },
+     {
+      "thoi_gian": "2014-08-26T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-1778036",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Campo de Futbol de Vallecas"
+     },
+     {
+      "thoi_gian": "2014-01-27T01:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-1506019",
+      "ft": [
+       2,
+       4
+      ],
+      "h1": [
+       1,
+       3
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       9
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Campo de Futbol de Vallecas"
+     },
+     {
+      "thoi_gian": "2013-08-26T00:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-1505578",
+      "ft": [
+       5,
+       0
+      ],
+      "h1": [
+       3,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Vicente Calderon"
+     },
+     {
+      "thoi_gian": "2013-02-11T03:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-1260032",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Campo de Futbol de Vallecas"
+     },
+     {
+      "thoi_gian": "2012-09-17T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-1260008",
+      "ft": [
+       4,
+       3
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Estadio Vicente Calderon"
+     },
+     {
+      "thoi_gian": "2012-04-16T02:30+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Rayo Vallecano",
+      "khach": "Atlético Madrid",
+      "ma_tran": "FM-1051974",
+      "ft": [
+       0,
+       1
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": null,
+      "vang": [
+       6,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Campo de Futbol de Vallecas"
+     },
+     {
+      "thoi_gian": "2011-12-04T18:00+07:00",
+      "giai": "LaLiga",
+      "chu_nha": "Atlético Madrid",
+      "khach": "Rayo Vallecano",
+      "ma_tran": "FM-1051789",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       1,
+       3
+      ],
+      "vang": [
+       1,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ]
+     }
+    ],
+    "do_phu": "24 trận chính thức (FotMob), 19/24 có góc FT, 7/24 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.8,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card",
+     "moc": 3.0,
+     "cua1": "Tài 3 thẻ",
+     "gia1": 1.243,
+     "cua2": "Xỉu 3 thẻ",
+     "gia2": 3.82
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.515,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.52
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 2.24,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.641
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 2.73,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.429
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc",
+     "moc": 1.0,
+     "cua1": "Rayo Vallecano +1 góc",
+     "gia1": 1.971,
+     "cua2": "Atlético Madrid -1 góc",
+     "gia2": 1.84
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc",
+     "moc": 0.0,
+     "cua1": "Rayo Vallecano 0 góc",
+     "gia1": 2.44,
+     "cua2": "Atlético Madrid 0 góc",
+     "gia2": 1.515
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc",
+     "moc": 0.5,
+     "cua1": "Rayo Vallecano +0,5 góc",
+     "gia1": 2.16,
+     "cua2": "Atlético Madrid -0,5 góc",
+     "gia2": 1.676
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc",
+     "moc": 1.5,
+     "cua1": "Rayo Vallecano +1,5 góc",
+     "gia1": 1.775,
+     "cua2": "Atlético Madrid -1,5 góc",
+     "gia2": 2.02
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc",
+     "moc": 2.0,
+     "cua1": "Rayo Vallecano +2 góc",
+     "gia1": 1.595,
+     "cua2": "Atlético Madrid -2 góc",
+     "gia2": 2.27
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 1.813,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 2.03
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.459,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.67
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.645,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.26
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.02,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.806
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "cor",
+     "moc": 11.0,
+     "cua1": "Tài 11 góc",
+     "gia1": 2.28,
+     "cua2": "Xỉu 11 góc",
+     "gia2": 1.613
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.0,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.781
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.719,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 2.06
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "h1",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 góc H1",
+     "gia1": 2.3,
+     "cua2": "Xỉu 5,5 góc H1",
+     "gia2": 1.568
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 0.75,
+     "cua1": "Rayo Vallecano +0,75",
+     "gia1": 2.04,
+     "cua2": "Atlético Madrid -0,75",
+     "gia2": 1.893
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Rayo Vallecano -0,25",
+     "gia1": 4.43,
+     "cua2": "Atlético Madrid +0,25",
+     "gia2": 1.243
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Rayo Vallecano 0",
+     "gia1": 3.86,
+     "cua2": "Atlético Madrid 0",
+     "gia2": 1.295
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Rayo Vallecano +0,25",
+     "gia1": 2.79,
+     "cua2": "Atlético Madrid -0,25",
+     "gia2": 1.495
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 0.5,
+     "cua1": "Rayo Vallecano +0,5",
+     "gia1": 2.29,
+     "cua2": "Atlético Madrid -0,5",
+     "gia2": 1.69
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 1.0,
+     "cua1": "Rayo Vallecano +1",
+     "gia1": 1.746,
+     "cua2": "Atlético Madrid -1",
+     "gia2": 2.2
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 1.25,
+     "cua1": "Rayo Vallecano +1,25",
+     "gia1": 1.578,
+     "cua2": "Atlético Madrid -1,25",
+     "gia2": 2.54
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 1.5,
+     "cua1": "Rayo Vallecano +1,5",
+     "gia1": 1.465,
+     "cua2": "Atlético Madrid -1,5",
+     "gia2": 2.87
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc",
+     "moc": 1.75,
+     "cua1": "Rayo Vallecano +1,75",
+     "gia1": 1.338,
+     "cua2": "Atlético Madrid -1,75",
+     "gia2": 3.52
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.917,
+     "cua2": "Xỉu 2,75",
+     "gia2": 1.99
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 1.75,
+     "cua1": "Tài 1,75",
+     "gia1": 1.272,
+     "cua2": "Xỉu 1,75",
+     "gia2": 3.99
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.331,
+     "cua2": "Xỉu 2",
+     "gia2": 3.5
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.532,
+     "cua2": "Xỉu 2,25",
+     "gia2": 2.64
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.725,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.21
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 2.2,
+     "cua2": "Xỉu 3",
+     "gia2": 1.735
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.5,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.585
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.78,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.478
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 3.34,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.356
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "YesPlay",
+     "moc": 1.0,
+     "cua1": "Rayo Vallecano +1",
+     "gia1": 1.8,
+     "cua2": "Atlético Madrid -1",
+     "gia2": 2.06,
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "tt": "hc",
+     "nguon": "yesplay.bet"
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "YesPlay",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.72,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.17,
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "tt": "tot",
+     "nguon": "yesplay.bet"
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "FanDuel",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.704,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.16,
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "tt": "tot",
+     "nguon": "fanduel.com (Over -142 / Under +116)"
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2 FT",
+     "nha_cai": "YesPlay",
+     "gia": {
+      "Rayo Vallecano": 5.2,
+      "Hòa": 4.2,
+      "Atlético Madrid": 1.64
+     },
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "nguon": "yesplay.bet"
+    },
+    {
+     "thi_truong": "1X2 FT",
+     "nha_cai": "Oddschecker / OddsPortal",
+     "gia": {
+      "Atlético Madrid": 1.69
+     },
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "nguon": "oddschecker.com / oddsportal.com"
+    },
+    {
+     "thi_truong": "Chấp bàn FT (một cửa tham khảo)",
+     "nha_cai": "SportsGambler",
+     "moc": 0.75,
+     "cua1": "Rayo Vallecano +0,75",
+     "gia1": null,
+     "cua2": "Atlético Madrid -0,75",
+     "gia2": 1.769,
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "nguon": "sportsgambler.com (-130)"
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.73,
+     "cua2": "BTTS Không",
+     "gia2": 2.19
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Rayo Vallecano 0 thẻ",
+     "gia1": 1.781,
+     "cua2": "Atlético Madrid 0 thẻ",
+     "gia2": 1.971
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card_hc",
+     "moc": -0.5,
+     "cua1": "Rayo Vallecano -0,5 thẻ",
+     "gia1": 2.27,
+     "cua2": "Atlético Madrid +0,5 thẻ",
+     "gia2": 1.565
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card_hc",
+     "moc": 0.5,
+     "cua1": "Rayo Vallecano +0,5 thẻ",
+     "gia1": 1.472,
+     "cua2": "Atlético Madrid -0,5 thẻ",
+     "gia2": 2.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Rayo Vallecano",
+     "gia1": 2.29,
+     "cua2": "Atlético Madrid",
+     "gia2": 2.53,
+     "hoa": 3.99
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc_h1",
+     "moc": 0.5,
+     "cua1": "Rayo Vallecano +0,5 góc H1",
+     "gia1": 1.917,
+     "cua2": "Atlético Madrid -0,5 góc H1",
+     "gia2": 1.87
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Rayo Vallecano 0 góc H1",
+     "gia1": 2.29,
+     "cua2": "Atlético Madrid 0 góc H1",
+     "gia2": 1.571
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "chc_h1",
+     "moc": 1.0,
+     "cua1": "Rayo Vallecano +1 góc H1",
+     "gia1": 1.613,
+     "cua2": "Atlético Madrid -1 góc H1",
+     "gia2": 2.21
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Rayo Vallecano +0,25 H1",
+     "gia1": 2.09,
+     "cua2": "Atlético Madrid -0,25 H1",
+     "gia2": 1.813
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Rayo Vallecano -0,25 H1",
+     "gia1": 4.18,
+     "cua2": "Atlético Madrid +0,25 H1",
+     "gia2": 1.256
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Rayo Vallecano 0 H1",
+     "gia1": 3.22,
+     "cua2": "Atlético Madrid 0 H1",
+     "gia2": 1.379
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc_h1",
+     "moc": 0.5,
+     "cua1": "Rayo Vallecano +0,5 H1",
+     "gia1": 1.699,
+     "cua2": "Atlético Madrid -0,5 H1",
+     "gia2": 2.23
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "hc_h1",
+     "moc": 0.75,
+     "cua1": "Rayo Vallecano +0,75 H1",
+     "gia1": 1.465,
+     "cua2": "Atlético Madrid -0,75 H1",
+     "gia2": 2.83
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Rayo Vallecano",
+     "gia1": 5.28,
+     "cua2": "Atlético Madrid",
+     "gia2": 1.685,
+     "hoa": 4.12
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Rayo Vallecano",
+     "gia1": 5.17,
+     "cua2": "Atlético Madrid",
+     "gia2": 2.25,
+     "hoa": 2.53
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 2.1,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.781
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.42,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 2.93
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.633,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 2.31
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 2.52,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.541
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tot_h1",
+     "moc": 1.75,
+     "cua1": "Tài 1,75 H1",
+     "gia1": 3.2,
+     "cua2": "Xỉu 1,75 H1",
+     "gia2": 1.364
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.68,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.25
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 3.16,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.369
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.493,
+     "cua2": "Xỉu 0,5",
+     "gia2": 2.71
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 3.43,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.323
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 1.833,
+     "cua2": "Xỉu 5,5",
+     "gia2": 1.943
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 4.5,
+     "cua1": "Tài 4,5",
+     "gia1": 2.13,
+     "cua2": "Xỉu 4,5",
+     "gia2": 1.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_the_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.565,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.32
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T19:25:34+07:00",
+     "tt": "tt_the_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.45,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.51
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "YesPlay",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.7,
+     "cua2": "BTTS Không",
+     "gia2": 2.02,
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "tt": "btts",
+     "nguon": "yesplay.bet"
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "OddsPortal (tổng hợp)",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.7,
+     "cua2": "BTTS Không",
+     "gia2": 2.1,
+     "thoi_diem": "2027-01-02T19:25:00+07:00",
+     "tt": "btts",
+     "nguon": "oddsportal.com"
+    }
+   ],
+   "pinnacle_mo": [
+    "chc_h1",
+    "h1",
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card",
+    "btts"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "6-2-7",
+      "ban": "19-29",
+      "ban_tb": [
+       1.27,
+       1.93
+      ],
+      "h1": "9-15",
+      "xg_tb": [
+       1.43,
+       1.51
+      ],
+      "sut_tb": 16.47,
+      "trung_dich_tb": 5.27,
+      "goc_tb": [
+       5.8,
+       6.6,
+       12.4
+      ],
+      "goc_h1_tb": 5.6,
+      "vang_tb": [
+       2.33,
+       1.87,
+       4.2
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "6-2-7",
+      "ban": "19-29",
+      "ban_tb": [
+       1.27,
+       1.93
+      ],
+      "h1": "9-15",
+      "xg_tb": [
+       1.43,
+       1.51
+      ],
+      "sut_tb": 16.47,
+      "trung_dich_tb": 5.27,
+      "goc_tb": [
+       5.8,
+       6.6,
+       12.4
+      ],
+      "goc_h1_tb": 5.6,
+      "vang_tb": [
+       2.33,
+       1.87,
+       4.2
+      ]
+     },
+     "cung_san": {
+      "so_tran": 8,
+      "t_h_b": "5-0-3",
+      "ban": "13-15",
+      "ban_tb": [
+       1.62,
+       1.88
+      ],
+      "h1": "7-8",
+      "xg_tb": [
+       1.49,
+       1.45
+      ],
+      "sut_tb": 17.62,
+      "trung_dich_tb": 6.38,
+      "goc_tb": [
+       6.5,
+       5.25,
+       11.75
+      ],
+      "goc_h1_tb": 4.88,
+      "vang_tb": [
+       2.62,
+       1.5,
+       4.12
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "8-3-4",
+      "ban": "27-18",
+      "ban_tb": [
+       1.8,
+       1.2
+      ],
+      "h1": "16-7",
+      "xg_tb": [
+       1.64,
+       1.23
+      ],
+      "sut_tb": 14.13,
+      "trung_dich_tb": 5.2,
+      "goc_tb": [
+       5.07,
+       4.0,
+       9.07
+      ],
+      "goc_h1_tb": 4.47,
+      "vang_tb": [
+       1.93,
+       1.73,
+       3.67
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 10,
+      "t_h_b": "6-1-3",
+      "ban": "21-14",
+      "ban_tb": [
+       2.1,
+       1.4
+      ],
+      "h1": "12-6",
+      "xg_tb": [
+       1.72,
+       1.26
+      ],
+      "sut_tb": 14.7,
+      "trung_dich_tb": 5.3,
+      "goc_tb": [
+       5.6,
+       3.8,
+       9.4
+      ],
+      "goc_h1_tb": 4.6,
+      "vang_tb": [
+       2.5,
+       1.8,
+       4.3
+      ]
+     },
+     "cung_san": {
+      "so_tran": 8,
+      "t_h_b": "5-2-1",
+      "ban": "14-6",
+      "ban_tb": [
+       1.75,
+       0.75
+      ],
+      "h1": "8-3",
+      "xg_tb": [
+       1.64,
+       1.1
+      ],
+      "sut_tb": 14.5,
+      "trung_dich_tb": 5.5,
+      "goc_tb": [
+       5.75,
+       4.88,
+       10.62
+      ],
+      "goc_h1_tb": 5.0,
+      "vang_tb": [
+       2.0,
+       2.0,
+       4.0
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 24,
+      "doi_nha_t_h_b": "2-4-18",
+      "cung_chu_nha": 12,
+      "ban_tb": 2.96,
+      "goc_ft_tb": 10.37,
+      "co_goc_ft": 19,
+      "goc_h1_tb": 6.14,
+      "co_goc_h1": 7,
+      "the_quy_doi_tb": 3.79,
+      "co_the": 24
+     },
+     "nam_nam": {
+      "so_tran": 10,
+      "doi_nha_t_h_b": "1-2-7",
+      "cung_chu_nha": 5,
+      "ban_tb": 3.1,
+      "goc_ft_tb": 10.0,
+      "co_goc_ft": 10,
+      "goc_h1_tb": 6.14,
+      "co_goc_h1": 7,
+      "the_quy_doi_tb": 4.1,
+      "co_the": 10
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-10-19 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-03-20 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-01-02 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-02-16 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-08-26 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-04-30 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-01-15 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2016-01-15 Atlético Madrid–Rayo Vallecano: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2016-01-07 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2016-01-07 Rayo Vallecano–Atlético Madrid: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-12-31 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2015-01-25 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-08-26 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2014-01-27 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-08-26 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2013-02-11 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2013-02-11 Rayo Vallecano–Atlético Madrid: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-09-17 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-09-17 Atlético Madrid–Rayo Vallecano: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2012-04-16 Rayo Vallecano–Atlético Madrid: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_ft",
+     "ly_do": "2012-04-16 Rayo Vallecano–Atlético Madrid: FotMob không có goc_ft"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2011-12-04 Atlético Madrid–Rayo Vallecano: FotMob không có goc_h1"
+    },
+    {
+     "muc": "t20.keo_goc.card",
+     "ly_do": "Gói truoc (LL_truoc_0628.json) chưa có mốc gốc kèo thẻ do Pinnacle chưa mở lúc 06:28; mốc chính T−20 hiện tại là 4,0 (1.80 / 2.03)"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Không lấy được đủ hai cửa nhà cái ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, yesplay.bet, sportsgambler.com, fanduel.com, futbol24.com, bet365, draftkings, unibet, 1xbet)"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Không lấy được đủ hai cửa nhà cái ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, yesplay.bet, sportsgambler.com, fanduel.com, futbol24.com, bet365, draftkings, unibet, 1xbet)"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Không lấy được đủ hai cửa chấp bàn H1 nhà cái ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, yesplay.bet, sportsgambler.com, fanduel.com, futbol24.com, bet365, draftkings, unibet, 1xbet)"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Không lấy được đủ hai cửa Tài/Xỉu bàn H1 nhà cái ngoài Pinnacle trên web công khai lúc T−20 (đã thử oddschecker.com, oddsportal.com, oddspedia.com, yesplay.bet, sportsgambler.com, fanduel.com, futbol24.com, bet365, draftkings, unibet, 1xbet)"
+    }
+   ],
+   "t20": {
+    "chup_gia_luc": "2027-01-02T19:25:34+07:00",
+    "keo_goc": [
+     {
+      "tt": "hc",
+      "moc_goc": 0.75,
+      "gia_moc_goc": [
+       2.04,
+       1.893
+      ],
+      "moc_chinh_hien_tai": 0.75,
+      "gia_moc_chinh": [
+       2.04,
+       1.893
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "tot",
+      "moc_goc": 2.75,
+      "gia_moc_goc": [
+       1.917,
+       1.99
+      ],
+      "moc_chinh_hien_tai": 2.75,
+      "gia_moc_chinh": [
+       1.917,
+       1.99
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "cor",
+      "moc_goc": 10.5,
+      "gia_moc_goc": [
+       2.02,
+       1.806
+      ],
+      "moc_chinh_hien_tai": 10.0,
+      "gia_moc_chinh": [
+       1.813,
+       2.03
+      ],
+      "lech": "−0,50 góc"
+     },
+     {
+      "tt": "h1",
+      "moc_goc": 5.0,
+      "gia_moc_goc": [
+       2.0,
+       1.781
+      ],
+      "moc_chinh_hien_tai": 5.0,
+      "gia_moc_chinh": [
+       2.0,
+       1.781
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "chc",
+      "moc_goc": 1.0,
+      "gia_moc_goc": [
+       1.971,
+       1.84
+      ],
+      "moc_chinh_hien_tai": 1.0,
+      "gia_moc_chinh": [
+       1.971,
+       1.84
+      ],
+      "lech": "0"
+     }
+    ]
+   },
+   "may_luc": "2027-01-02T19:25:34+07:00",
+   "doi_chieu_39": [
+    "C39.2 Rayo Vallecano–Atlético Madrid btts: YesPlay 1.7/2.02 lệch Pinnacle 1.73/2.19 > 0,15",
+    "C39.2 Rayo Vallecano–Atlético Madrid tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 4.5 2.13/1.68)",
+    "C39.2 Rayo Vallecano–Atlético Madrid tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.833/1.943)",
+    "C39.2 Rayo Vallecano–Atlético Madrid hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.25 2.09/1.813)",
+    "C39.2 Rayo Vallecano–Atlético Madrid tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 2.1/1.781)"
+   ]
+  }
+ ]
+}
