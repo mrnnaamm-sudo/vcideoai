@@ -107,12 +107,19 @@ def _tu_khop(a,b):
     return a==b or min(len(a),len(b))>=3 and (a.startswith(b) or b.startswith(a))
 
 
+TEN_HAI_CACH=[{'abdul fatawu','fatawu issahaku'}]   # cùng một người, hai trang ghi hai tên không chứa nhau (Ipswich, chốt 22:00 02/01/2027)
+
+
 def khop_ten(name,P):
     """Ghép tên XI dự kiến (nguồn ngoài) với cầu thủ trong mẫu: trùng khóa trước; không trùng thì tập từ của một bên
     chứa trọn bên kia (vd 'Henry Heroki Mochizuki' ~ 'Henry Mochizuki', 'Juanpe Jiménez' ~ 'Juanpe'), rồi mới tới tên
     gọi tắt là tiền tố (vd 'Oli McBurnie' ~ 'Oliver McBurnie', 19/12); cần một từ dài ≥ 4 trùng hẳn và chỉ một ứng viên."""
     by_name={_name(p['name']):pid for pid,p in P.items()}
     if _name(name) in by_name: return by_name[_name(name)]
+    for nhom in TEN_HAI_CACH:
+        if ' '.join(tu_ten(name)) in nhom:
+            c=[pid for pid,p in P.items() if ' '.join(tu_ten(p['name'])) in nhom]
+            if len(c)==1: return c[0]
     w=_tu(name)
     if not w: return None
     c=[pid for pid,p in P.items() if (v:=_tu(p['name'])) and (v<=w or w<=v) and max(map(len,v&w),default=0)>=4]
