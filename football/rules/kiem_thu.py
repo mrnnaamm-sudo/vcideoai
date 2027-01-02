@@ -1836,6 +1836,14 @@ def _ca27_khop_ten():
                 {'xi':{'players':['Henry Heroki Mochizuki','Juanpe Jiménez']+[f'X{i}' for i in range(9)]}})==['Shu Kurata']
             and __import__('khuon.gon',fromlist=['du_bi']).du_bi({'best':['Shu Kurata'],'mine':['X']},{})==[])
 
+def _ca27_ten_hai_cach():
+    """Lỗi 02/01: nguồn đội hình ghi 'Fatawu Issahaku', mẫu ghi 'Abdul Fatawu' → máy tính nhầm là vắng (Ipswich khớp 6/11 thay vì 7/11)."""
+    import lineup as LU
+    P={1:{'name':'Abdul Fatawu'},2:{'name':'Jack Clarke'}}; Q={1:{'name':'Fatawu Issahaku'}}
+    return (LU.khop_ten('Fatawu Issahaku',P)==1 and LU.khop_ten('Abdul Fatawu',Q)==1
+            and LU.khop_ten('Abdul Rahman',P) is None and LU.khop_ten('Fatawu Issahaku',{2:{'name':'Jack Clarke'}}) is None)
+CASES+=[('27','Ghép đúng cầu thủ có hai tên khác hẳn nhau (Abdul Fatawu / Fatawu Issahaku)',_ca27_ten_hai_cach)]
+
 def _ca8_lech_tt_goc_ft():
     """Mục 8 (PR 86, 11/12): kiem_lech_tt (cổng) tính lại EV góc FT theo trọng số 10/30/60, kèo khác 40/30/30."""
     from rules import kiem_lech_tt as KL
