@@ -1,0 +1,2101 @@
+{
+ "giai": "PT",
+ "tu": "2027-01-02",
+ "den": "2027-01-04",
+ "thu_luc": "2027-01-02T10:28+07:00",
+ "so_lan_tim": 149,
+ "vong": 2,
+ "con_thieu": [],
+ "trong_tai": [
+  {
+   "ten": "Miguel Bertolo Nogueira",
+   "may": {
+    "tran": 12,
+    "vang": 56,
+    "do": 3
+   },
+   "anti": {
+    "ten": "Miguel Bertolo Nogueira",
+    "tran": 12,
+    "vang": 54,
+    "do": 3,
+    "pen": 3,
+    "trang": "XpertStats, WhoScored, Soccerbase, ZeroZero, Dongqiudi, Liga Portugal",
+    "trich": "XpertStats: 12 matches, 54 yellow cards, 3 red cards, 0.25 pen/match (= 3 penalties); WhoScored (11 apps before Dec 27): 49 yellow cards, 3 red cards, 0.27 pen/pg (= 3 penalties); ZeroZero: cerca de 11 a 12 partidas na I Liga 2026/27.",
+    "mau_thuan": "WhoScored (11 trận, 49 vàng, 3 đỏ, 3 pen) và PlayerStats (11 trận, 51 vàng, 1 đỏ) chưa cập nhật trận 2026-12-27 Santa Clara 4-0 Estrela (5 vàng, 0 đỏ); tổng 12 trận khớp XpertStats (54 vàng, 3 đỏ, 3 pen).",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-08",
+      "tran": "Vitória de Guimarães – Arouca",
+      "vang": 5,
+      "do": 1
+     },
+     {
+      "ngay": "2026-08-16",
+      "tran": "Famalicão – Marítimo",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-29",
+      "tran": "Académico de Viseu – FC Porto",
+      "vang": 0,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-20",
+      "tran": "FC Porto – Benfica",
+      "vang": 7,
+      "do": 1
+     },
+     {
+      "ngay": "2026-10-09",
+      "tran": "Moreirense – Gil Vicente",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-25",
+      "tran": "Sporting CP – Académico de Viseu",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-31",
+      "tran": "FC Porto – Estoril",
+      "vang": 1,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-30",
+      "tran": "Benfica – Famalicão",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-06",
+      "tran": "Estoril – Vitória de Guimarães",
+      "vang": 5,
+      "do": 1
+     },
+     {
+      "ngay": "2026-12-12",
+      "tran": "Gil Vicente – Sporting CP",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-21",
+      "tran": "Famalicão – FC Porto",
+      "vang": 10,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-27",
+      "tran": "Santa Clara – Estrela da Amadora",
+      "vang": 5,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     56,
+     3
+    ],
+    [
+     56,
+     3
+    ],
+    [
+     54,
+     3
+    ],
+    [
+     56,
+     3
+    ],
+    [
+     58,
+     3
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-08",
+     "Vitória de Guimarães – Arouca",
+     6,
+     1
+    ],
+    [
+     "2026-08-16",
+     "Famalicão – Marítimo",
+     3,
+     0
+    ],
+    [
+     "2026-08-29",
+     "Académico Viseu – FC Porto",
+     0,
+     0
+    ],
+    [
+     "2026-09-20",
+     "FC Porto – Benfica",
+     7,
+     1
+    ],
+    [
+     "2026-10-09",
+     "Moreirense – Gil Vicente",
+     7,
+     0
+    ],
+    [
+     "2026-10-25",
+     "Sporting CP – Académico Viseu",
+     6,
+     0
+    ],
+    [
+     "2026-10-31",
+     "FC Porto – Estoril",
+     1,
+     0
+    ],
+    [
+     "2026-11-30",
+     "Benfica – Famalicão",
+     2,
+     0
+    ],
+    [
+     "2026-12-06",
+     "Estoril – Vitória de Guimarães",
+     5,
+     1
+    ],
+    [
+     "2026-12-12",
+     "Gil Vicente – Sporting CP",
+     4,
+     0
+    ],
+    [
+     "2026-12-21",
+     "Famalicão – FC Porto",
+     10,
+     0
+    ],
+    [
+     "2026-12-27",
+     "Santa Clara – Estrela da Amadora",
+     5,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Luís Miguel Branco Godinho",
+   "may": {
+    "tran": 10,
+    "vang": 41,
+    "do": 3
+   },
+   "anti": {
+    "ten": "Luís Miguel Branco Godinho",
+    "tran": 10,
+    "vang": 41,
+    "do": 3,
+    "pen": 8,
+    "trang": "Soccerbase, WhoScored, XpertStats, Liga Portugal, O Jogo, ZeroZero",
+    "trich": "WhoScored (9 apps): 39 Yellow Cards, 3 Red Cards, 0.78 Pen pg (= 7 penalties); XpertStats (10 matches): 40 Yellow Cards, 3 Red Cards, 0.80 penalties/match (= 8 penalties); O Jogo & ZeroZero (2026-12-29 Casa Pia 2-2 Famalicão): 2 player yellows, 0 player reds (1 red to Casa Pia coaching staff excluded), 1 penalty.",
+    "mau_thuan": "WhoScored (9 trận trước 29/12) ghi 39 vàng, 3 đỏ, 7 pen; cộng trận 2026-12-29 (2 vàng cầu thủ, 0 đỏ cầu thủ, 1 pen) thành 10 trận, 41 vàng, 3 đỏ, 8 pen; XpertStats ghi 10 trận, 40 vàng, 3 đỏ, 0.80 pen/trận (= 8 pen), lệch 1 thẻ vàng.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-09",
+      "tran": "FC Porto – Alverca",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-30",
+      "tran": "Casa Pia – Moreirense",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-05",
+      "tran": "Alverca – Braga",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-13",
+      "tran": "Famalicão – Sporting CP",
+      "vang": 6,
+      "do": 1
+     },
+     {
+      "ngay": "2026-10-11",
+      "tran": "Benfica – Vitória de Guimarães",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-24",
+      "tran": "Gil Vicente – FC Porto",
+      "vang": 1,
+      "do": 1
+     },
+     {
+      "ngay": "2026-11-01",
+      "tran": "Arouca – Nacional",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-04",
+      "tran": "Sporting CP – Marítimo",
+      "vang": 7,
+      "do": 1
+     },
+     {
+      "ngay": "2026-12-21",
+      "tran": "Rio Ave – Benfica",
+      "vang": 0,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-29",
+      "tran": "Casa Pia – Famalicão",
+      "vang": 2,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     41,
+     3
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     41,
+     3
+    ],
+    [
+     42,
+     3
+    ],
+    [
+     41,
+     3
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-09",
+     "FC Porto – Alverca",
+     4,
+     0
+    ],
+    [
+     "2026-08-30",
+     "Casa Pia AC – Moreirense",
+     4,
+     0
+    ],
+    [
+     "2026-09-05",
+     "Alverca – Braga",
+     6,
+     0
+    ],
+    [
+     "2026-09-13",
+     "Famalicão – Sporting CP",
+     6,
+     1
+    ],
+    [
+     "2026-10-11",
+     "Benfica – Vitória de Guimarães",
+     7,
+     0
+    ],
+    [
+     "2026-10-24",
+     "Gil Vicente – FC Porto",
+     1,
+     1
+    ],
+    [
+     "2026-11-01",
+     "Arouca – Nacional",
+     4,
+     0
+    ],
+    [
+     "2026-12-04",
+     "Sporting CP – Marítimo",
+     7,
+     1
+    ],
+    [
+     "2026-12-21",
+     "Rio Ave – Benfica",
+     0,
+     0
+    ],
+    [
+     "2026-12-29",
+     "Casa Pia AC – Famalicão",
+     2,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "João António Ferreira Gonçalves",
+   "may": {
+    "tran": 9,
+    "vang": 32,
+    "do": 1
+   },
+   "anti": {
+    "ten": "João António Ferreira Gonçalves",
+    "tran": 9,
+    "vang": 32,
+    "do": 1,
+    "pen": 4,
+    "trang": "Soccerbase, WhoScored, XpertStats, LigAtlas, Tipiq, O Jogo",
+    "trich": "XpertStats/LigAtlas: 8-9 matches, 28-32 yellow cards, 0-1 red card, 0.44 penalties/match (= 4 penalties across 9 matches); WhoScored (7 apps): 26 yellow cards, 1 red card, 0.29 pen/pg (= 2 penalties); Tipiq (2026-12-28 Gil Vicente 1-1 Arouca): 4 player yellows (excluding staff Luís Pinto and coach Vítor Severino yellow/red).",
+    "mau_thuan": "WhoScored ghi 7 trận (26 vàng, 1 đỏ, 2 pen), còn XpertStats/LigAtlas ghi 8-9 trận, 28-32 vàng, 0-1 đỏ, 0.44 pen/trận (= 4 pen); trận 2026-12-28 Gil Vicente 1-1 Arouca có thẻ cho BHL/HLV (Luís Pinto, Vítor Severino) không tính vào số thẻ cầu thủ.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-08",
+      "tran": "Estrela da Amadora – Sporting CP",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-15",
+      "tran": "Académico de Viseu – Santa Clara",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-13",
+      "tran": "Benfica – Gil Vicente",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-10",
+      "tran": "Marítimo – FC Porto",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-01",
+      "tran": "Académico de Viseu – Rio Ave",
+      "vang": 3,
+      "do": 1
+     },
+     {
+      "ngay": "2026-11-07",
+      "tran": "Sporting CP – Moreirense",
+      "vang": 0,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-13",
+      "tran": "FC Porto – Estrela da Amadora",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-22",
+      "tran": "Braga – Académico de Viseu",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-28",
+      "tran": "Gil Vicente – Arouca",
+      "vang": 4,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     32,
+     1
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     32,
+     2
+    ],
+    [
+     32,
+     1
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-08",
+     "Estrela da Amadora – Sporting CP",
+     4,
+     0
+    ],
+    [
+     "2026-08-15",
+     "Académico Viseu – Santa Clara",
+     4,
+     0
+    ],
+    [
+     "2026-09-13",
+     "Benfica – Gil Vicente",
+     5,
+     0
+    ],
+    [
+     "2026-10-10",
+     "Marítimo – FC Porto",
+     3,
+     0
+    ],
+    [
+     "2026-11-01",
+     "Académico Viseu – Rio Ave",
+     3,
+     1
+    ],
+    [
+     "2026-11-07",
+     "Sporting CP – Moreirense",
+     0,
+     0
+    ],
+    [
+     "2026-12-13",
+     "FC Porto – Estrela da Amadora",
+     7,
+     0
+    ],
+    [
+     "2026-12-22",
+     "Braga – Académico Viseu",
+     2,
+     0
+    ],
+    [
+     "2026-12-28",
+     "Gil Vicente – Arouca",
+     4,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "David Rafael Oliveira Silva",
+   "may": {
+    "tran": 9,
+    "vang": 60,
+    "do": 3
+   },
+   "anti": {
+    "ten": "David Rafael Oliveira Silva",
+    "tran": 9,
+    "vang": 59,
+    "do": 3,
+    "pen": 1,
+    "trang": "WhoScored, Dongqiudi, Soccerbase, XpertStats, Yarmo.pro",
+    "trich": "Dongqiudi: 9 Liga Portugal matches, 59 yellow cards, 3 red cards, 1 penalty; WhoScored (8 apps before Dec 22): 52 yellow cards, 3 red cards, 0.13 pen/pg (= 1 penalty); Yarmo.pro (2026-12-22 Sporting 3-1 Estoril): 7 player yellow cards (Sporting manager Paulo Fonseca yellow at 35' excluded), 0 red cards.",
+    "mau_thuan": "WhoScored (8 trận trước 22/12) ghi 52 vàng, 3 đỏ, 1 pen; cộng trận 2026-12-22 Sporting 3-1 Estoril (7 vàng cầu thủ + 1 vàng HLV Paulo Fonseca) cho tổng 59 vàng, 3 đỏ, 1 pen, khớp Dongqiudi (9 trận, 59 vàng, 3 đỏ, 1 pen). Tuy nhiên tổng chi tiết từng trận trên Soccerbase (53 vàng, 2 đỏ ở 8 trận đầu) + Yarmo.pro (7 vàng, 0 đỏ) là 60 vàng, 2 đỏ; XpertStats ghi 9 trận, 57-60 vàng, 1-3 đỏ, 1 pen.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-09",
+      "tran": "Benfica – Académico de Viseu",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-14",
+      "tran": "Sporting CP – Vitória de Guimarães",
+      "vang": 8,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-30",
+      "tran": "Famalicão – Gil Vicente",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-14",
+      "tran": "Braga – Estoril",
+      "vang": 3,
+      "do": 1
+     },
+     {
+      "ngay": "2026-09-19",
+      "tran": "Sporting CP – Arouca",
+      "vang": 9,
+      "do": 1
+     },
+     {
+      "ngay": "2026-11-01",
+      "tran": "Braga – Famalicão",
+      "vang": 9,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-08",
+      "tran": "Vitória de Guimarães – FC Porto",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-14",
+      "tran": "Benfica – Braga",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-22",
+      "tran": "Sporting CP – Estoril",
+      "vang": 7,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     60,
+     3
+    ],
+    [
+     60,
+     3
+    ],
+    [
+     59,
+     3
+    ],
+    [
+     62,
+     3
+    ],
+    [
+     62,
+     3
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-09",
+     "Benfica – Académico Viseu",
+     6,
+     0
+    ],
+    [
+     "2026-08-14",
+     "Sporting CP – Vitória de Guimarães",
+     8,
+     0
+    ],
+    [
+     "2026-08-30",
+     "Famalicão – Gil Vicente",
+     6,
+     0
+    ],
+    [
+     "2026-09-14",
+     "Braga – Estoril",
+     3,
+     1
+    ],
+    [
+     "2026-09-19",
+     "Sporting CP – Arouca",
+     9,
+     1
+    ],
+    [
+     "2026-11-01",
+     "Braga – Famalicão",
+     9,
+     1
+    ],
+    [
+     "2026-11-08",
+     "Vitória de Guimarães – FC Porto",
+     6,
+     0
+    ],
+    [
+     "2026-12-14",
+     "Benfica – Braga",
+     6,
+     0
+    ],
+    [
+     "2026-12-22",
+     "Sporting CP – Estoril",
+     7,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Gustavo Fernandes Correia",
+   "may": {
+    "tran": 8,
+    "vang": 38,
+    "do": 2
+   },
+   "anti": {
+    "ten": "Gustavo Fernandes Correia",
+    "tran": 8,
+    "vang": 38,
+    "do": 2,
+    "pen": 2,
+    "trang": "WhoScored, Soccerbase, XpertStats, A Bola, Dongqiudi",
+    "trich": "WhoScored: 8 Liga Portugal appearances, ~38 yellow cards (4.75/pg), 2 red cards (0.25/pg), 0.25 penalties/match (= 2 penalties); Soccerbase (7 matches up to Nov 6: 33Y, 2R) + A Bola/Dongqiudi (2026-12-13 Casa Pia 0-1 Nacional: 6Y, 0R) = 39Y, 2R.",
+    "mau_thuan": "WhoScored ghi ~38 vàng (4.75/trận) qua 8 trận, 2 đỏ, 2 pen; tổng 7 trận trên Soccerbase (33 vàng) + trận 2026-12-13 Casa Pia 0-1 Nacional (6 vàng theo A Bola/Dongqiudi) là 39 vàng (lệch 1 vàng); XpertStats ghi 7 trận trước 13/12 là 32 vàng, 2 đỏ.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-09",
+      "tran": "Gil Vicente – Rio Ave",
+      "vang": 5,
+      "do": 1
+     },
+     {
+      "ngay": "2026-08-29",
+      "tran": "Arouca – Marítimo",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-06",
+      "tran": "Vitória de Guimarães – Casa Pia",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-14",
+      "tran": "Rio Ave – Estrela da Amadora",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-19",
+      "tran": "Nacional – Famalicão",
+      "vang": 5,
+      "do": 1
+     },
+     {
+      "ngay": "2026-10-19",
+      "tran": "Braga – Gil Vicente",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-06",
+      "tran": "Famalicão – Arouca",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-13",
+      "tran": "Casa Pia – Nacional",
+      "vang": 6,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     38,
+     2
+    ],
+    [
+     38,
+     2
+    ],
+    [
+     38,
+     2
+    ],
+    [
+     40,
+     2
+    ],
+    [
+     39,
+     2
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-09",
+     "Gil Vicente – Rio Ave",
+     4,
+     1
+    ],
+    [
+     "2026-08-29",
+     "Arouca – Marítimo",
+     3,
+     0
+    ],
+    [
+     "2026-09-06",
+     "Vitória de Guimarães – Casa Pia AC",
+     4,
+     0
+    ],
+    [
+     "2026-09-14",
+     "Rio Ave – Estrela da Amadora",
+     5,
+     0
+    ],
+    [
+     "2026-09-19",
+     "Nacional – Famalicão",
+     5,
+     1
+    ],
+    [
+     "2026-10-19",
+     "Braga – Gil Vicente",
+     6,
+     0
+    ],
+    [
+     "2026-11-06",
+     "Famalicão – Arouca",
+     5,
+     0
+    ],
+    [
+     "2026-12-13",
+     "Casa Pia AC – Nacional",
+     6,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "João Pinheiro",
+   "may": {
+    "tran": 8,
+    "vang": 17,
+    "do": 2
+   },
+   "anti": {
+    "ten": "João Pinheiro",
+    "tran": 8,
+    "vang": 17,
+    "do": 2,
+    "pen": 2,
+    "trang": "Soccerbase, WhoScored, XpertStats, A Bola, Observador",
+    "trich": "Soccerbase: 8 Portuguese Liga matches, 17 yellow cards, 2 red cards; A Bola & Observador (2026-12-28 Porto 3-1 Nacional): apenas um cartão amarelo (Song Min-kyu 70'), 0 red, 0 pen; WhoScored (7 apps before Dec 28): 15 yellow cards, 2 red cards, 0.29 pen/pg (= 2 penalties).",
+    "mau_thuan": "Soccerbase ghi 8 trận, 17 vàng, 2 đỏ (trận 2026-12-28 Porto 3-1 Nacional có 1 vàng theo A Bola/Observador/Soccerbase, dù Vavel ghi 0 vàng); WhoScored (7 trận trước 28/12) ghi 15 vàng, 2 đỏ, 2 pen; XpertStats (7 trận trước 28/12) ghi 16 vàng, 2 đỏ.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-17",
+      "tran": "Casa Pia – Benfica",
+      "vang": 2,
+      "do": 1
+     },
+     {
+      "ngay": "2026-08-23",
+      "tran": "FC Porto – Arouca",
+      "vang": 1,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-05",
+      "tran": "Sporting CP – Nacional",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-09",
+      "tran": "Braga – Sporting CP",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-31",
+      "tran": "Moreirense – Estrela da Amadora",
+      "vang": 1,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-29",
+      "tran": "FC Porto – Sporting CP",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-05",
+      "tran": "Braga – Arouca",
+      "vang": 4,
+      "do": 1
+     },
+     {
+      "ngay": "2026-12-28",
+      "tran": "FC Porto – Nacional",
+      "vang": 1,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     2
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     17,
+     2
+    ],
+    [
+     18,
+     2
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-17",
+     "Casa Pia AC – Benfica",
+     2,
+     1
+    ],
+    [
+     "2026-08-23",
+     "FC Porto – Arouca",
+     1,
+     0
+    ],
+    [
+     "2026-09-05",
+     "Sporting CP – Nacional",
+     3,
+     0
+    ],
+    [
+     "2026-10-09",
+     "Braga – Sporting CP",
+     2,
+     0
+    ],
+    [
+     "2026-10-31",
+     "Moreirense – Estrela da Amadora",
+     1,
+     0
+    ],
+    [
+     "2026-11-29",
+     "FC Porto – Sporting CP",
+     3,
+     0
+    ],
+    [
+     "2026-12-05",
+     "Braga – Arouca",
+     4,
+     1
+    ],
+    [
+     "2026-12-28",
+     "FC Porto – Nacional",
+     1,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Bruno José Ribeiro Pires Costa",
+   "may": {
+    "tran": 7,
+    "vang": 26,
+    "do": 1
+   },
+   "anti": {
+    "ten": "Bruno José Ribeiro Pires Costa",
+    "tran": 7,
+    "vang": 26,
+    "do": 1,
+    "pen": 2,
+    "trang": "Soccerbase, XpertStats, WhoScored, BetMines, Erros de Arbitragem",
+    "trich": "XpertStats & Soccerbase: 7 matches, 26 yellow cards, 1 red card; WhoScored: 7 apps, 25 yellow cards, 1 red card, 0.29 pen/pg (= 2 penalties); BetMines: 7 matches, 2 penalties awarded.",
+    "mau_thuan": "Soccerbase và XpertStats cùng ghi 7 trận, 26 vàng, 1 đỏ; WhoScored ghi 7 trận, 25 vàng, 1 đỏ, 2 pen (lệch 1 thẻ vàng ở trận 2026-08-16 Nacional 2-0 Estoril do cách đếm thẻ vàng thứ hai của Xeka).",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-16",
+      "tran": "Nacional – Estoril",
+      "vang": 5,
+      "do": 1
+     },
+     {
+      "ngay": "2026-08-28",
+      "tran": "Rio Ave – Sporting CP",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-19",
+      "tran": "Gil Vicente – Marítimo",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-24",
+      "tran": "Estrela da Amadora – Casa Pia",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-02",
+      "tran": "Benfica – Alverca",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-06",
+      "tran": "Estrela da Amadora – Gil Vicente",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-20",
+      "tran": "Santa Clara – Vitória de Guimarães",
+      "vang": 5,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     26,
+     1
+    ],
+    [
+     26,
+     1
+    ],
+    [
+     25,
+     1
+    ],
+    [
+     26,
+     1
+    ],
+    [
+     27,
+     1
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-16",
+     "Nacional – Estoril",
+     5,
+     1
+    ],
+    [
+     "2026-08-28",
+     "Rio Ave – Sporting CP",
+     2,
+     0
+    ],
+    [
+     "2026-09-19",
+     "Gil Vicente – Marítimo",
+     2,
+     0
+    ],
+    [
+     "2026-10-24",
+     "Estrela da Amadora – Casa Pia AC",
+     3,
+     0
+    ],
+    [
+     "2026-11-02",
+     "Benfica – Alverca",
+     4,
+     0
+    ],
+    [
+     "2026-12-06",
+     "Estrela da Amadora – Gil Vicente",
+     5,
+     0
+    ],
+    [
+     "2026-12-20",
+     "Santa Clara – Vitória de Guimarães",
+     5,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Carlos Macedo",
+   "may": {
+    "tran": 7,
+    "vang": 29,
+    "do": 2
+   },
+   "anti": {
+    "ten": "Carlos Macedo",
+    "tran": 7,
+    "vang": 29,
+    "do": 2,
+    "pen": 3,
+    "trang": "Soccerbase, XpertStats, WhoScored, PlayerStats",
+    "trich": "Soccerbase & XpertStats: 7 matches, 29 yellow cards, 2 red cards; WhoScored: 7 apps, 28 yellow cards (4.00/pg), 2 red cards (0.29/pg), 0.43 pen/pg (= 3 penalties).",
+    "mau_thuan": "Soccerbase và XpertStats cùng ghi 7 trận, 29 vàng, 2 đỏ; WhoScored ghi 7 trận, 28 vàng, 2 đỏ, 3 pen (lệch 1 thẻ vàng); PlayerStats ghi khoảng 28-31 thẻ vàng.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-22",
+      "tran": "Estoril – Rio Ave",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-30",
+      "tran": "Nacional – Estrela da Amadora",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-12",
+      "tran": "Académico de Viseu – Vitória de Guimarães",
+      "vang": 7,
+      "do": 1
+     },
+     {
+      "ngay": "2026-10-11",
+      "tran": "Rio Ave – Nacional",
+      "vang": 3,
+      "do": 1
+     },
+     {
+      "ngay": "2026-10-25",
+      "tran": "Estoril – Moreirense",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-01",
+      "tran": "Marítimo – Santa Clara",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-11",
+      "tran": "Académico de Viseu – Arouca",
+      "vang": 4,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     29,
+     2
+    ],
+    [
+     29,
+     2
+    ],
+    [
+     28,
+     2
+    ],
+    [
+     30,
+     2
+    ],
+    [
+     30,
+     2
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-22",
+     "Estoril – Rio Ave",
+     2,
+     0
+    ],
+    [
+     "2026-08-30",
+     "Nacional – Estrela da Amadora",
+     3,
+     0
+    ],
+    [
+     "2026-09-12",
+     "Académico Viseu – Vitória de Guimarães",
+     7,
+     1
+    ],
+    [
+     "2026-10-11",
+     "Rio Ave – Nacional",
+     3,
+     1
+    ],
+    [
+     "2026-10-25",
+     "Estoril – Moreirense",
+     4,
+     0
+    ],
+    [
+     "2026-11-01",
+     "Marítimo – Santa Clara",
+     6,
+     0
+    ],
+    [
+     "2026-12-11",
+     "Académico Viseu – Arouca",
+     4,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Sérgio José dos Santos Guelho",
+   "may": {
+    "tran": 6,
+    "vang": 22,
+    "do": 0
+   },
+   "anti": {
+    "ten": "Sérgio José dos Santos Guelho",
+    "tran": 6,
+    "vang": 22,
+    "do": 0,
+    "pen": 2,
+    "trang": "Soccerbase, WhoScored, PlayerStats, Liga Portugal",
+    "trich": "PlayerStats & WhoScored: 6 Liga Portugal matches, 22 yellow cards (3.67/pg), 0 red cards, 0.33 penalties/match (= 2 penalties); Soccerbase match log sums to 4+5+0+5+4+4 = 22 yellow cards, 0 red cards.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-08",
+      "tran": "Marítimo – Casa Pia",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-05",
+      "tran": "Marítimo – Benfica",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-20",
+      "tran": "Vitória de Guimarães – Moreirense",
+      "vang": 0,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-12",
+      "tran": "Famalicão – Alverca",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-07",
+      "tran": "Alverca – Casa Pia",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-06",
+      "tran": "Famalicão – Académico de Viseu",
+      "vang": 4,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     0
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-08",
+     "Marítimo – Casa Pia AC",
+     4,
+     0
+    ],
+    [
+     "2026-09-05",
+     "Marítimo – Benfica",
+     5,
+     0
+    ],
+    [
+     "2026-09-20",
+     "Vitória de Guimarães – Moreirense",
+     0,
+     0
+    ],
+    [
+     "2026-10-12",
+     "Famalicão – Alverca",
+     5,
+     0
+    ],
+    [
+     "2026-11-07",
+     "Alverca – Casa Pia AC",
+     4,
+     0
+    ],
+    [
+     "2026-12-06",
+     "Famalicão – Académico Viseu",
+     4,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Miguel André Monteiro Fonseca",
+   "may": {
+    "tran": 6,
+    "vang": 24,
+    "do": 2
+   },
+   "anti": {
+    "ten": "Miguel André Monteiro Fonseca",
+    "tran": 6,
+    "vang": 23,
+    "do": 2,
+    "pen": 0,
+    "trang": "WhoScored, PlayerStats, Liga Portugal, Erros de Arbitragem, IOL, SkySports, ZeroZero, Tufutbolero",
+    "trich": "WhoScored (5 apps before Dec 28): 18 yellows, 2 reds, 0.00 pen/pg; PlayerStats & Erros de Arbitragem (6 Liga Portugal matches): 23 yellows, 0 penalties; Match reports: Estoril-Famalicão (3Y, 0R), Rio Ave-Porto (0Y, 0R), Nacional-Alverca (3Y, 0R), Casa Pia-Sporting (4Y, 0R per Liga Portugal/Abril/IOL), Marítimo-Nacional (8 distinct Y + Romain Correia 2ndY/R 89' + Raphael Guzzo direct R 90+6' = 2R per SkySports/ZeroZero/Notícias ao Minuto; Tufutbolero counts 9Y), Marítimo-Braga (5Y, 0R per IOL/FVScore).",
+    "mau_thuan": "WhoScored (5 trận trước 28/12) ghi 18 vàng, 2 đỏ, 0 pen; cộng trận 2026-12-28 Marítimo 0-2 Braga (5 vàng cầu thủ, 0 đỏ theo IOL/FVScore) cho tổng 6 trận, 23 vàng, 2 đỏ, 0 pen (khớp PlayerStats/Erros de Arbitragem 6 trận, 23 vàng). Lưu ý: XpertStats (5 trận) ghi 19 vàng, 1 đỏ (tính thẻ vàng thứ 2 của Romain Correia ở trận Marítimo-Nacional thành 9 vàng và chưa tính thẻ đỏ sau trận của Raphael Guzzo; nếu tính 9 vàng cho trận đó thì tổng 6 trận là 24 vàng).",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-07",
+      "tran": "Estoril – Famalicão",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-15",
+      "tran": "Rio Ave – FC Porto",
+      "vang": 0,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-12",
+      "tran": "Nacional – Alverca",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-30",
+      "tran": "Casa Pia – Sporting CP",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-27",
+      "tran": "Marítimo – Nacional",
+      "vang": 8,
+      "do": 2
+     },
+     {
+      "ngay": "2026-12-28",
+      "tran": "Marítimo – Braga",
+      "vang": 5,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     24,
+     2
+    ],
+    [
+     24,
+     1
+    ],
+    [
+     23,
+     2
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     25,
+     2
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-07",
+     "Estoril – Famalicão",
+     3,
+     0
+    ],
+    [
+     "2026-08-15",
+     "Rio Ave – FC Porto",
+     0,
+     0
+    ],
+    [
+     "2026-09-12",
+     "Nacional – Alverca",
+     3,
+     0
+    ],
+    [
+     "2026-10-30",
+     "Casa Pia AC – Sporting CP",
+     4,
+     0
+    ],
+    [
+     "2026-11-27",
+     "Marítimo – Nacional",
+     9,
+     2
+    ],
+    [
+     "2026-12-28",
+     "Marítimo – Braga",
+     5,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Fábio Veríssimo",
+   "may": {
+    "tran": 6,
+    "vang": 37,
+    "do": 0
+   },
+   "anti": {
+    "ten": "Fábio Veríssimo",
+    "tran": 6,
+    "vang": 37,
+    "do": 0,
+    "pen": 1,
+    "trang": "Soccerbase, WhoScored, Overgolstats, XpertStats, MyLineups, Dongqiudi",
+    "trich": "Soccerbase (5 Liga matches up to Dec 5: 29Y, 0R) + MyLineups/Dongqiudi/SkySports (2026-12-29 Benfica 3-1 Sporting: 8 player yellow cards, 0 red cards, 0 penalties) = 6 matches, 37 yellow cards (matches Overgolstats/WhoScored 37Y upper tally), 0 red cards, 1 penalty (WhoScored 5M: 1 pen).",
+    "mau_thuan": "WhoScored ghi 5 trận trước 29/12 (29 vàng, 0 đỏ, 1 pen), khi cộng trận 2026-12-29 Benfica 3-1 Sporting (8 vàng, 0 đỏ, 0 pen) thành 6 trận, 37 vàng (khớp Overgolstats 37 vàng); XpertStats ghi 6 trận, 35 vàng, 0 đỏ (lệch 2 vàng).",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-22",
+      "tran": "Sporting CP – Alverca",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-07",
+      "tran": "Estoril – Arouca",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-09",
+      "tran": "Moreirense – Benfica",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-20",
+      "tran": "Santa Clara – Braga",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-05",
+      "tran": "Nacional – Benfica",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-29",
+      "tran": "Benfica – Sporting CP",
+      "vang": 8,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     37,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     37,
+     0
+    ],
+    [
+     37,
+     0
+    ],
+    [
+     37,
+     0
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-22",
+     "Sporting CP – Alverca",
+     4,
+     0
+    ],
+    [
+     "2026-09-07",
+     "Estoril – Arouca",
+     5,
+     0
+    ],
+    [
+     "2026-09-09",
+     "Moreirense – Benfica",
+     6,
+     0
+    ],
+    [
+     "2026-09-20",
+     "Santa Clara – Braga",
+     7,
+     0
+    ],
+    [
+     "2026-12-05",
+     "Nacional – Benfica",
+     7,
+     0
+    ],
+    [
+     "2026-12-29",
+     "Benfica – Sporting CP",
+     8,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Pedro Ramalho",
+   "may": {
+    "tran": 6,
+    "vang": 24,
+    "do": 3
+   },
+   "anti": {
+    "ten": "Pedro Ramalho",
+    "tran": 6,
+    "vang": 24,
+    "do": 3,
+    "pen": 4,
+    "trang": "Soccerbase, WhoScored, XpertStats, SkySports, A Bola",
+    "trich": "Soccerbase & WhoScored: 6 matches, 24 yellow cards (4.00/pg), 3 red cards (0.50/pg; all 3 reds in 2026-10-24 Alverca 0-1 Arouca were players: Steven Baseya, André Vidigal, Gabrijel Rukavina), WhoScored 0.67 pen/pg (= 4 penalties).",
+    "mau_thuan": "Soccerbase và WhoScored cùng ghi 6 trận, 24 vàng, 3 đỏ (WhoScored 0.67 pen/trận = 4 pen); XpertStats ghi 6 trận, 23 vàng, 2 đỏ (lệch 1 vàng và 1 đỏ).",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-23",
+      "tran": "Vitória de Guimarães – Nacional",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-06",
+      "tran": "Gil Vicente – Académico de Viseu",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-09-20",
+      "tran": "Estoril – Casa Pia",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-24",
+      "tran": "Alverca – Arouca",
+      "vang": 4,
+      "do": 3
+     },
+     {
+      "ngay": "2026-11-08",
+      "tran": "Nacional – Académico de Viseu",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-19",
+      "tran": "Arouca – Casa Pia",
+      "vang": 3,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     24,
+     3
+    ],
+    [
+     24,
+     1
+    ],
+    [
+     24,
+     3
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     24,
+     3
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-23",
+     "Vitória de Guimarães – Nacional",
+     3,
+     0
+    ],
+    [
+     "2026-09-06",
+     "Gil Vicente – Académico Viseu",
+     2,
+     0
+    ],
+    [
+     "2026-09-20",
+     "Estoril – Casa Pia AC",
+     5,
+     0
+    ],
+    [
+     "2026-10-24",
+     "Alverca – Arouca",
+     4,
+     3
+    ],
+    [
+     "2026-11-08",
+     "Nacional – Académico Viseu",
+     7,
+     0
+    ],
+    [
+     "2026-12-19",
+     "Arouca – Casa Pia AC",
+     3,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "António Nobre",
+   "may": {
+    "tran": 6,
+    "vang": 25,
+    "do": 4
+   },
+   "anti": {
+    "ten": "António Nobre",
+    "tran": 6,
+    "vang": 25,
+    "do": 4,
+    "pen": 1,
+    "trang": "XpertStats, Soccerbase, WhoScored, PredictStats, NB-Bet",
+    "trich": "XpertStats: 6 matches, 25 yellow cards, 4 red cards; Soccerbase (5 matches up to Dec 13: 20Y, 4R) + PredictStats (2026-12-20 Nacional 1-1 Moreirense: 5Y, 0R) = 25Y, 4R; WhoScored: 6 apps, 27 yellow cards, 4 red cards, 1 penalty (0.17/pg).",
+    "mau_thuan": "XpertStats và tổng hợp Soccerbase+PredictStats ghi 6 trận, 25 vàng, 4 đỏ; WhoScored và FootyPulse ghi 6 trận, 27 vàng, 4 đỏ, 1 pen (lệch 2 vàng do trận 2026-11-30 Casa Pia 1-1 Braga được NB-Bet ghi 5 vàng còn Soccerbase ghi 3 vàng).",
+    "tung_tran": [
+     {
+      "ngay": "2026-09-04",
+      "tran": "FC Porto – Moreirense",
+      "vang": 3,
+      "do": 1
+     },
+     {
+      "ngay": "2026-11-08",
+      "tran": "Estrela da Amadora – Benfica",
+      "vang": 2,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-30",
+      "tran": "Casa Pia – Braga",
+      "vang": 3,
+      "do": 2
+     },
+     {
+      "ngay": "2026-12-05",
+      "tran": "Santa Clara – FC Porto",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-13",
+      "tran": "Vitória de Guimarães – Alverca",
+      "vang": 5,
+      "do": 1
+     },
+     {
+      "ngay": "2026-12-20",
+      "tran": "Nacional – Moreirense",
+      "vang": 5,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     25,
+     4
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     23,
+     4
+    ],
+    [
+     27,
+     4
+    ],
+    [
+     27,
+     4
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-09-04",
+     "FC Porto – Moreirense",
+     3,
+     1
+    ],
+    [
+     "2026-11-08",
+     "Estrela da Amadora – Benfica",
+     2,
+     0
+    ],
+    [
+     "2026-11-30",
+     "Casa Pia AC – Braga",
+     3,
+     2
+    ],
+    [
+     "2026-12-05",
+     "Santa Clara – FC Porto",
+     7,
+     0
+    ],
+    [
+     "2026-12-13",
+     "Vitória de Guimarães – Alverca",
+     5,
+     1
+    ],
+    [
+     "2026-12-20",
+     "Nacional – Moreirense",
+     5,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "Cláudio Pereira",
+   "may": {
+    "tran": 6,
+    "vang": 35,
+    "do": 3
+   },
+   "anti": {
+    "ten": "Cláudio Pereira",
+    "tran": 6,
+    "vang": 34,
+    "do": 3,
+    "pen": 3,
+    "trang": "Soccerbase, WhoScored, XpertStats, Abril, OneFootball, ZeroZero",
+    "trich": "Soccerbase: 6 Portuguese Liga matches up to Dec 30 (4+8+3+10+7+2 = 34 yellow cards, 3 player red cards: Jhon Durán & Luis Fernando on Oct 26, Beni Souza on Nov 28); WhoScored (5 apps before Dec 30): 32Y, 3R, 0.60 pen/pg (= 3 penalties); Abril/SkySports (2026-12-30 Estoril 1-1 Alverca): 2Y, 0R, 0 pen.",
+    "mau_thuan": "Soccerbase ghi đủ 6 trận đến 2026-12-30 là 34 vàng, 3 đỏ; WhoScored (5 trận trước 30/12: 32 vàng, 3 đỏ, 3 pen) và XpertStats (5 trận: 33 vàng, 3 đỏ) chưa cộng 2 vàng của trận 2026-12-30 Estoril 1-1 Alverca.",
+    "tung_tran": [
+     {
+      "ngay": "2026-10-10",
+      "tran": "Académico de Viseu – Estoril",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-26",
+      "tran": "Santa Clara – Benfica",
+      "vang": 8,
+      "do": 2
+     },
+     {
+      "ngay": "2026-11-08",
+      "tran": "Rio Ave – Braga",
+      "vang": 3,
+      "do": 0
+     },
+     {
+      "ngay": "2026-11-28",
+      "tran": "Vitória de Guimarães – Estrela da Amadora",
+      "vang": 10,
+      "do": 1
+     },
+     {
+      "ngay": "2026-12-13",
+      "tran": "Moreirense – Famalicão",
+      "vang": 7,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-30",
+      "tran": "Estoril – Alverca",
+      "vang": 2,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     35,
+     3
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     37,
+     3
+    ],
+    [
+     36,
+     3
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-10-10",
+     "Académico Viseu – Estoril",
+     4,
+     0
+    ],
+    [
+     "2026-10-26",
+     "Santa Clara – Benfica",
+     9,
+     2
+    ],
+    [
+     "2026-11-08",
+     "Rio Ave – Braga",
+     3,
+     0
+    ],
+    [
+     "2026-11-28",
+     "Vitória de Guimarães – Estrela da Amadora",
+     10,
+     1
+    ],
+    [
+     "2026-12-13",
+     "Moreirense – Famalicão",
+     7,
+     0
+    ],
+    [
+     "2026-12-30",
+     "Estoril – Alverca",
+     2,
+     0
+    ]
+   ],
+   "lech": []
+  },
+  {
+   "ten": "José Armando Torres Bessa",
+   "may": {
+    "tran": 5,
+    "vang": 28,
+    "do": 1
+   },
+   "anti": {
+    "ten": "José Armando Torres Bessa",
+    "tran": 5,
+    "vang": 28,
+    "do": 1,
+    "pen": 2,
+    "trang": "Soccerbase, WhoScored, XpertStats, Dongqiudi, SkySports",
+    "trich": "WhoScored, XpertStats & Soccerbase: 5 Liga Portugal matches, 28 yellow cards (5.60/pg), 1 red card (Chiquinho 74' in Alverca 2-2 Estrela); WhoScored (0.40 pen/pg) & Dongqiudi: 2 penalties awarded.",
+    "mau_thuan": "WhoScored, XpertStats và Soccerbase đều ghi 5 trận, 28 vàng, 1 đỏ (WhoScored & Dongqiudi ghi 2 pen); riêng PlayerStats hiển thị trung bình ~6.4 vàng/trận.",
+    "tung_tran": [
+     {
+      "ngay": "2026-08-09",
+      "tran": "Moreirense – Braga",
+      "vang": 6,
+      "do": 0
+     },
+     {
+      "ngay": "2026-08-15",
+      "tran": "Alverca – Estrela da Amadora",
+      "vang": 6,
+      "do": 1
+     },
+     {
+      "ngay": "2026-09-12",
+      "tran": "Casa Pia – FC Porto",
+      "vang": 5,
+      "do": 0
+     },
+     {
+      "ngay": "2026-10-25",
+      "tran": "Nacional – Braga",
+      "vang": 4,
+      "do": 0
+     },
+     {
+      "ngay": "2026-12-12",
+      "tran": "Marítimo – Rio Ave",
+      "vang": 7,
+      "do": 0
+     }
+    ]
+   },
+   "khop": true,
+   "may_cach": [
+    [
+     28,
+     1
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     28,
+     1
+    ]
+   ],
+   "may_tung_tran": [
+    [
+     "2026-08-09",
+     "Moreirense – Braga",
+     6,
+     0
+    ],
+    [
+     "2026-08-15",
+     "Alverca – Estrela da Amadora",
+     6,
+     1
+    ],
+    [
+     "2026-09-12",
+     "Casa Pia AC – FC Porto",
+     5,
+     0
+    ],
+    [
+     "2026-10-25",
+     "Nacional – Braga",
+     4,
+     0
+    ],
+    [
+     "2026-12-12",
+     "Marítimo – Rio Ave",
+     7,
+     0
+    ]
+   ],
+   "lech": []
+  }
+ ],
+ "elo": [
+  {
+   "doi": "Académico Viseu",
+   "elo": 1513,
+   "trich": "ClubElo Portugal Level 1 (as of Jan 1, 2027): POR 679 — Academico de Viseu | Club Elo: 1513 | Golo: 1.21.",
+   "ngay": "2027-01-01",
+   "may": 1513
+  },
+  {
+   "doi": "Moreirense",
+   "elo": 1535,
+   "trich": "ClubElo Portugal Level 1 (as of Jan 1, 2027): POR 581 — Moreirense | Club Elo: 1535 | Golo: 1.26.",
+   "ngay": "2027-01-01",
+   "may": 1535
+  },
+  {
+   "doi": "Rio Ave",
+   "elo": 1490,
+   "trich": "ClubElo Portugal Level 1 (as of Jan 1, 2027): Rio Ave | Club Elo: 1490 | Golo: 1.27.",
+   "ngay": "2027-01-01",
+   "may": 1490
+  },
+  {
+   "doi": "Santa Clara",
+   "elo": 1585,
+   "trich": "ClubElo Portugal Level 1 (as of Jan 1, 2027): POR 381 — Santa Clara | Club Elo: 1585 | Golo: 0.88.",
+   "ngay": "2027-01-01",
+   "may": 1585
+  },
+  {
+   "doi": "Sporting CP",
+   "elo": 1854,
+   "trich": "ClubElo Portugal Level 1 (as of Jan 1, 2027): POR 22 — Sporting | Club Elo: 1854 | Golo: 1.42.",
+   "ngay": "2027-01-01",
+   "may": 1854
+  },
+  {
+   "doi": "Vitória de Guimarães",
+   "elo": 1576,
+   "trich": "ClubElo Portugal Level 1 (as of Jan 1, 2027): POR 410 — Guimarães | Club Elo: 1576 | Golo: 1.12.",
+   "ngay": "2027-01-01",
+   "may": 1576
+  }
+ ],
+ "bxh": null,
+ "phan_cong": [
+  {
+   "tran": "Sporting CP – Santa Clara",
+   "trong_tai": "João Gonçalves",
+   "trang": "Liga Portugal (ligaportugal.pt), Observador, DNotícias",
+   "trich": "Para o encontro entre o Sporting CP e o CD Santa Clara, a contar para a 17.ª jornada da Liga Portugal (2 de janeiro de 2027, 20:30 UTC), a nomeação do Conselho de Arbitragem da FPF: Árbitro Principal: João Gonçalves (AF Porto).",
+   "ngay": "2027-01-02"
+  },
+  {
+   "tran": "Moreirense – Académico Viseu",
+   "trong_tai": "David Silva",
+   "trang": "SAPO Desporto, Rádio Vizela, Dongqiudi",
+   "trich": "Moreirense – Académico de Viseu (domingo, 3 de janeiro de 2027, às 15:30 UTC): Árbitro Principal: David Silva (AF Porto).",
+   "ngay": "2027-01-03"
+  },
+  {
+   "tran": "Vitória de Guimarães – Rio Ave",
+   "trong_tai": "José Bessa",
+   "trang": "Dongqiudi, BetMines",
+   "trich": "Vitória SC – Rio Ave (domingo, 3 de janeiro de 2027, às 20:30 UTC): Árbitro: José Bessa (AF Porto).",
+   "ngay": "2027-01-03"
+  }
+ ],
+ "thieu": []
+}

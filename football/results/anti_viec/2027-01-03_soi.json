@@ -1,0 +1,1336 @@
+[
+ {
+  "mid": "PL5795599",
+  "tab": "PL",
+  "tran": "Chelsea – Newcastle United",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -0.5,
+    "row": 935,
+    "tier": "A",
+    "odds": 2.11,
+    "ten": "Chấp bàn: Newcastle United +0,5"
+   },
+   {
+    "ma": "K2",
+    "mk": "chc",
+    "side": 1,
+    "line": -1.5,
+    "row": 428,
+    "tier": "B",
+    "odds": 1.926,
+    "ten": "Chấp góc FT: Newcastle United +1,5 góc FT"
+   }
+  ],
+  "anti": {
+   "so": 1,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Chelsea thắng 4-0 trên sân Ipswich Town (hiệp 1: 0-1, góc 8-1) ngày 30/12/2026 và thắng 3-1 trên sân Coventry City (hiệp 1: 0-1, góc 1-5) ngày 27/12/2026; ghi 3+ bàn ở 4/5 trận Ngoại hạng Anh gần nhất và giành 13 điểm/6 vòng gần nhất (hạng 7, 29 điểm).",
+     "vi_sao_thua": "Hàng công Chelsea đạt hiệu suất ghi bàn rất cao và thắng cách biệt liên tiếp ngay trước trận, đe dọa trực tiếp kèo Newcastle +0,5 (thua nếu Chelsea thắng).",
+     "nang": "cao",
+     "trang": "flashscore.com; xscores.com; sofascore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2f6UrMQ7Z163cihsJGa0lvnfLdT0sm9Xijat4tc0jMqqK8WifBPdVMSZjZmbn3hbTpLpVNXl34raEnLUG3SkdnAla3ERjcT3NcGj2FvVAQ8Ojbc3xdDi2ZB_wJmXT4fVia7j_w8ICOFg6v0D4mHqzSOQuY5iaD_tiK87IfZkbycJOPwdC0oI=",
+     "ngay": "2026-12-30",
+     "trich": "Xabi Alonso’s side comes into this fixture looking to build on a dominant 4-0 midweek victory over Ipswich Town... having scored 3+ goals in four of their last five Premier League outings (collecting 13 points from their previous six matches)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Đội trưởng Newcastle United Dan Burn bị treo giò 3 trận sau thẻ đỏ phút 90+3 trận hòa Nottingham Forest 2-2 ngày 30/12/2026 (trận đó Newcastle dẫn 2-0 hiệp 1 nhưng để gỡ 2-2, chịu 22 cú sút và 9 phạt góc); hậu vệ Tino Livramento vẫn chưa kịp bình phục chấn thương gân kheo. Sven Botman được dự kiến đá thay Burn.",
+     "vi_sao_thua": "Mất trung vệ đội trưởng và hậu vệ biên khiến hàng thủ Newcastle suy yếu trước sức ép sân khách tại Stamford Bridge, tăng nguy cơ thua trận (K1) lẫn bị ép cánh và chịu nhiều phạt góc (K2).",
+     "nang": "cao",
+     "trang": "themag.co.uk; aroundprague.cz; football365.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVmgQooqmd6rlm4vwAigGr537LanIRGpHlFHa6-HxoGR9QD_J5cIKUlQWlvX_Wj_cqV0vhBspZsjX48JIJ29jjfNG4IPmEeSMSMq5Z-KeYaxhzczXe4yI3Ucs2ontOfxuf7TUmsk4ZxhJGuOsC1NaZHILV_Dnq9MAyofsAjI7skg==",
+     "ngay": "2027-01-01",
+     "trich": "It's a big loss, definitely, as he's a pure leader on the pitch and off the pitch... On Tino Livramento’s fitness: It will take time, still.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Tiền đạo João Pedro đã trở lại từ chấn thương gối (ghi hat-trick vào lưới Coventry, vào sân từ ghế dự bị và ghi bàn phút 83 trước Ipswich) và được dự báo đá chính trở lại trước Newcastle; trong khi Danny Welbeck gặp chấn thương nhẹ cần kiểm tra muộn (dự kiến dự bị) và Estêvão Willian bị loại vì lý do chiến thuật ở trận Ipswich.",
+     "vi_sao_thua": "Chân sút chủ lực đang vào phom của Chelsea sẵn sàng đá chính trở lại giúp tăng hỏa lực dứt điểm và tạo áp lực góc.",
+     "nang": "vua",
+     "trang": "standard.co.uk; chroniclelive.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjMSKn3TNsK1z4xMasPgmVWjlwfvCqEvhOlJLyGKfeF5zDlYkKi_u1L27mM_q9I_rvbB8hrAqxSqAGPFzjrFQ4TOChRdEYXgL2hUs-a3l2dklSVTwsd8pi5Q7WHlk5Y8umREZME90zr3AqDhFeY_1OB9aQrQOSzHJYzuNkOr34GF79Sp5EJNd-cwtKVlhiIxnYZaHkm3Yi2HeRcyZXcEeP09LpOMi5Areu5n84xYz69kCioYWkKwFgqfjZOlP7vuyga1JfnRnQcMbvj_trvDY=",
+     "ngay": "2027-01-01",
+     "trich": "For Joao it was good to play a few minutes. We didn’t want to take too much risk, that’s why we were cautious.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Chelsea Xabi Alonso đánh giá cao sự quyết liệt của Newcastle trong họp báo ngày 01/01/2027 (không chủ quan), đồng thời xác nhận Wesley Fofana ở lại và sẵn sàng đóng góp; Chelsea cũng không vướng lịch cúp ngay trước mắt (trận kế gặp Crystal Palace 06/01 và FA Cup gặp Man United 10/01) nên không cần xoay tua nghỉ trụ cột.",
+     "vi_sao_thua": "Chelsea có sự tập trung tối đa và đủ lực lượng tốt nhất để hướng tới 3 điểm trên sân nhà.",
+     "nang": "vua",
+     "trang": "football.london; chelseafc.com; flashscore.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIg44_TXcQhteLo64ee-NyEuOH7MnG_fAr3AJ8t6cTX_z7HRjAJJaCzJAEoAieD0ts3kGYgAXfbBnEQVDURXStolUFwURufK5SlDjZpl2DQWiADm6LJGjA0gghN_LUZHhY-Zw5fkA_jvoqN9NvKHwB9dlPKIz64eBx1xArL2nQGh-rw3Vx",
+     "ngay": "2027-01-01",
+     "trich": "The profile of players, the profile of the coach, super intense, super demanding, very tough to beat. They have a real go in all the games. We are expecting a very intense and demanding game.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Chelsea áp đảo phạt góc cực mạnh tại Stamford Bridge lẫn đối đầu trực tiếp: thắng góc Ipswich 8-1 (30/12/2026), thắng góc Aston Villa 8-0 dù thua 0-2 (21/12/2026), thắng góc Crystal Palace 12-1 (02/12/2026); đối đầu gần nhất tại Stamford Bridge (14/03/2026, thua 0-1) Chelsea vẫn thắng góc 8-1, và lượt trước nữa (11/05/2025) thắng góc 8-2. Trung bình sân nhà Chelsea hưởng ~6,0 góc/trận.",
+     "vi_sao_thua": "Ngay cả trong những trận mất điểm hoặc thua trận, Chelsea vẫn thắng cách biệt từ 6 đến 11 góc, khiến kèo Newcastle +1,5 góc FT rất dễ thua.",
+     "nang": "cao",
+     "trang": "totalcorner.com; footballcritic.com; skysports.com; statz.ai",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3_MrMfMsfm90MOLDzyanTLQYYh_ptswgZIcn2trl1vvnP1Q3HnnvC3ecIEfnXaU60QkbbWfJCrnF428Mn07epWg33KOh-UOESq-G9uJMLewt0cKoGDuHakH6OItkWcFlYf9jpufB8Q2js",
+     "ngay": "2026-12-30",
+     "trich": "Half-time corners: Not explicitly isolated, but total match corners were 9 (Chelsea 8 – 1 Newcastle)... Newcastle 2 – 8 Chelsea",
+     "so_nguon": 4
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Newcastle thắng 4/5 trận sân khách Ngoại hạng Anh gần nhất (bất bại sân khách từ tháng 10/2026, thắng Brentford 4-1 và Ipswich 3-0) và thắng 3/4 lần đối đầu Chelsea gần nhất mà không thủng lưới; Chelsea lại có phong độ sân nhà thất thường (3 thắng, 3 thua trong 6 trận gần nhất tại Stamford Bridge) và vắng Reece James, Jorrel Hato, Emmanuel Emegha.",
+     "trang": "flashscore.com; standard.co.uk",
+     "ngay": "2027-01-01",
+     "trich": "Newcastle have been formidable on the road recently—winning four of their last five away league matches and remaining undefeated on their travels since October... Newcastle won the corresponding fixture last season and have claimed victory in three of the last four head-to-heads against Chelsea without conceding a single goal"
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Newcastle cũng có thông số góc tốt (trung bình ~5,67 góc/trận mùa 2026-27; thắng góc Nottingham Forest 10-9 ngày 30/12 và thắng góc Brentford 8-3 ngày 19/12), trong khi Chelsea vừa thua góc Coventry 1-5 (27/12) và thua góc Man City (12/12).",
+     "trang": "footiqo.com; statmuse.com; foxsports.com; scoutpicks.app",
+     "ngay": "2026-12-30",
+     "trich": "Newcastle United Corner Stats: Corners Taken (Per Match): ~5.67... Total Corners: Newcastle United 10 – 9 Nottingham Forest"
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "HLV Newcastle Matthias Jaissle khẳng định Sven Botman và các cầu thủ dự bị có cơ hội chứng tỏ năng lực khi thay Dan Burn, đồng thời lịch kế tiếp của Newcastle là 07/01 gặp Man United và 11/01 FA Cup gặp Blackburn nên chưa phải xoay tua ở trận này.",
+     "trang": "newcastleunited.com; live-footballontv.com",
+     "ngay": "2027-01-01",
+     "trich": "It's a big opportunity. That's always what matters – that the lads are working hard in training and waiting then for the opportunity when it arrives, and now it's time. Hopefully he can reveal his full potential."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số phạt góc trận Man City 3-3 Chelsea (12/12/2026): mancity.com/footbleu ghi 9-4 nghiêng Man City, trong khi foxsports.com ghi Manchester City 13 - 5 Chelsea."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 54,
+    "K2": 63
+   },
+   "nguy_nhat": "K2",
+   "vi_sao_chon": "K1 còn gặp lực cản lớn từ phong độ sân khách rất cao của Newcastle (4 thắng/5 trận sân khách, thắng 3/4 đối đầu gần đây và Chelsea thua 3/6 trận sân nhà gần nhất). Ngược lại, K2 (Newcastle +1,5 góc) cực kỳ rủi ro vì Chelsea áp đảo góc tại Stamford Bridge kể cả khi mất điểm (8-0 trước Aston Villa dù thua 0-2, 12-1 trước Crystal Palace, 8-1 trước Ipswich) và thắng góc Newcastle 8-1 ở chính Stamford Bridge tháng 3/2026 (dù thua 0-1) cũng như 8-2 tháng 5/2025."
+  },
+  "so_lan_tim_nhom": 100,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:44+07:00"
+ },
+ {
+  "mid": "PL5795602",
+  "tab": "PL",
+  "tran": "Manchester City – Tottenham Hotspur",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -0.75,
+    "row": 945,
+    "tier": "A",
+    "odds": 1.99,
+    "ten": "Chấp bàn: Tottenham Hotspur +0,75"
+   },
+   {
+    "ma": "K2",
+    "mk": "tot",
+    "side": 1,
+    "line": 3.0,
+    "row": 946,
+    "tier": "B",
+    "odds": 1.862,
+    "ten": "Tài/Xỉu bàn: Xỉu 3 bàn"
+   }
+  ],
+  "anti": {
+   "so": 2,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Tottenham mất chân sút vừa ghi bàn mở tỷ số phút 4 trước Brighton là Omar Marmoush (không đủ điều kiện thi đấu theo điều khoản cho mượn gặp CLB chủ quản Man City), cùng danh sách chấn thương dài gồm Tosin Adarabioyo (bắp chân), Sávio (gân kheo), Mykhailo Mudryk (bắp chân/cổ chân), Xavi Simons và Wilson Odobert (ACL). Ngoài ra Spurs đứng hạng 12 (24 điểm) kém Man City (hạng 2, 35 điểm) 11 điểm.",
+     "vi_sao_thua": "Tottenham thiếu mũi nhọn chủ lực đang đạt phong độ ghi bàn và sứt mẻ lực lượng nặng, dễ lép vế hoàn toàn tại Etihad và thua K1 (+0,75: thua nửa tiền nếu thua 1 bàn, thua đủ nếu thua 2+ bàn).",
+     "nang": "cao",
+     "trang": "standard.co.uk; football.london; twtd.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFkZwitD-TjN1dYjiOdfcG683omXOkgqxCX6Uw68FBQlCZhC-gcxtP3rzCc_NL4ZpVDmKjYp089IAhx4Aw1xCYQOjn2L_m_VVuwEYsd0DDKk_Q0lQM7pQXr-pxOraUnLnRsUWuQlKMjxLgH77mqPy1NLDUesITF-FdwigGxP_nMTVkrew25LpRkMqKytvntbXDnZz5hs7nwmlzHh2mcIV6dUhTlyWTsWupJg4ITa-8_SOzjBb0SMkD83d0XZup3M7pBTZxkQgYA5sZ1-X5ETw==",
+     "ngay": "2027-01-01",
+     "trich": "Omar Marmoush cannot play against his parent club... Savio: Out for several weeks due to a hamstring issue... Wilson Odobert & Xavi Simons: Long-term absentees continuing their rehabilitation from serious knee (ACL) injuries",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Động lực buộc thắng của Man City rất cao vì đang kém đội đầu bảng Arsenal 6 điểm (35 so với 41) sau trận hòa Everton 0-0; Man City được nghỉ tới 5 ngày (từ 29/12 tới 03/01) và trận kế tiếp gặp Leeds (06/01) rồi Exeter City ở FA Cup (09/01) nên không cần xoay tua nghỉ trụ cột trước Spurs, thậm chí các cầu thủ dự bị như Abdukodir Khusanov và Rayan Cherki đang sung sức cạnh tranh suất đá chính.",
+     "vi_sao_thua": "Man City tung đội hình mạnh nhất trên sân nhà với áp lực phải bám đuổi Arsenal khiến cơ hội thắng cách biệt Tottenham tăng mạnh.",
+     "nang": "cao",
+     "trang": "sportsmole.co.uk; standard.co.uk; jadwallive.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE26I4tXcXl5I4_rBASmYf_Cas7Srsj-tbVSmGbIEqBnLueHL0jWh_S3e2F8dvqztJ6e9-wUOkIQTTgvoH_n7W5TSEyVHPHew35yIu_ZMHZe4T4EU-pPmoFyj_tEau6aZTOE3OD_NoxCpuYfxzgctjAxbL5qhs4rhjEGlU2IBbqMGR8AQOogwoJ_ECvvtdtXtOaDCsjDNukmq2aj1ta50BnctrNsnJsWJizDUFHBsstRYTg1EzRbABG0w8SFaUgxModxv0bGZkuDvPA48Wz",
+     "ngay": "2027-01-01",
+     "trich": "With league leaders Arsenal pulling away at the top, the Sky Blues are in desperate need of a victory to keep their title aspirations alive... players like Abdukodir Khusanov and Rayan Cherki pushing for recalls",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Cặp đôi Sandro Tonali (sốt) và Mohammed Kudus (gối nhẹ) của Tottenham vắng trận Brighton (29/12) nhưng HLV Roberto De Zerbi xác nhận sẵn sàng trở lại và được dự báo đá chính ngay trước Man City.",
+     "vi_sao_thua": "Dù giúp Spurs tăng sức phản công dễ chọc thủng lưới Man City (nguy cơ cho K2 Xỉu 3), bộ đôi mới ốm/đau nhẹ trở lại đá tại Etihad có thể thiếu nhịp trận đấu để giữ thế trận trước áp lực của Man City (bất lợi cho K1 nếu bị hụt hơi).",
+     "nang": "vua",
+     "trang": "standard.co.uk; mylineups.app",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFkZwitD-TjN1dYjiOdfcG683omXOkgqxCX6Uw68FBQlCZhC-gcxtP3rzCc_NL4ZpVDmKjYp089IAhx4Aw1xCYQOjn2L_m_VVuwEYsd0DDKk_Q0lQM7pQXr-pxOraUnLnRsUWuQlKMjxLgH77mqPy1NLDUesITF-FdwigGxP_nMTVkrew25LpRkMqKytvntbXDnZz5hs7nwmlzHh2mcIV6dUhTlyWTsWupJg4ITa-8_SOzjBb0SMkD83d0XZup3M7pBTZxkQgYA5sZ1-X5ETw==",
+     "ngay": "2027-01-01",
+     "trich": "Kudus [had] a small problem of the knee and Tonali a temperature, nothing important. Yes, I think [they should be fit for City].",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Các trận của Man City mùa 2026-27 có tổng bàn cao: ghi 34 bàn (1,89 bàn/trận, sân nhà ~2,1 bàn/trận) và thủng lưới 22 bàn (1,22 bàn/trận) sau 18 vòng; tháng 12 hòa Chelsea 3-3 (HT 0-1), thắng Hull 2-1 (HT 1-0), thắng Newcastle 2-1 (HT 2-1), và đối đầu ngày 01/02/2026 hòa Tottenham 2-2 (HT 2-0), trung bình đối đầu lịch sử 3,2 bàn/trận. Hàng thủ City còn xáo trộn vị trí thủ môn giữa Donnarumma (vừa bị gạch tên vì mắc lỗi) và Gerónimo Rulli.",
+     "vi_sao_thua": "Nếu Man City ghi từ 2-3 bàn tại Etihad và hàng thủ thiếu ổn định để Spurs ghi 1-2 bàn phản công, tổng bàn vượt mốc 3 khiến Xỉu 3 thua đủ.",
+     "nang": "vua",
+     "trang": "eaglepredict.com; footystats.org; dongqiudi.com; football.london",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXpq24FtMfBSqGa9KmgWClrPYT9hX7fIelMVneZxLWb6bYW--7D8nPLb2Lu1ItO3mKA_mA2qM_l163RKpqbZ9_6FoCO_5rov63a5784Lte8gNY0nWr5aW2Sk01d64qFpF4WyerVgk7HCkMbzAFdXQ_hcN1hIZWfY2zS7eckIfwhNbHN6hUR47VUY-xkSdeoKNMFih0ulCLMA==",
+     "ngay": "2027-01-01",
+     "trich": "We have a session today, this afternoon, we have a session tomorrow. We still have two more sessions. I think both keepers are ready to go so we will see at the end which one we pick.",
+     "so_nguon": 4
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Tottenham thắng 5/10 lần đối đầu Man City gần nhất (kể cả thắng 2-0 ngay tại Etihad ngày 23/08/2025 và hòa 2-2 ngày 01/02/2026), trong khi Man City vừa tịt ngòi 0-0 trước Everton (chỉ 1 cú sút trúng đích, 0,54 xG, 0 góc hiệp 1) và để lộ sự bất ổn nội bộ khi Enzo Maresca thừa nhận cầu thủ dự bị không vui (Phil Foden ít được đá, sẵn sàng cho khả năng cầu thủ xin ra đi tháng 1).",
+     "trang": "365scores.com; sofascore.com; totalcorner.com; onefootball.com; newsbreak.com",
+     "ngay": "2027-01-01",
+     "trich": "I don't think it's just Phil. When players don't play, they are not happy... I think we need to be ready in January in case players ask to leave."
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Tottenham ghi bàn rất thấp mùa này (19 bàn, ~1,12 bàn/trận; thủng lưới 18 bàn, ~1,02 bàn/trận) và 2 trận cuối tháng 12 đều ít bàn: thắng Bournemouth 1-0 (HT 1-0) và hòa Brighton 1-1 (HT 1-1); lại mất Omar Marmoush khi đối đầu City.",
+     "trang": "statmuse.com; as.com; nbcsports.com; 365scores.com",
+     "ngay": "2026-12-29",
+     "trich": "Goals Scored: 19 goals total (~1.12 goals per match)... Goals Conceded: 18 goals conceded (~1.02 per match)"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số phạt góc trận Man City 3-3 Chelsea (12/12/2026): mancity.com ghi 9-4 còn foxsports.com ghi 13-5."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 64,
+    "K2": 41
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "K2 (Xỉu 3) có ngưỡng an toàn khá cao vì tổng đúng 3 bàn được hoàn tiền, trong khi Spurs mất Marmoush chỉ ghi trung bình 1,12 bàn/trận và Man City vừa tịt ngòi 0-0 trước Everton (0,54 xG). Ngược lại, K1 (Tottenham +0,75) thua ngay cả khi Man City chỉ thắng cách biệt 1 bàn (thua nửa tiền) và thua trắng nếu cách biệt 2+ bàn; trước một Spurs sứt mẻ hàng công lẫn trung vệ và Man City buộc phải thắng trên sân nhà để bám Arsenal, K1 nguy hiểm hơn rõ rệt."
+  },
+  "so_lan_tim_nhom": 100,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:44+07:00"
+ },
+ {
+  "mid": "LL5868183",
+  "tab": "LL",
+  "tran": "Espanyol – Barcelona",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 0,
+    "line": 2.25,
+    "row": 620,
+    "tier": "A",
+    "odds": 1.877,
+    "ten": "Chấp bàn: Espanyol +2,25"
+   },
+   {
+    "ma": "K2",
+    "mk": "tot",
+    "side": 1,
+    "line": 3.75,
+    "row": 621,
+    "tier": "A",
+    "odds": 2.04,
+    "ten": "Tài/Xỉu bàn: Xỉu 3,75 bàn"
+   },
+   {
+    "ma": "K3",
+    "mk": "chc",
+    "side": 0,
+    "line": 3.5,
+    "row": 240,
+    "tier": "A",
+    "odds": 1.87,
+    "ten": "Chấp góc FT: Espanyol +3,5 góc FT"
+   }
+  ],
+  "anti": {
+   "so": 3,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Barcelona dẫn đầu La Liga với 51 điểm sau 18 trận (17 thắng, 0 hòa, 1 thua, hiệu số +53, ghi 71 bàn ~3,94 bàn/trận), hơn Real Madrid 8 điểm. Ba trận thắng La Liga gần nhất trong tháng 12 đều thắng cách biệt 3+ bàn: 4-1 Celta (HT 1-0), 0-6 Málaga (HT 0-3), 3-0 Real Sociedad (HT 2-0).",
+     "vi_sao_thua": "Sức công phá gần 4 bàn/trận của Barcelona đe dọa trực tiếp kèo Espanyol +2,25 (thua nửa ở cách biệt 2 bàn, thua đủ từ 3 bàn) và dễ kéo tổng bàn lên từ 4 bàn trở lên làm thua K2 (Xỉu 3,75).",
+     "nang": "cao",
+     "trang": "dreamteam11.eu; statz.ai; europapress.es",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNQaScOZlTX-WfEBV4lypJUZGM8jTWeXSUmDJyYwvZqxYDMKTPBin19h2Lgy-WJ7M8nPcEMvUGN6TKPunpjrDumM-RL6vwSsoNLRugeiiNfXX0gkYxIm9oL1v1F7oZUxIT4Sn44A==",
+     "ngay": "2027-01-02",
+     "trich": "FC Barcelona: Played 18, Won 17, Drawn 0, Lost 1, GD +53, Points 51",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Lamine Yamal đã nhận giấy phép y tế sau 1 tháng chấn thương gân kheo (biceps femoral) và được dự báo ĐÁ CHÍNH trước Espanyol. HLV Hansi Flick xác nhận ngày 01/01/2027 về khả năng đá chính của Yamal, đồng thời xác nhận thủ môn Joan García (đeo mặt nạ bảo vệ mũi) và Eric García (vừa cúm nhẹ) đều sẵn sàng ra sân; chỉ Gerard Martín bị treo giò còn De Jong và Christensen trở lại vào tuần sau.",
+     "vi_sao_thua": "Sự trở lại từ đầu của Lamine Yamal kết hợp với Raphinha giúp hàng công Barcelona mạnh nhất có thể, tăng khả năng thắng đậm (K1) và nổ Tài (K2).",
+     "nang": "cao",
+     "trang": "as.com; livescore.com; mundodeportivo.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmwTC2qrWnTBqedeE_Fb6gnyzuxfLHm58NPyNeAWrR8psX2aajIH8jpGGSiJmDKWJiIHue4MfHEJDCFaatQf0PYPhnhBeyibQaXq5T28mE0O1rSSgVZaQoXfkVy1DlTeDqZm1OBxFxxJ6ls2TMFSbicGBXcmINUDPZfcc154lZ6DpEdeHFw_U9PR2XILf-4X2DROoDnE6Ia_PI7JE5EYfuPKcdE4exJNcIFEV7Dqd1pk4arcqKKCoFIS6WlIe2igks",
+     "ngay": "2027-01-01",
+     "trich": "Lamine Yamal: Está motivado para el derbi, como todos. Podrá jugar mañana, no sé cuántos minutos y no sé si desde el inicio, pero podría ser titular.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Espanyol mất tiền vệ trụ cột Edu Expósito (phẫu thuật gãy xương đòn) cùng các ca chấn thương dài hạn Gabriel Moscardo, Álex Calatrava (dây chằng chéo); tiền đạo Kike García dù đang tập dần với nhóm nhưng CHƯA được đăng ký/không đá chính trận derby. Ngoài ra, Espanyol không thắng Barcelona tại La Liga từ năm 2009 (thua 23/30 trận gần nhất), và lịch kế tiếp của Barcelona là 07/01 gặp Sporting Gijón ở Copa del Rey nên Flick không cần xoay tua trận derby.",
+     "vi_sao_thua": "Thiếu người cầm nhịp tuyến giữa và thiếu lựa chọn kinh nghiệm trên hàng công khiến Espanyol dễ vỡ trận trước sức ép kéo dài của Barcelona.",
+     "nang": "cao",
+     "trang": "comuniate.com; mundodeportivo.com; forzafootball.com; fcbarcelona.es",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMHyvWLAaNtRRvvv5He-GOnn7FueX3ArvIyWn0GHwwucXqqwQ0hiu5Aj29Ytaez3v2lOU-yftXoCCDbA2lWp83pYCPcHlLtoZ-aMIDkj2Fi6U30BGqak1GnlAnTDbRarElc7P5EL3RxoEfjOeVOD-q-vICIkhEPXMAjhM9Eo3z1CLS20rht0qZPmIq0D0Lcz_8nCHkygacu6-2KAoWYhuYIO9ziPKzyMcdMZkL-1vX",
+     "ngay": "2027-01-01",
+     "trich": "Kike García no está disponible como titular ni convocado para el derbi contra el Barcelona",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Barcelona chỉ giữ sạch lưới đúng 1 trận sân khách tại La Liga từ tháng 9/2026; trong khi HLV Espanyol Eder Sarabia tuyên bố sẽ chơi dũng cảm tấn công trong họp báo ngày 01/01/2027. Nếu Espanyol ghi được 1 bàn như cách Sarabia từng làm khó Barca khi dẫn dắt Elche, cửa trận đấu chạm 4-5 bàn tăng mạnh.",
+     "vi_sao_thua": "Lối chơi mạo hiểm của chủ nhà gặp đội ghi 71 bàn nhưng hay thủng lưới sân khách dễ tạo ra thế trận đôi công nhiều bàn thắng, làm thua K2 (Xỉu 3,75).",
+     "nang": "vua",
+     "trang": "forzafootball.com; infobae.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVCp_4LSAi361Whqxx5lwFm2eJfQakVzeSNGuyyfXYsoN52iIxfN1J6k8vAS8JfLktY6A-16qa9MB-_DuNvIkwd20TM5gYYut-KStfKttl16DRHVfJUULCReFRBxs2ktSppk00ghi65zSzszyHJykuuKaStPS_3cpV-dRvQT71nd3UBnQ2YFXRclAV1T2E5buvyrbkTUGG0FyAQcVp1OcaRe6SvJA54IpzWr_GLei8Mw==",
+     "ngay": "2027-01-01",
+     "trich": "Estamos preparados, con mucha ilusión, a tope después de las vacaciones y nos lo creemos, que podemos hacerles daño, ganarles. El año pasado con el Elche les pusimos en dificultades. Vamos a ser valientes...",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K3"
+     ],
+     "noi_dung": "Chênh lệch thông số phạt góc trung bình mùa 2026-27 rất lớn: Barcelona hưởng 6,28-6,3 góc/trận và chỉ chịu 3,06-3,1 góc/trận (+3,22), còn Espanyol chỉ hưởng 3,94-4,0 góc/trận nhưng chịu tới 6,12-6,2 góc/trận (-2,18).",
+     "vi_sao_thua": "Nếu Barcelona áp đặt thế trận một chiều buộc Espanyol co cụm phá bóng hết đường biên ngang, cách biệt góc có thể chạm mốc 4+ làm thua K3.",
+     "nang": "vua",
+     "trang": "statz.ai; footiqo.com; betaminic.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExjBsU6OTur8n-cUlFMKcch5nWxrVY4RW0MamIQp2_SuVGeW9ru5OMD5iUhbQT5k2GPflPaHohdiGzEBkxYtEpzmZGIstTHuAQr5FqroUGE-SJiI61xSctmcEgGw==",
+     "ngay": "2027-01-01",
+     "trich": "FC Barcelona — Promedio a favor: Alrededor de 6.28 a 6.3 córners... Promedio en contra: 3.06 a 3.1 córners... RCD Espanyol — Promedio a favor: 3.94 a 4.0 córners... Promedio en contra: 6.12 a 6.2 córners",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Espanyol giữ sạch lưới 5/10 trận đầu dưới thời Sarabia (thủ môn Ángel Fortuño dẫn đầu La Liga với 4,4 pha cứu thua/trận), vừa thắng Valencia 2-0 (HT 0-2), hòa Celta 1-1 (HT 1-0) và hòa Alavés 2-2 (HT 1-1). Chính Hansi Flick cũng khen Espanyol kiểm soát bóng tốt hơn và phòng ngự chắc chắn hơn; trận derby mùa trước tại RCDE Stadium (03/01/2026) hòa 0-0 hiệp 1 và Barca chỉ thắng 2-0 nhờ hai bàn phút 86 và 90.",
+     "trang": "forzafootball.com; mundodeportivo.com; statmuse.com; fotmob.com",
+     "ngay": "2027-01-01",
+     "trich": "Están teniendo consistencia en defensa. Es un entrenador que le gusta jugar con el balón... El Espanyol es un equipo que ahora controla más el balón que antes y tenemos que luchar por ello."
+    },
+    {
+     "keo": [
+      "K3"
+     ],
+     "noi_dung": "Trong 4 trận La Liga tháng 12/2026, Barcelona KHÔNG trận nào thắng góc từ 4 quả trở lên: thua góc Celta 2-3 (05/12, HT 2-1), chỉ hơn Málaga 5-2 dù thắng 6-0 (12/12, HT góc 1-2), chỉ hơn Real Sociedad 6-4 (19/12), và thua góc Atlético Madrid 5-7 (02/12). Đối đầu mùa trước tại RCDE Stadium (03/01/2026) Barca cũng chỉ thắng góc 7-5 (+2). Ngược lại Espanyol vừa hòa góc Valencia 7-7 (19/12) và chỉ kém Alavés 7-9 (04/12).",
+     "trang": "betoncorners.com; footballscores.se; foxsports.com; 365scores.com; statmuse.com",
+     "ngay": "2026-12-19",
+     "trich": "Final del partido: 2 para el Barcelona / 3 para el Celta... 2 para el Málaga / 5 para el Barcelona... Espanyol 5 – 7 Barcelona"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số phạt góc trận Espanyol 1-1 Celta Vigo (14/12/2026): betora.app/futbolportal.com ghi 11-7 (18 góc), trong khi một số bộ theo dõi thay thế ghi khoảng 6-5."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 61,
+    "K2": 48,
+    "K3": 42
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "K3 (Espanyol +3,5 góc) có xác suất thua thấp hơn vì thực tế cả 4 trận La Liga tháng 12 và trận derby mùa trước tại RCDE Stadium (Barca chỉ thắng góc 7-5), Barcelona đều không thắng góc tới 4 quả. K2 (Xỉu 3,75) được đệm bằng hàng thủ tổ chức tốt của Sarabia (5 trận sạch lưới/10 trận, thủ môn Fortuño cứu thua số 1 giải). Trong khi đó K1 (Espanyol +2,25) thua nửa tiền ngay ở cách biệt 2 bàn (như trận 0-2 mùa trước) và thua đủ từ 3 bàn trước một Barcelona thắng 17/18 trận, ghi 71 bàn, toàn thắng 3 vòng La Liga gần nhất với cách biệt 3, 6 và 3 bàn cùng sự trở lại đá chính của Lamine Yamal."
+  },
+  "so_lan_tim_nhom": 100,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:44+07:00"
+ },
+ {
+  "mid": "LL5868190",
+  "tab": "LL",
+  "tran": "Villarreal – Sevilla",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "chc",
+    "side": 1,
+    "line": -1.5,
+    "row": 241,
+    "tier": "B",
+    "odds": 1.935,
+    "ten": "Chấp góc FT: Sevilla +1,5 góc FT"
+   }
+  ],
+  "anti": {
+   "so": 4,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Chênh lệch phạt góc mùa 2026-27 giữa hai đội là cực lớn: Villarreal đứng top 3 La Liga với trung bình 6,65-6,7 góc hưởng/trận (tăng vọt lên 8,00 góc/trận trên sân nhà Estadio de la Cerámica), còn Sevilla chỉ đứng nhóm cuối với trung bình 3,71 góc/trận và tụt xuống chỉ còn 2,63 góc/trận khi đá sân khách.",
+     "vi_sao_thua": "Mức chênh lệch góc sân nhà (8,00) so với sân khách (2,63) lên tới hơn 5 quả góc khiến kèo chấp Sevilla +1,5 góc FT rất mong manh.",
+     "nang": "cao",
+     "trang": "statmuse.com; scoutpicks.app; statz.ai; footymetrics.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEb6nFNlUY5slRZFPJ9ALrJ4qJEeK-K_DxVSFuOPbBBsg01YIJwLqPFBUeATQ4dFD9RcQQVp965Qw1O4wA06aliZavyHCl8oYDPM1F7Gn9_bd9vEBIQsF9X71KmOWDYSCCfYak=",
+     "ngay": "2027-01-01",
+     "trich": "Villarreal CF: Córners a favor 6.65 – 6.7 por encuentro... Estadio de la Cerámica, donde promedia unos 8.00 córners a favor por partido... Sevilla FC: 3.71 corners... 2.63 away",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Chuỗi thông số phạt góc thực tế tháng 12/2026 và đối đầu đều ủng hộ Villarreal thắng góc từ 2 quả trở lên: Villarreal 9-5 Rayo Vallecano (12/12, HT 1-0), Villarreal 8-6 Real Sociedad (05/12, HT 0-0, góc HT 5-5), Osasuna 3-5 Villarreal (19/12, HT 1-3); Sevilla sân khách gần nhất thua góc Elche 1-6 (11/12, HT 0-0, góc HT 1-0). Đối đầu mùa trước tại La Cerámica (13/05/2026, Villarreal 2-3 Sevilla, HT 2-2) Villarreal vẫn thắng góc 6-4.",
+     "vi_sao_thua": "Villarreal toàn thắng kèo chấp góc -1,5 ở cả 3 vòng La Liga tháng 12 và cả trận tiếp Sevilla mùa trước dù thua tỷ số, trong khi Sevilla đá sân khách thua góc sâu.",
+     "nang": "cao",
+     "trang": "skysports.com; foxsports.com; sofascore.com; scoutpicks.app; totalcorner.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERiD1brTpWN_x1luynBlTN-SDB6dR3aEyUD88MNfwop8GAcxPrG4rk3btdfKUU58ncE6XKkdH47WcLqkauZyHNV3vmd35OrSqBAMo01Stk1QuFLlJ7hPEGB6CsbphELuyUPXnGpRFfBRArYMmepOVKKpKHiFS3CUSLAinEXY2mo2GEUXzaGEL0OA==",
+     "ngay": "2026-12-19",
+     "trich": "Villarreal Corners: 9, Rayo Vallecano Corners: 5... Villarreal: 8 corners, Real Sociedad: 6 corners... Total Corners: Elche 6, Sevilla 1... Total Corners: Villarreal 6 – 4 Sevilla",
+     "so_nguon": 5
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Sevilla mất tiền vệ trụ cột Lucien Agoumé (treo giò vì đủ 5 thẻ vàng) cùng các ca chấn thương dài hạn Alfon González, Peque và José Ángel Carmona. Cầu thủ chạy cánh Miguel Sierra bình phục chấn thương vai sau gần 3 tháng nghỉ nhưng được xác nhận KHÔNG đá chính mà ngồi dự bị vào sân hiệp hai nếu cần; đồng thời HLV Luis García Plaza từng thừa nhận công khai đội hình thiếu người khi phải đá cả Copa del Rey (gặp CD Tenerife ngày 07/01), còn Villarreal đã bị loại khỏi Copa del Rey (thua Antequera ở loạt luân lưu 15/12) nên được nghỉ trọn 7 ngày tới 10/01.",
+     "vi_sao_thua": "Sevilla mất người cầm tuyến giữa, cánh phải chưa có Sierra đá chính và phải phân tâm lịch Cúp Nhà vua sau đó 4 ngày, trong khi Villarreal hoàn toàn sung sức dồn lực ép sân trên sân nhà.",
+     "nang": "cao",
+     "trang": "besoccer.com; as.com; cope.es; dorsal16.com; 20minutos.es",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaY7JEQCCulgMpnUjQ_xy3GppL913Uw4HnDazyhTvC4nNTyvPVvGQk_HR6Xq6Hdvg3YNdIYICHGQYteRtBuPWIGIxtTNdlA6ivDMaQxNeR2elpaW2gsEEI0iJgdCCGgenus4VZh1ZofBbU89nfsvmCQSt2LcdpVNyZW_sbjVgTPRgkflGmnX46MXDrUJHJNycc_oFulg==",
+     "ngay": "2026-12-19",
+     "trich": "no se contempla que sea titular de inicio frente al Villarreal... Hemos tenido muchas lesiones de larga duración... Para jugar de domingo a domingo no tendríamos problemas, pero la Copa nos obliga a fichar.",
+     "so_nguon": 5
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Động lực của Villarreal rất rõ ràng: đang đứng hạng 7 (27 điểm) với chuỗi 4 trận thắng liên tiếp ở La Liga, chỉ kém chính Sevilla (hạng 5, 29 điểm) 2 điểm và HLV Íñigo Pérez quyết tâm tìm chiến thắng đầu tiên sự nghiệp trước Sevilla (trước đó 2 hòa, 2 thua khi dẫn Rayo). Trong phát biểu gần nhất sau trận thắng Osasuna 3-1 (19/12/2026), Pérez nhấn mạnh đội cần áp đặt kiểm soát trận đấu.",
+     "vi_sao_thua": "Villarreal có động lực vượt mặt đối thủ trực tiếp và tâm thế chơi tấn công kiểm soát từ đầu trên sân nhà, dễ tạo ra lượng phạt góc áp đảo.",
+     "nang": "vua",
+     "trang": "valenciaplaza.com; mundodeportivo.com; villarrealcf.es",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmyJpLK-3y81BrhQlgwazJIyDGTW4wDDj5wuT93GjXSj3QXkZ25jJrwKpjNTCpYHBPHYaHzTThPQ5KfHAKHhrwApCGMhmUwvwrtR1QS1iTpOMD2GHsxyiSMyz5jw8IzYBOk_SPOia5y5LK2WsfvUkcK6Ied9JGQxi_p9sBmQgk5adztYunAKsMMm_V0_hFTQ2d4Ykb498kxRtP6FcB3j4O_DJG5gmYHzyEYt2zf51pqUWhOFSUQUZo",
+     "ngay": "2026-12-19",
+     "trich": "Me voy contento porque el equipo viene demostrando una solidez importante en términos de resultados... Hay fases en la segunda mitad en las que tenemos que imponer más control",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Villarreal cũng thiếu tiền vệ Santi Comesaña (treo giò) và các cầu thủ biên/chạy cánh Tajon Buchanan, Nathan Saliba, Renato Veiga, Alassane Diatta (chấn thương). Ngược lại, Sevilla bất bại 8 trận liên tiếp trên mọi đấu trường, chỉ chịu trung bình ~3,5-4,0 góc/trận và vừa thắng góc cả 2 trận sân nhà tháng 12 (6-2 Racing ngày 19/12, 5-4 Málaga ngày 07/12).",
+     "trang": "besoccer.com; flashscore.com; cornerswin.com; foxsports.com; totalcorner.com",
+     "ngay": "2026-12-19",
+     "trich": "Villarreal CF: Lesionados T. Buchanan, N. Saliba, Renato Veiga, Alassane... Sancionados: Santi Comesaña... Sevilla 6, Racing 2... Sevilla 5, Málaga 4"
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Phát biểu gần nhất của HLV Luis García Plaza (19/12/2026 sau trận thắng Racing 4-0) cho thấy Sevilla đang tự tin vào khả năng đọc trận đấu và hạn chế cơ hội đối thủ.",
+     "trang": "abc.es",
+     "ngay": "2026-12-19",
+     "trich": "Hemos entendido muy bien el partido. Prácticamente no nos han generado... Hay licencia para soñar, pero con humildad, no hemos acabado ni la primera vuelta"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số phạt góc trận Villarreal 3-1 Real Sociedad (05/12/2026): skysports.com và foxsports.com đều xác nhận Villarreal 8 - 6 Real Sociedad, trong khi một bản tóm tắt ban đầu ghi 8 - 3."
+    }
+   ],
+   "thieu": [
+    {
+     "noi_dung": "Trích dẫn nguyên văn họp báo trước trận vòng 18 của Íñigo Pérez và Luis García Plaza (tính tới 10:41 giờ VN / 04:41 CET ngày 02/01/2027 chưa diễn ra; buổi tập cuối và họp báo của Luis García Plaza được ấn định vào 12:15 CET ngày 02/01/2027 theo dorsal16.com). Đã thay bằng trích dẫn nguyên văn từ họp báo gần nhất vòng 17 ngày 18-19/12/2026.",
+     "cac_cau_da_tim": [
+      "Villarreal Sevilla rueda de prensa entrenadores enero 2027",
+      "\"Íñigo Pérez\" Villarreal Sevilla rueda de prensa declaraciones enero 2027",
+      "\"Luis García Plaza\" Sevilla Villarreal rueda de prensa declaraciones enero 2027",
+      "\"Íñigo Pérez\" Sevilla rueda de prensa textual Villarreal enero 2027",
+      "\"Luis García Plaza\" Villarreal rueda de prensa textual Sevilla enero 2027",
+      "site:villarrealcf.es \"Íñigo Pérez\" Sevilla enero 2027",
+      "site:sevillafc.es \"Luis García Plaza\" Villarreal enero 2027",
+      "\"Villarreal\" \"Sevilla\" \"rueda de prensa\" 1 enero 2027 OR 2 enero 2027"
+     ]
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 68
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Là kèo duy nhất của trận 4 và mang rủi ro rất cao: Villarreal có mức hưởng góc sân nhà hàng đầu giải (8,00/trận) và đã thắng kèo góc -1,5 ở cả 3 vòng La Liga tháng 12 lẫn trận tiếp Sevilla mùa trước (6-4 dù thua 2-3), trong khi Sevilla đá sân khách tạo trung bình chỉ 2,63 góc/trận, vừa thua góc Elche 1-6 và thiếu cả Agoumé (treo giò) lẫn Miguel Sierra trong đội hình xuất phát."
+  },
+  "so_lan_tim_nhom": 100,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:44+07:00"
+ },
+ {
+  "mid": "LL5868188",
+  "tab": "LL",
+  "tran": "Real Madrid – Getafe",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -2.5,
+    "row": 640,
+    "tier": "B",
+    "odds": 2.02,
+    "ten": "Chấp bàn: Getafe +2,5"
+   },
+   {
+    "ma": "K2",
+    "mk": "tot",
+    "side": 1,
+    "line": 3.5,
+    "row": 641,
+    "tier": "A",
+    "odds": 2.01,
+    "ten": "Tài/Xỉu bàn: Xỉu 3,5 bàn"
+   }
+  ],
+  "anti": {
+   "so": 1,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Real Madrid thắng cách biệt từ 3 bàn trở lên ở 3/4 trận La Liga trong tháng 12/2026: thắng Real Sociedad 4-0 (02/12/2026, H1 0-0), thắng Osasuna 5-0 (13/12/2026, H1 1-0) và thắng Deportivo 3-0 (20/12/2026, H1 0-1). Tính sau 18 vòng La Liga, Real Madrid ghi 47 bàn (trung bình 2,61 bàn/trận), Kylian Mbappé dẫn đầu với 17 bàn và Arda Güler có 7 kiến tạo.",
+     "vi_sao_thua": "Nếu Real Madrid duy trì hiệu suất ghi 3-5 bàn như trước Sociedad, Osasuna hay Deportivo, Getafe +2,5 (K1) thua trực tiếp khi cách biệt >=3 bàn, còn Xỉu 3,5 (K2) thua khi tổng bàn đạt từ 4 trở lên (như 0-4 và 5-0).",
+     "nang": "cao",
+     "trang": "laliga.com; agendagol.org; xlafrontal.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEGvQiwZL2ko6eh2Tu2FNpE0sZaAJqn0YtDwzgM3aWSf7xeYe3WyF7fTEX-ETOk8gxa6DqNZfxCWpGJ2oFEUTT4sv_FPelS6cDK7neGzc4NnCSFr82thYDpWRHdasJO0kOuhdOeMu-SW-usdwMlO_Ex9qd5EVzHo0A4JfdAG3_-_2wnUvDs64knIcZwiE=",
+     "ngay": "2026-12-20",
+     "trich": "Partidos jugados: 18 (14 victorias, 1 empate, 3 derrotas) ... Goles a favor (GF): 47 goles (promedio de 2.61 goles por partido)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Real Madrid đang xếp thứ 2 với 43 điểm, kém Barcelona 8 điểm. Trong họp báo/chuẩn bị trận gặp Getafe, HLV José Mourinho đặt đội vào trạng thái báo động tối đa, cảnh báo học trò sau kỳ nghỉ lễ rằng 'se acabó la fiesta' và dự kiến ghép bộ ba tấn công Kylian Mbappé, Vinícius Jr. và Diomande.",
+     "vi_sao_thua": "Áp lực buộc phải thắng để bám đuổi Barcelona cùng thái độ không cho phép chùng xuống của Mourinho khiến Real Madrid khó đá giữ chân hay dừng lại ở cách biệt nhỏ.",
+     "nang": "vua",
+     "trang": "eldebate.com; onefootball.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI-hcVFLY4pNeAThLHrH1qmpfhqgXkGIJDfjRpFJyVhJ_zwnqwu_wDlNnWV1Ecm2EW1ZQiogeMrqkjPcMV9P6hoIEB7_eT6l-KtNabOwKpJ3esXLvbxmK_HlEiQ2DKw1rx5lN4p3TNTmouaAD0ADlV7jEO5cg8OhdlDSCvR_FjZ8Fy1lkXJ7Pubj5JwueNXAl5Z-qNbuzoBqFdHFcy_LNThs0ZJ4WS7ZeaOAs7Mx9G1_TNiAPh67oo-cs=",
+     "ngay": "2027-01-02",
+     "trich": "se acabó la fiesta",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Getafe khủng hoảng lực lượng và nội bộ: vắng Ramón Terrats (treo giò đủ thẻ vàng), Christantus Uche (dây chằng chéo), Juanmi (đầu gối) và Mario Martín (đầu gối). Tháng 12, Getafe từng thua Valencia 0-3 ngay trên sân nhà (06/12, H1 0-0) và thua Real Sociedad 0-2 (13/12, H1 1-0), sau đó xảy ra xô xát giữa HLV José Bordalás và thư ký kỹ thuật Gonzalo Fernández khi Bordalás chỉ trích công tác chuyển nhượng.",
+     "vi_sao_thua": "Thiếu 4 cầu thủ đội một và bất ổn thượng tầng làm suy giảm đáng kể khả năng phòng ngự kỷ luật của Getafe khi làm khách tại Bernabéu, dễ vỡ trận như thất bại 0-3 trước Valencia.",
+     "nang": "cao",
+     "trang": "besoccer.com; mundiario.com; scoutpicks.app",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrYaDXv3w_AAztIW2mNKcvnkJdG0A8H5kvmlPSSxDnVxXOFHnyF7ilHS6rnDjsBpySfAlPoo2aZcoqO-2Lbb60ILwqxjf3lAN7zmiWHJ9xXZk4UnwtQgqRfe8ytxwPRMGJIMDQ97XdUMKbjzZcT4GH2-a8SiorRzWhFSfmNovUpJFfm3Oz5BmKQcF4VGRqDG0nQXvtU1rJh9JL7Hu43KWolQ==",
+     "ngay": "2026-12-15",
+     "trich": "la planificación ha sido nefasta desde el principio",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Hàng thủ Real Madrid tổn thất nặng trong 72 giờ qua: Thibaut Courtois bị bong gân cổ chân phải trong buổi tập 31/12/2026 (Andriy Lunin bắt thay), Dean Huijsen chấn thương dây chằng ngoài đầu gối phải, Trent Alexander-Arnold quá tải cơ bắp chân phải gần như chắc chắn nghỉ, và Raúl Asencio chấn thương chân/cổ.",
+     "vi_sao_thua": "Việc mất thủ môn số 1 Courtois và 3 hậu vệ khiến Real Madrid tăng nguy cơ bị Getafe chọc thủng lưới; nếu Getafe có 1 bàn (như 2 bàn trên sân Ajax ở Conference League), khả năng trận đấu chạm mốc >=4 bàn (giết Xỉu 3,5) tăng lên.",
+     "nang": "vua",
+     "trang": "deportesrcn.com; madriduniversal.com; tufutbolero.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmhfaV4XJN8qfQVu80XaTkwjDHfXV1MLSWT1k995KJATETqJTwDS1wAhW0kuTFZZfJGsrv7UkAYLrLo8m7iXe6Azgygoe5qOKpCCQ7X1pFqITik-kZO9ePEXOcgaHRo2mqKK86-X0AW0zsLKgy_M5rxuNLGieeDx_0To57j5fhZgfwUdVBrcDapbuRHA_cooJJF1LCvBaRQr-CPr8x4w==",
+     "ngay": "2027-01-01",
+     "trich": "Courtois sufrió un esguince en el tobillo derecho durante el entrenamiento a puerta abierta de Nochevieja (31 de diciembre de 2026)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Rodrygo Goes đã hoàn thành các buổi tập trong tuần sau gần 10 tháng nghỉ vì chấn thương đầu gối và nhiều khả năng trở lại danh sách đăng ký (tuy nhiên chỉ trở lại từng bước, chưa sẵn sàng đá chính).",
+     "vi_sao_thua": "Dù khó đá chính, sự có mặt của Rodrygo trên ghế dự bị tăng thêm phương án xuyên phá trong hiệp 2 khi hàng thủ Getafe xuống sức.",
+     "nang": "thap",
+     "trang": "onefootball.com; tufutbolero.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuu9juLWPish-CbibDuxXniFBOVHxuR-M8Omm6ez9rvPgW8PsO0fMigMc4z5rtIpQ7uphEySCp-Q6z738VrCTbaM6DXQxMtNuzhu-qR514MvDATAgihnf967wtj34Jdcut5DaRzrKFMz8jl3LCrF5LQBbHdlNKUL2b_VRenPA82V5dBd4aau18ayTMUbvZp1grTivGcNhxxncoJoTE",
+     "ngay": "2027-01-02",
+     "trich": "completó las sesiones de entrenamiento de la semana con muy buenas sensaciones y apunta firmemente a entrar en la convocatoria para reaparecer de forma progresiva",
+     "so_nguon": 2
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Trong 6 lần tiếp đón Getafe gần nhất ở La Liga tại Santiago Bernabéu, Real Madrid KHÔNG lần nào thắng cách biệt >=3 bàn và cả 6 trận đều về Xỉu 3,5: 0-1 (02/03/2026), 2-0 (01/12/2024), 2-1 (02/09/2023), 1-0 (13/05/2023), 2-0 (09/04/2022), 2-0 (09/02/2021).",
+     "trang": "scoutpicks.app; footystats.org",
+     "ngay": "2026-03-02",
+     "trich": "02 de marzo de 2026 (LaLiga 2025/26): Real Madrid 0 - 1 Getafe"
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Real Madrid mất tiền đạo Endrick (gãy xương bàn chân trái ngày 30/12, phẫu thuật nghỉ ~4 tháng) và có lịch đá Copa del Rey trên sân CE Europa vào 06/01/2027 (chỉ 3 ngày sau), có thể giảm nhịp khi dẫn bàn an toàn.",
+     "trang": "analiticafantasy.com; onefootball.com",
+     "ngay": "2026-12-31",
+     "trich": "Endrick sufrió una fractura por estrés en la base del primer metatarsiano del pie izquierdo en el entrenamiento del 30 de diciembre"
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Sau trận thắng Osasuna 5-0 (13/12), chính Mourinho thừa nhận lối chơi 5 hậu vệ kín kẽ gây khó cho Real Madrid trong hiệp 1, còn Bordalás khẳng định phòng thay đồ Getafe vẫn đoàn kết sau trận thắng Levante 1-0 (20/12).",
+     "trang": "realmadrid.com; europapress.tv",
+     "ngay": "2026-12-19",
+     "trich": "El primer tiempo fue difícil porque Osasuna estaba muy cerrado y muy organizado atrás. Cambió su sistema de 4 a 5 defensas y nos complicó la vida."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 48,
+    "K2": 41
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Getafe +2,5 (K1) nguy hiểm hơn Xỉu 3,5 (K2) vì Real Madrid thắng cách biệt từ 3 bàn trở lên ở 3/4 trận La Liga tháng 12 (4-0 Sociedad, 5-0 Osasuna, 3-0 Deportivo), còn Getafe vừa thua Valencia 0-3 sân nhà và vắng 4 nhân tố đội một (Uche, Juanmi, Mario Martín, Terrats). Kịch bản Real thắng 3-0 vẫn đủ khiến K1 thua trọn trong khi K2 (Xỉu 3,5) vẫn thắng.",
+   "thieu": [
+    "Nguyên văn họp báo chính thức ngày 02/01/2027 của José Bordalás (lịch họp báo dự kiến 11:30 CET ngày 02/01, chưa diễn ra/công bố tại thời điểm 04:44 CET). Đã dùng phát biểu nguyên văn gần nhất của Bordalás và Mourinho tháng 12/2026 - đầu 01/2027. Các câu đã tìm: 'Real Madrid Getafe rueda de prensa entrenador enero 2027', '\"Mourinho\" \"Getafe\" rueda de prensa 2 enero 2027', '\"Bordalás\" \"Real Madrid\" rueda de prensa 2 enero 2027', '\"José Bordalás\" declaraciones Real Madrid Getafe diciembre 2026 enero 2027'."
+   ]
+  },
+  "so_lan_tim_nhom": 86,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:47+07:00"
+ },
+ {
+  "mid": "SA5749806",
+  "tab": "SA",
+  "tran": "Monza – Milan",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "tot",
+    "side": 0,
+    "line": 2.75,
+    "row": 191,
+    "tier": "B",
+    "odds": 2.03,
+    "ten": "Tài/Xỉu bàn: Tài 2,75 bàn"
+   },
+   {
+    "ma": "K2",
+    "mk": "h1",
+    "side": 1,
+    "line": 4.0,
+    "row": 193,
+    "tier": "B",
+    "odds": 1.862,
+    "ten": "Góc H1: Xỉu 4 góc H1"
+   },
+   {
+    "ma": "K3",
+    "mk": "tot_h1",
+    "side": 0,
+    "line": 1.0,
+    "row": 199,
+    "tier": "B",
+    "odds": 1.73,
+    "ten": "Tài/Xỉu bàn H1: Tài 1 bàn H1"
+   }
+  ],
+  "anti": {
+   "so": 2,
+   "bang_chung": [
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Trong 2 trận gần nhất của Milan có dữ liệu phạt góc hiệp 1 ở Serie A tháng 12/2026, tổng góc hiệp 1 đều vượt xa mốc 4 góc: trận Milan 1-0 Parma (06/12/2026), riêng Milan đã hưởng 6 góc ngay hiệp 1 (Milan 6 - 0 Parma ở H1; cả trận 11-0); trận Milan 1-1 Como (19/12/2026), hiệp 1 có 7 góc (Milan 3 - 4 Como ở H1).",
+     "vi_sao_thua": "Xỉu 4 góc H1 (K2) sẽ thua nếu hiệp 1 có từ 5 góc trở lên; áp lực kiểm soát bóng (68% ở H1 trận Parma) và lối tấn công biên của Milan dễ tự tạo 4-6 góc ngay trong 45 phút đầu.",
+     "nang": "cao",
+     "trang": "milannews.it; predictstats.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGf8AnZLM9nzDW9cuGWpw_glrYk9g-EOulor12tgv9A8786MLPI3p8eUtqksU1QcZjSweosfJ1uE0EbI0I4YEjliLGH4_Kle1r3daQ96-eQptx3DDc3aktjTBWxckZxrhNWJ0T75W7MAP_zdGK4P8Q-_1Qo-I75q01m1Gqn02ew6U-fzwGcBvZd-CGbi1lm4otMSHWIwHUtO9nrChY=",
+     "ngay": "2026-12-19",
+     "trich": "Calci d'angolo Milan (Primo Tempo): 3; Calci d'angolo Como (Primo Tempo): 4; Totale calci d'angolo nel Primo Tempo: 7",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Milan hưởng trung bình 6,0–6,4 phạt góc/trận và cầm bóng trung bình ~57% trên sân khách. Trên kênh chính thức của CLB trước trận gặp Monza, HLV Rúben Amorim tuyên bố phải nhập cuộc quyết liệt hơn ngay từ đầu năm 2027 để bám đuổi ngôi đầu.",
+     "vi_sao_thua": "Tinh thần buộc phải ép sân và thắng ngay từ đầu khi đối đầu hàng thủ 3-4-2-1 lùi sâu của Monza làm tăng tần suất phá bóng chịu phạt góc trong hiệp 1.",
+     "nang": "vua",
+     "trang": "sky.it; totalcorner.com; whoscored.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHbd0ROWR-nasM8luaSgmT_Im-EApsb2g7HvLK3OTzyE0Rkm6EG4i0S3iURYqE7wIFlUcCPqtWyfgYXkRwM9jNBuV4g2RuFN-thSXUS0QYGOqSgrALa6Uano0Cxtr175qRXnbeVy9DXlBGpkmfFE-JcAMxqSQKi7CCGESj7ndWoA==",
+     "ngay": "2027-01-01",
+     "trich": "Dobbiamo essere più aggressivi, dobbiamo vincere un titolo questa stagione. Non importa quale, certo il massimo sarebbe lo Scudetto.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1",
+      "K3"
+     ],
+     "noi_dung": "Cả 3 trận Serie A tháng 12/2026 của Milan đều kết thúc tối đa 2 bàn (1-0 Parma 06/12, 1-1 Napoli 13/12, 1-1 Como 19/12) và 2/3 trận kết thúc hiệp 1 với tỷ số 0-0 (chỉ trận Como có 1 bàn phút 40' của Pulisic). Trên BXH, Milan ghi 32 bàn/16 trận (TB 2,0 bàn/trận), còn Monza vắng các mũi nhọn Ngonge, Ciurria, Birindelli, Folorunsho.",
+     "vi_sao_thua": "Nếu Milan tiếp tục bế tắc ở hiệp 1 (0-0 như 2 trận gặp Parma và Napoli), Tài 1 bàn H1 (K3) thua đủ, và nếu cả trận dừng ở 0-1, 1-1 hoặc 2-0 (như 3/4 H2H gần nhất: 2-0, 0-1, 0-1), Tài 2,75 (K1) cũng thua đủ.",
+     "nang": "cao",
+     "trang": "sharpbet.pro; sky.it; totalcorner.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRyJ4WxU7sUk4duUHSeYdns_qrCeIveG8GExZpXKxJgR9EwnRF2gwsjULVmgCDo2SXk6hepLGS6WA3T4njrZqe9dyVzUGajRTao0bEe_MInmRXQCcLyeHpwtXkiYdlggxGQTWv74IuXTjpFgAScMMWL2b1zdQCf_IHKdev4Sc606cOrRWrgtp1pp3tfZjDU_51Vy0=",
+     "ngay": "2026-12-19",
+     "trich": "Milan-Parma 1-0 (0-0 primo tempo); Napoli-Milan 1-1 (0-0 primo tempo); Milan-Como 1-1 (1-0 primo tempo)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K3"
+     ],
+     "noi_dung": "Milan mất Adrien Rabiot (chấn thương cơ nhị đầu đùi trái, được giữ chân để kịp trận kế tiếp), Alexis Saelemaekers và Samuel Chukwueze; Pervis Estupiñán mới trở lại danh sách đăng ký nhưng dự kiến chỉ ngồi dự bị (Bartesaghi hoặc Diawara đá chính). Lịch tháng 1 cực dày: chỉ 3 ngày sau (05/01/2027) Milan đá vòng 18 gặp Fiorentina, rồi Roma (09/01) và tái đấu Monza ở Coppa Italia (13/01).",
+     "vi_sao_thua": "Thiếu Rabiot, Saelemaekers và Chukwueze làm giảm mạnh đột biến tuyến giữa và hai biên, trong khi lịch đá 3 ngày/trận khiến Milan khó dồn sức thắng đậm nếu đã dẫn bàn.",
+     "nang": "vua",
+     "trang": "milannews.it; pianetamilan.it; tuttomercatoweb.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGss2dM3kwJf55pkgHtA9lB_pkPGRQCN-iIlLCz4k8zG4rvhElEET_kcRCDEIMSliXeCdYcP8IQ_Zcp5-EDW--Zxy7vzBRNAQM6pkqxvzj-iBeCgUjLmtst80kgkN_-rHEIqiutC03gl01Tc-ebuZyHmYd7pvFQUHGNbiGUSxtWpe6z6bo4-2cglQys5GG9J7x7REeMYLH3UHd61EsMGa69pVFajXN4",
+     "ngay": "2027-01-01",
+     "trich": "Adrien Rabiot: Non rischiato per un problema muscolare; punta al rientro per la prossima partita... torna tra i convocati Pervis Estupiñán dopo il recente stop",
+     "so_nguon": 3
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "3 trận Serie A gần nhất của Monza trong tháng 12 đều có tổng phạt góc cả trận rất thấp: Monza 2-0 Como (1-5 = 6 góc FT), Juventus 1-2 Monza (3-2 = 5 góc FT), Venezia 1-2 Monza (2-3 = 5 góc FT). Monza chỉ kiếm trung bình 3,63 góc/trận.",
+     "trang": "skysports.com; dongqiudi.com; predictstats.com",
+     "ngay": "2026-12-20",
+     "trich": "Calci d'angolo totali: 5 (Venezia 2 - Monza 3); Juventus-Monza: 3 per la Juventus e 2 per il Monza"
+    },
+    {
+     "keo": [
+      "K1",
+      "K3"
+     ],
+     "noi_dung": "Monza ghi bàn hoặc có bàn trong hiệp 1 ở cả 3 trận tháng 12 (H1 1-0 Como phút 29'; H1 0-1 Juventus phút 35'; H1 1-1 Venezia phút 21', 28') và 2 trận gần nhất của Monza đều có 3 bàn (1-2 Juventus, 1-2 Venezia). Trong khi đó Milan mất trung vệ Mario Gila (đứt gân bánh chè) và Matteo Gabbia, cùng 2 thủ môn dự bị Terracciano, Torriani.",
+     "trang": "legaseriea.it; eurosport.it; pianetamilan.it",
+     "ngay": "2026-12-20",
+     "trich": "La prima frazione si è chiusa sul punteggio di 1-1... Il primo tempo si era concluso sul 1-0 per la Juventus"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số phạt góc trận Milan 1-1 Como (19/12/2026): milannews.it, sempremilan.com và scoutpicks.app ghi 7 góc cho Milan và 5 góc cho Como (tổng 12; H1 là 3-4 = 7 góc), nhưng footystats.org ghi AC Milan 3 - 8 Como (tổng 11 góc). Trong cả hai nguồn, Como và Milan đều tạo nhịp góc cao."
+    },
+    {
+     "noi_dung": "Tỷ số hiệp 1 trận Juventus 1-2 Monza (14/12/2026): virgilio.it/sky.it tóm tắt nhầm là H1 2-1 cho Juventus, nhưng tường thuật phút ghi bàn của juventus.com, dongqiudi.com và diretta.it xác nhận bàn duy nhất trong H1 do Nick Woltemade ghi phút 35' (H1 1-0, Monza gỡ và lật ngược ở phút 77' và 87')."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 54,
+    "K2": 64,
+    "K3": 46
+   },
+   "nguy_nhat": "K2",
+   "vi_sao_chon": "Xỉu 4 góc H1 (K2) nguy hiểm nhất vì Milan tạo tới 6 góc chỉ riêng hiệp 1 trước Parma (6-0 H1) và trận Milan-Como có tới 7 góc hiệp 1 (3-4 H1). Đường kèo 4 góc quá thấp so với nhịp ép biên của Milan (TB 6,0-6,4 góc/trận) và chỉ thị chơi quyết liệt của Amorim. Trong khi đó K1 (Tài 2,75) thắng nửa nếu có 3 bàn và K3 (Tài 1 H1) hòa tiền nếu có 1 bàn.",
+   "thieu": [
+    "1) Họp báo Ivan Juric: forzamonza.it và ilgiorno.it xác nhận Juric chủ động không họp báo trước trận ngày 01/01/2027. 2) Chi tiết góc riêng hiệp 1 của trận Napoli-Milan (13/12, FT 3-5), Juventus-Monza (14/12, FT 3-2), Venezia-Monza (20/12, FT 2-3) và Monza-Como (05/12, FT 1-5) không được tách riêng trên các trang thống kê/tường thuật công khai -> để null cho góc H1 các trận này. Các câu đã tìm: 'Ivan Juric conferenza stampa Monza Milan gennaio 2027', 'Monza calci d'angolo primo tempo statistiche Serie A 2026 2027', 'Napoli Milan 1-1 13 dicembre 2026 calci d'angolo primo tempo statistiche', 'Napoli Milan 13 dicembre 2026 cronaca live primo tempo calcio d'angolo', 'Juventus 1-2 Monza 14 dicembre 2026 calci d'angolo statistiche primo tempo', 'Venezia 1-2 Monza 20 dicembre 2026 calci d'angolo statistiche', 'Venezia Monza 20 dicembre 2026 cronaca live primo tempo calcio d'angolo', 'Monza Como 2-0 5 dicembre 2026 calci d'angolo statistiche', 'Monza Milan H1 corner first half stats Serie A 2026 2027'."
+   ]
+  },
+  "so_lan_tim_nhom": 86,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:47+07:00"
+ },
+ {
+  "mid": "SA5749805",
+  "tab": "SA",
+  "tran": "Inter – Sassuolo",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "btts",
+    "side": 0,
+    "line": 0.5,
+    "row": 255,
+    "tier": "B",
+    "odds": 1.735,
+    "ten": "BTTS FT: BTTS Có"
+   },
+   {
+    "ma": "K2",
+    "mk": "hc_h1",
+    "side": 1,
+    "line": -0.75,
+    "row": 258,
+    "tier": "A",
+    "odds": 2.09,
+    "ten": "Chấp bàn H1: Sassuolo +0,75 H1"
+   }
+  ],
+  "anti": {
+   "so": 3,
+   "bang_chung": [
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Inter sở hữu hàng công mạnh nhất Serie A với 48 bàn sau 16 trận (TB 3,0 bàn/trận), vừa thắng Lecce 5-1 ngày 18/12/2026 với cách biệt dẫn 3-0 ngay trong hiệp 1 (Esposito 15', Barella 17', 43'). Trận đối đầu gần nhất ở Serie A (08/02/2026), Inter cũng dẫn Sassuolo 2-0 ngay hiệp 1 trước khi thắng 5-0 (Bisseck 11', Thuram 28').",
+     "vi_sao_thua": "Sassuolo +0,75 H1 (K2) thua nửa nếu Inter dẫn 1 bàn và thua đủ nếu Inter dẫn >=2 bàn sau 45 phút đầu. Sức công phá của cặp Lautaro Martínez - Pio Esposito rất dễ giúp Inter giải quyết trận đấu ngay trong hiệp 1.",
+     "nang": "cao",
+     "trang": "tuttomercatoweb.com; inter.it; statz.ai",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQDvyg8g6GYI7G1ld_EU6_7N30rAOJfgCE6rfhWsI1r45p_rs-lomrpugo89pibd-9iFw8dvDVST-wbPbK8No4RlR3Uy8lGdEYvMLxZwusu21xaaSN8AzllHXI_aCVMQorOGjSNzZ4WEu-Q1h92TkOWsG2hzmqDYRLvmEK2CT_r5xrN1hTkkjp9E0=",
+     "ngay": "2026-12-18",
+     "trich": "Lecce-Inter 1-5 (Primo tempo: 0-3): 15' F. Pio Esposito (I), 17' Barella (I), 43' Barella (I)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Sassuolo chịu tổn thất cực nặng khi đội trưởng Domenico Berardi bị treo giò 1 trận (thẻ vàng thứ 5 gặp Parma; là chân sút số 1 lịch sử đối đầu với 8 bàn vào lưới Inter). Ngoài ra Sassuolo vắng Ismaël Koné (gãy xương chày-mác), Daniel Boloca, Fedde Leysen (dây chằng chéo), Vasilije Adžić (mổ gối) và Yeferson Paz. Cristian Volpato dự kiến đá thay Berardi.",
+     "vi_sao_thua": "Mất Berardi cùng loạt tiền vệ trung tâm Koné, Boloca làm giảm hẳn khả năng giữ bóng phản công và ghi bàn của Sassuolo (giết K1 BTTS Có), đồng thời tăng áp lực lên hàng thủ thủng 34 bàn/16 trận khiến Sassuolo dễ bị dẫn sớm ngay hiệp 1 (giết K2).",
+     "nang": "cao",
+     "trang": "sassuolonews.net; goal.com; fcinternews.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgiGGD28xy2FTRIa_fuhDafP4H6PKhoFgF8pw0eqmmqmneY4RXNLSoMYIf-ytkTnyV2EpmtxZw82iEZIErs4LbmHgiR3Kf8KHe05RglrQEDZdogDVqijMxOg7q0Zk_kTSA9i3GNckTjHYLADlsb3NVuJSnNH6DeckALXKprFJZoKL_uIeNkwovWya8HB4EstDaASTrZa-Qaug9Dfy65oPJnCTZ8cLdhfej",
+     "ngay": "2027-01-02",
+     "trich": "Domenico Berardi (pesante assenza per i neroverdi, fermato per un turno dal Giudice Sportivo dopo il quinto giallo rimediato contro il Parma)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K2"
+     ],
+     "noi_dung": "Inter vừa thua Lazio 1-2 ở chung kết Supercoppa Italiana ngay tại San Siro (22/12/2026) và bị Lazio dẫn 5 điểm trên BXH (42 vs 37). Sau trận thua Lazio, HLV Cristian Chivu thẳng thắn chỉ trích sự phung phí cơ hội ở hiệp 1. Phía bên kia, Sassuolo ở trận gần nhất gặp Parma (19/12) cũng bị dẫn 0-1 sau hiệp 1 (Valeri 40'), dù thắng ngược 4-1.",
+     "vi_sao_thua": "Inter có động lực trút giận ngay hiệp 1 tại San Siro theo yêu cầu cải thiện hiệu quả đầu trận của Chivu, trong khi Sassuolo vừa để Parma dẫn bàn ngay hiệp 1 trên sân nhà.",
+     "nang": "vua",
+     "trang": "mediaset.it; dongqiudi.com; corrieredellosport.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAFIr9MX9kn5yo2RqZROUDSEzR_Bn3o3zgOcMDIxCJAj-d9fuY3q23EAhXi0viyYXFve4vRk1NE52T-KQskDc4znDPGx-4jSfSNwnKEHlvL5kubtBQU1cQcOYwLuN8-NHijNtofVdmfwKFNeM5kaJfSvQgNalU2-xoHlgY6iSwxMHGGjFxpphIeDO6HhVx3HEzzxNjK-FUkIraDuv6IxzOYwWa6vWQzDkdaw==",
+     "ngay": "2026-12-22",
+     "trich": "Nel primo tempo non siamo riusciti a sfruttare le occasioni che abbiamo avuto, in queste gare si vive anche di episodi.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Inter giữ sạch lưới 3/8 trận sân nhà Serie A mùa này (38%, gồm 4-0 Genoa và 2-0 Como), còn Sassuolo xếp thứ 15 với 22 bàn/16 trận (trong đó Berardi suy giảm đóng góp còn 2 bàn/14 trận mùa này) và từng thua trắng Inter 0-5 (08/02/2026). Lịch 3 ngày sau (06/01) Inter làm khách Lazio và 10/01 gặp Juventus.",
+     "vi_sao_thua": "Nếu Inter dẫn sớm rồi giảm nhịp giữ sức cho đại chiến Lazio và Juventus, Sassuolo thiếu Berardi có thể không xuyên thủng được hàng thủ chủ nhà, khiến BTTS Có thua.",
+     "nang": "vua",
+     "trang": "footystats.org; statz.ai; inter.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGxo1sLHjQZmQ5myJeLOU__tg4PZ0GzCg-77W29ml-kTMQlO1pXgrEsu8As0fh68qxJnW8DTjde-L6wOy2IDrjcgY0fqGJBCy6nuomki6Alv-yQ-JHpeCoygrRkpaLSF9gxpuOLWPfHp3PgxGibL1G",
+     "ngay": "2026-12-20",
+     "trich": "Clean Sheet totali: 5 (circa il 31% delle partite giocate); Clean sheet in casa (San Siro): 3 (38% delle gare interne)",
+     "so_nguon": 2
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Inter dẫn đầu Serie A về số bàn thua trong 15 phút đầu (6 bàn) và đã thủng lưới tới 14 bàn trong hiệp 1 trên tổng 25 bàn thua sau 16 vòng. Trong tháng 12, Inter bị dẫn ở hiệp 1 tới 3/4 trận: Frosinone 4-4 Inter (H1 4-1), Inter 3-3 Torino (H1 1-2), Inter 1-2 Lazio (H1 0-1). Ngoài ra Inter vắng Federico Dimarco (cơ khép), còn Carlos Augusto mới tập lại và dự kiến dự bị.",
+     "trang": "dazn.com; goal.com; rai.it",
+     "ngay": "2026-12-22",
+     "trich": "i nerazzurri sono arrivati a subire 14 gol nei primi tempi sulle 25 reti totali incassate nelle prime 16 giornate di campionato"
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Sassuolo thắng 2 trận gần nhất (1-0 Lecce, 4-1 Parma). Sau trận Parma, HLV Roberto D'Aversa ca ngợi chất lượng cầu thủ dự bị và tạo 6-7 cơ hội ngay hiệp 1. Lịch sử đối đầu Sassuolo thắng 10/24 trận Serie A gặp Inter (từng thắng 2-1 tại San Siro tháng 09/2023).",
+     "trang": "tuttomercatoweb.com; dongqiudi.com",
+     "ngay": "2026-12-19",
+     "trich": "Nel primo tempo siamo andati sotto ma abbiamo creato 6-7 occasioni da gol... Io ho la fortuna di avere due giocatori per ruolo, in alcuni casi anche tre."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 44,
+    "K2": 52
+   },
+   "nguy_nhat": "K2",
+   "vi_sao_chon": "Sassuolo +0,75 H1 (K2) nguy hiểm hơn BTTS Có (K1) vì Inter tuy thủng lưới nhiều (25 bàn, 14 bàn H1) giúp BTTS Có còn nhiều cửa sống, nhưng ở hiệp 1 Inter có hàng công 48 bàn/16 trận (vừa dẫn Lecce 3-0 H1 và từng dẫn Sassuolo 2-0 H1 ở trận 5-0), khát khao rửa hận Supercoppa của Chivu và chỉ cần dẫn 1 bàn sau 45 phút trước một Sassuolo mất Berardi, Koné, Boloca và thủng 34 bàn là K2 đã thua nửa đến thua đủ.",
+   "thieu": [
+    "Nguyên văn phát biểu trong họp báo ngày 02/01/2027 của Cristian Chivu (14:30 CET) và Roberto D'Aversa (13:00 CET) chưa được công bố tại thời điểm 04:44 CET ngày 02/01/2027. Đã sử dụng phát biểu nguyên văn gần nhất của hai HLV sau trận Supercoppa 22/12 và trận Parma 19/12. Các câu đã tìm: 'Inter Sassuolo conferenza stampa allenatore gennaio 2027', 'Cristian Chivu conferenza stampa Inter Sassuolo 2 gennaio 2027', 'Roberto D'Aversa conferenza stampa Sassuolo Inter gennaio 2027', 'Inter conferenza stampa Cristian Chivu \"Sassuolo\" 2 gennaio 2027'."
+   ]
+  },
+  "so_lan_tim_nhom": 86,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:47+07:00"
+ },
+ {
+  "mid": "SA5749803",
+  "tab": "SA",
+  "tran": "Como – Lecce",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "hc",
+    "side": 1,
+    "line": -1.75,
+    "row": 260,
+    "tier": "A",
+    "odds": 1.926,
+    "ten": "Chấp bàn: Lecce +1,75"
+   },
+   {
+    "ma": "K2",
+    "mk": "tot",
+    "side": 1,
+    "line": 3.25,
+    "row": 261,
+    "tier": "B",
+    "odds": 1.87,
+    "ten": "Tài/Xỉu bàn: Xỉu 3,25 bàn"
+   },
+   {
+    "ma": "K3",
+    "mk": "tgn",
+    "side": 1,
+    "line": 6.5,
+    "row": 266,
+    "tier": "B",
+    "odds": 2.01,
+    "ten": "Góc đội nhà FT: Xỉu 6,5 góc Como"
+   }
+  ],
+  "anti": {
+   "so": 4,
+   "bang_chung": [
+    {
+     "keo": [
+      "K3"
+     ],
+     "noi_dung": "Theo bảng thống kê Serie A 2026/27 sau 16 vòng của footiqo.com, Como xếp thứ 4 toàn giải về số phạt góc hưởng với trung bình ~6,50 góc/trận. Trong 3/4 trận sân nhà gần nhất trên mọi đấu trường, Como ĐỀU vượt mốc 6,5 góc: 11 góc vs Juventus (29/11/2026), 11 góc vs Cremonese (02/12/2026, Coppa Italia, cầm bóng 74%) và 7 góc vs Bologna (12/12/2026, riêng hiệp 2 kiếm 6 góc).",
+     "vi_sao_thua": "Xỉu 6,5 góc Como (K3) thua trực tiếp nếu Como có từ 7 góc trở lên. Ngay cả khi Como bế tắc (thua Cremonese 0-2 hay lội ngược dòng vất vả trước Bologna 2-1), lối chơi ép sân của Fàbregas vẫn tạo 7-11 góc trên sân Sinigaglia.",
+     "nang": "cao",
+     "trang": "footiqo.com; oddspedia.com; dongqiudi.com; tufutbolero.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPhmOxjOTNvRVHh4LZjoAYAN3bWaLMJSwrZFJBoL_zK7oVOmbp3tOglGL3-NQFF-UZRT-FTaJkrT6ws2R5nuYLHQuLs27-isZ11tbMt3C_VXQ5VrRv4QiJBIJxyOWLHKYWyggKs4rODCch12dfeW8Bqx_-XAUUjjAT8Mg=",
+     "ngay": "2026-12-20",
+     "trich": "Como: ~6.50 a favore / partita (subiti: 3.94)... Como-Bologna 2-1: 7 calci d'angolo per il Como... Como-Cremonese 0-2: Calci d'angolo totali del Como: 11",
+     "so_nguon": 4
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Cả 4 lần đối đầu gần nhất tại Serie A giữa hai đội (2024/25 và 2025/26), Como ĐỀU thắng Lecce từ 2 bàn trở lên: Como 3-1 Lecce, Lecce 0-3 Como, Lecce 0-3 Como, Como 2-0 Lecce. Trên sân nhà Sinigaglia mùa 2026/27, Como bất bại (6 thắng, 1 hòa), từng hạ Juventus 3-0, xếp thứ 5 với 33 điểm và sở hữu hàng thủ tốt nhất giải (14 bàn thua).",
+     "vi_sao_thua": "Nếu lịch sử 4 trận liên tiếp thắng cách biệt >=2 bàn lặp lại, Lecce +1,75 (K1) thua nửa (cách biệt 2) hoặc thua đủ (cách biệt >=3), còn tỷ số 3-1 hoặc 3-0 cũng làm Xỉu 3,25 (K2) thua đủ hoặc thua nửa.",
+     "nang": "cao",
+     "trang": "footystats.org; fbref.com; calciocomo.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEi6oUk1QlDTBxICK40L9g3OZjLe8e1DKHLb2fK0Il-dM0Vmf1yCwqmmx97f6G1w24yuBKttdUS-rsir5msIxiJBULaanY_tQFs56pDxIuY-6c0mBHFeNd_cBb78R9nAj25NzYSGuzcgV479wqHPt-QhCIbgc_qLw==",
+     "ngay": "2026-12-20",
+     "trich": "Como - Lecce 3 - 1 (Stagione 2025/2026); Lecce - Como 0 - 3 (Stagione 2025/2026); Lecce - Como 0 - 3 (Stagione 2024/2025); Como - Lecce 2 - 0 (Stagione 2024/2025)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Lecce vừa thảm bại 1-5 trước Inter (18/12/2026), thủng lưới 33 bàn/16 trận, xếp thứ 16 (13 điểm) và mới thay HLV khi Antonio Calabro nhậm chức ngày 28/12 thay Di Francesco. Lecce vắng dài hạn Ivan Ilić (đứt gân, nghỉ đến tháng 3/2027), Santiago Pierotti (mổ), Omri Gandelman (đau lưng); Medon Berisha mới bình phục một phần cơ thẳng đùi, khả năng cao chưa thể đá chính.",
+     "vi_sao_thua": "Khủng hoảng nhân sự tuyến giữa, vừa thua 1-5 và mới đổi HLV chỉ 6 ngày khiến Lecce rất dễ rối loạn cự ly phòng ngự trước khối tấn công Nico Paz - Douvikas - Diao - Baturina của Como.",
+     "nang": "cao",
+     "trang": "dazn.com; lecceclub.com; mediaset.it",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGpgcVzxGVQKzbcSjdwEL_1TWvlFvrtcHprc0Uv-7nxfNs3PXM_L_BYhj2FPAvnNGKprHULnRZCOdMGLqwmuMv_R7hmYNtgQfy_xJ8P41qzqGqPJ8aoO3TB20KClLONki4YAtneZxUqluVlk0zmZo-w2ITaaiwn0BfDzpOrAGxN4d_ZhxVQc8_JPJOzIj8tR2WLu1l7HT0w83p3jq3IIr7YoOltCX80YhJaWzO7SKPJv4p_XKI",
+     "ngay": "2027-01-01",
+     "trich": "Lecce - Inter 1-5 (18 dicembre 2026)... Ivan Ilić: Indisponibile a lungo termine... Omri Gandelman: Fermo a causa di un problema alla schiena",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1",
+      "K3"
+     ],
+     "noi_dung": "Trong lễ ra mắt ngày 28/12/2026, tân HLV Antonio Calabro của Lecce tuyên bố ưu tiên phòng ngự trước ('Iniziamo a non prendere gol') và giữ sơ đồ 4-3-3; còn Jesús Rodríguez của Como vừa bình phục trở lại danh sách (dự kiến dự bị). Bên phía Como, Cesc Fàbregas ca ngợi tinh thần toàn đội sau trận hòa Milan 1-1.",
+     "vi_sao_thua": "Nếu Calabro cho Lecce tử thủ số đông đúng như tuyên bố để bịt khoảng trống, Como cầm bóng áp đảo rất dễ tạo mưa phạt góc vượt mốc 6,5 (giết K3), còn nếu hàng thủ Lecce vỡ sớm, Como thắng cách biệt >=2 bàn (giết K1).",
+     "nang": "vua",
+     "trang": "goal.com; tuttomercatoweb.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHOJ-EQ3GOVne4v17WkEyzzBUEy2JwCAP7lw6dWFj2KC9YIjD8ZWl4K9XjdGo5DDnjADykAL_3w_V_kqWthAu5RaOLGnKkKh3Rp2CgPlij8VXIieRBJz7RSjhKVhLLRHISpwKbrbC_Bn4vbK4XFPBN3k48s-EcjGf_eyT6vbXdEdvL6uxzypCCmM-9s3DcuMqqZMbGumMBGRarCJxziRQ9v7W8CVtuayQf82-h4Z36dbnxQf0Ig7AchuMRRi36zXqeMWPf9SA==",
+     "ngay": "2026-12-28",
+     "trich": "Sarebbe da presuntuosi arrivare e pensare di fare tutto quello che si vorrebbe fare... Iniziamo a non prendere gol e ad avere coraggio quando andiamo in avanti.",
+     "so_nguon": 2
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1",
+      "K2"
+     ],
+     "noi_dung": "Como vắng tiền đạo Moise Kean (chấn thương chân) và Jayden Addai (cơ gập đùi), đồng thời 3 ngày sau (06/01/2027) phải làm khách của Atalanta và 10/01 gặp Lazio (lịch 8 trận/28 ngày gồm cả PSG ở Champions League). Đặc biệt, 7/7 trận sân nhà Serie A của Como mùa này KHÔNG trận nào có >=4 bàn (2-1, 0-0, 2-0, 1-0, 2-0, 3-0, 2-1) và 4/7 trận không thắng cách biệt >=2 bàn.",
+     "trang": "calciocomo.it; fbref.com; onefootball.com",
+     "ngay": "2027-01-01",
+     "trich": "Como-Parma 2-1; Como-Roma 0-0; Como-Sassuolo 2-0; Como-Venezia 1-0; Como-Cagliari 2-0; Como-Juventus 3-0; Como-Bologna 2-1"
+    },
+    {
+     "keo": [
+      "K3"
+     ],
+     "noi_dung": "Como chỉ kiếm 5 góc trước Monza (05/12) và 3 góc trước Cagliari (21/11 dù cầm bóng 63%). Trong khi đó, trung bình cả mùa Lecce chỉ chịu ~4,5–5 góc/trận.",
+     "trang": "footballcritic.com; skysports.com; virgilio.it",
+     "ngay": "2026-12-05",
+     "trich": "Como - Cagliari 2-0: Calci d'angolo Como: 3; Monza-Como 2-0: Calci d'angolo del Como: 5"
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Trước khi thua Inter 1-5, Lecce từng thắng Napoli 1-0 trên sân khách (05/12) và chỉ thua Sassuolo 0-1 (12/12). Sau trận hòa Milan 1-1, Cesc Fàbregas cũng nhắc đến áp lực kỳ vọng và việc cần tận hưởng kỳ nghỉ giữa lịch thi đấu dày.",
+     "trang": "lecceclub.com; tuttomercatoweb.com",
+     "ngay": "2026-12-19",
+     "trich": "Voi fate gli opinionisti e io l’allenatore, noi siamo qua quattro o cinque anni prima di quello che volevamo... però adesso andiamo a Natale e voglio godermelo"
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số phạt góc trận Milan 1-1 Como (19/12/2026): scoutpicks.app và milannews.it ghi Como có 5 góc (Milan 7 - Como 5), nhưng footystats.org ghi Como có tới 8 góc (Milan 3 - Como 8)."
+    },
+    {
+     "noi_dung": "Số phạt góc trận Lecce 1-5 Inter (18/12/2026): skysports.com ghi Lecce 8 - Inter 1 (tổng 9 góc), còn footystats.org ghi Lecce 6 - Inter 0 (tổng 6 góc)."
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 53,
+    "K2": 34,
+    "K3": 62
+   },
+   "nguy_nhat": "K3",
+   "vi_sao_chon": "Xỉu 6,5 góc Como (K3) nguy hiểm nhất vì mức trung bình cả mùa của Como đã đúng bằng 6,50 góc/trận (top 4 Serie A) và 3/4 trận sân nhà gần nhất Como đều đạt 7–11 góc (11 vs Juventus, 11 vs Cremonese, 7 vs Bologna). Khi tân HLV Calabro của Lecce chủ trương ưu tiên phòng ngự ('non prendere gol') và Como vắng Kean có thể phải ép biên nhiều hơn, khả năng Como chạm >=7 góc xảy ra cả khi thắng đậm lẫn khi bế tắc; trong khi K2 (Xỉu 3,25) chưa từng thua đủ ở 7/7 trận sân nhà của Como mùa này.",
+   "thieu": [
+    "Họp báo sát giờ ngày 02/01/2027 của Cesc Fàbregas (chưa có bản ghi nguyên văn đầy đủ của ngày 02/01) và Antonio Calabro (làm lễ ra mắt 28/12/2026, không họp báo riêng 02/01). Đã lấy nguyên văn họp báo 28/12 của Calabro và phát biểu gần nhất 19/12 của Fàbregas. Các câu đã tìm: 'Como Lecce conferenza stampa Fabregas allenatore gennaio 2027', 'Antonio Calabro conferenza stampa Lecce Como gennaio 2027', 'Calabro conferenza stampa vigilia Como Lecce 2 gennaio 2027', 'Fabregas conferenza stampa vigilia Como Lecce 2 gennaio 2027', 'Cesc Fabregas dichiarazioni Milan Como \"Lecce\" dicembre 2026 gennaio 2027'."
+   ]
+  },
+  "so_lan_tim_nhom": 86,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:47+07:00"
+ },
+ {
+  "mid": "PT5887721",
+  "tab": "PT",
+  "tran": "Moreirense – Académico Viseu",
+  "keo": [
+   {
+    "ma": "K1",
+    "mk": "tot",
+    "side": 0,
+    "line": 2.25,
+    "row": 301,
+    "tier": "B",
+    "odds": 1.82,
+    "ten": "Tài/Xỉu bàn: Tài 2,25 bàn"
+   }
+  ],
+  "anti": {
+   "so": 1,
+   "bang_chung": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Moreirense chỉ đạt xG khoảng 1.00 bàn/trận (tổng xG ~15.0 sau 15 trận, ghi 18 bàn) và 3/5 trận gần nhất ở Liga Portugal chỉ có tối đa 2 bàn: thua Sporting 0-1 (HT 0-0, góc 8-4), thua Santa Clara 0-2 (HT 0-1, góc 5-6), hòa Nacional 1-1 (HT 0-1, góc 6-2). Trên sân nhà khi gặp các đội ngoài nhóm đầu như Gil Vicente (0-1) hay Santa Clara (0-2), Moreirense đều tịt ngòi, còn trận thắng Estrela 2-1 có HT 0-0 và bàn ấn định đến ở phút 90+5' (góc 3-3).",
+     "vi_sao_thua": "Kèo Tài 2,25 cần tối thiểu 3 bàn mới thắng đủ (2 bàn thua nửa tiền, 0-1 bàn thua đủ). Hiệu suất tạo cơ hội thấp (xG ~1.00/trận) và chuỗi tịt ngòi/hòa ít bàn gần đây của Moreirense khiến kịch bản ≤ 2 bàn rất dễ xảy ra.",
+     "nang": "cao",
+     "trang": "footystats.org / fbref.com / ligaportugal.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFljA3NFwQoPZ-H2jZII2oc_mxenH3c9yvPpY1RVnvNLk6No-_VDOoC9fhwwZnljj8BMYZIH--TSv1Zsd0WhIPueDvQzmvNmYhiEFD6w5c3eSNGpoOmiGHEbaJKheHP",
+     "ngay": "2027-01-02",
+     "trich": "Goals Scored (GF): 18 (averaging 1.20 goals per match) ... Expected Goals For (xGF / xG): ~1.00 per match (Total approx. 15.0)",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV Vasco Botelho da Costa thừa nhận trực tiếp sự bế tắc trong khâu ghi bàn thứ hai của Moreirense sau trận hòa 1-1 trước Nacional (dẫn trước ngay phút 2 nhưng không ghi thêm được bàn nào) và nhấn mạnh nỗi lo mất cân bằng đội hình trước trận đấu đó.",
+     "vi_sao_thua": "Tư duy ưu tiên giữ cân bằng, tránh dâng cao quá mức để khỏi bị trừng phạt cộng với khả năng kết liễu trận đấu kém làm giảm xác suất trận đấu bùng nổ từ 3 bàn trở lên.",
+     "nang": "cao",
+     "trang": "jornaldeguimaraes.pt / record.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXpiJYkj4H02-aI2ADs9U7EwjOrpF13C0WBjpY4fkhnxke76JAm4UXg9RFb-n6YP4_80FzNcgAHjleGFI_OS3WdfrDMAPyLcV-9iLR0eX27n_squv-W1fg-08eiBNRED69GuQtIwDQesIn8DPyqy7ixkDhCMRdWNDaWLyty4iJBXZZ_gAOsJX5RQs3dvO44Tk7-wintrV6EJcRp7MqPZGQang=",
+     "ngay": "2026-12-20",
+     "trich": "Para mim, aquilo que define o jogo foi a nossa incapacidade para fazer o segundo golo, ainda na primeira parte.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Trước trận gặp Nacional (18/12/2026), HLV Vasco Botelho da Costa cũng cảnh báo toàn đội không được phép mất cân bằng trước đối thủ đang lên.",
+     "vi_sao_thua": "Cách tiếp cận thận trọng, giữ cự ly đội hình để cắt chuỗi 5 trận không thắng ở Liga Portugal dễ kéo nhịp trận đấu xuống thấp trong hiệp 1.",
+     "nang": "vua",
+     "trang": "record.pt / diariodominho.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzZ5nLhb-lVdpNUrl7DWEA_gWUF-pIqOLAhUc1jxoA4wO1POP-kzTfJgLPMUjK2MnRma-BsjskpXtEhjDkyB3M6HjrSgCR_u9ko1ulRPa1GbXhzLQOS3Z7oLqBx6WCoceKqAP4ipILEZ-o5b9YLXTPf414XUgBAt3NRAmTfLFVWwTcuEbAhu3MVkB37KAxnRPjnFy554nYXaKsF0Cin0a3Ea16rRKQOShwF9Vo6Lo9F-u1kcMMRN1Tn51As5cMBOFTkHfKUo8Mcjo6RxR-",
+     "ngay": "2026-12-18",
+     "trich": "não podemos de forma alguma desequilibrar-nos, porque vamos seguramente ser penalizados.",
+     "so_nguon": 2
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Về phía Académico de Viseu, tiền đạo Mohamed Bouldini (cùng Miguel Brau và Rúben Pereira) vẫn nằm trong danh sách theo dõi y tế ở giai đoạn hồi phục cuối và khả năng đá chính trước Moreirense bị đánh giá là bỏ ngỏ/khó xảy ra. Ở chiều ngược lại, đội trưởng đá tiền vệ phòng ngự Luís Silva hết án treo giò 1 trận (đã nghỉ trận thua Braga 2-3) và sẵn sàng trở lại đội hình.",
+     "vi_sao_thua": "Thiếu hoặc chưa đạt thể trạng đá chính của chân sút Bouldini làm giảm sức công phá của đội khách, trong khi sự trở lại của đội trưởng tuyến giữa Luís Silva giúp Académico de Viseu gia cố khả năng đánh chặn và kiểm soát khu trung tuyến.",
+     "nang": "vua",
+     "trang": "academicodeviseu.pt / record.pt / sportsmole.co.uk",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfoliBpmCCX3OdM3CL8lkVPc8ITKtb-ZxgRLA830j2-xnxvZFdJbljOOoSPeSwJc6vT_H0_FsiqEikWLyfwotbyWkDiD4Nt7SOLLBy4CsMkp47r23yKVPMejD0WfHHMxYMRe0=",
+     "ngay": "2027-01-02",
+     "trich": "Mohamed Bouldini encontrava-se sob o acompanhamento do departamento médico do clube, figurando na lista de jogadores \"em fase final de recuperação\" (juntamente com Rúben Pereira e Miguel Brau)",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Bên phía Moreirense, hậu vệ trái Francisco Domingues (rách cơ đùi trái) tiếp tục nghỉ đến giữa tháng 1/2027 (Álvaro Martínez đá thay). Cầu thủ chạy cánh Kiko Bondoso mới tập hồi phục riêng/có điều kiện từ chấn thương cơ đùi trái cuối tháng 10/2026; dù hướng tới việc trở lại danh sách đăng ký (opções) ngày 3/1, anh nghỉ hơn 2 tháng nên khó đảm bảo thể trạng đá chính ngay.",
+     "vi_sao_thua": "Moreirense thiếu hậu vệ biên leo biên quen thuộc Francisco Domingues và không có Kiko Bondoso ở trạng thái sung sức đá chính từ đầu, hạn chế phương án xuyên phá từ hai cánh.",
+     "nang": "vua",
+     "trang": "sportsmole.co.uk / record.pt / abola.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYYzYeVdzdxSvKO2ZS-Pojwo7H_Sctko0WRPyU08qbLQt4S6nHCmCmPagOuuH4Sxu0IFjKY4eeUrmaBkkFHrmLW-GTP07ek3Bnsa_pBSKh1Au2vzrZxYxyboChmwTN7VsPdxRhCS_qbp_AwyHHdPC2nabCfYf1B2HoEEyhDQ_2QZJ6-v6RhHUW-51NJScmqe2xRYvRtBSdmKSoofS_86IgvABhle2ZDtxzFcs=",
+     "ngay": "2027-01-02",
+     "trich": "Francisco Domingues: The left-back remains sidelined with a thigh injury and is not projected to return to training until mid-January. Kiko Bondoso: The winger is listed as a doubt. Though he has made encouraging progress and spent time working back toward full fitness, he has largely trained away from the main group.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "HLV trưởng Académico de Viseu Bruno Pinheiro và HLV thủ môn Stefan Olimpio bị Conselho de Disciplina của FPF treo giò chỉ đạo 1 trận (phạt 1.530 euro) sau chiếc thẻ đỏ ở phút 90+1' trận gặp Braga, buộc phải ngồi khán đài trận gặp Moreirense. Trước kỳ nghỉ, ông cũng nhấn mạnh mục tiêu chặn đứng chuỗi thua và giữ sự điềm tĩnh.",
+     "vi_sao_thua": "Vắng HLV trưởng trên đường biên thường khiến đội khách chơi thận trọng, bám sát khối đội hình an toàn thay vì mạo hiểm điều chỉnh tấn công cởi mở; cả hai đội đều đang chịu áp lực của chuỗi 5 trận liền không thắng và vừa nghỉ đông gần 2 tuần (từ 20–22/12 đến 03/01).",
+     "nang": "vua",
+     "trang": "record.pt / abola.pt / ojogo.pt",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFA9xUDusidfraXBLRnIBjikeK5NTyJcuxXA29EKm0pq6B3tciim24oc7Vkp6xBxZbLXFUref7x_A8FGIusX5X8WKmO78lkpmdlqCXcD5VZRq4x9JJZqpfmuwbiYVGjDSellEknZf0hYOXs40PYneYWlO5ojXsBkwaN7suAcSu7EKAvw0eOcKKuz_haJbR0F2uB8XgqoquoeHHj1eo6KioRPKWXUMSkbZLHJjmV_vc5U9j_wleflPIVyWkrNeQxUo377-sKW6UpXTFAsPHs0Ld12luvmZwYIorr9FSzWLdy81GEfyVt",
+     "ngay": "2026-12-28",
+     "trich": "O objetivo é quebrar o ciclo de derrotas e manter a tranquilidade. Enquanto a equipa for competitiva, é esperar que venha, outra vez, o fazer pela vida, para que venham também os momentos de felicidade.",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Académico de Viseu có 3/8 trận sân khách (37,5%) mùa 2026/27 kết thúc với tối đa 2 bàn: thắng Gil Vicente 1-0 (HT 1-0, góc 7-1), thắng Estrela Amadora 2-0 (HT 2-0, góc 5-2) và thua Nacional 0-1 (HT 0-0, góc 6-5). Lần đối đầu gần nhất tại sân của Moreirense (04/02/2023) cũng kết thúc 1-0 (HT 1-0, góc 8-5).",
+     "vi_sao_thua": "Khi phải làm khách trước các đối thủ ngang tầm hoặc chơi chặt chẽ, Académico de Viseu thường có nhiều kịch bản ít bàn (0-1, 0-2, 1-0) khiến kèo Tài 2,25 thua đủ hoặc thua nửa tiền.",
+     "nang": "vua",
+     "trang": "tipsterarea.com / ligaportugal.pt / aiscore.com / bongda24h.vn",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEndg2vbV4AlEuf3BG_FkBHC9YAxw8CNfvIJRKmbi2-K6rxXN30iR2q44Kd4RNKOpNLSEzePB8u4hGx7wl6FMVUrFUrKGRoEUqUv8JcyvK5USIp5rRatEW0TrRbw_08Yr-1QpPBxCKysOzjZyDls6A=",
+     "ngay": "2027-01-02",
+     "trich": "Away Matches Under 2.5 Goals: 3 matches ... Percentage of Away Under 2.5 Games: 37.5%",
+     "so_nguon": 3
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Dự báo thời tiết ngày 03/01/2027 tại khu vực Guimarães / Moreira de Cónegos cho thấy trời âm u và có mưa đều cả ngày (xác suất mưa ~70%, nhiệt độ cao nhất khoảng 13°C, gió ~4 mph).",
+     "vi_sao_thua": "Mặt sân ướt mưa kéo dài trong mùa đông làm giảm tốc độ luân chuyển bóng sệt, tăng sai số khống chế và dứt điểm, bất lợi cho cửa Tài bàn thắng.",
+     "nang": "thap",
+     "trang": "timeanddate.com",
+     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGd7jJWlD0hex__-iYrWrdlo6nU8Fu-aTJoC2vwAoqndexQeIZw0VEqiXCrDAIrifAVUkf9g-WoJ1RVTmGIdnj0PsT7elgdPj7GZdS9W0zga4IjWOdO608yF4Eu1ZuoH5HjM1JAbMgXSMAQ-gLWXXos",
+     "ngay": "2027-01-02",
+     "trich": "Expect consistent rain throughout the day (with a high probability of precipitation around 70% and expected rainfall totals of roughly half an inch).",
+     "so_nguon": 1
+    }
+   ],
+   "trai_chieu": [
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Hàng thủ Moreirense thủng lưới 27 bàn/15 trận (1.80 bàn/trận), chưa giữ sạch lưới trận sân nhà nào (0/7 trận), 60% số trận cả mùa nổ Tài 2.5 và sân nhà trung bình ~3.14 bàn/trận (gần nhất hòa Famalicão 2-2 [HT 2-1, góc 5-6], thua Alverca 2-4 [HT 0-2, góc 4-0]).",
+     "trang": "footystats.org / zerozero.pt",
+     "ngay": "2027-01-02",
+     "trich": "Clean Sheets at Home: 0% (0 out of 7 home matches) — They have conceded at least 1 goal in 100% of their home games ... Over 2.5 Match Goals Percentage: 60% of their matches have gone over 2.5 goals (with an overall match average of 3.00 goals per game)"
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Académico de Viseu đạt trung bình 2.80 bàn/trận (ghi 20, thủng 22 sau 15 trận; xG ~1.26–1.44, xGA ~1.35–1.80), 5/8 trận sân khách nổ Tài 2.5 (gồm trận gần nhất thua Braga 2-3 [HT 0-1, góc 10-5] và thua Famalicão 1-3 [HT 0-1, góc 4-2]). Ngoài ra trung vệ Hugo Gambor chấn thương đầu gối phải phẫu thuật nghỉ dài hạn làm suy yếu hàng thủ đội khách.",
+     "trang": "fbref.com / footystats.org / academicodeviseu.pt",
+     "ngay": "2027-01-02",
+     "trich": "Through 15 matches played in the 2026/27 Primeira Liga campaign, they have scored 20 goals (1.33 per game) and conceded 22 (1.47 per game), bringing their overall match average to around 2.80 goals per match."
+    },
+    {
+     "keo": [
+      "K1"
+     ],
+     "noi_dung": "Sau buổi tập mở đầu năm ngày 01/01/2027, HLV Vasco Botelho da Costa thể hiện quyết tâm cống hiến thắng lợi cho người hâm mộ; trước đó HLV Bruno Pinheiro cũng khen tinh thần phản kháng của Académico de Viseu sau trận hòa Arouca 1-1 (góc 11-3).",
+     "trang": "ojogo.pt / record.pt",
+     "ngay": "2027-01-01",
+     "trich": "É para eles que nós trabalhamos, é para eles que vimos aqui diariamente, para lhes dar alegrias, porque, nos momentos decisivos, eles não nos viram as costas e estão sempre presentes."
+    }
+   ],
+   "mau_thuan": [
+    {
+     "noi_dung": "Số liệu kiểm soát bóng trận Nacional 1-1 Moreirense (20/12/2026) có chênh lệch nhỏ giữa nguồn chính thức Liga Portugal (64% - 36%) và Zerozero (67% - 33%), nhưng thống nhất tỉ số HT 0-1, FT 1-1 và số góc 6-2.",
+     "nguon": [
+      "ligaportugal.pt",
+      "zerozero.pt"
+     ]
+    },
+    {
+     "noi_dung": "Số liệu lỗi (faltas) của Académico de Viseu trận hòa Arouca 1-1 (11/12/2026) ghi nhận 10 hoặc 11 tùy nguồn (bolanatv.pt / hoofoot.net), còn số góc 11-3 (tổng 14) và HT 0-1 khớp nhau.",
+     "nguon": [
+      "bolanatv.pt",
+      "hoofoot.net"
+     ]
+    },
+    {
+     "noi_dung": "Đánh giá tỷ lệ Over 2.5 của Académico de Viseu dao động giữa các trang thống kê (khoảng 53% đến 66% tùy phân khúc dữ liệu mùa 2026/27 trên Dongqiudi/FootyStats).",
+     "nguon": [
+      "dongqiudi.com",
+      "footystats.org"
+     ]
+    }
+   ],
+   "thieu": [
+    {
+     "muc": "Họp báo trước trận của Bruno Pinheiro (Académico de Viseu) và họp báo chính thức riêng trước trận của Vasco Botelho da Costa (Moreirense) + danh sách trọng tài bắt chính vòng 16",
+     "ly_do": "Tại thời điểm kiểm tra (10:47 giờ VN / 03:47 UTC ngày 02/01/2027), buổi họp báo của HLV Bruno Pinheiro được lên lịch vào 13h30 cùng ngày (giờ Bồ Đào Nha) nên chưa diễn ra; tổ trọng tài bắt chính và danh sách đăng ký thi đấu (convocados) chính thức cũng chưa được công bố rộng rãi.",
+     "cac_cau_da_tim": [
+      "Moreirense Academico Viseu 2027 3 janeiro Liga Portugal",
+      "Moreirense vs Academico de Viseu January 2027 preview injuries",
+      "Moreirense lesionados castigados boletim clinico janeiro 2027",
+      "Academico de Viseu lesionados castigados boletim clinico janeiro 2027",
+      "Moreirense treinador antevisao conferencia imprensa Academico Viseu",
+      "Academico Viseu treinador antevisao conferencia imprensa Moreirense",
+      "\"Vasco Botelho da Costa\" Moreirense \"Académico\" OR \"Viseu\" janeiro 2027",
+      "\"Bruno Pinheiro\" \"Académico de Viseu\" castigo Moreirense janeiro 2027",
+      "Moreirense últimos jogos resultados dezembro 2026 Liga Portugal cantos intervalo",
+      "\"Académico de Viseu\" últimos jogos resultados dezembro 2026 Liga Portugal cantos intervalo",
+      "Moreirense \"Kiko Bondoso\" \"Francisco Domingues\" lesão janeiro 2027 titular",
+      "Moreirense \"Académico de Viseu\" próximo jogo calendário janeiro 2027 Taça Portugal",
+      "\"Vasco Botelho da Costa\" \"Moreirense\" dezembro 2026 OR janeiro 2027 disse OR afirmou OR \"Nacional\"",
+      "\"Bruno Pinheiro\" \"Académico de Viseu\" dezembro 2026 OR janeiro 2027 Braga OR Arouca disse OR afirmou",
+      "Moreirense calendário janeiro 2027 jogos Liga Portugal \"Taça de Portugal\"",
+      "\"Académico de Viseu\" calendário janeiro 2027 jogos Liga Portugal \"Taça de Portugal\"",
+      "\"Nacional\" \"Moreirense\" 1-1 dezembro 2026 cantos estatísticas intervalo zerozero OR record OR flashscore",
+      "\"SC Braga\" \"Académico de Viseu\" 3-2 dezembro 2026 cantos estatísticas intervalo zerozero OR record OR abola",
+      "\"Moreirense\" \"Académico de Viseu\" confronto direto histórico resultados últimos jogos",
+      "\"Académico de Viseu\" \"Arouca\" 1-1 dezembro 2026 intervalo cantos estatísticas",
+      "\"FC Famalicão\" \"Académico de Viseu\" 3-1 dezembro 2026 intervalo cantos estatísticas",
+      "\"FC Alverca\" \"Moreirense\" 4-2 dezembro 2026 intervalo cantos estatísticas",
+      "Moreirense home stats goals conceded under 2.5 2026/27 Liga Portugal",
+      "\"Vasco Botelho da Costa\" \"treino aberto\" OR \"1 de janeiro\" Moreirense 2027",
+      "\"SC Braga\" \"Académico de Viseu\" \"3-2\" \"cantos\" OR \"corners\" ligaportugal.pt OR footystats OR sofascore",
+      "\"Académico de Viseu\" away stats goals under 2.5 2026/27 Liga Portugal",
+      "\"Moreirense\" \"Académico de Viseu\" \"provável\" OR \"onze\" OR \"convocados\" janeiro 2027",
+      "\"Vasco Botelho da Costa\" conferência imprensa antevisão \"Académico de Viseu\" janeiro 2027",
+      "Moreirense resultados novembro 2026 Liga Portugal jornada 10 11 12",
+      "\"Académico de Viseu\" resultados novembro 2026 Liga Portugal jornada 10 11 12",
+      "\"Moreirense\" \"Santa Clara\" \"0-2\" novembro 2026 intervalo cantos estatísticas",
+      "\"Sporting\" \"Moreirense\" \"1-0\" novembro 2026 intervalo cantos estatísticas",
+      "\"Luís Silva\" \"Académico de Viseu\" capitão defesa central suspensão Braga Moreirense 2026 2027",
+      "\"Moreirense\" \"2026/27\" Liga Portugal goals scored conceded under 2.5 xG footystats OR fbref",
+      "\"Moreira de Cónegos\" OR \"Guimarães\" weather forecast January 3 2027 rain wind",
+      "\"Moreirense\" \"Académico de Viseu\" \"árbitro\" OR \"previsão\" OR \"pronóstico\" 3 janeiro 2027",
+      "site:academicodeviseu.pt \"Hugo Gambor\" OR \"Bouldini\" OR \"Miguel Brau\" OR \"Rúben Pereira\" 2026 OR 2027",
+      "\"Académico de Viseu\" \"2026/27\" Liga Portugal goals scored conceded xG footystats OR fbref",
+      "\"Nacional\" \"Académico de Viseu\" \"1-0\" novembro 2026 intervalo cantos estatísticas",
+      "\"Kiko Bondoso\" Moreirense \"titular\" OR \"banco\" OR \"opções\" \"Académico\" janeiro 2027 OR dezembro 2026",
+      "\"Mohamed Bouldini\" \"Académico de Viseu\" lesão titular Moreirense dezembro 2026 OR janeiro 2027",
+      "\"Moreirense\" \"Académico de Viseu\" \"4 de fevereiro de 2023\" OR \"2023\" \"1-0\" intervalo cantos",
+      "\"Académico de Viseu\" \"Alverca\" \"1-2\" novembro 2026 intervalo cantos estatísticas",
+      "\"Moreirense\" \"Estrela da Amadora\" \"2-1\" outubro 2026 intervalo cantos estatísticas",
+      "Moreirense todos os jogos em casa 2026/27 Liga Portugal resultados",
+      "\"Moreirense\" castigados acumulação amarelos \"Académico de Viseu\" janeiro 2027 OR dezembro 2026",
+      "site:sportsmole.co.uk \"Moreirense\" \"Academico de Viseu\" 2027",
+      "\"Moreirense\" \"Famalicão\" \"2-2\" dezembro 2026 cantos \"5\" \"6\" ligaportugal.pt OR sofascore OR flashscore",
+      "\"Gil Vicente\" \"Académico de Viseu\" \"0-1\" 2026 intervalo cantos estatísticas",
+      "\"Estrela da Amadora\" OR \"Estrela Amadora\" \"Académico de Viseu\" \"0-2\" 2026 intervalo cantos estatísticas",
+      "\"Académico de Viseu\" \"2026/27\" \"Under 2.5\" OR \"Over 2.5\" footystats OR fcstats OR soccerstats",
+      "\"Moreirense\" \"Kiko Bondoso\" \"Francisco Domingues\" \"coxa esquerda\" record.pt OR abola.pt",
+      "\"Gil Vicente\" \"Académico de Viseu\" \"0-1\" \"cantos\" OR \"corners\" ligaportugal.pt OR zerozero.pt OR footystats",
+      "\"Bruno Pinheiro\" \"João Gonçalves\" \"um jogo de suspensão\" \"Académico de Viseu\" abola.pt OR record.pt OR observador.pt"
+     ]
+    }
+   ],
+   "kha_nang_thua": {
+    "K1": 44
+   },
+   "nguy_nhat": "K1",
+   "vi_sao_chon": "Trận đấu chỉ có duy nhất kèo K1 (Tài 2,25 bàn @ 1.82). Kèo này có rủi ro thua đủ (0-1 bàn) hoặc thua nửa (2 bàn) ở mức đáng kể (44%) do Moreirense có xG tấn công thấp (~1.00/trận), 3/5 trận gần nhất ở Liga Portugal có ≤ 2 bàn, HLV Vasco Botelho da Costa thừa nhận bế tắc trong việc ghi bàn thứ hai và cảnh giác mất cân bằng; phía Académico de Viseu có 3/8 trận sân khách ≤ 2 bàn, tiền đạo Bouldini còn bỏ ngỏ khả năng đá chính, đội trưởng đánh chặn Luís Silva trở lại sau án treo giò, HLV Bruno Pinheiro bị cấm chỉ đạo trên băng ghế huấn luyện, cộng thêm trận đầu sau kỳ nghỉ đông và dự báo mưa suốt ngày tại Moreira de Cónegos."
+  },
+  "so_lan_tim_nhom": 54,
+  "vong": 1,
+  "con_loi": [],
+  "luc": "2027-01-02T10:49+07:00"
+ }
+]

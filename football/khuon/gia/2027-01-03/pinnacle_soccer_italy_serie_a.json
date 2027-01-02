@@ -1,0 +1,222 @@
+[
+ {
+  "home_team": "Como",
+  "away_team": "Lecce",
+  "commence_time": "2027-01-03T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:02Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Como",
+        "price": 1.962,
+        "point": -1.75
+       },
+       {
+        "name": "Lecce",
+        "price": 1.926,
+        "point": 1.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.0,
+        "point": 3.25
+       },
+       {
+        "name": "Under",
+        "price": 1.87,
+        "point": 3.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Inter",
+  "away_team": "Sassuolo",
+  "commence_time": "2027-01-03T11:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:02Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Inter",
+        "price": 2.07,
+        "point": -2.0
+       },
+       {
+        "name": "Sassuolo",
+        "price": 1.833,
+        "point": 2.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.847,
+        "point": 3.5
+       },
+       {
+        "name": "Under",
+        "price": 2.03,
+        "point": 3.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Monza",
+  "away_team": "Milan",
+  "commence_time": "2027-01-02T19:45:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:02Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Monza",
+        "price": 1.813,
+        "point": 0.75
+       },
+       {
+        "name": "Milan",
+        "price": 2.11,
+        "point": -0.75
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.03,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 1.87,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Roma",
+  "away_team": "Frosinone",
+  "commence_time": "2027-01-02T17:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:02Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Roma",
+        "price": 2.03,
+        "point": -1.5
+       },
+       {
+        "name": "Frosinone",
+        "price": 1.885,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.909,
+        "point": 4.25
+       },
+       {
+        "name": "Under",
+        "price": 1.98,
+        "point": 4.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Udinese",
+  "away_team": "Atalanta",
+  "commence_time": "2027-01-03T14:00:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:02Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Udinese",
+        "price": 2.09,
+        "point": 0.25
+       },
+       {
+        "name": "Atalanta",
+        "price": 1.826,
+        "point": -0.25
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.855,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.04,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
