@@ -1,0 +1,90 @@
+[
+ {
+  "home_team": "Moreirense",
+  "away_team": "Académico Viseu",
+  "commence_time": "2027-01-03T15:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:07Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Moreirense",
+        "price": 1.877,
+        "point": 0.0
+       },
+       {
+        "name": "Académico Viseu",
+        "price": 1.98,
+        "point": -0.0
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.82,
+        "point": 2.25
+       },
+       {
+        "name": "Under",
+        "price": 2.03,
+        "point": 2.25
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "home_team": "Sporting CP",
+  "away_team": "Santa Clara",
+  "commence_time": "2027-01-02T20:30:00Z",
+  "nguon": "Pinnacle (gói Anti truoc)",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "last_update": "2027-01-02T03:29:07Z",
+    "markets": [
+     {
+      "key": "spreads",
+      "outcomes": [
+       {
+        "name": "Sporting CP",
+        "price": 2.02,
+        "point": -1.5
+       },
+       {
+        "name": "Santa Clara",
+        "price": 1.87,
+        "point": 1.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.84,
+        "point": 2.75
+       },
+       {
+        "name": "Under",
+        "price": 2.04,
+        "point": 2.75
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
