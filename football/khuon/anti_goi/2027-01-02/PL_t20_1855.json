@@ -1,0 +1,3717 @@
+{
+ "khuon": "anti-1",
+ "giai_doan": "t20",
+ "giai": "PL",
+ "ngay": "2027-01-02",
+ "thu_luc": "2027-01-02T18:56:00+07:00",
+ "ghi_chu": "Phần máy dựng sẵn (anti_may); Anti hoàn thiện phần web + T−20.",
+ "tran": [
+  {
+   "nha": "Brighton & Hove Albion",
+   "khach": "Manchester United",
+   "gio_da": "2027-01-02T19:30+07:00",
+   "ma_fotmob": "5795598",
+   "vong": "Premier League 2026/27 – Vòng 19",
+   "san": "American Express Stadium (Brighton and Hove, Anh – 32.500 chỗ)",
+   "xi_fotmob": {
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Bart Verbruggen",
+      "Ferdi Kadıoğlu",
+      "Luka Vušković",
+      "Pascal Struijk",
+      "Olivier Boscagli",
+      "Chema Andrés",
+      "Pascal Groß",
+      "Diego Gómez",
+      "Yasin Ayari",
+      "Maxim De Cuyper",
+      "Charalampos Kostoulas"
+     ],
+     "vang": [
+      {
+       "ten": "Lewis Dunk",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Malick Junior Yalcouyé",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Evan Ferguson",
+       "loai": "injury",
+       "tro_lai": "Unknown"
+      },
+      {
+       "ten": "Kaoru Mitoma",
+       "loai": "injury",
+       "tro_lai": "Back in training"
+      },
+      {
+       "ten": "Stefanos Tzimas",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Zadok Yohanna",
+       "loai": "injury",
+       "tro_lai": "Unknown"
+      }
+     ],
+     "loai": "predicted"
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Senne Lammens",
+      "Noussair Mazraoui",
+      "Harry Maguire",
+      "Luke Shaw",
+      "Diogo Dalot",
+      "Youri Tielemans",
+      "Kobbie Mainoo",
+      "Bryan Mbeumo",
+      "Bruno Fernandes",
+      "Patrick Dorgu",
+      "Marcus Rashford"
+     ],
+     "vang": [
+      {
+       "ten": "Matheus Cunha",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Lisandro Martínez",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Leny Yoro",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Matthijs de Ligt",
+       "loai": "injury",
+       "tro_lai": "Doubtful"
+      },
+      {
+       "ten": "Andrey Santos",
+       "loai": "suspension",
+       "tro_lai": "Early January 2027"
+      },
+      {
+       "ten": "Carlos Baleba",
+       "loai": "injury",
+       "tro_lai": "Mid January 2027"
+      },
+      {
+       "ten": "Manuel Ugarte",
+       "loai": "injury",
+       "tro_lai": "Early April 2027"
+      },
+      {
+       "ten": "Mason Mount",
+       "loai": "injury",
+       "tro_lai": "Late January 2027"
+      },
+      {
+       "ten": "Benjamin Šeško",
+       "loai": "injury",
+       "tro_lai": "Early January 2027"
+      }
+     ],
+     "loai": "predicted"
+    }
+   },
+   "elo": {
+    "nha": 1897,
+    "khach": 1833,
+    "hang_nha": 10,
+    "hang_khach": 29,
+    "ce": [
+     51.85,
+     27.43,
+     20.82
+    ]
+   },
+   "trong_tai": {
+    "ten": "Paul Tierney",
+    "quoc_tich": "Anh",
+    "mau_12_thang": {
+     "tran": 21,
+     "vang_tb": 3.71,
+     "tb_giai": 3.89,
+     "do": 2,
+     "pen": null,
+     "loi_tb": 22.14
+    },
+    "mau_theo_giai": [
+     {
+      "pham_vi": "Premier League 2026/27",
+      "tran": 9,
+      "vang_tb": 4.11,
+      "do": 0,
+      "pen": 1,
+      "loi_tb": 24.78
+     },
+     {
+      "pham_vi": "Premier League 2025/26",
+      "tran": 12,
+      "vang_tb": 3.58,
+      "do": 2,
+      "pen": 2,
+      "loi_tb": 20.17
+     }
+    ],
+    "to_var": "Trợ lý Richard West, Scott Ledger; TT4 Josh Smith; VAR Andrew Kitchen; AVAR Blake Antrobus (nguồn khác ghi Craig Taylor)"
+   },
+   "bxh": {
+    "nha": {
+     "giai_dang_da": "#3 Premier League – 18 trận 10T-4H-4B, 37-12 (+25), 34đ",
+     "vdqg": "#3 Premier League – 18 trận, 34đ, kém #1 Arsenal 7đ, hơn #4 Liverpool 1đ",
+     "san": "#4 (8tr: 6T-1H-1B, 21-3, 19đ)",
+     "muc_tieu": "Bám đuổi ngôi đầu Premier League (kém Arsenal 7đ) và giữ vững top 4 dự Champions League"
+    },
+    "khach": {
+     "giai_dang_da": "#15 Premier League – 18 trận 4T-5H-9B, 25-35 (-10), 17đ",
+     "vdqg": "#15 Premier League – 18 trận, 17đ, hơn nhóm xuống hạng (#18) 4đ",
+     "san": "#20 (9tr: 0T-3H-6B, 8-19, 3đ)",
+     "muc_tieu": "Tích điểm thoát nhóm trụ hạng (+4đ trên nhóm xuống hạng) và tìm chiến thắng sân khách đầu tiên mùa này (#20 sân khách)"
+    }
+   },
+   "lich": {
+    "nha": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-30T02:30:00+07:00",
+      "doi_thu": "Tottenham Hotspur",
+      "giai": "Premier League",
+      "san": "Khách",
+      "ty_so": "1-1"
+     },
+     "ngay_nghi": 3.71,
+     "tran_ke": {
+      "thoi_gian": "2027-01-06T02:30:00+07:00",
+      "doi_thu": "AFC Bournemouth",
+      "giai": "Premier League",
+      "san": "Nhà",
+      "cach_ngay": 3.29,
+      "ghi_chu": "Sau đó đá FA Cup Vòng 3 sân khách gặp Fulham ngày 09/01/2027"
+     }
+    },
+    "khach": {
+     "tran_truoc": {
+      "thoi_gian": "2026-12-31T02:30:00+07:00",
+      "doi_thu": "Sunderland",
+      "giai": "Premier League",
+      "san": "Nhà",
+      "ty_so": "2-0"
+     },
+     "ngay_nghi": 2.71,
+     "tran_ke": {
+      "thoi_gian": "2027-01-08T03:00:00+07:00",
+      "doi_thu": "Newcastle United",
+      "giai": "Premier League",
+      "san": "Nhà",
+      "cach_ngay": 5.31,
+      "ghi_chu": "Sau đó đá FA Cup Vòng 3 sân khách gặp Chelsea ngày 10/01/2027"
+     }
+    }
+   },
+   "doi_hinh": {
+    "trang_thai": "chinh_thuc",
+    "nguon": "Premier League / WhoScored / Oddschecker / ManUtd.com (công bố chính thức trước giờ đá)",
+    "nha": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Bart Verbruggen",
+      "Ferdi Kadıoğlu",
+      "Luka Vušković",
+      "Pascal Struijk",
+      "Olivier Boscagli",
+      "Pascal Groß",
+      "Chema Andrés",
+      "Diego Gómez",
+      "Jack Hinshelwood",
+      "Maxim De Cuyper",
+      "Charalampos Kostoulas"
+     ],
+     "du_bi": [
+      "Jason Steele",
+      "Mats Wieffer",
+      "Yasin Ayari",
+      "Jaouen Hadjam",
+      "Georginio Rutter",
+      "Michael Svoboda",
+      "Yankuba Minteh",
+      "Costinha",
+      "Ibrahim Osman"
+     ],
+     "khac_biet_du_kien": "xi_fotmob xếp Yasin Ayari đá chính; thực tế Jack Hinshelwood đá chính thay Ayari (Ayari ngồi dự bị) và Olivier Boscagli trở lại đội hình xuất phát"
+    },
+    "khach": {
+     "so_do": "4-2-3-1",
+     "xi": [
+      "Senne Lammens",
+      "Noussair Mazraoui",
+      "Harry Maguire",
+      "Lisandro Martínez",
+      "Diogo Dalot",
+      "Youri Tielemans",
+      "Kobbie Mainoo",
+      "Bryan Mbeumo",
+      "Bruno Fernandes",
+      "Patrick Dorgu",
+      "Marcus Rashford"
+     ],
+     "du_bi": [
+      "Karl Darlow",
+      "Tom Heaton",
+      "Harry Amass",
+      "Daniel Armer",
+      "Tyler Fletcher",
+      "Amad Diallo",
+      "Shea Lacey",
+      "Victor Musa",
+      "Joshua Zirkzee"
+     ],
+     "khac_biet_du_kien": "xi_fotmob xếp Luke Shaw đá chính và Lisandro Martínez nghi ngờ vắng; thực tế Luke Shaw vắng vì ốm, còn Lisandro Martínez kịp bình phục đá chính"
+    }
+   },
+   "luc_luong": {
+    "nha": [
+     {
+      "ten": "Lewis Dunk",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương hông/cơ",
+      "tap_lai": "Đang hồi phục, chưa trở lại danh sách thi đấu",
+      "du_kien_tro_lai": "Nửa đầu tháng 01/2027"
+     },
+     {
+      "ten": "Kaoru Mitoma",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương gân kheo dài hạn",
+      "tap_lai": "Đã tập lại một phần nhưng CLB thận trọng chưa đăng ký thi đấu",
+      "mau_thuan": "xi_fotmob ghi 'Back in training', thực tế không có tên trong danh sách 20 cầu thủ đăng ký trận gặp Man Utd",
+      "du_kien_tro_lai": "Tháng 01/2027"
+     },
+     {
+      "ten": "Evan Ferguson",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương mắt cá chân dài hạn",
+      "du_kien_tro_lai": "Chưa xác định"
+     },
+     {
+      "ten": "Malick Junior Yalcouyé",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương đầu gối từ đợt tập trung ĐT Bờ Biển Ngà tháng 11/2026",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Stefanos Tzimas",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Hồi phục sau chấn thương dây chằng chéo trước (ACL)",
+      "tap_lai": "Đã tập đầy đủ và thi đấu cho đội U21, chưa lên danh sách đội một trận này",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Zadok Yohanna",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Tái phát chấn thương đùi/gân kheo khi tập trung U23 Nigeria",
+      "du_kien_tro_lai": "Chưa xác định (đầu năm 2027)"
+     },
+     {
+      "ten": "Olivier Boscagli",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Bình phục sau khi vắng trận gặp Tottenham",
+      "tap_lai": "Đã đá chính trong XI xuất phát chính thức"
+     }
+    ],
+    "khach": [
+     {
+      "ten": "Andrey Santos",
+      "loai": "suspension",
+      "trang_thai": "out",
+      "ly_do": "Treo giò 1 trận do nhận đủ 5 thẻ vàng ở trận thắng Sunderland",
+      "ap_dung_giai": "Premier League (nghỉ vòng 19 gặp Brighton)",
+      "du_kien_tro_lai": "Đầu tháng 01/2027 (trận gặp Newcastle 08/01)"
+     },
+     {
+      "ten": "Luke Shaw",
+      "loai": "illness",
+      "trang_thai": "out",
+      "ly_do": "Vắng mặt sát giờ do bị ốm",
+      "mau_thuan": "xi_fotmob xếp đá chính, nhưng tin lực lượng T−20 từ ManUtd.com/MEN xác nhận vắng vì ốm"
+     },
+     {
+      "ten": "Ayden Heaven",
+      "loai": "illness",
+      "trang_thai": "out",
+      "ly_do": "Vắng mặt sát giờ do bị ốm",
+      "mau_thuan": "Không có trong xi_fotmob.vang, xác nhận vắng trong danh sách thi đấu T−20"
+     },
+     {
+      "ten": "Matheus Cunha",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Ốm và chấn thương cơ nhẹ",
+      "tap_lai": "Đã tập riêng trên sân cỏ nhưng chưa tập cùng đội",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Leny Yoro",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương gân kheo/cơ đùi",
+      "du_kien_tro_lai": "Đầu tháng 01/2027"
+     },
+     {
+      "ten": "Matthijs de Ligt",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương lưng tái phát, đang theo dõi hằng ngày",
+      "du_kien_tro_lai": "Chưa ấn định ngày trở lại"
+     },
+     {
+      "ten": "Carlos Baleba",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương gân kheo từ trận gặp Roma tại Champions League",
+      "du_kien_tro_lai": "Giữa tháng 01/2027"
+     },
+     {
+      "ten": "Manuel Ugarte",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Đứt dây chằng chéo trước (ACL) đã phẫu thuật",
+      "du_kien_tro_lai": "Đầu tháng 04/2027"
+     },
+     {
+      "ten": "Mason Mount",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương mắt cá chân",
+      "du_kien_tro_lai": "Cuối tháng 01/2027"
+     },
+     {
+      "ten": "Benjamin Šeško",
+      "loai": "injury",
+      "trang_thai": "out",
+      "ly_do": "Chấn thương cẳng chân kéo dài",
+      "du_kien_tro_lai": "Cuối tháng 01 – đầu tháng 02/2027"
+     },
+     {
+      "ten": "Lisandro Martínez",
+      "loai": "available",
+      "trang_thai": "in",
+      "ly_do": "Kịp bình phục chấn thương để đá chính",
+      "tap_lai": "Đá chính ngay từ đầu trong XI xuất phát",
+      "mau_thuan": "xi_fotmob ghi 'Doubtful' trong danh sách vắng, thực tế đá chính"
+     }
+    ]
+   },
+   "bxh_may": {
+    "nha": {
+     "bxh_san": {
+      "tong": "#3 (18tr: 10T-4H-4B, 37-12, 34đ)",
+      "san_nha": "#4 (8tr: 6T-1H-1B, 21-3, 19đ)",
+      "san_khach": "#4 (10tr: 4T-3H-3B, 16-9, 15đ)"
+     },
+     "muc_tieu_may": "cạnh tranh/giữ suất châu lục hoặc đi tiếp (suy từ BXH: kém đầu bảng 7 điểm, +1 điểm so với mốc suất đi tiếp/châu lục, +21 điểm so với mốc xuống hạng, còn 20 trận theo lịch mùa)",
+     "hang_may": "#3 (34 điểm) (Premier League)"
+    },
+    "khach": {
+     "bxh_san": {
+      "tong": "#15 (18tr: 4T-5H-9B, 25-35, 17đ)",
+      "san_nha": "#10 (9tr: 4T-2H-3B, 17-16, 14đ)",
+      "san_khach": "#20 (9tr: 0T-3H-6B, 8-19, 3đ)"
+     },
+     "muc_tieu_may": "cạnh tranh trụ hạng (suy từ BXH: kém đầu bảng 24 điểm, -16 điểm so với mốc suất đi tiếp/châu lục, +4 điểm so với mốc xuống hạng, còn 20 trận theo lịch mùa)",
+     "hang_may": "#15 (17 điểm) (Premier League)"
+    }
+   },
+   "lich_may": [
+    {
+     "nghi": 3.71,
+     "tran_ke": "Premier League gặp Bournemouth ngày 06/01 (sau 4 ngày)",
+     "tran_ke_utc": "2027-01-05T19:30:00.000Z"
+    },
+    {
+     "nghi": 2.71,
+     "tran_ke": "Premier League gặp Newcastle ngày 08/01 (sau 6 ngày)",
+     "tran_ke_utc": "2027-01-07T20:00:00.000Z"
+    }
+   ],
+   "phong_do": {
+    "nha": [
+     {
+      "thoi_gian": "2026-12-30T02:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Tottenham Hotspur",
+      "ma_tran": "FM-5795594",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       1
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       4,
+       0
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.24,
+       2.17
+      ],
+      "sut": [
+       15,
+       11
+      ],
+      "trung_dich": [
+       5,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-26T22:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Fulham",
+      "ma_tran": "FM-5795579",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       7,
+       2
+      ],
+      "goc_ft": [
+       11,
+       4
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.49,
+       0.31
+      ],
+      "sut": [
+       21,
+       4
+      ],
+      "trung_dich": [
+       8,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-20T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Ipswich Town",
+      "ma_tran": "FM-5795568",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       4,
+       0
+      ],
+      "goc_h1": [
+       6,
+       0
+      ],
+      "goc_ft": [
+       12,
+       1
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.25,
+       1.11
+      ],
+      "sut": [
+       26,
+       6
+      ],
+      "trung_dich": [
+       9,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-13T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Everton",
+      "ma_tran": "FM-5795556",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       1,
+       6
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.05,
+       0.73
+      ],
+      "sut": [
+       18,
+       13
+      ],
+      "trung_dich": [
+       6,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-06T00:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Nottingham Forest",
+      "ma_tran": "FM-5795553",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.56,
+       1.66
+      ],
+      "sut": [
+       16,
+       14
+      ],
+      "trung_dich": [
+       1,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-03T03:15+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "AFC Bournemouth",
+      "ma_tran": "FM-5795535",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.2,
+       1.46
+      ],
+      "sut": [
+       15,
+       13
+      ],
+      "trung_dich": [
+       3,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-29T21:05+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Newcastle United",
+      "ma_tran": "FM-5795526",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       3,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.73,
+       1.0
+      ],
+      "sut": [
+       26,
+       6
+      ],
+      "trung_dich": [
+       8,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Hull City",
+      "ma_tran": "FM-5795520",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       3,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       2.23,
+       1.83
+      ],
+      "sut": [
+       15,
+       11
+      ],
+      "trung_dich": [
+       8,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Brentford",
+      "ma_tran": "FM-5795506",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       7,
+       3
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.11,
+       0.59
+      ],
+      "sut": [
+       20,
+       5
+      ],
+      "trung_dich": [
+       6,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T22:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Manchester City",
+      "ma_tran": "FM-5795502",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       1,
+       3
+      ],
+      "goc_ft": [
+       2,
+       8
+      ],
+      "vang": [
+       3,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.0,
+       1.64
+      ],
+      "sut": [
+       7,
+       21
+      ],
+      "trung_dich": [
+       3,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Liverpool",
+      "ma_tran": "FM-5795492",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       2,
+       4
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.32,
+       1.2
+      ],
+      "sut": [
+       17,
+       13
+      ],
+      "trung_dich": [
+       1,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-18T20:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Crystal Palace",
+      "ma_tran": "FM-5795477",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       3,
+       0
+      ],
+      "ft": [
+       5,
+       0
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       8,
+       5
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.0,
+       0.77
+      ],
+      "sut": [
+       17,
+       5
+      ],
+      "trung_dich": [
+       9,
+       1
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-10T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Sunderland",
+      "ma_tran": "FM-5795474",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       3,
+       3
+      ],
+      "goc_ft": [
+       5,
+       7
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.41,
+       0.72
+      ],
+      "sut": [
+       13,
+       12
+      ],
+      "trung_dich": [
+       4,
+       3
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-19T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Arsenal",
+      "ma_tran": "FM-5795457",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       0
+      ],
+      "ft": [
+       3,
+       0
+      ],
+      "goc_h1": [
+       2,
+       0
+      ],
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.31,
+       1.63
+      ],
+      "sut": [
+       17,
+       11
+      ],
+      "trung_dich": [
+       5,
+       2
+      ]
+     },
+     {
+      "thoi_gian": "2026-09-13T20:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Coventry City",
+      "ma_tran": "FM-5795448",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       5,
+       0
+      ],
+      "goc_h1": [
+       3,
+       4
+      ],
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "xg": [
+       2.81,
+       1.33
+      ],
+      "sut": [
+       22,
+       14
+      ],
+      "trung_dich": [
+       7,
+       6
+      ]
+     }
+    ],
+    "khach": [
+     {
+      "thoi_gian": "2026-12-31T02:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Sunderland",
+      "ma_tran": "FM-5795592",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       0,
+       2
+      ],
+      "goc_ft": [
+       1,
+       5
+      ],
+      "vang": [
+       5,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.64,
+       0.33
+      ],
+      "sut": [
+       9,
+       6
+      ],
+      "trung_dich": [
+       4,
+       0
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-27T23:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Nottingham Forest",
+      "ma_tran": "FM-5795582",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       5,
+       0
+      ],
+      "goc_ft": [
+       7,
+       2
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.58,
+       1.01
+      ],
+      "sut": [
+       16,
+       13
+      ],
+      "trung_dich": [
+       3,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-20T23:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Arsenal",
+      "ma_tran": "FM-5795566",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       2
+      ],
+      "ft": [
+       2,
+       3
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       6,
+       4
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.84,
+       1.19
+      ],
+      "sut": [
+       16,
+       11
+      ],
+      "trung_dich": [
+       6,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-14T02:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Crystal Palace",
+      "ma_tran": "FM-5795558",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       1,
+       0
+      ],
+      "goc_ft": [
+       10,
+       0
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.78,
+       1.86
+      ],
+      "sut": [
+       25,
+       9
+      ],
+      "trung_dich": [
+       8,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-09T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "RB Leipzig",
+      "ma_tran": "FM-6106292",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       1,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       0,
+       4
+      ],
+      "goc_ft": [
+       2,
+       5
+      ],
+      "vang": [
+       2,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.26,
+       2.32
+      ],
+      "sut": [
+       8,
+       28
+      ],
+      "trung_dich": [
+       5,
+       7
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-05T23:35+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Coventry City",
+      "ma_tran": "FM-5795551",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       3,
+       0
+      ],
+      "ft": [
+       3,
+       1
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.21,
+       1.18
+      ],
+      "sut": [
+       25,
+       10
+      ],
+      "trung_dich": [
+       10,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-12-03T03:15+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Newcastle United",
+      "ma_tran": "FM-5795543",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       3,
+       4
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.4,
+       1.97
+      ],
+      "sut": [
+       13,
+       12
+      ],
+      "trung_dich": [
+       3,
+       5
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-28T22:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Brentford",
+      "ma_tran": "FM-5795532",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       4
+      ],
+      "goc_h1": [
+       3,
+       1
+      ],
+      "goc_ft": [
+       5,
+       5
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       2.39,
+       2.43
+      ],
+      "sut": [
+       25,
+       12
+      ],
+      "trung_dich": [
+       8,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-26T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Khách",
+      "doi_thu": "Sporting CP",
+      "ma_tran": "FM-6106279",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       2,
+       3
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.08,
+       2.52
+      ],
+      "sut": [
+       7,
+       11
+      ],
+      "trung_dich": [
+       2,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-22T23:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Liverpool",
+      "ma_tran": "FM-5795521",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       4
+      ],
+      "goc_h1": [
+       3,
+       6
+      ],
+      "goc_ft": [
+       5,
+       15
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       0.65,
+       4.35
+      ],
+      "sut": [
+       10,
+       28
+      ],
+      "trung_dich": [
+       3,
+       11
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-08T23:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "Aston Villa",
+      "ma_tran": "FM-5795512",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       2,
+       2
+      ],
+      "ft": [
+       4,
+       4
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       8,
+       1
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       3.55,
+       2.88
+      ],
+      "sut": [
+       26,
+       12
+      ],
+      "trung_dich": [
+       9,
+       6
+      ]
+     },
+     {
+      "thoi_gian": "2026-11-04T03:00+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Nhà",
+      "doi_thu": "Roma",
+      "ma_tran": "FM-6106291",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       3,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       3,
+       1
+      ],
+      "vang": [
+       4,
+       3
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       2.7,
+       1.6
+      ],
+      "sut": [
+       15,
+       7
+      ],
+      "trung_dich": [
+       6,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-31T19:30+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Khách",
+      "doi_thu": "Chelsea",
+      "ma_tran": "FM-5795498",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       6,
+       3
+      ],
+      "goc_ft": [
+       7,
+       8
+      ],
+      "vang": [
+       5,
+       1
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "xg": [
+       1.24,
+       3.01
+      ],
+      "sut": [
+       12,
+       19
+      ],
+      "trung_dich": [
+       5,
+       10
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-25T21:00+07:00",
+      "giai": "Premier League",
+      "nhom": "VĐQG",
+      "san": "Nhà",
+      "doi_thu": "AFC Bournemouth",
+      "ma_tran": "FM-5795493",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       3
+      ],
+      "goc_h1": [
+       1,
+       4
+      ],
+      "goc_ft": [
+       5,
+       4
+      ],
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       1.17,
+       2.15
+      ],
+      "sut": [
+       17,
+       10
+      ],
+      "trung_dich": [
+       5,
+       4
+      ]
+     },
+     {
+      "thoi_gian": "2026-10-21T23:45+07:00",
+      "giai": "Champions League",
+      "nhom": "C1",
+      "san": "Khách",
+      "doi_thu": "Como",
+      "ma_tran": "FM-6106410",
+      "nguon_so": "FotMob stats.Periods (máy)",
+      "h1": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       4
+      ],
+      "goc_h1": [
+       1,
+       1
+      ],
+      "goc_ft": [
+       4,
+       1
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "xg": [
+       0.99,
+       2.11
+      ],
+      "sut": [
+       13,
+       11
+      ],
+      "trung_dich": [
+       4,
+       8
+      ]
+     }
+    ]
+   },
+   "doi_dau": {
+    "tran": [
+     {
+      "thoi_gian": "2026-09-17T02:00+07:00",
+      "giai": "EFL Cup",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-6099329",
+      "ft": [
+       2,
+       3
+      ],
+      "h1": [
+       2,
+       1
+      ],
+      "goc_h1": [
+       1,
+       2
+      ],
+      "goc_ft": [
+       4,
+       3
+      ],
+      "vang": [
+       0,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2026-05-24T22:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-4813745",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": [
+       0,
+       1
+      ],
+      "goc_ft": [
+       0,
+       3
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "American Express Stadium"
+     },
+     {
+      "thoi_gian": "2026-01-11T23:30+07:00",
+      "giai": "FA Cup",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-5089922",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       6,
+       1
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       1,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2025-10-25T23:30+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-4813462",
+      "ft": [
+       4,
+       2
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       1,
+       6
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2025-01-19T21:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-4506529",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": [
+       0,
+       0
+      ],
+      "goc_ft": [
+       4,
+       2
+      ],
+      "vang": [
+       3,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2024-08-24T18:30+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-4506275",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": [
+       0,
+       3
+      ],
+      "goc_ft": [
+       4,
+       4
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "American Express Stadium"
+     },
+     {
+      "thoi_gian": "2024-05-19T22:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-4193903",
+      "ft": [
+       0,
+       2
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       4,
+       1
+      ],
+      "goc_ft": [
+       7,
+       5
+      ],
+      "vang": [
+       1,
+       3
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "American Express Stadium"
+     },
+     {
+      "thoi_gian": "2023-09-16T21:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-4193504",
+      "ft": [
+       1,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": [
+       3,
+       0
+      ],
+      "goc_ft": [
+       8,
+       1
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2023-05-05T02:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-3901205",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       3,
+       5
+      ],
+      "goc_ft": [
+       8,
+       6
+      ],
+      "vang": [
+       4,
+       4
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2023-04-23T22:30+07:00",
+      "giai": "FA Cup",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-4141880",
+      "ft": [
+       0,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": [
+       2,
+       1
+      ],
+      "goc_ft": [
+       8,
+       3
+      ],
+      "vang": [
+       1,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Wembley Stadium"
+     },
+     {
+      "thoi_gian": "2022-08-07T20:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-3900940",
+      "ft": [
+       1,
+       2
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       2
+      ],
+      "vang": [
+       4,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2022-05-07T23:30+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-3610287",
+      "ft": [
+       4,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       6
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2022-02-16T03:15+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-3610103",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       10,
+       2
+      ],
+      "vang": [
+       3,
+       1
+      ],
+      "do": [
+       0,
+       1
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2021-04-05T01:30+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-3411645",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       2,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2020-10-01T01:45+07:00",
+      "giai": "EFL Cup",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-3447820",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       2,
+       2
+      ],
+      "vang": [
+       2,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2020-09-26T18:30+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-3411369",
+      "ft": [
+       2,
+       3
+      ],
+      "h1": [
+       1,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       7,
+       1
+      ],
+      "vang": [
+       4,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2020-07-01T02:15+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-3056051",
+      "ft": [
+       0,
+       3
+      ],
+      "h1": [
+       0,
+       2
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       4,
+       5
+      ],
+      "vang": [
+       0,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2019-11-10T21:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-3055852",
+      "ft": [
+       3,
+       1
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       2
+      ],
+      "vang": [
+       2,
+       5
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2019-01-19T22:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-2782179",
+      "ft": [
+       2,
+       1
+      ],
+      "h1": [
+       2,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       6,
+       5
+      ],
+      "vang": [
+       1,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2018-08-19T22:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-2781964",
+      "ft": [
+       3,
+       2
+      ],
+      "h1": [
+       3,
+       1
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       3,
+       5
+      ],
+      "vang": [
+       1,
+       1
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2018-05-05T02:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Brighton & Hove Albion",
+      "khach": "Manchester United",
+      "ma_tran": "FM-2523105",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       6
+      ],
+      "vang": [
+       2,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "The American Express Community Stadium"
+     },
+     {
+      "thoi_gian": "2018-03-18T02:45+07:00",
+      "giai": "FA Cup",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-2723652",
+      "ft": [
+       2,
+       0
+      ],
+      "h1": [
+       1,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       5
+      ],
+      "vang": [
+       0,
+       0
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     },
+     {
+      "thoi_gian": "2017-11-25T22:00+07:00",
+      "giai": "Premier League",
+      "chu_nha": "Manchester United",
+      "khach": "Brighton & Hove Albion",
+      "ma_tran": "FM-2522867",
+      "ft": [
+       1,
+       0
+      ],
+      "h1": [
+       0,
+       0
+      ],
+      "goc_h1": null,
+      "goc_ft": [
+       5,
+       0
+      ],
+      "vang": [
+       0,
+       2
+      ],
+      "do": [
+       0,
+       0
+      ],
+      "san": "Old Trafford"
+     }
+    ],
+    "do_phu": "23 trận chính thức (FotMob), 23/23 có góc FT, 10/23 có góc H1"
+   },
+   "gia": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 thẻ",
+     "gia1": 1.855,
+     "cua2": "Xỉu 4,5 thẻ",
+     "gia2": 1.962
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card",
+     "moc": 3.5,
+     "cua1": "Tài 3,5 thẻ",
+     "gia1": 1.386,
+     "cua2": "Xỉu 3,5 thẻ",
+     "gia2": 2.9
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card",
+     "moc": 4.0,
+     "cua1": "Tài 4 thẻ",
+     "gia1": 1.538,
+     "cua2": "Xỉu 4 thẻ",
+     "gia2": 2.47
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card",
+     "moc": 5.0,
+     "cua1": "Tài 5 thẻ",
+     "gia1": 2.26,
+     "cua2": "Xỉu 5 thẻ",
+     "gia2": 1.633
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card",
+     "moc": 5.5,
+     "cua1": "Tài 5,5 thẻ",
+     "gia1": 2.65,
+     "cua2": "Xỉu 5,5 thẻ",
+     "gia2": 1.452
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc",
+     "moc": -1.5,
+     "cua1": "Brighton & Hove Albion -1,5 góc",
+     "gia1": 1.847,
+     "cua2": "Manchester United +1,5 góc",
+     "gia2": 1.962
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc",
+     "moc": -2.5,
+     "cua1": "Brighton & Hove Albion -2,5 góc",
+     "gia1": 2.3,
+     "cua2": "Manchester United +2,5 góc",
+     "gia2": 1.581
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc",
+     "moc": -2.0,
+     "cua1": "Brighton & Hove Albion -2 góc",
+     "gia1": 2.07,
+     "cua2": "Manchester United +2 góc",
+     "gia2": 1.735
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc",
+     "moc": -1.0,
+     "cua1": "Brighton & Hove Albion -1 góc",
+     "gia1": 1.667,
+     "cua2": "Manchester United +1 góc",
+     "gia2": 2.17
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc",
+     "moc": -0.5,
+     "cua1": "Brighton & Hove Albion -0,5 góc",
+     "gia1": 1.552,
+     "cua2": "Manchester United +0,5 góc",
+     "gia2": 2.36
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "cor",
+     "moc": 9.5,
+     "cua1": "Tài 9,5 góc",
+     "gia1": 1.847,
+     "cua2": "Xỉu 9,5 góc",
+     "gia2": 2.0
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "cor",
+     "moc": 8.5,
+     "cua1": "Tài 8,5 góc",
+     "gia1": 1.498,
+     "cua2": "Xỉu 8,5 góc",
+     "gia2": 2.55
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "cor",
+     "moc": 9.0,
+     "cua1": "Tài 9 góc",
+     "gia1": 1.625,
+     "cua2": "Xỉu 9 góc",
+     "gia2": 2.29
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "cor",
+     "moc": 10.0,
+     "cua1": "Tài 10 góc",
+     "gia1": 2.07,
+     "cua2": "Xỉu 10 góc",
+     "gia2": 1.763
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "cor",
+     "moc": 10.5,
+     "cua1": "Tài 10,5 góc",
+     "gia1": 2.32,
+     "cua2": "Xỉu 10,5 góc",
+     "gia2": 1.599
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "h1",
+     "moc": 4.5,
+     "cua1": "Tài 4,5 góc H1",
+     "gia1": 1.943,
+     "cua2": "Xỉu 4,5 góc H1",
+     "gia2": 1.84
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "h1",
+     "moc": 4.0,
+     "cua1": "Tài 4 góc H1",
+     "gia1": 1.637,
+     "cua2": "Xỉu 4 góc H1",
+     "gia2": 2.17
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "h1",
+     "moc": 5.0,
+     "cua1": "Tài 5 góc H1",
+     "gia1": 2.29,
+     "cua2": "Xỉu 5 góc H1",
+     "gia2": 1.575
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -0.75,
+     "cua1": "Brighton & Hove Albion -0,75",
+     "gia1": 1.917,
+     "cua2": "Manchester United +0,75",
+     "gia2": 2.01
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -1.75,
+     "cua1": "Brighton & Hove Albion -1,75",
+     "gia1": 3.45,
+     "cua2": "Manchester United +1,75",
+     "gia2": 1.348
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -1.5,
+     "cua1": "Brighton & Hove Albion -1,5",
+     "gia1": 2.84,
+     "cua2": "Manchester United +1,5",
+     "gia2": 1.472
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -1.25,
+     "cua1": "Brighton & Hove Albion -1,25",
+     "gia1": 2.53,
+     "cua2": "Manchester United +1,25",
+     "gia2": 1.578
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -1.0,
+     "cua1": "Brighton & Hove Albion -1",
+     "gia1": 2.21,
+     "cua2": "Manchester United +1",
+     "gia2": 1.741
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -0.5,
+     "cua1": "Brighton & Hove Albion -0,5",
+     "gia1": 1.719,
+     "cua2": "Manchester United +0,5",
+     "gia2": 2.25
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": -0.25,
+     "cua1": "Brighton & Hove Albion -0,25",
+     "gia1": 1.526,
+     "cua2": "Manchester United +0,25",
+     "gia2": 2.68
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": 0.0,
+     "cua1": "Brighton & Hove Albion 0",
+     "gia1": 1.334,
+     "cua2": "Manchester United 0",
+     "gia2": 3.55
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc",
+     "moc": 0.25,
+     "cua1": "Brighton & Hove Albion +0,25",
+     "gia1": 1.276,
+     "cua2": "Manchester United -0,25",
+     "gia2": 4.04
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 3.0,
+     "cua1": "Tài 3",
+     "gia1": 1.862,
+     "cua2": "Xỉu 3",
+     "gia2": 2.05
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 2.0,
+     "cua1": "Tài 2",
+     "gia1": 1.226,
+     "cua2": "Xỉu 2",
+     "gia2": 4.4
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 2.25,
+     "cua1": "Tài 2,25",
+     "gia1": 1.38,
+     "cua2": "Xỉu 2,25",
+     "gia2": 3.14
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.541,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.57
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 2.75,
+     "cua1": "Tài 2,75",
+     "gia1": 1.667,
+     "cua2": "Xỉu 2,75",
+     "gia2": 2.31
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 3.25,
+     "cua1": "Tài 3,25",
+     "gia1": 2.1,
+     "cua2": "Xỉu 3,25",
+     "gia2": 1.794
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 2.34,
+     "cua2": "Xỉu 3,5",
+     "gia2": 1.641
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 3.75,
+     "cua1": "Tài 3,75",
+     "gia1": 2.69,
+     "cua2": "Xỉu 3,75",
+     "gia2": 1.49
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot",
+     "moc": 4.0,
+     "cua1": "Tài 4",
+     "gia1": 3.34,
+     "cua2": "Xỉu 4",
+     "gia2": 1.345
+    }
+   ],
+   "keo_them": [
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "btts",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.571,
+     "cua2": "BTTS Không",
+     "gia2": 2.52
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card_hc",
+     "moc": 0.5,
+     "cua1": "Brighton & Hove Albion +0,5 thẻ",
+     "gia1": 1.709,
+     "cua2": "Manchester United -0,5 thẻ",
+     "gia2": 2.06
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card_hc",
+     "moc": 0.0,
+     "cua1": "Brighton & Hove Albion 0 thẻ",
+     "gia1": 2.16,
+     "cua2": "Manchester United 0 thẻ",
+     "gia2": 1.621
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card_hc",
+     "moc": 1.0,
+     "cua1": "Brighton & Hove Albion +1 thẻ",
+     "gia1": 1.412,
+     "cua2": "Manchester United -1 thẻ",
+     "gia2": 2.7
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "card_ml",
+     "moc": 0,
+     "cua1": "Brighton & Hove Albion",
+     "gia1": 2.74,
+     "cua2": "Manchester United",
+     "gia2": 2.06,
+     "hoa": 4.29
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc_h1",
+     "moc": -0.5,
+     "cua1": "Brighton & Hove Albion -0,5 góc H1",
+     "gia1": 1.758,
+     "cua2": "Manchester United +0,5 góc H1",
+     "gia2": 2.02
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc_h1",
+     "moc": -1.0,
+     "cua1": "Brighton & Hove Albion -1 góc H1",
+     "gia1": 2.08,
+     "cua2": "Manchester United +1 góc H1",
+     "gia2": 1.704
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "chc_h1",
+     "moc": 0.0,
+     "cua1": "Brighton & Hove Albion 0 góc H1",
+     "gia1": 1.476,
+     "cua2": "Manchester United 0 góc H1",
+     "gia2": 2.52
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc_h1",
+     "moc": -0.25,
+     "cua1": "Brighton & Hove Albion -0,25 H1",
+     "gia1": 1.82,
+     "cua2": "Manchester United +0,25 H1",
+     "gia2": 2.08
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc_h1",
+     "moc": -0.75,
+     "cua1": "Brighton & Hove Albion -0,75 H1",
+     "gia1": 2.77,
+     "cua2": "Manchester United +0,75 H1",
+     "gia2": 1.474
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc_h1",
+     "moc": -0.5,
+     "cua1": "Brighton & Hove Albion -0,5 H1",
+     "gia1": 2.21,
+     "cua2": "Manchester United +0,5 H1",
+     "gia2": 1.714
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc_h1",
+     "moc": 0.0,
+     "cua1": "Brighton & Hove Albion 0 H1",
+     "gia1": 1.412,
+     "cua2": "Manchester United 0 H1",
+     "gia2": 3.05
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "hc_h1",
+     "moc": 0.25,
+     "cua1": "Brighton & Hove Albion +0,25 H1",
+     "gia1": 1.282,
+     "cua2": "Manchester United -0,25 H1",
+     "gia2": 3.88
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "ml",
+     "moc": 0,
+     "cua1": "Brighton & Hove Albion",
+     "gia1": 1.735,
+     "cua2": "Manchester United",
+     "gia2": 4.55,
+     "hoa": 4.35
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "ml_h1",
+     "moc": 0,
+     "cua1": "Brighton & Hove Albion",
+     "gia1": 2.23,
+     "cua2": "Manchester United",
+     "gia2": 4.76,
+     "hoa": 2.67
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot_h1",
+     "moc": 1.25,
+     "cua1": "Tài 1,25 H1",
+     "gia1": 1.877,
+     "cua2": "Xỉu 1,25 H1",
+     "gia2": 1.971
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot_h1",
+     "moc": 0.75,
+     "cua1": "Tài 0,75 H1",
+     "gia1": 1.334,
+     "cua2": "Xỉu 0,75 H1",
+     "gia2": 3.35
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot_h1",
+     "moc": 1.0,
+     "cua1": "Tài 1 H1",
+     "gia1": 1.485,
+     "cua2": "Xỉu 1 H1",
+     "gia2": 2.69
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot_h1",
+     "moc": 1.5,
+     "cua1": "Tài 1,5 H1",
+     "gia1": 2.25,
+     "cua2": "Xỉu 1,5 H1",
+     "gia2": 1.662
+    },
+    {
+     "ky": "H1",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tot_h1",
+     "moc": 1.75,
+     "cua1": "Tài 1,75 H1",
+     "gia1": 2.78,
+     "cua2": "Xỉu 1,75 H1",
+     "gia2": 1.455
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 2.83,
+     "cua2": "Xỉu 1,5",
+     "gia2": 1.459
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_ban_khach",
+     "moc": 0.5,
+     "cua1": "Tài 0,5",
+     "gia1": 1.362,
+     "cua2": "Xỉu 0,5",
+     "gia2": 3.19
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 1.5,
+     "cua1": "Tài 1,5",
+     "gia1": 1.581,
+     "cua2": "Xỉu 1,5",
+     "gia2": 2.46
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "phu",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_ban_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.81,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.444
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_goc_khach",
+     "moc": 3.5,
+     "cua1": "Tài 3,5",
+     "gia1": 1.667,
+     "cua2": "Xỉu 3,5",
+     "gia2": 2.15
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_goc_nha",
+     "moc": 5.5,
+     "cua1": "Tài 5,5",
+     "gia1": 1.87,
+     "cua2": "Xỉu 5,5",
+     "gia2": 1.917
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_the_khach",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.02,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.741
+    },
+    {
+     "ky": "FT",
+     "loai_moc": "chinh",
+     "nha_cai": "Pinnacle",
+     "thoi_diem": "2027-01-02T18:55:40+07:00",
+     "tt": "tt_the_nha",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 2.41,
+     "cua2": "Xỉu 2,5",
+     "gia2": 1.526
+    }
+   ],
+   "pinnacle_mo": [
+    "ml",
+    "tt_ban_nha",
+    "tt_ban_khach",
+    "hc",
+    "tot",
+    "ml_h1",
+    "hc_h1",
+    "tot_h1",
+    "tt_goc_nha",
+    "tt_goc_khach",
+    "chc",
+    "cor",
+    "chc_h1",
+    "h1",
+    "card_ml",
+    "tt_the_nha",
+    "tt_the_khach",
+    "card_hc",
+    "card",
+    "btts"
+   ],
+   "tong_hop": {
+    "nha": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "9-3-3",
+      "ban": "29-7",
+      "ban_tb": [
+       1.93,
+       0.47
+      ],
+      "h1": "13-4",
+      "xg_tb": [
+       1.91,
+       1.21
+      ],
+      "sut_tb": 17.67,
+      "trung_dich_tb": 5.53,
+      "goc_tb": [
+       5.2,
+       4.4,
+       9.6
+      ],
+      "goc_h1_tb": 4.0,
+      "vang_tb": [
+       2.4,
+       1.53,
+       3.93
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 15,
+      "t_h_b": "9-3-3",
+      "ban": "29-7",
+      "ban_tb": [
+       1.93,
+       0.47
+      ],
+      "h1": "13-4",
+      "xg_tb": [
+       1.91,
+       1.21
+      ],
+      "sut_tb": 17.67,
+      "trung_dich_tb": 5.53,
+      "goc_tb": [
+       5.2,
+       4.4,
+       9.6
+      ],
+      "goc_h1_tb": 4.0,
+      "vang_tb": [
+       2.4,
+       1.53,
+       3.93
+      ]
+     },
+     "cung_san": {
+      "so_tran": 6,
+      "t_h_b": "5-0-1",
+      "ban": "16-2",
+      "ban_tb": [
+       2.67,
+       0.33
+      ],
+      "h1": "9-1",
+      "xg_tb": [
+       2.07,
+       0.97
+      ],
+      "sut_tb": 20.67,
+      "trung_dich_tb": 7.17,
+      "goc_tb": [
+       6.0,
+       4.33,
+       10.33
+      ],
+      "goc_h1_tb": 3.33,
+      "vang_tb": [
+       2.67,
+       2.0,
+       4.67
+      ]
+     }
+    },
+    "khach": {
+     "muoi_tran": {
+      "so_tran": 15,
+      "t_h_b": "4-3-8",
+      "ban": "22-34",
+      "ban_tb": [
+       1.47,
+       2.27
+      ],
+      "h1": "8-16",
+      "xg_tb": [
+       1.77,
+       2.06
+      ],
+      "sut_tb": 15.8,
+      "trung_dich_tb": 5.4,
+      "goc_tb": [
+       4.8,
+       4.2,
+       9.0
+      ],
+      "goc_h1_tb": 3.67,
+      "vang_tb": [
+       2.67,
+       1.8,
+       4.47
+      ]
+     },
+     "chi_vdqg": {
+      "so_tran": 11,
+      "t_h_b": "3-1-7",
+      "ban": "15-25",
+      "ban_tb": [
+       1.36,
+       2.27
+      ],
+      "h1": "7-12",
+      "xg_tb": [
+       1.86,
+       2.03
+      ],
+      "sut_tb": 17.64,
+      "trung_dich_tb": 5.82,
+      "goc_tb": [
+       5.55,
+       4.82,
+       10.36
+      ],
+      "goc_h1_tb": 4.27,
+      "vang_tb": [
+       2.64,
+       1.64,
+       4.27
+      ]
+     },
+     "cung_san": {
+      "so_tran": 7,
+      "t_h_b": "0-1-6",
+      "ban": "7-19",
+      "ban_tb": [
+       1.0,
+       2.71
+      ],
+      "h1": "1-8",
+      "xg_tb": [
+       1.57,
+       2.43
+      ],
+      "sut_tb": 13.71,
+      "trung_dich_tb": 4.43,
+      "goc_tb": [
+       5.29,
+       5.0,
+       10.29
+      ],
+      "goc_h1_tb": 3.71,
+      "vang_tb": [
+       2.57,
+       1.71,
+       4.29
+      ]
+     }
+    },
+    "doi_dau": {
+     "toan_bo": {
+      "so_tran": 23,
+      "doi_nha_t_h_b": "10-1-12",
+      "cung_chu_nha": 11,
+      "ban_tb": 3.04,
+      "goc_ft_tb": 8.74,
+      "co_goc_ft": 23,
+      "goc_h1_tb": 3.4,
+      "co_goc_h1": 10,
+      "the_quy_doi_tb": 3.65,
+      "co_the": 23
+     },
+     "nam_nam": {
+      "so_tran": 13,
+      "doi_nha_t_h_b": "8-1-4",
+      "cung_chu_nha": 6,
+      "ban_tb": 3.08,
+      "goc_ft_tb": 9.0,
+      "co_goc_ft": 13,
+      "goc_h1_tb": 3.4,
+      "co_goc_h1": 10,
+      "the_quy_doi_tb": 4.31,
+      "co_the": 13
+     }
+    }
+   },
+   "thieu": [
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-08-07 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-05-07 Brighton & Hove Albion–Manchester United: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2022-02-16 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2021-04-05 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-10-01 Brighton & Hove Albion–Manchester United: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-09-26 Brighton & Hove Albion–Manchester United: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2020-07-01 Brighton & Hove Albion–Manchester United: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-11-10 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2019-01-19 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-08-19 Brighton & Hove Albion–Manchester United: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-05-05 Brighton & Hove Albion–Manchester United: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2018-03-18 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "doi_dau.tran.goc_h1",
+     "ly_do": "2017-11-25 Manchester United–Brighton & Hove Albion: FotMob không có goc_h1"
+    },
+    {
+     "muc": "trong_tai.mau_12_thang.pen",
+     "ly_do": "FotMob không có số pen 12 tháng cho đúng cửa sổ 21 trận; đã ghi số pen Premier League 2026/27 (1 pen/9tr) và 2025/26 (2 pen/12tr) ở mau_theo_giai"
+    },
+    {
+     "muc": "keo_them.btts",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, wincomparator.com (chỉ hiện tổng hợp 1.50/2.60 không gắn tên nhà cái cụ thể), betway, yesplay.bet; không hiển thị đủ 2 cửa thập phân kèm tên nhà cái cụ thể ngoài Pinnacle trên web công khai (đã có giá máy Pinnacle)"
+    },
+    {
+     "muc": "keo_them.tt_goc_nha",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, dimers.com, yesplay.bet; không hiển thị bảng giá 2 cửa thập phân cho tổng góc đội nhà ngoài Pinnacle trên web công khai (đã có giá máy Pinnacle)"
+    },
+    {
+     "muc": "keo_them.tt_goc_khach",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, sportsgambler.com, dimers.com, yesplay.bet; không hiển thị bảng giá 2 cửa thập phân cho tổng góc đội khách ngoài Pinnacle trên web công khai (đã có giá máy Pinnacle)"
+    },
+    {
+     "muc": "keo_them.hc_h1",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, wincomparator.com, tips.gg, yesplay.bet; không hiển thị bảng giá chấp bàn châu Á H1 thập phân của ≥2 nhà cái cụ thể ngoài Pinnacle trên web công khai (đã có giá máy Pinnacle)"
+    },
+    {
+     "muc": "keo_them.tot_h1",
+     "ly_do": "Đã thử oddschecker.com, oddsportal.com, oddspedia.com, footballpredictions.com, tips.gg, yesplay.bet; không hiển thị bảng giá Tài/Xỉu bàn H1 2 cửa thập phân của ≥2 nhà cái cụ thể ngoài Pinnacle trên web công khai (đã có giá máy Pinnacle)"
+    }
+   ],
+   "gia_tham_khao": [
+    {
+     "thi_truong": "1X2 FT",
+     "nha_cai": "Oddschecker (tốt nhất thị trường)",
+     "gia": {
+      "Brighton & Hove Albion": 1.85,
+      "Hòa": 4.0,
+      "Manchester United": 4.0
+     },
+     "thoi_diem": "2027-01-02T18:56:00+07:00",
+     "nguon": "oddschecker.com (quy đổi từ 17/20, 3/1, 3/1)"
+    },
+    {
+     "thi_truong": "Tài/Xỉu bàn FT (tham chiếu)",
+     "nha_cai": "Wincomparator (tổng hợp)",
+     "moc": 2.5,
+     "cua1": "Tài 2,5",
+     "gia1": 1.5,
+     "cua2": "Xỉu 2,5",
+     "gia2": 2.65,
+     "thoi_diem": "2027-01-02T18:56:00+07:00",
+     "nguon": "wincomparator.com / tips.gg"
+    },
+    {
+     "thi_truong": "BTTS FT (tham chiếu)",
+     "nha_cai": "Wincomparator (tổng hợp)",
+     "moc": 0.5,
+     "cua1": "BTTS Có",
+     "gia1": 1.5,
+     "cua2": "BTTS Không",
+     "gia2": 2.6,
+     "thoi_diem": "2027-01-02T18:56:00+07:00",
+     "nguon": "wincomparator.com (1/2 và 8/5)"
+    }
+   ],
+   "t20": {
+    "chup_gia_luc": "2027-01-02T18:55:40+07:00",
+    "keo_goc": [
+     {
+      "tt": "chc",
+      "moc_goc": -1.0,
+      "gia_moc_goc": [
+       1.667,
+       2.17
+      ],
+      "moc_chinh_hien_tai": -1.5,
+      "gia_moc_chinh": [
+       1.847,
+       1.962
+      ],
+      "lech": "-0,50 góc"
+     },
+     {
+      "tt": "hc",
+      "moc_goc": -0.75,
+      "gia_moc_goc": [
+       1.917,
+       2.01
+      ],
+      "moc_chinh_hien_tai": -0.75,
+      "gia_moc_chinh": [
+       1.917,
+       2.01
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "tot",
+      "moc_goc": 3.0,
+      "gia_moc_goc": [
+       1.862,
+       2.05
+      ],
+      "moc_chinh_hien_tai": 3.0,
+      "gia_moc_chinh": [
+       1.862,
+       2.05
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "cor",
+      "moc_goc": 9.5,
+      "gia_moc_goc": [
+       1.847,
+       2.0
+      ],
+      "moc_chinh_hien_tai": 9.5,
+      "gia_moc_chinh": [
+       1.847,
+       2.0
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "h1",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       1.943,
+       1.84
+      ],
+      "moc_chinh_hien_tai": 4.5,
+      "gia_moc_chinh": [
+       1.943,
+       1.84
+      ],
+      "lech": "0"
+     },
+     {
+      "tt": "card",
+      "moc_goc": 4.5,
+      "gia_moc_goc": [
+       1.855,
+       1.962
+      ],
+      "moc_chinh_hien_tai": 4.5,
+      "gia_moc_chinh": [
+       1.855,
+       1.962
+      ],
+      "lech": "0"
+     }
+    ]
+   },
+   "may_luc": "2027-01-02T18:55:40+07:00",
+   "doi_chieu_39": [
+    "C39.2 Brighton & Hove Albion–Manchester United btts: Anti chưa tìm được giá web để đối chiếu (Pinnacle 0.5 1.571/2.52)",
+    "C39.2 Brighton & Hove Albion–Manchester United tgn: Anti chưa tìm được giá web để đối chiếu (Pinnacle 5.5 1.87/1.917)",
+    "C39.2 Brighton & Hove Albion–Manchester United tgk: Anti chưa tìm được giá web để đối chiếu (Pinnacle 3.5 1.667/2.15)",
+    "C39.2 Brighton & Hove Albion–Manchester United hc_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle -0.25 1.82/2.08)",
+    "C39.2 Brighton & Hove Albion–Manchester United tot_h1: Anti chưa tìm được giá web để đối chiếu (Pinnacle 1.25 1.877/1.971)"
+   ]
+  }
+ ]
+}
