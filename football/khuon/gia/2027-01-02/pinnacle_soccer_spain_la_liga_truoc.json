@@ -7,19 +7,19 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:37:03Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
       "outcomes": [
        {
         "name": "Levante",
-        "price": 1.909,
+        "price": 1.917,
         "point": 0.0
        },
        {
         "name": "Valencia",
-        "price": 2.0,
+        "price": 1.99,
         "point": -0.0
        }
       ]
@@ -29,12 +29,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 2.0,
+        "price": 2.07,
         "point": 2.5
        },
        {
         "name": "Under",
-        "price": 1.885,
+        "price": 1.833,
         "point": 2.5
        }
       ]
@@ -51,7 +51,7 @@
   "bookmakers": [
    {
     "key": "pinnacle",
-    "last_update": "2026-12-30T15:37:03Z",
+    "last_update": "2026-12-31T23:28:04Z",
     "markets": [
      {
       "key": "spreads",
@@ -63,7 +63,7 @@
        },
        {
         "name": "Atlético Madrid",
-        "price": 1.901,
+        "price": 1.893,
         "point": -0.75
        }
       ]
@@ -73,12 +73,12 @@
       "outcomes": [
        {
         "name": "Over",
-        "price": 1.962,
+        "price": 1.952,
         "point": 2.75
        },
        {
         "name": "Under",
-        "price": 1.926,
+        "price": 1.935,
         "point": 2.75
        }
       ]
