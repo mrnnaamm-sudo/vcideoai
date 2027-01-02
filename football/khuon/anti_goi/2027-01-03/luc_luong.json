@@ -1,550 +1,492 @@
 {
- "SA": {
+ "LL": {
   "2027-01-03": {
-   "Como": {
+   "Espanyol": {
     "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
+     "Antigravity truoc 2027-01-02T10:31:01+07:00"
     ],
     "players": [
      {
-      "name": "Moise Kean",
+      "name": "Edu Expósito",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cẳng chân / chân dưới",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương vai / xương đòn (đã phẫu thuật) từ trận gặp Valencia",
+      "expected_return": "Cuối 01/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      },
      {
-      "name": "Jayden Addai",
+      "name": "Gabriel Moscardo",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cơ đùi (flexor); FotMob ghi Doubtful; La Provincia di Como/Calcionews xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Jesús Rodríguez",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Hồi phục chấn thương cơ tứ đầu đùi; Đã bình phục, dự kiến ngồi dự bị",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Giữ mạch bất bại sân nhà (6T-1H-0B, mới thủng 2 bàn) để đua top 4 Champions League",
-    "pred": "4-2-3-1 • Jean Butez, Trevoh Chalobah, Jacobo Ramón, Marc-Oliver Kempf, Álex Valle, Máximo Perrone, Lucas Da Cunha, Assane Diao, Nico Paz, Maxence Caqueret, Anastasios Douvikas",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
-   },
-   "Lecce": {
-    "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
-    ],
-    "players": [
-     {
-      "name": "Omri Gandelman",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương lưng",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Ivan Ilić",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương đùi; FotMob ghi Doubtful; TMW/Calcionews xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Santiago Pierotti",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cổ chân; FotMob ghi Doubtful; TMW/Calcionews xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Medon Berisha",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cơ đùi; Không có trong danh sách vang của FotMob nhưng Action Network/BetInf liệt kê vắng mặt",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Trận ra mắt tân HLV Antonio Calabro, chắt chiu điểm trụ hạng sau 2 thất bại liên tiếp",
-    "pred": "5-3-2 • Wladimiro Falcone, Danilo Veiga, Kialonda Gaspar, Jamil Siebert, Ali Dembélé, Antonino Gallo, Lassana Coulibaly, Oumar Ngom, Youssef Maleh, Willem Geubbels, Amar Fatah",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
-   },
-   "Inter": {
-    "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
-    ],
-    "players": [
-     {
-      "name": "Federico Dimarco",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Căng cơ khép đùi phải cuối tháng 12; Một số trang soi kèo (RatingBet) xếp đá chính, nhưng Sky Sport Italia và BetInf xác nhận vắng mặt",
-      "expected_return": "Giữa 01/2027 (nhắm trận Juventus 10/01)",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Jamal Iddrissou",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cơ",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Marcus Thuram",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Trở lại lực lượng đội một; Cạnh tranh suất đá chính với Pio Esposito",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Gượng dậy sau thất bại 1-2 ở chung kết Siêu cúp Ý trước Lazio và bám đuổi ngôi đầu Lazio",
-    "pred": "3-5-2 • Ivan Provedel, Manuel Akanji, Alessandro Bastoni, Yann Aurel Bisseck, Andy Diouf, Nicolò Barella, Hakan Çalhanoğlu, Piotr Zieliński, Djed Spence, Francesco Pio Esposito, Lautaro Martínez",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
-   },
-   "Sassuolo": {
-    "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
-    ],
-    "players": [
-     {
-      "name": "Domenico Berardi",
-      "status": "out",
-      "reason": "suspension",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Đủ hạn mức thẻ vàng (nhận thẻ vàng vòng 16 gặp Parma); OneFootball/MyLineups xếp đá chính, nhưng FotMob, Sky Sport, Fanpage và Calciomercato xác nhận bị treo giò 1 trận; án Serie A (vòng 17 gặp Inter)",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Fedde Leysen",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
       "detail": "Đứt dây chằng chéo (ACL)",
-      "expected_return": "Hết mùa",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "expected_return": "Nghỉ hết mùa",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      },
      {
-      "name": "Vasilije Adžić",
+      "name": "Álex Calatrava",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Hồi phục sau phẫu thuật đầu gối",
-      "expected_return": "Đầu 03/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Đứt dây chằng chéo (ACL)",
+      "expected_return": "Nghỉ hết mùa",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      },
      {
-      "name": "Daniel Boloca",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương đầu gối; Mới tập lại (FotMob ghi Back in training), Sky xác nhận vắng trận Inter",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Ismaël Koné",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Hồi phục sau gãy cổ chân; Mới tập lại (FotMob ghi Back in training), Sky xác nhận vắng trận Inter",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Duy trì đà thắng 2 trận liên tiếp (Lecce, Parma) để nới khoảng cách an toàn khỏi nhóm xuống hạng",
-    "pred": "4-3-3 • Arijanet Murić, Sebastian Walukiewicz, Jay Idzes, Duje Ćaleta-Car, Josh Doig, Darryl Bakola, Nemanja Matić, Kristian Thorstvedt, Cristian Volpato, Sebastiano Esposito, Armand Laurienté",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
-   },
-   "Monza": {
-    "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
-    ],
-    "players": [
-     {
-      "name": "Lorenzo Lucchesi",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Không có tên trong danh sách 23 cầu thủ triệu tập; FotMob xếp đá chính, nhưng danh sách triệu tập chính thức xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Samuele Birindelli",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương dài hạn, vắng danh sách triệu tập",
-      "expected_return": "Đầu 03/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Cyril Ngonge",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương, không kịp bình phục; FotMob ghi Doubtful; danh sách triệu tập chính thức xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Michael Folorunsho",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương, vắng danh sách triệu tập",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Patrick Ciurria",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Vắng danh sách triệu tập",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Omari Forson",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Vắng danh sách triệu tập",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Keita Baldé",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Không có tên trong danh sách triệu tập",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Maussi Martins",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Không có tên trong danh sách triệu tập",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Ebenezer Akinsanmiro",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Hồi phục sau va chạm trận gặp Venezia; Có tên trong danh sách 23 cầu thủ triệu tập, cạnh tranh đá chính",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Nối dài chuỗi 3 trận thắng liên tiếp để bứt xa nhóm xuống hạng và vươn lên nửa trên BXH",
-    "pred": "3-4-2-1 • Demba Thiam, Eddy Kouadio, Jan Ziólkowski, Lorenzo Lucchesi, Idrissa Touré, Leonardo Colombo, Matteo Pessina, Ricardo Mangas, Ebenezer Akinsanmiro, Jay Robinson, Gustavo Varela",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
-   },
-   "Milan": {
-    "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
-    ],
-    "players": [
-     {
-      "name": "Mario Gila",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Trật xương bánh chè và đứt hoàn toàn gân bánh chè (đã phẫu thuật)",
-      "expected_return": "Hết mùa (7–9 tháng)",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Adrien Rabiot",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Vấn đề cơ bắp, không tập cả tuần và HLV Amorim không mạo hiểm sử dụng; FotMob ghi 'Back in training', nhưng MilanNews/TMW/PianetaMilan xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Matteo Gabbia",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Rách cơ đùi trái nặng; FotMob ghi Doubtful; truyền thông Ý xác nhận nghỉ tới tháng 2",
-      "expected_return": "02/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Alexis Saelemaekers",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương dài hạn; FotMob ghi Doubtful; MilanNews xác nhận vắng mặt",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Samuel Chukwueze",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương đang hồi phục",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Filippo Terracciano",
+      "name": "Kike García",
       "status": "unknown",
       "reason": "doubt",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Vấn đề thể lực / vắng mặt trong bản tin MilanNews; FotMob ghi 'Pietro Terracciano' (Doubtful), nguồn Ý ghi Filippo Terracciano vắng",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Đau nhẹ gân kheo, vẫn có tên trong nhóm tiền đạo nhưng bỏ ngỏ khả năng ra sân; Không có trong xi_fotmob.vang; AS ghi có vấn đề nhẹ ở gân kheo",
       "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
-     },
-     {
-      "name": "Pervis Estupiñán",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Hồi phục chấn thương đầu gối; Trở lại danh sách triệu tập của Milan",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      }
     ],
     "suspension": [],
-    "goal": "Bám đuổi ngôi đầu Scudetto (kém Lazio 7đ) và giữ mạch bất bại sân khách sau 2 trận hòa liên tiếp",
-    "pred": "3-4-2-1 • Mike Maignan, Fikayo Tomori, Koni De Winter, Strahinja Pavlović, Diego Moreira, Yunus Musah, Luka Modrić, Davide Bartesaghi, Christian Pulisic, Alphadjo Cissè, Gonçalo Ramos",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
+    "goal": "Cải thiện thành tích sân nhà và giữ mạch bất bại dưới thời HLV Eder Sarabia (kém nhóm châu lục 8đ, hơn nhóm xuống hạng 8đ, còn 21 trận)",
+    "pred": "5-3-2 • Ángel Fortuño, Clemens Riedel, Vanja Drkušić, Quilindschy Hartman, Omar El Hilali, Alejandro Santiago, Javi Hernández, Pol Lozano, Roger Hinojo, Bryan Zaragoza, Roberto Fernández",
+    "pred_source": "Antigravity truoc 2027-01-02T10:31:01+07:00"
    },
-   "Roma": {
+   "Barcelona": {
     "sources": [
-     "Antigravity t20 2027-01-02T23:25:50+07:00"
+     "Antigravity truoc 2027-01-02T10:31:01+07:00"
     ],
     "players": [
      {
-      "name": "Gianluca Mancini",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Chấn thương dây chằng cổ chân, vắng danh sách thi đấu chính thức",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Mario Hermoso",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Vấn đề cơ bắp, không có tên trong danh sách thi đấu chính thức; WhoScored/Oddschecker/FoxSports trước trận xếp nghi ngờ có thể dự bị; danh sách chính thức xác nhận vắng mặt (khớp xi_fotmob.vang)",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Nahuel Molina",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Chấn thương cơ / gân kheo, vắng danh sách thi đấu chính thức",
-      "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Muhammed Bah",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Đứt dây chằng chéo trước (ACL) đầu gối phải từ giai đoạn tiền mùa giải; Không nằm trong xi_fotmob.nha.vang; Oddschecker/RomaPress xác nhận vắng dài hạn",
-      "expected_return": "Nghỉ hết mùa 2026/27",
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Lorenzo Pellegrini",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Hồi phục chấn thương gân kheo; Có tên trên ghế dự bị chính thức trận gặp Frosinone",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Wesley",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Hồi phục thể lực; Đá chính trong đội hình chính thức",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Gian Piero Gasperini (HLV)",
+      "name": "Gerard Martín",
       "status": "out",
       "reason": "suspension",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Án treo giò 1 trận – trợ lý Tullio Gritti chỉ đạo trên ghế huấn luyện; án Serie A (vòng 17 gặp Frosinone)",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Thẻ đỏ ở trận gặp Real Sociedad; án LaLiga (vắng trận gặp Espanyol 03/01)",
       "expected_return": null,
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Giữ top 4 dự Champions League và chặn đà 3 trận thua liên tiếp tại Serie A trước kỳ nghỉ",
-    "official": {
-     "players": [
-      "Mile Svilar",
-      "Daniele Ghilardi",
-      "Evan N'Dicka",
-      "Leonardo Balerdi",
-      "Devyne Rensch",
-      "Bryan Cristante",
-      "Marten de Roon",
-      "Wesley",
-      "Matías Soulé",
-      "Niccolò Pisilli",
-      "Donyell Malen"
-     ],
-     "source": "Antigravity t20 2027-01-02T23:25:50+07:00"
-    }
-   },
-   "Frosinone": {
-    "sources": [
-     "Antigravity t20 2027-01-02T23:25:50+07:00"
-    ],
-    "players": [
-     {
-      "name": "Anthony Oyono",
-      "status": "out",
-      "reason": "injury",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Bong gân cổ chân (mediotarsal ankle sprain) khi tập luyện, vắng danh sách thi đấu chính thức",
-      "expected_return": "Cuối 01/2027",
-      "checked_utc": "2027-01-02T23:25:50+07:00"
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      },
      {
-      "name": "Omar Fayed",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Bình phục, có tên trên ghế dự bị chính thức trận gặp Roma; Footboom1 liệt kê chấn thương vắng mặt; danh sách thi đấu chính thức (Vocegiallorossa/CorriereGiallorosso/Virgilio) có tên trên ghế dự bị",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     },
-     {
-      "name": "Ilario Monterisi",
-      "status": "in",
-      "reason": "available",
-      "source": "Antigravity t20 2027-01-02T23:25:50+07:00",
-      "detail": "Hết án treo giò vòng 16, có tên trên ghế dự bị chính thức; án Serie A (đã chấp hành xong)",
-      "expected_return": null,
-      "checked_utc": "2027-01-02T23:25:50+07:00"
-     }
-    ],
-    "suspension": [],
-    "goal": "Tân binh đua nhóm dự cúp châu Âu (top 6–7); gượng dậy sau trận thua 2-6 trước Lazio",
-    "official": {
-     "players": [
-      "Lorenzo Palmisani",
-      "Enzo Tchato",
-      "Giorgio Cittadini",
-      "Gabriele Calvani",
-      "Gabriele Bracaglia",
-      "Patrizio Masini",
-      "Giacomo Calò",
-      "Farès Ghedjemis",
-      "Romano Schmid",
-      "Alessio Zerbin",
-      "Antonio Raimondo"
-     ],
-     "source": "Antigravity t20 2027-01-02T23:25:50+07:00"
-    }
-   },
-   "Udinese": {
-    "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
-    ],
-    "players": [
-     {
-      "name": "Keinan Davis",
+      "name": "Frenkie de Jong",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cơ đùi dài hạn",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương bắp chân; Sắp trở lại tập luyện nhưng chưa kịp trận derby",
       "expected_return": "Giữa 01/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      },
      {
-      "name": "Idrissa Gueye",
+      "name": "Andreas Christensen",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương bắp chân",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Roony Bardghji",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "Cuối 02/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Hamza Abdelkarim",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Lamine Yamal",
       "status": "in",
       "reason": "available",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Mới trở lại sau chấn thương; Dự kiến ngồi dự bị (Udineseblog) hoặc cạnh tranh suất đá chính với Bayo (Calciomercato)",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Hồi phục chấn thương gân kheo sau 1 tháng nghỉ; Tập luyện bình thường, dự kiến đá chính",
       "expected_return": null,
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Joan García",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Hồi phục gãy mũi; Sẵn sàng bắt chính (có thể đeo mặt nạ bảo vệ)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Eric García",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Khỏi ốm; Sẵn sàng ra sân",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      }
     ],
     "suspension": [],
-    "goal": "Thoát khỏi nhóm xuống hạng (kém vị trí an toàn 1đ) và cải thiện thành tích sân nhà kém cỏi",
-    "pred": "3-5-2 • Maduka Okoye, Matteo Palma, Christian Kabasele, Oumar Solet, James Abankwah, Sandi Lovrić, Jesper Karlström, Jurgen Ekkelenkamp, Hassane Kamara, Nicolò Zaniolo, Vakoun Issouf Bayo",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
+    "goal": "Bảo vệ ngôi đầu bảng LaLiga (toàn thắng 8 trận sân khách; hơn nhóm xuống hạng 38đ, còn 20 trận)",
+    "pred": "4-2-3-1 • Joan García, Jules Koundé, Pau Cubarsí, Eric García, João Cancelo, Rodri, Pedri, Lamine Yamal, Fermín López, Anthony Gordon, Raphinha",
+    "pred_source": "Antigravity truoc 2027-01-02T10:31:01+07:00"
    },
-   "Atalanta": {
+   "Real Madrid": {
     "sources": [
-     "Antigravity truoc 2027-01-02T10:30:34+07:00"
+     "Antigravity truoc 2027-01-02T10:31:01+07:00"
     ],
     "players": [
      {
-      "name": "Marco Carnesecchi",
+      "name": "Thibaut Courtois",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương đầu gối (sụn chêm)",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Bong gân mắt cá chân khi tập luyện dịp Giao thừa, nghỉ khoảng 3 tuần",
       "expected_return": "Cuối 01/2027",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      },
      {
-      "name": "Isak Hien",
+      "name": "Dean Huijsen",
       "status": "out",
       "reason": "injury",
-      "source": "Antigravity truoc 2027-01-02T10:30:34+07:00",
-      "detail": "Chấn thương cơ đùi / gân kheo; Sky ghi cần đánh giá thêm nhưng khả năng ngồi ngoài/dự bị; FotMob và Starting11 ghi vắng mặt",
-      "expected_return": "Chưa xác định",
-      "checked_utc": "2027-01-02T10:30:34+07:00"
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Giãn dây chằng bên ngoài đầu gối phải",
+      "expected_return": "Đầu 02/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Raúl Asencio",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương cơ chân",
+      "expected_return": "Đầu 02/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Trent Alexander-Arnold",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Căng cơ bắp chân phải, bỏ ngỏ khả năng ra sân; Vắng buổi tập gần nhất cùng đội",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Rodrygo",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Hồi phục dài hạn sau đứt ACL và rách sụn chêm; Đã tập một phần/tập nhóm nhưng ban huấn luyện đưa trở lại rất thận trọng; xi_fotmob.vang ghi 'Back in training'; BeSoccer/DAZN xác nhận vẫn vắng trận gặp Getafe",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Endrick",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Gãy xương bàn chân / phẫu thuật",
+      "expected_return": "Cuối 04/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
      }
     ],
     "suspension": [],
-    "goal": "Duy trì mạch bất bại gần đây để áp sát nhóm dự cúp châu Âu",
-    "pred": "4-2-3-1 • Marco Sportiello, Raoul Bellanova, Thomas Kristensen, Giorgio Scalvini, Davide Zappacosta, Franck Kessié, Mario Pašalić, Eljif Elmas, Charles De Ketelaere, Nicola Zalewski, Nikola Krstović",
-    "pred_source": "Antigravity truoc 2027-01-02T10:30:34+07:00"
+    "goal": "Bám đuổi ngôi đầu LaLiga của Barcelona (kém 8đ, hơn nhóm xuống hạng 30đ, còn 20 trận)",
+    "pred": "4-2-3-1 • Andriy Lunin, Federico Valverde, Ibrahima Konaté, Antonio Rüdiger, Marc Cucurella, Eduardo Camavinga, Aurélien Tchouaméni, Arda Güler, Jude Bellingham, Yan Diomande, Kylian Mbappé",
+    "pred_source": "Antigravity truoc 2027-01-02T10:31:01+07:00"
+   },
+   "Getafe": {
+    "sources": [
+     "Antigravity truoc 2027-01-02T10:31:01+07:00"
+    ],
+    "players": [
+     {
+      "name": "Ramón Terrats",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Án treo giò; án LaLiga (vắng trận gặp Real Madrid 03/01)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Christantus Uche",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương đầu gối dài hạn",
+      "expected_return": "Nghỉ hết mùa",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Juanmi",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương đầu gối đang hồi phục",
+      "expected_return": "Chưa rõ",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Mario Martín",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương; Không có tên trong xi_fotmob.vang; BeSoccer liệt kê trong danh sách chấn thương vắng mặt",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Trụ hạng và cải thiện thành tích sân khách (chưa ghi bàn và chưa thắng sau 8 trận sân khách; hơn nhóm xuống hạng 3đ, còn 21 trận)",
+    "pred": "4-4-2 • David Soria, Daniel Carvajal, Djené, Zaid Abner Romero, Johan Mojica, Andrés García, Sebastián Boselli, Nemanja Gudelj, Francho Serrano, Martín Satriano, Iván Azón",
+    "pred_source": "Antigravity truoc 2027-01-02T10:31:01+07:00"
+   },
+   "Real Sociedad": {
+    "sources": [
+     "Antigravity t20 2027-01-02T23:56:06+07:00"
+    ],
+    "players": [
+     {
+      "name": "Carlos Soler",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Chấn thương cơ / gân kheo, vắng danh sách thi đấu chính thức",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Álvaro Odriozola",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Hồi phục chấn thương dây chằng chéo (ACL), chưa đủ thể trạng thi đấu; Đã tập trở lại nhưng vắng danh sách đăng ký trận gặp Osasuna; xi_fotmob.vang ghi 'Back in training'; danh sách chính thức xác nhận vắng mặt",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Ander Barrenetxea",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Phẫu thuật gân kheo phải hồi tháng 11",
+      "expected_return": "Nghỉ hết mùa",
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Job Ochieng",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Bong gân cổ chân",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Jon Gorrotxategi",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Hồi phục chấn thương vỡ mũi trước đó; Ra sân đá chính trong đội hình chính thức",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Mamadou Sarr",
+      "status": "in",
+      "reason": "available",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Qua cơn cảm cúm; Có tên trên ghế dự bị chính thức (xi_fotmob xếp đá chính)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Cạnh tranh suất cúp châu Âu (kém nhóm suất châu lục 4đ, hơn nhóm xuống hạng 11đ, còn 20 trận); tìm lại chiến thắng sau trận thua 0-3 trước Barcelona",
+    "official": {
+     "players": [
+      "Álex Remiro",
+      "Jon Aramburu",
+      "Jon Martín",
+      "Igor Zubeldia",
+      "Sergio Gómez",
+      "Yangel Herrera",
+      "Jon Gorrotxategi",
+      "Takefusa Kubo",
+      "Luka Sučić",
+      "Mikel Oyarzabal",
+      "Orri Óskarsson"
+     ],
+     "source": "Antigravity t20 2027-01-02T23:56:06+07:00"
+    }
+   },
+   "Osasuna": {
+    "sources": [
+     "Antigravity t20 2027-01-02T23:56:06+07:00"
+    ],
+    "players": [
+     {
+      "name": "Flavien Boyomo",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Thẻ đỏ trực tiếp ở vòng trước; án LaLiga (vắng trận gặp Real Sociedad 03/01)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Jon Moncayola",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Tích lũy đủ thẻ vàng; án LaLiga (vắng trận gặp Real Sociedad 03/01)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     },
+     {
+      "name": "Asier Bonel",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity t20 2027-01-02T23:56:06+07:00",
+      "detail": "Chấn thương, không có tên trong danh sách đăng ký thi đấu chính thức; Không có trong xi_fotmob.vang; BeSoccer liệt kê vắng mặt và không có tên trong danh sách 23 cầu thủ trận",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T23:56:06+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Tích điểm trụ hạng và cải thiện phong độ sân khách (hơn nhóm xuống hạng 5đ, mới thắng 1/8 trận sân khách, còn 21 trận)",
+    "official": {
+     "players": [
+      "Sergio Herrera",
+      "Valentin Rosier",
+      "Alejandro Catena",
+      "Jorge Herrando",
+      "Diego Rico",
+      "Lucas Torró",
+      "Moi Gómez",
+      "Rubén García",
+      "Aimar Oroz",
+      "Raúl Moro",
+      "Ante Budimir"
+     ],
+     "source": "Antigravity t20 2027-01-02T23:56:06+07:00"
+    }
+   },
+   "Villarreal": {
+    "sources": [
+     "Antigravity truoc 2027-01-02T10:31:01+07:00"
+    ],
+    "players": [
+     {
+      "name": "Santi Comesaña",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Tích lũy đủ thẻ vàng; án LaLiga (vắng trận gặp Sevilla 03/01)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Renato Veiga",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Giãn dây chằng đầu gối phải; Đã tập lại cùng đội nhưng trận gặp Sevilla còn quá sớm",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Nathan Saliba",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương mắt cá chân; Sắp hồi phục nhưng dự kiến chưa kịp trận này",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Tajon Buchanan",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương cơ / gân kheo; Đang hồi phục gần xong nhưng dự kiến vẫn vắng",
+      "expected_return": "Giữa 01/2027",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Alassane Diatta",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Chấn thương cơ đùi, bỏ ngỏ khả năng ra sân",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Đua nhóm dự cúp châu Âu (chỉ kém #5 Sevilla 2đ, hơn nhóm xuống hạng 14đ, còn 21 trận)",
+    "pred": "4-4-2 • Luíz Júnior, Alex Freeman, Santiago Mouriño, Logan Costa, Sergi Cardona, Nicolas Pépé, Pape Gueye, Carlos Maciá, Carlos Romero, Alberto Moleiro, Georges Mikautadze",
+    "pred_source": "Antigravity truoc 2027-01-02T10:31:01+07:00"
+   },
+   "Sevilla": {
+    "sources": [
+     "Antigravity truoc 2027-01-02T10:31:01+07:00"
+    ],
+    "players": [
+     {
+      "name": "Lucien Agoumé",
+      "status": "out",
+      "reason": "suspension",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Tích lũy đủ thẻ vàng; án LaLiga (vắng trận gặp Villarreal 03/01)",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "José Ángel Carmona",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Gãy xương chày và xương mác",
+      "expected_return": "Nghỉ hết mùa",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Alfon González",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Đứt dây chằng chéo (ACL)",
+      "expected_return": "Nghỉ hết mùa",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Peque Fernández",
+      "status": "out",
+      "reason": "injury",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Đứt dây chằng chéo (ACL); Không có tên trong xi_fotmob.vang; WhoScored/Futave/BeSoccer xác nhận vắng dài hạn vì ACL",
+      "expected_return": "Nghỉ dài hạn",
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     },
+     {
+      "name": "Miguel Sierra",
+      "status": "unknown",
+      "reason": "doubt",
+      "source": "Antigravity truoc 2027-01-02T10:31:01+07:00",
+      "detail": "Hồi phục chấn thương vai/xương đòn, bỏ ngỏ khả năng thi đấu",
+      "expected_return": null,
+      "checked_utc": "2027-01-02T10:31:01+07:00"
+     }
+    ],
+    "suspension": [],
+    "goal": "Giữ vị trí trong nhóm dự cúp châu Âu (đang đúng mốc suất châu lục, hơn nhóm xuống hạng 16đ, còn 21 trận)",
+    "pred": "4-2-3-1 • Odysseas Vlachodimos, Juan Iglesias, Andrés López, Kike Salas, Gabriel Suazo, Giorgi Kochorashvili, Youssouf Fofana, Rubén Vargas, Jon Guridi, Félix Correia, Robbie Ure",
+    "pred_source": "Antigravity truoc 2027-01-02T10:31:01+07:00"
    }
   }
  },
- "kiem_luc_utc": "2027-01-02T03:30:34+00:00"
+ "kiem_luc_utc": "2027-01-02T03:31:01+00:00"
 }
